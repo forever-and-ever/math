@@ -7925,3 +7925,22 @@
 'MatrixMortality.Undecidability.UniversalNeary.mortality62_not_computable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MatrixMortality.RationalBlock.unary_determinant_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.no_three_state_block_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.no_three_state_scalar_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.marked_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.integer_mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.queue_integer_mortal_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.last_productive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.zero_history_of_long_body' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.long_body_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.PowerWord.three_counts_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

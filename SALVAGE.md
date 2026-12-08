@@ -113,6 +113,8 @@ file owns the mathematical stock.
 | [`MM-C08`](#mm-c08-fixed-body-rank-two-recompilation) | construction | one body admits exact ranks 4/3/2/1 and the full paired zero language; source uniformity remains separate | formalized; computational floors | stock |
 | [`MM-C09`](#mm-c09-periodic-return-compression) | reduction | a nonzero positive-period scalar recurrence reduces the complete return alphabet to its residues | formalized | graduated |
 | [`MM-C10`](#mm-c10-asymmetric-eight-state-return) | compiler | an asymmetric separator and rescaled toggle prove M₈(2) undecidable | formalized through the primitive-recursive integer endpoint | graduated |
+| [`M33-C01`](#m33-c01-fused-power-word-queue) | compiler | guarded block queue to three integer 3×3 matrices; long-body test and sparse counts | formalized | active |
+| [`M33-O01`](#m33-o01-projective-unary-return-obstruction) | obstruction | three unary states cannot preserve three scalar tables of the parity chart | formalized | active |
 | [`MM-S107`](#mm-s107-four-mode-return-counterexamples) | construction | four-mode and free-monoid examples break three-mode extrapolations without supplying permanent counter poison | formalized | stock |
 | [`MM-O31`](#mm-o31-integral-pole-poison-incompatibility) | obstruction | an integral finite-pole unit-determinant reader cannot preserve the whole negative-valuation chamber | formalized | active |
 | [`MM-O32`](#mm-o32-mirrored-common-return-incompatibility) | obstruction | mirrored pole readers cannot share one nonzero empty return; zero empty return makes the cut mortal | formalized | active |
@@ -27303,3 +27305,20 @@ separate its full depth resets; depth and shell status alone are saturated.
 
 **Next:** decide whether the guarded pole-reset relation admits arbitrary finite concatenation,
 or find a height/congruence that contracts after quotienting its explicit period-fifty ray.
+
+### M33-C01: Fused power-word queue
+
+**Kind:** compiler. **Evidence:** formalized queue equivalence, long-body test and count
+spacing. **Disposition:** active. **Scope:** a deterministic partial block guard, not
+the universal Neary source. **Use:** turn M₃(3) into a source-universality obligation
+without another matrix compression. **Next:** test the short periodic large-pulse
+source in the [audit](audits/m33-power-word-queue-2026-12-08.md). Its rotation screen
+is a pen-and-paper argument, not a checked declaration.
+
+### M33-O01: Projective unary return obstruction
+
+**Kind:** obstruction. **Evidence:** formalized. **Disposition:** active. **Scope:**
+coefficient and full-return realizations of the published parity chart, not zero
+languages. **Use:** exclude three unary states even with sparse reordered waits and
+nonzero central scales. **Next:** change the source or preserve only zero existence;
+see the [27-probe certificate](audits/m33-power-word-queue-2026-12-08.md#why-not-just-shrink-the-published-parity-compiler).

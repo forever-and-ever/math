@@ -84,32 +84,45 @@ private theorem last_pos (b : ℕ) (rest : List TagLetter) (short : rest.length 
   rw [← last_eq _ _ short] at this
   exact_mod_cast this
 
+/-- The marked equality tests the entire block sequence of any supplied tape,
+not just tapes emitted by the parity compiler. -/
+theorem marked_eq_iff (b : ℕ) (word : List TagLetter) (g : List ℕ) (trailing : ℕ) :
+    value (base b) (g ++ [marker b + trailing]) =
+      scale b * letterValue b word + marker b * radix b ^ word.length ↔
+    ∃ h : List (Stroke TagLetter (b+1)), word = consumed h ∧ g = h.map (full b) ∧ trailing = 0 := by
+  constructor
+  · intro accept
+    obtain ⟨h, rest, split, short⟩ := partition b word
+    have eqn := canonical b h rest short
+    rw [← split] at eqn
+    have equal := accept.trans eqn.symm
+    have cap := marker_protected b
+    have small (n : ℕ) (hn : n ∈ h.map (full b) ++ [last b rest]) :
+        n < num b ^ (b+1) ∧ n < den b ^ (b+1) := by
+      have le : n ≤ marker b := by
+        rcases List.mem_append.mp hn with inside | terminal
+        · obtain ⟨s, _, rfl⟩ := List.mem_map.mp inside
+          exact (full_lt b s).le
+        · have : n = last b rest := by simpa using terminal
+          exact this ▸ (last_le b rest short).1
+      exact ⟨le.trans_lt cap.1, le.trans_lt cap.2⟩
+    have prime := ((coprime_base b).pow_left (b+1)).pow_right (b+1)
+    have positions := isolated (pow_pos (lt_of_lt_of_le (by decide) (num_large b)) _)
+      (pow_pos (den_pos b) _) prime small (by simpa [base, radix, div_pow] using equal)
+    have mp : 0 < marker b := Nat.mul_pos (by decide) (pow_pos (den_pos b) _)
+    obtain ⟨guesses, terminal⟩ := digits_unique (by omega : 0 < marker b + trailing)
+      (last_pos _ _ short) positions
+    have nil_rest := (last_le _ _ short).2 (by omega)
+    exact ⟨h, by simpa [nil_rest] using split, guesses, by simpa [nil_rest] using terminal⟩
+  · rintro ⟨h, rfl, rfl, rfl⟩
+    simpa using canonical b h [] (by simp)
+
 /-- Every scalar zero decodes, including the empty history and an arbitrary trailing run. -/
 theorem decode {b : ℕ} {initial body : List TagLetter} {g : List ℕ} {trailing : ℕ}
     (accept : Accepts b initial body g trailing) : Match (b+1) initial body := by
-  obtain ⟨h, rest, split, short⟩ := partition b (tape initial body g)
-  have eqn := canonical b h rest short
-  rw [← split] at eqn
-  have equal := accept.trans eqn.symm
-  have cap := marker_protected b
-  have small (n : ℕ) (hn : n ∈ h.map (full b) ++ [last b rest]) :
-      n < num b ^ (b+1) ∧ n < den b ^ (b+1) := by
-    have le : n ≤ marker b := by
-      rcases List.mem_append.mp hn with inside | terminal
-      · obtain ⟨s, _, rfl⟩ := List.mem_map.mp inside
-        exact (full_lt b s).le
-      · have : n = last b rest := by simpa using terminal
-        exact this ▸ (last_le b rest short).1
-    exact ⟨le.trans_lt cap.1, le.trans_lt cap.2⟩
-  have prime := ((coprime_base b).pow_left (b+1)).pow_right (b+1)
-  have positions := isolated (pow_pos (lt_of_lt_of_le (by decide) (num_large b)) _)
-    (pow_pos (den_pos b) _) prime small (by simpa [base, radix, div_pow] using equal)
-  have mp : 0 < marker b := Nat.mul_pos (by decide) (pow_pos (den_pos b) _)
-  obtain ⟨guesses, terminal⟩ := digits_unique (by omega : 0 < marker b + trailing)
-    (last_pos _ _ short) positions
-  have nil_rest := (last_le _ _ short).2 (by omega)
+  obtain ⟨h, split, guesses, _⟩ := (marked_eq_iff _ _ _ _).mp accept
   refine ⟨h, ?_⟩
-  simpa [tape, guesses, nil_rest, List.flatMap_map, Function.comp_def, head_full] using split.symm
+  simpa [tape, guesses, List.flatMap_map, Function.comp_def, head_full] using split.symm
 
 /-- Genuine strokes choose their canonical unary integers, never a zero ordinary digit. -/
 theorem encode {b : ℕ} {initial body : List TagLetter} (m : Match (b+1) initial body) :

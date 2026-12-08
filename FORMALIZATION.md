@@ -1,5 +1,15 @@
 # Formal Verification
 
+## Three-generator power-word queue, 2026-12-08
+
+`RationalBlock.PowerWord.queue_integer_mortal_iff` equates guarded queue termination to
+the standard three-generator 3×3 integer mortality predicate. `long_body_test` gives a
+single rational comparison for bodies longer than (β−1)²; `three_counts_separated` bounds
+the span of three representable counts. The independent `RationalBlock.no_three_state_scalar_probes`
+excludes a three-state unary realization of three finite coefficient tables from the previous
+chart. These are not an undecidability theorem for M₃(3). The [audit](audits/m33-power-word-queue-2026-12-08.md)
+gives the hypotheses.
+
 ## Rational block reductions, 2026-12-08
 
 `RationalBlock.isolated` proves exact digit recovery against unbounded nonnegative

@@ -226,6 +226,28 @@ private theorem sound_orbit {α : Type*} {n : ℕ} (m : α → Square (Fin n) �
     obtain ⟨g', t', next⟩ := closed a g t
     exact ⟨g', t', by rw [wordProduct_cons, ← Matrix.mulVec_mulVec, reached, next]⟩
 
+/-- Arbitrary binary control words enumerate exactly all lists of completed
+unary waits with an arbitrary pending wait. -/
+theorem binary_counter_iff {n : ℕ} (m : Bool → Square (Fin n) ℚ)
+    (v : List ℕ → ℕ → Fin n → ℚ) (test : (Fin n → ℚ) → Prop)
+    (tick : ∀ g t, m false *ᵥ v g t = v g (t+1))
+    (push : ∀ g t, m true *ᵥ v g t = v (g ++ [t]) 0) :
+    (∃ word, test (wordProduct m word *ᵥ v [] 0)) ↔ ∃ g t, test (v g t) := by
+  constructor
+  · rintro ⟨word, yes⟩
+    obtain ⟨g, t, reached⟩ := sound_orbit m v (fun a g t => by
+      cases a with
+      | false => exact ⟨_, _, tick g t⟩
+      | true => exact ⟨_, _, push g t⟩) word
+    exact ⟨g, t, reached ▸ yes⟩
+  · rintro ⟨g, t, yes⟩
+    have path (k : ℕ) : Orbit m (v [] 0) (v g k) := by
+      induction k with
+      | zero => exact orbit_counter m v false (fun _ => true) tick id push g
+      | succ t ih => simpa only [tick] using ih.step false
+    obtain ⟨word, reached⟩ := path t
+    exact ⟨word, reached.symm ▸ yes⟩
+
 theorem ternary_mortal_iff_match :
     let w := weights b initial body
     IsMortal (separatedGenerator (Matrix.vecMulVec w.start₃ w.read₃) w.ternary) ↔

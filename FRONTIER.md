@@ -8,6 +8,16 @@ Reusable lemmas, obstructions, certificates, and partial mechanisms from unsucce
 are indexed in [`SALVAGE.md`](SALVAGE.md). Its evidence labels are authoritative; this file
 records only their strategic consequences.
 
+## M₃(3): after the rational block release
+
+[M33-C01](SALVAGE.md#m33-c01-fused-power-word-queue) gives an exact three-integer-matrix
+compiler for a guarded queue, not a universal source. Width β and body length greater than
+(β−1)² leave only one all-zero-wait test. Below half the radix numerator at most two pulse
+counts are admissible. The [audit](audits/m33-power-word-queue-2026-12-08.md) isolates the
+remaining short periodic large-pulse route. [M33-O01](SALVAGE.md#m33-o01-projective-unary-return-obstruction)
+excludes coefficient-exact unary compression of the parity chart, even at sparse waits;
+it does not exclude a different zero test. **M₃(3) remains open.**
+
 ## Mortality frontier, 2026-12-08
 
 The established minimal undecidable integer cells are **M₃(4), M₄(3), M₆(2)**.
