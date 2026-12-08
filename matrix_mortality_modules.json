@@ -80,7 +80,7 @@
       "status": "established",
       "title": "Rank-one separator",
       "summary": "A rank-one generator built from the boundary row and column turns a vanishing coefficient into a zero product; the converse covers every product.",
-      "href": "/math/matrix_mortality/m3_5/#separator-construction",
+      "href": "/math/matrix_mortality/interface_compression/#rank-one",
       "requires": [
         "mm/matrix-mortality"
       ],

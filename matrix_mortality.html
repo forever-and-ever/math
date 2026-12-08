@@ -74,16 +74,12 @@
 
         <section>
           <h2 id="method">How the proofs work<a class="fragment-link" href="#method" aria-label="Link to this section">#</a></h2>
-          <p>Every undecidability proof in this series is a computable map from programs to matrix families that are mortal exactly when the program halts. The constructions use two ways to translate a tag history into a scalar zero.</p>
-          <ol>
-            <li><b>Halting as a word equation.</b> A <a class="glossary-term" href="/math/matrix_mortality/glossary/#tag-system" title="A queue machine that reads its first letter, appends that letter's word, and deletes a fixed number of leading letters.">tag system</a> repeatedly reads the first letter of a queue, appends a word, and deletes a fixed number of letters. Everything deleted, followed by the current queue, always equals the initial queue followed by everything appended. Four word pairs turn this identity into a correspondence problem: a solution is a halting run (<a href="/math/matrix_mortality/m3_5/#four-tiles">M<sub>3</sub>(5)</a>).</li>
-            <li><b>A word equation as one coefficient.</b> <a class="glossary-term" href="/math/matrix_mortality/glossary/#word-pair-representation" title="Matrices that multiply like pairs of words and detect equality in one entry.">Word-pair matrices</a> multiply like pairs of words, and one entry of a product is the difference of the two words’ numerical codes, so it vanishes exactly when the words agree. The four pairs can share coordinates: the <a href="/math/matrix_mortality/paired_scalar_series/#result">paired scalar series</a> uses three matrices in dimension four, and a binary code uses two in dimension six.</li>
-            <li><b>One coefficient as a zero product.</b> For a row <var>r</var> and column <var>c</var>, the <a class="glossary-term" href="/math/matrix_mortality/glossary/#outer-product-separator" title="A rank-one matrix that turns one scalar zero into a matrix zero.">rank-one separator</a> <var>S</var> = <var>c</var><var>r</var> satisfies <var>S</var><var>X</var><var>S</var> = (<var>r</var><var>X</var><var>c</var>)<var>S</var>, so a vanishing coefficient becomes a zero product. More generally, a low-rank generator forces every product through a small space, and <a href="/math/matrix_mortality/interface_compression/#result">interface compression</a> reduces mortality to products there.</li>
-            <li><b>Fewer generators, lower dimension.</b> <a href="/math/matrix_mortality/m3_5/#generator-packing">Generator packing</a> spells many generators with few letters and pays in dimension. A transition <var>A</var> and a cut <var>UO</var> present a whole sequence of matrices <var>O</var><var>A</var><sup><var>n</var></sup><var>U</var>, and its least dimension is a Hankel rank; <a href="/math/matrix_mortality/m8_2/#result">M<sub>8</sub>(2)</a> chooses the separator to lower that rank.</li>
-            <li><b>Integer matrices and computability.</b> Multiplying each generator by a nonzero integer clears denominators without creating or destroying zero products. The whole map must be computable; here it is primitive recursive, and Lean checks it.</li>
-          </ol>
-          <p>The <a href="/math/matrix_mortality/rational_blocks/">rational block construction</a> skips the four word pairs. Each unary run guesses an entire block of deleted letters; the equality of two rational numbers certifies the guess, its head and the end of the tape. Reserving the zero-length run for the separator gives two matrices in dimension six.</p>
-          <p>Each stage carries three obligations. Every halting run must produce a zero. No other product may vanish, including products of malformed words, of words that begin or end in the middle of an encoding, and of words that use a separator in the wrong place. The translation must be computable and end in integer matrices. Most of every proof is spent on the second obligation.</p>
+          <p>All the undecidability proofs start with a tag machine that halts exactly when a supplied program halts. They differ in how a matrix product certifies a halting computation.</p>
+          <ul>
+            <li><b>Guess each deleted block.</b> In the <a href="/math/matrix_mortality/rational_blocks/#stroke-digit">rational block construction</a>, a run of one generator guesses an integer digit. Equality to the encoded tape forces every guess to be exact, its parity gives the head letter, and a terminal marker fixes the tape length. <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">Two commit generators</a> record the head in three coordinates; <a href="/math/matrix_mortality/rational_blocks/#parity">two output channels</a> let one commit do the job in four. <a href="/math/matrix_mortality/rational_blocks/#six-states">Reserving the zero-length run</a> for the separator gives a pair of six-dimensional matrices.</li>
+            <li><b>Match two words.</b> <a href="/math/matrix_mortality/m3_5/#four-tiles">Four correspondence tiles</a> instead equate what the tag machine deletes with what it produces. <a href="/math/matrix_mortality/paired_scalar_series/#result">Paired controls</a> evaluate that equality with a common fixed column, and <a href="/math/matrix_mortality/binary_compilers/#scalar-six">binary controls</a> can preserve that column. <a href="/math/matrix_mortality/m8_2/#result">Return realizations</a> show the dimension cost of preserving the zeros of this particular series.</li>
+          </ul>
+          <p>Both routes use the <a href="/math/matrix_mortality/interface_compression/#rank-one">rank-one separator</a> to turn a zero coefficient into a zero matrix product. The converse must cover every product, not just intended encodings. Clearing a denominator in each generator preserves all zero products; the Lean reductions construct the integer matrices primitive recursively.</p>
         </section>
 
         <section>
@@ -142,19 +138,16 @@
 
         <section>
           <h2 id="reading">Reading paths<a class="fragment-link" href="#reading" aria-label="Link to this section">#</a></h2>
-          <p>Each article states what it uses under Known Stuff and links there, so any theorem can be read from its own page. Read in this order, each article supplies what the next assumes:</p>
+          <p>For an unrestricted mortality cell marked undecidable, use the bound with no larger dimension or generator count and apply <a href="/math/matrix_mortality/glossary/#parameter-monotonicity">parameter monotonicity</a>. The stars above credit the first proof in this series; the routes below distinguish the shortest proof of the bound from the additional structure in an earlier construction.</p>
           <div class="table-scroll">
           <table class="tile-table">
-            <thead>
-              <tr><th>Result</th><th>Articles in order</th></tr>
-            </thead>
+            <thead><tr><th>Question</th><th>Proof</th></tr></thead>
             <tbody>
-              <tr><td>M<sub>3</sub>(5), M<sub>6</sub>(3), GPCP(4)</td><td><a href="/math/matrix_mortality/m3_5/">M<sub>3</sub>(5)</a></td></tr>
-              <tr><td>M<sub>4</sub>(4), Z<sub>4</sub>(3)</td><td><a href="/math/matrix_mortality/m3_5/">M<sub>3</sub>(5)</a>, <a href="/math/matrix_mortality/paired_scalar_series/">paired scalar series</a>, <a href="/math/matrix_mortality/m4_4/">M<sub>4</sub>(4)</a></td></tr>
-              <tr><td>Z<sub>6</sub>(2), R<sub>7</sub>(2), M<sub>10</sub>(2)</td><td><a href="/math/matrix_mortality/m3_5/">M<sub>3</sub>(5)</a>, <a href="/math/matrix_mortality/paired_scalar_series/">paired scalar series</a>, <a href="/math/matrix_mortality/binary_compilers/">binary compilers</a></td></tr>
-              <tr><td>M<sub>8</sub>(2), M<sub>9</sub>(2)</td><td><a href="/math/matrix_mortality/m3_5/">M<sub>3</sub>(5)</a>, <a href="/math/matrix_mortality/paired_scalar_series/">paired scalar series</a>, <a href="/math/matrix_mortality/m4_4/">M<sub>4</sub>(4)</a>, <a href="/math/matrix_mortality/interface_compression/">interface compression</a>, <a href="/math/matrix_mortality/m8_2/">M<sub>8</sub>(2)</a></td></tr>
-              <tr><td>M<sub>3</sub>(4), M<sub>4</sub>(3), M<sub>6</sub>(2)</td><td><a href="/math/matrix_mortality/rational_blocks/">Mortality by rational block digits</a></td></tr>
-              <tr><td>Families in M<sub>3</sub>(2)</td><td><a href="/math/matrix_mortality/interface_compression/">interface compression</a>, <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a></td></tr>
+              <tr><td>Unrestricted integer mortality</td><td><a href="/math/matrix_mortality/rational_blocks/#three-coordinates">Four generators in dimension three</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">three in dimension four</a>, or <a href="/math/matrix_mortality/rational_blocks/#six-states">two in dimension six</a>; then pad.</td></tr>
+              <tr><td>Four-pair correspondence with a fixed boundary</td><td><a href="/math/matrix_mortality/m3_5/#four-tiles">Tile synchronization</a> and its <a href="/math/matrix_mortality/m3_5/#assembly">triangular integer representation</a>.</td></tr>
+              <tr><td>Scalar reachability with a common first column</td><td>The <a href="/math/matrix_mortality/paired_scalar_series/#result">paired scalar series</a> gives <a href="/math/matrix_mortality/m4_4/#result">three controls in dimension four</a>; the <a href="/math/matrix_mortality/binary_compilers/#scalar-six">binary compiler</a> gives two in dimension six.</td></tr>
+              <tr><td>How to realize a prescribed series with two matrices</td><td><a href="/math/matrix_mortality/interface_compression/#single-cut">Return compression</a>, then the <a href="/math/matrix_mortality/m8_2/#tilted-separator">exact</a> and <a href="/math/matrix_mortality/m8_2/#asymmetric-separator">existence-preserving</a> separator designs. For a prefix-code construction instead, see the <a href="/math/matrix_mortality/binary_compilers/#mortality-ten">ten-dimensional compiler</a>.</td></tr>
+              <tr><td>Arithmetic inside the open three-dimensional binary cell</td><td>The <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a> uses one invertible generator and one rank-two generator. The <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz compiler</a> uses two rank-two generators.</td></tr>
             </tbody>
           </table>
           </div>
@@ -162,7 +155,7 @@
 
         <section>
           <h2 id="open-cells">The smallest open cell<a class="fragment-link" href="#open-cells" aria-label="Link to this section">#</a></h2>
-          <p>M<sub>3</sub>(2) is the smallest unresolved two-generator cell. Pairs with a zero generator, with two invertible generators, or with a rank-one generator are decidable, which leaves one invertible and one rank-two generator, or two rank-two generators. For each of these a page here exhibits a family whose mortality is exactly an arithmetic orbit question: a deterministic p-adic orbit reaching 1 in the <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a>, and shortcut-Collatz reachability of a given integer in <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. A decision procedure for M<sub>3</sub>(2) would decide these questions; an undecidability proof would have to compile a universal computation into orbits of this kind. Neither is known.</p>
+          <p>M<sub>3</sub>(2) is the smallest unresolved two-generator cell. Pairs with a zero generator, with two invertible generators, or with a rank-one generator are decidable, which leaves one invertible and one rank-two generator, or two rank-two generators. For each of these a page here exhibits a family whose mortality is exactly an arithmetic orbit question: a deterministic p-adic orbit reaching 1 in the <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a>, and shortcut-Collatz reachability of a given integer in <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. A decision procedure for M<sub>3</sub>(2) would decide both orbit questions. Neither construction covers all pairs in its rank class or proves undecidability.</p>
         </section>
 
         <section>
@@ -201,7 +194,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/m3_5/#separator-construction">Rank-one separator</a>, <a href="/math/matrix_mortality/interface_compression/#result">Interface compression</a>, <a href="/math/matrix_mortality/m3_5/#generator-packing">Generator packing</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
+                    <dd><a href="/math/matrix_mortality/interface_compression/#rank-one">Rank-one separator</a>, <a href="/math/matrix_mortality/interface_compression/#result">Interface compression</a>, <a href="/math/matrix_mortality/m3_5/#generator-packing">Generator packing</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
                   </div>
                 </dl>
               </li>
@@ -375,7 +368,7 @@
                   <span class="module-kind-symbol" aria-hidden="true">≤</span>Reduction
                 </p>
                 <p class="module-node-head">
-                  <a href="/math/matrix_mortality/m3_5/#separator-construction"><b>Rank-one separator</b></a>
+                  <a href="/math/matrix_mortality/interface_compression/#rank-one"><b>Rank-one separator</b></a>
                 </p>
                 <p class="module-summary">A rank-one generator built from the boundary row and column turns a vanishing coefficient into a zero product; the converse covers every product.</p>
                 <dl class="module-relations">
@@ -663,7 +656,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>
-                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/m3_5/#separator-construction">Rank-one separator</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
+                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/interface_compression/#rank-one">Rank-one separator</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
                   </div>
                   <div>
                     <dt>Strengthens</dt>
@@ -686,7 +679,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>
-                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/m3_5/#separator-construction">Rank-one separator</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
+                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/interface_compression/#rank-one">Rank-one separator</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
                   </div>
                   <div>
                     <dt>Strengthens</dt>
@@ -709,7 +702,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>
-                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/interface_compression/#single-cut">Singular-return compression</a>, <a href="/math/matrix_mortality/m3_5/#separator-construction">Rank-one separator</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
+                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/interface_compression/#single-cut">Singular-return compression</a>, <a href="/math/matrix_mortality/interface_compression/#rank-one">Rank-one separator</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
                   </div>
                   <div>
                     <dt>Strengthens</dt>
@@ -728,7 +721,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>
-                    <dd><a href="/math/matrix_mortality/m3_5/#four-tiles">Fixed-boundary correspondence</a>, <a href="/math/matrix_mortality/m3_5/#separator-construction">Rank-one separator</a>, <a href="/math/matrix_mortality/m3_5/#word-pair-representation">Word-pair matrices</a></dd>
+                    <dd><a href="/math/matrix_mortality/m3_5/#four-tiles">Fixed-boundary correspondence</a>, <a href="/math/matrix_mortality/interface_compression/#rank-one">Rank-one separator</a>, <a href="/math/matrix_mortality/m3_5/#word-pair-representation">Word-pair matrices</a></dd>
                   </div>
                   <div>
                     <dt>Used by</dt>
@@ -747,7 +740,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>
-                    <dd><a href="/math/matrix_mortality/paired_scalar_series/#result">Paired scalar series</a>, <a href="/math/matrix_mortality/m3_5/#separator-construction">Rank-one separator</a></dd>
+                    <dd><a href="/math/matrix_mortality/paired_scalar_series/#result">Paired scalar series</a>, <a href="/math/matrix_mortality/interface_compression/#rank-one">Rank-one separator</a></dd>
                   </div>
                 </dl>
               </li>
