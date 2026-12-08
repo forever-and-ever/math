@@ -5,6 +5,7 @@ parallel scheduling, and the content-addressed artifact cache. Named gates also 
 source-policy scans, environment lint, and transitive-axioms verification.
 
 ```sh
+scripts/check.sh rationalBlock # M₃(4), M₄(3), M₆(2): unary block certificates
 scripts/check.sh m82          # Only the M₈(2) proof closure and its verification
 scripts/check.sh m35 m44      # Multiple targets share dependency jobs
 scripts/check.sh publication  # Published proofs, HTML, and reproducible paper

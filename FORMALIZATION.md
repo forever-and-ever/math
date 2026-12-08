@@ -1,5 +1,20 @@
 # Formal Verification
 
+## Rational block reductions, 2026-12-08
+
+`RationalBlock.isolated` proves exact digit recovery against unbounded nonnegative
+competitors at a reduced rational radix. `RationalBlock.decode` and `encode` make
+the complete guessed stream equivalent to a shifted tag history. No finite search
+horizon is used. `ternary_mortal_iff_match`, `binary_mortal_iff_match`, and
+`physical_mortal_iff_match` cover all words of the three rational families.
+
+The primitive-recursive reductions `UniversalNeary.mortality34Reduction`,
+`mortality43Reduction`, and `mortality62Reduction` have the standard integer targets.
+Their `*_not_computable` theorems use the repository's verified universal source.
+The [audit](audits/rational-block-mortality-2026-12-08.md) gives the formulas,
+the exact six-state correction and an integer zero-word example. Run
+`scripts/check.sh rationalBlock` for the scoped proof and transitive-axiom gate.
+
 ## M₈(2) undecidability, 2026-09-05
 
 `Undecidability.UniversalNeary.mortality82Reduction` is a primitive-recursive reduction

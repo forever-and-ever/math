@@ -134,6 +134,9 @@ def action (pkg : Package) (label : String) (inputs : Array FilePath)
 
 end Gate
 
+target rationalBlock pkg : FilePath :=
+  Gate.proof pkg "rationalBlock" #[`Verification.RationalBlock]
+
 target m82 pkg : FilePath :=
   Gate.proof pkg "m82" #[`Verification.M82]
 

@@ -61,6 +61,11 @@
     },
     {
       "kind": "result",
+      "source": "rational_blocks.html",
+      "route": "matrix_mortality/rational_blocks"
+    },
+    {
+      "kind": "result",
       "source": "m3_2_return_guard.html",
       "route": "matrix_mortality/m3_2_return_guard"
     }

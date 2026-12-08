@@ -13,6 +13,7 @@ import Verification.M35
 import Verification.M44
 import Verification.M92
 import Verification.M82
+import Verification.RationalBlock
 
 /-!
 # Published mathematics

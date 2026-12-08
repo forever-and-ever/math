@@ -1,6 +1,13 @@
 # Fixed-Boundary Correspondence and Matrix Compression
 
-This repository proves that binary-target `GPCP(4)` is undecidable and derives undecidability
+The [rational block construction](rational_blocks.html) proves integer matrix mortality
+undecidable for **four 3 × 3 matrices, three 4 × 4 matrices, and two 6 × 6 matrices**.
+A unary run guesses an entire deletion block of a universal tag machine. Equality to a
+bounded digit expansion at a coprime rational radix certifies every guess, even without
+a bound on the competing digits. The three primitive-recursive reductions and their
+unrestricted converses are checked in Lean.
+
+Earlier constructions prove that binary-target `GPCP(4)` is undecidable and derive undecidability
 of mortality for at most five `3 × 3` integer matrices. Four matrix generators may be
 nonsingular and upper triangular; the fifth may be nonzero of rank one over `ℚ`.
 
@@ -40,6 +47,7 @@ tag source and matrix compilers, is machine-checked in Lean 4.
 - [M₄(4)](m4_4.html): `Z₄(3)` and `M₄(4)`
 - [Interface compression](interface_compression.html): cuts, bridges, and returns
 - [Binary compilers](binary_compilers.html): `Z₆(2)` and `M₁₀(2)`
+- [Matrix mortality by rational block digits](rational_blocks.html): `M₃(4)`, `M₄(3)`, and `M₆(2)`
 - [M₈(2)](m8_2.html): `M₉(2)` and `M₈(2)`
 - [A valuation guard in M₃(2)](m3_2_return_guard.html)
 - [Shortcut-Collatz incidence](shortcut_collatz_incidence.html)
@@ -66,7 +74,7 @@ The repository pins Lean and mathlib to `v4.33.1`. Run:
 ./scripts/check.sh
 ```
 
-Use `./scripts/check.sh m82` for only the M₈(2) proof closure, or
+Use `./scripts/check.sh rationalBlock` for the rational block reductions, or
 `./scripts/check.sh publication` for the release gate. Compiled artifacts and successful
 verification receipts are cached across worktrees. See [Verification Targets](BUILDING.md)
 for target names, cache placement, invalidation, and independent reproduction.

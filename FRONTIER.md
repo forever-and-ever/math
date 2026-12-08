@@ -8,6 +8,27 @@ Reusable lemmas, obstructions, certificates, and partial mechanisms from unsucce
 are indexed in [`SALVAGE.md`](SALVAGE.md). Its evidence labels are authoritative; this file
 records only their strategic consequences.
 
+## Mortality frontier, 2026-12-08
+
+The established minimal undecidable integer cells are **M₃(4), M₄(3), M₆(2)**.
+The [rational block proof](audits/rational-block-mortality-2026-12-08.md) closes these
+three directly and M₅(3), M₇(2) by dimension padding. Every raw control word is covered.
+The source is still the verified universal restricted binary tag system. The new route
+does not decide GPCP(3), prove the setter converse, or validate a parabolic source:
+none of those is needed for the corresponding mortality endpoint.
+
+The nearest unresolved cells immediately below the new bounds are M₃(3), M₅(2),
+and the dimension-two wall. M₃(2) and M₄(2) are also unresolved. For M₅(2), lowering
+the exact six-state chart by only deleting a transient does not work: at wait zero
+the rank-three invertible data map must be changed to a rank-one separator, so their
+difference has rank at least two. This is a constraint on that chart, not a dimension
+lower bound for mortality. For M₃(3), the four-coordinate binary scalar emitter
+uses both output channels to select productions of different lengths. A different
+binary scalar test or direct mortality mechanism is required.
+
+The dated campaigns below record their historical frontiers; their open-cell claims
+for the five cells above are superseded.
+
 ## Reconciled mortality priorities, 2026-09-04
 
 **5 September override:** [`MM-C10`](SALVAGE.md#mm-c10-asymmetric-eight-state-return) supplies

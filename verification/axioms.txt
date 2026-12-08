@@ -7900,3 +7900,28 @@
 'MatrixMortality.Undecidability.UniversalNeary.mortality8PlusReduction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MatrixMortality.RationalBlock.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.match_iff_halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.ternary_mortal_iff_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.binary_mortal_iff_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.RationalBlock.physical_mortal_iff_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality34Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality34_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality43Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality43_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality62Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality62_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -363,7 +363,7 @@
       "assurance": "formalized",
       "status": "established",
       "title": "M₃(5) is undecidable",
-      "summary": "Four tile matrices and one rank-one separator. On the current frontier.",
+      "summary": "Four tile matrices and one rank-one separator.",
       "href": "/math/matrix_mortality/m3_5/#result",
       "requires": [
         "mm/fixed-boundary-correspondence",
@@ -380,7 +380,7 @@
       "assurance": "formalized",
       "status": "established",
       "title": "M₄(4) is undecidable",
-      "summary": "The paired series and one rank-one separator, with a converse for singular controls. On the current frontier.",
+      "summary": "The paired series and one rank-one separator, with a converse for singular controls.",
       "href": "/math/matrix_mortality/m4_4/#result",
       "requires": [
         "mm/paired-scalar-series",
@@ -396,7 +396,7 @@
       "assurance": "formalized",
       "status": "established",
       "title": "Z₆(2) is undecidable",
-      "summary": "The six-dimensional scalar compiler, with common first column e₁. On the current scalar frontier.",
+      "summary": "The six-dimensional scalar compiler, with common first column e₁.",
       "href": "/math/matrix_mortality/binary_compilers/#result",
       "requires": [
         "mm/shared-partial-binary-compiler"
@@ -411,7 +411,7 @@
       "assurance": "audited",
       "status": "established",
       "title": "R₇(2) is undecidable",
-      "summary": "The scalar-to-corner reduction applied to Z₆(2). On the current corner frontier.",
+      "summary": "The scalar-to-corner reduction applied to Z₆(2).",
       "href": "/math/matrix_mortality/binary_compilers/#consequences",
       "requires": [
         "mm/z6-2"
@@ -472,7 +472,7 @@
       "assurance": "formalized",
       "status": "established",
       "title": "M₆(3) is undecidable",
-      "summary": "Generator packing applied to M₃(5). On the current frontier.",
+      "summary": "Generator packing applied to M₃(5).",
       "href": "/math/matrix_mortality/m3_5/#result",
       "requires": [
         "mm/m3-5",
@@ -551,7 +551,7 @@
       "assurance": "formalized",
       "status": "established",
       "title": "M₈(2) is undecidable",
-      "summary": "The asymmetric separator and an eight-dimensional return realization. On the current frontier; M₇(2) is open.",
+      "summary": "The asymmetric separator and an eight-dimensional return realization. Implied also by the six-dimensional binary construction.",
       "href": "/math/matrix_mortality/m8_2/#result",
       "requires": [
         "mm/paired-scalar-series",
@@ -565,6 +565,109 @@
         {
           "kind": "strengthens",
           "target": "mm/m9-2"
+        }
+      ]
+    },
+    {
+      "id": "mm/protected-rational-digits",
+      "kind": "lemma",
+      "prominence": "load-bearing",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Protected rational digits",
+      "summary": "Digits below both the coprime numerator and denominator are unique even against unbounded nonnegative alternative digits.",
+      "href": "/math/matrix_mortality/rational_blocks/#isolated-digits",
+      "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/rational-stroke-certificates",
+      "kind": "reduction",
+      "prominence": "load-bearing",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Unary stroke certificates",
+      "summary": "A complete tag-deletion block is one integer digit. Its parity selects the next production; its terminal maximum fixes the tape length.",
+      "href": "/math/matrix_mortality/rational_blocks/#stroke-digit",
+      "requires": [
+        "mm/protected-rational-digits"
+      ],
+      "relations": []
+    },
+    {
+      "id": "mm/m3-4",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₃(4) is undecidable",
+      "summary": "Three triangular data controls and one rank-one separator.",
+      "href": "/math/matrix_mortality/rational_blocks/#three-coordinates",
+      "requires": [
+        "mm/rational-stroke-certificates",
+        "mm/rank-one-separator",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m3-5"
+        },
+        {
+          "kind": "strengthens",
+          "target": "mm/m4-4"
+        }
+      ]
+    },
+    {
+      "id": "mm/m4-3",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₄(3) is undecidable",
+      "summary": "A unary step exchanges two output channels; one commit reads the head parity. A third generator tests a scalar zero.",
+      "href": "/math/matrix_mortality/rational_blocks/#parity",
+      "requires": [
+        "mm/rational-stroke-certificates",
+        "mm/rank-one-separator",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m4-4"
+        },
+        {
+          "kind": "strengthens",
+          "target": "mm/m6-3"
+        }
+      ]
+    },
+    {
+      "id": "mm/m6-2",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₆(2) is undecidable",
+      "summary": "Positive waits are unary data digits. Two transient coordinates change only the zeroth wait into the terminal separator.",
+      "href": "/math/matrix_mortality/rational_blocks/#six-states",
+      "requires": [
+        "mm/rational-stroke-certificates",
+        "mm/singular-return-compression",
+        "mm/rank-one-separator",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m8-2"
         }
       ]
     }
@@ -596,7 +699,9 @@
         "mm/word-pair-representation",
         "mm/paired-role-compression",
         "mm/paired-scalar-series",
-        "mm/shared-partial-binary-compiler"
+        "mm/shared-partial-binary-compiler",
+        "mm/protected-rational-digits",
+        "mm/rational-stroke-certificates"
       ]
     },
     {
@@ -630,8 +735,11 @@
     {
       "id": "theorems",
       "title": "Undecidability Theorems",
-      "summary": "Each card states whether the cell is on the current frontier or implied by a sharper theorem.",
+      "summary": "The rational block bounds and the earlier constructions they strengthen.",
       "nodes": [
+        "mm/m3-4",
+        "mm/m4-3",
+        "mm/m6-2",
         "mm/m3-5",
         "mm/m4-4",
         "mm/m8-2",
