@@ -94,9 +94,21 @@ phase as a word of δ-letter symbols. Its factors of length β/δ ≥ 2 include 
 two words, so its two-letter factors also number at most two. The directed graph of
 adjacent symbols is strongly connected (the word is cyclic) and has at most two edges;
 it is a loop or a two-cycle. **The cyclic body has period dividing 2δ.** Thus for
-nonperiodic bodies failing this test, successful runs can use only the at-most-two
-small blocks. This is a necessary condition for using a large pulse, not universality
-or a decision of the remaining periodic cases.
+bodies failing this period test, successful runs can use only the at-most-two small
+blocks. This gives a decision procedure for that subfamily: enumerate those blocks
+and form one tile per block X, with upper word X and lower word VⁿU. With fixed
+initial boundary I, the resulting equation is exactly the small-block restriction of
+the power-word equation. Every actual successful run gives such a solution; any
+solution implies success by the unrestricted converse. This is an instance of the
+[decidable two-letter GPCP](../references/halava-holub-2011-binary-gpcp-reduction-tree.md);
+no complexity bound or decision of the remaining periodic cases follows.
+
+There is a second filter on a surviving phase. After a last large count, a run of 2β
+consecutive zero strokes would append 2β consecutive b₀'s. At most one of these remains
+in the terminal queue, so at least one later complete, aligned block is all b₀. Its digit
+is maximal and it must be admissible in this execution. Its count would be at least the
+last large count, a contradiction. In particular, a whole large burst cannot be erased
+as a sufficiently long homogeneous stretch of zero blocks.
 
 ## Why not just shrink the published parity compiler?
 
