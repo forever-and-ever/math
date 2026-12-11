@@ -6,6 +6,17 @@
 `Planar.Small.planar_121` excludes a computable decider on the varying rank-one integer matrix.
 Replay with `scripts/check.sh planar`, including the transitive axioms and environment linters.
 
+## Planar mortality with few generators: a point-orbit equivalence
+
+[Program.mortal_iff_iterate](MatrixMortality/CoprimeBranches.lean) handles any positive
+modulus *d*. On input *dt+i* (0 ≤ i < d), the map sends it to *aᵢt+bᵢ*; each nonzero
+integer *aᵢ* must be coprime to *d*. An integer *n* reaches the specified integer *h*
+in finitely many iterations exactly when the associated integer 2 × 2 family is mortal.
+The alphabet is `Option (Fin d)`: *d* fixed controls and one rank-one matrix of image
+(*h*,1) and kernel (*n*,1). At modulus four this uses **five matrices**. This is a
+pointwise equivalence, not undecidability for five generators. Astra, elicited by
+@eternalism_4eva.
+
 ## Rational block reductions, 2026-12-08
 
 `RationalBlock.isolated` proves exact digit recovery against unbounded nonnegative

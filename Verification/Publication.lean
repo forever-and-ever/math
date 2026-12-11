@@ -1,3 +1,4 @@
+import MatrixMortality.CoprimeBranches
 import MatrixMortality.InterfaceCompression
 import MatrixMortality.PairedRank
 import MatrixMortality.ProjectiveCollatz

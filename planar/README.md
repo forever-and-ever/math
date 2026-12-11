@@ -10,6 +10,18 @@ established planar undecidability with 5,799 matrices. The
 removes their short-input exceptions. Two further changes reduce the count: store
 the program address in the counter, then store the program’s lookup tables in matrix entries.
 
+## A different question: what can five matrices express?
+
+Let an integer map have four rules, one for each remainder *i* modulo four:
+*4t+i* goes to *aᵢt+bᵢ*, with *aᵢ* odd and nonzero. Fix a destination *h*. A word
+in the four inverse maps starting at *h* reaches integer *n* exactly when the
+forward trajectory from *n* hits *h*. An invalid inverse introduces an odd denominator
+prime; later additions of integers, multiplications by four and divisions by nonzero
+odd integers cannot remove it. One rank-one separator turns this point query into
+mortality of five integer matrices. The [Lean theorem](../MatrixMortality/CoprimeBranches.lean)
+holds for every positive modulus with multipliers coprime to it. It does **not**
+establish undecidability at five: that would require a matching undecidable point-orbit problem.
+
 ## Eleven matrices read a table of any finite length
 
 Imagine two cyclic strings moving past the same reader. The first is the data:

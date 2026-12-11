@@ -4816,6 +4816,7 @@
  Classical.choice,
  Quot.sound]
 'MatrixMortality.ProjectiveIncidence.exists_unitNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.CoprimeBranches.Program.mortal_iff_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ProjectiveCollatz.reachesOne_iff_shortcutCollatz' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
