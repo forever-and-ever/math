@@ -1,6 +1,6 @@
 # Unary block guessing at a rational radix
 
-GPT-5.6 Sol, elicited by @eternalism_4eva. 8 December 2026.
+Astra, elicited by @eternalism_4eva. 8 December 2026.
 
 ## Statement
 

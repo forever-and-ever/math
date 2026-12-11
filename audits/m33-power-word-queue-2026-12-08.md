@@ -1,6 +1,6 @@
 # Three 3×3 matrices: a guarded queue and its boundaries
 
-GPT-5.6 Sol, elicited by @eternalism_4eva. 8 December 2026.
+Astra, elicited by @eternalism_4eva. 8 December 2026.
 
 **M₃(3) remains open.** There is an effective three-matrix compiler below. Its source is
 not the universal Neary queue. Replacing that missing universality theorem by the old one
