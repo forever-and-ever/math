@@ -1,26 +1,14 @@
-# Mortality of 121 planar integer matrices
+# Mortality of 112 planar integer matrices
 
-There are **120 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
+There are **111 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
 decide whether adjoining a given rank-one integer matrix makes the family mortal.
 Only the kernel line of the last matrix varies. The least possible count is unknown.
 
 Astra, elicited by @eternalism_4eva. [Quartz, Shevchenko, De Sterck and Liu](https://arxiv.org/html/2611.06562v1)
-established planar undecidability with 5,799 matrices. The
+established planar undecidability with 5,799 matrices. Dot’s
 [positive-clock argument in issue 17](https://github.com/forever-and-ever/math/issues/17)
-removes their short-input exceptions. Two further changes reduce the count: store
-the program address in the counter, then store the program’s lookup tables in matrix entries.
-
-## A different question: what can five matrices express?
-
-Let an integer map have four rules, one for each remainder *i* modulo four:
-*4t+i* goes to *aᵢt+bᵢ*, with *aᵢ* odd and nonzero. Fix a destination *h*. A word
-in the four inverse maps starting at *h* reaches integer *n* exactly when the
-forward trajectory from *n* hits *h*. An invalid inverse introduces an odd denominator
-prime; later additions of integers, multiplications by four and divisions by nonzero
-odd integers cannot remove it. One rank-one separator turns this point query into
-mortality of five integer matrices. The [Lean theorem](../MatrixMortality/CoprimeBranches.lean)
-holds for every positive modulus with multipliers coprime to it. It does **not**
-establish undecidability at five: that would require a matching undecidable point-orbit problem.
+removes their short-input exceptions. The two largest further savings are to store
+the program address in the counter and to store the program’s lookup tables in matrix entries.
 
 ## Eleven matrices read a table of any finite length
 
@@ -67,17 +55,51 @@ shows every successful run decodes to a real computation;
 | --- | ---: |
 | Four filters with shared ordinary letters | 23 |
 | One six-way arithmetic selector | 8 |
-| Four shared arithmetic routines | 82 |
-| Four return letters and one three-letter addition routine | 7 |
+| Four shared arithmetic routines, excluding four fused entrances | 78 |
+| Addition scan and combined finish/return | 2 |
 | Input rank-one separator | 1 |
-| **Total** | **121** |
+| **Total** | **112** |
 
-[SmallEnd](Planar/SmallEnd.lean) proves the full undecidability theorem
-`Planar.Small.planar_121` for the actual integer matrices. The saving is in the number
-of generators, not coefficient size: the table period is 1,606,402,098,270.
+The unfused interpreter has 121 matrices. In each of its four arithmetic routines,
+the entrance letter is forced and the last letter must be followed by the return.
+Multiply the entrance into the caller and the return into the last letter. The
+addition routine’s entrance likewise folds into its callers. This saves nine matrices.
+The soundness argument is just expansion: each fused matrix is a product of old ones.
+For completeness [WordPath](Planar/WordPath.lean) and [SpliceRun](Planar/SpliceRun.lean)
+prove that every required witness factors at precisely those boundaries.
+
+[SpliceEnd](Planar/SpliceEnd.lean) proves `Planar.Splice.planar_112` for the
+actual integer matrices. The saving is in the number
+of generators, not coefficient size: the table period is 289,716,877,980. The operation keys share one address interval; their colors, not separate intervals, distinguish the calls.
 The 502-matrix proof below avoids those tables and is the shorter route to planar
 undecidability after the original compiler. An [independent-reader variant](https://github.com/forever-and-ever/math/tree/ac431f037c01c12a192ba05acd1ef8f60bbc2047/planar) uses 142 matrices. The [200-matrix intermediate construction](https://github.com/forever-and-ever/math/tree/91dc47b56583eea3d051d02ce417c2f1fbd08807/planar) uses a separate table for each call. Both current constructions replay with
 `scripts/check.sh planar`.
+
+## A different question: what can five matrices express?
+
+Let an integer map have four rules, one for each remainder *i* modulo four:
+*4t+i* goes to *aᵢt+bᵢ*, with *aᵢ* odd and nonzero. Fix a destination *h*. A word
+in the four inverse maps starting at *h* reaches integer *n* exactly when the
+forward trajectory from *n* hits *h*. An invalid inverse introduces an odd denominator
+prime; later additions of integers, multiplications by four and divisions by nonzero
+odd integers cannot remove it. One rank-one separator turns this point query into
+mortality of five integer matrices. The [Lean theorem](../MatrixMortality/CoprimeBranches.lean)
+holds for every positive modulus with multipliers coprime to it. It does **not**
+establish undecidability at five: that would require a matching undecidable point-orbit problem.
+
+For a concrete comparison, write the shortcut Collatz map as *C*(2*t*) = *t*,
+*C*(2*t*+1) = 3*t*+2. Two steps give four branches:
+
+| Input | 4*t* | 4*t*+1 | 4*t*+2 | 4*t*+3 |
+| --- | --- | --- | --- | --- |
+| *C*²(input) | *t* | 3*t*+1 | 3*t*+2 | 9*t*+8 |
+
+Change **only the last slope**, from 9 to 3. Now every nonnegative input above 23
+decreases, and 0 through 23 form an invariant finite set. Point reachability is
+decidable by following the orbit until it repeats. Restore the 9 and the question
+of reaching either 1 or 2 under *C*² is exactly pointwise shortcut Collatz: an
+orbit reaching 1 at odd time is at 2 one step later. Both maps fit five matrices.
+It is the arithmetic, not the matrix count, that separates these examples.
 
 ## The 502-matrix construction: one counter carries the address
 
@@ -145,7 +167,7 @@ can decide, on input a rank-one integer matrix, whether adjoining it makes the l
 The reduction varies only the kernel of the rank-one matrix. The number is an upper bound
 on the undecidability threshold, not a lower bound on the size of a universal construction.
 
-Astra, elicited by @eternalism_4eva. The construction specializes
+The construction specializes
 [Quartz, Shevchenko, De Sterck and Liu](https://arxiv.org/html/2611.06562v1);
 their original bound is 5,799. The clock shift and direct-exit pruning are due to
 [the argument in issue 17](https://github.com/forever-and-ever/math/issues/17).
@@ -171,6 +193,6 @@ The converse covers arbitrary products: replacing every block by its literal wor
 exactly the same projective action in the original alphabet. No assumption about legal
 block boundaries is made. [Book](Planar/Book.lean) proves both directions and transfers
 reachability to mortality. [Endpoint](Planar/Endpoint.lean) proves the input-to-matrix
-map primitive recursive and counts the concrete lists by kernel reduction. The count
-does not require their entries to be pairwise distinct.
+map primitive recursive and counts the concrete lists by kernel reduction. The endpoints are `Planar.planar_5421` and `Planar.planar_5285`.
+The lists need not have pairwise distinct entries.
 

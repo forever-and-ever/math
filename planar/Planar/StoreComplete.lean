@@ -67,16 +67,16 @@ theorem encode_step {s t : Configuration Nat} (step : Guarded s t) :
   have one := climb hx (Nat.zero_le i) ib hl b.1
   have two : Emission (.high,pack s.counter i l) (.low,pack s.counter i l) :=
     ⟨.choose,rfl,rfl,allow hx ib hl b.1 (by simp [idx,l,domainOK]),Nat.zero_le _,Nat.sub_zero _,by have := pack_big hx ib hl;omega,by simp⟩
-  have three := write hx ib (show l≤k by dsimp [l,k];omega) kb.2.2.2 b.1
+  have three := write hx ib (show l≤k by dsimp [l,k];omega) kb.2 b.1
   have kpos : 0<k := by dsimp [k];omega
   have four : Emission (.low,pack s.counter i k) (.high,pack s.counter i k) :=
-    ⟨.seal,rfl,rfl,allow hx ib kb.2.2.2 kpos (by simp [idx,k]),Nat.zero_le _,Nat.sub_zero _,Nat.lt_of_lt_of_le (by decide : 0<4) (pack_big hx ib kb.2.2.2),by simp⟩
-  have five := climb hx ib (Nat.le_refl _) kb.2.2.2 kpos
-  have rep := represents_pack (by omega : 3≤s.counter) (Nat.le_refl last) kb.2.2.2
+    ⟨.seal,rfl,rfl,allow hx ib kb.2 kpos (by simp [idx,k]),Nat.zero_le _,Nat.sub_zero _,Nat.lt_of_lt_of_le (by decide : 0<4) (pack_big hx ib kb.2),by simp⟩
+  have five := climb hx ib (Nat.le_refl _) kb.2 kpos
+  have rep := represents_pack (by omega : 3≤s.counter) (Nat.le_refl last) kb.2
   have cost := (call_correct eb.2.1 supp ev rep).2 hx hy
   have six : Emission (.high,pack s.counter last k) (.high,pack t.counter 0 (lowState e.target)) :=
-    ⟨.call (op e.instruction),rfl,rfl,allow hx (Nat.le_refl last) kb.2.2.2 kpos
-      (decide_eq_true (dispatch_key _ _)),cost.1,cost.2.2,Nat.lt_of_lt_of_le (by decide : 0<4) (pack_big hx (Nat.le_refl last) kb.2.2.2),
+    ⟨.call (op e.instruction),rfl,rfl,allow hx (Nat.le_refl last) kb.2 kpos
+      (decide_eq_true (dispatch_key _ _)),cost.1,cost.2.2,Nat.lt_of_lt_of_le (by decide : 0<4) (pack_big hx (Nat.le_refl last) kb.2),
       by intro _ _; exact ⟨cost.2.1,Nat.le_trans (pack_big hy (i := 0) (by decide) (l := lowState e.target) (by have := tag_bounds _ eb.2.1;unfold H;omega)) (Nat.le_succ _)⟩⟩
   simpa only [initial,←src,←dst] using ((((one.tail two).trans three).tail four).trans five).tail six
 

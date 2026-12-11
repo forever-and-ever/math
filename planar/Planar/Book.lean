@@ -29,10 +29,21 @@ def blockMatrix (b : Block) := intMatrixWordProduct (b.map (PhysicalTemplate.mat
 /-- The rational projective action of one template at the coding prime. -/
 def interpret (t : PhysicalTemplate) := (t.matrix codingPrime).cast
 
-private theorem block_cast (b : Block) :
+theorem block_cast (b : Block) :
     (blockMatrix b).cast = matrixWordProduct (b.map interpret) := by
   rw [blockMatrix, cast_intMatrixWordProduct, List.map_map]
   rfl
+
+theorem block_nonsingular (w : Block) : (blockMatrix w).Nonsingular := by
+  have inv : (matrixWordProduct (w.map interpret)).Nonsingular := by
+    refine matrixWordProduct_nonsingular (alphabet := w.map interpret) ?_ (fun _ h => h)
+    intro m hm
+    obtain ⟨t,_,rfl⟩ := List.mem_map.mp hm
+    exact t.matrix_nonsingular (by decide : 0 < codingPrime)
+  intro hz
+  apply inv
+  rw [← block_cast, ← IntMatrix2.cast_det]
+  exact_mod_cast hz
 
 private theorem expand_product (blocks : List Block) :
     matrixWordProduct (blocks.map fun b => (blockMatrix b).cast) =

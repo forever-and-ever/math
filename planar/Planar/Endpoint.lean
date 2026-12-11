@@ -58,6 +58,13 @@ theorem pruned_count : pruned.matrices.length + 1 = 5421 := by decide
 set_option maxRecDepth 100000 in
 theorem cycles_count : cycles.matrices.length + 1 = 5285 := by decide
 
+theorem planar_5421 :
+    ∃ fixed : List IntMatrix2, fixed.length + 1 = 5421 ∧
+      (∀ m ∈ fixed, m.Nonsingular) ∧
+      ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
+        ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m :: fixed)) :=
+  ⟨pruned.matrices, pruned_count, pruned.nonsingular, pruned.no_decider⟩
+
 theorem planar_5285 :
     ∃ fixed : List IntMatrix2, fixed.length + 1 = 5285 ∧
       (∀ m ∈ fixed, m.Nonsingular) ∧

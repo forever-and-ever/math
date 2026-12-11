@@ -3,6 +3,7 @@
 'Planar.pruned_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Book.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Book.no_decider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.planar_5421' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.planar_5285' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Network.count' depends on axioms: [propext, Quot.sound]
 'Planar.Network.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -14,3 +15,5 @@
 'Planar.Small.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Small.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Small.planar_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Splice.count' depends on axioms: [propext, Quot.sound]
+'Planar.Splice.planar_112' depends on axioms: [propext, Classical.choice, Quot.sound]

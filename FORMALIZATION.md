@@ -3,7 +3,7 @@
 ## Planar mortality
 
 [Planar](planar/README.md) checks the positive-counter construction, cycle dictionary, residue-addressed compiler and table interpreter.
-`Planar.Small.planar_121` excludes a computable decider on the varying rank-one integer matrix.
+`Planar.Splice.planar_112` excludes a computable decider on the varying rank-one integer matrix.
 Replay with `scripts/check.sh planar`, including the transitive axioms and environment linters.
 
 ## Planar mortality with few generators: a point-orbit equivalence

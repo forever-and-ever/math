@@ -9,9 +9,6 @@ set_option maxRecDepth 12000
 /-- Integer matrix denoted by one generator name. -/
 def value (a : Atom) := blockMatrix a.word
 
-private theorem cast_block (w : Block) : (blockMatrix w).cast = matrixWordProduct (w.map interpret) := by
-  rw [blockMatrix,cast_intMatrixWordProduct,List.map_map]; rfl
-
 private theorem flat_product (w : List Atom) :
     matrixWordProduct (w.map fun a => (value a).cast) = matrixWordProduct ((expand w).map interpret) := by
   induction w with
@@ -19,19 +16,12 @@ private theorem flat_product (w : List Atom) :
   | cons a w ih =>
     simp only [expand,List.flatMap_cons,List.map_append,matrixWordProduct_append,List.map_cons,matrixWordProduct_cons]
     rw [← show expand w=w.flatMap Atom.word from rfl, ih]
-    exact congrArg _ (cast_block a.word)
+    exact congrArg _ (block_cast a.word)
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := by
-  intro m hm hz
+  intro m hm
   obtain ⟨a,_,rfl⟩ := List.mem_map.mp hm
-  have inv : (matrixWordProduct (a.word.map interpret)).Nonsingular := by
-    refine matrixWordProduct_nonsingular (alphabet := a.word.map interpret) ?_ (fun _ h => h)
-    intro m hm
-    obtain ⟨t,_,rfl⟩ := List.mem_map.mp hm
-    exact t.matrix_nonsingular (by decide : 0 < codingPrime)
-  apply inv
-  rw [← cast_block,← IntMatrix2.cast_det]
-  exact_mod_cast hz
+  exact block_nonsingular _
 
 private theorem lift {w : List Matrix2} (h : WordOver (matrices.map IntMatrix2.cast) w) :
     ∃ atoms' : List Atom, (∀ a ∈ atoms', Admitted a) ∧ w=atoms'.map fun a => (value a).cast := by

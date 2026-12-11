@@ -14,9 +14,6 @@ set_option maxRecDepth 12000
 /-- Integer matrix denoted by a generator. -/
 def value (a : Atom) := blockMatrix a.word
 
-private theorem cast_block (w : Block) : (blockMatrix w).cast = matrixWordProduct (w.map interpret) := by
-  rw [blockMatrix,cast_intMatrixWordProduct,List.map_map]; rfl
-
 private theorem flat_product (w : List Atom) :
     matrixWordProduct (w.map fun a => (value a).cast) = matrixWordProduct ((expand w).map interpret) := by
   induction w with
@@ -24,19 +21,12 @@ private theorem flat_product (w : List Atom) :
   | cons a w ih =>
     simp only [expand,List.flatMap_cons,List.map_append,matrixWordProduct_append,List.map_cons,matrixWordProduct_cons]
     rw [← show expand w=w.flatMap Atom.word from rfl, ih]
-    exact congrArg _ (cast_block a.word)
+    exact congrArg _ (block_cast a.word)
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := by
-  intro m hm hz
+  intro m hm
   obtain ⟨a,_,rfl⟩ := List.mem_map.mp hm
-  have inv : (matrixWordProduct (a.word.map interpret)).Nonsingular := by
-    refine matrixWordProduct_nonsingular (alphabet := a.word.map interpret) ?_ (fun _ h => h)
-    intro m hm
-    obtain ⟨t,_,rfl⟩ := List.mem_map.mp hm
-    exact t.matrix_nonsingular (by decide : 0 < codingPrime)
-  apply inv
-  rw [← cast_block,← IntMatrix2.cast_det]
-  exact_mod_cast hz
+  exact block_nonsingular _
 
 private theorem lift {w : List Matrix2} (h : WordOver (matrices.map IntMatrix2.cast) w) :
     ∃ atoms' : List Atom, (∀ a ∈ atoms', valid a) ∧ w=atoms'.map fun a => (value a).cast := by
@@ -53,6 +43,19 @@ def physicalLength (s : Configuration Nat) := pack s.counter 0 (lowState s.state
 /-- Rational line encoding an original machine configuration. -/
 def frame (s : Configuration Nat) := point root (physicalLength s) (physicalLength s)
 
+theorem halts_of_action {n : Nat} {xs : List Atom} (valid : ∀ a∈xs,Small.valid a)
+    (line : SameLine (play (expand xs) (frame halt)) (frame (initial n))) : SourceMachine.QuotientHalts n := by
+  have nz := point_nz root (physicalLength halt) (physicalLength halt)
+  have endpoint := (tagged root (physicalLength (initial n)) (physicalLength (initial n))).local
+  have inside := allStatesLocal_of_final_local (by decide : 0 < codingPrime) _ nz
+    (LocalAt.of_sameLine endpoint (physicalWordAction_nonzero (by decide) _ nz) line)
+  have lower : 3≤(initial n).counter := by
+    have hp : 0 < 2^n := Nat.two_pow_pos n
+    simp [initial,encodeSource,SourceMachine.initialConfiguration,primeCode,primeClock]
+    omega
+  exact seeded_sound (Store.decode (by decide) (by change 1≤278;decide) (by decide) lower
+    (parse (m := .high) ⟨valid,inside,line⟩))
+
 theorem reachable (n : Nat) :
     ProjectivelyReachable (matrices.map IntMatrix2.cast) (frame halt) (frame (initial n)) ↔
       SourceMachine.QuotientHalts n := by
@@ -62,16 +65,7 @@ theorem reachable (n : Nat) :
     rw [flat_product] at act
     have line : SameLine (play (expand xs) (frame halt)) (frame (initial n)) := by
       rw [play,physicalWordAction_eq_product]; exact act
-    have nz := point_nz root (physicalLength halt) (physicalLength halt)
-    have endpoint := (tagged root (physicalLength (initial n)) (physicalLength (initial n))).local
-    have inside := allStatesLocal_of_final_local (by decide : 0 < codingPrime) _ nz
-      (LocalAt.of_sameLine endpoint (physicalWordAction_nonzero (by decide) _ nz) line)
-    have lower : 3≤(initial n).counter := by
-      have hp : 0 < 2^n := Nat.two_pow_pos n
-      simp [initial,encodeSource,SourceMachine.initialConfiguration,primeCode,primeClock]
-      omega
-    exact seeded_sound (Store.decode (by decide) (by change 1≤278;decide) (by decide) lower
-      (parse (m := .high) ⟨valid,inside,line⟩))
+    exact halts_of_action valid line
   · intro h
     obtain ⟨xs,valid,act⟩ := send_run (Store.encode_run (seeded_complete h))
     refine ⟨xs.map (fun a => (value a).cast), ?_, ?_⟩
@@ -100,12 +94,16 @@ def targetVec (n : Nat) := ivec (physicalLength (initial n))
 /-- Integer rank-one matrix carrying the input. -/
 def query (n : Nat) := integerRankOneMatrix startVec (targetVec n)
 
-theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMachine.U2Halts n := by
-  refine (one_integer_rankOne_mortality_iff matrices startVec (targetVec n) nonsingular
+theorem mortal_of_reach (ms : List IntMatrix2) (ns : ∀ m ∈ ms,m.Nonsingular) (n : Nat)
+    (reach : ProjectivelyReachable (ms.map IntMatrix2.cast) (frame halt) (frame (initial n)) ↔ SourceMachine.QuotientHalts n) : IntegerMortal (query n :: ms) ↔ SourceMachine.U2Halts n := by
+  refine (one_integer_rankOne_mortality_iff ms startVec (targetVec n) ns
     (ivec_nonzero _) (ivec_nonzero _)).trans ?_
-  exact (show IntegerProjectivelyReachable matrices startVec (targetVec n) ↔ SourceMachine.QuotientHalts n by
-    simpa only [IntegerProjectivelyReachable,startVec,targetVec,ivec_cast,frame] using reachable n).trans
+  exact (show IntegerProjectivelyReachable ms startVec (targetVec n) ↔ SourceMachine.QuotientHalts n by
+    simpa only [IntegerProjectivelyReachable,startVec,targetVec,ivec_cast,frame] using reach).trans
     (SourceMachine.quotientHalts_iff_u2Halts n)
+
+theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMachine.U2Halts n :=
+  mortal_of_reach matrices nonsingular n (reachable n)
 
 private theorem variable_primrec : Primrec query := by
   have powNat : Primrec₂ ((· ^ ·) : Nat → Nat → Nat) := Primrec₂.unpaired'.1 Nat.Primrec.pow
@@ -129,17 +127,22 @@ private theorem variable_primrec : Primrec query := by
   simp only [query,integerRankOneMatrix, PaperTheorem.intMatrixEquiv,Equiv.coe_fn_mk,targetVec,ivec,sub_eq_add_neg]
   rfl
 
-theorem no_decider :
+theorem exclude_decider (ms : List IntMatrix2) (iff_mortal : ∀ n,IntegerMortal (query n :: ms) ↔ SourceMachine.U2Halts n) :
     ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
-      ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m :: matrices)) := by
+      ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m :: ms)) := by
   rintro ⟨accepts,h,corr⟩
   apply SourceMachine.LeanWangMortality.mortalityFamily_not_computable_unconditional
   refine ComputablePred.computable_of_manyOneReducible (q := accepts) ?_ h
   refine ⟨query,variable_primrec.to_comp,fun n => ?_⟩
   have rank : (query n).RankOne := integerRankOneMatrix_rankOne (source := startVec) (target := targetVec n)
     (ivec_nonzero _) (ivec_nonzero _)
-  rw [corr _ rank, mortal_iff]
+  rw [corr _ rank, iff_mortal]
   exact Main.mortalityFamily_iff_u2Halts n
+
+theorem no_decider :
+    ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
+      ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m :: matrices)) :=
+  exclude_decider matrices mortal_iff
 
 theorem planar_121 :
     ∃ fixed : List IntMatrix2, fixed.length+1=121 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧

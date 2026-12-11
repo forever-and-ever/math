@@ -8,8 +8,8 @@ set_option maxHeartbeats 2000000
 open Mortality Mortality.OneCounter Mortality.Compiler Mortality.Compiler.FixedForward
 open Planar.Network
 
-/-- Number of columns in one address row. -/
-abbrev H : Nat := 133533009
+/-- The smallest width congruent to nine modulo Q above every operation key. -/
+abbrev H : Nat := 24082866
 /-- Final dispatch row. -/
 abbrev last : Nat := 400
 /-- Width of the complete address field. -/
@@ -37,9 +37,8 @@ def op : Instruction → O
   | .contractTwo => .two | .contractThree => .three
   | .congruenceTest _ _ => .hold | .increment => .advance
 
-/-- Beginning of the operation’s disjoint interval of keys. -/
-def O.keyBase : O → Nat
-  | .half => 18766800 | .third => 37533602 | .two => 56300403 | .three => 75067204 | .hold => 93834005 | .advance => 112600806
+/-- The first free multiple of Q above every state column, plus the operation color. -/
+def O.keyBase (o : O) := 6023421+o.color
 
 /-- Scale on a target state before the arithmetic operation. -/
 def O.factor : O → Nat | .half => 43308 | .third => 64962 | .two => 54135 | .three => 36090 | _ => 21654
@@ -158,11 +157,11 @@ theorem edge_index_bound {i : Nat} {e : Edge Nat} (h : fixedProgram.edges[i]?=so
   have len : fixedProgram.edges.length=378 := by decide
   obtain ⟨hi,_⟩ := eq; unfold last; omega
 
-theorem tag_bounds (s : Nat) (h : s≤278) : 0<lowState s ∧ lowState s<18766800 := by unfold lowState; omega
+theorem tag_bounds (s : Nat) (h : s≤278) : 0<lowState s ∧ lowState s<6023421 := by unfold lowState; omega
 
 theorem key_bounds (o : O) (t : Nat) (h : t≤278) :
-    18766800 ≤ o.key t ∧ o.keyBase≤o.key t ∧ o.key t<o.keyBase+18766800 ∧ o.key t<H := by
-  cases o <;> simp [O.key,O.factor,O.keyBase,H] <;> omega
+    6023421 ≤ o.key t ∧ o.key t<H := by
+  cases o <;> simp [O.key,O.factor,O.keyBase,O.color,H] <;> omega
 
 theorem key_color (o : O) (t : Nat) : o.key t % Q = o.color := by
   cases o <;> simp [O.key,O.keyBase,O.factor,O.color,Q] <;> omega
@@ -198,20 +197,20 @@ theorem call_correct {e : Edge Nat} {x y n : Nat} (ht : e.target≤278) (supp : 
   generalize he : e.instruction=ins at supp ev ⊢ h
   constructor
   · intro out enough oe
-    cases supp <;> simp [Represents,lowState,op,O.key,O.keyBase,O.factor,O.fee,O.exec,Address.run,
+    cases supp <;> simp [Represents,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
       Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ev oe enough ⊢ <;> omega
   · intro hx hy
     cases supp with
     | divideTwo =>
       obtain rfl := Instruction.evaluate_divideTwoOdd_iff.mp ev
-      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.factor,O.fee,O.exec,Address.run,
+      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
         Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ⊢; omega
     | divideThree =>
       obtain rfl := Instruction.evaluate_divideThreeTwo_iff.mp ev
-      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.factor,O.fee,O.exec,Address.run,
+      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
         Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ⊢; omega
     | contractTwo | contractThree | testTwo | testThree | increment =>
-      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.factor,O.fee,O.exec,Address.run,
+      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
       Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ev ⊢ ; omega
 
 end Planar.Store

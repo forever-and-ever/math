@@ -84,7 +84,7 @@ theorem ghost_step {start : Configuration Nat} {s t : Mode × Nat} (h : Ghost st
     | @output s e i y n path edge src ev ib rep =>
       obtain ⟨_,ht,clean⟩ := program_bounds edge
       have b := key_bounds (op e.instruction) e.target ht
-      have en := enabled rep ib b.2.2.2 (by omega) active
+      have en := enabled rep ib b.2 (by omega) active
       cases r with
       | high =>
         exact (show n-H=out from performed) ▸ Ghost.output path edge src ev
@@ -129,7 +129,7 @@ theorem decode {s t : Configuration Nat} (hs : s.state≤278) (ht : t.state≤27
     exact eq ▸ path
   | @output u e i y _ path edge src ev ib rep =>
     have kb := key_bounds (op e.instruction) e.target (program_bounds edge).2.1
-    have cl := (recover rep ib kb.2.2.2).2.1
+    have cl := (recover rep ib kb.2).2.1
     omega
 
 end Planar.Store

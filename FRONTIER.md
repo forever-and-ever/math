@@ -12,9 +12,18 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [checked table interpreter](planar/README.md) lowers the cap to **M₂(121)**.
-The result does not identify the smallest undecidable planar family. The dated descriptions
-of the entire planar row as unresolved below predate this bound.
+The [checked table interpreter](planar/README.md) lowers the cap to **M₂(112)**.
+The 112 consist of 31 selector matrices, 80 arithmetic/return matrices, and one
+rank-one separator. Even a cost-free selector would leave 81 if the rest of this
+implementation were unchanged. This is accounting, not a decidability lower bound.
+One possible arithmetic saving is to share zero-scan loops across private phases;
+a proof must rule out entering the wrong routine on a malformed word, not merely
+check the canonical program traces.
+
+At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
+different test: a four-branch integer point orbit is represented by five matrices.
+The reduction alone says nothing about decidability of that orbit class. The dated
+descriptions of the entire planar row as unresolved below predate the planar bound.
 
 ## Mortality frontier, 2026-12-08
 
