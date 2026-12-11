@@ -13,7 +13,7 @@ theorem index_mem {e : Edge Nat} {i : Nat} (atI : fixedProgram.edges[i]?=some e)
 /-- Reachability by the original fixed one-counter program. -/
 def MachineRun := Reaches (OneCounter.Step fixedProgram)
 
-/-- Logical configuration and selected edge justified by an unfinished physical run. -/
+/-- Logical configuration and selected edge justified by a unfinished physical run. -/
 inductive Ghost (start : Configuration Nat) : Mode × Nat → Prop
   | input {s : Configuration Nat} {i n : Nat} (path : MachineRun start s) (bound : s.state≤278)
       (rowBound : i≤last) (rep : Represents n s.counter i (lowState s.state)) : Ghost start (.high,n)
@@ -32,10 +32,12 @@ private theorem enabled {r : R} {n x i l : Nat} (rep : Represents n x i l) (hi :
     | .low => decide (l<H-1)
     | .choose => (fixedProgram.edges[i]?).any fun e => l==lowState e.source && domain e.instruction ((x+1)%30)
     | .seal => (fixedProgram.edges[i]?).any fun e => l==(op e.instruction).key e.target
-    | .call o => decide (i=last ∧ o.keyBase≤l ∧ l<o.keyBase+10000)) = true := by
+    | .call o => decide ((9*i+l)%Q=9*last+o.color)) = true := by
   obtain ⟨ri,cl,da⟩ := recover rep hi hl
   have h := (allowed_iff r rep hi hl pos).1 active
-  cases r <;> simpa [R.test,ri,cl,da,and_assoc] using h
+  cases r with
+  | call o => simpa [R.test,beq_iff_eq] using ((call_residue rep o).1 (by simpa [R.test] using h))
+  | high | low | choose | «seal» => simpa [R.test,ri,cl,da,and_assoc] using h
 
 private theorem high_step {n x i l : Nat} (h : Represents n x i l) (enough : H≤n) :
     Represents (n-H) x (i+1) l := by unfold Represents at h ⊢; rw [Nat.succ_mul]; omega
@@ -66,9 +68,7 @@ theorem ghost_step {start : Configuration Nat} {s t : Mode × Nat} (h : Ghost st
           obtain ⟨y,ev⟩ := (domain_iff (fixedEdge_supported (index_mem idx))).1 en.2
           exact (show n=out from performed) ▸ Ghost.writing path idx src ev b.1 (by unfold H;omega) rep
       | call o =>
-        have ok := of_decide_eq_true en
-        have lo : 10000 ≤ o.keyBase := by cases o <;> decide
-        omega
+        exact False.elim (input_cannot_call o (of_decide_eq_true en))
       | low | «seal» => contradiction
     | @writing s e i l y n path idx src ev pos lt rep =>
       have ib := edge_index_bound idx
@@ -97,8 +97,7 @@ theorem ghost_step {start : Configuration Nat} {s t : Mode × Nat} (h : Ghost st
           have bounds := tag_bounds _ (program_bounds (index_mem idx)).1
           omega
       | call o =>
-        obtain ⟨ri,lo,hi⟩ := of_decide_eq_true en
-        obtain rfl := key_class (op e.instruction) o _ ht lo hi
+        obtain ⟨ri,rfl⟩ := dispatch_unique ib (of_decide_eq_true en)
         subst i
         have next := (call_correct ht (fixedEdge_supported edge) ev rep).1 out enough performed
         exact Ghost.input (s := ⟨e.target,y⟩) (.tail path ⟨e,edge,src,rfl,ev⟩) ht (by decide) next

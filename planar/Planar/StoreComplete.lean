@@ -22,12 +22,14 @@ private theorem allow {r : R} {x i l : Nat} (hx : 4≤x) (hi : i≤last) (hl : l
     | .choose => (fixedProgram.edges[i]?).any fun e =>
         l==lowState e.source && domain e.instruction ((x+1)%30)
     | .seal => (fixedProgram.edges[i]?).any fun e => l==(op e.instruction).key e.target
-    | .call o => decide (i=last ∧ o.keyBase≤l ∧ l<o.keyBase+10000)) = true) :
+    | .call o => decide ((9*i+l)%Q=9*last+o.color)) = true) :
     r.mask.allowed (pack x i l%period)=true := by
   have rep := represents_pack (by omega : 3≤x) hi hl
   obtain ⟨ri,cl,da⟩ := recover rep hi hl
   apply (allowed_iff r rep hi hl pos).2
-  cases r <;> simpa [R.test,ri,cl,da,and_assoc] using h
+  cases r with
+  | call o => simpa [R.test,beq_iff_eq] using ((call_residue rep o).2 (of_decide_eq_true h))
+  | high | low | choose | «seal» => simpa [R.test,ri,cl,da,and_assoc] using h
 
 private theorem climb {x i j l : Nat} (hx : 4≤x) (hi : i≤j) (hj : j≤last) (hl : l<H) (pos : 0<l) :
     Reaches Emission (.high,pack x i l) (.high,pack x j l) := by
@@ -74,7 +76,7 @@ theorem encode_step {s t : Configuration Nat} (step : Guarded s t) :
   have cost := (call_correct eb.2.1 supp ev rep).2 hx hy
   have six : Emission (.high,pack s.counter last k) (.high,pack t.counter 0 (lowState e.target)) :=
     ⟨.call (op e.instruction),rfl,rfl,allow hx (Nat.le_refl last) kb.2.2.2 kpos
-      (decide_eq_true ⟨rfl,kb.2.1,kb.2.2.1⟩),cost.1,cost.2.2,Nat.lt_of_lt_of_le (by decide : 0<4) (pack_big hx (Nat.le_refl last) kb.2.2.2),
+      (decide_eq_true (dispatch_key _ _)),cost.1,cost.2.2,Nat.lt_of_lt_of_le (by decide : 0<4) (pack_big hx (Nat.le_refl last) kb.2.2.2),
       by intro _ _; exact ⟨cost.2.1,Nat.le_trans (pack_big hy (i := 0) (by decide) (l := lowState e.target) (by have := tag_bounds _ eb.2.1;unfold H;omega)) (Nat.le_succ _)⟩⟩
   simpa only [initial,←src,←dst] using ((((one.tail two).trans three).tail four).trans five).tail six
 

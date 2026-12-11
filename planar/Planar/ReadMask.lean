@@ -21,9 +21,10 @@ private theorem test_only {x : Atom} {r : R} (h : x.role=.inspect r) :
   case rom k p => cases p <;> simp [Small.Pass.role] at h ⊢ <;> subst k <;> simp
 
 theorem at_bound {x : Atom} {m : Mode} (h : x.role=.bound m) :
-    ∃ r : R, x=.rom r .enter ∧ r.src=m := by
+    (∃ r : R, x=.rom r .enter ∧ r.src=m) ∨ (x=.select ∧ m=.high) := by
   cases x <;> simp [Atom.role] at h ⊢
   case rom k p => cases p <;> simp [Small.Pass.role] at h ⊢; exact h
+  case select => exact h.symm
 
 private theorem decode_digit {a b : Cat} {z : Nat} {bit : Bool}
     (h : a.d+digit z=b.d+(if bit then 1 else 0)) : a=b ∧ (z=0 ↔ bit=true) := by

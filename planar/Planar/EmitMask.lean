@@ -25,7 +25,7 @@ theorem send {x : Atom} (ok : valid x) {s t : Vec2} (h : SameLine (play x.word s
 /-- Select the test or synchronization phase of a filter. -/
 def phaseOf (r : R) (sync : Bool) := if sync then (gate r).sync else (gate r).test
 
-private theorem scanZeros (r : R) (sync : Bool) {i : Nat} (hi : i<r.mask.span) (z n : Nat) :
+private theorem scanZeros (r : R) (slow : r ∈ slowRules) (sync : Bool) {i : Nat} (hi : i<r.mask.span) (z n : Nat) :
     Sends (smear (phaseOf r sync) (r.mask.rom i) z n)
       (smear (phaseOf r sync) (r.mask.rom ((i+z)%r.mask.span)) 0 n) := by
   induction z generalizing i with
@@ -36,13 +36,13 @@ private theorem scanZeros (r : R) (sync : Bool) {i : Nat} (hi : i<r.mask.span) (
     have next := eq ▸ ih (next_lt _ i)
     cases sync with
     | false =>
-      have allowed : valid (.rom r (.zero (r.mask.cat i))) := by cases r.mask.cat i <;> simp [valid,symbols]
+      have allowed : valid (.rom r (.zero (r.mask.cat i))) := by cases r.mask.cat i <;> simp [valid,slow,symbols]
       exact (send allowed (zero_ok (gate r) hi z n)).chain next
     | true =>
-      have allowed : valid (.rom r (.sync (r.mask.cat i) false)) := by cases r.mask.cat i <;> simp [valid,symbols]
+      have allowed : valid (.rom r (.sync (r.mask.cat i) false)) := by cases r.mask.cat i <;> simp [valid,slow,symbols]
       exact (send allowed (sync_zero (gate r) hi z n)).chain next
 
-private theorem finish (r : R) {n : Nat} (enough : r.fee≤n) {i : Nat} (hi : i<r.mask.span)
+private theorem finish (r : R) (slow : r ∈ slowRules) {n : Nat} (enough : r.fee≤n) {i : Nat} (hi : i<r.mask.span)
     (k : Nat) (pos : 0<k) (endAt : (i+k*(n+1))%r.mask.span=0) :
     Sends (smear (gate r).sync (r.mask.rom i) n n) (point (dest r) (n-r.fee) (n-r.fee)) := by
   induction k generalizing i with
@@ -50,16 +50,16 @@ private theorem finish (r : R) {n : Nat} (enough : r.fee≤n) {i : Nat} (hi : i<
   | succ k ih =>
     let j := (i+n)%r.mask.span
     have hj := Nat.mod_lt (i+n) (by have := r.mask.two_le;omega : 0<r.mask.span)
-    apply (scanZeros r true hi n n).chain
+    apply (scanZeros r slow true hi n n).chain
     by_cases last : j+1=r.mask.span
     · have flag : r.mask.cat j=.last := by simp [Mask.cat,last]
       have move := leave_head (gate r) flag n
       have shift := (Network.shifts (dest r) n r.fee (g_ok r).2.2.2.2).1 enough
-      exact send (x := .rom r .leave) (by simp [valid,symbols])
+      exact send (x := .rom r .leave) (by simp [valid,slow,symbols])
         (physicalWordAction_cons_sameLine codingPrime _ _ move shift)
     · have neq : r.mask.cat j≠.last := by simp [Mask.cat,last];split <;> decide
       have allowed : valid (.rom r (.sync (r.mask.cat j) true)) := by
-        cases h : r.mask.cat j <;> simp [valid,symbols,h] at neq ⊢
+        cases h : r.mask.cat j <;> simp [valid,slow,symbols,h] at neq ⊢
       have e : (r.mask.next j+k*(n+1))%r.mask.span=0 := by
         rw [Mask.next,Nat.mod_add_mod,Nat.add_assoc,show j+ (1+k*(n+1))=(i+n)%r.mask.span+(1+k*(n+1)) by rfl,
           Nat.mod_add_mod]
@@ -73,7 +73,7 @@ private theorem finish (r : R) {n : Nat} (enough : r.fee≤n) {i : Nat} (hi : i<
         omega
       exact (send allowed (sync_mark (gate r) hj n)).chain (ih (next_lt _ _) kp e)
 
-theorem emit_filter {r : R} {n : Nat} (hn : 0<n) (ok : r.mask.allowed (n%period)=true)
+theorem emit_filter {r : R} (slow : r ∈ slowRules) {n : Nat} (hn : 0<n) (ok : r.mask.allowed (n%period)=true)
     (enough : r.fee≤n) : Sends (point (phase r.src) n n) (point (dest r) (n-r.fee) (n-r.fee)) := by
   cases n with
   | zero => omega
@@ -92,9 +92,9 @@ theorem emit_filter {r : R} {n : Nat} (hn : 0<n) (ok : r.mask.allowed (n%period)
         rw [Nat.add_mul];omega
       simp [eq]
     have hi := m.two_le
-    exact (send (x := .rom r .enter) (by simp [valid,symbols]) (enter_ok _ n)).chain
-      ((scanZeros r false hi n (n+1)).chain
-        ((send (x := .rom r .accept) (by simp [valid,symbols]) (accept_ok _ hj yes _)).chain
-          (finish r enough (next_lt m j) _ (by omega : 0<m.span-1) hmod)))
+    exact (send (x := .rom r .enter) (by simp [valid,slow,symbols]) (enter_ok _ n)).chain
+      ((scanZeros r slow false hi n (n+1)).chain
+        ((send (x := .rom r .accept) (by simp [valid,slow,symbols]) (accept_ok _ hj yes _)).chain
+          (finish r slow enough (next_lt m j) _ (by omega : 0<m.span-1) hmod)))
 
 end Planar.Small

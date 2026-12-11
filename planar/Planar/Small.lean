@@ -31,21 +31,38 @@ def dest (r : R) := match r with | .call o => Small.O.input o | _ => phase r.dst
 def gate (r : R) : Gate :=
   ⟨r.mask,phase r.src,2000+2*idCode r,2001+2*idCode r,dest r,r.fee⟩
 
+/-- Common phase of the arithmetic selector. -/
+def dispatch := 1300
+/-- Transitions requiring the programmable table. -/
+def slowRules := [R.high,.choose,.low,.seal]
+/-- Number of zeros preceding the selected dispatch marker. -/
+def tailZeros (o : Store.O) := o.residue-1
+theorem tail_pos (o : Store.O) : 0<tailZeros o := by cases o <;> decide
+
+/-- Scan suffix and fixed subtraction yielding the selected arithmetic input. -/
+def exitWord (o : Store.O) : Block :=
+  List.replicate (tailZeros o) (letter dispatch dispatch 0 0 0) ++ [letter dispatch (O.input o) 1 0 0] ++
+    List.replicate o.fee (letter (O.input o) (O.input o) 0 1 (-1))
+
 /-- Matrix generator of the table interpreter. -/
 inductive Atom
   | rom (r : R) (p : Pass)
   | op (a : A) (l : PhysicalTemplate)
+  | select | turn | exitOp (o : Store.O)
   | back (a : A)
   | start | loop | finish
   deriving DecidableEq
 
 /-- Finite collection of admissible generators. -/
-def list : List Atom := rules.flatMap (fun r => symbols.map (.rom r)) ++
-  ariths.flatMap (fun a => a.locals.map (.op a)) ++ ariths.map .back ++ [.start,.loop,.finish]
+def list : List Atom := slowRules.flatMap (fun r => symbols.map (.rom r)) ++
+  ariths.flatMap (fun a => a.locals.map (.op a)) ++ ariths.map .back ++ [.start,.loop,.finish,.select,.turn] ++ ops.map .exitOp
 
 /-- Physical letters multiplied into one integer matrix. -/
 def Atom.word : Atom → Block
   | .rom r p => (gate r).word p
+  | .select => [letter (phase .high) dispatch 0 0 0]
+  | .turn => List.replicate Q (letter dispatch dispatch 0 0 0)
+  | .exitOp o => exitWord o
   | .op _ l => [l]
   | .back a => (Network.Atom.back a).word
   | .start => [letter Network.growSource Network.growScan 0 (1-P^(2*C+1)) 0]
@@ -56,26 +73,27 @@ def Atom.word : Atom → Block
 def matrices := list.map (blockMatrix ∘ Atom.word)
 
 set_option maxRecDepth 100000 in
-theorem count : matrices.length+1=200 := by decide
+theorem count : matrices.length+1=142 := by decide
 
 /-- Structural admission predicate for generator names. -/
 def valid : Atom → Prop
-  | .rom _ p => p ∈ symbols
+  | .rom r p => r∈slowRules ∧ p ∈ symbols
   | .op a l => l ∈ a.locals
   | _ => True
 
 theorem valid_iff (x : Atom) : valid x ↔ x ∈ list := by
   have ha (a : A) : a ∈ ariths := by cases a <;> decide
-  have hr (r : R) : r ∈ rules := by cases r <;> first | decide | (rename_i o; cases o <;> decide)
-  cases x <;> simp [valid,list,List.mem_flatMap,List.mem_map,ha,hr]
+  have ho (o : Store.O) : o ∈ ops := by cases o <;> decide
+  cases x <;> simp [valid,list,List.mem_flatMap,List.mem_map,ha,ho]
 
 /-- Ownership of a phase in the interpreter. -/
 inductive Role | bound (m : Mode) | inspect (r : R) | sync (r : R) | arith (a : A)
-  | returnTo (a : A) | grow | growing | unused
+  | dispatching | returnTo (a : A) | grow | growing | unused
   deriving DecidableEq
 
 /-- Decode the owner of a physical phase. -/
 def role (q : Nat) : Role :=
+  if q=dispatch then .dispatching else
   if q=phase .low then .bound .low else
   if let some r := rules.find? (fun r => q=(gate r).test) then .inspect r else
   if let some r := rules.find? (fun r => q=(gate r).sync) then .sync r else
@@ -89,16 +107,19 @@ def Pass.role (r : R) : ROM.Pass → Role
 
 /-- Expected phase owner for a generator. -/
 def Atom.role : Atom → Role
+  | .select => .bound .high | .turn | .exitOp _ => .dispatching
   | .rom r p => Small.Pass.role r p | .op a _ => .arith a | .back a => .returnTo a
   | .start => .grow | .loop | .finish => .growing
 
 /-- Actual source phase of the first underlying letter. -/
 def Atom.src : Atom → Nat
+  | .select => phase .high | .turn | .exitOp _ => dispatch
   | .rom r p => ((gate r).hd p).sourcePhase | .op _ l => l.sourcePhase | .back a => a.output
   | .start => Network.growSource | .loop | .finish => Network.growScan
 
 /-- Required low digit of the source point. -/
 def Atom.digit : Atom → Int
+  | .select | .turn | .exitOp _ => 0
   | .rom _ p => ROM.low p | .op _ l => l.digit | .back _ | .start | .loop => 0 | .finish => 1
 
 set_option maxRecDepth 100000 in
@@ -133,6 +154,13 @@ theorem head_guard {a : Atom} {w : List Atom} {v : Vec2} (ok : valid a)
   | rom r p => exact gate_guard (gate r) p survive
   | op a l => exact Network.start_tag (AllocationProperties.listedLetter_guard
       (AllocationProperties.edgeLetter_listed (indexed a) (retain_sub (supported a) ok))).2.2 survive
+  | select | turn => exact Network.start_tag (by simp [ReservedDigit,letter]) survive
+  | exitOp o =>
+    have pos := tail_pos o
+    obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt pos)
+    change AllStatesLocal codingPrime (exitWord o ++ expand w) v at survive
+    simp only [exitWord,hk,List.replicate_succ,List.cons_append] at survive
+    exact Network.start_tag (by simp [ReservedDigit,letter]) survive
   | back a | start | loop | finish => exact Network.start_tag (by simp [ReservedDigit,letter]) survive
 
 theorem Trace.matching {a : Atom} {w : List Atom} {v : Vec2} {g q : Nat} {d : Int}

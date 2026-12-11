@@ -1,6 +1,6 @@
-# Mortality of 200 planar integer matrices
+# Mortality of 142 planar integer matrices
 
-There are **199 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
+There are **141 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
 decide whether adjoining a given rank-one integer matrix makes the family mortal.
 Only the kernel line of the last matrix varies. The least possible count is unknown.
 
@@ -36,7 +36,11 @@ operation and target. A second table authenticates the resulting column against
 the **same row**. Finish advancing to a common dispatch row and call a shared
 arithmetic routine. Its result is already at row zero, in the target-state column.
 
-Four filters handle the row and column edits; six select routine calls.
+Four eleven-matrix filters handle the row and column edits. All six calls share
+one much cheaper selector: the row has 401 possible values and each operation
+has one of nine colors. The physical length modulo 3,609 identifies the pair
+on every reachable dispatch boundary. One entry, one full turn, and six exits
+therefore select all arithmetic calls. See [FastDispatch](Planar/FastDispatch.lean).
 The bounds on each edit prevent the column from wrapping into a different row
 or the row from wrapping into the data. [StoreSound](Planar/StoreSound.lean)
 shows every successful run decodes to a real computation;
@@ -44,17 +48,18 @@ shows every successful run decodes to a real computation;
 
 | Generators | Count |
 | --- | ---: |
-| Ten eleven-matrix filters | 110 |
+| Four eleven-matrix filters | 44 |
+| One six-way arithmetic selector | 8 |
 | Four shared arithmetic routines | 82 |
 | Four return letters and one three-letter addition routine | 7 |
 | Input rank-one separator | 1 |
-| **Total** | **200** |
+| **Total** | **142** |
 
 [SmallEnd](Planar/SmallEnd.lean) proves the full undecidability theorem
-`Planar.Small.planar_200` for the actual integer matrices. The saving is in the number
-of generators, not coefficient size: the table period is 1,443,600,000.
+`Planar.Small.planar_142` for the actual integer matrices. The saving is in the number
+of generators, not coefficient size: the table period is 1,606,402,098,270.
 The 502-matrix proof below avoids those tables and is the shorter route to planar
-undecidability after the original compiler. Both constructions replay with
+undecidability after the original compiler. The [200-matrix intermediate construction](https://github.com/forever-and-ever/math/tree/91dc47b56583eea3d051d02ce417c2f1fbd08807/planar) uses a separate table for each call. Both current constructions replay with
 `scripts/check.sh planar`.
 
 ## The 502-matrix construction: one counter carries the address

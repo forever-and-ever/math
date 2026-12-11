@@ -3,8 +3,6 @@ import Planar.Undecidable
 /-! A fixed integer stores a cyclic mask. Read that mask in parallel with a
 periodic unary counter by adding their p-adic digit streams. -/
 
-/-! A cyclic residue table in the digits of one integer. -/
-
 namespace Planar.ROM
 open Mortality Mortality.Compiler FixedAllocation Tape Network
 set_option maxHeartbeats 2000000

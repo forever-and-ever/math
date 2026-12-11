@@ -1,4 +1,4 @@
-import Planar.SmallArithmetic
+import Planar.FastDispatch
 
 /-! Equivalence between packed-program runs and physical interpreter words. -/
 
@@ -25,8 +25,13 @@ theorem parse {w : List Atom} {m : Mode} {n g : Nat} (p : Trace w (point (phase 
     | cons a xs =>
       have place := (p.matching (phase_ok m).2 (tagged _ _ _)).1
       rw [(phase_ok m).1] at place
-      obtain ⟨r,rfl,rfl⟩ := at_bound place.symm
-      obtain ⟨allows,⟨rd⟩⟩ := parse_filter p
+      obtain ⟨r,src,allows,⟨rd⟩⟩ : ∃ r : R, r.src=m ∧ r.mask.allowed (n%period)=true ∧
+          Nonempty (Read r n (xs.length+1) g) := by
+        rcases at_bound place.symm with ⟨r,rfl,rfl⟩ | ⟨rfl,rfl⟩
+        · exact ⟨r,rfl,parse_filter p⟩
+        · obtain ⟨o,ok,rd⟩ := parse_dispatch p
+          exact ⟨.call o,rfl,ok,rd⟩
+      subst m
       have small : rd.rest.length < k := hk ▸ rd.shorter
       cases r with
       | call o =>
@@ -86,13 +91,22 @@ theorem send_step {s t : Mode × Nat} (step : Emission s t) : Sends (atMode s) (
   cases s with | mk m x =>
     cases t with | mk m' y =>
       dsimp at hs ht;subst m;subst m'
-      have send' := emit_filter pos allows enough
       cases r with
       | call o =>
         have high := margin o rfl
-        exact send'.chain (emit_call o high.1 high.2 ev)
-      | high | low | choose | «seal» =>
-        exact (show x-_=y from ev) ▸ send'
+        exact (emit_dispatch o pos allows enough).chain (emit_call o high.1 high.2 ev)
+      | high =>
+        have path := emit_filter (r := R.high) (by decide) pos allows enough
+        exact (show x-(R.high).fee=y from ev) ▸ path
+      | low =>
+        have path := emit_filter (r := R.low) (by decide) pos allows enough
+        exact (show x-(R.low).fee=y from ev) ▸ path
+      | choose =>
+        have path := emit_filter (r := R.choose) (by decide) pos allows enough
+        exact (show x-(R.choose).fee=y from ev) ▸ path
+      | «seal» =>
+        have path := emit_filter (r := R.«seal») (by decide) pos allows enough
+        exact (show x-(R.«seal»).fee=y from ev) ▸ path
 
 theorem send_run {s t : Mode × Nat} (h : Reaches Emission s t) : Sends (atMode s) (atMode t) := by
   induction h with

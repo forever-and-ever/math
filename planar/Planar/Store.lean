@@ -9,7 +9,7 @@ open Mortality Mortality.OneCounter Mortality.Compiler Mortality.Compiler.FixedF
 open Planar.Network
 
 /-- Number of columns in one address row. -/
-abbrev H : Nat := 120000
+abbrev H : Nat := 133533009
 /-- Final dispatch row. -/
 abbrev last : Nat := 400
 /-- Width of the complete address field. -/
@@ -22,6 +22,15 @@ def period := 30*C
 /-- Operations available after an edge has been selected. -/
 inductive O | half | third | two | three | hold | advance deriving DecidableEq,Repr
 
+/-- Common modulus distinguishing the final row and all operation colors. -/
+abbrev Q : Nat := 3609
+
+/-- Low residue distinguishing an operation from the source-state class. -/
+def O.color : O → Nat | .half => 0 | .third => 2 | .two => 3 | .three => 4 | .hold => 5 | .advance => 6
+
+/-- Required physical residue at the dispatch row. -/
+def O.residue (o : O) := Q-1-(9*last+o.color)
+
 /-- Physical operation implementing a supported instruction. -/
 def op : Instruction → O
   | .divideTwoOdd => .half | .divideThreeTwo => .third
@@ -30,10 +39,10 @@ def op : Instruction → O
 
 /-- Beginning of the operation’s disjoint interval of keys. -/
 def O.keyBase : O → Nat
-  | .half => 10000 | .third => 20000 | .two => 30000 | .three => 40000 | .hold => 50000 | .advance => 60000
+  | .half => 18766800 | .third => 37533602 | .two => 56300403 | .three => 75067204 | .hold => 93834005 | .advance => 112600806
 
 /-- Scale on a target state before the arithmetic operation. -/
-def O.factor : O → Nat | .half => 12 | .third => 18 | .two => 15 | .three => 10 | _ => 6
+def O.factor : O → Nat | .half => 43308 | .third => 64962 | .two => 54135 | .three => 36090 | _ => 21654
 
 /-- Column encoding the operation and its target state. -/
 def O.key (o : O) (t : Nat) := o.keyBase+o.factor*t
@@ -51,7 +60,7 @@ def O.exec : O → Nat → Nat → Prop
   | .hold | .advance => fun n y => y=n+2*C+1
 
 /-- Column encoding a logical state before edge selection. -/
-def lowState (s : Nat) := 6*s+1
+def lowState (s : Nat) := 21654*s+1
 
 /-- Physical length encoding a logical counter, row, and column. -/
 def pack (x row col : Nat) := C*(x+1)-(base+row*H+col+1)
@@ -108,7 +117,7 @@ def R.test (r : R) (v : Nat) : Bool := match r with
   | .choose => (fixedProgram.edges[row v]?).any fun e =>
       col v==lowState e.source && domain e.instruction (datum v)
   | .seal => (fixedProgram.edges[row v]?).any fun e => col v == (op e.instruction).key e.target
-  | .call o => row v==last && o.keyBase≤col v && col v<o.keyBase+10000
+  | .call o => v%Q==o.residue
 
 /-- Residue table with the final slot reserved. -/
 def R.mask (r : R) : ROM.Mask := ⟨period,by decide,fun v => v+1!=period && r.test v⟩
@@ -143,15 +152,31 @@ theorem edge_index_bound {i : Nat} {e : Edge Nat} (h : fixedProgram.edges[i]?=so
   have len : fixedProgram.edges.length=378 := by decide
   obtain ⟨hi,_⟩ := eq; unfold last; omega
 
-theorem tag_bounds (s : Nat) (h : s≤278) : 0<lowState s ∧ lowState s<10000 := by unfold lowState; omega
+theorem tag_bounds (s : Nat) (h : s≤278) : 0<lowState s ∧ lowState s<18766800 := by unfold lowState; omega
 
 theorem key_bounds (o : O) (t : Nat) (h : t≤278) :
-    10000 ≤ o.key t ∧ o.keyBase≤o.key t ∧ o.key t<o.keyBase+10000 ∧ o.key t<H := by
+    18766800 ≤ o.key t ∧ o.keyBase≤o.key t ∧ o.key t<o.keyBase+18766800 ∧ o.key t<H := by
   cases o <;> simp [O.key,O.factor,O.keyBase,H] <;> omega
 
-theorem key_class (o o' : O) (t : Nat) (ht : t≤278)
-    (lo : o'.keyBase ≤ o.key t) (hi : o.key t < o'.keyBase+10000) : o=o' := by
-  cases o <;> cases o' <;> simp [O.key,O.factor,O.keyBase] at lo hi ⊢ <;> omega
+theorem key_color (o : O) (t : Nat) : o.key t % Q = o.color := by
+  cases o <;> simp [O.key,O.keyBase,O.factor,O.color,Q] <;> omega
+
+theorem call_residue {n x i l : Nat} (h : Represents n x i l) (o : O) :
+    ((n%period)%Q=o.residue) ↔ (9*i+l)%Q=9*last+o.color := by
+  unfold Represents at h
+  cases o <;> simp [period,Q,O.residue,O.color,base,C,H,last] at h ⊢ <;> omega
+
+theorem input_cannot_call {i s : Nat} (o : O)
+    (h : (9*i+lowState s)%Q=9*last+o.color) : False := by
+  cases o <;> norm_num [Q,last,O.color,lowState] at h <;> omega
+
+theorem dispatch_unique {i t : Nat} {a o : O} (hi : i≤last)
+    (h : (9*i+a.key t)%Q=9*last+o.color) : i=last ∧ a=o := by
+  rw [Nat.add_mod, key_color] at h
+  cases a <;> cases o <;> norm_num [Q,last,O.color] at h hi ⊢ <;> omega
+
+theorem dispatch_key (o : O) (t : Nat) : (9*last+o.key t)%Q=9*last+o.color := by
+  rw [Nat.add_mod, key_color]; cases o <;> decide
 
 theorem domain_iff {e : Edge Nat} {x : Nat} (hs : SupportedInstruction e.instruction) :
     domain e.instruction ((x+1)%30)=true ↔ ∃ y, e.instruction.evaluate x=some y := by

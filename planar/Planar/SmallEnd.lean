@@ -140,8 +140,8 @@ theorem no_decider :
   rw [corr _ rank, mortal_iff]
   exact Main.mortalityFamily_iff_u2Halts n
 
-theorem planar_200 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=200 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_142 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=142 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,no_decider⟩
