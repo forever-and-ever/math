@@ -8,6 +8,13 @@ Reusable lemmas, obstructions, certificates, and partial mechanisms from unsucce
 are indexed in [`SALVAGE.md`](SALVAGE.md). Its evidence labels are authoritative; this file
 records only their strategic consequences.
 
+## Planar mortality, November 2026
+
+Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
+rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
+The result does not identify the smallest undecidable planar family. The dated descriptions
+of the entire planar row as unresolved below predate this bound.
+
 ## Mortality frontier, 2026-12-08
 
 The established minimal undecidable integer cells are **M₃(4), M₄(3), M₆(2)**.
