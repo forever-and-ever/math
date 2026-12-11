@@ -15,12 +15,19 @@ structure Mask where
   two_le : 2 ≤ span
   /-- Acceptance bit at each position. -/
   allowed : Nat → Bool
+  /-- Phase offset encoded in the delimiter digit. -/
+  color : Nat
 
 /-- The three symbols of the cyclic table. -/
 inductive Cat | yes | no | last deriving DecidableEq, Repr
 
 /-- Signed base-prime digit encoding a table symbol. -/
 def Cat.d : Cat → Int | .yes => -1 | .no => 1 | .last => 3
+
+/-- Virtual phase offset advertised by a delimiter. -/
+def Mask.offset (m : Mask) : Cat → Nat | .last => m.color | _ => 0
+/-- Table digit including its delimiter’s virtual phase. -/
+def Mask.code (m : Mask) (c : Cat) : Int := c.d+6*(m.offset c:Int)
 
 /-- Read a table entry, giving precedence to the delimiter. -/
 def Mask.cat (m : Mask) (i : Nat) : Cat :=
@@ -32,14 +39,14 @@ def suffix (f : Nat → Int) (i : Nat) : Nat → Int
   | k+1 => f i + P*suffix f (i+1) k
 
 /-- Integer encoding the table suffix starting at the given index. -/
-def Mask.rom (m : Mask) (i : Nat) := suffix (fun j => (m.cat j).d) i (m.span-i)
+def Mask.rom (m : Mask) (i : Nat) := suffix (fun j => m.code (m.cat j)) i (m.span-i)
 
 /-- Successor with wraparound at the delimiter. -/
 def Mask.next (m : Mask) (i : Nat) := (i+1)%m.span
 
 /-- Deletion digit including the wraparound correction. -/
 def Mask.read (m : Mask) (c : Cat) (b : Int) :=
-  c.d + b - (if c = .last then P*m.rom 0 else 0)
+  m.code c + b - (if c = .last then P*m.rom 0 else 0)
 
 theorem advance (m : Mask) {i : Nat} (hi : i<m.span) (b : Int) :
     m.rom i + b - m.read (m.cat i) b = P*m.rom (m.next i) := by
@@ -87,17 +94,23 @@ theorem read_marker {s t n : Nat} {a b d : Int} (h : a+1-d=P*b) :
 
 @[simp] theorem clear (q z n : Nat) : smear q 0 z n=point q z n := by simp [smear,point]
 
-private theorem offset_mod (m : Mask) {i : Nat} (hi : i<m.span) : P ∣ m.rom i-(m.cat i).d := by
+theorem shift_chart (q o z n : Nat) (h : Int) :
+    smear q h z n = smear (q+o) (h-6*(o:Int)) z n := by
+  simp only [smear,phasePoint_eq_integerVector,phaseShift,Nat.cast_add]
+  congr 1; ring
+
+private theorem offset_mod (m : Mask) {i : Nat} (hi : i<m.span) : P ∣ m.rom i-m.code (m.cat i) := by
   unfold Mask.rom
   rw [show m.span-i=(m.span-(i+1))+1 by omega,suffix]
   simp
 
 theorem tag (m : Mask) (q i z n : Nat) (hi : i<m.span) :
-    InPhaseAt codingPrime q ((m.cat i).d+digit z) (smear q (m.rom i) z n) := by
+    InPhaseAt codingPrime (q+m.offset (m.cat i)) ((m.cat i).d+digit z) (smear q (m.rom i) z n) := by
+  rw [shift_chart q (m.offset (m.cat i))]
   refine ⟨by cases m.cat i <;> cases z <;> simp [Cat.d,digit,ReservedDigit], _, _,
     one_sub_power_not_dvd _ _ codingPrime_isPrime.1 (by omega), ?_, SameLine.refl _⟩
   obtain ⟨u,hu⟩ := offset_mod m hi
-  have ha : m.rom i = (m.cat i).d + P*u := by omega
+  have ha : m.rom i-6*(m.offset (m.cat i):Int) = (m.cat i).d + P*u := by unfold Mask.code at hu;omega
   rw [ha]
   cases z with
   | zero => refine ⟨P^n + u*(1-P^(n+1)),?_⟩; simp [digit,pow_succ];ring
@@ -131,5 +144,18 @@ theorem normalized_guard {s t : Nat} {raw low k : Int} {v : Vec2}
     congr 1 <;> ring
   change LocalAt codingPrime ((letter s t low 0 0).act codingPrime v)
   rw [eq]; exact translate_local k hout
+
+theorem colored_guard {s t o : Nat} {raw low k : Int} {v : Vec2}
+    (congruent : raw=low+6*(o:Int)+P*k) (reserved : ReservedDigit low) (hin : LocalAt codingPrime v)
+    (hout : LocalAt codingPrime ((letter s t raw 0 0).act codingPrime v)) :
+    InPhaseAt codingPrime (s+o) low v := by
+  have eq : (letter s t raw 0 0).matrix codingPrime =
+      (letter (s+o) t (raw-6*(o:Int)) 0 0).matrix codingPrime := by
+    simp only [letter,PhysicalTemplate.matrix,physicalLetter,chart,chartInverse,phaseShift,mutation,deletion,
+      Sign.value,IntMatrix2.mul,Nat.cast_add]
+    congr 1 <;> ring
+  apply normalized_guard (k := k) (t := t) (raw := raw-6*(o:Int)) (by omega) reserved hin
+  change LocalAt codingPrime (((letter (s+o) t (raw-6*(o:Int)) 0 0).matrix codingPrime).cast.apply v)
+  rw [←eq];exact hout
 
 end Planar.ROM

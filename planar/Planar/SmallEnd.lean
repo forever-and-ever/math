@@ -46,7 +46,7 @@ private theorem lift {w : List Matrix2} (h : WordOver (matrices.map IntMatrix2.c
     obtain ⟨m,hm,rfl⟩ := List.mem_map.mp (h x (by simp))
     obtain ⟨a,ha,rfl⟩ := List.mem_map.mp hm
     obtain ⟨xs,hx,rfl⟩ := ih (fun l hl => h l (List.mem_cons_of_mem _ hl))
-    exact ⟨a::xs,fun l hl => (List.mem_cons.mp hl).elim (fun eq => eq.symm ▸ (valid_iff a).2 ha) (hx l),rfl⟩
+    exact ⟨a::xs,fun l hl => (List.mem_cons.mp hl).elim (fun eq => eq.symm ▸ (valid_iff a).2 (List.mem_filter.mp ha).1) (hx l),rfl⟩
 
 /-- Unary length at the boundary of an original machine configuration. -/
 def physicalLength (s : Configuration Nat) := pack s.counter 0 (lowState s.state)
@@ -77,7 +77,8 @@ theorem reachable (n : Nat) :
     refine ⟨xs.map (fun a => (value a).cast), ?_, ?_⟩
     · intro m hm
       obtain ⟨a,ha,rfl⟩ := List.mem_map.mp hm
-      exact List.mem_map.mpr ⟨_,List.mem_map.mpr ⟨a,(valid_iff a).1 (valid a ha),rfl⟩,rfl⟩
+      have mem := in_basis ((valid_iff a).1 (valid a ha))
+      exact List.mem_map.mpr ⟨_,List.mem_map.mpr ⟨representative a,mem,by simp [value,representative_word]⟩,rfl⟩
     · rw [flat_product]
       exact physicalWordAction_eq_product codingPrime (expand xs) (frame halt) ▸ act
 
@@ -140,8 +141,8 @@ theorem no_decider :
   rw [corr _ rank, mortal_iff]
   exact Main.mortalityFamily_iff_u2Halts n
 
-theorem planar_142 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=142 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_121 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=121 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,no_decider⟩

@@ -18,18 +18,12 @@ def O.input : Store.O → Nat
   | .half => A.half.input | .third => A.third.input | .two => A.two.input | .three => A.three.input
   | .hold | .advance => Network.growSource
 
-/-- Private phase-pair index of a transition. -/
-def idCode : Store.R → Nat
-  | .high => 0 | .choose => 1 | .low => 2 | .seal => 3
-  | .call .half => 4 | .call .third => 5 | .call .two => 6 | .call .three => 7
-  | .call .hold => 8 | .call .advance => 9
-
 /-- Phase at which the residue filter hands off. -/
 def dest (r : R) := match r with | .call o => Small.O.input o | _ => phase r.dst
 
 /-- Concrete table, phases and fee of a transition. -/
 def gate (r : R) : Gate :=
-  ⟨r.mask,phase r.src,2000+2*idCode r,2001+2*idCode r,dest r,r.fee⟩
+  ⟨r.mask,phase r.src,2000,2020,dest r,r.fee⟩
 
 /-- Common phase of the arithmetic selector. -/
 def dispatch := 1300
@@ -69,11 +63,35 @@ def Atom.word : Atom → Block
   | .loop => Network.Atom.growLoop.word
   | .finish => Network.Atom.growEnd.word
 
+/-- Owner of a delimiter, or the common ordinary reader. -/
+def Pass.owner (r : R) : Cat → R | .last => r | _ => .high
+/-- Instructions whose matrix depends on the selected table. -/
+def personal : Pass → Bool | .enter | .leave | .zero .last | .sync .last _ => true | _ => false
+
+/-- Canonical name of a matrix shared by several readers. -/
+def representative : Atom → Atom
+  | .rom r p => .rom (if personal p then r else .high) p | a => a
+
+/-- One name per shared reader instruction; private instructions are retained. -/
+def basis := list.filter fun a => a=representative a
 /-- Fixed nonsingular integer matrices of the table interpreter. -/
-def matrices := list.map (blockMatrix ∘ Atom.word)
+def matrices := basis.map (blockMatrix ∘ Atom.word)
 
 set_option maxRecDepth 100000 in
-theorem count : matrices.length+1=142 := by decide
+theorem count : matrices.length+1=121 := by decide
+
+theorem representative_word (a : Atom) : (representative a).word=a.word := by
+  cases a with
+  | rom r p =>
+    cases p with
+    | zero c => cases c <;> simp [representative,personal,Atom.word,Gate.word,Gate.hd,gate,Mask.read,Mask.code,Mask.offset]
+    | sync c b => cases c <;> simp [representative,personal,Atom.word,Gate.word,Gate.hd,gate,Mask.read,Mask.code,Mask.offset]
+    | enter | accept | leave => rfl
+  | _ => rfl
+
+theorem in_basis {a : Atom} (h : a∈list) : representative a ∈ basis := by
+  have finite : ∀ x ∈list, representative x ∈basis := by decide
+  exact finite a h
 
 /-- Structural admission predicate for generator names. -/
 def valid : Atom → Prop
@@ -95,15 +113,18 @@ inductive Role | bound (m : Mode) | inspect (r : R) | sync (r : R) | arith (a : 
 def role (q : Nat) : Role :=
   if q=dispatch then .dispatching else
   if q=phase .low then .bound .low else
-  if let some r := rules.find? (fun r => q=(gate r).test) then .inspect r else
-  if let some r := rules.find? (fun r => q=(gate r).sync) then .sync r else
+  if q=2000 then .inspect .high else
+  if let some r := rules.find? (fun r => q=2000+r.color) then .inspect r else
+  if q=2020 then .sync .high else
+  if let some r := rules.find? (fun r => q=2020+r.color) then .sync r else
   match Network.zone q with
   | .ready => .bound .high | .active a => .arith a | .returned a => .returnTo a
   | .grow => .grow | .growing => .growing | _ => .unused
 
 /-- Expected owner at the start of a filter instruction. -/
 def Pass.role (r : R) : ROM.Pass → Role
-  | .enter => .bound r.src | .zero _ | .accept => .inspect r | _ => .sync r
+  | .enter => .bound r.src | .zero c => .inspect (Pass.owner r c) | .accept => .inspect .high
+  | .sync c _ => .sync (Pass.owner r c) | .leave => .sync r
 
 /-- Expected phase owner for a generator. -/
 def Atom.role : Atom → Role
@@ -114,7 +135,7 @@ def Atom.role : Atom → Role
 /-- Actual source phase of the first underlying letter. -/
 def Atom.src : Atom → Nat
   | .select => phase .high | .turn | .exitOp _ => dispatch
-  | .rom r p => ((gate r).hd p).sourcePhase | .op _ l => l.sourcePhase | .back a => a.output
+  | .rom r p => (gate r).virtualSrc p | .op _ l => l.sourcePhase | .back a => a.output
   | .start => Network.growSource | .loop | .finish => Network.growScan
 
 /-- Required low digit of the source point. -/
@@ -128,9 +149,11 @@ theorem layout {x : Atom} (ok : valid x) : role x.src=x.role ∧ x.src<totalPhas
   simpa using List.all_eq_true.mp check x ((valid_iff x).1 ok)
 
 theorem phase_ok (m : Mode) : role (phase m)=.bound m ∧ phase m<totalPhaseCount := by cases m <;> decide
-theorem g_ok (r : R) : role (gate r).test=.inspect r ∧ role (gate r).sync=.sync r ∧
-    (gate r).test<totalPhaseCount ∧ (gate r).sync<totalPhaseCount ∧ (gate r).dst<totalPhaseCount := by
-  cases r <;> first | decide | (rename_i o;cases o <;> decide)
+theorem g_ok (r : R) (c : Cat) : role ((gate r).test+r.mask.offset c)=.inspect (Pass.owner r c) ∧
+    role ((gate r).sync+r.mask.offset c)=.sync (Pass.owner r c) ∧
+    (gate r).test+r.mask.offset c<totalPhaseCount ∧ (gate r).sync+r.mask.offset c<totalPhaseCount ∧
+    (gate r).dst<totalPhaseCount := by
+  cases c <;> cases r <;> first | decide | (rename_i o;cases o <;> decide)
 
 theorem ai (a : A) : role a.input=.arith a ∧ a.input<totalPhaseCount := by cases a <;> decide
 theorem ao (a : A) : role a.output=.returnTo a ∧ a.output<totalPhaseCount := by cases a <;> decide

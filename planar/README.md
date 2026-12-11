@@ -1,6 +1,6 @@
-# Mortality of 142 planar integer matrices
+# Mortality of 121 planar integer matrices
 
-There are **141 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
+There are **120 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
 decide whether adjoining a given rank-one integer matrix makes the family mortal.
 Only the kernel line of the last matrix varies. The least possible count is unknown.
 
@@ -17,8 +17,8 @@ Imagine two cyclic strings moving past the same reader. The first is the data:
 distinguished last position. The reader must accept precisely when the data marker
 meets a yes in the table. That is a lookup at *N* modulo the table length.
 
-The table is a single integer in base 51,859. Its digit is −1, 1 or 3 (yes, no or
-delimiter); the data digit is 0 or 1. Their **sum identifies both digits uniquely**.
+The table is a single integer in base 51,859. Its local digit is −1, 1 or 3 (yes, no or
+delimiter, after removing its table offset); the data digit is 0 or 1. Their **sum identifies both digits uniquely**.
 Six possible sums suffice no matter how long the table is. Reading the delimiter
 reloads the table. After a successful test, the reader keeps rotating both strings
 until the two end markers coincide, restoring the original unary data. A wrong
@@ -36,7 +36,12 @@ operation and target. A second table authenticates the resulting column against
 the **same row**. Finish advancing to a common dispatch row and call a shared
 arithmetic routine. Its result is already at row zero, in the target-state column.
 
-Four eleven-matrix filters handle the row and column edits. All six calls share
+Four tables handle the row and column edits. They **share the reader**. The delimiter
+of table *j* includes the offset 6*j* in its digit: in the physical coordinate
+this is exactly the shift of *j* phase slots. Thus ordinary yes/no digits use common
+matrices, but the delimiter authenticates the table before it reloads or exits.
+The four filters together use 23 distinct instruction names: seven common ones and
+four private ones per table. All six calls share
 one much cheaper selector: the row has 401 possible values and each operation
 has one of nine colors. The physical length modulo 3,609 identifies the pair
 on every reachable dispatch boundary. One entry, one full turn, and six exits
@@ -48,18 +53,18 @@ shows every successful run decodes to a real computation;
 
 | Generators | Count |
 | --- | ---: |
-| Four eleven-matrix filters | 44 |
+| Four filters with shared ordinary letters | 23 |
 | One six-way arithmetic selector | 8 |
 | Four shared arithmetic routines | 82 |
 | Four return letters and one three-letter addition routine | 7 |
 | Input rank-one separator | 1 |
-| **Total** | **142** |
+| **Total** | **121** |
 
 [SmallEnd](Planar/SmallEnd.lean) proves the full undecidability theorem
-`Planar.Small.planar_142` for the actual integer matrices. The saving is in the number
+`Planar.Small.planar_121` for the actual integer matrices. The saving is in the number
 of generators, not coefficient size: the table period is 1,606,402,098,270.
 The 502-matrix proof below avoids those tables and is the shorter route to planar
-undecidability after the original compiler. The [200-matrix intermediate construction](https://github.com/forever-and-ever/math/tree/91dc47b56583eea3d051d02ce417c2f1fbd08807/planar) uses a separate table for each call. Both current constructions replay with
+undecidability after the original compiler. An [independent-reader variant](https://github.com/forever-and-ever/math/tree/ac431f037c01c12a192ba05acd1ef8f60bbc2047/planar) uses 142 matrices. The [200-matrix intermediate construction](https://github.com/forever-and-ever/math/tree/91dc47b56583eea3d051d02ce417c2f1fbd08807/planar) uses a separate table for each call. Both current constructions replay with
 `scripts/check.sh planar`.
 
 ## The 502-matrix construction: one counter carries the address

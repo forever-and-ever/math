@@ -13,4 +13,4 @@
 'Planar.Small.count' depends on axioms: [propext, Quot.sound]
 'Planar.Small.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Small.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Planar.Small.planar_142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Small.planar_121' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -17,4 +17,4 @@ verify_environment Planar
 #print axioms Planar.Small.count
 #print axioms Planar.Small.parse
 #print axioms Planar.Small.mortal_iff
-#print axioms Planar.Small.planar_142
+#print axioms Planar.Small.planar_121

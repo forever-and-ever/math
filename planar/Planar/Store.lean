@@ -119,8 +119,14 @@ def R.test (r : R) (v : Nat) : Bool := match r with
   | .seal => (fixedProgram.edges[row v]?).any fun e => col v == (op e.instruction).key e.target
   | .call o => v%Q==o.residue
 
+/-- Distinct delimiter offsets for the transition tables. -/
+def R.color : R → Nat
+  | .high => 1 | .choose => 2 | .low => 3 | .seal => 4
+  | .call .half => 5 | .call .third => 6 | .call .two => 7 | .call .three => 8
+  | .call .hold => 9 | .call .advance => 10
+
 /-- Residue table with the final slot reserved. -/
-def R.mask (r : R) : ROM.Mask := ⟨period,by decide,fun v => v+1!=period && r.test v⟩
+def R.mask (r : R) : ROM.Mask := ⟨period,by decide,(fun v => v+1!=period && r.test v),r.color⟩
 
 /-- Number of zeros charged to the transition. -/
 def R.fee : R → Nat | .high => H | .low => 1 | .call o => o.fee | _ => 0

@@ -54,7 +54,7 @@ private theorem finish (r : R) (slow : r ∈ slowRules) {n : Nat} (enough : r.fe
     by_cases last : j+1=r.mask.span
     · have flag : r.mask.cat j=.last := by simp [Mask.cat,last]
       have move := leave_head (gate r) flag n
-      have shift := (Network.shifts (dest r) n r.fee (g_ok r).2.2.2.2).1 enough
+      have shift := (Network.shifts (dest r) n r.fee (g_ok r .yes).2.2.2.2).1 enough
       exact send (x := .rom r .leave) (by simp [valid,slow,symbols])
         (physicalWordAction_cons_sameLine codingPrime _ _ move shift)
     · have neq : r.mask.cat j≠.last := by simp [Mask.cat,last];split <;> decide
