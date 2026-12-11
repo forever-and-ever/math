@@ -344,8 +344,8 @@ check_collection() {
   assert_xpath_count 1 \
     "$article/section[h2[@id='frontier']]//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]"
   local table_stars="$article//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]//strong[contains(concat(' ', normalize-space(@class), ' '), ' new-result ') and normalize-space()='U★']"
-  assert_xpath_count 13 "$table_stars"
-  assert_xpath_count 13 "$table_stars/parent::a"
+  assert_xpath_count 14 "$table_stars"
+  assert_xpath_count 14 "$table_stars/parent::a"
   assert_xpath_count 5 \
     "$table_stars/parent::a[@href='/math/matrix_mortality/m3_5/#result']"
   assert_xpath_count 1 \

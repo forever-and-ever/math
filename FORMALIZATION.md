@@ -1,5 +1,11 @@
 # Formal Verification
 
+## Planar mortality
+
+[Planar](planar/README.md) checks the positive-counter construction and the cycle dictionary.
+`Planar.planar_5285` excludes a computable decider on the varying rank-one integer matrix.
+Replay with `scripts/check.sh planar`, including the transitive axioms and environment linters.
+
 ## Rational block reductions, 2026-12-08
 
 `RationalBlock.isolated` proves exact digit recovery against unbounded nonnegative

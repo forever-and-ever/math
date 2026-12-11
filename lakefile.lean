@@ -200,9 +200,15 @@ target paper pkg : FilePath := do
 target ledger pkg : FilePath :=
   Gate.action pkg "ledger" #[pkg.dir / "SALVAGE.md"] #[("awk", #["--version"])]
 
+/-- The planar companion has a separately pinned Lean and mathlib. -/
+target planar pkg : FilePath := do
+  let sources ← Gate.files pkg #["planar"] #["lean", "txt"]
+  Gate.action pkg "planar" (sources ++ #[pkg.dir / "Verification/Audit.lean",
+    pkg.dir / "scripts/check-proof-sources.sh"]) #[]
+
 target publication : Unit := do
-  return Job.mixArray #[← publishedProofs.fetch, ← html.fetch, ← paper.fetch]
+  return Job.mixArray #[← publishedProofs.fetch, ← planar.fetch, ← html.fetch, ← paper.fetch]
 
 target all : Unit := do
-  return Job.mixArray #[← proofs.fetch, ← html.fetch, ← symbolic.fetch,
+  return Job.mixArray #[← proofs.fetch, ← planar.fetch, ← html.fetch, ← symbolic.fetch,
     ← references.fetch, ← paper.fetch, ← ledger.fetch]

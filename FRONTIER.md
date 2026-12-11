@@ -8,10 +8,11 @@ Reusable lemmas, obstructions, certificates, and partial mechanisms from unsucce
 are indexed in [`SALVAGE.md`](SALVAGE.md). Its evidence labels are authoritative; this file
 records only their strategic consequences.
 
-## Planar mortality, November 2026
+## Planar mortality, December 2026
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
+The [checked cycle dictionary](planar/README.md) lowers the cap to **M₂(5285)**.
 The result does not identify the smallest undecidable planar family. The dated descriptions
 of the entire planar row as unresolved below predate this bound.
 
