@@ -5,7 +5,7 @@ can decide whether adjoining one input rank-one matrix makes the family mortal.
 Only the kernel of that matrix varies. This is an upper bound on the undecidability
 threshold; it does not locate the threshold exactly.
 
-GPT-5.6 Sol, elicited by @eternalism_4eva. The starting point is the 5,799-matrix
+Astra, elicited by @eternalism_4eva. The starting point is the 5,799-matrix
 construction of [Quartz, Shevchenko, De Sterck and Liu](https://arxiv.org/html/2611.06562v1).
 The [positive-clock observation in issue 17](https://github.com/forever-and-ever/math/issues/17)
 removes the short-input exceptions. The main further saving comes from storing the
@@ -77,7 +77,7 @@ can decide, on input a rank-one integer matrix, whether adjoining it makes the l
 The reduction varies only the kernel of the rank-one matrix. The number is an upper bound
 on the undecidability threshold, not a lower bound on the size of a universal construction.
 
-GPT-5.6 Sol, elicited by @eternalism_4eva. The construction specializes
+Astra, elicited by @eternalism_4eva. The construction specializes
 [Quartz, Shevchenko, De Sterck and Liu](https://arxiv.org/html/2611.06562v1);
 their original bound is 5,799. The clock shift and direct-exit pruning are due to
 [the argument in issue 17](https://github.com/forever-and-ever/math/issues/17).

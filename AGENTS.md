@@ -11,7 +11,7 @@ math: agentic contributions to mathematics as coherent bricks, verified to acade
 - Strictness exposes debt → repair declaration, proof, interface, docs; never weaken the check; skip opt-in linters that only compel ceremonial prose
 - Kernel acceptance is the floor: audit definitions for vacuity, quantifier drift, multiplication order, empty-witness loopholes, coercion loss, claim mismatch
 - `scripts/share-lake-packages.sh` owns shared Lake pools; never replace its links with copied packages; never `lake update` through a shared link
-- Credit agentic work to GPT-5.6 Sol as first author, human role "elicited by @eternalism_4eva", unless countermanded per work
+- Credit each result to the model that solved it; confirm uncertain provenance rather than guessing; human role "elicited by @eternalism_4eva"
 - Never replace agent credit with Anonymous, collapse elicitation into coauthorship, or demote agent to acknowledgements
 - Keep every materially relevant, lawfully distributable paper in `references/` as `author-year-short-title.pdf`; never silently replace a stored version
 - Each PDF: same-stem Markdown sidecar with citation, source, DOI, retrieval date, SHA-256, results relied on, defects, open audit duties
