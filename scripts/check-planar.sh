@@ -16,13 +16,13 @@ fi
    -z "$(git -C "$upstream" status --porcelain)" ]] || {
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
-modules=(Seed Prune Book Cycles Endpoint)
+modules=(Seed Prune Book Cycles Endpoint Address Tape Network Live Layout Arithmetic Trace Routine Decode Encode Undecidable)
 sources=()
 for mod in "${modules[@]}"; do sources+=("$root/planar/Planar/$mod.lean"); done
 bash "$root/scripts/check-proof-sources.sh" "${sources[@]}" "$root/planar/Audit.lean"
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
-mkdir -p "$out/Planar" "$out/Verification"
+mkdir -p "$out/Planar" "$out/Verification" "$out/PortParser"
 cd "$upstream"
 # Dispatch through elan, not the parent Lake process's sysroot.
 unset LEAN_SYSROOT LEAN_PATH LEAN_SRC_PATH ELAN_TOOLCHAIN
@@ -37,6 +37,19 @@ fi
   export LEAN_PATH="$out:$LEAN_PATH"
   opts=(-DautoImplicit=false -DwarningAsError=true)
   lean "${opts[@]}" --root="$root" -o "$out/Verification/Audit.olean" "$root/Verification/Audit.lean"
+  for mod in GlobalOddHalving GlobalTernaryDivision GlobalContractions; do
+    # Re-elaborate exactly the pinned parser proof in a sibling namespace.
+    # Its finite-word lemma is private upstream; only that interface is exposed.
+    # No upstream source or generated derivative is distributed with this repository.
+    sed -e "s/namespace Mortality.Compiler.$mod$/namespace Mortality.Compiler.Port$mod/" \
+      -e "s/end Mortality.Compiler.$mod$/end Mortality.Compiler.Port$mod/" \
+      -e "s/^private theorem localOddHalvingWord_forced_to_endpoint$/theorem localOddHalvingWord_forced_to_endpoint/" \
+      -e "s/^private theorem localTernaryWord_unique$/theorem localTernaryWord_unique/" \
+      -e "s/^private theorem localContractTwoWord_unique$/theorem localContractTwoWord_unique/" \
+      -e "s/^private theorem localContractThreeWord_unique$/theorem localContractThreeWord_unique/" \
+      "Mortality/Compiler/$mod.lean" > "$out/PortParser/$mod.lean"
+    lean "${opts[@]}" --root="$out" -o "$out/PortParser/$mod.olean" "$out/PortParser/$mod.lean"
+  done
   for mod; do
     lean "${opts[@]}" --root="$root/planar" -o "$out/Planar/$mod.olean" "$root/planar/Planar/$mod.lean"
   done
