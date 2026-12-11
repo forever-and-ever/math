@@ -1,17 +1,63 @@
-# Mortality of 502 planar integer matrices
+# Mortality of 200 planar integer matrices
 
-There exist **501 fixed nonsingular integer 2 × 2 matrices** such that no algorithm
-can decide whether adjoining one input rank-one matrix makes the family mortal.
-Only the kernel of that matrix varies. This is an upper bound on the undecidability
-threshold; it does not locate the threshold exactly.
+There are **199 fixed nonsingular integer 2 × 2 matrices** for which no algorithm can
+decide whether adjoining a given rank-one integer matrix makes the family mortal.
+Only the kernel line of the last matrix varies. The least possible count is unknown.
 
-Astra, elicited by @eternalism_4eva. The starting point is the 5,799-matrix
-construction of [Quartz, Shevchenko, De Sterck and Liu](https://arxiv.org/html/2611.06562v1).
-The [positive-clock observation in issue 17](https://github.com/forever-and-ever/math/issues/17)
-removes the short-input exceptions. The main further saving comes from storing the
-instruction address in the data rather than building a separate arithmetic circuit for each caller.
+Astra, elicited by @eternalism_4eva. [Quartz, Shevchenko, De Sterck and Liu](https://arxiv.org/html/2611.06562v1)
+established planar undecidability with 5,799 matrices. The
+[positive-clock argument in issue 17](https://github.com/forever-and-ever/math/issues/17)
+removes their short-input exceptions. Two further changes reduce the count: store
+the program address in the counter, then store the program’s lookup tables in matrix entries.
 
-## One counter carries the address
+## Eleven matrices read a table of any finite length
+
+Imagine two cyclic strings moving past the same reader. The first is the data:
+*N* zeros followed by one marker. The second is a table of yes/no bits with a
+distinguished last position. The reader must accept precisely when the data marker
+meets a yes in the table. That is a lookup at *N* modulo the table length.
+
+The table is a single integer in base 51,859. Its digit is −1, 1 or 3 (yes, no or
+delimiter); the data digit is 0 or 1. Their **sum identifies both digits uniquely**.
+Six possible sums suffice no matter how long the table is. Reading the delimiter
+reloads the table. After a successful test, the reader keeps rotating both strings
+until the two end markers coincide, restoring the original unary data. A wrong
+digit escapes the coding prime’s integral region and cannot return. Thus a matrix
+word cannot use a failed lookup as a successful one. See [ROM](Planar/ROM.lean),
+[Filter](Planar/Filter.lean), [decoding](Planar/ReadMask.lean) and [encoding](Planar/EmitMask.lean).
+
+## One table-driven interpreter runs the program
+
+Pack three fields in one unary length: the logical counter, an instruction row,
+and a column. At a boundary the row is zero and the column names the current
+machine state. Advance rows until an edge matches both that state and the counter
+test. Hold the row fixed while advancing the column to that edge’s prescribed
+operation and target. A second table authenticates the resulting column against
+the **same row**. Finish advancing to a common dispatch row and call a shared
+arithmetic routine. Its result is already at row zero, in the target-state column.
+
+Four filters handle the row and column edits; six select routine calls.
+The bounds on each edit prevent the column from wrapping into a different row
+or the row from wrapping into the data. [StoreSound](Planar/StoreSound.lean)
+shows every successful run decodes to a real computation;
+[StoreComplete](Planar/StoreComplete.lean) builds one for each halting input.
+
+| Generators | Count |
+| --- | ---: |
+| Ten eleven-matrix filters | 110 |
+| Four shared arithmetic routines | 82 |
+| Four return letters and one three-letter addition routine | 7 |
+| Input rank-one separator | 1 |
+| **Total** | **200** |
+
+[SmallEnd](Planar/SmallEnd.lean) proves the full undecidability theorem
+`Planar.Small.planar_200` for the actual integer matrices. The saving is in the number
+of generators, not coefficient size: the table period is 1,443,600,000.
+The 502-matrix proof below avoids those tables and is the shorter route to planar
+undecidability after the original compiler. Both constructions replay with
+`scripts/check.sh planar`.
+
+## The 502-matrix construction: one counter carries the address
 
 For logical state q and counter x, set K = 30,001 and B(q) = 6,001 + 6q. The physical
 unary length is N = K(x+1) − B(q) − 1. Its residue modulo K identifies q. A scanner with

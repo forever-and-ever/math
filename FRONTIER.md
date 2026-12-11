@@ -12,7 +12,7 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [checked shared-routine compiler](planar/README.md) lowers the cap to **M₂(502)**.
+The [checked table interpreter](planar/README.md) lowers the cap to **M₂(200)**.
 The result does not identify the smallest undecidable planar family. The dated descriptions
 of the entire planar row as unresolved below predate this bound.
 

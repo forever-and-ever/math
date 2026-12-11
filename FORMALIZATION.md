@@ -2,8 +2,8 @@
 
 ## Planar mortality
 
-[Planar](planar/README.md) checks the positive-counter construction, cycle dictionary, and residue-addressed compiler.
-`Planar.Network.planar_502` excludes a computable decider on the varying rank-one integer matrix.
+[Planar](planar/README.md) checks the positive-counter construction, cycle dictionary, residue-addressed compiler and table interpreter.
+`Planar.Small.planar_200` excludes a computable decider on the varying rank-one integer matrix.
 Replay with `scripts/check.sh planar`, including the transitive axioms and environment linters.
 
 ## Rational block reductions, 2026-12-08

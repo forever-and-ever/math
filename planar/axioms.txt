@@ -8,3 +8,9 @@
 'Planar.Network.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Network.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Network.planar_502' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.ROM.symbol_count' does not depend on any axioms
+'Planar.Store.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Small.count' depends on axioms: [propext, Quot.sound]
+'Planar.Small.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Small.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Small.planar_200' depends on axioms: [propext, Classical.choice, Quot.sound]

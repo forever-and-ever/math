@@ -1,4 +1,4 @@
-import Planar.Undecidable
+import Planar.SmallEnd
 import Verification.Audit
 
 verify_environment Planar
@@ -12,3 +12,9 @@ verify_environment Planar
 #print axioms Planar.Network.decode
 #print axioms Planar.Network.mortal_iff
 #print axioms Planar.Network.planar_502
+#print axioms Planar.ROM.symbol_count
+#print axioms Planar.Store.decode
+#print axioms Planar.Small.count
+#print axioms Planar.Small.parse
+#print axioms Planar.Small.mortal_iff
+#print axioms Planar.Small.planar_200

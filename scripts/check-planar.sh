@@ -16,7 +16,7 @@ fi
    -z "$(git -C "$upstream" status --porcelain)" ]] || {
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
-modules=(Seed Prune Book Cycles Endpoint Address Tape Network Live Layout Arithmetic Trace Routine Decode Encode Undecidable)
+modules=(Seed Prune Book Cycles Endpoint Address Tape Network Live Layout Arithmetic Trace Routine Decode Encode Undecidable ROM Filter Store StoreSound StoreComplete Small ReadMask EmitMask SmallArithmetic SmallMachine SmallEnd)
 sources=()
 for mod in "${modules[@]}"; do sources+=("$root/planar/Planar/$mod.lean"); done
 bash "$root/scripts/check-proof-sources.sh" "${sources[@]}" "$root/planar/Audit.lean"
