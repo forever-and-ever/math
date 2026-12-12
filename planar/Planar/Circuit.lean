@@ -1,9 +1,9 @@
 import Planar.Prefix
 
 /-!
-# The fourteen instructions
+# The thirteen instructions
 
-The two translations and the initial split start with the synchronized
+The translation and the initial split start with the synchronized
 table exit. The two single-digit deletions also serve as loops in the
 arithmetic charts. The same split can be taken in either guessing phase.
 -/
@@ -20,8 +20,6 @@ structure Board where
   load : Pipe
   /-- After synchronization remove the table, exposing the unary stream. -/
   strip : Pipe
-  /-- One column. -/
-  skip : Nat
   /-- Fixed subtraction after a contraction. -/
   fee : Ratio → Nat
   /-- The half exit also checks the following digit. -/
@@ -53,8 +51,8 @@ abbrev kick : Int := 162*(1-P)^3*(8+P)*(1+P)
 
 theorem ink_def : ink = Q*(1-P) := by decide
 
-/-- The three instructions available at an aligned end. -/
-inductive Command | slide | rise | pick deriving DecidableEq, Repr
+/-- The two instructions available at an aligned end. -/
+inductive Command | rise | pick deriving DecidableEq, Repr
 
 /-- The alphabet, including the two shared rotations. -/
 inductive Key
@@ -67,8 +65,7 @@ namespace Key
 
 /-- The entire fixed deck. -/
 def all : List Key :=
-  [.zero, .one, .issue .slide, .issue .rise,
-    .issue .pick, .split, .arm, .half, .third, .test, .twins, .pair, .mirror, .triple]
+  [.zero, .one, .issue .rise, .issue .pick, .split, .arm, .half, .third, .test, .twins, .pair, .mirror, .triple]
 
 /-- First digit. -/
 def guard : Key → Int
@@ -92,7 +89,7 @@ def extra : Key → List Int
 /-- Complete digit guard. -/
 def code (a : Key) := a.guard :: a.extra
 
-/-- The synchronization signature, common to all three commands. -/
+/-- The synchronization signature, common to both commands. -/
 abbrev stop : List Int := [ink,0,-ink]
 
 /-- Subtract a fixed cost and read the address table. -/
@@ -100,8 +97,6 @@ def pay (b : Board) (r : Ratio) := (Pipe.drain (b.fee r)).chain b.load
 
 /-- The command acts on the stream after the mask has been removed. -/
 def command (b : Board) : Command → Pipe
-  | .slide => (Pipe.port 1 0 1 1 (by decide) (by decide)).chain
-      ((Pipe.drain b.skip).chain b.load)
   | .rise => Pipe.port 1 0 (-9*H) (1-27*P^(b.rise+b.fee .three)) (by decide) (by decide)
   | .pick => Pipe.port T Q (kick*T) (T-27*L) (by decide) (by decide)
 

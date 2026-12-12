@@ -1,110 +1,80 @@
-import Planar.Fingerprint
+import Planar.Tariff
 
 /-!
-# How much information survives the mask?
+# A landing fixes the slot
 
-For a candidate length, h clears the denominator of the operation.
-The expected column has numerator A−B and the absolute slot U−V,
-both modulo a counter stride. The mask tests each separately.
+The marker of a proposed landing gives a congruence. Both sides of the
+cleared equation are smaller than the prime, even on an attempted escape
+from the range of slots. The remaining equation acts on the counter.
 -/
 
-namespace Planar.Street.Gauge
-open Locks
+namespace Planar.Drum.Scale
+open Mortality Sieve
+variable {g : Scale} {p m t j y : Nat} {r : Ratio}
 
-/-- The linear equation left by a translation or a contraction. -/
-def Impact (g : Gauge) (n h A B U V : Nat) : Prop :=
-  h*n + A + g.width*V ≡ h*g.bias+B+g.width*U [MOD g.stride]
+theorem stamp_at (low : j≤limit) (tag : pin j ∣ m) :
+    m+g.bias ≡ j [MOD pin j] := by
+  simpa only [zero_add] using tag.modEq_zero_nat.add (g.stamp j low)
 
-variable {g : Gauge} {n h A B U V w c d z : Nat}
+theorem Code.at_slot (h : g.Code p y t) (low : j≤limit) :
+    p+g.bias ≡ t [MOD pin j] := by
+  rw [h]
+  simpa only [zero_add] using ((dvd_mul_of_dvd_left (g.clear j low) y).modEq_zero_nat.add_right t)
 
-private theorem Impact.horizontal (eq : g.Impact n h A B U V)
-    (marks : g.Marks n w c) (bound : c≤ramp+goal) (small : h≤5)
-    (left : A<limit) (right : B≤10*ramp) : A=h*c+B := by
-  obtain ⟨div,shift⟩ := g.horizontal c bound
-  have stride : column c ∣ g.stride := dvd_mul_of_dvd_left div _
-  have off := (dvd_mul_of_dvd_left div w).modEq_zero_nat
-  have tag := marks _ (dvd_mul_of_dvd_right stride 30) (by simpa using shift.add off)
-  have lhs := ((dvd_mul_of_dvd_right tag h).modEq_zero_nat.add_right A).add
-    (dvd_mul_of_dvd_left div V).modEq_zero_nat
-  have rhs := ((shift.mul_left h).add_right B).add
-    (dvd_mul_of_dvd_left div U).modEq_zero_nat
-  rw [zero_add,add_zero] at lhs
-  rw [add_zero] at rhs
-  have big : limit<column c := pin_bound _
-  have u := Nat.mul_le_mul_right c small
-  exact ((lhs.symm.trans (eq.of_dvd stride)).trans rhs).eq_of_lt_of_lt
-    (left.trans big) (by
-      unfold limit ramp at big
-      unfold ramp goal at bound
-      unfold ramp at right
-      omega)
+theorem Code.drop (src : g.Code p y t) (step : p=m+period)
+    (hi : t≤limit) (low : j≤limit) (tag : pin j ∣ m) :
+    t=j+period ∧ g.Code m y j := by
+  have eq := src.at_slot low
+  rw [step,add_right_comm m] at eq
+  have land : t ≡ j+period [MOD pin j] :=
+    eq.symm.trans ((stamp_at (g := g) low tag).add_right period)
+  have big := large j
+  unfold limit at hi low
+  have same := land.eq_of_lt_of_lt (by omega) (by omega)
+  unfold Code at src ⊢
+  exact ⟨same,by omega⟩
 
-private theorem Impact.vertical (eq : g.Impact n h A B U V)
-    (col : A=h*c+B) (tag : d ∣ n) (part : d ∣ g.slots)
-    (unit : Nat.Coprime d g.width) (align : g.bias+g.width*z ≡ c [MOD d]) :
-    U ≡ h*z+V [MOD d] := by
-  have step := eq.symm.of_dvd (dvd_mul_of_dvd_right part g.width)
-  rw [col] at step
-  have rhs := ((dvd_mul_of_dvd_right tag h).modEq_zero_nat.add_right (h*c+B)).add_right
-    (g.width*V)
-  rw [zero_add] at rhs
-  have same := (step.trans rhs).trans (((align.symm.mul_left h).add_right B).add_right (g.width*V))
-  rw [show h*(g.bias+g.width*z)+B+g.width*V=h*g.bias+B+g.width*(h*z+V) by ring] at same
-  exact Nat.ModEq.cancel_left_of_coprime unit.gcd_eq_one
-    (Nat.ModEq.add_left_cancel' _ same)
+theorem Code.land (src : g.Code p y t) (step : g.Fire r p m)
+    (hi : t≤limit) (low : j≤limit) (tag : pin j ∣ m) :
+    r.den*t+cost r = r.num*j := by
+  have capture := ((src.at_slot low).mul_left r.den).add_right (cost r)
+  rw [step] at capture
+  have eq := capture.symm.trans ((stamp_at (g := g) low tag).mul_left _)
+  have big := large j
+  obtain ⟨_,le⟩ := cost_size r
+  unfold limit at hi low
+  refine eq.eq_of_lt_of_lt ?_ ?_
+  · cases r <;> simp only [Ratio.num,Ratio.den] at le ⊢ <;> omega
+  · cases r <;> simp only [Ratio.num] <;> omega
 
-private theorem Impact.at_zero (eq : g.Impact n h A B U V)
-    (col : A=h*c+B) {x : Nat} (marks : g.Marks n (g.level x 0) c)
-    (part : d ∣ g.slots) (unit : Nat.Coprime d g.width)
-    (shift : g.bias ≡ c [MOD d]) : U ≡ V [MOD d] := by
-  have stride : d ∣ g.stride := dvd_mul_of_dvd_right part _
-  have zero : d ∣ g.level x 0 := by simpa [level] using dvd_mul_of_dvd_left part x
-  have tag := marks _ (dvd_mul_of_dvd_right stride 30)
-    (by simpa using shift.add (dvd_mul_of_dvd_right zero g.width).modEq_zero_nat)
-  simpa using eq.vertical (z := 0) col tag part unit (by simpa using shift)
+theorem Code.counter (src : g.Code p y t) (step : g.Fire r p m)
+    (land : r.den*t+cost r = r.num*j) :
+    ∃ x, g.Code m x j ∧ r.den*y=r.num*x := by
+  have eq : g.stride*(r.den*y)+r.num*j=r.num*(m+g.bias) := by
+    rw [← step,src,← land]
+    ring
+  have div : r.num ∣ g.stride*(r.den*y) :=
+    (Nat.dvd_add_left (dvd_mul_right r.num j)).mp ⟨_,eq⟩
+  have co : Nat.Coprime r.num g.stride := by
+    have small : Nat.Coprime 6 g.stride := by
+      rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_rec 6, g.low]
+      decide
+    exact small.of_dvd_left (by cases r <;> decide)
+  obtain ⟨x,update⟩ := co.dvd_of_dvd_mul_left div
+  refine ⟨x,?_,update⟩
+  rw [update,Nat.mul_left_comm g.stride r.num,← Nat.mul_add] at eq
+  exact (Nat.eq_of_mul_eq_mul_left (num_pos r) eq).symm
 
-/-- A legal landing is on the axis, on the calibration path, or
-at an authenticated position on the comb. -/
-inductive Landing (g : Gauge) (n h A B U V : Nat) : Prop
-  | axis (align : A=B)
-  | path {i : Nat} (lo : 0 < i) (hi : i≤ramp) (col : A=h*i+B)
-      (slot : U ≡ V [MOD pin i]) (anchorSlot : U ≡ V [MOD Nat.gcd anchor (i-1)])
-  | comb {y s l c : Nat} (pos : 0<l) (road : g.site y s l c) (col : A=h*(ramp+c)+B)
-      (slot : U ≡ h*l+V [MOD pin (index l c)])
-      (auth : ∀ x, g.Code n (g.level x l) (ramp+c) → g.site x s l c)
+theorem Fire.exit (step : g.Fire r p m) (src : g.Code p y t) (endAt : period ∣ m) :
+    r.den*t+cost r ≡ r.num*0 [MOD period] := by
+  have eq := ((src.vertical.add g.offset_high.modEq_zero_nat).mul_left r.den).add_right (cost r)
+  rw [step,add_zero t] at eq
+  exact eq.symm.trans ((dvd_add endAt g.offset_high).modEq_zero_nat.mul_left _)
 
-theorem locate (legal : g.Legal n) (eq : g.Impact n h A B U V)
-    (small : h≤5) (left : A<limit) (right : B≤10*ramp) :
-    g.Landing n h A B U V := by
-  obtain ⟨w,c,p,marks⟩ := legal
-  have col := eq.horizontal marks p.bound small left right
-  cases p with
-  | axis => exact .axis (by simpa using col)
-  | path x c lo hi =>
-    obtain ⟨dv,co,shift⟩ := g.vertical c lo hi
-    refine .path lo hi col (eq.at_zero col marks dv co shift) ?_
-    let e := Nat.gcd anchor (c-1)
-    have part : e ∣ 30*anchor := (Nat.gcd_dvd_left _ _).trans (dvd_mul_left _ _)
-    have last : e ∣ c-1 := Nat.gcd_dvd_right _ _
-    have offset : g.bias ≡ c [MOD e] := (g.base.of_dvd part).trans
-      ((Nat.modEq_iff_dvd' lo).mpr last)
-    have unit : Nat.Coprime e g.width := by
-      refine Nat.coprime_of_dvd fun p hp pe pw => ?_
-      have sum : p ∣ g.width+1 := pe.trans (part.trans g.step)
-      exact hp.one_lt.not_ge (Nat.le_of_dvd (by decide : 0<1) ((Nat.dvd_add_right pw).mp sum))
-    exact eq.at_zero col marks ((Nat.gcd_dvd_left _ _).trans g.floor) unit offset
-  | @comb y s l c pos road =>
-    obtain ⟨slot,bound⟩ := bounds road
-    have size := index_bound slot bound
-    obtain ⟨part,co,_⟩ := g.vertical _ size.1 size.2.le
-    have key := g.align _ _ pos slot bound
-    have stride : pin (index l c) ∣ g.stride := dvd_mul_of_dvd_right part _
-    have zero := (dvd_mul_of_dvd_right (dvd_mul_of_dvd_left part y) g.width).modEq_zero_nat
-    have tag := marks _ (dvd_mul_of_dvd_right stride 30) (by
-      rw [level,mul_add,← add_assoc]
-      simpa using ((zero.add_left g.bias).add_right (g.width*l)).trans
-        (by rw [add_zero]; exact key))
-    exact .comb pos road col (eq.vertical col tag part co key)
-      (fun _ code => confirmed marks code road)
+theorem landing_bounds (r : Ratio) (hit : r.den*t+cost r=r.num*j)
+    (ok : j≤limit) : t≤100*period ∧ 200*period≤j := by
+  have bounds := (cost_size r).1
+  unfold limit at ok
+  cases r <;> simp only [Ratio.num,Ratio.den] at bounds hit <;> omega
 
-end Planar.Street.Gauge
+end Planar.Drum.Scale

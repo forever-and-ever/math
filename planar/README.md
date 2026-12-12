@@ -1,42 +1,47 @@
-# Mortality of 15 planar integer matrices
+# Mortality of 14 planar integer matrices
 
-**14 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**13 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
 Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/math/matrix_mortality/planar_mortality/)
-· [Lean theorem](Planar/StreetEnd.lean) · [Axiom snapshot](Frontier.txt)
+· [Lean theorem](Planar/DrumEnd.lean) · [Axiom snapshot](Frontier.txt)
 · [Earlier proofs](Archive.md)
 
 ## Reading the proof
 
-1. [Calls](Planar/Calls.lean) groups the reversed program of [Quartz, Shevchenko,
-   De Sterck and Liu](https://arxiv.org/html/2611.06562v1) into tests followed
-   by one arithmetic step. The start is label 278 with counter zero.
-2. [Street](Planar/Street.lean) lays out the instructions in rows. Two
-   translations walk up an input column and along its row. Only enabled
-   instructions have exits one step above the row.
-3. The [table reader](Planar/Lookup.lean) must accept multiples of every
-   address it accepts. [Numbering](Planar/Numbering.lean) defines this
-   enlarged set. [Gauge](Planar/Gauge.lean) assigns prime divisors to
-   positions so that a [translation](Planar/Motion.lean) or a
-   [contraction](Planar/Settlement.lean) cannot exploit the extra addresses.
-   [Decoding](Planar/DecodeStreet.lean) and [compilation](Planar/Compile.lean)
-   prove the two directions.
-4. [Circuit](Planar/Circuit.lean) lists the 14 matrices. Two delete digits,
-   three issue commands and nine implement the arithmetic. Constant zeros,
-   constant ones and [alternating bits](Planar/Stripes.lean) serve as blanks.
-   [Division](Planar/Division.lean) compares distances to recognize halves
-   and thirds. [Collision](Planar/Collision.lean) and [Pair](Planar/Pair.lean)
-   compare two more distances to recognize fifths.
-5. [Interpreter](Planar/Interpreter.lean) proves exact reachability for
-   unrestricted matrix words. [StreetEnd](Planar/StreetEnd.lean) supplies
-   the primitive-recursive rank-one input, the nonempty projective reduction
-   and `Planar.Street.planar_15`.
+In the numerical graph, look from the input back toward the fixed origin.
+Each step multiplies a positive integer by 2, 3, 5/2 or 5/3, or subtracts
+one fixed length. Both **2 then 5/2** and **3 then 5/3** multiply by five.
+The clock can tick without changing either counter and at the same time
+write a bit of the next instruction.
 
-The bound counts matrices, not bits. The fixed table uses a simultaneous
-congruence construction with more than 10¹⁶ primes. For a shorter route
-without this construction, see the [17-matrix proof](Archive.md).
+1. [Machine](Planar/Machine.lean) encodes the two counters of Ivanov’s U2
+   as the exponents of 2 and 3. [Drum](Planar/Drum.lean) schedules nineteen
+   beats per instruction. [Packet](Planar/Packet.lean) recovers the chosen
+   arithmetic and next label from a register of 33 base-five digits.
+   [Unwind](Planar/Unwind.lean) checks arbitrary walks;
+   [Deliver](Planar/Deliver.lean) writes every required instruction.
+2. [Flywheel](Planar/Flywheel.lean) puts the schedule and register in one
+   slot. The [table](Planar/Mark.lean) accepts every multiple of a permitted
+   address. A distinct prime for each slot forces the right landing
+   [even under this enlargement](Planar/Impact.lean). Every route must
+   [cross the required test](Planar/DecodeDrum.lean).
+   [EncodeDrum](Planar/EncodeDrum.lean) proves exactness.
+3. [Circuit](Planar/Circuit.lean) lists the 13 matrices. Two delete digits,
+   two issue commands and nine implement the arithmetic. Constant zeros,
+   constant ones and [alternating bits](Planar/Stripes.lean) serve as blanks.
+   [Division](Planar/Division.lean) compares distances for halves and thirds.
+   [Collision](Planar/Collision.lean) and [Pair](Planar/Pair.lean) compare
+   two more distances for fifths.
+4. [Interpreter](Planar/Interpreter.lean) proves exact reachability for
+   unrestricted matrix words. [DrumEnd](Planar/DrumEnd.lean) supplies the
+   primitive-recursive rank-one input, the nonempty projective reduction
+   and `Planar.Drum.planar_14`.
+
+The bound counts matrices, not bits. The fixed table uses more than 10³⁸
+primes. For a shorter route without a divisibility table, see the
+[17-matrix proof](Archive.md).
 
 ## Verification
 

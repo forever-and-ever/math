@@ -12,23 +12,24 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [divisibility construction](planar/README.md) gives **M₂(15)**:
-14 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 14 nonsingular controls: the endpoints are distinct, so the
-projective gap is nonempty. The open mortality counts in dimension two are 3–14.
+The [binary register construction](planar/README.md) gives **M₂(14)**:
+13 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 13 nonsingular controls. The endpoints are distinct, so the
+projective word is nonempty. The open mortality counts in dimension two are 3–13.
 
-Two digit deletions read the program and scan three arithmetic backgrounds:
-constant zero, constant one and alternating bits. The table has no switch
-between checking and synchronization. This forces the legal lengths to be
-closed under multiples. Assign prime divisors to columns and slots so that
-any reachable move into this enlarged set still has the intended meaning.
-One must also rule out contractions from the path that tests these primes.
+Two digit deletions serve as three arithmetic backgrounds: constant zero,
+constant one and alternating bits. A table read in a single phase must accept
+all multiples of a legal length. Prime divisors identify which slots a move
+can reach. Read the numerical graph backwards. Multiplication by five has
+two spellings: 2 then 5/2, or 3 then 5/3. They leave the two counter exponents
+alone and write different bits in a base-five register. This carries all the
+control information, so only one translation is necessary.
 
-Three commands select a translation in either of two directions or a
-contraction. Nine letters finish the arithmetic. A split and two marker
-scans already have multiple uses. A further merger must exclude words
-that enter the wrong calculation, including false markers that pass the
-first digit check. The construction gives no decidability lower bound.
+That leaves two commands and nine arithmetic letters. A smaller arithmetic
+alphabet must preserve the independent effects of the four ratios or supply
+a different counter encoding. A proposed merger has to rule out unintended
+words as well as computing the desired result. This construction gives no
+decidability lower bound.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

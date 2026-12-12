@@ -1,23 +1,24 @@
-import Planar.StreetEnd
+import Planar.DrumEnd
 import Verification.Audit
 
 verify_environment Planar
 #print axioms Planar.Sieve.Test.firstGuess
 #print axioms Planar.Sieve.Ribbon.lookup
 #print axioms Planar.Sieve.Stencil.exact_run
-#print axioms Planar.Street.anchor_block
-#print axioms Planar.Street.Gauge.exists_gauge
-#print axioms Planar.Street.Gauge.confirmed
-#print axioms Planar.Street.Gauge.locate
-#print axioms Planar.Street.Gauge.Cursor.pay
-#print axioms Planar.Street.Gauge.decode
-#print axioms Planar.Street.Gauge.compile_run
-#print axioms Planar.Street.count
-#print axioms Planar.Street.nonsingular
-#print axioms Planar.Street.target_effective
-#print axioms Planar.Street.effective
-#print axioms Planar.Street.rank
-#print axioms Planar.Street.reachable
-#print axioms Planar.Street.positive_reachable
-#print axioms Planar.Street.mortal_iff
-#print axioms Planar.Street.planar_15
+#print axioms Planar.Drum.Past.next
+#print axioms Planar.Drum.Past.axis
+#print axioms Planar.Drum.compile
+#print axioms Planar.Drum.scale_exists
+#print axioms Planar.Drum.Shows.read
+#print axioms Planar.Drum.Scale.Code.land
+#print axioms Planar.Drum.Scale.decode
+#print axioms Planar.Drum.Scale.exact_input
+#print axioms Planar.Drum.count
+#print axioms Planar.Drum.nonsingular
+#print axioms Planar.Drum.target_effective
+#print axioms Planar.Drum.effective
+#print axioms Planar.Drum.rank
+#print axioms Planar.Drum.reachable
+#print axioms Planar.Drum.positive_reachable
+#print axioms Planar.Drum.mortal_iff
+#print axioms Planar.Drum.planar_14

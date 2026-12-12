@@ -16,8 +16,6 @@ structure Stencil where
   multiples : ∀ {n m}, legal n → n ∣ m → legal m
   spaced : ∀ n, legal n → 7 ∣ n
   cycle : ∀ n, 0 < n → (legal (n+7*span) ↔ legal n)
-  /-- One column. -/
-  skip : Nat
   /-- Charge at the return from a proportional operation. -/
   fee : Ratio → Nat
   /-- One compulsory zero after a half marker. -/
@@ -60,7 +58,7 @@ noncomputable def ribbon : Ribbon where
 
 /-- Complete deck data. -/
 noncomputable def board : Board :=
-  ⟨s.ribbon.load,s.ribbon.strip,s.skip,s.fee,s.halfCharge,s.rise⟩
+  ⟨s.ribbon.load,s.ribbon.strip,s.fee,s.halfCharge,s.rise⟩
 
 /-- A numerical step which lands in the table. -/
 def Step (n m : Nat) := Move s.board n m ∧ s.legal m

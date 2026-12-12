@@ -17,10 +17,10 @@ fi
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
 shared=(Base)
-frontier=(Pipe Flow Wire Prefix Circuit Pulse Guard Guess Forced Turn Fifths Spells Stripes
-  Pair Shadow Collision Division Quote Dispatch Cell Ribbon Synchronize Lookup Stencil
-  Interpreter Calls Street Seal Gauge Numbering Fingerprint Impact Tariff Motion Settlement
-  DecodeStreet EncodeStreet Compile StreetEnd)
+frontier=(Pipe Flow Wire Prefix Circuit Pulse Guard Guess Forced Turn Fifths Spells
+  Stripes Pair Shadow Collision Division Quote Dispatch Cell Ribbon Synchronize Lookup
+  Stencil Interpreter Drum Cards Machine Packet Control March Unwind Engrave Deliver
+  Seal Flywheel Mark Tariff Impact Descent DecodeDrum EncodeDrum DrumEnd)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)

@@ -1,56 +1,52 @@
-import Planar.Compile
-import Planar.DecodeStreet
+import Planar.EncodeDrum
 
 /-!
-# Mortality of fifteen planar integer matrices
+# Mortality of fourteen planar integer matrices
 
-There are fourteen fixed nonsingular matrices. The image line of the
+There are thirteen fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
-namespace Planar.Street
+namespace Planar.Drum
 open Mortality OneCounter Compiler Sieve Tape
 open LeanWang.Kari.SignedPrimrec
 noncomputable section
 
 /-- Fix the same solutions of the finite congruences for all queries. -/
-def frame := Classical.choice Gauge.exists_gauge
+def frame := Classical.choice scale_exists
 
-/-- The fixed address program. -/
-abbrev program := frame.program
+/-- The fixed address table. -/
+abbrev table := frame.stencil
 
 /-- The full fixed part of the instance. -/
-def matrices := program.board.deck.matrices
+def matrices := table.board.deck.matrices
 
-theorem count : matrices.length+1=15 := rfl
+theorem count : matrices.length+1=14 := rfl
 
-theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := program.board.deck.nonsingular
+theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := table.board.deck.nonsingular
 
 /-- Fixed origin of the projective query. -/
-def source := 2*frame.bias-1
+def source := 2*period-1
 
 /-- Input-dependent destination of the projective query. -/
-def target (n : Nat) := 2*frame.pack (2^n-1) last goal-1
+def target (n : Nat) := 2*frame.input n-1
 
-private theorem here : sizeOfData source=14*frame.bias := by
-  have := frame.room
-  unfold sizeOfData source; omega
+private theorem here : sizeOfData source=14*period := by
+  decide
 
 private theorem there (n : Nat) :
-    sizeOfData (target n)=14*frame.pack (2^n-1) last goal := by
-  have := (frame.encode (2^n-1) last (le_refl goal)).size le_rfl
+    sizeOfData (target n)=14*frame.input n := by
+  have := (frame.opened n).1
   unfold sizeOfData target; omega
 
 theorem target_effective : Primrec target := by
   have power : Primrec₂ ((· ^ ·) : Nat → Nat → Nat) := Primrec₂.unpaired'.1 Nat.Primrec.pow
-  have counter := Primrec.pred.comp (power.comp (Primrec.const 2) Primrec.id)
-  have slot := Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const frame.slots) counter)
-    (Primrec.const last)
-  have position := Primrec.nat_add.comp (Primrec.const frame.bias)
-    (Primrec.nat_mul.comp (Primrec.const frame.width) slot)
-  have normalized := Primrec.nat_sub.comp position (Primrec.const (ramp+goal))
+  have high := Primrec.nat_mul.comp (Primrec.const frame.stride)
+    (power.comp (Primrec.const 2) Primrec.id)
+  have position := Primrec.nat_add.comp high (Primrec.const Scale.startSlot)
+  have normalized := Primrec.nat_sub.comp position (Primrec.const frame.bias)
   refine (Primrec.pred.comp (Primrec.nat_mul.comp (Primrec.const 2) normalized)).of_eq fun n => ?_
-  simp only [target,Gauge.pack,Gauge.address,Gauge.level,Nat.pred_eq_sub_one,id_eq]
+  simp only [target,Scale.input,Scale.pack,Nat.pred_eq_sub_one,id_eq]
 
 /-- Integral representative immediately before a command. -/
 def line (r : Ribbon) (n : Nat) : IntVec2 :=
@@ -61,13 +57,13 @@ theorem nonzero (r : Ribbon) (i : Nat) : (line r i).Nonzero :=
 
 /-- The varying rank-one matrix. -/
 def query (n : Nat) :=
-  integerRankOneMatrix (line program.ribbon source) (line program.ribbon (target n))
+  integerRankOneMatrix (line table.ribbon source) (line table.ribbon (target n))
 
 theorem rank (n : Nat) : (query n).RankOne :=
   integerRankOneMatrix_rankOne (nonzero _ _) (nonzero _ _)
 
 theorem effective : Primrec query := by
-  let r := program.ribbon
+  let r := table.ribbon
   have power : Primrec₂ ((· ^ ·) : Nat → Nat → Nat) := Primrec₂.unpaired'.1 Nat.Primrec.pow
   have powerInt {f : Nat → Nat} (h : Primrec f) : Primrec (fun n => P^f n) := by
     simpa using intOfNat.comp (power.comp (Primrec.const codingPrime) h)
@@ -86,44 +82,39 @@ theorem effective : Primrec query := by
   rfl
 
 theorem reachable (n : Nat) :
-    ProjectivelyReachable (matrices.map IntMatrix2.cast) (program.ribbon.gate source)
-      (program.ribbon.gate (target n)) ↔ SourceMachine.U2Halts n := by
-  have start : frame.Code frame.bias 0 0 := by simp [Gauge.Code]
-  have ok : program.legal (sizeOfData source) := by
+    ProjectivelyReachable (matrices.map IntMatrix2.cast) (table.ribbon.gate source)
+      (table.ribbon.gate (target n)) ↔ SourceMachine.U2Halts n := by
+  have ok : table.legal (sizeOfData source) := by
     rw [here]
-    exact ⟨frame.bias,rfl,0,0,.axis _,start.marks⟩
-  refine (program.exact_run (m := target n) frame.closed ok).trans ?_
-  rw [here,there,← concreteFixedProgram_reaches_input_iff_u2Halts]
-  exact ⟨Gauge.decode,frame.compile_run⟩
+    exact ⟨period,rfl,.inl (dvd_refl _)⟩
+  refine (table.exact_run (m := target n) frame.closed ok).trans ?_
+  rw [here,there]
+  exact frame.exact_input n
 
 /-- The same reduction works for the nonempty projective word problem. -/
 theorem positive_reachable (n : Nat) :
     (∃ w, w ≠ [] ∧ WordOver (matrices.map IntMatrix2.cast) w ∧
-      SameLine (Matrix2.apply (matrixWordProduct w) (line program.ribbon source).cast)
-        (line program.ribbon (target n)).cast) ↔ SourceMachine.U2Halts n := by
+      SameLine (Matrix2.apply (matrixWordProduct w) (line table.ribbon source).cast)
+        (line table.ribbon (target n)).cast) ↔ SourceMachine.U2Halts n := by
   rw [← reachable]
   refine ⟨fun ⟨w,_,over,hit⟩ => ⟨w,over,hit⟩, ?_⟩
   rintro ⟨w,over,hit⟩
   refine ⟨w,?_,over,hit⟩
   rintro rfl
   rw [matrixWordProduct_nil, Matrix2.apply_identity] at hit
-  have eq := program.ribbon.injective hit
+  have eq := table.ribbon.injective hit
   rw [here,there] at eq
-  have start : frame.Code frame.bias 0 0 := by simp [Gauge.Code]
-  have endAt := frame.encode (2^n-1) last (le_refl goal)
-  rw [show frame.pack (2^n-1) last goal=frame.bias by omega] at endAt
-  have bad := (start.unique endAt (by decide) le_rfl).2
-  exact (by decide : 0≠ramp+goal) bad
+  exact (Nat.ne_of_lt (frame.opened n).1) (Nat.eq_of_mul_eq_mul_left (by decide : 0<14) eq)
 
 theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMachine.U2Halts n :=
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular (nonzero _ _) (nonzero _ _)).trans
     (reachable n)
 
-theorem planar_15 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=15 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_14 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=14 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩
 
 end
-end Planar.Street
+end Planar.Drum

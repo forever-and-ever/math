@@ -76,11 +76,10 @@ theorem openGate (fit : t.board.strip=r.strip) (hit : t.reader.Hit k (r.gate n))
   rcases t.options data.initial hit with stop | ⟨a,ha,m,lt,rest⟩
   · exact .inl stop.2
   have cases : a = .one ∨ ∃ op, a = .issue op := by
-    change a ∈ [Key.one,.issue .slide,.issue .rise,.issue .pick] at ha
+    change a ∈ [Key.one,.issue .rise,.issue .pick] at ha
     simp only [List.mem_cons,List.not_mem_nil,or_false] at ha
-    rcases ha with rfl|rfl|rfl|rfl
+    rcases ha with rfl|rfl|rfl
     · exact .inl rfl
-    · exact .inr ⟨_,rfl⟩
     · exact .inr ⟨_,rfl⟩
     · exact .inr ⟨_,rfl⟩
   rcases cases with rfl | ⟨op,rfl⟩

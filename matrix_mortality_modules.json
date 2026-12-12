@@ -672,14 +672,14 @@
       ]
     },
     {
-      "id": "mm/m2-15",
+      "id": "mm/m2-14",
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
       "assurance": "formalized",
       "status": "established",
-      "title": "M₂(15) is undecidable",
-      "summary": "Two digits suffice for both the program and the arithmetic. Prime divisors identify the legal moves even though the table accepts every multiple of an address. Only the kernel line of the rank-one input varies.",
+      "title": "M₂(14) is undecidable",
+      "summary": "Two ways of advancing a clock write different bits of the next instruction. One translation and four contractions suffice to simulate a universal machine. Only the kernel line of the rank-one input varies.",
       "href": "/math/matrix_mortality/planar_mortality/#result",
       "requires": [
         "mm/rank-one-separator"
@@ -872,7 +872,7 @@
       "title": "Mortality Frontier",
       "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
-        "mm/m2-15",
+        "mm/m2-14",
         "mm/m3-3",
         "mm/m4-2"
       ]

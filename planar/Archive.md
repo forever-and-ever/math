@@ -1,6 +1,14 @@
 # Earlier planar proofs
 
-The [15-matrix proof](README.md) is independent of these reductions.
+The [14-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 15 planar integer matrices
+
+The [signed 15-matrix version](https://github.com/forever-and-ever/math/tree/2a11e47cd2d2493e3ebce5414f29632fd780b0de/planar)
+uses two translations instead of a register. Each row has a tooth for
+every enabled instruction. A path checking one prime at a time certifies
+that the initial counter has the right spacing. Replay with
+`scripts/check-planar.sh frontier` at that revision.
 
 ## Mortality of 17 planar integer matrices
 
