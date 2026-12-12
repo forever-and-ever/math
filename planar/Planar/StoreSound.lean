@@ -13,7 +13,7 @@ theorem index_mem {e : Edge Nat} {i : Nat} (atI : fixedProgram.edges[i]?=some e)
 /-- Reachability by the original fixed one-counter program. -/
 def MachineRun := Reaches (OneCounter.Step fixedProgram)
 
-/-- Logical configuration and selected edge justified by a unfinished physical run. -/
+/-- Logical configuration and selected edge justified by an unfinished physical run. -/
 inductive Ghost (start : Configuration Nat) : Mode × Nat → Prop
   | input {s : Configuration Nat} {i n : Nat} (path : MachineRun start s) (bound : s.state≤278)
       (rowBound : i≤last) (rep : Represents n s.counter i (lowState s.state)) : Ghost start (.high,n)

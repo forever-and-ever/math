@@ -1,4 +1,4 @@
-import Planar.Undecidable
+import Planar.Live
 
 /-! A fixed integer stores a cyclic mask. Read that mask in parallel with a
 periodic unary counter by adding their p-adic digit streams. -/

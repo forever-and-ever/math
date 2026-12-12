@@ -104,9 +104,9 @@ theorem routine (o : Store.O) (a : A) (tag : core o=some a) {w : Block}
     exact head.append (inner a ((facts a).2.2 _ ok).1 (facts a).2.1
       (fun z hz => over z (List.mem_cons_of_mem _ hz)) after)
 
-theorem valid_parts (a : Small.Atom) (ha : a∈alphabet) : ∀ z∈parts a, Small.valid z := by
-  have check : ∀ x∈alphabet, ∀ y∈parts x,y∈Small.list := by decide
-  exact fun z hz => (Small.valid_iff z).2 (check a ha z hz)
+theorem valid_parts (a : Small.Atom) (ha : Small.valid a) : ∀ z∈parts a, Small.valid z := by
+  have check : ∀ x∈Small.list, ∀ y∈parts x,y∈Small.list := by decide
+  exact fun z hz => (Small.valid_iff z).2 (check a ((Small.valid_iff a).1 ha) z hz)
 
 theorem realization (a : Small.Atom) (ha : Allowed a) :
     ∃ b ∈ alphabet, word b=word a := by

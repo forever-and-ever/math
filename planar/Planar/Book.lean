@@ -1,6 +1,5 @@
-import Planar.Seed
+import Planar.Blocks
 import Planar.Prune
-import Mortality.Main
 
 /-! A macro is an actual word of the audited compiler. Arbitrary products of
 macros therefore inherit its converse, not just its intended executions. -/
@@ -8,9 +7,6 @@ macros therefore inherit its converse, not just its intended executions. -/
 namespace Planar
 open Mortality Mortality.Compiler Mortality.OneCounter
 open FixedAllocation FixedForward
-
-/-- A word of physical templates, in application order. -/
-abbrev Block := List PhysicalTemplate
 
 /-- An instruction word factors literally over the given dictionary. -/
 def Spells (book : List Block) (word : Block) : Prop :=
@@ -22,39 +18,6 @@ def singletons (xs : Block) : List Block := xs.map fun x => [x]
 theorem spells_singletons {xs w : Block} (h : WordOver xs w) : Spells (singletons xs) w := by
   refine ⟨singletons w, ?_, by induction w with | nil => rfl | cons x w ih => exact congrArg (x :: ·) (ih (fun x hx => h x (List.mem_cons_of_mem _ hx)))⟩
   exact List.map_subset _ h
-
-/-- The integer product implementing a block. -/
-def blockMatrix (b : Block) := intMatrixWordProduct (b.map (PhysicalTemplate.matrix codingPrime))
-
-/-- The rational projective action of one template at the coding prime. -/
-def interpret (t : PhysicalTemplate) := (t.matrix codingPrime).cast
-
-theorem block_cast (b : Block) :
-    (blockMatrix b).cast = matrixWordProduct (b.map interpret) := by
-  rw [blockMatrix, cast_intMatrixWordProduct, List.map_map]
-  rfl
-
-theorem block_nonsingular (w : Block) : (blockMatrix w).Nonsingular := by
-  have inv : (matrixWordProduct (w.map interpret)).Nonsingular := by
-    refine matrixWordProduct_nonsingular (alphabet := w.map interpret) ?_ (fun _ h => h)
-    intro m hm
-    obtain ⟨t,_,rfl⟩ := List.mem_map.mp hm
-    exact t.matrix_nonsingular (by decide : 0 < codingPrime)
-  intro hz
-  apply inv
-  rw [← block_cast, ← IntMatrix2.cast_det]
-  exact_mod_cast hz
-
-private theorem expand_product (blocks : List Block) :
-    matrixWordProduct (blocks.map fun b => (blockMatrix b).cast) =
-      matrixWordProduct (blocks.flatten.map interpret) := by
-  induction blocks with
-  | nil => rfl
-  | cons b bs ih =>
-    simp only [List.map_cons, List.flatten_cons, List.map_append, matrixWordProduct_cons,
-      matrixWordProduct_append]
-    rw [ih, block_cast]
-
 
 /-- A per-edge dictionary that emits only old letters and spells every guarded instruction. -/
 structure Book where
@@ -95,40 +58,24 @@ private theorem cast_mem {t : PhysicalTemplate} (ht : t ∈ listedTemplates) :
   List.mem_map.mpr ⟨_, List.mem_map.mpr ⟨t, ht, rfl⟩, rfl⟩
 
 theorem Book.nonsingular (b : Book) : ∀ m ∈ b.matrices, m.Nonsingular := by
-  rintro m hm hz
-  obtain ⟨blk, hb, rfl⟩ := List.mem_map.mp hm
-  have good (t) (ht : t ∈ blk) := listedMatrices_nonsingular _
-    (List.mem_map.mpr ⟨t, b.safe_block hb t ht, rfl⟩)
-  have invertible : (matrixWordProduct (blk.map interpret)).Nonsingular := by
-    refine matrixWordProduct_nonsingular (alphabet := blk.map interpret) ?_ (fun _ h => h)
-    intro m hm
-    obtain ⟨t, ht, rfl⟩ := List.mem_map.mp hm
-    exact IntMatrix2.cast_nonsingular (good t ht)
-  apply invertible
-  rw [← block_cast, ← IntMatrix2.cast_det]
-  exact_mod_cast hz
-
-private theorem expand_word (b : Book) {w : List Matrix2}
-    (h : WordOver (b.matrices.map IntMatrix2.cast) w) :
-    ∃ bs, WordOver b.blocks bs ∧ w = bs.map fun k => (blockMatrix k).cast := by
-  induction w with
-  | nil => exact ⟨[], wordOver_nil _, rfl⟩
-  | cons x xs ih =>
-    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp (h x (by simp))
-    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm
-    obtain ⟨ks, hs, rfl⟩ := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
-    exact ⟨k :: ks, wordOver_cons hk hs, rfl⟩
+  intro m hm
+  obtain ⟨blk, _, rfl⟩ := List.mem_map.mp hm
+  exact block_nonsingular blk
 
 private theorem Book.lift_run (b : Book) {s t : Vec2}
     (h : ProjectivelyReachable (b.matrices.map IntMatrix2.cast) s t) :
     ProjectivelyReachable (listedMatrices.map IntMatrix2.cast) s t := by
   obtain ⟨w, hw, path⟩ := h
-  obtain ⟨bs, hb, rfl⟩ := expand_word b hw
-  refine ⟨_, ?_, expand_product bs ▸ path⟩
-  intro m hm
-  obtain ⟨l, hl, rfl⟩ := List.mem_map.mp hm
-  obtain ⟨k, hk, hl⟩ := List.mem_flatten.mp hl
-  exact cast_mem (b.safe_block (hb k hk) l hl)
+  obtain ⟨bs, hb, rfl⟩ := lift_word (letters := b.blocks) (f := blockMatrix) hw
+  refine ⟨bs.flatten.map interpret, ?_, ?_⟩
+  · intro m hm
+    obtain ⟨l, hl, rfl⟩ := List.mem_map.mp hm
+    obtain ⟨k, hk, hl⟩ := List.mem_flatten.mp hl
+    exact cast_mem (b.safe_block (hb k hk) l hl)
+  · have eq : matrixWordProduct (bs.map fun k => (blockMatrix k).cast) =
+        matrixWordProduct (bs.flatten.map interpret) := by
+      simpa using flat_product id bs
+    exact eq ▸ path
 
 private theorem Book.compile_step (b : Book) {s t : Configuration Nat} (step : Guarded s t) :
     ∃ bs, WordOver b.blocks bs ∧ SameLine (physicalWordAction codingPrime bs.flatten
@@ -177,7 +124,10 @@ theorem Book.mortal_iff (b : Book) (n : Nat) :
       exact fun m hm => by
         obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm
         exact List.mem_map.mpr ⟨_, List.mem_map.mpr ⟨k, hb k hk, rfl⟩, rfl⟩
-    · rw [expand_product]
+    · have eq : matrixWordProduct (bs.map fun k => (blockMatrix k).cast) =
+          matrixWordProduct (bs.flatten.map interpret) := by
+        simpa using flat_product id bs
+      rw [eq]
       exact (physicalWordAction_eq_product codingPrime bs.flatten _ ▸ path)
 
 end Planar

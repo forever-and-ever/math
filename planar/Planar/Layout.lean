@@ -1,4 +1,4 @@
-import Planar.Live
+import Planar.Network
 
 namespace Planar.Network
 open Mortality Mortality.OneCounter Mortality.Compiler FixedAllocation FixedForward Address Tape
@@ -33,12 +33,6 @@ def Atom.zone : Atom → Zone
 theorem checked {x : Atom} (h : Admitted x) : zone x.src=x.zone ∧ x.src<totalPhaseCount := by
   have checks : atoms.all (fun a => zone a.src==a.zone && decide (a.src<totalPhaseCount)) = true := by decide
   simpa using List.all_eq_true.mp checks x ((admitted_iff x).1 h)
-
-theorem program_bounds {e : Edge Nat} (h : e ∈ fixedProgram.edges) :
-    e.source ≤ 278 ∧ e.target ≤ 278 ∧ (e.instruction = .increment → e.source=e.target) := by
-  have checks : fixedProgram.edges.all (fun e => decide (e.source ≤ 278 ∧ e.target ≤ 278 ∧
-    (e.instruction = .increment → e.source=e.target))) = true := by decide
-  exact of_decide_eq_true (List.all_eq_true.mp checks e h)
 
 theorem input_zone (a : A) : zone a.input = .active a := by cases a <;> decide
 theorem output_zone (a : A) : zone a.output = .returned a := by cases a <;> decide

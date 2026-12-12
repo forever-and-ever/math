@@ -54,8 +54,10 @@ def O.fee (o : O) : Nat :=
 
 /-- Action of the routine before its final return letter. -/
 def O.exec : O → Nat → Nat → Prop
-  | .half => Address.run .half | .third => Address.run .third
-  | .two => Address.run .two | .three => Address.run .three
+  | .half => Instruction.Relates .divideTwoOdd
+  | .third => Instruction.Relates .divideThreeTwo
+  | .two => Instruction.Relates .contractTwo
+  | .three => Instruction.Relates .contractThree
   | .hold | .advance => fun n y => y=n+2*C+1
 
 /-- Column encoding a logical state before edge selection. -/
@@ -197,20 +199,20 @@ theorem call_correct {e : Edge Nat} {x y n : Nat} (ht : e.target≤278) (supp : 
   generalize he : e.instruction=ins at supp ev ⊢ h
   constructor
   · intro out enough oe
-    cases supp <;> simp [Represents,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
+    cases supp <;> simp [Represents,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,
       Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ev oe enough ⊢ <;> omega
   · intro hx hy
     cases supp with
     | divideTwo =>
       obtain rfl := Instruction.evaluate_divideTwoOdd_iff.mp ev
-      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
+      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,
         Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ⊢; omega
     | divideThree =>
       obtain rfl := Instruction.evaluate_divideThreeTwo_iff.mp ev
-      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
+      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,
         Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ⊢; omega
     | contractTwo | contractThree | testTwo | testThree | increment =>
-      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,Address.run,
+      simp [Represents,pack,lowState,op,O.key,O.keyBase,O.color,O.factor,O.fee,O.exec,
       Instruction.Relates,Instruction.evaluate,base,C,last,H] at h ev ⊢ ; omega
 
 end Planar.Store

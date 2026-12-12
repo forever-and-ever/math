@@ -1,4 +1,4 @@
-import Planar.Address
+import Planar.Blocks
 import Mathlib.Tactic.Ring
 
 namespace Planar.Tape

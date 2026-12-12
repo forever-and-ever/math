@@ -1,4 +1,4 @@
-import Planar.Endpoint
+import Planar.Blocks
 
 /-! Encode a finite control state in the low residue of a single unary counter.
 A scanner chooses a transition; after a constant subtraction, its arithmetic

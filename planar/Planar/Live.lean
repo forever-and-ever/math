@@ -1,4 +1,4 @@
-import Planar.Network
+import Planar.Tape
 
 namespace Planar.Network
 open Mortality Mortality.Compiler Mortality.PeriodicCode Planar.Tape
@@ -7,8 +7,19 @@ open FixedAllocation
 /-- Apply a physical word at the coding prime. -/
 abbrev play := physicalWordAction codingPrime
 
-/-- Concatenate the physical words of the named generators. -/
-def expand (w : List Atom) := w.flatMap Atom.word
+theorem length_injective {q n m : Nat} (same : SameLine (point q n n) (point q m m)) : n=m := by
+  have eq := GlobalConverse.sameLine_affine_iff.mp
+    (((canonical q n).symm.trans same).trans (canonical q m))
+  exact unaryCode_injective codingPrime codingPrime_isPrime.1 (by simpa [phaseAffine] using eq)
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 3000000 in
+open Mortality.OneCounter in
+theorem program_bounds {e : Edge Nat} (h : e ∈ fixedProgram.edges) :
+    e.source ≤ 278 ∧ e.target ≤ 278 ∧ (e.instruction = .increment → e.source=e.target) := by
+  have checks : fixedProgram.edges.all (fun e => decide (e.source ≤ 278 ∧ e.target ≤ 278 ∧
+    (e.instruction = .increment → e.source=e.target))) = true := by decide
+  exact of_decide_eq_true (List.all_eq_true.mp checks e h)
 
 /-- Projective run whose intermediate points remain integral at the coding prime. -/
 structure Live (w : Block) (s t : Vec2) : Prop where

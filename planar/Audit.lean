@@ -1,4 +1,7 @@
+import Planar.Endpoint
+import Planar.SmallEnd
 import Planar.SpliceEnd
+import Planar.Undecidable
 import Verification.Audit
 
 verify_environment Planar

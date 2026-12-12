@@ -5,11 +5,6 @@ open Mortality Mortality.PeriodicCode Mortality.Compiler FixedAllocation FixedFo
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 
-theorem length_injective {q n m : Nat} (same : SameLine (point q n n) (point q m m)) : n=m := by
-  have eq := GlobalConverse.sameLine_affine_iff.mp
-    (((canonical q n).symm.trans same).trans (canonical q m))
-  exact unaryCode_injective codingPrime codingPrime_isPrime.1 (by simpa [phaseAffine] using eq)
-
 theorem pack_injective {s x t y : Nat} (hs : s≤278) (ht : t≤278) (eq : pack s x=pack t y) :
     s=t ∧ x=y := by
   simp only [pack,bias,stride] at eq

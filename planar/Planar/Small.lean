@@ -1,4 +1,5 @@
 import Planar.StoreComplete
+import Planar.Arithmetic
 
 /-! Fixed integer-matrix alphabet and phase separation for the table interpreter. -/
 

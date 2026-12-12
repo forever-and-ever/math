@@ -1,4 +1,4 @@
-import Planar.SmallEnd
+import Planar.SmallMachine
 
 /-! Every canonical arithmetic witness follows the directed phase graph. -/
 

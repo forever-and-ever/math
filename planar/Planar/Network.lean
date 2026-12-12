@@ -1,4 +1,6 @@
-import Planar.Tape
+import Planar.Address
+import Planar.Live
+import Planar.Prune
 import PortParser.GlobalOddHalving
 import PortParser.GlobalTernaryDivision
 import PortParser.GlobalContractions
@@ -90,6 +92,9 @@ def Atom.word : Atom → Block
   | .growStart => [letter growSource growScan 0 (1-P^(stride+1)) 0]
   | .growLoop => [letter growScan growScan 0 0 0]
   | .growEnd => [letter growScan A.two.output 1 0 0]
+
+/-- Concatenate the physical words of the named generators. -/
+def expand (w : List Atom) := w.flatMap Atom.word
 
 /-- Fixed integer matrix alphabet of the shared-routine compiler. -/
 def matrices := atoms.map (blockMatrix ∘ Atom.word)
