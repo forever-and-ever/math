@@ -1,22 +1,17 @@
 import Planar.Reader
 
 /-!
-# The first split and the translation
+# The first split and the two direct routes
 
-The choice command would produce +1 on Q at phase two, where
-neither a port nor the payload admits it. The translation produces
-+1 at the exit; passing it as ordinary bits would lead to −1 at R1.
+Translation reloads the table beyond its initial blank stretch.
+A choice command reaches a split, or exits directly on Q2. Reading
+the first positive pulse ordinarily leaves a negative one which
+cannot pass, even if another split is attempted.
 -/
 
 namespace Planar.Sieve
-open Mortality Compiler Tape Chart
-
-/-- At synchronization the table leaves a geometric series. -/
-def idle (n : Nat) := ray 1 (Z^n) (1-Z^n)
-
-/-- Begin either of the commands at length n. -/
-def Test.issue (t : Test) (op : Command) (n : Nat) :=
-  t.run [] ((Key.command t.board op).act (idle n))
+open Mortality Compiler Tape Chart Calendar
+open Planar.Shuttle (Drop)
 
 private theorem launch (c : Chart) (n h : Nat) :
     SameLine (((Pipe.port 1 gain (1+Z^h) (by decide) (by decide)).chain
@@ -28,86 +23,74 @@ private theorem launch (c : Chart) (n h : Nat) :
 
 theorem pick_action (board : Board) (n : Nat) :
     SameLine ((Key.command board .pick).act (idle n))
-      (signal ⟨true,2⟩ (Z^n) (1+Z^(n+board.delay))) :=
+      (signal ⟨true,1⟩ (Z^n) (1+Z^(n+board.delay))) :=
   launch _ _ _
 
 theorem rise_action (board : Board) (n : Nat) :
     SameLine ((Key.command board .rise).act (idle n))
-      (signal ⟨false,5⟩ (Z^n) (1+Z^(n+board.rise+board.fee))) := by
-  rw [Nat.add_assoc]
-  exact launch _ _ _
+      ((board.load board.rise).act (ray 1 (Z^n) 1)) := by
+  have move := Pipe.port_act (c := 1) (s := 1) (h := 1)
+    (by decide) (by decide) (Z^n) (1-Z^n)
+  rw [one_mul,sub_add_cancel] at move
+  exact Pipe.follow move (.refl _)
 
-theorem steady_power {m : Nat} (big : 0<m) : Steady (1+Z^m) := by
-  simpa using Tone.one.from_height 1 big
+variable {t : Test} {r : Ribbon} {n k : Nat}
 
-variable {t : Test} {n k m : Nat} {h : List Bool}
+theorem raised :
+    (∀ j, (t.issue .rise n).within j → (t.pending (n+t.board.rise) t.board.rise).within j) ∧
+    ((t.pending (n+t.board.rise) t.board.rise).succeeds → (t.issue .rise n).succeeds) := by
+  rw [Test.pending,Nat.add_sub_cancel]
+  exact t.same [] (rise_action t.board n)
 
-theorem chosen (pn : 0<n) (grid : 7 ∣ n) (hit : (t.issue .pick n).within k) :
-    ∃ a b : Nat, n+t.board.delay=a+b ∧ a%7=5 ∧ b%7=3 ∧ 0<a ∧ 100<b ∧
-      Entered t k ⟨false,0⟩ (Z^a) (1+Z^(a+b)+Z^a) := by
+private theorem no_return {x : Live} {b : Rat} {i m : Int}
+    (law : Follows Z x) (pos : 0<m) (atPulse : i=(m-1)%7)
+    (ok : passes true i 1)
+    (go : x (.row true i false) ((Z : Rat)^m*(-1)) b) : False := by
+  have minus : Low Z (-1) (-1) := ⟨0,by simp⟩
+  have read := (law _ _ _ _ _ pos (by decide) (by decide) minus go).2
+  simp [passes] at ok
+  simp only [onCycle,passes,Bool.true_eq,if_true,beq_iff_eq,Bool.and_eq_true,
+    Bool.or_eq_true] at read
+  rcases read with ⟨pass,_⟩|⟨bad,_⟩|⟨bad,_⟩|⟨_,bad,_⟩|⟨_,f,lo,_,clock,step⟩
+  · omega
+  · contradiction
+  · contradiction
+  · contradiction
+  have hit := (law _ _ _ _ _ (by omega : 0<f) (by decide) (by decide) minus step).2
+  simp [onCycle,passes] at hit
+  omega
+
+theorem chosen (load : t.board.load=r.load) (pn : 0<n) (hit : (t.issue .pick n).within k) :
+    ∃ m, Drop (n+t.board.delay) m ∧ Paid t k (Z^m) 1 := by
+  let m := n+t.board.delay
+  let i := ((1 : Int)+n)%7
   have high := t.board.high
   have phase := t.board.phase
+  have index : i=((m : Int)-1)%7 := by unfold i m; omega
+  have big : 0<m := by unfold m; omega
   have start := (show Hit t k [] _ from hit).transfer (pick_action t.board n)
-  have base := steady_power (by omega : 0<n+t.board.delay)
-  rw [← mul_one (Z^n)] at start
-  rcases scan (Along.reset start) pn base.unit with ⟨h,last,live⟩|⟨a,lt,pos,slot,fire⟩
-  · have loc : (mk true 2).advance (n-1)=mk true 1 := congrArg (mk true) (Fin.ext
-      (by dsimp [advance]; omega))
-    rw [loc] at last live
-    have seen := crest_head (mk true 1) base.unit (Tone.one.relative base) (by decide)
-    have read : Reading t k h _ _ .plain := live.reading last seen
-    cases read with
-    | bit _ eq go =>
-      obtain ⟨⟨b,second⟩,_⟩ := second_bit base.unit (Tone.one.relative base) (by decide) last eq go
-      cases b <;> contradiction
-  · have idx := congrArg (fun c => c.i.val) slot
-    dsimp [advance] at idx
-    let b := n+t.board.delay-a
-    have eq : n+t.board.delay=a+b := by unfold b; omega
-    rw [eq,mul_one] at fire
-    exact ⟨a,b,eq,by omega,by omega,pos,by omega,fire.transfer (split_action _ _ _)⟩
-
-private theorem no_return (long : 0<m) (res : m%7=3)
-    (run : Along t k ⟨false,5⟩ (-(Z^m)) (1+Z^m)) : False := by
-  have base := steady_power long
-  rw [← mul_neg_one] at run
-  rcases scan run long base.unit with ⟨l,last,live⟩|⟨_,_,_,bad,_⟩
-  · have loc : (mk false 5).advance (m-1)=mk false 0 := congrArg (mk false)
-      (Fin.ext (by dsimp [advance]; omega))
-    rw [loc] at last live
-    have minus : Tone (-1) (-1) := by simp [Tone]
-    have seen := crest_head (mk false 0) base.unit (minus.relative base) (by decide)
-    have read : Reading t k l _ (-1) .plain := live.reading last seen
-    cases read with
-    | bit b eq _ => cases b <;> contradiction
-  · exact (Bool.false_ne_true (congrArg Chart.q bad)).elim
-
-theorem raised (pn : 0<n) (grid : 7 ∣ n) (hit : (t.issue .rise n).within k) :
-    Paid t k (Z^(n+t.board.rise+t.board.fee)) 1 := by
-  let m := n+t.board.rise+t.board.fee
-  have long : 0<m := by unfold m; omega
-  have res : m%7=3 := by
-    have := t.board.whole
-    have := t.board.shift
-    unfold m; omega
-  have base := steady_power long
-  have start := (show Hit t k [] _ from hit).transfer (rise_action t.board n)
-  rw [← mul_one (Z^n)] at start
-  rcases scan (Along.reset start) pn base.unit with ⟨h,last,live⟩|⟨_,_,_,bad,_⟩
-  · have loc : (mk false 5).advance (n-1)=mk false 4 := congrArg (mk false)
-      (Fin.ext (by dsimp [advance]; omega))
-    rw [loc] at last live
-    have seen := crest_head (mk false 4) base.unit (Tone.one.relative base) (by decide)
-    have read : Reading t k h _ _ .exit := live.reading last seen
-    cases read with
-    | bit _ eq go =>
-      have miss := (second_bit base.unit (Tone.one.relative base) (by decide) last eq go).2
-      rw [show 1-1*(1+Z^m)= -(Z^m) by ring] at miss
-      exact (no_return long res miss).elim
-    | exit _ fire =>
-      have done := fire.transfer (exit_action _ _ _)
-      rw [show -(1-(1+Z^m))=Z^m by ring] at done
-      exact done
-  · exact (Bool.false_ne_true (congrArg Chart.q bad)).elim
+  have base : Steady (1+Z^m) := by simpa using Tone.one.from_height 1 big
+  have signal := active_cast (lane := .row true 1 false) base (Along.reset start)
+  have launch : active t k (.row true 1 false) ((Z : Rat)^(n : Int)*1) (1+Z^m : Rat) := by
+    simpa only [zpow_natCast,Int.cast_pow,Int.cast_add,Int.cast_one,mul_one] using signal
+  have law := reader load k
+  have read : onCycle Z (active t k) true i n 1 1 (1+Z^m) :=
+    (law _ _ _ _ _ (by omega : (0 : Int)<n) (by decide) (by decide) ⟨0,by simp⟩ launch).2
+  rcases read with ⟨pass,go⟩|⟨bad,_⟩|⟨bad,_⟩|⟨_,_,mark,go⟩|⟨_,f,lo,le,clock,go⟩
+  · refine (no_return (b := 1+Z^m) law (by omega : (0 : Int)<m) index pass ?_).elim
+    simpa using go
+  · contradiction
+  · contradiction
+  · refine ⟨m,.level rfl (by omega),active_empty (lane := .pay) (t := t) (n := k) (v := Z^m) ?_⟩
+    simpa using go
+  · obtain ⟨a,rfl⟩ := Int.eq_ofNat_of_zero_le (by omega : 0≤f)
+    let b := m-a
+    have eq : m=a+b := by unfold b m; omega
+    have ready : Entered t k ⟨false,0⟩ (Z^a) (1+Z^(a+b)+Z^a) := by
+      refine active_drop (lane := .row false 0 true) ?_
+      simpa only [zpow_natCast,mul_one,Int.cast_add,Int.cast_one,Int.cast_pow,eq] using go
+    rw [show n+t.board.delay=a+b from eq]
+    exact outcomes load (by omega) (by unfold i at clock; unfold m at eq; omega)
+      (by unfold m at eq; omega) ready
 
 end Planar.Sieve

@@ -14,7 +14,7 @@ open Mortality Compiler Tape
 namespace Flag
 
 /-- Headers of both kinds of blocks. -/
-def all := [split,arm,bend,veer,exit,plain,Flag.seal,bar,full]
+def all := [fork,turn,plain,Flag.seal,bar,full]
 
 theorem listed (f : Flag) : f ∈ all := by cases f <;> decide
 
@@ -22,11 +22,10 @@ theorem short (f : Flag) : f.bits.length≤10 := by cases f <;> decide
 
 /-- No special keyword is a suffix. -/
 def isolated (h : List Bool) : Prop :=
-  ¬ seal.bits <:+ h ∧ ¬ split.bits <:+ h ∧ ¬ arm.bits <:+ h ∧
-  ¬ bend.bits <:+ h ∧ ¬ veer.bits <:+ h ∧ ¬ exit.bits <:+ h
+  ¬ seal.bits <:+ h ∧ ¬ fork.bits <:+ h ∧ ¬ turn.bits <:+ h
 
 instance (h : List Bool) : Decidable (isolated h) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _))
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- Each bit is isolated when reached from the given history. -/
 def quiet (h : List Bool) : List Bool → Bool
@@ -54,8 +53,7 @@ private theorem longer (ok : isolated h) (len : 10≤h.length) (s : List Bool) :
     isolated (s++h) := by
   have tail (f : Flag) : f.bits <:+ s++h → f.bits <:+ h :=
     fun m => List.suffix_of_suffix_length_le m (List.suffix_append _ _) (f.short.trans len)
-  exact ⟨mt (tail _) ok.1,mt (tail _) ok.2.1,mt (tail _) ok.2.2.1,
-    mt (tail _) ok.2.2.2.1,mt (tail _) ok.2.2.2.2.1,mt (tail _) ok.2.2.2.2.2⟩
+  exact ⟨mt (tail _) ok.1,mt (tail _) ok.2.1,mt (tail _) ok.2.2⟩
 
 private theorem quiet_longer (l s h : List Bool) (len : 10≤h.length)
     (clear : quiet h l) : quiet (s++h) l := by
@@ -114,11 +112,10 @@ inductive Reading (t : Test) (n : Nat) (h : List Bool) (v : Vec2) (d : Int) : Fl
   | bit {f} (b : Bool) (eq : d=if b then 1 else 0)
       (run : Hit t n (h++[b]) ((Pipe.cut (dye b)).act v)) : Reading t n h v d f
   | endMark (eq : d= -1) : Reading t n h v d .seal
-  | split (eq : d=0) (run : Firing t n .split v) : Reading t n h v d .split
-  | arm (eq : d=0) (run : Firing t n .arm v) : Reading t n h v d .arm
-  | bend (eq : d=1) (run : Firing t n .bend v) : Reading t n h v d .bend
-  | veer (eq : d=1) (run : Firing t n .veer v) : Reading t n h v d .veer
-  | exit (eq : d=1) (run : Firing t n .exit v) : Reading t n h v d .exit
+  | split (eq : d=0) (run : Firing t n .split v) : Reading t n h v d .fork
+  | flip (eq : d=1) (run : Firing t n .flip v) : Reading t n h v d .turn
+  | pivot (eq : d= -1) (run : Firing t n .pivot v) : Reading t n h v d .turn
+  | exit (eq : d=1) (run : Firing t n .exit v) : Reading t n h v d .fork
 
 theorem Hit.reading {f : Flag} (run : Hit t n h v) (code : f.bits <:+ h)
     (seen : Reads v d) : Reading t n h v d f := by
@@ -132,11 +129,10 @@ theorem Hit.reading {f : Flag} (run : Hit t n h v) (code : f.bits <:+ h)
       | exact .bit false eq (by rw [← Key.bit_act]; exact go)
       | exact .bit true eq (by rw [← Key.bit_act]; exact go)
     | issue _ => rw [Flag.exclusive code (g := .seal) ready]; exact .endMark eq
-    | split => rw [Flag.exclusive code (g := .split) ready]; exact .split eq go
-    | arm => rw [Flag.exclusive code (g := .arm) ready]; exact .arm eq go
-    | bend => rw [Flag.exclusive code (g := .bend) ready]; exact .bend eq go
-    | veer => rw [Flag.exclusive code (g := .veer) ready]; exact .veer eq go
-    | exit => rw [Flag.exclusive code (g := .exit) ready]; exact .exit eq go
+    | split => rw [Flag.exclusive code (g := .fork) ready]; exact .split eq go
+    | flip => rw [Flag.exclusive code (g := .turn) ready]; exact .flip eq go
+    | pivot => rw [Flag.exclusive code (g := .turn) ready]; exact .pivot eq go
+    | exit => rw [Flag.exclusive code (g := .fork) ready]; exact .exit eq go
 
 theorem Hit.alone (run : Hit t n h v) (seen : Reads v d) (quiet : Flag.isolated h) :
     ∃ b : Bool, d=(if b then 1 else 0) ∧ Hit t n (h++[b]) ((Pipe.cut (dye b)).act v) := by
@@ -146,11 +142,8 @@ theorem Hit.alone (run : Hit t n h v) (seen : Reads v d) (quiet : Flag.isolated 
     | zero => exact ⟨false,eq,by rw [← Key.bit_act]; exact tail.weaken lt.le⟩
     | one => exact ⟨true,eq,by rw [← Key.bit_act]; exact tail.weaken lt.le⟩
     | issue _ => exact False.elim (quiet.1 ready)
-    | split => exact False.elim (quiet.2.1 ready)
-    | arm => exact False.elim (quiet.2.2.1 ready)
-    | bend => exact False.elim (quiet.2.2.2.1 ready)
-    | veer => exact False.elim (quiet.2.2.2.2.1 ready)
-    | exit => exact False.elim (quiet.2.2.2.2.2 ready)
+    | split | exit => exact False.elim (quiet.2.1 ready)
+    | flip | pivot => exact False.elim (quiet.2.2 ready)
 
 theorem Hit.sweep (hit : Hit t n h v) (code : Flag.quiet h l)
     (data : Spells v (l.map dye) w) : Hit t n (h++l) w := by

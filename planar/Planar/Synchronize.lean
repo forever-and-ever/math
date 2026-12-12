@@ -28,9 +28,9 @@ theorem accept (endAt : SameLine (r.marker n) t.target) : (t.run [] (r.gate n)).
   Test.prefix_bits Key.stop _ ⟨0,.done (List.suffix_append _ _) ((r.align n).drop.trans endAt)⟩
 
 theorem openGate (load : t.board.load=r.load) (fit : t.board.strip=r.strip)
-    (grid : 7 ∣ n+1) (arrive : r.Arrived t n k) :
+    (arrive : r.Arrived t n k) :
     SameLine (r.marker n) t.target ∨
-      ∃ y j, Move t.board (n+1) y ∧ j<k ∧ (t.pending y).within j := by
+      ∃ y i j, i<y ∧ Move t.board (n+1) y ∧ j<k ∧ (t.pending y i).within j := by
   obtain ⟨h,hist,hit⟩ := arrive
   have tail := hit.sweep (hist.quietBits (f := .seal)) (r.align n)
   have see : Reads (r.marker n) (-1) :=
@@ -40,10 +40,13 @@ theorem openGate (load : t.board.load=r.load) (fit : t.board.strip=r.strip)
   have kind : ∃ op, a=.issue op := by
     cases a with
     | issue op => exact ⟨op,rfl⟩
+    | pivot =>
+      have bad := Flag.exclusive (f := .turn) (g := .seal) ready (List.suffix_append h _)
+      contradiction
     | _ => contradiction
   obtain ⟨op,rfl⟩ := kind
   have cmd := rest.transfer (r.command fit op n)
-  obtain ⟨y,move,cont⟩ := t.decode load (by omega) grid op cmd
-  exact .inr ⟨y,m,move,lt,cont⟩
+  obtain ⟨y,i,space,move,cont⟩ := t.decode load (by omega) op cmd
+  exact .inr ⟨y,i,m,space,move,lt,cont⟩
 
 end Planar.Sieve.Ribbon

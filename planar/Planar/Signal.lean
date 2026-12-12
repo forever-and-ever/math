@@ -22,8 +22,12 @@ private def sheet (m : Nat) := marks m .left ||| marks m .right
 
 private def marked (m x : Nat) := (sheet m >>> (x%m))%2 == 1
 
-/-- Only transitions within this set are permitted. -/
-def bright (x : Nat) := marked 100003 x && marked 99003 x && marked 98003 x
+/-- An outer approximation to the set of visited phases. -/
+def painted (x : Nat) := marked 70001 x && marked 69001 x && marked 68001 x
+
+/-- Exclude the surplus translation and halving even from the outer approximation. -/
+def bright (x : Nat) :=
+  painted x && !painted ((x+3)%pitch) && !painted ((2*x+(pitch-3))%pitch)
 
 /-- Every visited phase after the start passes the filters. -/
 def clear : Nat → List Ratio → Bool
@@ -67,7 +71,7 @@ def clean (s : Side) (p : Pen) : Bool :=
   clear (notch s p) (rest s p) && inner (notch s p) (rest s p) &&
   forced (notch s p) (rest s p) && pose (notch s p) (rest s p) == hub
 
--- The longest path has 2160 letters. The joint calculation builds
+-- Each path has 840 letters. The joint calculation builds
 -- the filters once and checks the stem tree and all six paths.
 set_option maxRecDepth 64000 in
 set_option maxHeartbeats 40000000 in

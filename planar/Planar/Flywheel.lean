@@ -13,8 +13,8 @@ namespace Planar.Shuttle
 
 /-- Additive terms in the cleared slot equations. -/
 def cost : Ratio → Nat
-  | .two => 3691445908449541051496951951292697
-  | .three => 5539881192751633033360580437493629
+  | .two => 282067983912595243979024493873802
+  | .three => 421584136979875058803620274305266
 
 theorem cost_size (r : Ratio) :
     r.num*(200*stepSize) ≤ cost r ∧ cost r ≤ r.num*(210*stepSize) := by cases r <;> decide
@@ -90,12 +90,22 @@ theorem factor (h : r.den*data a b=r.num*x) :
   | three =>
     cases b with
     | zero =>
-      have bad : 3 ∣ 8*2^a := by simpa [Ratio.den,data] using
+      have bad : 3 ∣ 4*2^a := by simpa [Ratio.den,data] using
         (show 3 ∣ Ratio.three.den*data a 0 from ⟨x,h⟩)
       have co : Nat.Coprime 3 2 := by decide
-      have first : Nat.Coprime 3 8 := by decide
+      have first : Nat.Coprime 3 4 := by decide
       have := (first.mul_right (co.pow_right a)).eq_one_of_dvd bad
       contradiction
-    | succ b => exact ⟨a+3,b,rfl,rfl⟩
+    | succ b => exact ⟨a+2,b,rfl,rfl⟩
+
+/-- Excess over the bias in the exit charge. -/
+def boost := 3*cost .two-2*cost .three
+
+/-- Amount deducted from the bias in the initial delay. -/
+def stagger := 3*cost .three-4*cost .two
+
+theorem boost_small : boost<10*stepSize := by decide
+
+theorem boost_phase : boost%7=1 := by decide
 
 end Planar.Shuttle

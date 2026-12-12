@@ -4,15 +4,15 @@ import Planar.Mark
 # Choosing a representative of a slot
 
 From a high landing one can subtract the translation until the next
-inverse operation is integral on the slot. Only the two small divisors
-2 and 3 need adjustment; the corresponding numerators are −1 modulo these divisors.
+inverse operation is integral on the slot and has the required
+phase modulo seven. Both constraints can be imposed modulo 42.
 -/
 
 namespace Planar.Shuttle.Scale
 open Mortality OneCounter
 
 /-- A high lift of the starting residue. -/
-abbrev startSlot := 1847833691214965441602501352403588
+abbrev startSlot := 139735489827714349372703191294198
 
 theorem first_slot : angle startSlot=start := by decide
 
@@ -20,44 +20,51 @@ theorem start_bounds : 200*stepSize≤startSlot ∧ startSlot≤limit := by deci
 
 variable {t j m p a b y : Nat} {g : Scale}
 
-/-- An integral representative for a given inverse action. -/
+/-- Lifts 8 and 16 meet the two simultaneous tests. -/
 theorem select (r : Ratio) (t : Nat) :
-    ∃ s j, s<3*stepSize ∧ s ≡ t [MOD stepSize] ∧ r.den*s+cost r=r.num*j ∧
-      200*stepSize≤j ∧ j≤limit := by
+    ∃ s j, s<42*stepSize ∧ s ≡ t [MOD stepSize] ∧ r.den*s+cost r=r.num*j ∧
+      (s+boost)%7=r.num ∧ 200*stepSize≤j ∧ j≤limit := by
   let x := t%stepSize
-  let k := (r.den*x+cost r)%r.num
+  let k := (42+8*(r.num-1)-x%42)%42
   let s := x+k*stepSize
   have small : x<stepSize := Nat.mod_lt _ stepSize_pos
-  have bit : k≤2 := by
-    have h : k<r.num := Nat.mod_lt _ (num_pos r)
-    cases r <;> simp only [Ratio.num] at h <;> omega
-  have low : s<3*stepSize := by
-    have space := Nat.mul_le_mul_right stepSize bit
+  have low : s<42*stepSize := by
+    have space := Nat.mul_le_mul_right stepSize (show k≤41 by unfold k; omega)
     unfold s; omega
   have same : s ≡ t [MOD stepSize] := by
     have rem : x ≡ t [MOD stepSize] := Nat.mod_mod _ _
     simpa only [Nat.add_zero] using rem.add (dvd_mul_left stepSize k).modEq_zero_nat
-  have div : r.num ∣ r.den*s+cost r := by
-    have unit : stepSize ≡ 1 [MOD r.num] := by cases r <;> decide
-    have equal : s ≡ x+k [MOD r.num] := by
-      simpa only [mul_one] using (unit.mul_left k).add_left x
-    refine Nat.modEq_zero_iff_dvd.mp (((equal.mul_left _).add_right _).trans ?_)
-    unfold Nat.ModEq k
-    cases r <;> simp only [Ratio.num,Ratio.den] <;> omega
-  obtain ⟨j,eq⟩ := div
-  refine ⟨s,j,low,same,eq,?_⟩
+  have clock : s ≡ x+k [MOD 42] := by
+    simpa only [mul_one] using (show stepSize ≡ 1 [MOD 42] by decide).mul_left k |>.add_left x
+  have ready : r.num ∣ r.den*s+cost r ∧ (s+boost)%7=r.num := by
+    have := boost_phase
+    unfold Nat.ModEq k at clock
+    cases r <;> simp only [Ratio.num,Ratio.den,cost] at clock ⊢ <;> omega
+  obtain ⟨j,eq⟩ := ready.1
+  refine ⟨s,j,low,same,eq,ready.2,?_⟩
   obtain ⟨start,finish⟩ := cost_size r
   have := stepSize_pos
   unfold limit
   cases r <;> simp only [Ratio.num,Ratio.den] at start finish eq <;> omega
 
-theorem Code.big (h : g.Code p y t) (pos : 0<y) : stepSize<p := by
+theorem Code.clearance (h : g.Code p y t) (pos : 0<y) : 2*g.charge<p := by
   have high := Nat.le_mul_of_pos_right g.stride pos
-  have room : g.bias+stepSize<g.stride :=
-    (Nat.add_le_add_left (by decide : stepSize≤1000*stepSize) _).trans_lt g.room
-  have e := (room.trans_le high).trans_le (Nat.le_add_right _ t)
-  rw [← h,Nat.add_comm p] at e
-  exact Nat.lt_of_add_lt_add_left e
+  have room := g.room
+  have small := boost_small
+  unfold Code at h
+  unfold charge
+  omega
+
+theorem Code.big (h : g.Code p y t) (pos : 0<y) : stepSize<p := by
+  have paid := h.clearance pos
+  have := g.wide
+  unfold charge at paid
+  omega
+
+theorem Code.phase (h : g.Code p y t) : (p+g.charge)%7=(t+boost)%7 := by
+  rw [charge,← Nat.add_assoc,h, Nat.add_assoc]
+  simpa only [zero_add,Nat.ModEq] using
+    ((dvd_mul_of_dvd_left g.color y).modEq_zero_nat.add_right (t+boost))
 
 /-- Descend to an equivalent smaller lift. -/
 theorem Code.descend (h : g.Code p (data a b) t)

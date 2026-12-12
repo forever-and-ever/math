@@ -29,13 +29,13 @@ theorem second_bit {a : Bool} (unit : ¬P ∣ B) (diff : Z ∣ A-d*B) (small : |
 
 private theorem blank (run : Along t n q (Z*A) B) (unit : ¬P ∣ B) (low : Z ∣ A) :
     Along t n (q.advance 1) A B ∨
-    (q=⟨true,3⟩ ∧ Firing t n .split (crest q A B)) := by
+    (q=⟨true,1⟩ ∧ Firing t n .split (crest q A B)) := by
   obtain ⟨h,clear,win⟩ := run
   have here := win.sweep clear.quietBits (header q A unit)
   have code := List.suffix_append h q.flag.bits
   have diff : Z ∣ A-0*B := by simpa using low
   have turn := here.reading code (crest_head q unit diff (by decide))
-  obtain ⟨no,fork,arm,bend,veer,exit⟩ := q.locks
+  obtain ⟨no,fork,turnAt⟩ := q.locks
   generalize hf : q.flag=f at turn
   cases turn with
   | bit a eq next =>
@@ -44,16 +44,15 @@ private theorem blank (run : Along t n q (Z*A) B) (unit : ¬P ∣ B) (low : Z �
     exact .inl (by simpa using go)
   | split _ go => exact .inr ⟨fork hf,go⟩
   | endMark => contradiction
-  | arm e _ => obtain rfl := arm hf; contradiction
-  | bend e _ => obtain rfl := bend hf; contradiction
-  | veer e _ => obtain rfl := veer hf; contradiction
-  | exit e _ => obtain rfl := exit hf; contradiction
+  | flip e _ => obtain rfl := turnAt hf; contradiction
+  | pivot e _ => obtain rfl := turnAt hf; contradiction
+  | exit e _ => obtain rfl := fork hf; contradiction
 
 /-- Either the next pulse is reached or a split interrupts the scan. -/
 def Arrive (t : Test) (n : Nat) (q : Chart) (u B : Int) (k : Nat) :=
   (∃ l, (q.advance (k-1)).flag.bits <:+ l ∧ Hit t n l (crest (q.advance (k-1)) u B)) ∨
-  ∃ f, f<k ∧ 0<f ∧ q.advance (k-f-1)=⟨true,3⟩ ∧
-    Firing t n .split (crest ⟨true,3⟩ (Z^f*u) B)
+  ∃ f, f<k ∧ 0<f ∧ q.advance (k-f-1)=⟨true,1⟩ ∧
+    Firing t n .split (crest ⟨true,1⟩ (Z^f*u) B)
 
 theorem scan (hit : Along t n q (Z^k*A) B) (pk : 0<k) (unit : ¬P ∣ B) :
     Arrive t n q A B k := by

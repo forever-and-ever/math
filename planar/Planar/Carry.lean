@@ -18,7 +18,7 @@ def pack (g : Scale) (y t : Nat) := g.stride*y+t-g.bias
 
 theorem encode (g : Scale) (pos : 0<y) (t : Nat) : g.Code (g.pack y t) y t := by
   have le : g.bias≤g.stride :=
-    (Nat.le_add_right _ _).trans g.room.le
+    by have := g.room; omega
   exact Nat.sub_add_cancel (le.trans ((Nat.le_mul_of_pos_right _ pos).trans (Nat.le_add_right _ _)))
 
 theorem Code.fire (h : g.Code p y t) (k : g.Code m z j)
@@ -36,8 +36,8 @@ theorem Dock.launch (base : g.Dock p a) (move : Raw a b) :
     ∃ m, g.Dock m b ∧ Reaches g.Jump p m := by
   obtain ⟨live,t,hi,top,src,showing⟩ := base
   obtain ⟨r,turn,event,valid⟩ := move
-  obtain ⟨s,j,low,modulo,dial,big,bound⟩ := select r t
-  have less : s≤t := low.le.trans ((by decide : 3*stepSize≤200*stepSize).trans hi)
+  obtain ⟨s,j,low,modulo,dial,phase,big,bound⟩ := select r t
+  have less : s≤t := low.le.trans ((by decide : 42*stepSize≤200*stepSize).trans hi)
   obtain ⟨u,start,path⟩ := src.descend (by rw [showing]; exact live) top less modulo
   have target := g.encode (data_pos b.a b.b) j
   have read : angle j=b.z := by
@@ -46,7 +46,8 @@ theorem Dock.launch (base : g.Dock p a) (move : Raw a b) :
   have legal := target.legal bound (by rw [read]; exact valid)
   refine ⟨_,⟨valid,j,big,bound,target,read⟩,.tail path ?_⟩
   exact ⟨legal,stepSize_pos.trans (target.big (data_pos _ _)),
-    .inr ⟨r,start.fire target dial event.bill⟩⟩
+    .inr ⟨start.clearance (data_pos _ _),
+      .trade r ((g.fire_iff r).mp (start.fire target dial event.bill)) (start.phase.trans phase)⟩⟩
 
 theorem lift (base : g.Dock p a) (path : Reaches Raw a b) :
     ∃ m, g.Dock m b ∧ Reaches g.Jump p m := by

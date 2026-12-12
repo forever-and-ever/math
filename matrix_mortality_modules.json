@@ -672,14 +672,14 @@
       ]
     },
     {
-      "id": "mm/m2-10",
+      "id": "mm/m2-9",
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
       "assurance": "formalized",
       "status": "established",
-      "title": "M₂(10) is undecidable",
-      "summary": "Two thirds and three eighths use one exit. Their inverses move an encoded pair of counters between two prime exponents. Only the kernel of the rank-one input varies.",
+      "title": "M₂(9) is undecidable",
+      "summary": "A split restores one block. Two turns suffice for both fractions. Their order writes the control, which excludes the two surplus moves.",
       "href": "/math/matrix_mortality/planar_mortality/#result",
       "requires": [
         "mm/rank-one-separator"
@@ -872,7 +872,7 @@
       "title": "Mortality Frontier",
       "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
-        "mm/m2-10",
+        "mm/m2-9",
         "mm/m3-3",
         "mm/m4-2"
       ]

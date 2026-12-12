@@ -36,7 +36,7 @@ private theorem regular {x : Bool} (sig : Tone v d) (den : Steady b)
 theorem cycle_pulse (sig : Tone v d) (den : Steady b) (nz : d≠0) (small : |d|<100)
     (last : c.flag.bits <:+ h) (go : Hit t n h (crest c v b)) :
     onCycle Z (active t n) c.q (position c) k d v b := by
-  obtain ⟨no,fork,arm,bend,veer,exit⟩ := c.locks
+  obtain ⟨no,fork,turnAt⟩ := c.locks
   have turn := go.reading last (crest_head c den.unit (sig.relative den) small)
   generalize hf : c.flag=u at turn
   cases turn with
@@ -46,32 +46,25 @@ theorem cycle_pulse (sig : Tone v d) (den : Steady b) (nz : d≠0) (small : |d|<
     obtain rfl := fork hf
     change 0+d=0 at eq
     omega
-  | arm eq fire =>
-    obtain rfl := arm hf
-    change 1+d=0 at eq
-    obtain rfl : d= -1 := by omega
-    refine .inr (.inl ⟨rfl,rfl,by decide,v+b,-v,?_,?_,sig.sign,
-      fire.transfer (arm_action _ _ _)⟩) <;> simp
-  | bend eq fire =>
-    obtain rfl := bend hf
+  | flip eq fire =>
+    obtain rfl := turnAt hf
     change 0+d=1 at eq
     obtain rfl : d=1 := by omega
-    refine .inr (.inr (.inl ⟨rfl,rfl,by decide,-(v-b),v,?_,rfl,sig,
-      fire.transfer (bend_action _ _ _)⟩))
+    refine .inr (.inl ⟨rfl,rfl,by decide,-(v-b),b,?_,rfl,den,
+      fire.transfer (flip_action _ _ _)⟩)
     simp
+  | pivot eq fire =>
+    obtain rfl := turnAt hf
+    change 0+d= -1 at eq
+    obtain rfl : d= -1 := by omega
+    refine .inr (.inr (.inl ⟨rfl,rfl,by decide,v+b,-v,?_,?_,sig.sign,
+      fire.transfer (pivot_action _ _ _)⟩)) <;> simp
   | exit eq fire =>
-    obtain rfl := exit hf
+    obtain rfl := fork hf
     change 0+d=1 at eq
     obtain rfl : d=1 := by omega
     refine .inr (.inr (.inr (.inl ⟨rfl,rfl,by decide,-(v-b),v,?_,rfl,sig,
       fire.transfer (exit_action _ _ _)⟩)))
-    simp
-  | veer eq fire =>
-    obtain rfl := veer hf
-    change 0+d=1 at eq
-    obtain rfl : d=1 := by omega
-    refine .inr (.inr (.inr (.inr (.inl ⟨rfl,rfl,by decide,v-b,v,?_,rfl,sig,
-      fire.transfer (veer_action _ _ _)⟩))))
     simp
 
 theorem on_cycle {q : Bool} {p : Int} (pk : 0<k) (sig : Tone v d) (den : Steady b)
@@ -85,12 +78,14 @@ theorem on_cycle {q : Bool} {p : Int} (pk : 0<k) (sig : Tone v d) (den : Steady 
   · have seq := congrArg (fun c => c.i.val) slot
     have right : q=true := congrArg Chart.q slot
     dsimp [cycleAt,advance] at seq
-    have base := den.from_height v pos
-    have step : Entered t n ⟨false,0⟩ (Z^f*v) (b+Z^f*v) := go.transfer (split_action _ _ _)
+    have base := den.from_height (k := f+1) v (by omega)
+    have step : Entered t n ⟨false,0⟩ (Z^(f+1)*v) (b+Z^(f+1)*v) := by
+      rw [pow_succ',mul_assoc]
+      exact go.transfer (split_action _ _ _)
     have high := (step.unwind base.unit (sig.from_unit (small_unit nz small))).1
-    refine .inr (.inr (.inr (.inr (.inr ⟨right,f,by omega,by omega,by omega,
-      _,_,?_,?_,base,step⟩))))
-    · rw [zpow_natCast,Int.cast_mul,Int.cast_pow Z f]
-    · rw [zpow_natCast,Int.cast_add,Int.cast_mul,Int.cast_pow Z f]
+    refine .inr (.inr (.inr (.inr ⟨right,((f+1 : Nat) : Int),by omega,by omega,by omega,
+      _,_,?_,?_,base,step⟩)))
+    · rw [zpow_natCast,Int.cast_mul,Int.cast_pow Z (f+1)]
+    · rw [zpow_natCast,Int.cast_add,Int.cast_mul,Int.cast_pow Z (f+1)]
 
 end Planar.Sieve

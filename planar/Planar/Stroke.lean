@@ -7,7 +7,7 @@ namespace Planar.Shuttle
 /-- One inverse fraction consumes one prime and supplies the other. -/
 def Ratio.Move : Ratio → Nat → Nat → Nat → Nat → Prop
   | .two,a,b,c,d => a=c+1 ∧ d=b+1
-  | .three,a,b,c,d => c=a+3 ∧ b=d+1
+  | .three,a,b,c,d => c=a+2 ∧ b=d+1
 
 namespace Paths
 
@@ -20,7 +20,7 @@ inductive Trip : List Ratio → Nat → Nat → Nat → Nat → Prop
 private def test : List Ratio → Nat → Nat → Nat → Nat → Bool
   | [],a,b,c,d => a==c && b==d
   | .two::w,a,b,c,d => a>0 && test w (a-1) (b+1) c d
-  | .three::w,a,b,c,d => b>0 && test w (a+3) (b-1) c d
+  | .three::w,a,b,c,d => b>0 && test w (a+2) (b-1) c d
 
 variable {w : List Ratio} {a b c d x y i j : Nat} {s : Side}
 
@@ -43,7 +43,7 @@ private def rate : Side → Pen → Bool
   | .left,p => test (word .left p) unit 0 0 (3*unit)
   | .right,p => test (word .right p) 0 unit (5*unit) 0
 
--- Check that every prefix is funded, including all 2160 letters on the left.
+-- Check that every prefix is funded, including all 840 letters on each side.
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
 private theorem bills : every rate=true := by decide +kernel

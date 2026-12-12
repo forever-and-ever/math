@@ -12,13 +12,13 @@ increments: both half-cycles are longer than the respective dial.
 namespace Planar.Shuttle
 
 /-- One period of the writing clock. -/
-abbrev period := 2839417
+abbrev period := 724687
 /-- First dial modulus. -/
-abbrev blue := 601885
+abbrev blue := 326975
 /-- Second dial modulus. -/
-abbrev red := 613561
+abbrev red := 333853
 /-- The instant when the first dial takes over. -/
-abbrev handoff := 1400000
+abbrev handoff := 360000
 
 private def tag : Task → Nat
   | .raiseTwo => 0
@@ -40,10 +40,10 @@ the exterior of the program. -/
 def code : Node → Nat
   | .enter s => 1+s
   | .turn t => 300+t
-  | .body t r m i => 600+t+300*(tag r+6*(r.width*m+i))
+  | .body t r m i => 600+t+280*(tag r+6*(r.width*m+i))
 
 private theorem short {r : Task} {m i : Nat} (g : m<r.cycle) (l : i<r.width) :
-    r.width*m+i<200 := by
+    r.width*m+i<194 := by
   cases r <;> simp only [Task.cycle,Task.width,Task.extra,Task.gain,Task.quota] at g l ⊢ <;> omega
 
 private theorem tagged (r : Task) : tag r<6 := by cases r <;> decide

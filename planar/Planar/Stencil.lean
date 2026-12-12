@@ -1,6 +1,6 @@
 import Planar.Lookup
 
-/-! # Installing a periodic set of addresses in the nine controls -/
+/-! # Installing a periodic set of addresses in the eight controls -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
@@ -10,11 +10,12 @@ structure Stencil where
   /-- Period in eleven-digit blocks. -/
   span : Nat
   positive : 0<span
+  aligned : 7 ∣ span
   /-- Permitted addresses in blocks. -/
   legal : Nat → Prop
   full : ∀ n, span ∣ n → legal n
   multiples : ∀ {n m}, legal n → n ∣ m → legal m
-  spaced : ∀ n, legal n → 7 ∣ n
+  spaced : ∀ n, legal n → 8 ∣ n
   cycle : ∀ n, legal (n+span) ↔ legal n
   /-- Common charge at the exit. -/
   fee : Nat
@@ -23,10 +24,10 @@ structure Stencil where
   /-- Length of a translation. -/
   rise : Nat
   large : delay≤fee
-  shift : fee%7=3
+  shift : fee%7=1
   high : 100≤delay
-  phase : delay%7=1
-  whole : 7 ∣ rise
+  phase : delay%7=2
+  even : 2 ∣ fee
 
 namespace Stencil
 variable (s : Stencil)
@@ -45,6 +46,7 @@ theorem tab_live (i : Nat) : s.tab i≠.blank ↔ s.legal (i+1) := by
 noncomputable def ribbon : Ribbon where
   size := s.span
   positive := s.positive
+  aligned := s.aligned
   cell := s.tab
   cycle i := by
     unfold tab
@@ -57,10 +59,10 @@ noncomputable def ribbon : Ribbon where
     · rename_i no; split <;> simp [no]
   spaced i h := s.spaced (i+1) ((s.tab_live i).mp h)
 
-/-- The nine controls specialized to this program. -/
+/-- The eight controls specialized to this program. -/
 noncomputable def board : Board :=
   ⟨s.ribbon.load,s.ribbon.strip,s.fee,s.delay,s.rise,
-    s.large,s.shift,s.high,s.phase,s.whole⟩
+    s.large,s.shift,s.high,s.phase⟩
 
 /-- A numerical move whose destination is permitted. -/
 def Step (n m : Nat) := Move s.board n m ∧ s.legal m

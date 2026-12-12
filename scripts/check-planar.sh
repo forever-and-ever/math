@@ -17,9 +17,9 @@ fi
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
 shared=(Base)
-frontier=(Pipe Wire Bounds Series Leading Events Region Tickets Children Census Attack
-  Ratios Circuit History Assemble Spells Guard Block Scan Tone Transfer Active
-  Revolution Reader Choosing Replay Prologue Fractions Ribbon Pulse BoundaryLine Charge
+frontier=(Pipe Wire Bounds Series Leading Ratios Events Region Tickets Children Census
+  Attack Circuit History Assemble Spells Guard Block Scan Tone Transfer Replay Ribbon
+  Pulse BoundaryLine Charge Active Revolution Reader Choosing Prologue Fractions
   Dispatch Synchronize Lookup Stencil Interpreter Cargo Crossbar ScanLoad Sweep LoadPath
   Dials Current CopyDial Tick Keys Signal ReturnWord Rotate Stroke Light Wins Raw Seal
   Flywheel Mark Impact Descent Reap Carry Tariff ShuttleEnd)

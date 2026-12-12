@@ -12,9 +12,9 @@ namespace Planar.Shuttle
 open Paths
 
 /-- Starting residue, in all four moduli at once. -/
-abbrev start := 1275823574080646910695709796855
+abbrev start := 247458615067388362257934510900
 /-- The residue reserved for the target. -/
-abbrev stop := 4185155280476048513830032413394
+abbrev stop := 504626256628642532001196478354
 
 theorem start_lt : start<stepSize := by decide
 theorem start_phase : start%pitch=hub := by decide

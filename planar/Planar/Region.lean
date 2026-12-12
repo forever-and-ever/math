@@ -1,11 +1,11 @@
 import Planar.Events
 
 /-!
-# Linear regions of the two-exit calculation
+# Linear regions of the pulse calculation
 
 A node stands for any split distances in a region. The coefficients
 of the two Laurent polynomials are integers. Each exponent is affine.
-A test adds one variable. No bound is placed on its size.
+A split or a charge adds one variable. No bound is placed on its size.
 -/
 
 namespace Planar.Sieve.Calendar
@@ -50,22 +50,31 @@ def toLane (t : Node) (lane : Band) (num den : Series) :=
 
 /-- Introduce the independent gap from a Q split to the pulse. -/
 def second (t : Node) (i : Int) (k : Form) (u : Series) : Node :=
-  let f := k.fresh ((i-4)%7)
+  let f := k.fresh ((i-1)%7)
   let v := u.push.delay f
-  ⟨f.move (-5)::(k.push.diff f).move (-1)::t.bounds.map Form.push,
+  ⟨f.move (-5)::(k.push.diff f)::t.bounds.map Form.push,
     .row false 0 true,t.a.push,t.b.push,v,t.den.push.join v⟩
+
+/-- Pay f and start reading the table 2f blocks in. We keep all
+charges congruent to one modulo seven, not only the actual charge. -/
+def pay (t : Node) (k : Form) (u : Series) : Node :=
+  let f := k.fresh 1
+  let e := k.push.diff (f.scale 3)
+  let n := u.push.delay e
+  let d := t.den.push.join (u.push.delay (k.push.diff f)).neg
+  ⟨f.move (-100)::e.move (-1)::t.bounds.map Form.push,
+    .table 2,t.a.push,t.b.push,n,d⟩
 
 /-- Include the proposed successor only when its guard passes. -/
 def offer (ok : Bool) (t : Node) : List Node := if ok then [t] else []
 
-/-- Ordinary reading, four ports at the pulse, or a preceding split. -/
+/-- Ordinary reading, three ports at the pulse, or a preceding split. -/
 def cycle (t : Node) (q : Bool) (i : Int) (k : Form) (d : Int) (u : Series) : List Node :=
   let r := u.join (t.den.scale (-d))
   offer (passes q i d) (t.toLane (.row q i false) r t.den) ++
-  offer (!q && d== -1 && i==3) (t.toLane (.row true 0 true) r u.neg) ++
-  offer (!q && d==1 && i==4) (t.toLane (.row false 3 true) r.neg u) ++
-  offer (!q && d==1 && i==5) (t.toLane .pay r.neg u) ++
-  offer (q && d==1 && i==5) (t.toLane (.row true 3 true) r u) ++
+  offer (!q && d==1 && i==1) (t.toLane (.row true 0 true) r.neg t.den) ++
+  offer (!q && d== -1 && i==1) (t.toLane (.row false 6 true) r u.neg) ++
+  offer (q && d==1 && i==2) (t.toLane .pay r.neg u) ++
   offer q (t.second i k u)
 
 /-- Shift the numerator down to its leading term. -/
@@ -75,7 +84,11 @@ def children (t : Node) (k : Form) (d : Int) : List Node :=
   | .row q i fresh =>
     let s := if fresh then t.restrict (k.move (-5)) else t
     s.cycle q ((i+k.c)%7) k d u
-  | .pay => offer (d==1 && k.c%7==3) (t.restrict (k.move (-101)))
+  | .pay => [t.pay k u]
+  | .table i =>
+    let j := (i+k.c)%7
+    if d != 1 then [] else if j==0 then [t]
+    else [t.toLane (.table j) (u.join t.den.neg) t.den]
 
 end Node
 end Planar.Sieve.Calendar

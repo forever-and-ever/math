@@ -15,7 +15,7 @@ variable {r : Ribbon} {t : Test} {n i : Nat} {x y u d : Int} {b : Bool}
 
 /-- The carry may modify the first header bit after an aligned pulse. -/
 def Visiting (r : Ribbon) (t : Test) (n i : Nat) (x y : Int) :=
-  ∃ b h, (b=true → 7 ∣ i) ∧ Flag.Ready h ∧ Hit t n h (r.frame i b x y)
+  ∃ b h, (b=true → 8 ∣ i) ∧ Flag.Ready h ∧ Hit t n h (r.frame i b x y)
 
 theorem Visiting.sweep (run : r.Visiting t n i x y) (safe : ¬P ∣ y) :
     ∃ h f, (f=Flag.bar ∨ f=.full ∨ f=.seal) ∧ (f=.seal → r.cell i=.endMark) ∧ f.bits <:+ h ∧
@@ -102,7 +102,7 @@ theorem drop (r : Ribbon) (i : Nat) (eq : x=d*y+Z*u) {c : Bool} (step : ink*d=dy
 def Ordinary (r : Ribbon) (i : Nat) (d : Int) := d=0 ∨ d=1 ∧ r.cell i=.free
 
 theorem Ordinary.bits (ok : r.Ordinary i d) :
-    |d|<100 ∧ ink*d=dye (decide (d=1)) ∧ (d=1 → 7 ∣ i+1) ∧
+    |d|<100 ∧ ink*d=dye (decide (d=1)) ∧ (d=1 → 8 ∣ i+1) ∧
       ∃ b : Bool, (r.cell i).bit-d=if b then 1 else 0 := by
   rcases ok with rfl|⟨rfl,cell⟩
   · refine ⟨by decide,by decide,by omega,?_⟩
@@ -128,7 +128,7 @@ theorem Visiting.advance (run : r.Visiting t n i x y) (safe : ¬P ∣ y)
     | bit a val go => exact tail a val go
     | endMark val => split at bits <;> omega
 
-theorem restore (eq : x=d*y+Z*u) (ok : r.Ordinary i d) (prior : b → 7 ∣ i)
+theorem restore (eq : x=d*y+Z*u) (ok : r.Ordinary i d) (prior : b → 8 ∣ i)
     (win : Replays t (r.frame (i+1) (decide (d=1)) u y)) :
     Replays t (r.frame i b x y) := by
   obtain ⟨_,step,_,a,val⟩ := ok.bits

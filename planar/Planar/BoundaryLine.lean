@@ -12,15 +12,15 @@ theorem unit_period (n : Nat) : ¬P ∣ 1-Z^(n+1) := by
 namespace Ribbon
 variable (r : Ribbon)
 
-/-- Attach the periodic table to x/(y−Zx), with a tilt of (P−1)ink. -/
-def load := (Pipe.port 1 1 (-1) (by decide) (by decide)).chain
-  (Pipe.change (tilt*r.base) (r.word 0) 0 r.base
+/-- Skip i blocks and load a ray with denominator adjusted for the full period. -/
+def load (i : Nat) := (Pipe.port 1 1 (-(Z^i)) (by decide) (by decide)).chain
+  (Pipe.change (tilt*r.base) (r.word i) 0 r.base
     (fun h => r.safe ((codingPrime_isPrime.int_dvd_mul h).resolve_left tilt_unit)) r.safe)
 
-theorem load_act (x y : Int) :
-    SameLine (r.load.act (ray 1 (Z*x) y)) (r.frame 0 false x (y-Z*x)) := by
+theorem load_act (i : Nat) (x y : Int) :
+    SameLine ((r.load i).act (ray 1 (Z*x) y)) (r.frame i false x (y-Z^i*(Z*x))) := by
   refine Pipe.follow (Pipe.port_act _ _ _ _) ?_
-  rw [ray,Pipe.change_act,frame,num,show dye false=0 by rfl,Z]
+  rw [neg_mul,← sub_eq_add_neg,ray,Pipe.change_act,frame,num,show dye false=0 by rfl,Z]
   exact scaled (s := P) (by decide) (by ring) (by ring)
 
 /-- Numerator and denominator after the delimiter pulse. -/
@@ -43,7 +43,7 @@ theorem align (n : Nat) : Spells (r.gate n) (Key.stop.map dye) (r.marker n) := b
   rw [gate,signature,wrap_append]
   exact wrapped _ _ (r.unit (unit_period n))
 
-theorem gateStep {i : Nat} {b : Bool} (n : Nat) (ok : b → 7 ∣ i)
+theorem gateStep {i : Nat} {b : Bool} (n : Nat) (ok : b → 8 ∣ i)
     (edge : r.cell i=.endMark) : r.frame i b 1 (1-Z^(n+1))=r.gate n := by
   have time := r.reset ((r.delimiter i).mp edge)
   have grid := r.spaced i (by rw [edge]; decide)

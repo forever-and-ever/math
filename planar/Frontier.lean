@@ -7,9 +7,10 @@ verify_environment Planar
 #print axioms Planar.Sieve.outcomes
 #print axioms Planar.Sieve.chosen
 #print axioms Planar.Sieve.raised
+#print axioms Planar.Sieve.buy_level
 #print axioms Planar.Sieve.buy_two
 #print axioms Planar.Sieve.buy_three
-#print axioms Planar.Sieve.Ribbon.strict
+#print axioms Planar.Sieve.reader
 #print axioms Planar.Sieve.Test.decode
 #print axioms Planar.Sieve.Test.encode
 #print axioms Planar.Sieve.Ribbon.lookup
@@ -26,9 +27,11 @@ verify_environment Planar
 #print axioms Planar.Shuttle.rotate
 #print axioms Planar.Shuttle.factor
 #print axioms Planar.Shuttle.Scale.Code.land
+#print axioms Planar.Shuttle.Scale.select
 #print axioms Planar.Shuttle.Scale.decode
 #print axioms Planar.Shuttle.Scale.exact_input
 #print axioms Planar.Shuttle.Scale.fire_iff
+#print axioms Planar.Shuttle.Scale.octave
 #print axioms Planar.Shuttle.Scale.simulate
 #print axioms Planar.Shuttle.count
 #print axioms Planar.Shuttle.nonsingular
@@ -38,4 +41,4 @@ verify_environment Planar
 #print axioms Planar.Shuttle.reachable
 #print axioms Planar.Shuttle.positive_reachable
 #print axioms Planar.Shuttle.mortal_iff
-#print axioms Planar.Shuttle.planar_10
+#print axioms Planar.Shuttle.planar_9

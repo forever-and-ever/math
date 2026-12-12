@@ -1,4 +1,4 @@
-import Planar.Transfer
+import Planar.Charge
 
 /-! # Realizing the event lanes as projective reachability -/
 
@@ -12,6 +12,8 @@ def cycleAt (q : Bool) (i : Int) : Chart := ⟨q,⟨(i%7).toNat,by omega⟩⟩
 def Physical (t : Test) (n : Nat) : Band → Int → Int → Prop
   | .row q i fresh => Reserved t n fresh (cycleAt q i)
   | .pay => Paid t n
+  | .table phase => fun x y => ∃ (r : Ribbon) (i : Nat) (a : Int),
+      (i : Int)%7=phase ∧ x=Z*a ∧ r.Visiting t n i a y
 
 /-- The certificate refers to rational expressions; the actual
 representatives have integral numerator and unit denominator. -/

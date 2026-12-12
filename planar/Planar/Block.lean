@@ -38,13 +38,9 @@ theorem enters (c : Chart) : c.base=digits (c.flag.bits.map dye)+P^9*c.tag := by
   exact all _ _
 
 theorem locks (c : Chart) :
-    c.flag≠.seal ∧ (c.flag=.split → c=⟨true,3⟩) ∧ (c.flag=.arm → c=⟨false,2⟩) ∧
-    (c.flag=.bend → c=⟨false,3⟩) ∧ (c.flag=.veer → c=⟨true,4⟩) ∧
-    (c.flag=.exit → c=⟨false,4⟩) := by
+    c.flag≠.seal ∧ (c.flag=.fork → c=⟨true,1⟩) ∧ (c.flag=.turn → c=⟨false,0⟩) := by
   have all : ∀ b : Bool, ∀ i : Fin 7, let q := mk b i
-      q.flag≠.seal ∧ (q.flag=.split → q=⟨true,3⟩) ∧ (q.flag=.arm → q=⟨false,2⟩) ∧
-      (q.flag=.bend → q=⟨false,3⟩) ∧ (q.flag=.veer → q=⟨true,4⟩) ∧
-      (q.flag=.exit → q=⟨false,4⟩) := by decide
+      q.flag≠.seal ∧ (q.flag=.fork → q=⟨true,1⟩) ∧ (q.flag=.turn → q=⟨false,0⟩) := by decide
   exact all _ _
 
 end Chart

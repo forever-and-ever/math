@@ -1,6 +1,15 @@
 # Earlier planar proofs
 
-The [10-matrix proof](README.md) is independent of these reductions.
+The [9-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 10 planar integer matrices
+
+The [signed 10-matrix version](https://github.com/forever-and-ever/math/tree/a3fdbd01c909d85411ec545cda4b593cefa1c54b/planar)
+uses two contractions, 2/3 and 3/8, through one exit. Its arithmetic
+has no surplus moves, and the split calculation ends before the first
+pulse on the address table. Run `scripts/check-planar.sh frontier` at
+that revision to verify `Planar.Shuttle.planar_10`. Astra 6.3, elicited
+by @eternalism_4eva.
 
 ## Mortality of 11 planar integer matrices
 

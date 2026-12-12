@@ -1,6 +1,6 @@
-# Mortality of 10 planar integer matrices
+# Mortality of 9 planar integer matrices
 
-**9 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**8 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -10,10 +10,11 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 
 ## Reading the proof
 
-The numerical graph has a translation and two contractions. Read it
-backwards. The contractions act on the data by **3/2** and **8/3**:
-one takes a factor of two and gives a three, the other takes a three
-and gives three twos. Their orders act differently on the control.
+Read the numerical graph backwards. Multiplying by **3/2** trades a
+factor of two for a three. Multiplying by **4/3** trades a three for
+two twos. Swapping these operations preserves the data but changes
+the control. Two other moves are possible on the projective line;
+the control rules both out on every computing walk.
 
 1. [Cargo](Planar/Cargo.lean) stores both counters in one positive load.
    [Crossbar](Planar/Crossbar.lean) moves that load between two balances.
@@ -28,8 +29,8 @@ and gives three twos. Their orders act differently on the control.
    addresses. A [slot prime](Planar/Impact.lean) forces each landing;
    [Reap](Planar/Reap.lean) forces the data test on the descent.
    [Carry](Planar/Carry.lean) proves exactness for numerical walks.
-4. [Circuit](Planar/Circuit.lean) lists the nine matrices.
-   [Fractions](Planar/Fractions.lean) constructs both paths to their
+4. [Circuit](Planar/Circuit.lean) lists the eight matrices.
+   [Fractions](Planar/Fractions.lean) constructs the paths to the
    common exit. [Reader](Planar/Reader.lean) and the
    [certificate](Planar/Attack.lean) cover every choice of split times.
    [Lookup](Planar/Lookup.lean) checks each destination.
@@ -37,9 +38,9 @@ and gives three twos. Their orders act differently on the control.
    words. [Tariff](Planar/Tariff.lean) identifies the lengths.
    [ShuttleEnd](Planar/ShuttleEnd.lean) supplies the primitive-recursive
    rank-one input, the nonempty projective reduction and
-   `Planar.Shuttle.planar_10`.
+   `Planar.Shuttle.planar_9`.
 
-The bound counts matrices, not bits. The fixed table uses more than 10³³
+The bound counts matrices, not bits. The fixed table uses more than 10³²
 primes. For a shorter route without a divisibility table, see the
 [17-matrix proof](Archive.md#mortality-of-17-planar-integer-matrices).
 

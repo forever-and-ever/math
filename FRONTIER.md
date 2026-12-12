@@ -12,29 +12,35 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [two-fraction construction](planar/README.md) gives **M₂(10)**:
-9 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 9 nonsingular controls. The endpoints are distinct, so the
-projective word is nonempty. The open mortality counts in dimension two are 3–9.
+The [two-fraction construction](planar/README.md) gives **M₂(9)**:
+8 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 8 nonsingular controls. The endpoints are distinct, so the
+projective word is nonempty. The open mortality counts in dimension two are 3–8.
 
-Two binary deletions serve both the divisibility table and the arithmetic.
-The arithmetic has two commands, a split, three changes of direction and one
-exit. The contractions are 2/3 and 3/8 of a shifted length, with identical
-payment. A pair of data bits can accept a positive pulse, a negative pulse
-or neither. The last case excludes every unintended landing.
+Two digit deletions serve both the address table and arithmetic. Of the six
+remaining matrices, two launch commands, one splits, two turn and one exits.
+The split restores a block, so a pulse can be read normally and the remainder
+split at the same logical time. The two useful fractions are 2/3 and 3/4.
 
-In reverse, 3/2 and 8/3 transfer the exponents of two and three at different
-rates. Neither can lower their sum. Put the entire counter load into one
-exponent instead. Transfer it in groups and back again, multiplying by 55
-per instruction to pay for the unwanted growth. The order of paired transfers
-writes the control independently of the net transfer.
+In reverse, 3/2 and 4/3 move the exponents of two and three at different
+rates. Store both counters in one exponent. Transfer the load in groups
+and back again, multiplying by 55 per instruction to pay for the unwanted
+growth. Swapping two consecutive transfers writes control information
+without changing the net transfer. The two orders both double the control
+residue, so the switches of a word write a binary number.
 
-A smaller alphabet need not reproduce the fractions. A target pair should
-permit both transfers, a family of exchange rates coprime to the counter
-primes after clearing a common scale, and control words with equal net
-transfer but distinct residues. For the present pair the most direct cuts
-would be to share a port between the two backgrounds or to launch a split
-from the translation command itself.
+The important relaxation is to allow extra arithmetic which cannot occur
+on computing walks. Halving and a second translation survive even the
+full table lookup. Their reverse phase maps are 2z−3 and z+3. The routing
+filter rejects both from every permitted phase. A nonmonomial that mimics
+a legitimate first pulse is a different problem: follow the next pulses
+until a coefficient fails, before any common delimiter.
+
+To reduce the alphabet, try launching both the translation and the split
+from one command. Another target is a pair of rates using a single turn.
+It is enough to block surplus moves on the computation, not on every line.
+A family with an unbounded choice of divisor would need a new argument:
+a check of finitely many residual maps would not suffice.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

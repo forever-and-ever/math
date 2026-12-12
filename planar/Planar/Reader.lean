@@ -5,23 +5,60 @@ import Planar.Attack
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Calendar
+open Planar.Shuttle (Drop)
 
-variable {t : Test} {n k a b : Nat} {v y d : Int}
+variable {t : Test} {n k a b : Nat} {v y d : Int} {r : Ribbon}
 
-theorem Paid.room (run : Paid t n (Z^k*v) y) (den : ¬P ∣ y) (first : ¬P ∣ v) :
-    t.board.fee<k := by
-  have nz := ray_nonzero 1 (Z^k*v) den
-  have safe := run.localAt ((Key.pay t.board).nz nz)
-  rw [Key.pay,Pipe.chain_act] at safe
-  exact Pipe.delay_lt den (by decide : ¬P ∣ 1) first
-    (t.board.load.back ((Pipe.drain _).nz nz) safe)
+private theorem pay_event (load : t.board.load=r.load) (den : Steady y)
+    (first : ¬P ∣ v) (hit : Paid t n (Z^k*v) y) :
+    event Z (active t n) .pay k d v y := by
+  have high := hit.room den.unit first
+  let j := k-3*t.board.fee-1
+  have len : k=3*t.board.fee+(j+1) := by unfold j; omega
+  have eq : Z^k*v=Z^(3*t.board.fee)*(Z*(Z^j*v)) := by
+    rw [len,pow_add,pow_succ',mul_assoc,mul_assoc]
+  rw [eq] at hit
+  have start := Ribbon.begin load (hit.transfer (pay_action t _ _))
+  have steady : Steady (y-Z^(2*t.board.fee)*(Z*(Z^j*v))) := by
+    rw [sub_eq_add_neg,← mul_neg]
+    exact den.from_height _ (by have := t.board.high; have := t.board.large; omega)
+  refine ⟨by simp [Band.reserved],(t.board.fee : Int),?_,by omega,?_,
+    Z*(Z^j*v),_,?_,?_,steady,r,2*t.board.fee,_,?_,rfl,start⟩
+  · have := t.board.high; have := t.board.large; omega
+  · have := t.board.shift; omega
+  · rw [show (k : Int)-3*t.board.fee=((j+1 : Nat) : Int) by omega,zpow_natCast,
+      pow_succ',mul_assoc,Int.cast_mul,Int.cast_mul,Int.cast_pow Z j]
+  · rw [show (k : Int)-t.board.fee=((2*t.board.fee+(j+1) : Nat) : Int) by omega,zpow_natCast,
+      pow_add,pow_succ',mul_assoc,mul_assoc,Int.cast_sub,Int.cast_mul,Int.cast_mul,Int.cast_mul,
+      Int.cast_pow Z (2*t.board.fee),Int.cast_pow Z j]
+  · have := t.board.shift; omega
 
-/-- A paid exit has the correct leading coefficient and block alignment. -/
-def Test.Strict (t : Test) :=
-  ∀ {n k : Nat} {v y d : Int},
-    Tone v d → Steady y → d≠0 → |d|<100 → Paid t n (Z^k*v) y → d=1 ∧ k%7=3
+private theorem table_event {phase : Int} (big : 0<k) (den : Steady y)
+    (sig : Tone v d) (nz : d≠0) (small : |d|<100)
+    (hit : Physical t n (.table phase) (Z^k*v) y) :
+    event Z (active t n) (.table phase) k d v y := by
+  obtain ⟨r,i,a,clock,eq,walk⟩ := hit
+  obtain ⟨l,rfl⟩ : ∃ l, k=l+1 := ⟨k-1,by omega⟩
+  rw [pow_succ',mul_assoc] at eq
+  obtain rfl := mul_left_cancel₀ (by decide : Z≠0) eq
+  have pulse := walk.skip den.unit
+  obtain ⟨u,low⟩ := sig.relative den
+  have read : v=d*y+Z*u := by omega
+  obtain ⟨one,cell⟩ := pulse.test den.unit read nz small
+  refine ⟨by simp [Band.reserved],one,?_⟩
+  intro off
+  have free : r.cell (i+l)=.free := by
+    have no : r.cell (i+l)≠.endMark := by
+      intro wrong
+      have := r.aligned.trans ((r.delimiter _).mp wrong)
+      omega
+    cases e : r.cell (i+l) <;> first | rfl | contradiction
+  refine ⟨v-y,y,by rw [Int.cast_sub],rfl,den,r,i+l+1,u,by omega,?_,
+    pulse.advance den.unit read (.inr ⟨one,free⟩)⟩
+  rw [one,one_mul] at read
+  omega
 
-theorem reader (strict : t.Strict) (n : Nat) : Follows Z (active t n) := by
+theorem reader (load : t.board.load=r.load) (n : Nat) : Follows Z (active t n) := by
   intro lane k d x y pk nz small low seen
   obtain ⟨l,eq⟩ := Int.eq_ofNat_of_zero_le pk.le
   subst k
@@ -42,17 +79,13 @@ theorem reader (strict : t.Strict) (n : Nat) : Follows Z (active t n) := by
     obtain ⟨hi,read⟩ := Reserved.seek (initial := fresh) (q := cycleAt q m)
       hit den.unit first pos
     exact ⟨fun x => by have := hi x; omega,on_cycle pos sig den nz small read⟩
-  | pay =>
-    have high := Paid.room hit den.unit first
-    have := t.board.high
-    have := t.board.large
-    obtain ⟨one,phase⟩ := strict sig den nz small hit
-    exact ⟨by simp [Band.reserved],one,by omega,by omega⟩
+  | pay => exact pay_event load den first hit
+  | table _ => exact table_event pos den sig nz small hit
 
-/-- Every accepting split produces a power at one of the two ratios. -/
-theorem outcomes (strict : t.Strict) (big : 0<a) (ra : a%7=5) (rb : b%7=3)
-    (high : 100<b) (hit : Entered t n ⟨false,0⟩ (Z^a) (1+Z^(a+b)+Z^a)) :
-    (b=2*a ∨ 5*b=3*a) ∧ Paid t n (Z^b) 1 := by
+/-- A successful split must give a pure power with a certified exponent. -/
+theorem outcomes (load : t.board.load=r.load) (big : 0<a) (rb : b%7=2)
+    (high : 100≤b) (hit : Entered t n ⟨false,0⟩ (Z^a) (1+Z^(a+b)+Z^a)) :
+    ∃ m, Drop (a+b) m ∧ Paid t n (Z^m) 1 := by
   have base := Tone.one.from_height (1+Z^b) big
   rw [show 1+Z^(a+b)+Z^a=1+Z^a*(1+Z^b) by rw [pow_add]; ring] at hit
   have start := active_cast (lane := .row false 0 true) base hit
@@ -60,9 +93,9 @@ theorem outcomes (strict : t.Strict) (big : 0<a) (ra : a%7=5) (rb : b%7=3)
   have ready : active t n (.row false 0 true) ((Z : Rat)^(a : Int))
       (1+((Z : Rat)^(a : Int)+(Z : Rat)^((a : Int)+b))) := by
     simpa only [Int.cast_add,Int.cast_one,Int.cast_pow,← Int.natCast_add,zpow_natCast] using start
-  obtain ⟨shape,land⟩ := classify zz_ne (reader strict n) (by omega) (by omega)
-    (by omega) (by omega) ready
+  obtain ⟨j,pos,shape,land⟩ := classify zz_ne (reader load n) (by omega) (by omega) (by omega) ready
+  obtain ⟨l,rfl⟩ := Int.eq_ofNat_of_zero_le pos.le
   rw [zpow_natCast,← Int.cast_pow] at land
-  exact ⟨by omega,active_empty land⟩
+  exact ⟨l,by simpa only [← Int.natCast_add,Int.toNat_natCast] using shape,active_empty land⟩
 
 end Planar.Sieve

@@ -86,18 +86,18 @@
         <section>
           <h2 id="frontier">Decidability table<a class="fragment-link" href="#frontier" aria-label="Link to this section">#</a></h2>
           <p>Undecidability is <a class="glossary-term" href="/math/matrix_mortality/glossary/#parameter-monotonicity" title="Undecidability at dimension d with k generators implies it at larger dimensions and generator bounds.">monotone in both parameters</a>: duplicate a generator to increase the count, and <var>A</var> ↦ <var>A</var> ⊕ 0 preserves mortality. The minimal established undecidable cells determine every known undecidable entry above them. Before this series, the minimal mortality cells were M<sub>3</sub>(6), M<sub>5</sub>(4), M<sub>9</sub>(3), and M<sub>15</sub>(2) <a href="https://arxiv.org/abs/1404.0644">[Cassaigne et al. 2014]</a>.</p>
-          <p id="planar">In dimension two, <a href="https://arxiv.org/html/2611.06562v1">Quartz, Shevchenko, De Sterck and Liu</a> prove undecidability with 5,798 fixed nonsingular integer matrices and one rank-one matrix. Only its kernel line depends on the input. Their <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">companion Lean proof</a> establishes the bound of 5,799. Astra 6.3’s <a href="/math/matrix_mortality/planar_mortality/#result">construction</a> needs 10 matrices under the same restrictions. Two fractions share one exit. In reverse they move a single load between the exponents of two and three, at different rates. The minimum is unknown.</p>
+          <p id="planar">In dimension two, <a href="https://arxiv.org/html/2611.06562v1">Quartz, Shevchenko, De Sterck and Liu</a> prove undecidability with 5,798 fixed nonsingular integer matrices and one rank-one matrix. Only its kernel line depends on the input. Their <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">companion Lean proof</a> establishes the bound of 5,799. Astra 6.3’s <a href="/math/matrix_mortality/planar_mortality/#result">construction</a> needs 9 matrices under the same restrictions. Restoring one block at a split lets two turns produce both useful fractions, 2/3 and 3/4. Two extra moves are possible, but neither can pass the control test during the simulation. The minimum is unknown.</p>
           <p>For the <a href="/math/matrix_mortality/r3_2/#result">corner problem</a>, two upper triangular matrices of order three suffice. Both have nonzero diagonal, so these pairs cannot be mortal.</p>
           <div class="formula plain">
             <math display="block">
               <mtable columnalign="right left">
                 <mtr>
                   <mtd><mi>M</mi><mo>:</mo></mtd>
-                  <mtd><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mn>10</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>4</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>;</mo></mtd>
+                  <mtd><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mn>9</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>4</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>;</mo></mtd>
                 </mtr>
                 <mtr>
                   <mtd><mi>Z</mi><mo>:</mo></mtd>
-                  <mtd><msub><mi>Z</mi><mn>2</mn></msub><mo>(</mo><mn>9</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>Z</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>;</mo></mtd>
+                  <mtd><msub><mi>Z</mi><mn>2</mn></msub><mo>(</mo><mn>8</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>Z</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>;</mo></mtd>
                 </mtr>
                 <mtr>
                   <mtd><mi>R</mi><mo>:</mo></mtd>
@@ -118,14 +118,14 @@
                 <th scope="col">3</th>
                 <th scope="col">4</th>
                 <th scope="col">5</th>
-                <th scope="col">6–9</th>
-                <th scope="col">10–5798</th>
+                <th scope="col">6–8</th>
+                <th scope="col">9–5798</th>
                 <th scope="col">≥5799</th>
               </tr>
             </thead>
             <tbody>
               <tr><th scope="row">1</th><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td></tr>
-              <tr><th scope="row">2</th><td>D</td><td>D</td><td>?</td><td>?</td><td>?</td><td>?</td><td><a href="/math/matrix_mortality/planar_mortality/#result"><strong class="new-result" aria-label="Undecidable; proof for 10 generators in dimension 2">U★</strong></a></td><td>U</td></tr>
+              <tr><th scope="row">2</th><td>D</td><td>D</td><td>?</td><td>?</td><td>?</td><td>?</td><td><a href="/math/matrix_mortality/planar_mortality/#result"><strong class="new-result" aria-label="Undecidable; proof for 9 generators in dimension 2">U★</strong></a></td><td>U</td></tr>
               <tr><th scope="row">3</th><td>D</td><td>?</td><td><a href="/math/matrix_mortality/m3_3/#result"><strong class="new-result" aria-label="Undecidable; proof for 3 generators in dimension 3">U★</strong></a></td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td>U</td><td>U</td><td>U</td></tr>
               <tr><th scope="row">4</th><td>D</td><td><a href="/math/matrix_mortality/m4_2/#result"><strong class="new-result" aria-label="Undecidable; proof for 2 generators in dimension 4">U★</strong></a></td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td>U</td><td>U</td><td>U</td></tr>
               <tr><th scope="row">5</th><td>D</td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td><strong class="new-result" aria-label="Undecidable; first settled here to our knowledge">U★</strong></td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
@@ -145,7 +145,7 @@
           <table class="tile-table">
             <thead><tr><th>Question</th><th>Proof</th></tr></thead>
             <tbody>
-              <tr><td>Unrestricted integer mortality</td><td><a href="/math/matrix_mortality/planar_mortality/#result">10 generators in dimension two</a>, <a href="/math/matrix_mortality/m3_3/#result">three in dimension three</a>, or <a href="/math/matrix_mortality/m4_2/#result">two in dimension four</a>; then <a href="/math/matrix_mortality/glossary/#parameter-monotonicity">pad</a>.</td></tr>
+              <tr><td>Unrestricted integer mortality</td><td><a href="/math/matrix_mortality/planar_mortality/#result">9 generators in dimension two</a>, <a href="/math/matrix_mortality/m3_3/#result">three in dimension three</a>, or <a href="/math/matrix_mortality/m4_2/#result">two in dimension four</a>; then <a href="/math/matrix_mortality/glossary/#parameter-monotonicity">pad</a>.</td></tr>
               <tr><td>Two fixed matrices and a fixed test row</td><td>The <a href="/math/matrix_mortality/m3_3/#scalar">signed queue</a> needs only three dimensions. Only the starting column varies.</td></tr>
               <tr><td>One designated entry</td><td>The <a href="/math/matrix_mortality/r3_2/#result">upper-right corner</a> of a nonempty product of two upper triangular matrices of order three.</td></tr>
               <tr><td>A direct proof from a binary tag system</td><td><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Rational block digits</a> trade a fourth matrix for a shorter construction.</td></tr>
@@ -162,7 +162,7 @@
 
         <section>
           <h2 id="open-cells">Open cells<a class="fragment-link" href="#open-cells" aria-label="Link to this section">#</a></h2>
-          <p>In dimension two the open range is <math><mn>3</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>9</mn></math>. Above dimension two only <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math> remains open.</p>
+          <p>In dimension two the open range is <math><mn>3</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>8</mn></math>. Above dimension two only <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math> remains open.</p>
           <p>For <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math>, pairs with a zero generator, with two invertible generators, or with a rank-one generator are decidable, which leaves one invertible and one rank-two generator, or two rank-two generators. For each of these a page here exhibits a family whose mortality is exactly an arithmetic orbit question: a deterministic p-adic orbit reaching 1 in the <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a>, and shortcut-Collatz reachability of a given integer in <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. A decision procedure for M<sub>3</sub>(2) would decide both orbit questions. Neither construction covers all pairs in its rank class or proves undecidability.</p>
         </section>
 
@@ -401,7 +401,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/m3_5/#result">M₃(5) is undecidable</a>, <a href="/math/matrix_mortality/m4_4/#result">M₄(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">M₃(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">M₄(3) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a>, <a href="/math/matrix_mortality/planar_mortality/#result">M₂(10) is undecidable</a>, <a href="/math/matrix_mortality/m3_3/#result">M₃(3) is undecidable</a></dd>
+                    <dd><a href="/math/matrix_mortality/m3_5/#result">M₃(5) is undecidable</a>, <a href="/math/matrix_mortality/m4_4/#result">M₄(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">M₃(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">M₄(3) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a>, <a href="/math/matrix_mortality/planar_mortality/#result">M₂(9) is undecidable</a>, <a href="/math/matrix_mortality/m3_3/#result">M₃(3) is undecidable</a></dd>
                   </div>
                   <div>
                     <dt>Instantiates</dt>
@@ -668,14 +668,14 @@
               <h3 id="support">Mortality Frontier<a class="fragment-link" href="#support" aria-label="Link to this section">#</a></h3>
               <p>These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.</p>
               <ol class="module-grid">
-              <li class="module-node" data-node-id="mm/m2-10">
+              <li class="module-node" data-node-id="mm/m2-9">
                 <p class="module-kind">
                   <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
                 </p>
                 <p class="module-node-head">
-                  <a href="/math/matrix_mortality/planar_mortality/#result"><b>M₂(10) is undecidable</b></a>
+                  <a href="/math/matrix_mortality/planar_mortality/#result"><b>M₂(9) is undecidable</b></a>
                 </p>
-                <p class="module-summary">Two thirds and three eighths use one exit. Their inverses move an encoded pair of counters between two prime exponents. Only the kernel of the rank-one input varies.</p>
+                <p class="module-summary">A split restores one block. Two turns suffice for both fractions. Their order writes the control, which excludes the two surplus moves.</p>
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>

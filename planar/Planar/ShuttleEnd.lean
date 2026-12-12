@@ -1,9 +1,9 @@
 import Planar.Tariff
 
 /-!
-# Mortality of ten planar integer matrices
+# Mortality of nine planar integer matrices
 
-There are nine fixed nonsingular matrices. The image line of the
+There are eight fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
@@ -21,21 +21,21 @@ abbrev table := frame.stencil
 /-- The full fixed part of the instance. -/
 def matrices := table.board.matrices
 
-theorem count : matrices.length+1=10 := rfl
+theorem count : matrices.length+1=9 := rfl
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := table.board.nonsingular
 
 /-- Fixed origin of the projective query. -/
-def source := 7*stepSize-1
+def source := 8*stepSize-1
 
 /-- Input-dependent destination of the projective query. -/
-def target (n : Nat) := 7*frame.input n-1
+def target (n : Nat) := 8*frame.input n-1
 
-private theorem here : source+1=7*stepSize := by
+private theorem here : source+1=8*stepSize := by
   decide
 
 private theorem there (n : Nat) :
-    target n+1=7*frame.input n := by
+    target n+1=8*frame.input n := by
   have := (frame.opened n).1
   unfold target; omega
 
@@ -47,7 +47,7 @@ theorem target_effective : Primrec target := by
   have high := Primrec.nat_mul.comp (Primrec.const frame.stride) (power.comp (Primrec.const 2) p)
   have position := Primrec.nat_add.comp high (Primrec.const Scale.startSlot)
   have normalized := Primrec.nat_sub.comp position (Primrec.const frame.bias)
-  refine (Primrec.pred.comp (Primrec.nat_mul.comp (Primrec.const 7) normalized)).of_eq fun n => ?_
+  refine (Primrec.pred.comp (Primrec.nat_mul.comp (Primrec.const 8) normalized)).of_eq fun n => ?_
   simp only [target,Scale.input,Scale.pack,Nat.pred_eq_sub_one,data,pow_zero,mul_one]
 
 /-- Integral representative immediately before a command. -/
@@ -86,10 +86,7 @@ theorem effective : Primrec query := by
 theorem reachable (n : Nat) :
     ProjectivelyReachable (matrices.map IntMatrix2.cast) (table.ribbon.gate source)
       (table.ribbon.gate (target n)) ↔ SourceMachine.U2Halts n := by
-  have ok : table.legal (source+1) := by
-    rw [here]
-    exact ⟨stepSize,rfl,.inl (dvd_refl _)⟩
-  refine (table.exact_run (m := target n) ok).trans ?_
+  refine (table.exact_run (m := target n)).trans ?_
   rw [here,there]
   exact frame.simulate n
 
@@ -114,8 +111,8 @@ theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMac
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular (nonzero _ _) (nonzero _ _)).trans
     (reachable n)
 
-theorem planar_10 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=10 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_9 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=9 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩

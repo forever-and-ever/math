@@ -3,7 +3,7 @@ import Planar.Replay
 /-!
 # A periodic table over blocks
 
-An address is a positive number of blocks. Only multiples of seven
+An address is a positive number of blocks. Only multiples of eight
 can carry a one or the distinguished delimiter. This leaves the first
 bit of the following header free for a carry.
 -/
@@ -35,11 +35,12 @@ structure Ribbon where
   /-- Number of eleven-digit blocks in a period. -/
   size : Nat
   positive : 0<size
+  aligned : 7 ∣ size
   /-- The block after skipping the indicated number of blocks. -/
   cell : Nat → Cell
   cycle : ∀ i, cell (i+size)=cell i
   delimiter : ∀ i, cell i=.endMark ↔ size ∣ i+1
-  spaced : ∀ i, cell i≠.blank → 7 ∣ i+1
+  spaced : ∀ i, cell i≠.blank → 8 ∣ i+1
 
 namespace Ribbon
 open Cell
@@ -118,7 +119,7 @@ def pulse (i : Nat) (x y : Int) := integerVector (r.top i x y) (r.base*y)
 def head (i : Nat) (carry : Bool) : Flag :=
   if carry then .full else (r.cell i).flag
 
-theorem shifted (i : Nat) {b : Bool} (ok : b → 7 ∣ i) :
+theorem shifted (i : Nat) {b : Bool} (ok : b → 8 ∣ i) :
     digits ((r.head i b).bits.map dye)=digits ((r.cell i).flag.bits.map dye)+dye b := by
   cases b with
   | false => simp [head,dye]
@@ -135,13 +136,13 @@ theorem head_size (i : Nat) (b : Bool) : (r.head i b).bits.length=10 := by
   unfold head
   cases b <;> cases r.cell i <;> rfl
 
-theorem atHeader (i : Nat) {b : Bool} (ok : b → 7 ∣ i) (x y : Int) :
+theorem atHeader (i : Nat) {b : Bool} (ok : b → 8 ∣ i) (x y : Int) :
     r.frame i b x y=wrap ((r.head i b).bits.map dye) (r.top i x y) (r.base*y) := by
   rw [frame,num,wrap,shifted _ _ ok,List.length_map,r.head_size i b,r.rotate,Cell.entry,top,Z]
   congr 1
   ring
 
-theorem peel (i : Nat) {b : Bool} (ok : b → 7 ∣ i) (x y : Int) :
+theorem peel (i : Nat) {b : Bool} (ok : b → 8 ∣ i) (x y : Int) :
     SameLine (readBits (r.head i b).bits (r.frame i b x y)) (r.pulse i x y) := by
   rw [r.atHeader i ok]
   exact prefix_line _ _ _

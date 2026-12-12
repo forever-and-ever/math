@@ -75,7 +75,7 @@ private def trial (s : Side) (p : Pen) :=
   let w := word s p
   decide (dials (apply 0 w)=(dials 0).tick p ∧ dials (apply 1 w)=(dials 1).tick p)
 
--- Compute both affine coordinates on all six words, up to 2160 letters.
+-- Compute both affine coordinates on all six words, 840 letters each.
 set_option maxRecDepth 32000 in
 set_option maxHeartbeats 12000000 in
 private theorem run : every trial=true := by decide +kernel

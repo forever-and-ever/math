@@ -1,6 +1,6 @@
-import Planar.Choosing
+import Planar.Transfer
 
-/-! # Constructing words in the nine-letter alphabet
+/-! # Constructing words in the eight-letter alphabet
 
 The converse constructions need no residue hypotheses. A successful suffix
 already forces integrality at each earlier point of the prescribed word.
@@ -8,6 +8,13 @@ already forces integrality at each earlier point of the prescribed word.
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Chart
+
+/-- At synchronization the table leaves a geometric series. -/
+def idle (n : Nat) := ray 1 (Z^n) (1-Z^n)
+
+/-- Begin either of the commands at length n. -/
+def Test.issue (t : Test) (op : Command) (n : Nat) :=
+  t.run [] ((Key.command t.board op).act (idle n))
 
 /-- Some word succeeds from the given line with empty history. -/
 abbrev Replays (t : Test) (v : Vec2) := (t.run [] v).succeeds

@@ -90,6 +90,71 @@ private theorem arith (walk : g.Trace n p) (step : g.Fire r p m) (ok : Legal m) 
   · exact exit prior done
   · exact .inr ⟨k,_,prior,paid,.step move good ok later⟩
 
+open Paths
+
+/-- A surplus move must still land on a marked phase. -/
+private theorem required {y k c : Nat} (src : g.Code p y t) (small : k*t+c<10000*stepSize)
+    (eq : k*(p+g.bias)+c=m+g.bias) (ok : Legal m) :
+    bright (angle (k*t+c)%pitch)=true := by
+  rcases ok with done|⟨j,h,low,lit,tag,_⟩
+  · have bound := src.vertical.add g.offset_high.modEq_zero_nat
+    rw [Nat.add_zero] at bound
+    have test := (bound.mul_left k).add_right c
+    rw [eq] at test
+    have finish : angle (k*t+c)=stop :=
+      axis.mpr (Nat.modEq_zero_iff_dvd.mp (test.symm.trans (dvd_add done g.offset_high).modEq_zero_nat))
+    rw [finish,stop_phase]
+    exact home
+  · have test := ((src.at_slot low).mul_left k).add_right c
+    rw [eq] at test
+    have capture := test.symm.trans (stamp_at (g := g) low tag)
+    have force : k*t+c=j := capture.eq_of_lt_of_lt (small.trans (large j))
+      (low.trans_lt ((by decide : limit<10000*stepSize).trans (large j)))
+    rw [force]
+    exact lit.1
+
+private theorem phase (t : Nat) : angle t%pitch=(stop+2*t)%pitch :=
+  Nat.mod_mod_of_dvd _ (by decide : pitch ∣ stepSize)
+
+/-- On the routing dial the extra moves send z to 2z−3 and z+3. -/
+private theorem surplus (walk : g.Trace n p) (ok : Legal m)
+    (move : 2*(p+g.charge)=m+g.shift ∨ p+g.charge=m+g.shift) : False := by
+  obtain ⟨t,a,b,hi,src,⟨_,lit,_⟩,_⟩ := walk
+  have here := lit.1
+  simp only [bright,Bool.and_eq_true,Bool.not_eq_true'] at here
+  have high := g.enough
+  unfold limit at hi
+  unfold charge shift at move
+  rcases move with half|level
+  · have eq : 2*(p+g.bias)+(2*boost+stagger)=m+g.bias := by omega
+    have small : 2*t+(2*boost+stagger)<10000*stepSize := by
+      have h : 2*boost+stagger<300*stepSize := by decide
+      omega
+    have next := required src small eq ok
+    have change : angle (2*t+(2*boost+stagger))%pitch=(2*(angle t%pitch)+(pitch-3))%pitch := by
+      rw [phase,phase, Nat.add_mod (2*_),Nat.mul_mod_mod,← Nat.add_mod]
+      have val : stop+2*(2*boost+stagger) ≡ 2*stop+(pitch-3) [MOD pitch] := by decide
+      rw [show stop+2*(2*t+(2*boost+stagger))=stop+2*(2*boost+stagger)+4*t by ring,
+        show 2*(stop+2*t)+(pitch-3)=2*stop+(pitch-3)+4*t by ring]
+      exact val.add_right _
+    rw [change] at next
+    exact Bool.false_ne_true (here.2.symm.trans (Bool.and_eq_true_iff.mp
+      (Bool.and_eq_true_iff.mp next).1).1)
+  · have eq : 1*(p+g.bias)+(boost+stagger)=m+g.bias := by omega
+    have small : 1*t+(boost+stagger)<10000*stepSize := by
+      have h : boost+stagger<300*stepSize := by decide
+      omega
+    have next := required src small eq ok
+    have change : angle (1*t+(boost+stagger))%pitch=(angle t%pitch+3)%pitch := by
+      rw [phase,phase,Nat.mod_add_mod]
+      have val : stop+2*(boost+stagger) ≡ stop+3 [MOD pitch] := by decide
+      rw [show stop+2*(1*t+(boost+stagger))=stop+2*(boost+stagger)+2*t by ring,
+        show stop+2*t+3=stop+3+2*t by ring]
+      exact val.add_right _
+    rw [change] at next
+    exact Bool.false_ne_true (here.1.2.symm.trans (Bool.and_eq_true_iff.mp
+      (Bool.and_eq_true_iff.mp next).1).1)
+
 theorem decode (initial : g.Trace n p) (path : Reaches g.Jump p stepSize) :
     SourceMachine.U2Halts n := by
   have read {m : Nat} (h : Reaches g.Jump p m) : SourceMachine.U2Halts n ∨ g.Trace n m := by
@@ -100,7 +165,10 @@ theorem decode (initial : g.Trace n p) (path : Reaches g.Jump p stepSize) :
       · exact .inl done
       rcases step with ⟨ok,_,drop|⟨_,move⟩⟩
       · exact descend walk drop ok
-      · exact arith walk move ok
+      · cases move with
+        | trade r bill _ => exact arith walk ((g.fire_iff r).mpr bill) ok
+        | half bill _ => exact (surplus walk ok (.inl bill)).elim
+        | level bill _ => exact (surplus walk ok (.inr bill)).elim
   exact (read path).elim id (fun h => h.halt (dvd_refl _))
 
 end Planar.Shuttle.Scale

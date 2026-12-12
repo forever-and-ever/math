@@ -143,8 +143,26 @@ theorem Code.collected (src : g.Code p (data a b) t) (ask : Inspect t)
 def Fire (g : Scale) (r : Ratio) (p m : Nat) :=
   r.den*(p+g.bias)+cost r=r.num*(m+g.bias)
 
-/-- One descent or an inverse contraction, with the landing checked. -/
-def Jump (g : Scale) (p m : Nat) := Legal m ∧ 0<m ∧ (p=m+stepSize ∨ ∃ r, g.Fire r p m)
+/-- Net charge at the exit, in units of eight blocks. -/
+def charge (g : Scale) := g.bias+boost
+
+/-- Launch delay in the same units as the charge. -/
+def shift (g : Scale) := g.bias-stagger
+
+theorem enough (g : Scale) : stagger+100<g.bias :=
+  lt_of_le_of_lt (by decide : stagger+100≤10000*stepSize) g.wide
+
+theorem fire_iff (g : Scale) (r : Ratio) :
+    g.Fire r p m ↔ r.den*(p+g.charge)=r.num*(m+g.shift) := by
+  have high := g.enough
+  have two : 3*boost+2*stagger=cost .two := by decide
+  have three : 4*boost+3*stagger=cost .three := by decide
+  cases r <;> simp only [Fire,Ratio.num,Ratio.den,charge,shift] <;> omega
+
+/-- One descent or an inverse paid exit, with the landing checked.
+Payment leaves more than two charges on the tape. -/
+def Jump (g : Scale) (p m : Nat) :=
+  Legal m ∧ 0<m ∧ (p=m+stepSize ∨ 2*g.charge<p ∧ Drop (m+g.shift) (p+g.charge))
 
 end Scale
 end Planar.Shuttle

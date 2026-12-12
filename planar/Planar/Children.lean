@@ -23,10 +23,10 @@ private theorem Fits.second (hz : (z : Rat)≠0) (h : t.Fits z x a b v) {u : Ser
     (t.second i k u).occurs z x a b := by
   obtain ⟨f,lo,hi,r,step⟩ := read
   let m := f/7
-  have dist : (k.fresh ((i-4)%7)).atV (m::v)=f := by rw [fresh_at]; unfold m; omega
+  have dist : (k.fresh ((i-1)%7)).atV (m::v)=f := by rw [fresh_at]; unfold m; omega
   refine ⟨m::v,?_,(push_at _ _ _).trans h.left,(push_at _ _ _).trans h.right,?_⟩
   · refine ((h.holds.push m).cons ?_).cons ?_
-    · rw [move_at,diff_at,push_at,dist]; omega
+    · rw [diff_at,push_at,dist]; omega
     · rw [move_at,dist]; omega
   · simp only [Node.second,Series.join_at,Series.push_at,Series.delay_at z _ _ hz,dist]
     exact step
@@ -40,22 +40,18 @@ private theorem Fits.cycle (hz : (z : Rat)≠0) (h : t.Fits z x a b v) {u : Seri
   have residual : r.value z v=u.value z v-d*t.den.value z v := by
     rw [Series.join_at,Series.scale_at,Int.cast_neg,neg_mul,sub_eq_add_neg]
   simp only [Pending,Node.cycle,List.mem_append]
-  rcases read with ⟨ok,p⟩|⟨zero,neg,mark,p⟩|⟨zero,one,mark,p⟩|⟨zero,one,mark,p⟩|
-    ⟨yes,one,mark,p⟩|⟨yes,p⟩
-  · refine ⟨_,.inl (.inl (.inl (.inl (.inl (present ok))))),v,h.toLane ?_⟩
+  rcases read with ⟨ok,p⟩|⟨zero,one,mark,p⟩|⟨zero,neg,mark,p⟩|⟨yes,one,mark,p⟩|⟨yes,p⟩
+  · refine ⟨_,.inl (.inl (.inl (.inl (present ok)))),v,h.toLane ?_⟩
     rwa [residual]
-  · refine ⟨_,.inl (.inl (.inl (.inl (.inr (present ?_))))),v,h.toLane ?_⟩
-    · simp [zero,neg,mark]
-    · rwa [residual,Series.neg_at]
   · refine ⟨_,.inl (.inl (.inl (.inr (present ?_)))),v,h.toLane ?_⟩
     · simp [zero,one,mark]
     · rwa [Series.neg_at,residual]
   · refine ⟨_,.inl (.inl (.inr (present ?_))),v,h.toLane ?_⟩
-    · simp [zero,one,mark]
-    · rwa [Series.neg_at,residual]
+    · simp [zero,neg,mark]
+    · rwa [residual,Series.neg_at]
   · refine ⟨_,.inl (.inr (present ?_)),v,h.toLane ?_⟩
     · simp [yes,one,mark]
-    · rwa [residual]
+    · rwa [Series.neg_at,residual]
   · exact ⟨_,.inr (present yes),h.second hz p⟩
 
 theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
@@ -77,8 +73,28 @@ theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
     | false => exact h.cycle hz e
   | pay =>
     rw [lane] at e
-    obtain ⟨rfl,phase,len⟩ := e
-    rw [k.phase] at phase
-    exact ⟨_,present (by simp [phase]),v,h.restrict (by rw [move_at]; omega)⟩
+    obtain ⟨f,lo,hi,r,step⟩ := e
+    let m := f/7
+    have dist : (k.fresh 1).atV (m::v)=f := by rw [fresh_at]; unfold m; omega
+    refine ⟨_,List.mem_cons_self,m::v,?_,(push_at _ _ _).trans h.left,
+      (push_at _ _ _).trans h.right,?_⟩
+    · refine ((h.holds.push m).cons ?_).cons ?_
+      · rw [move_at,diff_at,push_at,scale_at,dist]; omega
+      · rw [move_at,dist]; omega
+    · simp only [pay,Series.join_at,Series.neg_at,Series.delay_at z _ _ hz,
+        Series.push_at,diff_at,push_at,scale_at,dist,← sub_eq_add_neg]
+      exact step
+  | table i =>
+    rw [lane] at e
+    obtain ⟨rfl,next⟩ := e
+    have eq : (i+k.atV v)%7=(i+k.c)%7 := by have := k.phase v; omega
+    rw [eq] at next
+    by_cases stop : (i+k.c)%7=0
+    · simp only [bne_self_eq_false,stop,beq_self_eq_true,if_true]
+      exact ⟨_,List.mem_cons_self,v,h⟩
+    simp only [bne_self_eq_false,if_false,beq_iff_eq,stop]
+    refine ⟨_,List.mem_cons_self,v,h.toLane ?_⟩
+    rw [Series.join_at,Series.neg_at,← sub_eq_add_neg]
+    exact next stop
 
 end Planar.Sieve.Calendar.Node
