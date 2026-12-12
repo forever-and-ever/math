@@ -1,6 +1,6 @@
-# Mortality of 33 planar integer matrices
+# Mortality of 19 planar integer matrices
 
-**32 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**18 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -10,30 +10,31 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 
 ## Reading the proof
 
-1. [Seed](Planar/Seed.lean) starts the reversed universal counter program at
-   label 278 and counter 4. This uses the program of [Quartz, Shevchenko,
-   De Sterck and Liu](https://arxiv.org/html/2611.06562v1) and [Dot’s clock
-   shift](https://github.com/forever-and-ever/math/issues/17).
-2. [Street](Planar/Street.lean) draws its edges on a periodic set of integers.
-   Three translations move between slots and columns. [Settlement](Planar/Settlement.lean)
-   shows that each arithmetic operation can land on an allowed address only
-   from its own key. [Decoding](Planar/DecodeStreet.lean) and
-   [encoding](Planar/EncodeStreet.lean) prove the two directions.
-3. [Circuit](Planar/Circuit.lean) lists the 32 matrices. Six read the
-   [binary table](Planar/Lookup.lean), three translate, three implement the
-   two additions and their return, and twenty serve all four fractions.
-   [Division](Planar/Division.lean) superimposes a single marker on a periodic
-   stream. The [two fifths projections](Planar/Fifths.lean) test two collisions
-   without erasing the output length.
-4. [Dispatch](Planar/Dispatch.lean) parses arbitrary products at command
-   boundaries. [Interpreter](Planar/Interpreter.lean) proves exact reachability.
-   [StreetEnd](Planar/StreetEnd.lean) supplies the primitive-recursive input
-   matrix and `Planar.Street.planar_33`.
+1. [Calls](Planar/Calls.lean) groups the reversed program of [Quartz, Shevchenko,
+   De Sterck and Liu](https://arxiv.org/html/2611.06562v1) into tests followed
+   by one arithmetic step. The start is label 278 with counter zero.
+2. [Street](Planar/Street.lean) and [Numbering](Planar/Numbering.lean) put
+   the program on a periodic set of integers. Three translations move around
+   it. [Settlement](Planar/Settlement.lean) proves that a contraction either
+   starts at the right key or returns to the cleanup column, where every
+   counter is already reachable. [Decoding](Planar/DecodeStreet.lean) and
+   [compilation](Planar/Compile.lean) prove the two directions.
+3. [Circuit](Planar/Circuit.lean) lists all 18 matrices. Three delete digits,
+   one changes the table phase, four issue commands and ten complete the
+   arithmetic. In a translated coordinate, a stream of ones is a blank.
+   The same digit deletions read the [table](Planar/Lookup.lean) and advance
+   the [arithmetic scans](Planar/Guess.lean). [Division](Planar/Division.lean)
+   compares one distance with a multiple of another; [Collision](Planar/Collision.lean)
+   compares two more distances to get fifths.
+4. [Interpreter](Planar/Interpreter.lean) proves exact reachability for
+   unrestricted matrix words. [StreetEnd](Planar/StreetEnd.lean) supplies
+   the primitive-recursive rank-one input, the nonempty projective reduction
+   and `Planar.Street.planar_19`.
 
-The construction minimizes the number of generators, not the size of the
-integers. One table period is 630,000,000,000,000 digits. The fixed test at
-a position is a finite calculation: unpack the counter, slot and column using
-[Numbering](Planar/Numbering.lean), then read the corresponding edge.
+The generator count does not measure the size of the integers. A table
+period has 63,000,000,000,000,000,000,000 digits. Each entry is a finite
+calculation: unpack the address and check reachability in a finite graph
+of tests at one counter residue modulo thirty.
 
 ## Verification
 

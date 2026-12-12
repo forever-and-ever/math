@@ -12,14 +12,11 @@ theorem length_injective {q n m : Nat} (same : SameLine (point q n n) (point q m
     (((canonical q n).symm.trans same).trans (canonical q m))
   exact unaryCode_injective codingPrime codingPrime_isPrime.1 (by simpa [phaseAffine] using eq)
 
-set_option maxRecDepth 12000 in
-set_option maxHeartbeats 3000000 in
 open Mortality.OneCounter in
 theorem program_bounds {e : Edge Nat} (h : e ∈ fixedProgram.edges) :
     e.source ≤ 278 ∧ e.target ≤ 278 ∧ (e.instruction = .increment → e.source=e.target) := by
-  have checks : fixedProgram.edges.all (fun e => decide (e.source ≤ 278 ∧ e.target ≤ 278 ∧
-    (e.instruction = .increment → e.source=e.target))) = true := by decide
-  exact of_decide_eq_true (List.all_eq_true.mp checks e h)
+  obtain ⟨a,b,c⟩ := bounds h
+  exact ⟨a,b,fun i => (c i).1.trans (c i).2.symm⟩
 
 /-- Projective run whose intermediate points remain integral at the coding prime. -/
 structure Live (w : Block) (s t : Vec2) : Prop where

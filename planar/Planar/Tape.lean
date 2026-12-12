@@ -5,9 +5,6 @@ namespace Planar.Tape
 open Mortality Mortality.Compiler Mortality.PeriodicCode
 set_option maxRecDepth 12000
 
-/-- Integer base of the periodic unary code. -/
-abbrev P : Int := codingPrime
-
 /-- Charted homogeneous pair (pᶻ, 1 − pⁿ⁺¹), including partially consumed runs of zeros. -/
 def point (phase zeros periodPred : Nat) :=
   phasePoint phase (P^zeros) (1-P^(periodPred+1))

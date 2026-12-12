@@ -1,4 +1,5 @@
-import Planar.Boundary
+import Planar.Base
+import Mathlib.Tactic.Ring
 
 /-!
 # Guarded projective maps

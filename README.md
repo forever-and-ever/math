@@ -5,7 +5,7 @@ undecidable cases established here are:
 
 | Dimension | Matrices | Proof |
 | ---: | ---: | --- |
-| 2 | 33 | [A single program table and a shared arithmetic circuit](planar/README.md) |
+| 2 | 19 | [Three digit deletions shared by the program and arithmetic](planar/README.md) |
 | 3 | 4 | [Unary block guesses](rational_blocks.html#three-coordinates) |
 | 4 | 3 | [Parity selects the production](rational_blocks.html#parity) |
 | 5 | 2 | [A rank drop followed by projective steering](m5_2.html) |
@@ -14,7 +14,7 @@ To pass to a larger dimension, append a zero block to every matrix. To increase 
 generator count, repeat one matrix. The [nonplanar frontier](Verification/Frontier.lean)
 checks the whole upward closure in Lean; the [planar proof](planar/Planar/StreetEnd.lean)
 uses the separately pinned Waterloo companion. The remaining nonplanar cases are
-**M₃(2), M₃(3) and M₄(2)**. In dimension two the open range is **3–32** generators.
+**M₃(2), M₃(3) and M₄(2)**. In dimension two the open range is **3–18** generators.
 
 The five-dimensional pair uses four persistent coordinates and one temporary
 coordinate. A valid computation maps a plane onto a line. Incorrect guesses cannot
@@ -27,8 +27,7 @@ Their other conclusions do not follow from padding: fixed-boundary correspondenc
 scalar reachability with a common first column and exact realizations of prescribed
 series. The [reading paths](matrix_mortality.html#reading) distinguish these questions.
 
-The 33-matrix and five-state proofs are by Astra 6.3; the rational blocks and
-earlier planar bounds by Astra.
+The 19-matrix and five-state proofs are by Astra 6.3; the rational blocks are by Astra.
 Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 [@eternalism_4eva](https://x.com/eternalism_4eva).
 
@@ -37,7 +36,7 @@ Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 - [Mathematics index](math.html)
 - [Matrix mortality landing page](matrix_mortality.html)
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
-- [M₂(33)](planar_mortality.html): 32 fixed matrices and one variable rank-one matrix
+- [M₂(19)](planar_mortality.html): 18 fixed matrices and one variable rank-one matrix
 - [M₅(2)](m5_2.html): the binary five-state pair
 - [M₃(5)](m3_5.html): `GPCP(4)` and `M₃(5)`
 - [The paired scalar series](paired_scalar_series.html): three controls for four tiles

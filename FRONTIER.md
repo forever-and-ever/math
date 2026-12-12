@@ -12,16 +12,17 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [checked single-table construction](planar/README.md) lowers the cap to **M₂(33)**:
-32 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 32 nonsingular controls: the endpoints are distinct, so the
-projective gap is nonempty. The open mortality counts in dimension two are 3–32.
+The [shared-digit construction](planar/README.md) gives **M₂(19)**:
+18 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 18 nonsingular controls: the endpoints are distinct, so the
+projective gap is nonempty. The open mortality counts in dimension two are 3–18.
 
-Six matrices implement a periodic legality test, three edit addresses, three
-add fixed amounts and twenty implement the four proportional operations. The
-main cost is distinguishing the nonzero markers, not scanning the zeros. Any
-further sharing must preserve the converse on wrong guesses as well as the
-four intended outputs. This cost is not a decidability lower bound.
+Three digit deletions read the table and serve as arithmetic loops. One letter
+changes the table phase and four commands leave the table. Ten more letters
+implement the arithmetic, including a split used in both guessing phases.
+The price of sharing is that a split can interrupt the wrong calculation.
+Any further merger has to rule out these unintended words, not just produce
+the right answers on intended inputs. This is not a decidability lower bound.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

@@ -1,28 +1,24 @@
-import Planar.Division
+import Planar.Turn
 
-/-!
-# Two fifths and three fifths
-
-The fifths use two guesses. Let a and b be the periods left by the first,
-and f the distance to the first marker after the second. A collision forces
-b=a+f. Write a=f+j. Each exit below checks f=j, hence a+b=5f, while
-retaining either 2f or 3f as a power. No division of a counter is a primitive.
--/
+/-! Two leading monomials which have to meet. -/
 
 namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
-variable (t : Test) {s A B : Int} {f j : Nat}
+variable (t : Test) {f j : Nat} {s A B : Int}
 
-/-- Two terms of distinct possible orders. Neither coefficient alone has
-an exit, so any successful word must encounter their collision. -/
-theorem collide (pf : 0 < f) (pj : 0 < j) (unit : ¬P ∣ B)
-    (u v : Int) (left : Only (s*u) []) (right : Only (s*v) [])
+/-- Distinct orders are impossible in the guessing chart if neither
+individual coefficient can be read or used to launch a fresh guess. -/
+theorem meet (pf : 0 < f) (pj : 0 < j) (unit : ¬P ∣ B)
+    (u v r w : Int)
+    (pu : Plain (Q+s*u)) (pv : Plain (Q+s*v))
+    (bu : Blocked (s*u) r) (bv : Blocked (s*v) w)
+    (left : Only (Q+s*u) []) (right : Only (Q+s*v) [])
     (L R : Int) (eq : A = P^f*L+P^j*R) (lo : P ∣ L-u*B) (hi : P ∣ R-v*B)
-    {result : Flow} (tie : f=j → t.run (ray s A B) ⤳ result) :
-    t.run (ray s A B) ⤳ check (f=j) result := by
+    {result : Flow} (tie : f=j → t.run (wire Q s A B) ⤳ result) :
+    t.run (wire Q s A B) ⤳ check (f=j) result := by
   rcases lt_trichotomy f j with lt | h | gt
   · rw [failed lt.ne]
-    refine t.miss pf unit u left (D := L+P^(j-f)*R) ?_ ?_
+    refine t.drop pf unit u r pu bu left (D := L+P^(j-f)*R) ?_ ?_
     · rw [eq, factor lt.le]
       ring
     · rw [show L+P^(j-f)*R-u*B=L-u*B+P^(j-f)*R by ring]
@@ -30,67 +26,54 @@ theorem collide (pf : 0 < f) (pj : 0 < j) (unit : ¬P ∣ B)
   · rw [passed h]
     exact tie h
   · rw [failed gt.ne']
-    refine t.miss pj unit v right (D := R+P^(f-j)*L) ?_ ?_
+    refine t.drop pj unit v w pv bv right (D := R+P^(f-j)*L) ?_ ?_
     · rw [eq, factor gt.le]
       ring
     · rw [show R+P^(f-j)*L-v*B=R-v*B+P^(f-j)*L by ring]
       exact dvd_add hi (dvd_mul_of_dvd_left (power_hit (by omega)) _)
 
-private theorem lastTwo (pf : 0 < f) :
-    t.run (ray 139 (-8*P^(f+f+f)) (1-4*P^(f+f))) ⤳ t.paid .two (f+f) := by
-  have unit : ¬P ∣ 1-4*P^(f+f) := by simp (disch := omega) [mod_zero, zero_pow, one_live]
-  have lead := t.one (s := 139) (A := -8*P^(f+f+f)) (by omega : 0 < f+f+f)
-    unit (-8) .two (by decide) (U := -32*P^(f+f))
-    (dvd_mul_of_dvd_right (power_hit (by omega)) _) (by ring)
-  exact lead.thenDo (t.finish 139 (-32) 4 (by decide) .two rfl (by ring))
+/-- The three-fifths branch and the row translation share their final marker. -/
+theorem tripleEnd {n m : Nat} (pn : 0 < n) (pm : 0 < m) :
+    t.run (ray H (-9*P^n) (1-27*P^m)) ⤳ t.paid .three m := by
+  have unit : ¬P ∣ 1-27*P^m := by simp (disch := omega) [mod_zero, zero_pow, one_live]
+  have lead := t.one (s := H) (A := -9*P^n) pn unit (-9) .triple
+    (by decide) (U := -243*P^m)
+    (dvd_mul_of_dvd_right (power_hit pm) _) (by ring)
+  exact lead.thenDo (t.finish H (-243) 27 (by decide) .three rfl (by ring))
 
-private theorem lastThree (pf : 0 < f) :
-    t.run (ray 151 (-4*P^(f+f)) (1-8*P^(f+f+f))) ⤳ t.paid .three (f+f+f) := by
-  have unit : ¬P ∣ 1-8*P^(f+f+f) := by simp (disch := omega) [mod_zero, zero_pow, one_live]
-  have lead := t.one (s := 151) (A := -4*P^(f+f)) (by omega : 0 < f+f)
-    unit (-4) .three (by decide) (U := -32*P^(f+f+f))
-    (dvd_mul_of_dvd_right (power_hit (by omega)) _) (by ring)
-  exact lead.thenDo (t.finish 151 (-32) 8 (by decide) .three rfl (by ring))
+/-- A power normalized so that multiplication encodes the sum of waits. -/
+def x (f : Nat) := 3*P^f
 
-section
-/-- A power normalized so that products encode sums of the guessed lengths. -/
-def x (f : Nat) := 2*P^f
-
-/-- The longer period after the first collision, written as a product. -/
+/-- Period left after the first collision. -/
 def y (f j : Nat) := x f * x f * x j
 
-private theorem pairTest (pf : 0 < f) (pj : 0 < j) :
-    t.run (ray 139 (x f-x j-y f j) (1-x f*x j)) ⤳
-      check (f=j) (t.paid .two (f+j)) := by
-  have unit : ¬P ∣ 1-x f*x j := by simp (disch := omega) [x, mod_zero, zero_pow, one_live]
-  refine t.collide pf pj unit 2 (-2) (by decide) (by decide)
-    (2-2*x f*x j) (-2) (by unfold y x; ring) ?_ ?_ ?_
-  · simp (disch := omega) [mod_zero, x, zero_pow]
-  · simp (disch := omega) [mod_zero, x, zero_pow]
-  · rintro rfl
-    rw [show x f-x f-y f f = -8*P^(f+f+f) by unfold y x; simp only [pow_add]; ring,
-      show x f*x f = 4*P^(f+f) by unfold x; rw [pow_add]; ring]
-    exact t.lastTwo pf
+/-- Numerator before the last projection. -/
+def pivot (f j : Nat) := x f+x f*x f-x f*x j-y f j-x f*y f j
+
+/-- Denominator before the last projection. -/
+def baseThree (f j : Nat) := 1-x f-x f*x f+y f j+x f*y f j
 
 private theorem confirmThree (pf : 0 < f) :
-    t.run (ray 149 (x f-2*y f f-x f*y f f) (1-x f*x f-y f f)) ⤳
+    t.run (wire Q (-C) (x f-2*y f f-x f*y f f) (1-x f*x f-y f f)) ⤳
       t.paid .three (f+f+f) := by
   have unit : ¬P ∣ 1-x f*x f-y f f := by simp (disch := omega) [x, y, mod_zero, zero_pow, one_live]
-  have lead := t.one (s := 149) (A := x f-2*y f f-x f*y f f) pf unit 2 .confirm
-    (by decide) (U := 2*(-4*P^(f+f))) (by simp (disch := omega) [mod_zero, zero_pow])
-    (by unfold y x; rw [pow_add]; ring)
-  have send := t.port 149 2 0 151 (-1) (by decide) (by decide) (f := Key.confirm.rest t.board)
-    rfl (B := 1-x f*x f-y f f) (U := -4*P^(f+f)) (V := 1-8*P^(f+f+f))
+  have lead := t.pick (s := -C) (A := x f-2*y f f-x f*y f f) pf unit 3 (-1) .confirm
+    (by decide) (by decide) (by decide) (U := 3*(-9*P^(f+f)))
+    (by simp (disch := omega) [mod_zero, zero_pow]) (by unfold y x; rw [pow_add]; ring)
+  have send := t.port (-C) 3 0 H (-1) (by decide) (by decide) (f := Key.confirm.rest t.board)
+    rfl
+    (B := 1-x f*x f-y f f) (U := -9*P^(f+f)) (V := 1-27*P^(f+f+f))
     (by unfold y x; simp only [pow_add]; ring)
-  exact lead.thenDo (send.thenDo (t.lastThree pf))
+  exact lead.thenDo (send.thenDo (t.tripleEnd (by omega) (by omega)))
 
 private theorem tripleTest (pf : 0 < f) (pj : 0 < j) :
-    t.run (ray 149 (2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j)
+    t.run (wire Q (-C) (2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j)
       (1+x f-x j-x f*x j-y f j)) ⤳ check (f=j) (t.paid .three (f+j+f)) := by
   have unit : ¬P ∣ 1+x f-x j-x f*x j-y f j := by
     simp (disch := omega) [mod_zero, x, y, zero_pow, one_live]
-  refine t.collide pf pj unit 4 (-2) (by decide) (by decide)
-    (4+2*x f-2*x j-4*x f*x j-2*y f j) (-2) (by unfold y x; ring) ?_ ?_ ?_
+  refine t.meet pf pj unit 6 (-3) (-2) 1 (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    (6+3*x f-3*x j-6*x f*x j-3*y f j) (-3) (by unfold y x; ring) ?_ ?_ ?_
   · simp (disch := omega) [mod_zero, x, y, zero_pow]
   · simp (disch := omega) [mod_zero, x, y, zero_pow]
   · rintro rfl
@@ -98,33 +81,15 @@ private theorem tripleTest (pf : 0 < f) (pj : 0 < j) :
       show 1+x f-x f-x f*x f-y f f=1-x f*x f-y f f by ring]
     exact t.confirmThree pf
 
-/-- Numerator shared by the two projections before their different denominator updates. -/
-def pivot (f j : Nat) := x f+x f*x f-x f*x j-y f j-x f*y f j
-
-/-- Denominator on the three-fifths exit. -/
-def baseThree (f j : Nat) := 1-x f-x f*x f+y f j+x f*y f j
-
-theorem projectTwo (pf : 0 < f) (pj : 0 < j) :
-    t.run (ray 131 (pivot f j) (1-x f*x j)) ⤳
-      check (f=j) (t.paid .two (f+j)) := by
-  have unit : ¬P ∣ 1-x f*x j := by simp (disch := omega) [mod_zero, x, zero_pow, one_live]
-  have lead := t.one (s := 131) (A := pivot f j) pf unit 2 .pair (by decide)
-    (U := 2*(x f-x j-y f j)) (by simp (disch := omega) [mod_zero, x, y, zero_pow])
-    (by unfold pivot y x; ring)
-  refine lead.thenDo (Routes.thenDo ?_ (t.pairTest pf pj))
-  exact t.port 131 2 0 139 0 (by decide) (by decide) rfl (by ring)
-
 theorem projectThree (pf : 0 < f) (pj : 0 < j) :
-    t.run (ray 137 (pivot f j) (baseThree f j)) ⤳
-      check (f=j) (t.paid .three (f+j+f)) := by
+    t.run (ray (2*ink) (pivot f j) (baseThree f j)) ⤳ check (f=j) (t.paid .three (f+j+f)) := by
   have unit : ¬P ∣ baseThree f j := by
     simp (disch := omega) [baseThree, mod_zero, x, y, zero_pow, one_live]
-  have lead := t.one (s := 137) (A := pivot f j) pf unit 2 .check (by decide)
-    (U := 2*(2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j))
+  have lead := t.one (s := 2*ink) (A := pivot f j) pf unit 3 .arm (by decide)
+    (U := 3*(2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j))
     (by simp (disch := omega) [mod_zero, x, y, zero_pow])
     (by unfold pivot baseThree y x; ring)
   refine lead.thenDo (Routes.thenDo ?_ (t.tripleTest pf pj))
-  exact t.port 137 2 0 149 1 (by decide) (by decide) rfl (by unfold baseThree; ring)
+  exact t.port (2*ink) 3 Q (-C) 1 (by decide) (by decide) rfl (by unfold baseThree; ring)
 
-end
 end Planar.Sieve.Test

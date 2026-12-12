@@ -1,11 +1,11 @@
 import Planar.Flow
 
 /-!
-# Homogeneous coordinates for the shared zero scan
+# Homogeneous coordinates for the shared scans
 
 The wire with offset q and gain s carries A/B as q + s·A/(pB).
-At offset zero every gain uses the same zero-deletion matrix. Distinct
-gains separate the markers; the zeros need not identify their instruction.
+At each offset one matrix deletes a blank for every gain. Distinct
+gains separate the markers; the blanks need not identify their instruction.
 -/
 
 namespace Planar.Sieve

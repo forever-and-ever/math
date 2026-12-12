@@ -672,14 +672,14 @@
       ]
     },
     {
-      "id": "mm/m2-33",
+      "id": "mm/m2-19",
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
       "assurance": "formalized",
       "status": "established",
-      "title": "M₂(33) is undecidable",
-      "summary": "Six matrices read the program table and a single arithmetic circuit implements four fractions. Only the kernel line of the rank-one input varies.",
+      "title": "M₂(19) is undecidable",
+      "summary": "Three digit deletions serve both the program table and all four arithmetic operations. Only the kernel line of the rank-one input varies.",
       "href": "/math/matrix_mortality/planar_mortality/#result",
       "requires": [
         "mm/rank-one-separator"
@@ -774,7 +774,7 @@
       "title": "Mortality Frontier",
       "summary": "These four bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
-        "mm/m2-33",
+        "mm/m2-19",
         "mm/m3-4",
         "mm/m4-3",
         "mm/m5-2"

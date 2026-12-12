@@ -1,91 +1,154 @@
-import Planar.Pulse
-import Mathlib.Data.ZMod.Basic
+import Planar.Collision
 
 /-!
-# Division by two and three
+# The first periodic marker
 
-Split N into a+b. Two marker scans turn the unary input into the difference
-of a periodic stream of period b and a single marker at a. One collision
-tests a=b. Reading one periodic marker first tests a=2b instead.
+If the isolated pulse arrives before the periodic one, the only option
+is the second split. Otherwise a collision on the first or second beat is
+necessary. An attempt to restart the circuit between the beats is rejected.
 -/
 
-namespace Planar.Sieve
+namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
+variable (t : Test) {a b j : Nat}
 
-theorem one_live : (1 : ZMod codingPrime) ≠ 0 := by decide
+/-- One isolated marker measured against a periodic stream. -/
+def probe (a b : Nat) := -9*P^a*period b+27*P^b
 
-theorem mod_zero (x : Int) : P ∣ x ↔ (x : ZMod codingPrime) = 0 :=
-  (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).symm
+/-- All possible continuations after the first split. -/
+def bid (a b : Nat) : Flow :=
+  fork (check (a=b) (t.paid .half b))
+    (fork (check (a=b+b) (t.paid .third b))
+      (check (a=2*(b-a) ∧ 7 ≤ b-a) (t.fifths a b)))
 
-theorem factor {n m : Nat} (h : n ≤ m) : P^m = P^n*P^(m-n) := by
-  rw [← pow_add, Nat.add_sub_of_le h]
+private theorem half (pb : 0 < b) :
+    t.run (wire Q (-C) (probe b b) (period b)) ⤳ t.paid .half b := by
+  have hit := t.pick (s := -C) (A := probe b b) pb (period_unit pb) 18 (-6) .half
+    (by decide) (by decide) (by decide) (U := -729*P^b)
+    (dvd_mul_of_dvd_right (power_hit pb) _) (by unfold probe period; ring)
+  exact hit.thenDo (t.finish (-C) (-729) (-27) (by decide) .half rfl (by unfold period; ring))
 
-/-- Numerator of −4pᵃ + 8pᵇ/(1+8pᵇ). -/
-def probe (a b : Nat) := -4*P^a*(1+8*P^b)+8*P^b
+/-- The remaining isolated marker and the periodic tail after one beat. -/
+def late (j b : Nat) := -9*P^j*period b-729*P^b
 
-/-- Denominator of the two-stream comparison. -/
-def period (b : Nat) := 1+8*P^b
-
-theorem period_unit {b : Nat} (hb : 0 < b) : ¬P ∣ period b := by
-  simp (disch := omega) [period, mod_zero, zero_pow, one_live]
-
-namespace Test
-variable (t : Test) {a b : Nat}
-
-/-- Two possible exact quotients after a split. -/
-def divisions (a b : Nat) : Flow :=
-  fork (check (a=b) (t.paid .half b)) (check (a=b+b) (t.paid .third b))
-
-private theorem third {j : Nat} (hj : 0 < j) (hb : 0 < b) :
-    t.run (ray 109 (-4*P^j*period b-64*P^b) (period b)) ⤳
-      check (j=b) (t.paid .third b) := by
+private theorem lastThird (pj : 0 < j) (pb : 0 < b) :
+    t.run (wire Q (-C) (late j b) (period b)) ⤳ check (j=b) (t.paid .third b) := by
   rcases lt_trichotomy j b with lt | rfl | gt
   · rw [failed lt.ne]
-    refine t.miss hj (period_unit hb) (-4) (by decide)
-      (D := -4*period b-64*P^(b-j)) ?_ ?_
-    · conv => lhs; rhs; rw [factor lt.le]
+    let D := -9*period b+9*(-81)*P^(b-j)
+    have eq : late j b=P^j*D := by
+      unfold late D
+      conv => lhs; rhs; rw [factor lt.le]
       ring
-    · simp (disch := omega) [mod_zero, zero_pow]
+    have stamp : P ∣ D- -9*period b := by
+      simp (disch := omega) [D, mod_zero, zero_pow]
+    have see := track_head (s := -C) (period_unit pb) stamp
+    have plain : Plain (Q+ -C*(-9)) := by decide
+    have pin : Only (Q+ -C*(-9)) [] := by decide
+    have miss := Reader.wrong (r := t.reader) see pin.1 pin.2.1
+    obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero pj.ne'
+    rw [eq,hk]
+    refine (t.guess (period_unit pb) stamp plain.1 (plain.shield see) k).thenDo
+      ⟨?_,False.elim⟩
+    rintro n (endAt | ⟨i,_,lt',rest⟩)
+    · exact miss.1 n endAt
+    · exact (t.overrun (by omega : 0 < k+1-i) (by omega : 0 < b-j) pb).1 n rest
   · rw [passed rfl]
-    refine (t.one hj (period_unit hj) (-68) .finishThird (by decide)
-      (U := 512*P^j) (dvd_mul_of_dvd_right (power_hit hj) _) ?_).thenDo ?_
-    · unfold period
-      ring
-    · exact t.finish 109 512 (-8) (by decide) .third rfl (by unfold period; ring)
+    have lead := t.pick (s := -C) (A := late j j) pj (period_unit pj) (-738) 246 .third
+      (by decide) (by decide) (by decide) (U := 19683*P^j)
+      (dvd_mul_of_dvd_right (power_hit pj) _) (by unfold late period; ring)
+    exact lead.thenDo (t.finish (-C) 19683 (-27) (by decide) .third rfl (by unfold period; ring))
   · rw [failed gt.ne']
-    refine t.miss hb (period_unit hb) (-64) (by decide)
-      (D := -4*P^(j-b)*period b-64) ?_ ?_
-    · rw [factor gt.le]
+    refine t.drop pb (period_unit pb) (-729) 243 (by decide) (by decide) (by decide)
+      (D := -9*P^(j-b)*period b-729) ?_ ?_
+    · unfold late
+      conv => lhs; lhs; lhs; rhs; rw [factor gt.le]
       ring
     · simp (disch := omega) [mod_zero, period, zero_pow]
 
-theorem divide (ha : 0 < a) (hb : 0 < b) :
-    t.run (ray 107 (probe a b) (period b)) ⤳ t.divisions a b := by
-  unfold divisions
-  rcases lt_trichotomy a b with lt | rfl | gt
-  · have miss := t.miss (s := 107) (A := probe a b) ha (period_unit hb) (-4) (by decide)
-      (D := -4*period b+8*P^(b-a)) (by
-        unfold probe period
-        conv => lhs; rhs; rw [factor lt.le]
-        ring) (by simp (disch := omega) [mod_zero, zero_pow])
-    exact miss.reject (fun h => h.elim (fun x => lt.ne x.1) (fun x => by have := x.1; omega))
-  · have leading := t.one (s := 107) (A := probe a a) ha (period_unit ha) 4 .half (by decide)
-      (U := -64*P^a) (dvd_mul_of_dvd_right (power_hit ha) _) (by unfold probe period; ring)
-    have done := leading.thenDo (t.finish 107 (-64) (-8) (by decide) .half rfl
-      (by unfold period; ring))
-    exact ⟨fun n h => .inl ⟨rfl, done.1 n h⟩,
-      fun h => h.elim (fun x => done.2 x.2) (fun x => by have := x.1; omega)⟩
-  · have pos : 0 < a-b := by omega
-    let R := -4*P^(a-b)*period b-64*P^b
-    have low : P ∣ 1*R := by simp (disch := omega) [mod_zero, R, zero_pow]
-    have leading := t.one (s := 107) (A := probe a b) hb (period_unit hb) 8 .third (by decide)
-      low (by unfold probe R period; rw [factor gt.le]; ring)
-    have step := leading.thenDo (t.port 107 1 0 109 0 (by decide) (by decide) rfl
-      (V := period b) (by ring))
-    have done := step.thenDo (t.third pos hb)
-    exact ⟨fun n h => .inr ⟨by have := (done.1 n h).1; omega, (done.1 n h).2⟩,
-      fun h => h.elim (fun x => False.elim (gt.ne' x.1))
-        (fun x => done.2 ⟨by have := x.1; omega, x.2⟩)⟩
+private theorem lateLit (pj : 0 < j) (pb : 0 < b) :
+    Lit (wire Q (-C) (late j b) (period b)) := by
+  rcases lt_trichotomy j b with lt | rfl | gt
+  · refine Lit.start pj (period_unit pb) (-9) (by decide)
+      (D := -9*period b-729*P^(b-j)) ?_ ?_
+    · unfold late
+      conv => lhs; rhs; rw [factor lt.le]
+      ring
+    · simp (disch := omega) [mod_zero, zero_pow]
+  · refine Lit.start pj (period_unit pj) (-738) (by decide) (D := -9*period j-729)
+      (by unfold late; ring) ?_
+    simp (disch := omega) [mod_zero, period, zero_pow]
+    ring
+  · refine Lit.start pb (period_unit pb) (-729) (by decide)
+      (D := -9*P^(j-b)*period b-729) ?_ ?_
+    · unfold late
+      conv => lhs; lhs; lhs; rhs; rw [factor gt.le]
+      ring
+    · simp (disch := omega) [mod_zero, period, zero_pow]
 
-end Test
-end Planar.Sieve
+private theorem long (pj : 0 < j) (pb : 0 < b) :
+    t.run (wire Q (-C) (probe (j+b) b) (period b)) ⤳ check (j=b) (t.paid .third b) := by
+  have lead := t.turn (s := -C) (A := probe (j+b) b) pb (period_unit pb)
+    27 (-9) (Or.inl rfl) (by decide) (U := late j b)
+    (by simp (disch := omega) [mod_zero, late, zero_pow])
+    (by unfold probe late period; rw [pow_add]; ring) (lateLit pj pb)
+  exact lead.thenDo (t.lastThird pj pb)
+
+private theorem early (pa : 0 < a) (pe : 0 < j) :
+    t.run (wire Q (-C) (probe a (a+j)) (period (a+j))) ⤳
+      check (a=2*j ∧ 7 ≤ j) (t.fifths a (a+j)) := by
+  let D := -9*period (a+j)+9*3*P^j
+  have eq : probe a (a+j) = P^a*D := by unfold probe D; rw [pow_add]; ring
+  have stamp : P ∣ D- -9*period (a+j) := by simp (disch := omega) [D, mod_zero, zero_pow]
+  have unit := period_unit (by omega : 0 < a+j)
+  have see := track_head (s := -C) unit stamp
+  have plain : Plain (Q+ -C*(-9)) := by decide
+  have miss := Reader.wrong (r := t.reader) see plain.1
+    (by change (Key.all.filter fun a => decide (P ∣ Q+ -C*(-9)-a.guard)) = []; decide)
+  have split {i : Nat} (hi : 7 ≤ i) (lt : i < a) :
+      t.leave (-C) D (period (a+j)) (a-i) ⤳
+        check (a-i=j) (check (a-i=i) (t.fifths a (a+j))) := by
+    have test := t.balance (by omega : 0 < a-i) pe hi
+    rw [Nat.sub_add_cancel lt.le] at test
+    exact test
+  obtain ⟨k,hk⟩ := Nat.exists_eq_succ_of_ne_zero pa.ne'
+  have scan : t.run (wire Q (-C) (probe a (a+j)) (period (a+j))) ⤳
+      fork (t.run (track (-C) D (period (a+j)) 0)) (t.bids (-C) D (period (a+j)) a) := by
+    rw [eq]
+    have route := t.guess unit stamp plain.1 (plain.shield see) k
+    change a=k+1 at hk
+    rw [track, ← hk] at route
+    exact route
+  refine scan.thenDo ⟨?_,?_⟩
+  · rintro n (bad | ⟨i,lo,lt,rest⟩)
+    · exact False.elim (miss.1 n bad)
+    · obtain ⟨h,g,done⟩ := (split lo lt).1 n rest
+      exact ⟨by omega,done⟩
+  · rintro ⟨⟨eq',lo⟩,done⟩
+    exact .inr ⟨j,lo,by omega,(split lo (by omega)).2 ⟨by omega,by omega,done⟩⟩
+
+theorem decideSplit (pa : 0 < a) (pb : 0 < b) :
+    t.run (wire Q (-C) (probe a b) (period b)) ⤳ t.bid a b := by
+  unfold bid
+  rcases lt_trichotomy a b with lt|rfl|gt
+  · have h := t.early pa (by omega : 0 < b-a)
+    rw [Nat.add_sub_of_le lt.le] at h
+    refine h.thenDo ⟨fun _ x => .inr (.inr x),?_⟩
+    rintro (bad | bad | win)
+    · have := bad.1; omega
+    · have := bad.1; omega
+    · exact win
+  · refine (t.half pa).thenDo ⟨fun _ x => .inl ⟨rfl,x⟩,?_⟩
+    rintro (win | bad | bad)
+    · exact win.2
+    · have := bad.1; omega
+    · have := bad.1; omega
+  · have h := t.long (by omega : 0 < a-b) pb
+    rw [Nat.sub_add_cancel gt.le] at h
+    refine h.thenDo ⟨fun _ x => .inr (.inl ⟨by have := x.1; omega,x.2⟩),?_⟩
+    rintro (bad | win | bad)
+    · have := bad.1; omega
+    · exact ⟨by have := win.1; omega,win.2⟩
+    · have := bad.1; omega
+
+end Planar.Sieve.Test

@@ -1,5 +1,5 @@
 import Planar.Seed
-import Mortality.PaperTheorem
+import Planar.Base
 import Mathlib.Tactic.Tauto
 
 /-! Integer products of physical words, in application order. -/
@@ -33,18 +33,6 @@ theorem block_nonsingular (w : Block) : (blockMatrix w).Nonsingular := by
   exact_mod_cast hz
 
 variable {α : Type}
-
-/-- Naming matrices by a finite alphabet loses no unrestricted words. -/
-theorem lift_word {letters : List α} {f : α → IntMatrix2} {w : List Matrix2}
-    (over : WordOver ((letters.map f).map IntMatrix2.cast) w) :
-    ∃ xs, WordOver letters xs ∧ w = xs.map fun a => (f a).cast := by
-  induction w with
-  | nil => exact ⟨[], wordOver_nil _, rfl⟩
-  | cons x w ih =>
-    obtain ⟨m, hm, rfl⟩ := List.mem_map.mp (over x List.mem_cons_self)
-    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hm
-    obtain ⟨xs, ok, rfl⟩ := ih (fun y hy => over y (List.mem_cons_of_mem _ hy))
-    exact ⟨a :: xs, wordOver_cons ha ok, rfl⟩
 
 theorem blocks_nonsingular (letters : List α) (word : α → Block) :
     ∀ m ∈ letters.map (blockMatrix ∘ word), m.Nonsingular := by

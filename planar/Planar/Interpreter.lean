@@ -1,72 +1,58 @@
 import Planar.Stencil
 
-/-! The numerical graph is exactly the graph seen at command boundaries.
-No regular-language restriction is imposed on matrix words. -/
+/-! The numerical graph is exactly the graph seen at synchronized command
+boundaries. The converse imposes no syntax condition on matrix words. -/
 
-namespace Planar.Sieve
+namespace Planar.Sieve.Stencil
 open Mortality Compiler Tape OneCounter
+variable (s : Stencil) {n m k : Nat}
 
-theorem Move.pos {b : Board} {n m : Nat} (op : Move b n m) (hn : 0 < n) : 0 < m := by
-  cases op with
-  | slide _ pos _ | contract _ _ _ pos _ _ => exact pos
-  | grow _ => omega
-
-theorem idle_injective {n m : Nat} (hn : 0 < n) (hm : 0 < m)
-    (eq : SameLine (idle n) (idle m)) : n=m := by
-  obtain ⟨a, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-  obtain ⟨b, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
-  exact congrArg Nat.succ (Network.length_injective (((idle_point a).symm.trans eq).trans (idle_point b)))
-
-namespace Stencil
-variable (s : Stencil)
-
-/-- No numerical move from a permitted exponent can reach a delimiter. -/
-def Closed : Prop := ∀ {n m}, s.legal n → Move s.board n m → 7 ∣ m
-
-/-- A query at the destination of a numerical path. -/
-noncomputable def target (m : Nat) (hm : 2 ≤ m) : Test := ⟨s.board, idle m, idle_sees hm⟩
-
-variable {n m k : Nat}
-
-private theorem follow (closed : s.Closed) (ok : s.legal n) (hn : 2 ≤ n) (hm : 2 ≤ m)
-    (hit : (s.target m hm).reader.Hit k (idle n)) : Reaches s.Step n m := by
+private theorem follow (closed : s.Closed) (ok : s.legal (sizeOfData n))
+    (delivered : s.ribbon.Delivered (s.target m) n k) :
+    Reaches s.Step (sizeOfData n) (sizeOfData m) := by
   induction k using Nat.strong_induction_on generalizing n with
   | h k ih =>
-    rcases (s.target m hm).inspect hn hit with done | ⟨y, j, op, lt, mid⟩
-    · obtain rfl := idle_injective (by omega : 0 < n) (by omega : 0 < m) done
+    rcases delivered with done | ⟨y,j,op,lt,hit⟩
+    · rw [s.ribbon.injective (m := m) done]
       exact .refl _
-    · have pos := op.pos (by omega : 0 < n)
-      have grid := closed ok op
-      obtain ⟨valid, next⟩ := (s.table_read (t := s.target m hm) rfl pos grid).1 j mid
-      exact (Reaches.single (step := s.Step) ⟨op, valid⟩).trans (ih j lt valid (by omega) next)
+    · obtain ⟨i,rfl⟩ := grid (op.pos (data_pos n)) (closed ok op)
+      have check := s.ribbon.lookup (t := s.target m) (n := i) rfl rfl
+      obtain ⟨on,next⟩ := check.1 j hit
+      have valid : s.legal (sizeOfData i) := (s.tab_free i).mp on
+      exact (Reaches.single (step := s.Step) ⟨op,valid⟩).trans (ih j lt valid next)
 
-private theorem replay {z : Nat} (hn : 2 ≤ n) (hm : 2 ≤ m) (path : Reaches s.Step n z)
-    (rest : ((s.target m hm).run (idle z)).succeeds) :
-    ((s.target m hm).run (idle n)).succeeds := by
-  have size : ∀ {x}, Reaches s.Step n x → 2 ≤ x := by
-    intro x run
-    induction run with
-    | refl => exact hn
+private theorem replay {y : Nat} (path : Reaches s.Step (sizeOfData n) y)
+    (rest : ∃ i, y=sizeOfData i ∧ ((s.target m).run (s.ribbon.gate i)).succeeds) :
+    ((s.target m).run (s.ribbon.gate n)).succeeds := by
+  have valid {x : Nat} (p : Reaches s.Step (sizeOfData n) x) : ∃ i, x=sizeOfData i := by
+    induction p with
+    | refl => exact ⟨n,rfl⟩
     | tail _ step ih =>
-      have grid := s.spaced _ step.2
-      have pos := step.1.pos (by omega)
-      omega
+      obtain ⟨i,rfl⟩ := ih
+      exact grid (step.1.pos (data_pos i)) (s.spaced _ step.2)
   induction path with
-  | refl => exact rest
-  | tail path step ih =>
-    have big := size path
-    have pos := step.1.pos (by omega)
-    exact ih ((s.target m hm).send big step.1
-      ((s.table_read (t := s.target m hm) rfl pos (s.spaced _ step.2)).2 ⟨step.2, rest⟩))
+  | refl =>
+    obtain ⟨i,same,win⟩ := rest
+    obtain rfl : n=i := by unfold sizeOfData at same; omega
+    exact win
+  | tail path edge ih =>
+    obtain ⟨i,rfl⟩ := valid path
+    obtain ⟨j,rfl,next⟩ := rest
+    have pending := (s.ribbon.lookup (t := s.target m) (n := j) rfl rfl).2
+      ((s.tab_free j).mpr edge.2) next
+    obtain ⟨op,issue⟩ := (s.target m).encode (data_pos i) edge.1 pending
+    exact ih ⟨i,rfl,(s.target m).send (s.ribbon.command rfl op i) issue⟩
 
-theorem exact_run (closed : s.Closed) (ok : s.legal n) (hn : 2 ≤ n) (hm : 2 ≤ m) :
-    ProjectivelyReachable (s.board.deck.matrices.map IntMatrix2.cast) (idle n) (idle m) ↔
-      Reaches s.Step n m := by
-  refine ((s.target m hm).reader.reachable _).trans ?_
+theorem exact_run (closed : s.Closed) (ok : s.legal (sizeOfData n)) :
+    ProjectivelyReachable (s.board.deck.matrices.map IntMatrix2.cast)
+      (s.ribbon.gate n) (s.ribbon.gate m) ↔
+      Reaches s.Step (sizeOfData n) (sizeOfData m) := by
+  refine ((s.target m).reader.reachable _).trans ?_
   constructor
-  · rintro ⟨k, hit⟩
-    exact s.follow closed ok hn hm hit
-  · exact fun path => s.replay hn hm path (Reader.accept (SameLine.refl _))
+  · rintro ⟨k,hit⟩
+    rcases s.ribbon.openGate (t := s.target m) rfl hit with done | ⟨j,_,walk⟩
+    · exact s.follow closed ok done
+    · exact s.follow closed ok (s.ribbon.sound rfl walk)
+  · exact fun path => s.replay path ⟨m,rfl,Reader.accept (SameLine.refl _)⟩
 
-end Stencil
-end Planar.Sieve
+end Planar.Sieve.Stencil

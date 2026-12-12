@@ -16,11 +16,11 @@ fi
    -z "$(git -C "$upstream" status --porcelain)" ]] || {
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
-shared=(Seed Blocks Tape Live Boundary)
-frontier=(Pipe Flow Wire Circuit Pulse Division Fifths Collision Delay Quote Dispatch
-  Ribbon Synchronize Lookup Stencil Interpreter Street Numbering Settlement
-  DecodeStreet EncodeStreet StreetEnd)
-archive=(Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
+shared=(Base)
+frontier=(Pipe Flow Wire Prefix Circuit Pulse Guard Guess Forced Turn Fifths Pair
+  Collision Division Quote Dispatch Spells Cell Ribbon Synchronize Lookup Stencil
+  Interpreter Calls Street Numbering Motion Settlement DecodeStreet EncodeStreet Compile StreetEnd)
+archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)
 modules=("${shared[@]}")

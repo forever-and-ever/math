@@ -1,112 +1,117 @@
 import Planar.Synchronize
 
-/-! Exactly six table instructions suffice, independently of the period. -/
+/-!
+# A table lookup
+
+A live computation cannot skip an invalid first marker. Even if it skips
+an agreement or a joint end, it can only get out through a joint end.
+-/
 
 namespace Planar.Sieve.Ribbon
 open Mortality Compiler Tape Flow
-variable (r : Ribbon) {t : Test} {n i z : Nat}
+variable (r : Ribbon) {t : Test} {i z n k : Nat}
 
-private theorem rotate_one (hn : 0 < n)
-    (win : (t.run (r.mix 2 (i+1) (next n z) n)).succeeds) :
-    (t.run (r.mix 2 i z n)).succeeds := by
-  obtain ⟨a, ha, eq, _⟩ := r.options i z t
-  exact Reader.prepend (r := t.reader) ha (by rw [eq]; exact r.spin_act hn i z) win
+private theorem ordinaryStep (post : Bool)
+    (h : (z==0) = true → post = true ∧ r.cell i≠.endMark)
+    (hit : t.reader.Hit k (r.mix post i z n)) :
+    ∃ m < k, t.reader.Hit m (r.mix post (i+1) (next n z) n) := by
+  have data := r.read post i z n
+  have ok := Cell.ordinary _ _ _ h
+  cases post
+  · exact t.shorter _ _ (g := ink) ok data (r.begins _ _ _ _) hit
+  · exact t.shorter _ _ (g := 2*ink) ok data (r.begins _ _ _ _) hit
 
-private theorem rotate_zeros (hn : 0 < n) (j : Nat)
-    (win : (t.run (r.mix 2 (i+j) z n)).succeeds) :
-    (t.run (r.mix 2 i (z+j) n)).succeeds := by
+theorem sound (fit : t.board.strip=r.strip) {post : Bool}
+    (hit : t.reader.Hit k (r.mix post i z n)) : r.Delivered t n k := by
+  induction k using Nat.strong_induction_on generalizing i z post with
+  | h k ih =>
+    have normal (h : (z==0)=true → post=true ∧ r.cell i≠.endMark) : r.Delivered t n k := by
+      obtain ⟨m,lt,move⟩ := r.ordinaryStep post h hit
+      exact (ih m lt move).mono lt.le
+    by_cases mark : z=0
+    · subst z
+      cases post with
+      | false =>
+        have data := r.read false i 0 n
+        by_cases yes : r.cell i=.free
+        · rw [yes] at data
+          obtain ⟨m,lt,stay|pass⟩ := t.readAgreement data hit
+          · exact (ih m lt stay).mono lt.le
+          · exact (ih m lt (pass.transfer (r.activate _ _ _))).mono lt.le
+        · exact False.elim ((t.readForbidden yes data).1 k hit)
+      | true =>
+        by_cases done : r.cell i=.endMark
+        · obtain ⟨m,lt,advance⟩ := t.shorter _ _ (g := 2*ink) (by rfl)
+            (r.gateStep done) (r.sealed n).initial hit
+          rcases r.openGate fit advance with h | ⟨l,le,next⟩
+          · exact h.mono lt.le
+          · exact (ih l (le.trans lt) next).mono (le.trans lt).le
+        · exact normal (fun _ => ⟨rfl,done⟩)
+    · exact normal (by simp [mark])
+
+private theorem ordinary (post : Bool) :
+    t.run (r.mix post i (z+1) n) ⤳ t.run (r.mix post (i+1) z n) :=
+  t.readOrdinary (by simp) (r.read post i (z+1) n) (r.begins _ _ _ _)
+
+private theorem advance (post : Bool) (j : Nat) :
+    t.run (r.mix post i (z+j) n) ⤳ t.run (r.mix post (i+j) z n) := by
   induction j generalizing i with
-  | zero => exact win
+  | zero => exact Flow.refl _
   | succ j ih =>
-    rw [show i+j.succ=i+1+j by omega] at win
-    exact r.rotate_one hn (ih win)
+    rw [show i+j.succ=i+1+j by omega]
+    exact (r.ordinary post).thenDo ih
 
-private theorem rotate_periods (hn : 0 < n) (k : Nat)
-    (win : (t.run (r.mix 2 (i+n*k) (n-1) n)).succeeds) :
-    (t.run (r.mix 2 i (n-1) n)).succeeds := by
-  induction k generalizing i with
+theorem legal {t : Test} (hit : t.reader.Hit k (r.mix false 0 n n)) : r.cell n=.free := by
+  have run := (r.advance (t := t) (i := 0) (z := 0) (n := n) false n).1 k
+  rw [zero_add] at run
+  by_contra bad
+  exact (t.readForbidden bad (r.read false n 0 n)).1 k (run hit)
+
+private theorem fullTurns (j : Nat)
+    (win : (t.run (r.mix true (i+(n+1)*j) n n)).succeeds) :
+    (t.run (r.mix true i n n)).succeeds := by
+  induction j generalizing i with
   | zero => simpa using win
-  | succ k ih =>
-    rw [Nat.mul_succ, show i+(n*k+n)=i+(n-1)+1+n*k by omega] at win
-    have marker := r.rotate_one (t := t) (i := i+(n-1)) (z := 0) hn (ih win)
-    simpa only [zero_add] using r.rotate_zeros hn (n-1) marker
+  | succ j ih =>
+    rw [Nat.mul_succ, show i+((n+1)*j+(n+1))=i+n+1+(n+1)*j by omega] at win
+    have data := r.read true (i+n) 0 n
+    have steps := t.rotations (by cases r.cell (i+n) <;> rfl) data (ih win)
+    have clear := r.advance (t := t) (i := i) (z := 0) (n := n) true n
+    rw [zero_add] at clear
+    exact clear.2 steps
 
-/-- A full common turn always reaches the distinguishing final pattern. -/
-theorem complete (fit : t.board.unload = r.unload) (hn : 3 ≤ n)
-    (win : (t.run (idle n)).succeeds) :
-    (t.run (r.mix 2 n (n-1) n)).succeeds := by
-  have pos : 0 < n := by omega
-  have many := r.large
-  let j := n+n*(r.size-2)
-  have time : r.size ∣ j+(n-3)+3 := by
-    refine ⟨n, ?_⟩
-    have eq : n*r.size=n*(r.size-2)+2*n := by
-      conv => lhs; rhs; rw [show r.size=r.size-2+2 by omega]
-      ring
-    rw [Nat.mul_comm r.size n, eq]
-    unfold j
-    omega
-  have last : (t.run (r.mix 2 (j+(n-3)) 2 n)).succeeds := by
-    refine Reader.prepend (r := t.reader) (a := Key.sync) ?_ ?_ win
-    · change Key.sync ∈ Key.all
-      decide
-    · rw [r.exit_eq t fit]
-      exact r.exit_complete pos time
-  have zeros := r.rotate_zeros pos (n-3) last
-  rw [show 2+(n-3)=n-1 by omega] at zeros
-  exact r.rotate_periods pos (r.size-2) zeros
+theorem complete (yes : r.cell n=.free) (win : (t.run (r.gate n)).succeeds) :
+    (t.run (r.mix false 0 n n)).succeeds := by
+  let j := 2*r.size-2
+  let i := n+1+(n+1)*j
+  have time : r.size ∣ i+n+1 := by
+    have eq : j+2=2*r.size := by unfold j; have := r.positive; omega
+    refine ⟨2*(n+1),?_⟩
+    calc
+      i+n+1 = (n+1)*(j+2) := by unfold i; ring
+      _ = _ := by rw [eq]; ring
+  have ready := r.gateStep ((r.delimiter _).mpr time) (n := n)
+  have land := t.rotations (by rfl) ready win
+  have last := r.advance (t := t) (i := i) (z := 0) (n := n) true n
+  rw [zero_add] at last
+  have post := r.fullTurns (t := t) (i := n+1) j (last.2 land)
+  have step := r.read false n 0 n
+  rw [yes] at step
+  have first : Spells (r.mix false n 0 n) ([ink,0,ink]++[ink,0,0,0]) _ := step
+  obtain ⟨_,left,right⟩ := first.cut
+  have start := t.rotations (by rfl) left ((t.switch right).2
+    (.inr ((t.reader.same (r.activate _ _ _)).2 post)))
+  have clear := r.advance (t := t) (i := 0) (z := 0) (n := n) false n
+  simp only [zero_add] at clear
+  exact clear.2 start
 
-private theorem test_zero (t : Test) (hn : 0 < n) (i z : Nat) :
-    t.run (r.mix 1 i (z+1) n) ⤳ t.run (r.mix 1 (i+1) z n) := by
-  have step := Pipe.follow (r.read hn 1 i (z+1))
-    (g := rewind 1 (by decide)) (SameLine.refl _)
-  rw [r.rewind_act, one_mul] at step
-  have seen := r.sees hn 1 i (z+1)
-  rcases r.binary i with off | on
-  · have eq : r.note 1 i (z+1)=0 := by simp [note, digit, off]
-    rw [eq] at step seen
-    have pin : Only (table+0) [.bit0] := by decide
-    exact Reader.single (r := t.reader) (a := Key.bit0) seen pin.1 pin.2.1 step
-  · have eq : r.note 1 i (z+1)=2 := by simp [note, digit, on]
-    rw [eq] at step seen
-    have pin : Only (table+2) [.bit2] := by decide
-    exact Reader.single (r := t.reader) (a := Key.bit2) seen pin.1 pin.2.1 step
-
-private theorem inspect (t : Test) (hn : 0 < n) (i z : Nat) :
-    t.run (r.mix 1 i z n) ⤳
-      check (r.bit (i+z)=2) (t.run (r.mix 2 (i+z+1) (n-1) n)) := by
-  induction z generalizing i with
-  | zero =>
-    have seen := r.sees hn 1 i 0
-    rcases r.binary i with off | on
-    · rw [failed (by simp [off])]
-      have eq : r.note 1 i 0=1 := by simp [note, digit, off]
-      rw [eq] at seen
-      have pin : Only (table+1) [] := by decide
-      exact Reader.wrong seen pin.1 pin.2.1
-    · rw [Nat.add_zero, passed on]
-      have eq : r.note 1 i 0=3 := by norm_num [note, digit, on]
-      have step := Pipe.follow (r.read hn 1 i 0)
-        (g := rewind 2 (by decide)) (SameLine.refl _)
-      rw [r.rewind_act, mul_one, eq] at step
-      rw [eq] at seen
-      have pin : Only (table+3) [.agree] := by decide
-      exact Reader.single (r := t.reader) (a := Key.agree) seen pin.1 pin.2.1 step
-  | succ z ih =>
-    rw [show i+z.succ=i+1+z by omega]
-    exact (r.test_zero t hn i z).thenDo (ih _)
-
-theorem lookup (t : Test) (load : t.board.load = r.load) (unload : t.board.unload = r.unload)
-    (pos : 0 < n) (room : r.bit (n-1)=2 → 3 ≤ n) :
-    t.pending n ⤳ check (r.bit (n-1)=2) (t.run (idle n)) := by
-  obtain ⟨z, rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
-  have enter : t.pending (z+1) ⤳ t.run (r.mix 1 0 z (z+1)) := by
-    rw [Test.pending, load]
-    exact t.reader.same (r.load_act z)
-  have step := r.inspect t pos 0 z
-  rw [zero_add] at step
-  exact (enter.thenDo step).thenDo
-    ⟨fun _ h => ⟨h.1, r.sound (t := t) unload pos h.2⟩,
-     fun h => ⟨h.1, r.complete (t := t) unload (room h.1) h.2⟩⟩
+theorem lookup (load : t.board.load=r.load) (strip : t.board.strip=r.strip) :
+    (∀ k, (t.pending (sizeOfData n)).within k → r.cell n=.free ∧ r.Delivered t n k) ∧
+    (r.cell n=.free → (t.run (r.gate n)).succeeds → (t.pending (sizeOfData n)).succeeds) := by
+  have enter : t.pending (sizeOfData n) ⤳ t.run (r.mix false 0 n n) := by
+    rw [Test.pending,load]
+    exact t.reader.same (r.load_act n)
+  exact ⟨fun k h => ⟨r.legal (enter.1 k h),r.sound strip (enter.1 k h)⟩,
+    fun yes win => enter.2 (r.complete yes win)⟩
 
 end Planar.Sieve.Ribbon

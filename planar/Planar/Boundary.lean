@@ -44,12 +44,8 @@ theorem rankOne_primrec (s : IntVec2) (q : Nat) {f : Nat → Nat} (hf : Primrec 
     simpa using intOfNat.comp (powNat.comp (Primrec.const codingPrime) h)
   have den := intAdd.comp (Primrec.const (1 : Int)) (intNeg.comp (powInt (Primrec.succ.comp hf)))
   have num := intAdd.comp (powInt hf) (intMul.comp (Primrec.const (phaseShift q)) den)
-  have entries := Primrec.pair (intMul.comp (Primrec.const s.x) den)
-    (Primrec.pair (intNeg.comp (intMul.comp (Primrec.const s.x) num))
-      (Primrec.pair (intMul.comp (Primrec.const s.y) den)
-        (intNeg.comp (intMul.comp (Primrec.const s.y) num))))
-  refine (Primrec.of_equiv_iff PaperTheorem.intMatrixEquiv).mp (entries.of_eq fun n => ?_)
-  simp only [integerRankOneMatrix, PaperTheorem.intMatrixEquiv, Equiv.coe_fn_mk, column, sub_eq_add_neg]
+  refine (rankOne_effective s num den).of_eq fun n => ?_
+  simp only [column,sub_eq_add_neg]
   rfl
 
 variable (b : Boundary)
@@ -71,18 +67,6 @@ theorem mortal_of_reach {ms : List IntMatrix2} (ns : ∀ m ∈ ms, m.Nonsingular
   exact reach.trans (SourceMachine.quotientHalts_iff_u2Halts n)
 
 end Boundary
-
-theorem exclude_decider {ms : List IntMatrix2} {q : Nat → IntMatrix2}
-    (effective : Primrec q) (rank : ∀ n, (q n).RankOne)
-    (correct : ∀ n, IntegerMortal (q n :: ms) ↔ SourceMachine.U2Halts n) :
-    ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
-      ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m :: ms)) := by
-  rintro ⟨accepts, h, corr⟩
-  refine SourceMachine.LeanWangMortality.mortalityFamily_not_computable_unconditional
-    (ComputablePred.computable_of_manyOneReducible (q := accepts) ?_ h)
-  refine ⟨q, effective.to_comp, fun n => ?_⟩
-  rw [corr _ (rank n), correct]
-  exact Main.mortalityFamily_iff_u2Halts n
 
 theorem Boundary.no_decider (b : Boundary) {ms : List IntMatrix2}
     (correct : ∀ n, IntegerMortal (b.query n :: ms) ↔ SourceMachine.U2Halts n) :

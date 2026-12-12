@@ -1,66 +1,108 @@
-import Planar.Dispatch
+import Planar.Cell
 
-/-!
-# A binary table rotating alongside the counter
-
-Table digits are 0 or 2, data digits are 0 or 1. The first simultaneous
-pair (2,1) doubles both streams. In the doubled chart the six generators
-can keep rotating or exit at the distinguishing pattern 4,4,2. These
-digits certify both the end of the table and the exact data alignment.
--/
+/-! Two periodic streams on one line, advanced a cell at a time. -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
 
-/-- A cyclic table with a unique pair of adjacent twos in its last three slots. -/
+/-- Base-p evaluation, low end first. -/
+def digits : List Int → Int
+  | [] => 0
+  | g::gs => g+P*digits gs
+
+/-- Install a fixed prefix on a homogeneous pair. -/
+def wrap (ds : List Int) (x y : Int) := integerVector (digits ds*y+P^ds.length*x) y
+
+theorem wrapped (ds : List Int) (x : Int) {y : Int} (hy : ¬P ∣ y) :
+    Spells (wrap ds x y) ds (integerVector x y) := by
+  induction ds with
+  | nil => simp [wrap,digits]; exact .nil (.refl _)
+  | cons g ds ih =>
+    have eq : digits (g::ds)*y+P^(g::ds).length*x =
+        g*y + P*(digits ds*y+P^ds.length*x) := by
+      rw [digits, List.length_cons, pow_succ']; ring
+    rw [wrap,eq]
+    refine .cons ⟨_,_,hy,?_,.refl _⟩ ?_ ih
+    · rw [add_sub_cancel_left]
+      exact dvd_mul_right _ _
+    · rw [Pipe.cut_act,add_sub_cancel_left]
+      exact scaled (s := P) (by decide) rfl rfl
+
+theorem wrap_append (xs ys : List Int) (x y : Int) :
+    wrap (xs++ys) x y = wrap xs (digits ys*y + P^ys.length*x) y := by
+  have h : digits (xs++ys) = digits xs + P^xs.length*digits ys := by
+    induction xs with
+    | nil => simp [digits]
+    | cons g gs ih => rw [List.cons_append, digits, ih, digits, List.length_cons, pow_succ']; ring
+  rw [wrap,h,List.length_append,pow_add,wrap]
+  congr 1
+  ring
+
+/-- Base for a seven-position cell. -/
+def cellBase : Int := P^7
+
+/-- Exponent of a data stream with n ordinary cells and one marker cell. -/
+def sizeOfData (n : Nat) := 7*(n+1)
+
+/-- A cyclic table with a specified delimiter. -/
 structure Ribbon where
-  /-- Period of the table. -/
+  /-- Period in cells. -/
   size : Nat
-  large : 4 ≤ size
-  /-- The infinite periodic stream, starting at position zero. -/
-  bit : Nat → Int
-  binary : ∀ i, bit i = 0 ∨ bit i = 2
-  cycle : ∀ i, bit (i+size) = bit i
-  locate : ∀ i, bit i = 2 → bit (i+1) = 2 → size ∣ i+3
-  endPair : ∀ i, size ∣ i+3 → bit i = 2 ∧ bit (i+1) = 2 ∧ bit (i+2) = 0
+  positive : 0 < size
+  /-- Periodic stream. -/
+  cell : Nat → Cell
+  cycle : ∀ i, cell (i+size) = cell i
+  delimiter : ∀ i, cell i = .endMark ↔ size ∣ i+1
 
 namespace Ribbon
 variable (r : Ribbon)
 
-/-- Low end first, with exactly k digits starting at i. -/
+/-- The unmodified cell value. -/
+def entry (c : Cell) := digits (c.digits false false)
+
+/-- Constant bias after activation. -/
+def bias (post : Bool) : Int := if post then Q else 0
+
+theorem stamp (c : Cell) (post marker : Bool) :
+    digits (c.digits post marker) =
+      entry c + bias post*(1-cellBase) - ink*P^6*(if marker then 1 else 0) := by
+  cases c <;> cases post <;> cases marker <;> rfl
+
+/-- Low-order value of k consecutive cells. -/
 def pack (i : Nat) : Nat → Int
   | 0 => 0
-  | k+1 => r.bit i + P*pack (i+1) k
+  | k+1 => entry (r.cell i) + cellBase*pack (i+1) k
 
-/-- Integer numerator of the periodic table at index i. -/
+/-- Numerator of the periodic table at index i. -/
 def word (i : Nat) := r.pack i r.size
 
-/-- Common denominator of the periodic table. -/
-def base := 1-P^r.size
+/-- Table denominator. -/
+def base := 1-cellBase^r.size
 
-theorem safe : ¬P ∣ r.base := one_sub_power_not_dvd _ _ codingPrime_isPrime.1
-  (by have := r.large; omega)
+theorem safe : ¬P ∣ r.base := by
+  rw [base,cellBase, ← pow_mul]
+  exact power_unit _ (by have := r.positive; omega)
 
 private theorem last (i k : Nat) :
-    r.pack i (k+1) = r.pack i k + P^k*r.bit (i+k) := by
+    r.pack i (k+1) = r.pack i k + cellBase^k*entry (r.cell (i+k)) := by
   induction k generalizing i with
   | zero => simp [pack]
   | succ k ih =>
-    rw [pack, ih, show r.pack i (k+1) = r.bit i + P*r.pack (i+1) k from rfl, show i+1+k=i+(k+1) by omega, pow_succ]
+    rw [pack, ih, show r.pack i (k+1) = entry (r.cell i) + cellBase*r.pack (i+1) k from rfl, show i+1+k=i+(k+1) by omega, pow_succ]
     ring
 
-theorem rotate (i : Nat) : r.word i - r.bit i*r.base = P*r.word (i+1) := by
+theorem rotate (i : Nat) : r.word i = entry (r.cell i)*r.base + cellBase*r.word (i+1) := by
   have h := r.last i r.size
   rw [pack, r.cycle] at h
   unfold word base
-  rw [show P*r.pack (i+1) r.size = r.pack i r.size+P^r.size*r.bit i-r.bit i by omega]
+  rw [show cellBase*r.pack (i+1) r.size = r.pack i r.size+cellBase^r.size*entry (r.cell i)-entry (r.cell i) by omega]
   ring
 
 private theorem turn (i k : Nat) : r.pack (i+r.size) k = r.pack i k := by
   induction k generalizing i with
   | zero => rfl
   | succ k ih =>
-    rw [pack, r.cycle, show i+r.size+1=i+1+r.size by omega, ih, show r.pack i (k+1) = r.bit i + P*r.pack (i+1) k from rfl]
+    rw [pack, r.cycle, show i+r.size+1=i+1+r.size by omega, ih, show r.pack i (k+1) = entry (r.cell i) + cellBase*r.pack (i+1) k from rfl]
 
 theorem reset {i : Nat} (h : r.size ∣ i) : r.word i = r.word 0 := by
   obtain ⟨k, rfl⟩ := h
@@ -69,93 +111,61 @@ theorem reset {i : Nat} (h : r.size ∣ i) : r.word i = r.word 0 := by
   | zero => simp
   | succ k ih => rw [Nat.mul_succ, turn, ih]
 
-/-- The table translated by the data, multiplied by the current gain. -/
-def raw (g : Int) (i z n : Nat) :=
-  integerVector (g*(P^z*r.base+r.word i*(1-P^n))) (r.base*(1-P^n))
+/-- Countdown to the next marker cell. -/
+def next (n : Nat) : Nat → Nat | 0 => n | z+1 => z
 
-/-- The same pair with the reader offset. -/
-def mix (g : Int) (i z n : Nat) :=
-  integerVector (g*(P^z*r.base+r.word i*(1-P^n))+table*(r.base*(1-P^n))) (r.base*(1-P^n))
+/-- Denominator of the sum of the two streams. -/
+def den (n : Nat) := r.base*(1-P^sizeOfData n)
 
-/-- Zeros left before the next marker after a deletion. -/
-def next (n : Nat) : Nat → Nat | 0 => n-1 | z+1 => z
+theorem unit (n : Nat) : ¬P ∣ r.den n := by
+  intro hit
+  exact (power_unit (sizeOfData n) (by unfold sizeOfData; omega))
+    ((codingPrime_isPrime.int_dvd_mul hit).resolve_left r.safe)
 
-/-- Visible residue of the two streams, before the common offset. -/
-def note (g : Int) (i z : Nat) := g*(r.bit i + digit z)
+/-- Numerator of the superposition. -/
+def num (post : Bool) (i z n : Nat) :=
+  bias post*r.den n + r.word i*(1-P^sizeOfData n) - ink*P^6*cellBase^z*r.base
 
-private theorem data_step {n : Nat} (hn : 0 < n) (z : Nat) :
-    P^z-digit z*(1-P^n)=P*P^(next n z) := by
+/-- The table and data at the start of one cell. -/
+def mix (post : Bool) (i z n : Nat) := integerVector (r.num post i z n) (r.den n)
+
+private theorem decrement (z n : Nat) :
+    cellBase^z = (if z==0 then (1:Int) else 0)*(1-P^sizeOfData n)+cellBase*cellBase^(next n z) := by
   cases z with
-  | zero =>
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-    simp [digit, next, pow_succ']
-  | succ z => simp [digit, next, pow_succ']
+  | zero => simp [next, sizeOfData, pow_mul, cellBase, pow_succ']
+  | succ z => simp [next, pow_succ']
 
-private theorem diff {n : Nat} (hn : 0 < n) (g : Int) (i z : Nat) :
-    g*(P^z*r.base+r.word i*(1-P^n))+table*(r.base*(1-P^n)) -
-      (table+r.note g i z)*(r.base*(1-P^n)) =
-      P*(g*(P^(next n z)*r.base+r.word (i+1)*(1-P^n))) := by
-  unfold note
-  have tape := r.rotate i
-  have d := data_step hn z
-  rw [show P^z=P*P^(next n z)+digit z*(1-P^n) by omega,
-    show r.word i=P*r.word (i+1)+r.bit i*r.base by omega]
+theorem cell_eq (post : Bool) (i z n : Nat) :
+    r.mix post i z n = wrap ((r.cell i).digits post (z==0))
+      (r.num post (i+1) (next n z) n) (r.den n) := by
+  have len : ((r.cell i).digits post (z==0)).length = 7 := by cases post <;> rfl
+  rw [mix, wrap, stamp, len]
+  congr 1
+  change _ = _ + cellBase*_
+  unfold num den
+  rw [r.rotate i,decrement z n]
   ring
 
-theorem sees {n : Nat} (hn : 0 < n) (g : Int) (i z : Nat) :
-    Sees (r.mix g i z n) (table+r.note g i z) := by
-  have unit : ¬P ∣ r.base*(1-P^n) := by
-    intro hit
-    exact (power_unit n hn) ((codingPrime_isPrime.int_dvd_mul hit).resolve_left r.safe)
-  exact ⟨_, _, unit, by rw [r.diff hn]; exact dvd_mul_right _ _, .refl _⟩
+theorem read (post : Bool) (i z n : Nat) :
+    Spells (r.mix post i z n) ((r.cell i).digits post (z==0))
+      (r.mix post (i+1) (next n z) n) := by
+  rw [r.cell_eq]
+  exact wrapped _ _ (r.unit n)
 
-theorem read {n : Nat} (hn : 0 < n) (g : Int) (i z : Nat) :
-    SameLine ((Pipe.cut (table+r.note g i z)).act (r.mix g i z n))
-      (r.raw g (i+1) (next n z) n) := by
-  rw [mix, Pipe.cut_act]
-  exact scaled (s := P) (by decide) (r.diff hn g i z) rfl
+theorem begins (post : Bool) (i z n : Nat) : Window (r.mix post i z n) (Cell.start post) := by
+  have data := r.read post i z n
+  simp only [Cell.digits, Cell.lead,List.append_assoc] at data
+  obtain ⟨_,front,_⟩ := data.cut
+  exact front.initial
 
-/-- Restore the common offset, optionally doubling at acceptance. -/
-def rewind (k : Int) (ok : ¬P ∣ k) := Pipe.change k table 0 1 ok (by decide)
-
-theorem rewind_act (g k : Int) (ok : ¬P ∣ k) (i z n : Nat) :
-    (rewind k ok).act (r.raw g i z n) = r.mix (k*g) i z n := by
-  rw [rewind, raw, Pipe.change_act, mix]
-  simp only [mul_assoc, mul_zero, zero_mul, zero_add, one_mul]
-
-/-- Install the table in the pure power channel. -/
-def load := (Pipe.port 1 0 1 (-1) (by decide) (by decide)).chain
-  (Pipe.change r.base (r.word 0+table*r.base) 0 r.base r.safe r.safe)
-
-theorem load_act (k : Nat) :
-    SameLine (r.load.act (ray 1 (P^(k+1)) 1)) (r.mix 1 0 k (k+1)) := by
-  refine Pipe.follow (Pipe.port_act _ _ _ _) ?_
-  rw [wire, Pipe.change_act, mix]
-  exact scaled (s := P) (by decide) (by rw [pow_succ']; ring) (by ring)
-
-private theorem evenBase : ¬P ∣ 2*r.base := by
-  intro hit
-  exact r.safe ((codingPrime_isPrime.int_dvd_mul hit).resolve_left (by decide))
-
-/-- After the final data marker both cyclic streams are at index zero. -/
-def strip := Pipe.change r.base (2*(ready*r.base-r.word 0)) 0 (2*r.base) r.safe r.evenBase
-
-theorem strip_act {i n : Nat} (time : r.size ∣ i) (pos : 0 < n) :
-    SameLine (r.strip.act (r.raw 2 i (n-1) n)) (idle n) := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
-  have nz : r.base ≠ 0 := fun h => r.safe (h ▸ dvd_zero P)
-  rw [strip, raw, Pipe.change_act, idle, wire, Nat.succ_sub_one, reset r time]
-  refine ⟨((2*r.base*r.base : Int) : Rat)/P, ?_, ?_⟩
-  · have hp : (P : Rat) ≠ 0 := by decide
-    exact div_ne_zero (by exact_mod_cast mul_ne_zero (mul_ne_zero (by decide : (2:Int) ≠ 0) nz) nz) hp
-  · simp only [integerVector, Vec2.scale, pow_succ']
-    push_cast
-    have hp : (codingPrime : Rat) ≠ 0 := by decide
-    congr 1 <;> field_simp <;> ring
-
-/-- Tail of the single 4,4,2 exit, after its initial deletion. -/
-def unload := (((rewind 1 (by decide)).chain (Pipe.cut (table+4))).chain
-  (rewind 1 (by decide))).chain ((Pipe.cut (table+2)).chain r.strip)
+theorem activate (i z n : Nat) :
+    SameLine ((Pipe.shift Q).act (r.mix false i z n)) (r.mix true i z n) := by
+  rw [mix,Pipe.shift,Pipe.change_act,mix]
+  have eq : 1*r.num false i z n + Q*r.den n = r.num true i z n := by
+    simp only [num,bias,Bool.false_eq_true,↓reduceIte]
+    ring
+  rw [eq, mul_zero, zero_mul, zero_add, one_mul]
+  exact .refl _
 
 end Ribbon
 end Planar.Sieve

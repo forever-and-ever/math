@@ -1,11 +1,11 @@
-import Planar.Wire
+import Planar.Prefix
 
 /-!
-# A single planar circuit for four proportional contractions
+# The eighteen instructions
 
-The address program supplies only fixed charges, increments and a cyclic
-table. The table is read after every operation. All automatic arithmetic
-scans, regardless of their instruction, delete zeros with the same matrix.
+The three translations and the initial split start with the synchronized
+table exit. The three single-digit deletions also serve as loops in the
+two arithmetic charts. The same split can be taken in either guessing phase.
 -/
 
 namespace Planar.Sieve
@@ -14,126 +14,123 @@ open Mortality Compiler Tape
 /-- The four proportional operations. -/
 inductive Ratio | half | third | two | three deriving DecidableEq, Repr
 
-/-- Moves in the address table. -/
-inductive Edit | row | lane | column deriving DecidableEq, Repr
-
-/-- The data needed to install a particular address program. -/
+/-- The data needed to install a periodic address program. -/
 structure Board where
-  /-- Insert the residue table into a pure power channel. -/
+  /-- Add the table to a pure power. -/
   load : Pipe
-  /-- Remove the synchronized table and expose the boundary. -/
-  unload : Pipe
-  /-- Additional zero deletions after the first one of a move. -/
-  skip : Edit → Nat
+  /-- After synchronization remove the table, exposing the unary stream. -/
+  strip : Pipe
+  /-- A column or a lane. -/
+  skip : Bool → Nat
   /-- Fixed subtraction after a contraction. -/
   fee : Ratio → Nat
-  /-- Additive change for a test or the cleanup loop. -/
-  rise : Bool → Nat
+  /-- Advance to the next row. -/
+  rise : Nat
 
-/-- The command port, also the digit of the requested destination. -/
-abbrev ready : Int := 6001
-/-- Offset of the table reader. -/
-abbrev table : Int := 10000
+/-- The second chart. -/
+abbrev Q : Int := 162
+/-- The common scale unit. -/
+abbrev C : Int := 6*(1-P)
+/-- Writing this digit forever gives exactly Q. -/
+abbrev ink : Int := 27*C
+/-- Gain after leaving a guessing phase. -/
+abbrev G : Int := 101
+/-- Gain of the final three-fifths pulse. -/
+abbrev H : Int := 103
 
-/-- Names of the fixed matrices. Only a leading digit is visible to the parser. -/
+theorem ink_def : ink = Q*(1-P) := by unfold ink C; change 27*(6*(1-P))=162*(1-P); ring
+
+/-- The four instructions available at an aligned end. -/
+inductive Command | slide (lane : Bool) | rise | pick deriving DecidableEq, Repr
+
+/-- The alphabet, including the three shared rotations. -/
 inductive Key
-  | slide (e : Edit) | grow (b : Bool) | pick
-  | pulse | first | split | second | arm | divide
-  | half | third | finishThird
-  | delay | splice | test | twins | triple
-  | pair | two | check | confirm | three
-  | sum
-  | bit0 | bit2 | bit4 | agree | sync | bit6
+  | zero | one | two
+  | agree | issue (op : Command) | split | second | arm
+  | half | third | test | twins | pair | confirm | triple
   deriving DecidableEq, Repr
 
 namespace Key
 
-/-- The complete instruction list, including a single shared zero scan. -/
+/-- The entire fixed deck. -/
 def all : List Key :=
-  [.slide .row, .slide .lane, .slide .column, .grow false, .grow true, .pick,
-   .pulse, .first, .split, .second, .arm, .divide, .half, .third, .finishThird,
-   .delay, .splice, .test, .twins, .triple, .pair, .two, .check, .confirm, .three,
-   .sum, .bit0, .bit2, .bit4, .agree, .sync, .bit6]
+  [.zero, .one, .two, .agree, .issue (.slide false), .issue (.slide true), .issue .rise,
+    .issue .pick, .split, .second, .arm, .half, .third, .test, .twins, .pair, .confirm, .triple]
 
-/-- The residue each matrix accepts. Equal entries are deliberate choices. -/
+/-- First digit. -/
 def guard : Key → Int
-  | .slide _ | .grow _ | .pick => ready
-  | .pulse => 0
-  | .first | .split => 7000
-  | .second => 101
-  | .arm | .divide => 103*4
-  | .half => 107*4
-  | .third => 107*8
-  | .finishThird => 109*(-68)
-  | .delay | .splice => 8000
-  | .test => 113*(-2)
-  | .twins | .triple => 127*4
-  | .pair => 131*2
-  | .two => 139*(-8)
-  | .check => 137*2
-  | .confirm => 149*2
-  | .three => 151*(-4)
-  | .sum => 157
-  | .bit0 => table
-  | .bit2 => table+2
-  | .bit4 => table+4
-  | .agree => table+3
-  | .sync => table+4
-  | .bit6 => table+6
+  | .zero => 0
+  | .one | .agree | .issue _ | .split => ink
+  | .two | .twins => 2*ink
+  | .second => 4*G
+  | .arm => 6*ink
+  | .half => Q-18*C
+  | .third => Q+738*C
+  | .test => 3*G
+  | .pair => Q-729*C
+  | .confirm => Q-3*C
+  | .triple => -9*H
 
-/-- Factors following the initial deletion. At a marker, the input
-gain includes the signed coefficient of the residual numerator. -/
-def rest (b : Board) : Key → Pipe
-  | .slide e => ((Pipe.port 1 0 1 P (by decide) (by decide)).chain
-      (Pipe.drain (b.skip e))).chain b.load
-  | .grow k => Pipe.port 1 0 157 (P*(1-P^b.rise k)) (by decide) (by decide)
-  | .pick => Pipe.port 1 7000 1 (-31*P) (by decide) (by decide)
-  | .pulse => Pipe.drain 0
-  | .first => Pipe.port 1 7000 1 0 (by decide) (by decide)
-  | .split => Pipe.port 1 0 101 (-4) (by decide) (by decide)
-  | .second => Pipe.port 101 0 103 2 (by decide) (by decide)
-  | .arm => Pipe.port (103*4) 0 107 1 (by decide) (by decide)
-  | .divide => Pipe.port (103*4) 8000 1 1 (by decide) (by decide)
-  | .half => (Pipe.port (107*(-64)) 0 1 (-8) (by decide) (by decide)).chain
-      ((Pipe.drain (b.fee .half)).chain b.load)
-  | .third => Pipe.port 107 0 109 0 (by decide) (by decide)
-  | .finishThird => (Pipe.port (109*512) 0 1 (-8) (by decide) (by decide)).chain
-      ((Pipe.drain (b.fee .third)).chain b.load)
-  | .delay => Pipe.port 1 8000 1 0 (by decide) (by decide)
-  | .splice => Pipe.port 2 0 113 1 (by decide) (by decide)
-  | .test => Pipe.port (113*2) 0 127 (-2) (by decide) (by decide)
-  | .twins => Pipe.port (127*4) 0 131 1 (by decide) (by decide)
-  | .triple => Pipe.port (127*4) 0 137 0 (by decide) (by decide)
-  | .pair => Pipe.port (131*2) 0 139 0 (by decide) (by decide)
-  | .two => (Pipe.port (139*(-32)) 0 1 4 (by decide) (by decide)).chain
-      ((Pipe.drain (b.fee .two)).chain b.load)
-  | .check => Pipe.port (137*2) 0 149 1 (by decide) (by decide)
-  | .confirm => Pipe.port (149*2) 0 151 (-1) (by decide) (by decide)
-  | .three => (Pipe.port (151*(-32)) 0 1 8 (by decide) (by decide)).chain
-      ((Pipe.drain (b.fee .three)).chain b.load)
-  | .sum => (Pipe.port 157 0 1 1 (by decide) (by decide)).chain b.load
-  | .bit0 | .bit2 | .bit4 | .bit6 =>
-      Pipe.change 1 table 0 1 (by decide) (by decide)
-  | .agree => Pipe.change 2 table 0 1 (by decide) (by decide)
-  | .sync => b.unload
+/-- Further compulsory deletions before the change of coordinates. -/
+def extra : Key → List Int
+  | .agree => [0,0,0]
+  | .issue _ => [2*ink,0]
+  | .split => List.replicate 6 ink
+  | .twins => [0,0]
+  | _ => []
+
+/-- Complete digit guard. -/
+def code (a : Key) := a.guard :: a.extra
+
+/-- The synchronization signature, common to all four commands. -/
+abbrev stop : List Int := [ink,2*ink,0]
+
+/-- Subtract a fixed cost and read the address table. -/
+def pay (b : Board) (r : Ratio) := (Pipe.drain (b.fee r)).chain b.load
+
+/-- The command acts on the stream after the mask has been removed. -/
+def command (b : Board) : Command → Pipe
+  | .slide e => (Pipe.port 1 0 1 1 (by decide) (by decide)).chain
+      ((Pipe.drain (b.skip e)).chain b.load)
+  | .rise => Pipe.port 1 0 (-9*H) (1-27*P^(b.rise+b.fee .three)) (by decide) (by decide)
+  | .pick => Pipe.port 1 Q (12*C) (-107) (by decide) (by decide)
+
+/-- Changes of coordinates following the guards. -/
+def action (b : Board) : Key → Pipe
+  | .zero | .one | .two => Pipe.drain 0
+  | .agree => Pipe.shift Q
+  | .issue op => b.strip.chain (command b op)
+  | .split => (Pipe.shift (-Q)).chain (Pipe.port (3*C) 0 G (-1) (by decide) (by decide))
+  | .second => Pipe.port (16*G) 0 (6*ink) 13 (by decide) (by decide)
+  | .arm => Pipe.port (6*ink) Q (-C) 1 (by decide) (by decide)
+  | .half => (Pipe.port (729*C) 0 1 (-27) (by decide) (by decide)).chain (pay b .half)
+  | .third => (Pipe.port (-19683*C) 0 1 (-27) (by decide) (by decide)).chain (pay b .third)
+  | .test => Pipe.port (-3*G) 0 (6*C) (-2) (by decide) (by decide)
+  | .twins => Pipe.port (2*ink) Q (9*C) (P^2) (by decide) (by decide)
+  | .pair => (Pipe.port (-6561*C) 0 1 9 (by decide) (by decide)).chain (pay b .two)
+  | .confirm => Pipe.port (-3*C) 0 H (-1) (by decide) (by decide)
+  | .triple => (Pipe.port (-243*H) 0 1 27 (by decide) (by decide)).chain (pay b .three)
+
+/-- Remaining factors after the first digit. -/
+def rest (b : Board) (a : Key) := Pipe.read a.extra (a.action b)
 
 end Key
 
-/-- The physical alphabet of the installed machine. -/
+/-- Nonsingular controls for a particular table. -/
 def Board.deck (b : Board) : Deck Key := ⟨Key.all, Key.guard, Key.rest b⟩
 
-/-- A machine with an arbitrary goal at a command boundary. -/
+/-- The destination is an aligned table end. -/
 structure Test where
   /-- Installed program. -/
   board : Board
-  /-- Required final point. -/
+  /-- Destination of the query. -/
   target : Vec2
-  visible : Sees target ready
+  visible : Window target Key.stop
 
 namespace Test
 
-/-- The word parser for this query. -/
-def reader (t : Test) : Reader Key := ⟨t.board.deck, t.target, ready, t.visible⟩
+/-- The unrestricted word parser. -/
+abbrev reader (t : Test) : Reader Key := ⟨t.board.deck, t.target, ink, t.visible.head⟩
 
 /-- Continuations accepted from a given line. -/
 abbrev run (t : Test) := t.reader.atLine

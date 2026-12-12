@@ -1,8 +1,16 @@
 # Earlier planar proofs
 
-The [33-matrix proof](README.md) does not use the arithmetic parsers below.
-This archive retains the routes through the original compiler, the bias trick
-and the independent table readers. Replay with `scripts/check-planar.sh archive`.
+The [19-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 33 planar integer matrices
+
+The [signed 33-matrix version](https://github.com/forever-and-ever/math/tree/3615473fdf2afb3f7897e182680f62920f50a71f/planar)
+uses a separate six-letter table reader. Its arithmetic has a shared zero scan
+but private guessing loops. It gives a simpler introduction to the collision
+test. Replay with `scripts/check-planar.sh frontier` at that revision.
+
+The independent proofs below use the original arithmetic parsers. Replay them
+with `scripts/check-planar.sh archive` at the current revision.
 
 ## Mortality of 112 planar integer matrices
 

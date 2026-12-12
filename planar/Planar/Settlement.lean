@@ -1,110 +1,102 @@
-import Planar.Numbering
+import Planar.Motion
 
 /-!
-# The address gap authenticates arithmetic calls
+# Authentication by column spacing
 
-After cancellation of the logical stride, every arithmetic call has to
-land below the smallest key. Such an address is necessarily an input in
-slot zero. Solving backwards for its preimage gives exactly one key in
-the last slot. No matrix for dispatch is needed.
+Modulo one slot the arithmetic equation has no wrap-around. Outside
+the cleanup column, the same is true modulo a counter stride. The only
+possible exception is harmless: any arrival in the cleanup column could
+have been reached by cleanup alone.
 -/
 
 namespace Planar.Street
-open Mortality OneCounter Compiler FixedForward Sieve
+open Mortality OneCounter Sieve
 set_option maxRecDepth 12000
 set_option maxHeartbeats 3000000
 
-/-- The address equation once the logical counter terms cancel. -/
-def Job.align (o : Job) (i j : Nat) : Prop :=
-  match o with
-  | .cut r => r.den*j + r.num*(3200*width + o.origin) = r.den*12 + r.num*i
-  | .add _ => j + (3200*width + o.origin) = 12+i
+/-- Arithmetic relation between addresses, with the step fee included. -/
+def Call (r : Ratio) (n m : Nat) := r.den*(m+fee r)=r.num*n
 
-variable {o : Job} {n m x y l j c d : Nat}
+variable {r : Ratio} {n m x y l j c d : Nat}
+
+private theorem split {r a b u v : Nat}
+    (eq : r*u+a=r*v+b) (lo : a<r) (hi : b<r) : u=v ∧ a=b := by
+  have same : u=v := by
+    rcases lt_trichotomy u v with lt|e|gt
+    · have h := Nat.mul_le_mul_left r lt
+      rw [Nat.mul_succ] at h
+      omega
+    · exact e
+    · have h := Nat.mul_le_mul_left r gt
+      rw [Nat.mul_succ] at h
+      omega
+  subst v
+  exact ⟨rfl,Nat.add_left_cancel eq⟩
 
 private theorem separate (a : Code n x l c) (p : Site x l c)
-    (b : Code m y j d) (q : Site y j d) (act : o.applies n m) :
-    o.effect x y ∧ o.align (width*l+c) (width*j+d) := by
-  have := p.slot
-  have := p.hi
-  have := q.slot
-  have := q.hi
-  norm_num [Code, scale, stride, bias, width] at a b
-  cases o with
-  | cut r =>
-    have update : (Job.cut r).effect x y := by
-      cases r <;> norm_num [Job.applies, Job.effect, fee, Job.origin, Ratio.den, Ratio.num,
-        scale, stride, bias, width] at act ⊢ <;> omega
-    refine ⟨update, ?_⟩
-    cases r <;> norm_num [Job.applies, Job.align, Job.effect, fee, Job.origin, Ratio.den,
-      Ratio.num, scale, stride, bias, width] at act update ⊢ <;> linarith only [a, b, act, update]
-  | add k =>
-    cases k <;>
-      norm_num [Job.applies, Job.align, Job.effect, rise, Job.origin, scale, stride, width] at act ⊢ <;>
-      omega
-
-private theorem below (p : Site x l c) (eq : o.align (width*l+c) (width*j+d)) :
-    width*j+d < 240000 := by
-  have := p.slot
-  have := p.hi
-  cases o with
-  | cut r =>
-    cases r <;> norm_num [Job.align, Ratio.den, Ratio.num, Job.origin, width] at eq ⊢ <;> omega
-  | add k =>
-    cases k <;> norm_num [Job.align, Job.origin, width] at eq ⊢ <;> omega
-
-private theorem preimage {s : Nat} (p : Site x l c)
-    (eq : o.align (width*l+c) (input s)) (hs : s ≤ 278) :
-    l=3200 ∧ c=o.key s := by
-  have := p.slot
-  have := p.hi
-  cases o with
-  | cut r =>
-    cases r <;> norm_num [Job.align, Ratio.den, Ratio.num, Job.origin, Job.key, Job.pitch, input,
-      width] at eq ⊢ <;> omega
-  | add k =>
-    cases k <;> norm_num [Job.align, Job.origin, Job.key, Job.pitch, input, width] at eq ⊢ <;> omega
+    (b : Code m y j d) (q : Site y j d) (act : Call r n m) :
+    (slots*(r.num*(x+1))+r.num*l=slots*(r.den*(y+1))+(r.den*j+r.num*last)) ∧
+      r.den*d+r.num*origin r=r.den*12+r.num*c := by
+  have src := p.bound
+  have dst := q.bound
+  refine split (r := width) ?_ ?_ ?_
+  · cases r <;>
+      norm_num [Code,Call,Ratio.den,Ratio.num,fee,bias,scale,stride,width,slots,origin,last]
+        at a b act ⊢ <;> linarith only [a,b,act]
+  · cases r <;> norm_num [Ratio.den,Ratio.num,origin,width] <;> omega
+  · cases r <;> norm_num [Ratio.den,Ratio.num,width] <;> omega
 
 theorem forced (a : Code n x l c) (p : Site x l c)
-    (b : Code m y j d) (q : Site y j d) (act : o.applies n m) :
-    ∃ s ≤ 278, l=3200 ∧ c=o.key s ∧ j=0 ∧ d=input s ∧ o.effect x y := by
-  obtain ⟨update, eq⟩ := separate a p b q act
-  have small := below p eq
-  unfold width at small
-  obtain rfl : j=0 := by omega
-  rw [Nat.mul_zero, Nat.zero_add] at eq
-  rcases q.across rfl with ⟨s, hs, rfl⟩ | ⟨k, t, ht, rfl⟩
-  · have key := preimage p eq hs
-    exact ⟨s, hs, key.1, key.2, rfl, rfl, update⟩
-  · have large := key_bound k ht
+    (b : Code m y j d) (q : Site y j d) (act : Call r n m) :
+    (j%4=0 ∧ d=input 278) ∨
+    ∃ s ≤ 278, l=last ∧ c=key r s ∧ j=0 ∧ d=input s ∧ Effect r x y := by
+  by_cases high : last<j
+  · exact .inl (q.ridge high)
+  right
+  obtain ⟨eq,align⟩ := separate a p b q act
+  have src : l≤last := by
+    by_contra! big
+    have corner := (p.ridge big).2
+    cases r <;> norm_num [Ratio.den,Ratio.num,origin,input] at align corner <;> omega
+  have lo : r.num*l < slots := by
+    unfold last at src
+    cases r <;> norm_num [Ratio.num,slots] <;> omega
+  have hi : r.den*j+r.num*last < slots := by
+    unfold last at high
+    cases r <;> norm_num [Ratio.num,Ratio.den,slots,last] <;> omega
+  obtain ⟨update,seat⟩ := split eq lo hi
+  obtain ⟨slot,rfl⟩ : l=last ∧ j=0 := by
+    cases r <;> simp only [Ratio.num,Ratio.den] at seat <;> omega
+  have low : d<240000 := by
+    have wide := p.bound.2
+    cases r <;> norm_num [Ratio.den,Ratio.num,origin] at align <;> linarith only [align,wide]
+  rcases q.across rfl with ⟨s,hs,rfl⟩ | ⟨k,t,ht,rfl⟩ | rfl
+  · refine ⟨s,hs,slot,?_,rfl,rfl,update.symm⟩
+    cases r <;> norm_num [key,origin,pitch,input,Ratio.den,Ratio.num] at align ⊢ <;> linarith only [align]
+  · have := key_bound k ht
     omega
+  · unfold goal at low; omega
 
-theorem move_cut {r : Ratio} {z : Nat} (h : n=r.den*z)
-    (bill : m+program.board.fee r=r.num*z) : (Job.cut r).applies n m := by
-  change r.den*(m+fee r)=r.num*n
-  rw [show m+fee r=r.num*z from bill, h]
+theorem move_cut {z : Nat} (h : n=r.den*z) (bill : m+program.board.fee r=r.num*z) :
+    Call r n m := by
+  unfold Call
+  rw [show m+fee r=r.num*z from bill,h]
   ring
 
-theorem settle {s : Nat} (a : Code n x 3200 (o.key s)) (b : Code m y 0 (input s))
-    (p : Site y 0 (input s)) (update : o.effect x y) : program.Step n m := by
-  have room := b.size p
-  refine ⟨?_, ⟨y, 0, input s, b, p⟩⟩
-  cases o with
-  | add k =>
-    have result : m=n+rise k := by
-      cases k <;> norm_num [Code, Job.key, Job.origin, Job.pitch, Job.effect, rise,
-        input, width, scale, stride, bias] at a b update ⊢ <;> omega
-    rw [result]
-    exact .grow k
-  | cut r =>
-    have exactCost : r.den*(m+fee r)=r.num*n := by
-      cases r <;> norm_num [Code, Job.key, Job.origin, Job.pitch, Job.effect, Ratio.den, Ratio.num,
-        fee, input, width, scale, stride, bias] at a b update ⊢ <;> omega
-    refine .contract r (d := n/r.den) ?_ ?_ (by omega) ?_ ?_
-    · cases r <;> simp only [Ratio.den, Ratio.num] at exactCost ⊢ <;> omega
-    · cases r <;> simp only [Ratio.den, Ratio.num, Ratio.wait] at exactCost ⊢ <;> omega
-    · cases r <;> simp only [Ratio.den, Ratio.num] at exactCost ⊢ <;> omega
-    · change m+fee r=_
-      cases r <;> simp only [Ratio.den, Ratio.num] at exactCost ⊢ <;> omega
+theorem settle {s : Nat} (a : Code n x last (key r s)) (p : Site x last (key r s))
+    (b : Code m y 0 (input s)) (q : Site y 0 (input s)) (act : Effect r x y) :
+    program.Step n m := by
+  have size := a.size p
+  have pos := b.size q
+  have multiple : r.den ∣ n := by
+    norm_num [Code,scale,stride,width,slots] at a
+    cases r <;> simp only [Ratio.den] <;> omega
+  obtain ⟨z,eq⟩ := multiple
+  refine ⟨.contract r (d := z) ?_ (by omega) eq ?_,y,0,input s,b,q⟩
+  · cases r <;> simp only [Ratio.den] at eq <;> omega
+  · change m+fee r=r.num*z
+    cases r <;>
+      norm_num [Code,Effect,Ratio.den,Ratio.num,key,origin,pitch,input,scale,stride,slots,
+        width,bias,last,fee] at a b act eq ⊢ <;> omega
 
 end Planar.Street

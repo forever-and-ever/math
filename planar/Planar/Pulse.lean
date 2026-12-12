@@ -7,7 +7,7 @@ open Mortality Compiler Tape Flow
 
 /-- The complete list of generators enabled at a nonterminal digit. -/
 abbrev Only (g : Int) (ks : List Key) : Prop :=
-  (¬ P ∣ g-ready) ∧ (Key.all.filter fun a => decide (P ∣ g-a.guard)) = ks ∧
+  (¬ P ∣ g-ink) ∧ (Key.all.filter fun a => decide (P ∣ g-a.guard)) = ks ∧
     ks.all (fun a => a.guard == g) = true
 
 namespace Test
@@ -24,8 +24,8 @@ theorem scan {B : Int} (unit : ¬P ∣ B) (s D : Int) (n : Nat) (pos : 0 < n) :
       rw [pow_succ', mul_assoc]
       have read := wire_zero 0 s unit (dvd_mul_of_dvd_left (power_hit (Nat.succ_pos n)) D)
       refine Routes.thenDo (b := t.run (ray s (P^(n+1)*D) B)) ?_ (ih (Nat.succ_pos n))
-      refine Reader.single (a := .pulse) read (by change ¬P ∣ 0-ready; decide) ?_ ?_
-      · change (Key.all.filter fun a => decide (P ∣ 0-a.guard)) = [.pulse]
+      refine Reader.single (a := .zero) read (by change ¬P ∣ 0-ink; decide) ?_ ?_
+      · change (Key.all.filter fun a => decide (P ∣ 0-a.guard)) = [.zero]
         decide
       · change SameLine (((Pipe.cut 0).chain (Pipe.drain 0)).act _) _
         rw [Pipe.chain_act, Pipe.drain_zero]
