@@ -12,9 +12,9 @@ namespace Planar.Drum.Scale
 open Mortality OneCounter Sieve
 
 /-- The slot showing phase zero with the initial label. -/
-abbrev startSlot : Nat := 557509891679772287599384685516112872500
+abbrev startSlot : Nat := 4226800875822887220548010135273350729594483270072184192390441821167375
 
-theorem first_slot : Shows startSlot 0 (card 1) :=
+theorem first_slot : Shows startSlot 0 initialWord :=
   ⟨by decide,by decide⟩
 
 theorem start_bounds : 200*period≤startSlot ∧ startSlot≤limit := by decide

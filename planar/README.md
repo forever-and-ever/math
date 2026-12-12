@@ -1,6 +1,6 @@
-# Mortality of 14 planar integer matrices
+# Mortality of 13 planar integer matrices
 
-**13 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**12 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -10,38 +10,37 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 
 ## Reading the proof
 
-In the numerical graph, look from the input back toward the fixed origin.
-Each step multiplies a positive integer by 2, 3, 5/2 or 5/3, or subtracts
-one fixed length. Both **2 then 5/2** and **3 then 5/3** multiply by five.
-The clock can tick without changing either counter and at the same time
-write a bit of the next instruction.
+Encode two counters as the exponents of 2 and 3 in a positive integer.
+Read the numerical moves backwards: **H** multiplies by 6, **U** by 5/2
+and **V** by 5/3. Both **UVH** and **VHU** multiply by 25. They advance
+the clock without changing either counter, but write different bits of
+the next instruction in a register.
 
-1. [Machine](Planar/Machine.lean) encodes the two counters of Ivanov’s U2
-   as the exponents of 2 and 3. [Drum](Planar/Drum.lean) schedules nineteen
-   beats per instruction. [Packet](Planar/Packet.lean) recovers the chosen
-   arithmetic and next label from a register of 33 base-five digits.
-   [Unwind](Planar/Unwind.lean) checks arbitrary walks;
-   [Deliver](Planar/Deliver.lean) writes every required instruction.
+1. [Machine](Planar/Machine.lean) gives the arithmetic of each instruction
+   of Ivanov’s U2. [Drum](Planar/Drum.lean) forces the order of the beats.
+   [Packet](Planar/Packet.lean) recovers the operation, destination and
+   residue test. [Unwind](Planar/Unwind.lean) rules out all false runs;
+   [Program](Planar/Program.lean) writes every halting computation.
 2. [Flywheel](Planar/Flywheel.lean) puts the schedule and register in one
    slot. The [table](Planar/Mark.lean) accepts every multiple of a permitted
    address. A distinct prime for each slot forces the right landing
    [even under this enlargement](Planar/Impact.lean). Every route must
    [cross the required test](Planar/DecodeDrum.lean).
    [EncodeDrum](Planar/EncodeDrum.lean) proves exactness.
-3. [Circuit](Planar/Circuit.lean) lists the 13 matrices. Two delete digits,
-   two issue commands and nine implement the arithmetic. Constant zeros,
-   constant ones and [alternating bits](Planar/Stripes.lean) serve as blanks.
-   [Division](Planar/Division.lean) compares distances for halves and thirds.
-   [Collision](Planar/Collision.lean) and [Pair](Planar/Pair.lean) compare
-   two more distances for fifths.
-4. [Interpreter](Planar/Interpreter.lean) proves exact reachability for
-   unrestricted matrix words. [DrumEnd](Planar/DrumEnd.lean) supplies the
-   primitive-recursive rank-one input, the nonempty projective reduction
-   and `Planar.Drum.planar_14`.
+3. [Circuit](Planar/Circuit.lean) lists the twelve matrices. Two delete
+   bits, two issue commands and eight implement arithmetic. To divide by
+   six, the [reader](Planar/Echo.lean) lets four periodic pulses pass as
+   ordinary bits. A fifth must collide with a single isolated pulse.
+   [Fifths](Planar/Fifths.lean) compares two more distances for the other
+   two fractions.
+4. [Assemble](Planar/Assemble.lean) and [Interpreter](Planar/Interpreter.lean)
+   prove exact reachability for unrestricted matrix words.
+   [DrumEnd](Planar/DrumEnd.lean) supplies the primitive-recursive rank-one
+   input, the nonempty projective reduction and `Planar.Drum.planar_13`.
 
-The bound counts matrices, not bits. The fixed table uses more than 10³⁸
+The bound counts matrices, not bits. The fixed table uses more than 10⁶⁹
 primes. For a shorter route without a divisibility table, see the
-[17-matrix proof](Archive.md).
+[17-matrix proof](Archive.md#mortality-of-17-planar-integer-matrices).
 
 ## Verification
 

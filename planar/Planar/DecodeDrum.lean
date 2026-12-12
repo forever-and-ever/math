@@ -56,9 +56,9 @@ private theorem arith (src : g.Code p y t) (sh : Shows t e u) (site : Site e u z
     SourceMachine.U2Halts n ∨ g.Trace n m := by
   rcases ok with axis | ⟨j,f,v,a,low,showing,entered,tag,_⟩
   · obtain ⟨turn,ink⟩ := sh.read Shows.axis (by decide) (step.exit src axis)
-    have other : e≠beat 18 := by
+    have other : e≠beat 17 := by
       rintro rfl
-      exact (by cases r <;> decide : go r (beat 18)≠0) turn
+      exact (by cases r <;> decide : go r (beat 17)≠0) turn
     exact .inl (prior.axis ⟨z,site,.inl (site.plain other)⟩ turn ink)
   have same := src.land step hi low tag
   obtain ⟨small,big⟩ := landing_bounds r same low

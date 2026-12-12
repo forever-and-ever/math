@@ -1,9 +1,9 @@
 import Planar.EncodeDrum
 
 /-!
-# Mortality of fourteen planar integer matrices
+# Mortality of thirteen planar integer matrices
 
-There are thirteen fixed nonsingular matrices. The image line of the
+There are twelve fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
@@ -19,23 +19,23 @@ def frame := Classical.choice scale_exists
 abbrev table := frame.stencil
 
 /-- The full fixed part of the instance. -/
-def matrices := table.board.deck.matrices
+def matrices := table.board.matrices
 
-theorem count : matrices.length+1=14 := rfl
+theorem count : matrices.length+1=13 := rfl
 
-theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := table.board.deck.nonsingular
+theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := table.board.nonsingular
 
 /-- Fixed origin of the projective query. -/
-def source := 2*period-1
+def source := period-1
 
 /-- Input-dependent destination of the projective query. -/
-def target (n : Nat) := 2*frame.input n-1
+def target (n : Nat) := frame.input n-1
 
-private theorem here : sizeOfData source=14*period := by
+private theorem here : sizeOfData source=13*period := by
   decide
 
 private theorem there (n : Nat) :
-    sizeOfData (target n)=14*frame.input n := by
+    sizeOfData (target n)=13*frame.input n := by
   have := (frame.opened n).1
   unfold sizeOfData target; omega
 
@@ -45,12 +45,12 @@ theorem target_effective : Primrec target := by
     (power.comp (Primrec.const 2) Primrec.id)
   have position := Primrec.nat_add.comp high (Primrec.const Scale.startSlot)
   have normalized := Primrec.nat_sub.comp position (Primrec.const frame.bias)
-  refine (Primrec.pred.comp (Primrec.nat_mul.comp (Primrec.const 2) normalized)).of_eq fun n => ?_
+  refine (Primrec.pred.comp normalized).of_eq fun n => ?_
   simp only [target,Scale.input,Scale.pack,Nat.pred_eq_sub_one,id_eq]
 
 /-- Integral representative immediately before a command. -/
 def line (r : Ribbon) (n : Nat) : IntVec2 :=
-  ⟨digits Key.stop*r.den n+P^Key.stop.length*r.num 0 n n,r.den n⟩
+  ⟨digits Ribbon.signature*r.den n+P^Ribbon.signature.length*r.num 0 n n,r.den n⟩
 
 theorem nonzero (r : Ribbon) (i : Nat) : (line r i).Nonzero :=
   .inr fun bad => r.unit i (show P ∣ r.den i by rw [show r.den i = 0 from bad]; exact dvd_zero _)
@@ -67,15 +67,15 @@ theorem effective : Primrec query := by
   have power : Primrec₂ ((· ^ ·) : Nat → Nat → Nat) := Primrec₂.unpaired'.1 Nat.Primrec.pow
   have powerInt {f : Nat → Nat} (h : Primrec f) : Primrec (fun n => P^f n) := by
     simpa using intOfNat.comp (power.comp (Primrec.const codingPrime) h)
-  have tape := powerInt (Primrec.nat_mul.comp (Primrec.const 7) (Primrec.succ.comp target_effective))
-  have gap := powerInt (Primrec.nat_mul.comp (Primrec.const 7) target_effective)
+  have tape := powerInt (Primrec.nat_mul.comp (Primrec.const 13) (Primrec.succ.comp target_effective))
+  have gap := powerInt (Primrec.nat_mul.comp (Primrec.const 13) target_effective)
   have delta := intAdd.comp (Primrec.const (1:Int)) (intNeg.comp tape)
   have den := intMul.comp (Primrec.const r.base) delta
   have num := intAdd.comp
     (intMul.comp (Primrec.const (r.word 0)) delta)
-    (intNeg.comp (intMul.comp (intMul.comp (Primrec.const (ink*P^6)) gap) (Primrec.const r.base)))
-  have top := intAdd.comp (intMul.comp (Primrec.const (digits Key.stop)) den)
-    (intMul.comp (Primrec.const (P^Key.stop.length)) num)
+    (intNeg.comp (intMul.comp (intMul.comp (Primrec.const (ink*P^12)) gap) (Primrec.const r.base)))
+  have top := intAdd.comp (intMul.comp (Primrec.const (digits Ribbon.signature)) den)
+    (intMul.comp (Primrec.const (P^Ribbon.signature.length)) num)
   refine (rankOne_effective (line r source) top den).of_eq fun n => ?_
   simp only [query,line,Ribbon.num,Ribbon.den,
     sizeOfData,cellBase,← pow_mul,sub_eq_add_neg]
@@ -104,14 +104,14 @@ theorem positive_reachable (n : Nat) :
   rw [matrixWordProduct_nil, Matrix2.apply_identity] at hit
   have eq := table.ribbon.injective hit
   rw [here,there] at eq
-  exact (Nat.ne_of_lt (frame.opened n).1) (Nat.eq_of_mul_eq_mul_left (by decide : 0<14) eq)
+  exact (Nat.ne_of_lt (frame.opened n).1) (Nat.eq_of_mul_eq_mul_left (by decide : 0<13) eq)
 
 theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMachine.U2Halts n :=
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular (nonzero _ _) (nonzero _ _)).trans
     (reachable n)
 
-theorem planar_14 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=14 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_13 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=13 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩

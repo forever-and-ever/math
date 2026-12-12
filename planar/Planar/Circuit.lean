@@ -1,152 +1,175 @@
-import Planar.Prefix
+import Planar.Wire
 
 /-!
-# The thirteen instructions
+# Four calendars and twelve instructions
 
-The translation and the initial split start with the synchronized
-table exit. The two single-digit deletions also serve as loops in the
-arithmetic charts. The same split can be taken in either guessing phase.
+The digits are zero and one unit of ink. Each arithmetic scan has a
+thirteen-bit background. Some pulses write ordinary digits over this
+background. Others require a matrix that recognizes both the digit and a
+short preceding word. The two commands also recognize the same word.
 -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
 
-/-- The four proportional operations. -/
-inductive Ratio | half | third | two | three deriving DecidableEq, Repr
+/-- The three proportional exits. -/
+inductive Ratio | six | two | three deriving DecidableEq, Repr
 
-/-- The data needed to install a periodic address program. -/
+/-- Numerator of the fraction. -/
+def Ratio.num : Ratio → Nat | .six => 1 | .two => 2 | .three => 3
+
+/-- Denominator of the fraction. -/
+def Ratio.den : Ratio → Nat | .six => 6 | .two | .three => 5
+
+/-- The program table, three charges and the length of one translation. -/
 structure Board where
-  /-- Add the table to a pure power. -/
+  /-- Superimpose the table on the unary stream. -/
   load : Pipe
-  /-- After synchronization remove the table, exposing the unary stream. -/
+  /-- At synchronization, remove the table. -/
   strip : Pipe
-  /-- Fixed subtraction after a contraction. -/
+  /-- Fixed cost in digits, subtracted after division. -/
   fee : Ratio → Nat
-  /-- The half exit also checks the following digit. -/
-  halfCharge : 0 < fee .half
-  /-- Advance to the next row. -/
+  /-- A payable output has enough preceding blanks for every instruction. -/
+  margin : ∀ r, 100 ≤ fee r
+  /-- Translation in digits. -/
   rise : Nat
 
-/-- Numerator and denominator of the first marker in the split chart.
-The ratio is chosen so the first scan can reuse the three-fifths scan. -/
-abbrev L : Int := 9*(1-P)
-/-- Denominator of the first marker. -/
-abbrev T : Int := 7+2*P
-/-- The stream 1010… . -/
-abbrev stripe : Int := 162*(1-P)*(8+P)*T
-/-- The stream 0101… . -/
-abbrev gap : Int := P*stripe
-/-- Offset of the guessing chart. -/
-abbrev Q : Int := stripe+gap
-/-- Common scale unit. -/
-abbrev C : Int := 6*(1-P)^2*(8+P)*T*(1+P)
-/-- Writing this digit forever gives exactly Q. -/
-abbrev ink : Int := 27*C
-/-- Gain after leaving a guessing phase. -/
-abbrev G : Int := 2*(8+P)^2*T^2*(1+P)
-/-- Gain of the final three-fifths pulse. -/
-abbrev H : Int := -54*(1-P)^2*T^2*(1+P)
-/-- Gain of the unsplit input, equal to 3CL/T. -/
-abbrev kick : Int := 162*(1-P)^3*(8+P)*(1+P)
+/-- The guessing background is used twice with different permitted changes. -/
+inductive Chart | guess | confirm | split | fork | pair | table deriving DecidableEq, Repr
 
-theorem ink_def : ink = Q*(1-P) := by decide
+/-- A digit position, starting at zero. -/
+abbrev Phase := Fin 13
 
-/-- The two instructions available at an aligned end. -/
+/-- Index after n deletions. -/
+def ahead (i : Phase) (n : Nat) : Phase := ⟨(i.val+n)%13, Nat.mod_lt _ (by decide)⟩
+
+theorem ahead_zero (i : Phase) : ahead i 0=i := by
+  ext; simp [ahead]
+
+theorem ahead_add (i : Phase) (k n : Nat) : ahead (ahead i k) n=ahead i (k+n) := by
+  ext; simp only [ahead]; omega
+
+namespace Chart
+
+/-- Default digits. The table row describes a forbidden address. -/
+def bit (q : Chart) (i : Phase) : Bool :=
+  match q with
+  | .guess | .confirm => [false,false,true,false,false,true,false,false,true,true,true,true,true][i.val]?.getD false
+  | .split => [true,true,false,false,false,false,false,false,false,true,true,true,true][i.val]?.getD false
+  | .fork => [true,false,false,false,true,false,false,false,true,false,true,true,false][i.val]?.getD false
+  | .pair => decide (i.val=3)
+  | .table => [false,true,false,false,true,false,false,false,true,false,true,false,false][i.val]?.getD false
+
+/-- Little-endian expansion of a bit word. -/
+def pack : List Bool → Int
+  | [] => 0
+  | b::l => (if b then 1 else 0)+P*pack l
+
+/-- Numerator of the periodic background. -/
+def raw (q : Chart) (i : Phase) := pack ((List.range 13).map fun k => q.bit (ahead i k))
+
+end Chart
+
+/-- Common denominator of the periodic words. -/
+abbrev L := 1-P^13
+/-- The first pulse, measured relative to the split background. -/
+abbrev M := Chart.guess.raw 0 - L - Chart.split.raw 1
+/-- The numerator of that pulse minus one unit. -/
+abbrev T := M-L
+/-- Scale clearing the denominators of every chart and gain. -/
+abbrev ink := L^2*M*T
+/-- The gain after splitting. -/
+abbrev G := M^2*T^2
+/-- The gain after reflection. -/
+abbrev H := -L^2*T^2
+/-- The gain before the first guess. -/
+abbrev kick := L^3*M
+
+/-- Starting value of the background in units of the chosen scale. -/
+def Chart.atBit (q : Chart) (i : Phase) := L*M*T*q.raw i
+
+/-- Physical digit of the binary word. -/
+def dye (b : Bool) := if b then ink else (0 : Int)
+
+/-- The two commands at a synchronized address. -/
 inductive Command | rise | pick deriving DecidableEq, Repr
 
-/-- The alphabet, including the two shared rotations. -/
+/-- The alphabet of fixed matrices. -/
 inductive Key
-  | zero | one
-  | issue (op : Command) | split | arm
-  | half | third | test | twins | pair | mirror | triple
+  | zero | one | issue (op : Command) | split | mirror | arm
+  | six | test | twins | pair | triple
   deriving DecidableEq, Repr
 
 namespace Key
+open Chart
 
-/-- The entire fixed deck. -/
+/-- All nonsingular controls. -/
 def all : List Key :=
-  [.zero, .one, .issue .rise, .issue .pick, .split, .arm, .half, .third, .test, .twins, .pair, .mirror, .triple]
+  [.zero,.one,.issue .rise,.issue .pick,.split,.mirror,.arm,.six,.test,.twins,.pair,.triple]
 
-/-- First digit. -/
-def guard : Key → Int
-  | .zero => 0
-  | .one | .twins | .issue _ | .split => ink
-  | .arm => 3*ink
-  | .half => Q-18*C
-  | .third => Q+738*C
-  | .test => 3*G
-  | .pair => gap-729*C
-  | .mirror => Q-3*C
-  | .triple => -9*H
+/-- Six bits before the common end marker. -/
+def stop := [true,false,true,false,true,false]
 
-/-- Further compulsory deletions before the change of coordinates. -/
-def extra : Key → List Int
-  | .twins => [0,0,0,0]
-  | .issue _ => [0,-ink]
-  | .split => List.replicate 6 ink
+/-- Ordinary deletions required immediately before the pulse. -/
+def pre : Key → List Bool
+  | .issue _ => stop
+  | .split | .mirror => [false,true,true,true,true,true]
+  | .arm => [true,false,true,true,false,true,false]
+  | .six => [false]
+  | .test => [false,true,true,true,true]
+  | .twins => [true,true,false,true]
+  | .pair => [false,false,false]
   | _ => []
 
-/-- Complete digit guard. -/
-def code (a : Key) := a.guard :: a.extra
+/-- Exact integer removed by the last deletion. -/
+def tag : Key → Int
+  | .zero => 0
+  | .one => ink
+  | .issue _ => -ink
+  | .split => guess.atBit 0
+  | .mirror => guess.atBit 0 - ink
+  | .arm => Chart.fork.atBit 2 - ink
+  | .six => guess.atBit 1 - 2*ink
+  | .test => Chart.split.atBit 0 - G
+  | .twins => Chart.fork.atBit 1 + ink
+  | .pair => Chart.pair.atBit 3 + ink
+  | .triple => Chart.fork.atBit 2 + H
 
-/-- The synchronization signature, common to both commands. -/
-abbrev stop : List Int := [ink,0,-ink]
-
-/-- Subtract a fixed cost and read the address table. -/
+/-- Charge an exit and read the table. -/
 def pay (b : Board) (r : Ratio) := (Pipe.drain (b.fee r)).chain b.load
 
-/-- The command acts on the stream after the mask has been removed. -/
+/-- The table leaves a geometric series. Change its denominator before scanning. -/
 def command (b : Board) : Command → Pipe
-  | .rise => Pipe.port 1 0 (-9*H) (1-27*P^(b.rise+b.fee .three)) (by decide) (by decide)
-  | .pick => Pipe.port T Q (kick*T) (T-27*L) (by decide) (by decide)
+  | .rise => Pipe.port 1 (Chart.fork.atBit 3) H (1+P^(b.rise+b.fee .three)) (by decide) (by decide)
+  | .pick => Pipe.port T (guess.atBit 3) (kick*T) (T+L*P^5) (by decide) (by decide)
 
-/-- Changes of coordinates following the guards. -/
+/-- Each change of coordinates includes its denominator update. -/
 def action (b : Board) : Key → Pipe
   | .zero | .one => Pipe.drain 0
   | .issue op => b.strip.chain (command b op)
-  | .split => (Pipe.shift (-Q)).chain (Pipe.port (3*C) 0 G (-1) (by decide) (by decide))
-  | .arm => Pipe.port (3*ink) Q (-C) 1 (by decide) (by decide)
-  | .half => (Pipe.port (729*C) 0 1 (-27) (by decide) (by decide)).chain (pay b .half)
-  | .third => (Pipe.port (-19683*C) 0 1 (-27) (by decide) (by decide)).chain (pay b .third)
-  | .test => Pipe.port (-3*G) 0 (3*C) (-2) (by decide) (by decide)
-  | .twins => Pipe.port ink stripe (9*C) (P^4) (by decide) (by decide)
-  | .pair => (Pipe.port (-6561*C) 0 1 9 (by decide) (by decide)).chain (pay b .two)
-  | .mirror => Pipe.port (-3*C) 0 H (-1) (by decide) (by decide)
-  | .triple => (Pipe.port (-243*H) 0 1 27 (by decide) (by decide)).chain (pay b .three)
+  | .split => Pipe.port ink (Chart.split.atBit 0) G (-1) (by decide) (by decide)
+  | .mirror => Pipe.port ink (Chart.fork.atBit 1) H 1 (by decide) (by decide)
+  | .arm => Pipe.port (-ink) (guess.atBit 0) ink 1 (by decide) (by decide)
+  | .six => (Pipe.port (-ink) 0 1 1 (by decide) (by decide)).chain (pay b .six)
+  | .test => Pipe.port G (Chart.fork.atBit 0) ink (-2) (by decide) (by decide)
+  | .twins => Pipe.port ink (Chart.pair.atBit 0) (-ink) 1 (by decide) (by decide)
+  | .pair => (Pipe.port ink 0 1 1 (by decide) (by decide)).chain (pay b .two)
+  | .triple => (Pipe.port (-H) 0 1 (-1) (by decide) (by decide)).chain (pay b .three)
 
-/-- Remaining factors after the first digit. -/
-def rest (b : Board) (a : Key) := Pipe.read a.extra (a.action b)
+/-- Action from the pulse itself. -/
+def fire (a : Key) (b : Board) := (Pipe.cut a.tag).chain (action b a)
+
+/-- One integer matrix, including the preceding word. -/
+def tile (b : Board) (a : Key) := Pipe.read (a.pre.map dye) (a.fire b)
 
 end Key
 
-/-- Nonsingular controls for a particular table. -/
-def Board.deck (b : Board) : Deck Key := ⟨Key.all, Key.guard, Key.rest b⟩
+/-- Physical alphabet for this program. -/
+def Board.matrices (b : Board) := Key.all.map fun a => (Key.tile b a).mat
 
-/-- The destination is an aligned table end. -/
-structure Test where
-  /-- Installed program. -/
-  board : Board
-  /-- Destination of the query. -/
-  target : Vec2
-  visible : Window target Key.stop
+theorem Board.nonsingular (b : Board) : ∀ m ∈ b.matrices, m.Nonsingular := by
+  intro m h
+  obtain ⟨a,_,rfl⟩ := List.mem_map.mp h
+  exact (Key.tile b a).invertible
 
-namespace Test
-
-/-- The unrestricted word parser. -/
-abbrev reader (t : Test) : Reader Key := ⟨t.board.deck, t.target, ink, t.visible.head⟩
-
-/-- Continuations accepted from a given line. -/
-abbrev run (t : Test) := t.reader.atLine
-
-/-- Enter the table after the arithmetic has produced a pure power. -/
-def pending (t : Test) (n : Nat) := t.run (t.board.load.act (ray 1 (P^n) 1))
-
-/-- Pay a fixed charge and test the resulting address. -/
-def pay (t : Test) (k n : Nat) :=
-  Flow.check (k < n) (t.pending (n-k))
-
-/-- End of a proportional computation. -/
-def paid (t : Test) (r : Ratio) (n : Nat) := t.pay (t.board.fee r) n
-
-end Test
 end Planar.Sieve

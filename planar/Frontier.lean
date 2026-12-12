@@ -2,11 +2,15 @@ import Planar.DrumEnd
 import Verification.Audit
 
 verify_environment Planar
+#print axioms Planar.Sieve.Test.unrestricted
+#print axioms Planar.Sieve.Test.evaluate
 #print axioms Planar.Sieve.Test.firstGuess
 #print axioms Planar.Sieve.Ribbon.lookup
 #print axioms Planar.Sieve.Stencil.exact_run
+#print axioms Planar.Drum.diagram
 #print axioms Planar.Drum.Past.next
 #print axioms Planar.Drum.Past.axis
+#print axioms Planar.Drum.follow
 #print axioms Planar.Drum.compile
 #print axioms Planar.Drum.scale_exists
 #print axioms Planar.Drum.Shows.read
@@ -21,4 +25,4 @@ verify_environment Planar
 #print axioms Planar.Drum.reachable
 #print axioms Planar.Drum.positive_reachable
 #print axioms Planar.Drum.mortal_iff
-#print axioms Planar.Drum.planar_14
+#print axioms Planar.Drum.planar_13

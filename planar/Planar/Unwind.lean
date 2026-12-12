@@ -1,160 +1,157 @@
-import Planar.March
+import Planar.Arcs
 
 /-!
-# The arithmetic prefix and the two-letter beats
+# Recovering a run from arbitrary letters
 
-The only phase arrows not accounted for by the clock are the two
-factor-six products. Neither can write the first bit.
+The finite phase graph forces every beat. At the last beat the order
+VHU would write 15 at entry, an excluded suffix. Thus a return is by
+UV and has already passed the instruction check.
 -/
 
 namespace Planar.Drum
 open Mortality Sieve
 
-variable {n s i c y b e f g j u v w z x : Nat} {r : Ratio}
+variable {n s i c y b e f g j u v w x z : Nat} {r : Ratio}
 
-private theorem extend (hs : s≤278) (gain : Gain c) (run : Sim n s x)
-    (code : u ≡ c*card s [MOD 5^14]) (ink : g*u ≡ v [MOD width])
-    (small : g≤3) (site : Site 0 v z) : Past n 0 v (g*(c*x)) := by
-  have eq : v ≡ g*c*card s [MOD 5^14] := by
-    rw [Nat.mul_assoc]
-    exact (ink.symm.of_dvd (by decide)).trans (code.mul_left g)
-  have child := site.entry rfl
-  have low : v%125=g*c*card s%125 := eq.of_dvd (by decide)
-  rw [Nat.mul_mod,card_low,show g*c%125=g*c from Nat.mod_eq_of_lt
-    ((Nat.mul_le_mul small (by unfold Gain at gain; omega : c≤9)).trans_lt (by decide))] at low
-  have accepted : Gain (g*c) := by
-    have short : g*c≤3*9 := Nat.mul_le_mul small (by unfold Gain at gain; omega)
-    rwa [show g*c=v%125 by omega]
-  rw [← Nat.mul_assoc]
-  exact .head hs accepted run eq
+private theorem beginWord (bound : s≤1023) (gain : Gain c) (run : Sim n s y)
+    (cardinal : 6*u ≡ c*card s [MOD 5^22]) (bit : b≤1)
+    (ink : 5*u+(2+b)*b ≡ (2+b)*v [MOD width]) (bill : 5*(c*y)=(2+b)*z) :
+    Past n (beat 0) v z := by
+  refine .whole (by decide) ⟨s,c,b,y,v,0,bound,gain,bit,run,header_cut cardinal ink,
+    ?_,by decide,?_⟩
+  · simpa using bill.symm
+  · simp only [pow_zero,one_mul,add_zero]; exact .rfl
 
-private theorem splitOff (hs : s≤278) (gain : Gain c) (run : Sim n s x)
-    (code : u ≡ c*card s [MOD 5^14]) (bit : b≤1)
-    (ink : 5*u+(2+b)*b ≡ (2+b)*v [MOD width]) (effect : 5*(c*x)=(2+b)*y) :
-    Past n (beat 1) v y := by
-  have lead : 5*u ≡ 5*(c*card s) [MOD 5^15] := code.mul_left' 5
-  have head : Header s c b v :=
-    (ink.symm.of_dvd (by decide : 5^15 ∣ width)).trans (lead.add_right _)
-  exact .whole (by decide) (by decide)
-    ⟨s,c,b,x,v,0,hs,gain,bit,run,head,effect.symm,by decide,by simp [Nat.ModEq]⟩
-
-private theorem nextHead (hs : s≤278) (gain : Gain c) (run : Sim n s x)
-    (code : u ≡ c*card s [MOD 5^14])
-    (stroke : Stroke r 0 u (c*x) f v y) (site : Site f v z) : Past n f v y := by
+private theorem extend (bound : s≤1023) (gain : Gain c) (run : Sim n s y)
+    (cardinal : 6*u ≡ c*card s [MOD 5^22])
+    (stroke : Stroke r 0 u (c*y) f v z) (site : Site f v j) : Past n f v z := by
   obtain ⟨rfl,ink,effect⟩ := stroke
   cases r with
-  | half =>
-    change 2*(c*x)=1*y at effect
-    simp only [Ratio.num,Ratio.den,writeBy,add_zero,one_mul] at effect ink
-    rw [← effect]
-    exact extend hs gain run code (g := 2) ink (by decide) site
-  | third =>
-    change 3*(c*x)=1*y at effect
-    simp only [Ratio.num,Ratio.den,writeBy,add_zero,one_mul] at effect ink
-    rw [← effect]
-    exact extend hs gain run code (g := 3) ink (by decide) site
-  | two => exact splitOff hs gain run code (b := 0) (by decide) ink effect
-  | three => exact splitOff hs gain run code (b := 1) le_rfl ink effect
+  | six =>
+    simp only [Ratio.den,writeBy,add_zero,Ratio.num,one_mul] at ink effect
+    have next := next_entry cardinal ink
+    have valid := head_allowed gain next (site.entry rfl)
+    rw [← effect,← mul_assoc]
+    exact .head bound valid run next
+  | two => exact beginWord bound gain run cardinal (b := 0) (by decide) ink effect
+  | three => exact beginWord bound gain run cardinal (b := 1) (by decide) ink effect
 
-private theorem nextWhole (lo : 1 ≤ i) (hi : i≤18)
-    (prior : Sent n i u x) (valid : Live (beat i) u x)
-    (stroke : Stroke r (beat i) u x f v y) (site : Site f v z) : Past n f v y := by
-  obtain ⟨rfl,ink,eq⟩ := stroke
-  have room := beat_lt hi
-  rcases tick lo hi site.phase with rfl | rfl
-  · simp only [Ratio.den,Ratio.num,writeBy,Nat.add_zero,one_mul] at eq ink
-    rw [go,Nat.mod_eq_of_lt (by omega : 2*beat i<modulus),← eq]
-    exact .half lo hi (b := 0) (by decide) prior valid ink.symm
-  · simp only [Ratio.den,Ratio.num,writeBy,Nat.add_zero,one_mul] at eq ink
-    rw [go,Nat.mod_eq_of_lt room,← eq]
-    exact .half lo hi (b := 1) le_rfl prior valid ink.symm
+private theorem after_first_u (hi : i≤17) (prior : Sent n i u y) (valid : Live (beat i) u y)
+    (code : 5*u ≡ 2*w [MOD width]) (bill : 5*y=2*x)
+    (stroke : Stroke r (afterU i) w x f v z) (site : Site f v j) : Past n f v z := by
+  obtain ⟨_,badH,badU,_⟩ := diagram hi
+  obtain ⟨rfl,ink,effect⟩ := stroke
+  cases r with
+  | six => exact (badH site.phase).elim
+  | two => exact (badU site.phase).elim
+  | three =>
+    have out := uv_ink code ink
+    have cost : 25*y=6*z := by
+      change 5*x=3*z at effect
+      omega
+    change Past n (afterUV i) v z
+    rcases lt_or_eq_of_le hi with more|done
+    · exact .left more prior out cost
+    · subst i
+      obtain ⟨a,k,bound,size,run,written⟩ := prior.result valid
+      rw [last,show z=25*k by omega]
+      exact Past.start bound run (((Nat.ModEq.symm out).of_dvd (by decide : 5^22 ∣ width)).trans written)
 
-/-- Completing either half of a neutral pair advances one beat. -/
-theorem closeBeat (i : Nat) {a : Ratio} (kind : a=.two ∨ a=.three) :
-    go a (a.num*beat i)=beat (i+1)%modulus := by
-  refine (go_eq (Nat.mod_lt _ (by decide))).mpr ?_
-  rw [advance]
-  have rotate : 5*beat i+1 ≡ (5*beat i+1)%modulus [MOD modulus] :=
-    (Nat.mod_mod _ _).symm
-  refine Nat.ModEq.trans ?_ (rotate.mul_left _)
-  rcases kind with rfl|rfl <;> simp only [Ratio.num,Ratio.den,advanceBy] <;> ring_nf <;> rfl
+private theorem after_first_v (hi : i≤17) (prior : Sent n i u y)
+    (code : 5*u+3 ≡ 3*w [MOD width]) (bill : 5*y=3*x)
+    (stroke : Stroke r (afterV i) w x f v z) (site : Site f v j) : Past n f v z := by
+  obtain ⟨_,_,_,badU,badV,_⟩ := diagram hi
+  obtain ⟨rfl,ink,effect⟩ := stroke
+  cases r with
+  | two => exact (badU site.phase).elim
+  | three => exact (badV site.phase).elim
+  | six =>
+    simp only [Ratio.den,Ratio.num,writeBy,add_zero,one_mul] at ink effect
+    rw [show z=10*y by omega]
+    exact .right hi prior (vh_ink code ink)
 
-private theorem completed (lo : 1 ≤ i) (hi : i≤18) (prior : Sent n i u x)
-    (valid : Live (beat i) u x) (bit : b≤1) (ink : v ≡ 5*u+b [MOD width])
-    (site : Site (beat (i+1)%modulus) v z) : Past n (beat (i+1)%modulus) v (5*x) := by
-  by_cases last : i=18
-  · subst i
-    change Site 0 v z at site
-    exact prior.commit valid bit ink site
-  · have room := beat_lt (i := i+1) (by omega)
-    rw [Nat.mod_eq_of_lt (by omega : beat (i+1)<modulus)]
-    exact .whole (by omega) (by omega) (prior.append lo bit ink)
+private theorem end_zero (hi : i<17) (prior : Sent n i u y)
+    (code : 25*u+6 ≡ 6*w [MOD width]) (bill : 25*y=6*x)
+    (stroke : Stroke r (afterUV i) w x f v z) (site : Site f v j) : Past n f v z := by
+  obtain ⟨_,_,_,_,_,_,_,_,finish,_⟩ := diagram hi.le
+  obtain ⟨badU,badV,done⟩ := finish hi
+  obtain ⟨rfl,ink,effect⟩ := stroke
+  cases r with
+  | two => exact (badU site.phase).elim
+  | three => exact (badV site.phase).elim
+  | six =>
+    simp only [Ratio.den,Ratio.num,writeBy,add_zero,one_mul] at ink effect
+    rw [done,show z=25*y by omega]
+    exact .whole (by omega) (prior.append (j := 0) (by decide) (code.trans ink))
 
-private theorem nextHalf (lo : 1 ≤ i) (hi : i≤18) (bit : b≤1)
-    (prior : Sent n i u x) (valid : Live (beat i) u x) (mid : w ≡ (2+b)*u [MOD width])
-    (stroke : Stroke r ((2+b)*beat i) w ((2+b)*x) f v y)
-    (site : Site f v z) : Past n f v y := by
-  obtain ⟨rfl,ink,eq⟩ := stroke
-  rcases tock lo hi bit site.phase with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,bad⟩
-  · rw [show go .two ((2+0)*beat i)=_ from closeBeat i (a := .two) (.inl rfl)] at site ⊢
-    change 5*(2*x)=2*y at eq
-    rw [show y=5*x by omega]
-    refine completed lo hi prior valid (b := 0) (by decide) ?_ site
-    change 5*w+0 ≡ 2*v [MOD width] at ink
-    refine Nat.ModEq.cancel_left_of_coprime (c := 2) (by decide) (ink.symm.trans ?_)
-    rw [add_zero,add_zero,Nat.mul_left_comm]
-    exact mid.mul_left _
-  · rw [show go .three ((2+1)*beat i)=_ from closeBeat i (a := .three) (.inr rfl)] at site ⊢
-    change 5*(3*x)=3*y at eq
-    rw [show y=5*x by omega]
-    refine completed lo hi prior valid (b := 1) le_rfl ?_ site
-    change 5*w+3 ≡ 3*v [MOD width] at ink
-    refine Nat.ModEq.cancel_left_of_coprime (c := 3) (by decide) (ink.symm.trans ?_)
-    rw [mul_add,mul_one,Nat.mul_left_comm 3]
-    exact (mid.mul_left _).add_right _
-  · obtain ⟨_,before,_⟩ := valid
-    refine False.elim (escape (before.first rfl) (site.second ?_) ?_)
-    · rcases bad with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rfl
-    · rcases bad with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
-      · simp only [Ratio.den,Ratio.num,writeBy,add_zero,one_mul] at ink
-        rw [show 6*u=2*((2+1)*u) by ring]
-        exact (mid.symm.mul_left _).trans ink
-      · simp only [Ratio.den,Ratio.num,writeBy,add_zero,one_mul] at ink
-        rw [show 6*u=3*((2+0)*u) by ring]
-        exact (mid.symm.mul_left _).trans ink
+private theorem end_one (hi : i≤17) (prior : Sent n i u y)
+    (code : 10*u+6 ≡ w [MOD width])
+    (stroke : Stroke r (afterVH i) w (10*y) f v z) (site : Site f v j) : Past n f v z := by
+  obtain ⟨_,_,_,_,_,badH,badV,finish,_⟩ := diagram hi
+  obtain ⟨rfl,ink,effect⟩ := stroke
+  cases r with
+  | six => exact (badH site.phase).elim
+  | three => exact (badV site.phase).elim
+  | two =>
+    have out := finish_one code ink
+    change 5*(10*y)=2*z at effect
+    by_cases done : i=17
+    · rw [if_pos done] at finish
+      exact False.elim (full_last out (site.entry finish))
+    · rw [if_neg done] at finish
+      rw [finish,show z=25*y by omega]
+      exact .whole (by omega) (prior.append (j := 1) (by decide) out)
 
 theorem Past.next (prior : Past n e u x) (valid : Live e u x) (stroke : Stroke r e u x f v y)
-    (site : Site f v z) : Past n f v y := by
+    (site : Site f v j) : Past n f v y := by
   cases prior with
-  | head bound gain run code => exact nextHead bound gain run code stroke site
-  | whole lo hi sent => exact nextWhole lo hi sent valid stroke site
-  | half lo hi bit sent start mid => exact nextHalf lo hi bit sent start mid stroke site
+  | head bound gain run card => exact extend bound gain run card stroke site
+  | whole hi prior =>
+    obtain ⟨rfl,ink,effect⟩ := stroke
+    cases r with
+    | six => exact ((diagram hi).1 site.phase).elim
+    | two => exact .firstU hi prior valid ink effect
+    | three => exact .firstV hi prior ink effect
+  | firstU hi prior ok ink bill => exact after_first_u hi prior ok ink bill stroke site
+  | firstV hi prior ink bill => exact after_first_v hi prior ink bill stroke site
+  | left hi prior ink bill => exact end_zero hi prior ink bill stroke site
+  | right hi prior ink => exact end_one hi prior ink stroke site
 
-/-- A stroke can reach the distinguished residue only at a complete
-data value, even if the physical address bypasses the slot test. -/
+/-- At the first multiple of the descent period there might be no slot
+prime. The last data division is nevertheless integral. -/
 theorem Past.axis (prior : Past n e u x) (valid : Live e u x)
     (turn : go r e=0) (ink : r.den*u+writeBy r ≡ r.num*stop [MOD width]) :
     SourceMachine.U2Halts n := by
   have value : ∃ y, r.den*x=r.num*y := by
-    have inside : go r e ∈ phases := by rw [turn]; exact (beat_mem (i := 0) (by decide)).1
-    have whole (a : Ratio) (h : a=.half ∨ a=.third) (w : Nat) : ∃ v, a.den*w=a.num*v := by
-      refine ⟨a.den*w,?_⟩
-      rcases h with rfl|rfl <;> exact (one_mul _).symm
-    cases prior with
-    | head =>
-      cases r with
-      | half => exact whole _ (.inl rfl) _
-      | third => exact whole _ (.inr rfl) _
-      | two => exact False.elim ((by decide : go .two 0≠0) turn)
-      | three => exact False.elim ((by decide : go .three 0≠0) turn)
-    | whole lo hi _ => exact whole _ (tick lo hi inside) _
-    | @half i b u x v lo hi bit _ _ _ =>
-      rcases tock lo hi bit inside with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨_,bad⟩
-      · exact ⟨5*x,Nat.mul_left_comm _ _ _⟩
-      · exact ⟨5*x,Nat.mul_left_comm _ _ _⟩
-      · exact whole _ (bad.imp And.left And.left) _
+    cases r with
+    | six => exact ⟨6*x,(one_mul _).symm⟩
+    | two =>
+      have exclude : ∀ k : Fin 18, go .two (beat k.val)≠0 ∧ go .two (afterU k.val)≠0 ∧
+          go .two (afterV k.val)≠0 ∧ go .two (afterUV k.val)≠0 := by decide
+      cases prior with
+      | head => exact ((by decide : go .two 0≠0) turn).elim
+      | whole hi _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi⟩).1 turn).elim
+      | firstU hi _ _ _ _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi⟩).2.1 turn).elim
+      | firstV hi _ _ _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi⟩).2.2.1 turn).elim
+      | left hi _ _ _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi.le⟩).2.2.2 turn).elim
+      | @right _ _ y _ _ _ _ => exact ⟨25*y,by change 5*(10*y)=2*(25*y); omega⟩
+    | three =>
+      have exclude : ∀ k : Fin 18, go .three (beat k.val)≠0 ∧
+          go .three (afterV k.val)≠0 ∧ go .three (afterUV k.val)≠0 ∧
+          go .three (afterVH k.val)≠0 ∧ (go .three (afterU k.val)=0 → k.val=17) := by decide
+      cases prior with
+      | head => exact ((by decide : go .three 0≠0) turn).elim
+      | whole hi _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi⟩).1 turn).elim
+      | firstV hi _ _ _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi⟩).2.1 turn).elim
+      | left hi _ _ _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi.le⟩).2.2.1 turn).elim
+      | right hi _ _ => exact ((exclude ⟨_,Nat.lt_succ_of_le hi⟩).2.2.2.1 turn).elim
+      | @firstU i _ _ _ _ hi sent ok _ bill =>
+        have eq : i=17 := (exclude ⟨_,Nat.lt_succ_of_le hi⟩).2.2.2.2 turn
+        subst i
+        obtain ⟨_,w,_,size,_⟩ := sent.result ok
+        exact ⟨25*w,by change 5*x=3*(25*w); omega⟩
   obtain ⟨y,eq⟩ := value
-  obtain ⟨_,site,_⟩ := ready 278 y stop_card
+  obtain ⟨_,site,_⟩ := ready 790 y stop_card
   exact (prior.next valid (show Stroke r e u x 0 stop y from ⟨turn,ink,eq⟩) site).finish .rfl
 
 end Planar.Drum

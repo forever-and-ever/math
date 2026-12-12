@@ -12,24 +12,24 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [binary register construction](planar/README.md) gives **M₂(14)**:
-13 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 13 nonsingular controls. The endpoints are distinct, so the
-projective word is nonempty. The open mortality counts in dimension two are 3–13.
+The [binary calendar construction](planar/README.md) gives **M₂(13)**:
+12 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 12 nonsingular controls. The endpoints are distinct, so the
+projective word is nonempty. The open mortality counts in dimension two are 3–12.
 
-Two digit deletions serve as three arithmetic backgrounds: constant zero,
-constant one and alternating bits. A table read in a single phase must accept
-all multiples of a legal length. Prime divisors identify which slots a move
-can reach. Read the numerical graph backwards. Multiplication by five has
-two spellings: 2 then 5/2, or 3 then 5/3. They leave the two counter exponents
-alone and write different bits in a base-five register. This carries all the
-control information, so only one translation is necessary.
+Two digit deletions serve both the divisibility table and four periodic
+backgrounds. An isolated pulse meets the fifth of a train of periodic pulses;
+the preceding four look like ordinary bits. This implements division by six.
+In the reverse graph the three multipliers 6, 5/2 and 5/3 have two useful
+properties. Their 2- and 3-adic valuations span both counter directions by
+nonnegative combinations. Two orders of the three letters multiply by 25
+but write different digits in a register. This leaves just one translation.
 
-That leaves two commands and nine arithmetic letters. A smaller arithmetic
-alphabet must preserve the independent effects of the four ratios or supply
-a different counter encoding. A proposed merger has to rule out unintended
-words as well as computing the desired result. This construction gives no
-decidability lower bound.
+The arithmetic reader uses five internal matrices and three exits. Removing
+an internal letter requires checking all the unintended ways in which the
+remaining ones can read a background. Two fixed multipliers alone cannot
+move both prime exponents freely by nonnegative combinations. Neither
+restriction is a general decidability bound.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

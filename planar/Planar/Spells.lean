@@ -1,16 +1,17 @@
-import Planar.Guard
+import Planar.Assemble
+import Planar.Guess
 
 /-!
 # Reading a block of table digits
 
-An ordinary block admits only rotations. The check includes the first
-digits of the next block so that a guard cannot straddle their boundary.
+On the table calendar no change of coordinates can start or end
+in an ordinary bit. The scan costs one step per bit.
 -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Flow
 
-/-- A window with the remaining point specified as well. -/
+/-- A readable sequence of digits, with its residual point. -/
 inductive Spells : Vec2 → List Int → Vec2 → Prop
   | nil {v w} (eq : SameLine v w) : Spells v [] w
   | cons {v w u : Vec2} {d : Int} {ds : List Int} (seen : Sees v d)
@@ -27,13 +28,9 @@ theorem append (a : Spells v xs w) (b : Spells w ys u) : Spells v (xs++ys) u := 
     | cons s step rest => exact .cons (s.same eq) ((Pipe.congruent _ eq).trans step) rest
   | cons seen step _ ih => exact .cons seen step (ih b)
 
-theorem window (a : Spells v xs w) (b : Window w ys) : Window v (xs++ys) := by
-  induction a with
-  | nil eq => exact b.change eq
-  | cons seen step _ ih => exact .cons seen step (ih b)
-
-theorem initial (a : Spells v xs w) : Window v xs := by
-  simpa using a.window (.nil _)
+theorem head {d : Int} (a : Spells v (d::xs) w) : Sees v d := by
+  cases a with
+  | cons seen => exact seen
 
 theorem read (a : Spells v xs w) (f : Pipe) :
     SameLine ((Pipe.read xs f).act v) (f.act w) := by
@@ -53,73 +50,56 @@ theorem cut (h : Spells v (xs++ys) w) : ∃ u, Spells v xs u ∧ Spells u ys w :
 
 end Spells
 
-/-- The rotation associated to a table digit. -/
-def spin (g : Int) : Key := if g=0 then .zero else .one
+theorem Spells.drop {l : List Bool} {v w : Vec2} (h : Spells v (l.map dye) w) :
+    SameLine (readBits l v) w := by
+  have eq := h.read (Pipe.drain 0)
+  rwa [read_action,Pipe.drain_zero,Pipe.drain_zero] at eq
 
-theorem spin_key (g : Int) : spin g = .zero ∨ spin g = .one := by
-  unfold spin
-  split
-  · exact .inl rfl
-  · exact .inr rfl
+namespace Chart
 
-/-- Only the ordinary single-digit rotations can start anywhere in xs,
-given the ensuing digits ys. -/
-def quiet (ys : List Int) : List Int → Bool
+/-- All bits in this segment are allowed table entries. -/
+def segment (i : Phase) : List Bool → Bool
   | [] => true
-  | g::gs => (spin g).guard == g && !Window.fits (g::gs++ys) Key.stop &&
-      (enabled (g::gs++ys) == [spin g]) && quiet ys gs
+  | b::l => table.allows i b && segment (ahead i 1) l
+
+theorem ordinary_table (i : Phase) (b : Bool) (yes : table.allows i b) :
+    table.Only i (if b then 1 else 0) [Key.bit b] := by
+  have checked : ∀ j : Phase, ∀ d : Bool, table.allows j d →
+      table.Only j (if d then 1 else 0) [Key.bit d] := by decide
+  exact checked i b yes
+
+end Chart
 
 namespace Test
-variable (t : Test) {xs ys : List Int} {v w : Vec2}
+variable {v w : Vec2} {l h : List Bool} {i : Phase} {t : Test} {n : Nat}
 
-theorem onlySpin (xs ys : List Int) (law : quiet ys xs = true)
-    (data : Spells v xs w) (after : Window w ys) : t.run v ⤳ t.run w := by
-  induction xs generalizing v with
+theorem sweep (code : Chart.segment i l) (data : Spells v (l.map dye) w)
+    (start : Chart.table.Seen i h) (hit : Hit t n h v) :
+    ∃ k, k+l.length≤n ∧ Chart.table.Seen (ahead i l.length) (h++l) ∧ Hit t k (h++l) w := by
+  induction l generalizing i n v h with
   | nil =>
+    rw [List.length_nil,ahead_zero,List.append_nil]
+    exact ⟨n,le_rfl,start,hit.transfer data.drop⟩
+  | cons b l ih =>
+    rw [Chart.segment,Bool.and_eq_true] at code
     cases data with
-    | nil eq => exact t.reader.same eq
-  | cons d ds ih =>
-    simp only [quiet, Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq] at law
-    obtain ⟨⟨⟨guard,off⟩,choices⟩,ok⟩ := law
-    have win := data.window after
-    cases data with
-    | @cons _ _ u _ _ see step tail =>
-      refine Routes.thenDo ?_ (ih ok tail)
-      have shift : SameLine ((t.reader.deck.tile (spin d)).act v) u := by
-        rw [t.rotate (spin_key d), guard]
-        exact step
-      refine ⟨fun n hit => ?_,t.send shift⟩
-      rcases t.options win hit with stop | ⟨a,ha,m,lt,rest⟩
-      · exact False.elim (Bool.false_ne_true (off.symm.trans stop.1))
-      · obtain rfl : a=spin d := by
-          have mem : a ∈ enabled (d::ds ++ ys) := ha
-          simpa only [choices,List.mem_singleton] using mem
-        exact Reader.Hit.weaken lt.le (rest.transfer shift)
+    | cons seen step tail =>
+      have digit : Reads v (if b then 1 else 0) := by
+        refine ⟨?_,by split <;> decide,by split <;> decide⟩
+        simpa [dye] using seen
+      obtain ⟨a,mem,m,lt,go⟩ := hit.options start digit (Chart.ordinary_table i b code.1)
+      obtain rfl : a=Key.bit b := List.mem_singleton.mp mem
+      rw [Key.bit_record,Key.bit_act] at go
+      obtain ⟨k,le,finish,run⟩ := ih code.2 tail (start.push code.1) (go.transfer step)
+      rw [List.length_cons,Nat.add_comm l.length 1,← ahead_add]
+      simp only [List.append_assoc,List.cons_append,List.nil_append] at finish run
+      exact ⟨k,by omega,finish,run⟩
 
-/-- A nonempty ordinary prefix consumes at least one physical letter. -/
-theorem shorter {g : Int} {k : Nat} (gs ys : List Int) (law : quiet ys (g::gs) = true)
-    (data : Spells v (g::gs) w) (after : Window w ys) (hit : t.reader.Hit k v) :
-    ∃ m < k, t.reader.Hit m w := by
-  simp only [quiet, Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq] at law
-  obtain ⟨⟨⟨guard,off⟩,choices⟩,ok⟩ := law
-  rcases t.options (data.window after) hit with stop | ⟨a,ha,m,lt,rest⟩
-  · exact False.elim (Bool.false_ne_true (off.symm.trans stop.1))
-  · have mem : a ∈ enabled (g::gs ++ ys) := ha
-    obtain rfl : a=spin g := by simpa only [choices,List.mem_singleton] using mem
-    rw [t.rotate (spin_key g),guard] at rest
-    cases data with
-    | cons _ step tail =>
-      exact ⟨m,lt,(t.onlySpin _ _ ok tail after).1 m (rest.transfer step)⟩
-
-theorem rotations (law : xs.all (fun d => (spin d).guard == d) = true)
-    (data : Spells v xs w) (win : (t.run w).succeeds) : (t.run v).succeeds := by
-  induction data with
-  | nil eq => exact (t.reader.same eq).2 win
-  | @cons v w u d ds _ step _ ih =>
-    simp only [List.all_cons, Bool.and_eq_true, beq_iff_eq] at law
-    refine t.send (a := spin d) ?_ (ih law.2 win)
-    rw [t.rotate (spin_key _), law.1]
-    exact step
+theorem rotations (data : Spells v (l.map dye) w)
+    (win : (t.run [] w).succeeds) : (t.run [] v).succeeds := by
+  obtain ⟨n,hit⟩ := win
+  have run := hit.transfer data.drop.symm
+  exact prefix_bits l v ⟨n,by simpa using extend run l⟩
 
 end Test
 end Planar.Sieve

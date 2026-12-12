@@ -61,20 +61,20 @@ def input (g : Scale) (n : Nat) := g.pack (2^n) startSlot
 
 theorem base (g : Scale) (n : Nat) : g.Dock (g.input n) (first n) := by
   have pos : 0<2^n := Nat.pow_pos (by decide)
-  exact ⟨pos,ready 1 _ .rfl,startSlot,start_bounds.1,start_bounds.2,g.encode pos _,first_slot⟩
+  exact ⟨pos,ready 1 _ initial_label,startSlot,start_bounds.1,start_bounds.2,g.encode pos _,first_slot⟩
 
 theorem opened (g : Scale) (n : Nat) :
     period<g.input n ∧ Legal (g.input n) ∧ g.Trace n (g.input n) := by
   obtain ⟨pos,live,t,hi,top,code,sh⟩ := base g n
   have firstSim : Sim n 1 (2^n) :=
-    ⟨n,0,0,.refl _,by simp [primeClock]⟩
-  have past : Past n 0 (card 1) (2^n) := Past.start (by decide) firstSim .rfl
+    .inl ⟨n,0,0,.refl _,by simp [primeClock]⟩
+  have past : Past n 0 initialWord (2^n) := Past.start (by decide) firstSim initial_label
   obtain ⟨z,site,check⟩ := live
   exact ⟨code.big pos, code.legal top sh ⟨z,site,check⟩,
     t,_,_,_,z,top,code,sh,site,past,.inl check⟩
 
 theorem exact_input (g : Scale) (n : Nat) :
-    Reaches g.stencil.Step (14*period) (14*g.input n) ↔ SourceMachine.U2Halts n := by
+    Reaches g.stencil.Step (13*period) (13*g.input n) ↔ SourceMachine.U2Halts n := by
   obtain ⟨big,ok,start⟩ := opened g n
   refine ⟨fun path => decode start (extract path),fun halt => ?_⟩
   obtain ⟨_,_,endAt,path⟩ := compile halt

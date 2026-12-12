@@ -1,61 +1,97 @@
-import Planar.Forced
+import Planar.Pair
 
 /-!
-# A zero in the middle of a guess
+# The second split
 
-The leading periodic marker in the third branch is physically a zero.
-The next digit rules out 10000 and 10(−1) across this boundary.
+Only an isolated negative pulse, exactly one position into a period,
+can survive the split. There is then only one possible change of
+coordinates.
 -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Flow
 
-/-- A following digit incompatible with either long prefix. -/
-abbrev Clear (z : Int) : Prop :=
-  Window.fits [ink,0,z] Key.stop = false ∧ enabled [ink,0,z] = [.one]
+theorem Fresh.sub {B A : Int} (u : Fresh B) (low : P ∣ A) : Fresh (B-A) := by
+  unfold Fresh
+  rw [sub_right_comm]
+  exact dvd_sub u low
 
-/-- The next digit cannot continue a long prefix. -/
-def Lit (v : Vec2) := ∃ z, Sees v z ∧ Clear z
-
-theorem Lit.start {s A B D : Int} {n : Nat} (hn : 0 < n) (unit : ¬P ∣ B)
-    (d : Int) (nz : Clear (Q+s*d)) (eq : A=P^n*D) (stamp : P ∣ D-d*B) :
-    Lit (wire Q s A B) := by
-  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn.ne'
-  rw [eq]
-  cases k with
-  | zero => exact ⟨_,track_head unit stamp,nz⟩
-  | succ k => exact ⟨_,track_sees _ _ unit _,by decide⟩
+theorem Fresh.add {B A : Int} (u : Fresh B) (low : P ∣ A) : Fresh (B+A) := by
+  unfold Fresh
+  rw [add_sub_right_comm]
+  exact dvd_add u low
 
 namespace Test
-variable (t : Test) {s A B U : Int} {n : Nat}
+variable (t : Test) {D B d : Int} {f k n : Nat}
 
-theorem turn (pos : 0 < n) (unit : ¬P ∣ B) (d r : Int) (side : s*d= -ink)
-    (bad : Blocked (s*d) r) (low : P ∣ U) (eq : A=P^n*(d*B+U))
-    (next : Lit (wire Q s U B)) :
-    t.run (wire Q s A B) ⤳ t.run (wire Q s U B) := by
-  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
-  rw [eq]
-  obtain ⟨z,seen,nz⟩ := next
-  have shift : Q+s*d=P*Q := by rw [side,ink_def]; ring
-  have stamp : P ∣ d*B+U-d*B := by simpa using low
-  let here := track s (d*B+U) B 0
-  have showDigit : Sees here 0 := by
-    obtain ⟨x,y,hy,sub,line⟩ := track_head (s := s) unit stamp
-    refine ⟨x,y,hy,?_,line⟩
-    rw [shift] at sub
-    simpa using dvd_add sub (dvd_mul_of_dvd_left (dvd_mul_right P Q) y)
-  have cut : SameLine ((Pipe.cut 0).act here) (wire Q s U B) := by
-    unfold here
-    rw [track, wire, Pipe.cut_act, wire]
-    refine scaled (s := P) (by decide) ?_ rfl
-    linear_combination P*B*shift
-  have win : Window here [0,z] := .cons showDigit cut (.cons seen (.refl _) (.nil _))
-  have mark : ¬P ∣ Q+s*d-ink := by rw [shift]; decide
-  refine (t.forced unit stamp mark ⟨_,win,nz⟩ bad k).thenDo ?_
-  refine Reader.single (a := .zero) showDigit (by change ¬ P ∣ 0-ink; decide) ?_ ?_
-  · change (Key.all.filter fun a => decide (P ∣ 0-a.guard)) = [.zero]
-    decide
-  · rw [t.rotate (.inl rfl)]; exact cut
+private theorem split_frame (f : Nat) (D B : Int) :
+    t.leave ink D B f ⤳ t.start .split 0 G (P^f*D) (B-P^f*D) := by
+  have step := Pipe.port_act (c := ink) (q := Chart.split.atBit 0) (s := G) (h := -1)
+    (by decide) (by decide) (P^f*D) B
+  rw [neg_one_mul,← sub_eq_add_neg] at step
+  exact (t.same [] step).thenDo (t.start_here _ _ _ _ _)
+
+private theorem split_digit {V : Int} (fresh : Fresh V) (lead : P ∣ D-d) :
+    P ∣ G*D-ink*(6*d)*V := by
+  rw [show G*D-ink*(6*d)*V=(G-6*ink)*D+6*ink*(D-d*V) by ring]
+  exact dvd_add (dvd_mul_of_dvd_left (by decide : P ∣ G-6*ink) D)
+    (dvd_mul_of_dvd_right (fresh.same lead) _)
+
+theorem bad_split (pf : 0<f) (u : Fresh B) (lead : P ∣ D-d)
+    (no : d=1 ∨ d = -2 ∨ (d = -1 ∧ f%13≠1)) :
+    t.leave ink D B f ⤳ dead := by
+  have fresh := u.sub (dvd_mul_of_dvd_left (power_hit pf) D)
+  let i := ahead 0 (f-1)
+  have trouble (j : Phase) (allow : d=1 ∨ d = -2 ∨ d = -1 ∧ j≠0) :
+      Chart.split.Only j (Chart.split.val j+6*d) [] ∧
+      -100 ≤ Chart.split.val j+6*d ∧ Chart.split.val j+6*d≤30000 := by
+    have finite : ∀ j : Phase, ∀ z ∈ ([1,-2,-1] : List Int), z ≠ -1 ∨ j≠0 →
+        Chart.split.Only j (Chart.split.val j+6*z) [] ∧
+        -100 ≤ Chart.split.val j+6*z ∧ Chart.split.val j+6*z≤30000 := by decide
+    exact finite j d (by simp; omega) (by rcases allow with rfl|rfl|⟨_,off⟩; exact .inl (by decide); exact .inl (by decide); exact .inr off)
+  have phase : i=0 → f%13=1 := by
+    intro hit
+    have eq : (0+(f-1))%13=0 := congrArg Fin.val hit
+    omega
+  obtain ⟨off,lo,hi⟩ := trouble i
+    (no.imp_right fun h => h.imp_right fun e => ⟨e.1,mt phase e.2⟩)
+  exact (t.split_frame f D B).thenDo
+    (t.mute (q := .split) (by decide) pf fresh.unit rfl rfl
+      (split_digit fresh lead) lo hi off)
+
+theorem test_split (pf : 0<f) (rf : f%13=1) (fresh : Fresh B) (lead : P ∣ D- -1)
+    {V U : Int} (den : B-P^f*D=V) (num : D+V=U) {out : Flow}
+    (go : t.start .fork 0 ink U (V-2*U) ⤳ out)
+    (room : out.succeeds → 8≤f) : t.leave ink D B f ⤳ out := by
+  have good : Fresh V := den ▸ fresh.sub (dvd_mul_of_dvd_left (power_hit pf) D)
+  have scan := t.quiet (q := .split) (i := 0) (j := 0) (by decide) G pf good.unit
+    (A := P^f*D) rfl (advance_phase (by change (0+_)%13=0; omega))
+  have see := signal_head Chart.split 0 good.unit (split_digit good lead) (by decide) (by decide)
+  have begin := t.split_frame f D B
+  rw [den] at begin
+  refine begin.thenDo (scan.thenDo (fire (a := .test) see (by decide) (by decide)
+    (by intro; rfl) ?_ ((t.start_here _ _ _ _ _).thenDo go) (fun h => by have := room h; omega)))
+  have first := cut_pulse (q := .split) (i := 0) (s := G) (d := -G) (t := G)
+    (D := D) (B := V) (U := U) (by linear_combination G*num)
+  have step := Pipe.port_act (c := G) (q := Chart.fork.atBit 0) (s := ink)
+    (h := -2) (by decide) (by decide) U V
+  rw [show V+ -2*U=V-2*U by ring] at step
+  exact Pipe.follow first step
+
+/-- A forbidden split can be ignored when following the ordinary scan. -/
+theorem uninterrupted {q : Chart} {i j : Phase}
+    (pf : 0<f) (u : Fresh B) (lead : P ∣ D-d) (phase : ahead i (f-1)=j)
+    (no : d=1 ∨ d = -2 ∨ (d = -1 ∧ j≠1)) :
+    t.start q i ink (P^f*D) B ⤳ t.atPulse q j ink D B f := by
+  refine (t.unfold_scan q ink pf u.unit rfl phase).thenDo ⟨?_,Or.inl⟩
+  rintro n (done | ⟨k,early,slot,hit⟩)
+  · exact done
+  have offset : (i.val+k)%13=0 := congrArg Fin.val (Chart.slots slot).2
+  have dj : j.val=(i.val+(f-1))%13 := congrArg Fin.val phase.symm
+  have fail : d=1 ∨ d = -2 ∨ d = -1 ∧ (f-1-k)%13≠1 := by
+    have shift : (f-1-k)%13=1 → j=1 := fun eq => Fin.ext (by change j.val=1; omega)
+    exact no.imp_right fun h => h.imp_right fun e => ⟨e.1,mt shift e.2⟩
+  exact False.elim ((t.bad_split (by omega : 0<f-1-k) u lead fail).1 n hit)
 
 end Test
 end Planar.Sieve

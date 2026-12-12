@@ -57,11 +57,11 @@ radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
 
 ## Planar mortality
 
-[Planar.Drum.planar_14](planar/Planar/DrumEnd.lean) fixes 13 nonsingular
+[Planar.Drum.planar_13](planar/Planar/DrumEnd.lean) fixes 12 nonsingular
 integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
 integer matrix. Only its kernel line varies. `Planar.Drum.positive_reachable`
 proves the same reduction for nonempty projective words. The unrestricted parser,
-nineteen-beat simulation of U2, divisibility tests and primitive-recursive input map are in the
+ninety-phase simulation of U2, divisibility tests and primitive-recursive input map are in the
 [frontier closure](planar/Frontier.lean). The [archive](planar/Archive.lean)
 checks the 112, 121, 502, 5,285 and 5,421 endpoints independently.
 Replay both with `scripts/check.sh planar`.

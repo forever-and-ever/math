@@ -13,7 +13,7 @@ private theorem follow (closed : s.Closed) (ok : s.legal (sizeOfData n))
   induction k using Nat.strong_induction_on generalizing n with
   | h k ih =>
     rcases delivered with done | ⟨y,j,op,lt,hit⟩
-    · rw [s.ribbon.injective (m := m) done]
+    · rw [s.ribbon.marker_injective (m := m) done]
       exact .refl _
     · obtain ⟨i,rfl⟩ := grid (op.pos (data_pos n)) (closed ok op)
       have check := s.ribbon.lookup (t := s.target m) (n := i) rfl rfl
@@ -22,8 +22,8 @@ private theorem follow (closed : s.Closed) (ok : s.legal (sizeOfData n))
       exact (Reaches.single (step := s.Step) ⟨op,valid⟩).trans (ih j lt valid next)
 
 private theorem replay {y : Nat} (path : Reaches s.Step (sizeOfData n) y)
-    (rest : ∃ i, y=sizeOfData i ∧ ((s.target m).run (s.ribbon.gate i)).succeeds) :
-    ((s.target m).run (s.ribbon.gate n)).succeeds := by
+    (rest : ∃ i, y=sizeOfData i ∧ ((s.target m).run [] (s.ribbon.gate i)).succeeds) :
+    ((s.target m).run [] (s.ribbon.gate n)).succeeds := by
   have valid {x : Nat} (p : Reaches s.Step (sizeOfData n) x) : ∃ i, x=sizeOfData i := by
     induction p with
     | refl => exact ⟨n,rfl⟩
@@ -39,19 +39,19 @@ private theorem replay {y : Nat} (path : Reaches s.Step (sizeOfData n) y)
     obtain ⟨i,rfl⟩ := valid path
     obtain ⟨j,rfl,next⟩ := rest
     have safe (z : Nat) (hz : j+1 ∣ z+1) : s.ribbon.cell z≠.blank :=
-      (s.tab_live z).mpr (s.multiples edge.2 (Nat.mul_dvd_mul_left 7 hz))
+      (s.tab_live z).mpr (s.multiples edge.2 (Nat.mul_dvd_mul_left 13 hz))
     have pending := (s.ribbon.lookup (t := s.target m) (n := j) rfl rfl).2 safe next
-    obtain ⟨op,issue⟩ := (s.target m).encode (data_pos i) edge.1 pending
-    exact ih ⟨i,rfl,(s.target m).send (s.ribbon.command rfl op i) issue⟩
+    obtain ⟨op,issue⟩ := (s.target m).encode (data_pos i) (dvd_mul_right 13 _) edge.1 pending
+    exact ih ⟨i,rfl,s.ribbon.send rfl op i issue⟩
 
 theorem exact_run (closed : s.Closed) (ok : s.legal (sizeOfData n)) :
-    ProjectivelyReachable (s.board.deck.matrices.map IntMatrix2.cast)
+    ProjectivelyReachable (s.board.matrices.map IntMatrix2.cast)
       (s.ribbon.gate n) (s.ribbon.gate m) ↔
       Reaches s.Step (sizeOfData n) (sizeOfData m) := by
-  refine ((s.target m).reader.reachable _).trans ?_
+  refine (Test.unrestricted (t := s.target m) (s.ribbon.align m).drop).trans ?_
   constructor
   · rintro ⟨k,hit⟩
-    exact s.follow closed ok (s.ribbon.openGate rfl hit)
-  · exact fun path => s.replay path ⟨m,rfl,Reader.accept (SameLine.refl _)⟩
+    exact s.follow closed ok (s.ribbon.openGate (h := []) rfl rfl hit)
+  · exact fun path => s.replay path ⟨m,rfl,s.ribbon.accept (SameLine.refl _)⟩
 
 end Planar.Sieve.Stencil

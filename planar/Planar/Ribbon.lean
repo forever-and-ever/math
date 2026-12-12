@@ -38,11 +38,11 @@ theorem wrap_append (xs ys : List Int) (x y : Int) :
   congr 1
   ring
 
-/-- Base for a seven-position cell. -/
-def cellBase : Int := P^7
+/-- Base for a thirteen-position cell. -/
+def cellBase : Int := P^13
 
 /-- Exponent of a data stream with n ordinary cells and one marker cell. -/
-def sizeOfData (n : Nat) := 7*(n+1)
+def sizeOfData (n : Nat) := 13*(n+1)
 
 /-- A cyclic table with a specified delimiter. -/
 structure Ribbon where
@@ -61,7 +61,7 @@ variable (r : Ribbon)
 def entry (c : Cell) := digits (c.digits false)
 
 theorem stamp (c : Cell) (marker : Bool) :
-    digits (c.digits marker) = entry c - ink*P^6*(if marker then 1 else 0) := by
+    digits (c.digits marker) = entry c - ink*P^12*(if marker then 1 else 0) := by
   cases c <;> cases marker <;> rfl
 
 /-- Low-order value of k consecutive cells. -/
@@ -120,7 +120,7 @@ theorem unit (n : Nat) : ¬P ∣ r.den n := by
 
 /-- Numerator of the superposition. -/
 def num (i z n : Nat) :=
-  r.word i*(1-P^sizeOfData n) - ink*P^6*cellBase^z*r.base
+  r.word i*(1-P^sizeOfData n) - ink*P^12*cellBase^z*r.base
 
 /-- The table and data at the start of one cell. -/
 def mix (i z n : Nat) := integerVector (r.num i z n) (r.den n)
@@ -134,7 +134,7 @@ private theorem decrement (z n : Nat) :
 theorem cell_eq (i z n : Nat) :
     r.mix i z n = wrap ((r.cell i).digits (z==0))
       (r.num (i+1) (next n z) n) (r.den n) := by
-  have len : ((r.cell i).digits (z==0)).length = 7 := by rfl
+  have len : ((r.cell i).digits (z==0)).length = 13 := by rfl
   rw [mix, wrap, stamp, len]
   congr 1
   change _ = _ + cellBase*_
@@ -147,12 +147,6 @@ theorem read (i z n : Nat) :
       (r.mix (i+1) (next n z) n) := by
   rw [r.cell_eq]
   exact wrapped _ _ (r.unit n)
-
-theorem begins (i z n : Nat) : Window (r.mix i z n) Cell.start := by
-  have data := r.read i z n
-  simp only [Cell.digits, Cell.lead,List.append_assoc] at data
-  obtain ⟨_,front,_⟩ := data.cut
-  exact front.initial
 
 end Ribbon
 end Planar.Sieve

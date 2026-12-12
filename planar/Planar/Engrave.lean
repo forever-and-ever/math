@@ -3,9 +3,8 @@ import Planar.Unwind
 /-!
 # Writing a label
 
-Each bit costs one clock tick. Even before a label is complete, the
-first bit must be one. At the penultimate bit the whole proposed
-transition, including any counter test, becomes visible.
+A factor of six guarantees that both divisions are exact in either
+spelling of a bit. The closing UV removes that factor.
 -/
 
 namespace Planar.Drum
@@ -13,9 +12,9 @@ open Mortality Sieve OneCounter
 
 /-- State of the logical arithmetic graph. -/
 structure Point where
-  /-- Position within the nineteen-beat instruction. -/
+  /-- Position within the eighteen-beat instruction. -/
   phase : Nat
-  /-- Register, read modulo the 33-digit width. -/
+  /-- Register, read modulo the 59-digit width. -/
   word : Nat
   /-- Positive integer storing the two counters and the clock. -/
   count : Nat
@@ -29,55 +28,82 @@ abbrev Travel := Reaches Step
 
 variable {b i m s t u v x y w z c : Nat}
 
-theorem putBit (lo : 1 ≤ i) (hi : i≤18) (bit : b≤1)
-    (endAt : Live (beat (i+1)%modulus) (5*u+b) (5*y)) :
-    Travel ⟨beat i,u,y⟩ ⟨beat (i+1)%modulus,5*u+b,5*y⟩ := by
-  have first : Step ⟨beat i,u,y⟩ ⟨(2+b)*beat i,(2+b)*u,(2+b)*y⟩ := by
-    refine ⟨?_,between lo hi bit _ _⟩
-    have top := beat_lt hi
-    rcases (show b=0 ∨ b=1 by omega) with rfl | rfl
-    · refine ⟨.half,⟨Nat.mod_eq_of_lt (by omega : 2*beat i<modulus),?_,?_⟩⟩
-      · change 2*u+0 ≡ 1*(2*u) [MOD width]; rw [one_mul,add_zero]
-      · exact (one_mul _).symm
-    · refine ⟨.third,⟨Nat.mod_eq_of_lt top,?_,?_⟩⟩
-      · change 3*u+0 ≡ 1*(3*u) [MOD width]; rw [one_mul,add_zero]
-      · exact (one_mul _).symm
-  refine .tail (Reaches.single first) ⟨?_,endAt⟩
-  rcases (show b=0 ∨ b=1 by omega) with rfl | rfl
-  · refine ⟨.two,closeBeat i (.inl rfl),?_,Nat.mul_left_comm _ _ _⟩
-    change 5*(2*u)+0 ≡ 2*(5*u+0) [MOD width]
-    rw [Nat.add_zero,Nat.add_zero,Nat.mul_left_comm]
-  · refine ⟨.three,closeBeat i (.inr rfl),?_,Nat.mul_left_comm _ _ _⟩
-    change 5*(3*u)+3 ≡ 3*(5*u+1) [MOD width]
-    rw [Nat.mul_add,Nat.mul_one,Nat.mul_left_comm]
+theorem second (x : Nat) : ∃ v, x ≡ 2*v [MOD width] := by
+  let a := 86736173798840354720596224069595336914063
+  have eq : 1 ≡ 2*a [MOD width] := by decide
+  exact ⟨a*x,by simpa only [one_mul,mul_assoc] using eq.mul_right x⟩
 
-private theorem post (lo : 2 ≤ i) (hi : i≤18) (two : i=2 → Second u)
-    (atGate : i=18 → Live (beat 18) u y) : Live (beat i) u y := by
-  by_cases last : i=18
-  · subst i; exact atGate rfl
-  obtain ⟨a,b,c,d⟩ := phase_marks (by omega) hi
-  exact ⟨0,⟨(beat_mem hi).1,fun h => (a h).elim,fun h => by have := b h; omega,
-    fun h => two (c h),fun h => (last (d h)).elim,fun _ => rfl⟩,.inl rfl⟩
+theorem third (x : Nat) : ∃ v, x ≡ 3*v [MOD width] := by
+  let a := 57824115865893569813730816046396891276042
+  have eq : 1 ≡ 3*a [MOD width] := by decide
+  exact ⟨a*x,by simpa only [one_mul,mul_assoc] using eq.mul_right x⟩
 
-theorem Script.route (script : Script i m) (cap : i≤17) (bit : u%5≤1)
-    (check : i=17 → Live (beat 18) (5^i*u+m) (5^i*y)) :
-    Travel ⟨beat 1,u,y⟩ ⟨beat (i+1),5^i*u+m,5^i*y⟩ := by
+theorem putZero (hi : i<17)
+    (finish : Live (beat (i+1)) (25*u+6) (6*(25*x))) :
+    Travel ⟨beat i,u,6*x⟩ ⟨beat (i+1),25*u+6,6*(25*x)⟩ := by
+  obtain ⟨first,_,_,mid,_⟩ := interiors hi.le
+  obtain ⟨v,left⟩ := second (5*u)
+  obtain ⟨w,right⟩ := third (5*v+3)
+  have uv := uv_ink left right
+  have start : Step ⟨beat i,u,6*x⟩ ⟨afterU i,v,15*x⟩ :=
+    ⟨⟨.two,rfl,left,by change 5*(6*x)=2*(15*x); omega⟩,first.live _ _⟩
+  have next : Step ⟨afterU i,v,15*x⟩ ⟨afterUV i,w,25*x⟩ :=
+    ⟨⟨.three,rfl,right,by change 5*(15*x)=3*(25*x); omega⟩,(mid hi).live _ _⟩
+  obtain ⟨_,_,_,_,_,_,_,_,done,_⟩ := diagram hi.le
+  refine .tail (.tail (Reaches.single start) next) ⟨⟨.six,(done hi).2.2,?_,(one_mul _).symm⟩,finish⟩
+  change 6*w+0 ≡ 1*(25*u+6) [MOD width]
+  rw [one_mul,add_zero]
+  exact uv.symm
+
+theorem putOne (hi : i<17)
+    (finish : Live (beat (i+1)) (25*u+15) (6*(25*x))) :
+    Travel ⟨beat i,u,6*x⟩ ⟨beat (i+1),25*u+15,6*(25*x)⟩ := by
+  obtain ⟨_,first,mid,_⟩ := interiors hi.le
+  obtain ⟨v,left⟩ := third (5*u+3)
+  have start : Step ⟨beat i,u,6*x⟩ ⟨afterV i,v,10*x⟩ :=
+    ⟨⟨.three,rfl,left,by change 5*(6*x)=3*(10*x); omega⟩,first.live _ _⟩
+  have next : Step ⟨afterV i,v,10*x⟩ ⟨afterVH i,10*u+6,6*(10*x)⟩ := by
+    refine ⟨⟨.six,rfl,?_,(one_mul _).symm⟩,mid.live _ _⟩
+    change 6*v+0 ≡ 1*(10*u+6) [MOD width]
+    rw [one_mul,add_zero,show 10*u+6=2*(5*u+3) by ring,show 6*v=2*(3*v) by ring]
+    exact (left.mul_left _).symm
+  obtain ⟨_,_,_,_,_,_,_,done,_⟩ := diagram hi.le
+  rw [if_neg hi.ne] at done
+  refine .tail (.tail (Reaches.single start) next) ⟨⟨.two,done,?_,?_⟩,finish⟩
+  · change 5*(10*u+6)+0 ≡ 2*(25*u+15) [MOD width]
+    rw [show 5*(10*u+6)+0=2*(25*u+15) by ring]
+  · change 5*(6*(10*x))=2*(6*(25*x)); omega
+
+theorem Script.route (script : Script i m) (cap : i≤17)
+    (check : i=17 → Live (beat i) (25^i*u+m) (6*(25^i*x))) :
+    Travel ⟨beat 0,u,6*x⟩ ⟨beat i,25^i*u+m,6*(25^i*x)⟩ := by
   induction script with
-  | first =>
-    have ok : Live (beat 2) (5*u+1) (5*y) := by
-      refine post le_rfl (by decide) (fun _ => ?_) (by omega)
-      unfold Second
-      omega
-    exact putBit (by decide) (by decide) (b := 1) le_rfl ok
-  | @next i m b prev next ih =>
-    have pos := prev.length.1
-    have room := beat_lt (i := i+1+1) (by omega)
-    have good := ih (by omega) (by omega)
-    have ok : Live (beat (i+1+1)) (5^(i+1)*u+(5*m+b)) (5^(i+1)*y) := by
-      refine post (by omega) (by omega) (by omega) ?_
-      exact fun h => check (by omega)
-    rw [pow_succ',Nat.mul_assoc,Nat.mul_assoc,← Nat.add_assoc,← Nat.mul_add,
-      ← Nat.mod_eq_of_lt (by omega : beat (i+1+1)<modulus)] at ok ⊢
-    exact good.trans (putBit (by omega) (by omega) next ok)
+  | nil =>
+    simp only [pow_zero,one_mul,add_zero]
+    exact .refl _
+  | @next i m b prev bit ih =>
+    have prefixPath := ih (by omega) (by omega)
+    have ok : Live (beat (i+1)) (25^(i+1)*u+(25*m+(6+9*b))) (6*(25^(i+1)*x)) := by
+      rcases lt_or_eq_of_le cap with early|lastBit
+      · exact ((interiors cap).2.2.2.2.1 early).live _ _
+      · exact check lastBit
+    rw [pow_succ',Nat.mul_assoc,Nat.mul_assoc,← Nat.add_assoc,← Nat.mul_add] at ok ⊢
+    rcases (show b=0 ∨ b=1 by omega) with rfl|rfl
+    · exact prefixPath.trans (putZero cap ok)
+    · exact prefixPath.trans (putOne cap ok)
+
+theorem sealLabel (u x a t z : Nat) (eq : u=25^17*a+message t z) :
+    ∃ v, 6*v ≡ 25*u+6 [MOD width] ∧ Travel ⟨beat 17,u,6*x⟩ ⟨0,v,25*x⟩ := by
+  obtain ⟨w,left⟩ := second (5*u)
+  obtain ⟨v,right⟩ := third (5*w+3)
+  have code := (uv_ink left right).symm
+  have mark : 6*v ≡ card t [MOD 5^22] := by
+    rw [eq] at code
+    exact (code.of_dvd (by decide)).trans (written_label _ _ _)
+  have start : Step ⟨beat 17,u,6*x⟩ ⟨afterU 17,w,15*x⟩ :=
+    ⟨⟨.two,rfl,left,by change 5*(6*x)=2*(15*x); omega⟩,
+      (interiors (by decide : 17≤17)).1.live _ _⟩
+  exact ⟨v,code,.tail (Reaches.single start)
+    ⟨⟨.three,last,right,by change 5*(15*x)=3*(25*x); omega⟩,ready t _ mark⟩⟩
 
 end Planar.Drum

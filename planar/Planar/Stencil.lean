@@ -5,21 +5,21 @@ import Planar.Lookup
 namespace Planar.Sieve
 open Mortality Compiler Tape Flow OneCounter
 
-/-- An address program with all valid entries on the seven-position grid. -/
+/-- An address program with all valid entries on the thirteen-position grid. -/
 structure Stencil where
   /-- Period measured in cells. -/
   span : Nat
   positive : 0 < span
   /-- Legal counter exponents. -/
   legal : Nat → Prop
-  full : ∀ n, 7*span ∣ n → legal n
+  full : ∀ n, 13*span ∣ n → legal n
   multiples : ∀ {n m}, legal n → n ∣ m → legal m
-  spaced : ∀ n, legal n → 7 ∣ n
-  cycle : ∀ n, 0 < n → (legal (n+7*span) ↔ legal n)
+  spaced : ∀ n, legal n → 13 ∣ n
+  cycle : ∀ n, 0 < n → (legal (n+13*span) ↔ legal n)
   /-- Charge at the return from a proportional operation. -/
   fee : Ratio → Nat
-  /-- One compulsory zero after a half marker. -/
-  halfCharge : 0 < fee .half
+  /-- Every output exceeds the length of the guards before charging. -/
+  margin : ∀ r, 100 ≤ fee r
   /-- Row length. -/
   rise : Nat
 
@@ -34,12 +34,12 @@ noncomputable def tab (i : Nat) : Cell :=
 
 theorem tab_live (i : Nat) : s.tab i≠.blank ↔ s.legal (sizeOfData i) := by
   by_cases edge : s.span ∣ i+1
-  · have good := s.full _ (Nat.mul_dvd_mul_left 7 edge)
+  · have good := s.full _ (Nat.mul_dvd_mul_left 13 edge)
     simp [tab,edge,good,sizeOfData]
   · simp [tab,edge]
 
 private theorem periodic (i : Nat) : s.tab (i+s.span)=s.tab i := by
-  have eq : sizeOfData (i+s.span) = sizeOfData i + 7*s.span := by unfold sizeOfData; omega
+  have eq : sizeOfData (i+s.span) = sizeOfData i + 13*s.span := by unfold sizeOfData; omega
   unfold tab
   rw [eq,s.cycle _ (by unfold sizeOfData; omega), show i+s.span+1=i+1+s.span by omega]
   simp only [Nat.dvd_add_self_right]
@@ -58,20 +58,20 @@ noncomputable def ribbon : Ribbon where
 
 /-- Complete deck data. -/
 noncomputable def board : Board :=
-  ⟨s.ribbon.load,s.ribbon.strip,s.fee,s.halfCharge,s.rise⟩
+  ⟨s.ribbon.load,s.ribbon.strip,s.fee,s.margin,s.rise⟩
 
 /-- A numerical step which lands in the table. -/
 def Step (n m : Nat) := Move s.board n m ∧ s.legal m
 
 /-- The grid must contain even rejected candidates. -/
-def Closed : Prop := ∀ {n m}, s.legal n → Move s.board n m → 7 ∣ m
+def Closed : Prop := ∀ {n m}, s.legal n → Move s.board n m → 13 ∣ m
 
 /-- A query at one aligned marker cell. -/
-noncomputable def target (m : Nat) : Test := ⟨s.board,s.ribbon.gate m,(s.ribbon.sealed m).initial⟩
+noncomputable def target (m : Nat) : Test := ⟨s.board,s.ribbon.marker m,(s.ribbon.opened m).head⟩
 
 end Stencil
 
-theorem grid {n : Nat} (pn : 0 < n) (hn : 7 ∣ n) : ∃ i, n=sizeOfData i := by
+theorem grid {n : Nat} (pn : 0 < n) (hn : 13 ∣ n) : ∃ i, n=sizeOfData i := by
   obtain ⟨k,rfl⟩ := hn
   exact ⟨k-1, by unfold sizeOfData; omega⟩
 
@@ -89,10 +89,14 @@ theorem idle_injective {n m : Nat} (hn : 0 < n) (hm : 0 < m)
     linear_combination dot
   exact (pow_right_strictMono₀ hp).injective same
 
-theorem Ribbon.injective (r : Ribbon) {n m : Nat}
-    (same : SameLine (r.gate n) (r.gate m)) : sizeOfData n = sizeOfData m := by
-  have send (i : Nat) := ((r.sealed i).read r.strip).trans (r.strip_act i)
+theorem Ribbon.marker_injective (r : Ribbon) {n m : Nat}
+    (same : SameLine (r.marker n) (r.marker m)) : sizeOfData n = sizeOfData m := by
+  have send (i : Nat) := ((r.opened i).read r.strip).trans (r.strip_act i)
   exact idle_injective (data_pos n) (data_pos m)
     (((send n).symm.trans ((Pipe.read _ _).congruent same)).trans (send m))
+
+theorem Ribbon.injective (r : Ribbon) {n m : Nat}
+    (same : SameLine (r.gate n) (r.gate m)) : sizeOfData n = sizeOfData m :=
+  r.marker_injective ((r.align n).drop.symm.trans ((read_same Key.stop same).trans (r.align m).drop))
 
 end Planar.Sieve

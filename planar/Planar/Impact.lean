@@ -57,7 +57,8 @@ theorem Code.counter (src : g.Code p y t) (step : g.Fire r p m)
     (Nat.dvd_add_left (dvd_mul_right r.num j)).mp ⟨_,eq⟩
   have co : Nat.Coprime r.num g.stride := by
     have small : Nat.Coprime 6 g.stride := by
-      rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_rec 6, g.low]
+      rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_rec 6,
+        show g.stride%6=1 by have := g.low; omega]
       decide
     exact small.of_dvd_left (by cases r <;> decide)
   obtain ⟨x,update⟩ := co.dvd_of_dvd_mul_left div

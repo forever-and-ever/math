@@ -1,95 +1,84 @@
-import Planar.Turn
+import Planar.Decoy
 
-/-! Two leading monomials which have to meet. -/
+/-!
+# A choice at the second position
+
+An ordinary one leaves the denominator unchanged. Reading that one
+together with its preceding four bits adds the numerator to the
+denominator. These are precisely the two fifths calculations.
+-/
 
 namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
-variable (t : Test) {f j : Nat} {s A B : Int}
+variable (t : Test) {f j : Nat}
 
-/-- Distinct orders are impossible in the guessing chart if neither
-individual coefficient can be read or used to launch a fresh guess. -/
-theorem meet (pf : 0 < f) (pj : 0 < j) (unit : ¬P ∣ B)
-    (u v r w : Int)
-    (pu : Plain (Q+s*u)) (pv : Plain (Q+s*v))
-    (bu : Blocked (s*u) r) (bv : Blocked (s*v) w)
-    (left : Only (Q+s*u) []) (right : Only (Q+s*v) [])
-    (L R : Int) (eq : A = P^f*L+P^j*R) (lo : P ∣ L-u*B) (hi : P ∣ R-v*B)
-    {result : Flow} (tie : f=j → t.run (wire Q s A B) ⤳ result) :
-    t.run (wire Q s A B) ⤳ check (f=j) result := by
-  rcases lt_trichotomy f j with lt | h | gt
-  · rw [failed lt.ne]
-    refine t.drop pf unit u r pu bu left (D := L+P^(j-f)*R) ?_ ?_
-    · rw [eq, factor lt.le]
-      ring
-    · rw [show L+P^(j-f)*R-u*B=L-u*B+P^(j-f)*R by ring]
-      exact dvd_add lo (dvd_mul_of_dvd_left (power_hit (by omega)) _)
-  · rw [passed h]
-    exact tie h
-  · rw [failed gt.ne']
-    refine t.drop pj unit v w pv bv right (D := R+P^(f-j)*L) ?_ ?_
-    · rw [eq, factor gt.le]
-      ring
-    · rw [show R+P^(f-j)*L-v*B=R-v*B+P^(f-j)*L by ring]
-      exact dvd_add hi (dvd_mul_of_dvd_left (power_hit (by omega)) _)
+/-- The two possible charges after both guesses. -/
+def fifths (t : Test) (f : Nat) :=
+  fork (t.paid .two (2*f)) (t.paid .three (3*f))
 
-/-- The three-fifths branch and the row translation share their final marker. -/
-theorem tripleEnd {n m : Nat} (pn : 0 < n) (pm : 0 < m) :
-    t.run (ray H (-9*P^n) (1-27*P^m)) ⤳ t.paid .three m := by
-  have unit : ¬P ∣ 1-27*P^m := by simp (disch := omega) [mod_zero, zero_pow, one_live]
-  have lead := t.one (s := H) (A := -9*P^n) pn unit (-9) .triple
-    (by decide) (U := -243*P^m)
-    (dvd_mul_of_dvd_right (power_hit pm) _) (by ring)
-  exact lead.thenDo (t.finish H (-243) 27 (by decide) .three rfl (by ring))
+theorem fifths_big {t : Test} (win : (t.fifths f).succeeds) : 8≤f := by
+  rcases win with win|win <;> have := big win <;> omega
 
-/-- A power normalized so that multiplication encodes the sum of waits. -/
-def x (f : Nat) := 3*P^f
+private theorem plain (rf : f%13=1) (rj : j%13=1) :
+    t.start .fork 2 ink (left (P^f) (P^j)) (right (P^f) (P^j)) ⤳
+      check (f=j) (t.paid .three (3*f)) := by
+  let D := -1+P^f-P^j+P^f*P^j-(P^f)^2*P^j
+  let B := right (P^f) (P^j)
+  let U := confirm (P^f) (P^j)
+  have u : Fresh B := by simp (disch := omega) [Fresh,B,right,mod_zero,zero_pow]
+  have low : P ∣ D- -1 := by simp (disch := omega) [D,mod_zero,zero_pow]
+  have scan := t.quiet (q := .fork) (i := 2) (j := 2) (by decide) ink (by omega : 0<f)
+    u.unit (D := D) (A := left (P^f) (P^j)) (by unfold left D; ring)
+    (advance_phase (by change (2+_)%13=2; omega))
+  have see := signal_head Chart.fork 2 u.unit (unit_digit u low) (by decide) (by decide)
+  refine scan.thenDo (fire (a := .arm) see (by decide) (by decide) (by intro; rfl) ?_
+    ((t.start_here _ _ _ _ _).thenDo (t.confirmation rf rj))
+    (fun h => by have := big h.2; omega))
+  have first := cut_pulse (q := .fork) (i := 2) (s := ink) (d := -ink) (t := -ink)
+    (D := D) (B := B) (U := U) (by unfold D B U right confirm; ring)
+  have port := Pipe.port_act (c := -ink) (q := Chart.guess.atBit 0) (s := ink) (h := 1)
+    (by decide) (by decide) U B
+  rw [show B+1*U=joint (P^f) (P^j) by unfold B U right confirm joint; ring] at port
+  exact Pipe.follow first port
 
-/-- Period left after the first collision. -/
-def y (f j : Nat) := x f * x f * x j
-
-/-- Numerator before the last projection. -/
-def pivot (f j : Nat) := x f+x f*x f-x f*x j-y f j-x f*y f j
-
-/-- Denominator before the last projection. -/
-def baseThree (f j : Nat) := 1-x f-x f*x f+y f j+x f*y f j
-
-private theorem confirmThree (pf : 0 < f) :
-    t.run (wire Q (-C) (x f-2*y f f-x f*y f f) (1-x f*x f-y f f)) ⤳
-      t.paid .three (f+f+f) := by
-  have unit : ¬P ∣ 1-x f*x f-y f f := by simp (disch := omega) [x, y, mod_zero, zero_pow, one_live]
-  have lead := t.pick (s := -C) (A := x f-2*y f f-x f*y f f) pf unit 3 (-1) .mirror
-    (by decide) (by decide) (by decide) (U := 3*(-9*P^(f+f)))
-    (by simp (disch := omega) [mod_zero, zero_pow]) (by unfold y x; rw [pow_add]; ring)
-  have send := t.port (-C) 3 0 H (-1) (by decide) (by decide) (f := Key.mirror.rest t.board)
-    rfl
-    (B := 1-x f*x f-y f f) (U := -9*P^(f+f)) (V := 1-27*P^(f+f+f))
-    (by unfold y x; simp only [pow_add]; ring)
-  exact lead.thenDo (send.thenDo (t.tripleEnd (by omega) (by omega)))
-
-private theorem tripleTest (pf : 0 < f) (pj : 0 < j) :
-    t.run (wire Q (-C) (2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j)
-      (1+x f-x j-x f*x j-y f j)) ⤳ check (f=j) (t.paid .three (f+j+f)) := by
-  have unit : ¬P ∣ 1+x f-x j-x f*x j-y f j := by
-    simp (disch := omega) [mod_zero, x, y, zero_pow, one_live]
-  refine t.meet pf pj unit 6 (-3) (-2) 1 (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide)
-    (6+3*x f-3*x j-6*x f*x j-3*y f j) (-3) (by unfold y x; ring) ?_ ?_ ?_
-  · simp (disch := omega) [mod_zero, x, y, zero_pow]
-  · simp (disch := omega) [mod_zero, x, y, zero_pow]
-  · rintro rfl
-    rw [show 2*x f+x f*x f-x f-x f*x f-2*y f f-x f*y f f=x f-2*y f f-x f*y f f by ring,
-      show 1+x f-x f-x f*x f-y f f=1-x f*x f-y f f by ring]
-    exact t.confirmThree pf
-
-theorem projectThree (pf : 0 < f) (pj : 0 < j) :
-    t.run (ray ink (pivot f j) (baseThree f j)) ⤳ check (f=j) (t.paid .three (f+j+f)) := by
-  have unit : ¬P ∣ baseThree f j := by
-    simp (disch := omega) [baseThree, mod_zero, x, y, zero_pow, one_live]
-  have lead := t.one (s := ink) (A := pivot f j) pf unit 3 .arm (by decide)
-    (U := 3*(2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j))
-    (by simp (disch := omega) [mod_zero, x, y, zero_pow])
-    (by unfold pivot baseThree y x; ring)
-  refine lead.thenDo (Routes.thenDo ?_ (t.tripleTest pf pj))
-  exact t.port ink 3 Q (-C) 1 (by decide) (by decide) rfl (by unfold baseThree; ring)
+theorem pivot (rf : f%13=1) (rj : j%13=1) :
+    t.start .fork 0 ink ((P^f)^2-(P^f)^3*P^j) (right (P^f) (P^j)) ⤳
+      check (f=j) (t.fifths f) := by
+  let D := 1-P^f*P^j
+  let B := right (P^f) (P^j)
+  let U := left (P^f) (P^j)
+  have u : Fresh B := by simp (disch := omega) [Fresh,B,right,mod_zero,zero_pow]
+  have low : P ∣ D-1 := by simp (disch := omega) [D,mod_zero,zero_pow]
+  have scan := t.quiet (q := .fork) (i := 0) (j := 1) (by decide) ink (by omega : 0<2*f)
+    u.unit (D := D) (A := (P^f)^2-(P^f)^3*P^j) (by unfold D; rw [pow_mul']; ring)
+    (advance_phase (by change (0+_)%13=1; omega))
+  have see := signal_head Chart.fork 1 u.unit (unit_digit u low) (by decide) (by decide)
+  have step : ink*D=ink*B+ink*U := by unfold D B U left right; ring
+  have one := cut_change (q := .fork) (i := 1) (b := true) (d := ink) (by decide) step
+  have onePath := (t.lane_same .fork 2 0 one).thenDo (t.plain rf rj)
+  have two : SameLine ((Key.twins.fire t.board).act (signal .fork 1 ink D B 0))
+      (wire (Chart.pair.atBit 0) (-ink) U (1-P^f*P^j)) := by
+    have port := Pipe.port_act (c := ink) (q := Chart.pair.atBit 0) (s := -ink) (h := 1)
+      (by decide) (by decide) U B
+    rw [show B+1*U=1-P^f*P^j by unfold B U left right; ring] at port
+    exact Pipe.follow (cut_pulse (q := .fork) (i := 1) step) port
+  have twoPath := (t.same [] two).thenDo ((t.start_here .pair _ _ _ _).thenDo
+    (t.pair (by omega) (by omega) rf rj))
+  refine scan.thenDo ⟨?_,?_⟩
+  · rintro n ⟨h,hist,hit⟩
+    obtain ⟨a,mem,m,lt,tail⟩ := hit.options hist see
+      (as := [.one,.twins]) (by decide)
+    rcases List.mem_cons.mp mem with rfl|next
+    · rw [show Key.one=Key.bit true from rfl,Key.bit_act,Key.bit_record] at tail
+      have win := onePath.1 n ⟨_,hist.push (b := true) (by decide),tail.weaken lt.le⟩
+      exact ⟨win.1,.inr win.2⟩
+    · obtain rfl : a=.twins := List.mem_singleton.mp next
+      have win := twoPath.1 n (tail.weaken lt.le)
+      exact ⟨win.1,.inl win.2⟩
+  · rintro ⟨same,win⟩ h clean
+    have size := fifths_big win
+    rcases win with pair|triple
+    · exact prepend (a := .twins) (clean.has (by omega) (by decide)) (twoPath.2 ⟨same,pair⟩)
+    · exact write true (onePath.2 ⟨same,triple⟩ _ (Chart.clean_zero _ _ _))
 
 end Planar.Sieve.Test

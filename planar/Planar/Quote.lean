@@ -1,125 +1,155 @@
-import Planar.Division
+import Planar.Echo
 
-/-! The computation between the two guesses, and the exact set of
-continuations from the first guess. -/
+/-!
+# The first split
 
-namespace Planar.Sieve
+The guessed distance b includes five positions already put into the
+denominator. After the split two forced reads expose an isolated pulse
+and an infinite train of equally spaced pulses.
+-/
+
+namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
+variable (t : Test) {a b n : Nat}
 
-/-- Denominator of a contraction. -/
-def Ratio.den : Ratio → Nat | .half => 2 | .third => 3 | .two | .three => 5
+private theorem arm_first (pa : 0<a) (ra : a%13=2) (rb : b%13=3) :
+    t.start .fork 1 (-ink) (P^a-P^(a+b)) (1+(P^a-P^(a+b))) ⤳ t.offer a b := by
+  let B := 1+(P^a-P^(a+b))
+  let D := 1-P^b
+  have u : Fresh B := by simp (disch := omega) [Fresh,B,mod_zero,zero_pow]
+  have eq : P^a-P^(a+b)=P^a*D := by unfold D; rw [pow_add]; ring
+  have scan := t.quiet (q := .fork) (by decide) (-ink) pa u.unit eq
+    (i := 1) (j := 2) (advance_phase (by change (1+_)%13=2; omega))
+  have digit : P ∣ -ink*D-ink*(-1)*B := by
+    simp (disch := omega) [D,B,mod_zero,zero_pow]
+  have see := signal_head Chart.fork 2 u.unit (d := -1) digit (by decide) (by decide)
+  refine scan.thenDo (fire (a := .arm) see (by decide) (by decide) (by intro; rfl) ?_
+    ((t.start_here _ _ _ _ _).thenDo (t.evaluate pa ra rb))
+    (fun h => by have := (offer_big h).1; omega))
+  have first := cut_pulse (q := .fork) (i := 2) (s := -ink) (d := -ink) (t := -ink)
+    (D := D) (B := B) (U := echo a b) (by unfold D B echo; rw [pow_add]; ring)
+  have port := Pipe.port_act (c := -ink) (q := Chart.guess.atBit 0) (s := ink) (h := 1)
+    (by decide) (by decide) (echo a b) B
+  rw [show B+1*echo a b=1-P^b by unfold B echo; rw [pow_add]; ring] at port
+  exact Pipe.follow first port
 
-/-- Numerator of a contraction. -/
-def Ratio.num : Ratio → Nat | .half | .third => 1 | .two => 2 | .three => 3
+/-- Gain at the first pulse in the split calendar. -/
+def amplitude := Chart.guess.atBit 0-ink-Chart.split.atBit 1
 
-/-- Length of the first wait, in units of the common quotient. -/
-def Ratio.wait : Ratio → Nat | .half | .third => 1 | .two | .three => 3
+private theorem mirror_first (V : Int) :
+    SameLine ((Key.mirror.fire t.board).act (signal .split 1 amplitude T (T-L*V) 0))
+      (wire (Chart.fork.atBit 1) (-ink) V (1+V)) := by
+  have cut : SameLine ((Pipe.cut Key.mirror.tag).act
+      (signal .split 1 amplitude T (T-L*V) 0)) (ray amplitude (L*V) (T-L*V)) := by
+    have first := cut_pulse (q := .split) (i := 1) (s := amplitude) (d := amplitude)
+      (D := T) (B := T-L*V) (t := amplitude) (U := L*V) (by ring)
+    rwa [show Chart.split.atBit 1+amplitude=Key.mirror.tag by unfold amplitude Key.tag; ring] at first
+  refine Pipe.follow cut ?_
+  change SameLine ((Pipe.port ink (Chart.fork.atBit 1) H 1 (by decide) (by decide)).act _) _
+  rw [Pipe.port,ray,wire,Pipe.change_act,wire]
+  have gain : H*amplitude*L = -ink^2*T := by decide
+  have shear : amplitude*L-ink*L = ink*T := by decide
+  refine scaled (s := ink*T) (by decide) ?_ ?_
+  · linear_combination V*gain + (P*Chart.fork.atBit 1*V)*shear
+  · linear_combination (P*V)*shear
 
-namespace Test
-variable (t : Test) {a b : Nat}
+theorem guessed (pa : 0<a) (ra : a%13=2) (rb : b%13=3) :
+    t.leave kick T (T+L*P^(a+b)) a ⤳ t.offer a b := by
+  let V := P^a-P^(a+b)
+  let B := T-L*V
+  have low : P ∣ L*V := by simp (disch := omega) [V,mod_zero,zero_pow]
+  have u : ¬P ∣ B := by unfold B; rw [dvd_sub_left low]; decide
+  have port := Pipe.port_act (c := ink) (q := Chart.split.atBit 0) (s := G) (h := -1)
+    (by decide) (by decide) (P^a*L) (T+L*P^(a+b))
+  have enter : ray kick (P^a*T) (T+L*P^(a+b))=ray ink (P^a*L) (T+L*P^(a+b)) := by
+    unfold ray wire; congr 1; unfold kick ink; ring
+  have exit : wire (Chart.split.atBit 0) G (P^a*L) B =
+      wire (Chart.split.atBit 0) amplitude (P^a*T) B := by
+    unfold wire
+    congr 1
+    have scalar : G*L=amplitude*T := by decide
+    linear_combination P^a*scalar
+  rw [show T+L*P^(a+b)+ -1*(P^a*L)=B by unfold B V; ring,exit,← enter] at port
+  have scan := t.quiet (q := .split) (i := 0) (j := 1) (by decide) amplitude pa u
+    (A := P^a*T) rfl (advance_phase (by change (0+_)%13=1; omega))
+  have hit : P ∣ amplitude*T-ink*(-2)*B := by
+    rw [show amplitude*T-ink*(-2)*B=(amplitude*T-ink*(-2)*T)+ink*(-2)*(L*V) by unfold B; ring]
+    exact dvd_add (by decide) (dvd_mul_of_dvd_right low _)
+  have see := signal_head Chart.split 1 u (d := -2) hit (by decide) (by decide)
+  refine (t.same [] port).thenDo ((t.start_here _ _ _ _ _).thenDo (scan.thenDo ?_))
+  exact fire (a := .mirror) see (by decide) (by decide) (by intro; rfl) (t.mirror_first V)
+    ((t.start_here _ _ _ _ _).thenDo (t.arm_first pa ra rb))
+    (fun h => by have := (offer_big h).1; omega)
 
-/-- The mirror reads both the output of the first guess and the
-confirmation marker of the three-fifths branch. -/
-private theorem reflect (U : Int) :
-    t.run ((Key.mirror.rest t.board).act (ray (Q-3*C) (L*U) (T-L*U))) ⤳
-      t.run (ray (3*ink) U (1+9*U)) := by
-  refine t.reader.same ?_
-  change SameLine ((Pipe.port (-3*C) 0 H (-1) (by decide) (by decide)).act _) _
-  rw [Pipe.port,ray,wire,Pipe.change_act,ray,wire]
-  have gain : H*(Q-3*C)*L = -3*C*T*(3*ink) := by decide
-  have shear : (Q-6*C)*L = 27*C*T := by decide
-  refine scaled (s := -3*C*T) (by decide) ?_ ?_
-  · linear_combination U*gain
-  · linear_combination -P*U*shear
+/-- All possible outcomes of the contraction command. -/
+def menu (t : Test) (n : Nat) : Flow :=
+  ⟨∃ r : Ratio, ∃ d, n+5=r.den*d ∧ (t.paid r (r.num*d)).succeeds,
+   fun k => ∃ r : Ratio, ∃ d, n+5=r.den*d ∧ (t.paid r (r.num*d)).within k⟩
 
-/-- The split and the mirror leave the pulse U/(1+9U).
-Both the gain and the first digit match exactly, not just modulo P. -/
-theorem guessed (pa : 0 < a) (pb : 0 < b) :
-    t.leave kick T (T-27*L*P^(a+b)) a ⤳ t.bid a b := by
-  let U := P^a+27*P^(a+b)
-  have low : P ∣ L*U := by simp (disch := omega) [U,mod_zero,zero_pow]
-  have unit : ¬P ∣ T-L*U := by rw [dvd_sub_left low]; decide
-  have port : t.leave kick T (T-27*L*P^(a+b)) a ⤳
-      t.run (ray (Q-3*C) (T*P^a) (T-L*U)) := by
-    have before : ray kick (P^a*T) (T-27*L*P^(a+b)) =
-        ray (3*C) (L*P^a) (T-27*L*P^(a+b)) := by
-      unfold ray wire; congr 1
-      have h : kick*T=3*C*L := by decide
-      linear_combination P^a*h
-    have after : ray (Q-3*C) (T*P^a) (T-L*U) =
-        ray G (L*P^a) (T-27*L*P^(a+b)+ -1*(L*P^a)) := by
-      rw [show T-L*U=T-27*L*P^(a+b)+ -1*(L*P^a) by unfold U; ring]
-      unfold ray wire; congr 1
-      have h : (Q-3*C)*T=G*L := by decide
-      linear_combination P^a*h
-    rw [leave,before,after]
-    exact t.reader.same (Pipe.port_act _ _ _ _)
-  have first := t.one (s := Q-3*C) (A := T*P^a) pa unit 1 .mirror
-    (by decide) (U := L*U) low (by ring)
-  have live : ¬P ∣ 1+9*U := by simp (disch := omega) [U, mod_zero, zero_pow, one_live]
-  have second := t.one (s := 3*ink) (A := U) pa live 1 .arm (by decide)
-    (U := 1*probe a b) (by simp (disch := omega) [probe, mod_zero, zero_pow])
-    (by unfold U probe period; rw [pow_add]; ring)
-  have emit := t.port (3*ink) 1 Q (-C) 1 (by decide) (by decide)
-    (f := Key.arm.rest t.board) rfl (B := 1+9*U) (U := probe a b) (V := period b)
-    (by unfold U probe period; rw [pow_add]; ring)
-  exact port.thenDo (first.thenDo ((t.reflect U).thenDo (second.thenDo (emit.thenDo (t.decideSplit pa pb)))))
+private theorem book {k : Nat} (len : n+5=a+b) (hit : (t.offer a b).within k) :
+    (t.menu n).within k := by
+  unfold offer at hit
+  split at hit
+  · obtain ⟨eq,win|win⟩ := hit
+    · exact ⟨.two,b-a,by change n+5=5*(b-a); omega,win⟩
+    · exact ⟨.three,b-a,by change n+5=5*(b-a); omega,win⟩
+  · obtain ⟨eq,win⟩ := hit
+    exact ⟨.six,b,by change n+5=6*b; omega,by simpa [Ratio.num] using win⟩
 
-/-- The exact set of admissible payments for a given input. -/
-def Offers (n : Nat) (win : Flow → Prop) : Prop :=
-  ∃ (r : Ratio) (d : Nat), 7 ≤ d ∧ n=r.den*d ∧ (r=.two → 2 ∣ d) ∧ win (t.paid r (r.num*d))
+private theorem request (h : (t.menu n).succeeds) :
+    ∃ a b, n+5=a+b ∧ (t.offer a b).succeeds := by
+  obtain ⟨r,d,len,win⟩ := h
+  have high := big win
+  cases r with
+  | six =>
+    simp only [Ratio.den,Ratio.num,one_mul] at len win
+    refine ⟨5*d,d,by omega,?_⟩
+    rw [offer,if_neg (by omega)]
+    exact ⟨rfl,win⟩
+  | two =>
+    simp only [Ratio.den,Ratio.num] at len high
+    refine ⟨2*d,3*d,by omega,?_⟩
+    rw [offer,if_pos (by omega),show 3*d-2*d=d by omega]
+    exact ⟨rfl,.inl win⟩
+  | three =>
+    simp only [Ratio.den,Ratio.num] at len high
+    refine ⟨2*d,3*d,by omega,?_⟩
+    rw [offer,if_pos (by omega),show 3*d-2*d=d by omega]
+    exact ⟨rfl,.inr win⟩
 
-/-- A choice of a proportional operation. -/
-def menu (n : Nat) : Flow :=
-  ⟨t.Offers n Flow.succeeds, fun k => t.Offers n (fun w => w.within k)⟩
+theorem firstGuess (pos : 0<n) (grid : 13 ∣ n) :
+    t.start .guess 3 kick (P^n*T) (T+L*P^(n+5)) ⤳ t.menu n := by
+  let B := T+L*P^(n+5)
+  have low : P ∣ L*P^(n+5) := dvd_mul_of_dvd_right (power_hit (by omega)) _
+  have u : ¬P ∣ B := by unfold B; rw [dvd_add_left low]; decide
+  have scan := t.unfold_scan .guess kick pos u (i := 3) (j := 2) (A := P^n*T) rfl
+    (advance_phase (by change (3+_)%13=2; omega))
+  refine scan.thenDo ⟨?_,?_⟩
+  · rintro k (endAt|⟨j,early,slot,hit⟩)
+    · have digit : P ∣ kick*T-ink*17286*B := by
+        rw [show kick*T-ink*17286*B=kick*T-ink*17286*T-ink*17286*(L*P^(n+5)) by unfold B; ring]
+        exact dvd_sub (by decide) (dvd_mul_of_dvd_right low _)
+      have see := signal_head Chart.guess 2 u (d := 17286) digit (by decide) (by decide)
+      exact False.elim ((t.blocked _ see (by decide)).1 k endAt)
+    · have offset : (3+j)%13=0 := congrArg Fin.val (Chart.slots slot).2
+      let a := n-1-j
+      let b := j+6
+      have len : n+5=a+b := by unfold a b; omega
+      have go := t.guessed (a := a) (b := b) (by unfold a; omega) (by unfold a; omega)
+        (by unfold b; omega)
+      rw [← len] at go
+      exact t.book len (go.1 k hit)
+  · intro win
+    obtain ⟨a,b,len,next⟩ := t.request win
+    obtain ⟨size,room,form⟩ := offer_big next
+    have rb : b%13=3 := by omega
+    have ra : a%13=2 := by omega
+    refine .inr ⟨b-6,by omega,by omega,?_,?_⟩
+    · rw [advance_phase (i := 3) (k := b-6) (j := 0) (by change (3+_)%13=0; omega)]
+      rfl
+    · have go := t.guessed (by omega : 0<a) ra rb
+      rw [← len] at go
+      rw [show n-1-(b-6)=a by omega]
+      exact go.2 next
 
-private theorem bid_sound {n : Nat} (pb : 7 ≤ b)
-    (h : (t.bid a b).within n) : (t.menu (a+b)).within n := by
-  rcases h with ⟨eq,done⟩ | ⟨eq,done⟩ | ⟨⟨eq,lt⟩,done | done⟩
-  · exact ⟨.half,b,pb,by change _=2*b; omega,by simp,by simpa only [Ratio.num,one_mul] using done⟩
-  · exact ⟨.third,b,pb,by change _=3*b; omega,by simp,by simpa only [Ratio.num,one_mul] using done⟩
-  · exact ⟨.two,b-a,lt,by change _=5*(b-a); omega,by have := done.1; omega,
-      by rw [Ratio.num,← eq]; exact done.2⟩
-  · exact ⟨.three,b-a,lt,by change _=5*(b-a); omega,by simp,by rw [Ratio.num,show 3*(b-a)=b by omega]; exact done⟩
-
-theorem firstGuess {n : Nat} (pos : 0 < n) :
-    t.run (wire Q kick (P^n*T) (T-27*L*P^n)) ⤳ t.menu n := by
-  let B := T-27*L*P^n
-  have stamp : P ∣ T-1*B := by simp (disch := omega) [B,mod_zero,zero_pow]
-  have unit : ¬P ∣ B := by
-    have h : P ∣ 27*L*P^n := dvd_mul_of_dvd_right (power_hit pos) _
-    unfold B; rw [dvd_sub_left h]; decide
-  have plain : Plain (Q+kick*1) := by decide
-  have see := track_head (s := kick) unit stamp
-  have pin : Only (Q+kick*1) [] := by decide
-  have start : t.run (wire Q kick (P^n*T) B) ⤳ t.bids kick T B n := by
-    obtain ⟨k,eq⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
-    have first := t.guess unit stamp plain.1 (plain.shield see) k
-    change n=k+1 at eq
-    rw [track, ← eq] at first
-    exact first.thenDo ⟨fun h v => v.elim
-      (fun u => False.elim ((Reader.wrong (r := t.reader) see pin.1 pin.2.1).1 h u)) id,Or.inr⟩
-  have trial {j : Nat} (lo : 7 ≤ j) (lt : j<n) :
-      t.leave kick T B (n-j) ⤳ t.bid (n-j) j := by
-    have proof := t.guessed (by omega : 0 < n-j) (by omega : 0 < j)
-    rw [Nat.sub_add_cancel lt.le] at proof
-    exact proof
-  refine start.thenDo ⟨?_,?_⟩
-  · rintro m ⟨j,lo,lt,hit⟩
-    have good := t.bid_sound lo ((trial lo lt).1 m hit)
-    rwa [Nat.sub_add_cancel lt.le] at good
-  · rintro ⟨r,d,lo,rfl,parity,win⟩
-    refine ⟨r.wait*d,?_,?_,(trial ?_ ?_).2 ?_⟩
-    · cases r <;> simp only [Ratio.wait] <;> omega
-    · cases r <;> simp only [Ratio.wait,Ratio.den] <;> omega
-    · cases r <;> simp only [Ratio.wait] <;> omega
-    · cases r <;> simp only [Ratio.wait,Ratio.den] <;> omega
-    · cases r <;> simp only [Ratio.den, Ratio.wait, Ratio.num, one_mul] at win ⊢
-      · exact .inl ⟨by omega,win⟩
-      · exact .inr (.inl ⟨by omega,win⟩)
-      · exact .inr (.inr ⟨by omega, .inl ⟨by have := parity rfl; omega,
-          by rwa [show 5*d-3*d=2*d by omega]⟩⟩)
-      · exact .inr (.inr ⟨by omega, .inr win⟩)
-
-end Test
-end Planar.Sieve
+end Planar.Sieve.Test

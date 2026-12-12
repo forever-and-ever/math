@@ -1,4 +1,5 @@
 import Planar.Flow
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # Homogeneous coordinates for the shared scans
@@ -10,6 +11,12 @@ gains separate the markers; the blanks need not identify their instruction.
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
+
+theorem mod_zero (x : Int) : P ∣ x ↔ (x : ZMod codingPrime) = 0 :=
+  (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).symm
+
+theorem factor {n m : Nat} (h : n ≤ m) : P^m = P^n*P^(m-n) := by
+  rw [← pow_add, Nat.add_sub_of_le h]
 
 /-- Charted pair, without dividing the integer numerator by the coding prime. -/
 def wire (q s A B : Int) := integerVector (s*A+P*q*B) (P*B)
@@ -65,20 +72,6 @@ theorem port_act {c q s h : Int} (hc : ¬P ∣ c) (hs : ¬P ∣ s) (A B : Int) :
   have nz : c ≠ 0 := fun e => hc (e ▸ dvd_zero P)
   rw [port, ray, wire, change_act]
   exact scaled nz (by ring) (by ring)
-
-/-- Read a marker with raw coefficient d. Divide the residual by k
-before applying the denominator update. -/
-theorem marker {src s dst t k h d A B U : Int}
-    (ok : ¬P ∣ s*k) (ot : ¬P ∣ t) (eq : A = P*(d*B+k*U)) :
-    SameLine (((cut (src+s*d)).chain (port (s*k) dst t h ok ot)).act (wire src s A B))
-      (wire dst t U (B+h*U)) := by
-  have eqv : ray s (k*U) B = ray (s*k) U B := by simp only [ray, wire, mul_assoc]
-  exact follow ((cut_wire eq).trans (eqv.symm ▸ SameLine.refl _)) (port_act ok ot U B)
-
-theorem zero {src s dst t h A B : Int} (ok : ¬P ∣ s) (ot : ¬P ∣ t) :
-    SameLine (((cut src).chain (port s dst t h ok ot)).act (wire src s (P*A) B))
-      (wire dst t A (B+h*A)) :=
-  follow (cut_zero src s A B) (port_act ok ot A B)
 
 /-- Fixed-length zero deletion. -/
 def drain : Nat → Pipe

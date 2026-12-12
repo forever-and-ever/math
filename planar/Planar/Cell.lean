@@ -1,56 +1,65 @@
 import Planar.Spells
 
 /-!
-# A seven-position cell
+# A thirteen-position cell
 
-A data marker subtracts one from the last bit. It can pass a free cell,
-but not a blank. Only at a delimiter can it create the command prefix.
+The last bit is one exactly at allowed, nonterminal addresses.
+The final six bits before the marker recognize the delimiter.
 -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Flow
 
-/-- Meaning of the last digit of a cell. -/
+/-- Three kinds of cells. -/
 inductive Cell | free | blank | endMark deriving DecidableEq, Repr
 
 namespace Cell
 
-/-- Two initial bits already rule out prefixes across a boundary. -/
-def start : List Int := [ink,0]
+/-- The common six bits at the beginning of every cell. -/
+def lead := [false,true,false,false,true,false]
 
-/-- The same four initial bits in every cell. -/
-def lead := start ++ [ink,0]
+/-- The word preceding a marker. -/
+def body (c : Cell) :=
+  lead ++ [c==.endMark,false,true,false,true,false]
 
-/-- The final three bits. -/
-def last : Cell → Int × Int × Int
-  | .free => (1,1,1)
-  | .blank => (1,1,0)
-  | .endMark => (1,0,0)
+/-- The thirteen bits of a readable cell, including a possible pulse. -/
+def bits (c : Cell) (marker : Bool) := c.body ++ [c==.free && !marker]
 
-/-- Superimpose the marker on the final digit. -/
+/-- A marker subtracts a unit of ink. -/
 def digits (c : Cell) (marker : Bool) :=
-  let d : Int := if marker then 1 else 0
-  lead ++ [ink*c.last.1,ink*c.last.2.1,ink*(c.last.2.2-d)]
+  c.body.map dye ++ [ink*((if c==.free then 1 else 0) - (if marker then 1 else 0))]
 
-theorem ordinary (c : Cell) (marker : Bool) (h : marker = true → c=.free) :
-    quiet start (c.digits marker) = true := by
-  cases c <;> cases marker <;> first | rfl | simp at h
+theorem ordinary (c : Cell) (marker : Bool) (h : marker → c=.free) :
+    c.digits marker = (c.bits marker).map dye := by
+  cases marker with
+  | false => cases c <;> rfl
+  | true => rw [h rfl]; rfl
+
+theorem allowed (c : Cell) (b : Bool) : Chart.segment 0 (c.bits b) = true := by
+  cases c <;> cases b <;> decide
 
 end Cell
 
-namespace Test
-open Cell
-variable (t : Test) {v w : Vec2}
-
-/-- A negative digit without a command is fatal. -/
-theorem bare (see : Sees v (-ink)) : t.run v ⤳ dead := by
-  have miss : Only (-ink) [] := by decide
-  exact Reader.wrong see miss.1 miss.2.1
-
-theorem readForbidden (data : Spells v (Cell.blank.digits true) w) : t.run v ⤳ dead := by
-  have shape : Spells v ((lead ++ [ink,ink])++[-ink]) w := data
+theorem Test.readForbidden {v w : Vec2} {k : Nat} {t : Test} {h : List Bool}
+    (data : Spells v (Cell.blank.digits true) w)
+    (hist : Chart.table.Seen 0 h) (hit : Hit t k h v) : False := by
+  have shape : Spells v (Cell.blank.body.map dye ++ [-ink]) w := data
   obtain ⟨u,first,last⟩ := shape.cut
-  exact (t.onlySpin _ _ (by rfl) first last.initial).thenDo (t.bare last.initial.head)
+  obtain ⟨n,_,atEnd,run⟩ := sweep (by decide) first hist hit
+  have see : Reads u (-1) := ⟨by rw [mul_neg_one]; exact last.head,by decide,by decide⟩
+  have bad : ¬ Key.stop <:+ h ++ Cell.blank.body := by
+    intro suffix
+    have take := List.suffix_of_suffix_length_le suffix (List.suffix_append _ _) (show Key.stop.length≤Cell.blank.body.length by decide)
+    exact (by decide : ¬Key.stop <:+ Cell.blank.body) take
+  rcases run.peel see with stop|⟨a,eq,ready,_⟩
+  · exact bad stop.2.1
+  · have ok : a ∈ Chart.table.options 12 (-1) := by
+      rw [Chart.options,List.mem_filter]
+      exact ⟨a.mem,by rw [← eq,Bool.and_eq_true]; exact ⟨by decide,atEnd.suffix ready⟩⟩
+    change a ∈ [Key.issue .rise,Key.issue .pick] at ok
+    rcases List.mem_cons.mp ok with rfl|only
+    · exact bad ready
+    · obtain rfl := List.mem_singleton.mp only
+      exact bad ready
 
-end Test
 end Planar.Sieve
