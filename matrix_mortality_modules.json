@@ -672,14 +672,14 @@
       ]
     },
     {
-      "id": "mm/m2-19",
+      "id": "mm/m2-17",
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
       "assurance": "formalized",
       "status": "established",
-      "title": "M₂(19) is undecidable",
-      "summary": "Three digit deletions serve both the program table and all four arithmetic operations. Only the kernel line of the rank-one input varies.",
+      "title": "M₂(17) is undecidable",
+      "summary": "Two translations select a key in the program table. Three digit deletions serve both the table and the arithmetic. Only the kernel line of the rank-one input varies.",
       "href": "/math/matrix_mortality/planar_mortality/#result",
       "requires": [
         "mm/rank-one-separator"
@@ -872,7 +872,7 @@
       "title": "Mortality Frontier",
       "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
-        "mm/m2-19",
+        "mm/m2-17",
         "mm/m3-3",
         "mm/m4-2"
       ]

@@ -2,9 +2,9 @@ import Planar.Compile
 import Planar.DecodeStreet
 
 /-!
-# Mortality of nineteen planar integer matrices
+# Mortality of seventeen planar integer matrices
 
-There are eighteen fixed nonsingular matrices. The image line of the
+There are sixteen fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
@@ -15,12 +15,12 @@ open LeanWang.Kari.SignedPrimrec
 /-- The full fixed part of the instance. -/
 noncomputable def matrices := program.board.deck.matrices
 
-theorem count : matrices.length+1=19 := rfl
+theorem count : matrices.length+1=17 := rfl
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := program.board.deck.nonsingular
 
 /-- Number of cells before the marker of an address. -/
-def index (x l c : Nat) := 30*(stride*x+width*l+width/2)-(30*c+1)
+def index (x l c : Nat) := stride*x+width*l+width/2-(c+1)
 
 private theorem exponent {x l c : Nat} (p : Site x l c) :
     sizeOfData (index x l c)=pack x l c := by
@@ -40,8 +40,7 @@ theorem target_effective : Primrec target := by
   have position := Primrec.nat_add.comp
     (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const stride) counter)
       (Primrec.const (width*last))) (Primrec.const (width/2))
-  exact Primrec.nat_sub.comp (Primrec.nat_mul.comp (Primrec.const 30) position)
-    (Primrec.const (30*goal+1))
+  exact Primrec.nat_sub.comp position (Primrec.const (goal+1))
 
 /-- The integral representative immediately before the 120 command code. -/
 def column (r : Ribbon) (n : Nat) : IntVec2 :=
@@ -79,8 +78,8 @@ theorem effective : Primrec query := by
 theorem reachable (n : Nat) :
     ProjectivelyReachable (matrices.map IntMatrix2.cast) (program.ribbon.gate source)
       (program.ribbon.gate (target n)) ↔ SourceMachine.U2Halts n := by
-  have first := high (l := 0) 0 (by decide) rfl (c := input 278) (.inl ⟨278,le_rfl,rfl⟩)
-  have lastSite := high (l := last) (2^n-1) le_rfl rfl (c := goal) (.inr (.inr rfl))
+  have first := entry (s := 278) (l := 0) 0 le_rfl (by decide)
+  have lastSite := endSite (2^n-1)
   have here : sizeOfData source=start := exponent first
   have there : sizeOfData (target n)=finish (2^n-1) := exponent lastSite
   have ok : program.legal (sizeOfData source) := by
@@ -109,8 +108,8 @@ theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMac
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular (nonzero _ _) (nonzero _ _)).trans
     (reachable n)
 
-theorem planar_19 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=19 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_17 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=17 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩

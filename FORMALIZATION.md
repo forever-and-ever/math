@@ -57,7 +57,7 @@ radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
 
 ## Planar mortality
 
-[Planar.Street.planar_19](planar/Planar/StreetEnd.lean) fixes 18 nonsingular
+[Planar.Street.planar_17](planar/Planar/StreetEnd.lean) fixes 16 nonsingular
 integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
 integer matrix. Only its kernel line varies. `Planar.Street.positive_reachable`
 proves the same reduction for nonempty projective words. The unrestricted parser,

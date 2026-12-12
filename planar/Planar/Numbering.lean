@@ -3,7 +3,7 @@ import Planar.Street
 /-!
 # Separating counter, slot and column
 
-The column occupies less than one hundredth of a slot. A whole
+The column occupies less than an eighth of a slot. A whole
 number of slots encodes one logical increment. Only the cleanup
 column extends through all the slots.
 -/
@@ -13,10 +13,10 @@ open Mortality OneCounter Sieve
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 12000
 
-/-- Divisible by seven and by each denominator. -/
-abbrev scale : Nat := 210
+/-- One cell. -/
+abbrev scale : Nat := 7
 /-- Width of a slot. -/
-abbrev width : Nat := 100000000
+abbrev width : Nat := 300000
 /-- Logical counter stride before scaling. -/
 abbrev stride : Nat := width*slots
 /-- Offset between the multiplicative data and the physical address. -/
@@ -33,8 +33,8 @@ def valid (n : Nat) : Prop := ∃ x l c, Code n x l c ∧ Site x l c
 
 variable {n m x l c y j d : Nat}
 
-theorem Site.bound (p : Site x l c) : l < 100000000000 ∧ c ≤ 360000 :=
-  ⟨p.slot,p.hi⟩
+theorem Site.bound (p : Site x l c) : l < 100000 ∧ c ≤ 36000 :=
+  ⟨p.1,p.column.2⟩
 
 theorem encode (p : Site x l c) : Code (pack x l c) x l c := by
   have := p.bound
@@ -75,36 +75,36 @@ theorem spaced (n : Nat) (h : valid n) : 7 ∣ n := by
 theorem outside (n : Nat) (h : 30*scale*stride ∣ n) : ¬valid n := by
   rintro ⟨x,l,c,code,site⟩
   have := site.bound
-  have small : 21000000000 ∣ n := dvd_trans (by decide : 21000000000 ∣ 30*scale*stride) h
+  have small : 2100000 ∣ n := dvd_trans (by decide : 2100000 ∣ 30*scale*stride) h
   norm_num [Code,scale,stride,width,slots] at code
   omega
 
 /-- Charge for an operation of slope a/b. It sends the origin of
-the key interval in the last row to the first input in row zero. -/
+the key interval in slot launch to the first input in row zero. -/
 def fee (r : Ratio) :=
-  scale*(bias+12) - (r.num*scale*(bias+origin r-width*last))/r.den
+  scale*(bias+12) - (r.num*scale*(bias+origin r-width*launch))/r.den
 
 /-- The entire address program, independent of the input number. -/
 def program : Stencil where
-  span := 900*stride
+  span := 30*stride
   positive := by decide
   legal := valid
   spaced := spaced
   outside := outside
   cycle := cycle
-  skip e := if e then scale*width else scale
-  rise := scale*(4*width)
+  skip := scale
+  rise := scale*width
   fee := fee
 
 theorem closed : program.Closed := by
   intro n m ok op
   have grid := spaced _ ok
   cases op with
-  | slide e pos eq =>
-    change n=m+(if e then scale*width else scale) at eq
-    cases e <;> norm_num [scale,width] at eq <;> omega
+  | slide pos eq =>
+    change n=m+7 at eq
+    omega
   | grow =>
-    change 7 ∣ n+scale*(4*width)
+    change 7 ∣ n+scale*width
     exact dvd_add grid (dvd_mul_of_dvd_left (by decide : 7 ∣ scale) _)
   | contract r _ _ eq bill =>
     change m+fee r=_ at bill

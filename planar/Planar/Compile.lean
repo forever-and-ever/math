@@ -19,11 +19,12 @@ def finish (x : Nat) := pack x last goal
 
 /-- The pending tests are all at the current counter value. -/
 def PartialPath (s : Configuration Nat) :=
-  ∃ q ≤ 278, Reaches program.Step start (pack s.counter 0 (input q)) ∧ Tests s.counter q s.state
+  ∃ q ≤ 278, ∃ j < 5999, Reaches program.Step start (pack s.counter j (input q)) ∧
+    Tests s.counter q s.state
 
 private theorem extend {s t : Configuration Nat} (before : PartialPath s)
     (move : Step fixedProgram s t) : PartialPath t := by
-  obtain ⟨q,hq,run,tests⟩ := before
+  obtain ⟨q,hq,j,low,run,tests⟩ := before
   obtain ⟨e,mem,src,dst,fire⟩ := move
   obtain ⟨_,bound,inc⟩ := Network.bounds mem
   cases mode : ratio e.instruction with
@@ -35,23 +36,22 @@ private theorem extend {s t : Configuration Nat} (before : PartialPath s)
       rw [state] at tests
       obtain rfl := Tests.halt tests
       rw [loop,Instruction.evaluate] at fire
-      refine ⟨278,le_rfl,?_,by rw [next]; exact .refl _⟩
+      refine ⟨278,le_rfl,0,by decide,?_, by rw [next]; exact .refl _⟩
       rw [← Option.some.inj fire]
-      exact run.trans (increment s.counter)
+      exact run.trans (increment s.counter low)
     · have same := test_fire mode loop fire
-      refine ⟨q,hq,by rw [same]; exact run,?_⟩
+      refine ⟨q,hq,j,low,by rw [same]; exact run,?_⟩
       rw [same]
       exact .tail tests ⟨e,mem,src,dst,mode,loop,_,fire⟩
   | some r =>
     have entry : Tests s.counter q e.source := src.symm ▸ tests
     have ask : Request s.counter q (key r e.target) :=
-      .inr ⟨e,mem,r,mode,entry,⟨_,fire⟩,rfl⟩
-    have site := high (l := last) s.counter le_rfl rfl
-      (c := key r e.target) (.inr (.inl ⟨r,_,bound,rfl⟩))
-    have dest := high (l := 0) t.counter (by decide) rfl (c := input e.target)
-      (.inl ⟨_,bound,rfl⟩)
-    refine ⟨_,bound,?_,by rw [dst]; exact .refl _⟩
-    exact (run.trans (route hq ask)).tail
+      ⟨e,mem,r,mode,entry,⟨_,fire⟩,rfl⟩
+    have site := exitSite hq ask
+    have arrival := landing_low r hq
+    have dest := Street.entry t.counter bound arrival
+    refine ⟨_,bound,_,arrival,?_,by rw [dst]; exact .refl _⟩
+    exact (run.trans (route hq low ask)).tail
       (settle (encode site) site (encode dest) dest (effect mode fire))
 
 theorem compile_run {x : Nat}
@@ -60,9 +60,9 @@ theorem compile_run {x : Nat}
   have encode {s : Configuration Nat} (h : Reaches (Step fixedProgram) zeroHaltConfiguration s) :
       PartialPath s := by
     induction h with
-    | refl => exact ⟨278,le_rfl,.refl _,.refl _⟩
+    | refl => exact ⟨278,le_rfl,0,by decide,.refl _,.refl _⟩
     | tail _ step ih => exact extend ih step
-  obtain ⟨q,hq,run,tests⟩ := encode path
-  exact run.trans (route hq (.inl ⟨rfl,tests⟩))
+  obtain ⟨q,hq,j,low,run,tests⟩ := encode path
+  exact run.trans (report hq low tests)
 
 end Planar.Street

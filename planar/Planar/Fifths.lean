@@ -57,10 +57,10 @@ private theorem confirmThree (pf : 0 < f) :
     t.run (wire Q (-C) (x f-2*y f f-x f*y f f) (1-x f*x f-y f f)) ⤳
       t.paid .three (f+f+f) := by
   have unit : ¬P ∣ 1-x f*x f-y f f := by simp (disch := omega) [x, y, mod_zero, zero_pow, one_live]
-  have lead := t.pick (s := -C) (A := x f-2*y f f-x f*y f f) pf unit 3 (-1) .confirm
+  have lead := t.pick (s := -C) (A := x f-2*y f f-x f*y f f) pf unit 3 (-1) .mirror
     (by decide) (by decide) (by decide) (U := 3*(-9*P^(f+f)))
     (by simp (disch := omega) [mod_zero, zero_pow]) (by unfold y x; rw [pow_add]; ring)
-  have send := t.port (-C) 3 0 H (-1) (by decide) (by decide) (f := Key.confirm.rest t.board)
+  have send := t.port (-C) 3 0 H (-1) (by decide) (by decide) (f := Key.mirror.rest t.board)
     rfl
     (B := 1-x f*x f-y f f) (U := -9*P^(f+f)) (V := 1-27*P^(f+f+f))
     (by unfold y x; simp only [pow_add]; ring)

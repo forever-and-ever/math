@@ -1,6 +1,6 @@
 import Planar.Quote
 
-/-! Numerical operations possible after one synchronization. The four
+/-! Numerical operations possible after one synchronization. The three
 commands all include the same three-digit guard and mask removal. -/
 
 namespace Planar.Sieve
@@ -8,7 +8,7 @@ open Mortality Compiler Tape Flow
 
 /-- The candidate is checked by the table after the numerical operation. -/
 inductive Move (b : Board) (n : Nat) : Nat → Prop
-  | slide (e : Bool) {m : Nat} (pos : 0 < m) (eq : n=m+b.skip e) : Move b n m
+  | slide {m : Nat} (pos : 0 < m) (eq : n=m+b.skip) : Move b n m
   | grow : Move b n (n+b.rise)
   | contract (r : Ratio) {d m : Nat} (h : 7 ≤ d) (pos : 0 < m)
       (input : n=r.den*d) (output : m+b.fee r=r.num*d) : Move b n m
@@ -18,7 +18,7 @@ def idle (n : Nat) := ray 1 (P^n) (1-P^n)
 
 theorem Move.pos {b : Board} {n m : Nat} (op : Move b n m) (hn : 0 < n) : 0 < m := by
   cases op with
-  | slide _ pos _ | contract _ _ pos _ _ => exact pos
+  | slide pos _ | contract _ _ pos _ _ => exact pos
   | grow => omega
 
 namespace Test
@@ -28,13 +28,14 @@ variable (t : Test) {n k : Nat}
 def issue (c : Command) (n : Nat) := t.run ((Key.command t.board c).act (idle n))
 
 theorem choose (hn : 0 < n) : t.issue .pick n ⤳ t.menu n := by
-  have act := Pipe.port_act (c := 1) (s := 12*C) (q := Q) (h := -107)
-    (by decide) (by decide) (P^n) (1-P^n)
-  rw [show 1-P^n+ -107*P^n = 1-108*P^n by ring] at act
+  have act : SameLine ((Key.command t.board .pick).act (idle n))
+      (wire Q kick (P^n*T) (T-27*L*P^n)) := by
+    rw [Key.command,Pipe.port,idle,ray,wire,Pipe.change_act,wire]
+    exact scaled (s := 1) (by decide) (by ring) (by ring)
   exact (t.reader.same act).thenDo (t.firstGuess hn)
 
-theorem slide (e : Bool) (n : Nat) : t.issue (.slide e) n ⤳ t.pay (t.board.skip e) n := by
-  let tail := (Pipe.drain (t.board.skip e)).chain t.board.load
+theorem slide (n : Nat) : t.issue .slide n ⤳ t.pay t.board.skip n := by
+  let tail := (Pipe.drain t.board.skip).chain t.board.load
   have act := Pipe.port_act (c := 1) (s := 1) (q := 0) (h := 1)
     (by decide) (by decide) (P^n) (1-P^n)
   rw [show 1-P^n+1*P^n = 1 by ring] at act
@@ -60,9 +61,9 @@ the new exponent against the same periodic table. -/
 theorem decode (hn : 0 < n) (op : Command) (hit : (t.issue op n).within k) :
     ∃ m, Move t.board n m ∧ (t.pending m).within k := by
   cases op with
-  | slide e =>
-    obtain ⟨lo,rest⟩ := (t.slide e n).1 k hit
-    exact ⟨_, .slide e (by omega) (by omega),rest⟩
+  | slide =>
+    obtain ⟨lo,rest⟩ := (t.slide n).1 k hit
+    exact ⟨_, .slide (by omega) (by omega),rest⟩
   | rise => exact ⟨_,.grow,(t.grow hn).1 k hit⟩
   | pick =>
     obtain ⟨r, d, pos, eq, enough, next⟩ := (t.choose hn).1 k hit
@@ -71,9 +72,9 @@ theorem decode (hn : 0 < n) (op : Command) (hit : (t.issue op n).within k) :
 theorem encode {m : Nat} (hn : 0 < n) (step : Move t.board n m) (h : (t.pending m).succeeds) :
     ∃ op, (t.issue op n).succeeds := by
   cases step with
-  | slide e pos eq =>
-    refine ⟨.slide e,(t.slide e n).2 ⟨by omega, ?_⟩⟩
-    rwa [show n-t.board.skip e=m by omega]
+  | slide pos eq =>
+    refine ⟨.slide,(t.slide n).2 ⟨by omega, ?_⟩⟩
+    rwa [show n-t.board.skip=m by omega]
   | grow => exact ⟨.rise,(t.grow hn).2 h⟩
   | contract r pos target input output =>
     refine ⟨.pick,(t.choose hn).2 ⟨r, _, pos, input, by omega, ?_⟩⟩

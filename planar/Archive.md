@@ -1,6 +1,13 @@
 # Earlier planar proofs
 
-The [19-matrix proof](README.md) is independent of these reductions.
+The [17-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 19 planar integer matrices
+
+The [signed 19-matrix version](https://github.com/forever-and-ever/math/tree/ea7658357563d90037e1211bdf6fdd4fbf1e40c4/planar)
+uses three translations, one for each direction through a table of crossings.
+It also gives the initial scan its own matrix, allowing smaller arithmetic
+coefficients. Replay with `scripts/check-planar.sh frontier` at that revision.
 
 ## Mortality of 33 planar integer matrices
 

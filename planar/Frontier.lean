@@ -15,4 +15,4 @@ verify_environment Planar
 #print axioms Planar.Street.reachable
 #print axioms Planar.Street.positive_reachable
 #print axioms Planar.Street.mortal_iff
-#print axioms Planar.Street.planar_19
+#print axioms Planar.Street.planar_17

@@ -12,14 +12,16 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [shared-digit construction](planar/README.md) gives **M₂(19)**:
-18 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 18 nonsingular controls: the endpoints are distinct, so the
-projective gap is nonempty. The open mortality counts in dimension two are 3–18.
+The [shared-digit construction](planar/README.md) gives **M₂(17)**:
+16 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 16 nonsingular controls: the endpoints are distinct, so the
+projective gap is nonempty. The open mortality counts in dimension two are 3–16.
 
 Three digit deletions read the table and serve as arithmetic loops. One letter
-changes the table phase and four commands leave the table. Ten more letters
-implement the arithmetic, including a split used in both guessing phases.
+changes the table phase and three commands leave it. Two translations suffice:
+input columns end in horizontal rows, and only the enabled keys have teeth
+above those rows. Nine more letters implement the arithmetic. The split and
+one marker scan each do two jobs; both gains and denominator changes agree.
 The price of sharing is that a split can interrupt the wrong calculation.
 Any further merger has to rule out these unintended words, not just produce
 the right answers on intended inputs. This is not a decidability lower bound.

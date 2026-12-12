@@ -37,10 +37,7 @@ theorem send {a : Key} {u : Vec2}
   Reader.prepend (r := t.reader) (a := a) (by
     change a ∈ Key.all
     cases a with
-    | issue op =>
-      cases op with
-      | slide e => cases e <;> decide
-      | _ => decide
+    | issue op => cases op <;> decide
     | _ => decide) act win
 
 theorem rotate {a : Key} (normal : a = .zero ∨ a = .one ∨ a = .two) :

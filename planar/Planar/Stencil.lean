@@ -15,8 +15,8 @@ structure Stencil where
   outside : ∀ n, 7*span ∣ n → ¬legal n
   spaced : ∀ n, legal n → 7 ∣ n
   cycle : ∀ n, 0 < n → (legal (n+7*span) ↔ legal n)
-  /-- One column or one lane. -/
-  skip : Bool → Nat
+  /-- One column. -/
+  skip : Nat
   /-- Charge at the return from a proportional operation. -/
   fee : Ratio → Nat
   /-- Row length. -/

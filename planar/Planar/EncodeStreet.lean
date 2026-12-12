@@ -1,11 +1,11 @@
 import Planar.Settlement
 
 /-!
-# Writing a call into the table
+# Walking to a tooth
 
-Reach an enabled crossing, descend one slot at a time while writing the
-key in the middle, then advance to the last row. No bound on the length
-of the prefix of counter tests is required.
+All landings are below every horizontal bar. A walk ascends its own
+column, turns right along the bar, then takes a single step up to a
+permitted tooth. A last test instead opens the way to the answer column.
 -/
 
 namespace Planar.Street
@@ -13,100 +13,72 @@ open Mortality OneCounter Sieve
 
 variable {x i l c j d s : Nat}
 
-private theorem roadway (x : Nat) (size : l<slots) (row : l%4=0) (col : High c)
-    (ridge : last<l → c=input 278) : Site x l c := by
-  have bound : 0 < c ∧ c ≤ goal := by
-    rcases col with ⟨q,hq,rfl⟩ | ⟨r,q,hq,rfl⟩ | rfl
-    · have := input_bound hq; unfold goal; omega
-    · have := key_bound r hq; unfold goal; omega
-    · decide
-  exact ⟨size,bound.1,bound.2,by omega,fun _ => col,fun h => ⟨row,ridge h⟩,
-    fun _ h => False.elim (by omega),fun _ h => False.elim (by omega)⟩
+theorem entry (x : Nat) (small : s≤278) (low : l<5999) : Site x l (input s) :=
+  ⟨by unfold slots; omega,s,.inputLine small (.inl (by unfold row; omega))⟩
 
-theorem high (x : Nat) (slot : l≤last) (row : l%4=0) (col : High c) : Site x l c :=
-  roadway x (lt_of_le_of_lt slot (by decide)) row col (fun h => False.elim ((not_lt.mpr slot) h))
+theorem endSite (x : Nat) : Site x last goal :=
+  ⟨by decide,1,.answer le_rfl⟩
 
-private theorem along (e : Bool) (p : Site x l c) (q : Site x j d)
-    (eq : if e then l=j+1 ∧ c=d else l=j ∧ d=c+1) :
-    program.Step (pack x l c) (pack x j d) :=
-  slide_encode e (encode p) (encode q) q eq
+theorem exitSite (small : s≤278) (req : Request x s d) : Site x (row s+1) d :=
+  ⟨by unfold row slots; omega,s,.tooth small req⟩
 
-private theorem rows (x : Nat) (col : High c) (start : l%4=0) (finish : j%4=0)
-    (le : l≤j) (size : j<slots) (ridge : last<j → c=input 278) :
+private theorem climb (le : l≤j) (along : ∀ i, l ≤ i → i≤j → Site x i c) :
     Reaches program.Step (pack x l c) (pack x j c) := by
-  have site {u : Nat} (h : u≤j) (row : u%4=0) : Site x u c :=
-    roadway x (lt_of_le_of_lt h size) row col (fun hi => ridge (lt_of_lt_of_le hi h))
-  have walk (k : Nat) (endAt : l+4*k≤j) :
-      Reaches program.Step (pack x l c) (pack x (l+4*k) c) := by
-    induction k with
-    | zero => exact .refl _
-    | succ k ih =>
-      have a := site (by omega : l+4*k≤j) (by omega)
-      have b := site endAt (by omega)
-      exact .tail (ih (by omega)) (rise_encode (encode a) (encode b) b (.inl ⟨rfl,by omega⟩))
-  simpa only [show l+4*((j-l)/4)=j by omega] using walk ((j-l)/4) (by omega)
+  induction j, le using Nat.le_induction with
+  | base => exact .refl _
+  | succ j h ih =>
+    have a := along j h (by omega)
+    have b := along (j+1) (by omega) le_rfl
+    exact (ih fun i lo hi => along i lo (by omega)).tail
+      (rise_encode (encode a) (encode b) b (.inl ⟨rfl,rfl⟩))
 
-private theorem editSite (x : Nat) (hi : 8*i+4≤last) (lo : 0 < c) (upper : c≤goal) :
-    Site x (8*i+2) c :=
-  ⟨lt_of_le_of_lt (by omega : 8*i+2≤last) (by decide),lo,upper,by omega,fun _ => False.elim (by omega),
-    fun _ => False.elim (by omega),fun _ _ => False.elim (by omega),fun _ _ => False.elim (by omega)⟩
-
-private theorem writeKey (x : Nat) (hi : 8*i+4≤last) (lo : 0 < c) (le : c≤d) (upper : d≤goal) :
-    Reaches program.Step (pack x (8*i+2) c) (pack x (8*i+2) d) := by
+private theorem traverse (le : c≤d) (along : ∀ i, c ≤ i → i≤d → Site x l i) :
+    Reaches program.Step (pack x l c) (pack x l d) := by
   induction d, le using Nat.le_induction with
   | base => exact .refl _
   | succ d h ih =>
-    exact .tail (ih (by omega)) (along false
-      (editSite x hi (by omega) (by omega)) (editSite x hi (by omega) upper) ⟨rfl,rfl⟩)
+    have a := along d h (by omega)
+    have b := along (d+1) (by omega) le_rfl
+    exact (ih fun i lo hi => along i lo (by omega)).tail
+      (slide_encode (encode a) (encode b) b)
 
-private theorem enterSite (gate : Open x i s d) : Site x (8*i+3) (input s) := by
-  have hi := gate.bounded
-  have b := input_bound gate.small
-  refine ⟨lt_of_le_of_lt (by omega : 8*i+3≤last) (by decide),b.1,by unfold goal; omega,by omega,
-    fun _ => False.elim (by omega),fun _ => False.elim (by omega),?_,fun _ _ => False.elim (by omega)⟩
-  intro j eq
-  obtain rfl : j=i := by omega
-  exact ⟨s,d,gate,rfl⟩
+private theorem reachBar (x : Nat) (small : s≤278) (low : l<5999) :
+    Reaches program.Step (pack x l (input s)) (pack x (row s) (input s)) :=
+  climb (by unfold row; omega) fun _ _ hi =>
+    ⟨by unfold row at hi; unfold slots; omega,s,.inputLine small (.inl hi)⟩
 
-private theorem leaveSite (gate : Open x i s d) : Site x (8*i+1) d := by
-  have hi := gate.bounded
-  have b := gate.enabled.bound
-  refine ⟨lt_of_le_of_lt (by omega : 8*i+1≤last) (by decide),by omega,b.2.1,by omega,
-    fun _ => False.elim (by omega),fun _ => False.elim (by omega),fun _ _ => False.elim (by omega),?_⟩
-  intro j eq
-  obtain rfl : j=i := by omega
-  exact ⟨s,gate⟩
+theorem route (small : s≤278) (low : l<5999) (req : Request x s d) :
+    Reaches program.Step (pack x l (input s)) (pack x (row s+1) d) := by
+  have src := input_bound small
+  have dst := req.bound
+  have le : input s≤d := by omega
+  have bar (i : Nat) (lo : input s ≤ i) (hi : i≤d) : Site x (row s) i :=
+    ⟨by unfold row slots; omega,s,.bar small lo (by unfold goal; omega)
+      (fun eq => False.elim (by unfold goal at eq; omega))⟩
+  have a := bar d le le_rfl
+  have b := exitSite small req
+  exact ((reachBar x small low).trans (traverse le bar)).tail
+    (rise_encode (encode a) (encode b) b (.inl ⟨rfl,rfl⟩))
 
-theorem route (hs : s≤278) (h : Request x s d) :
-    Reaches program.Step (pack x 0 (input s)) (pack x last d) := by
-  let i := lane s d
-  have gate : Open x i s d := ⟨rfl,hs,h⟩
-  have hi := gate.bounded
-  have src : High (input s) := .inl ⟨s,hs,rfl⟩
-  have dst : High d := by
-    rcases h with ⟨eq,_⟩ | ⟨e,he,r,_,_,_,eq⟩
-    · exact .inr (.inr eq)
-    · exact .inr (.inl ⟨r,_,(Network.bounds he).2.1,eq⟩)
-  have left := input_bound hs
-  have right := h.bound
-  have small := lt_of_le_of_lt hi (by decide : last<slots)
-  have arrival := rows (l := 0) x src rfl (by omega) (by omega) small (by omega)
-  have first := along true (high x hi (by omega) src) (enterSite gate) ⟨rfl,rfl⟩
-  have second := along true (enterSite gate) (editSite x hi left.1 (by omega)) ⟨rfl,rfl⟩
-  have write := writeKey x hi left.1 (by omega) right.2.1
-  have third := along true (editSite x hi (by omega) right.2.1) (leaveSite gate) ⟨rfl,rfl⟩
-  have fourth := along true (leaveSite gate) (high x (by omega : 8*i≤last) (by omega) dst)
-    ⟨rfl,rfl⟩
-  have exit := rows (l := 8*i) (j := last) x dst (by omega) rfl (by omega) (by decide) (by omega)
-  exact (((((arrival.tail first).tail second).trans write).tail third).tail fourth).trans exit
+theorem report (small : s≤278) (low : l<5999) (test : Tests x s 1) :
+    Reaches program.Step (pack x l (input s)) (pack x last goal) := by
+  have le : input s≤goal := by have := input_bound small; unfold goal; omega
+  have top : row s≤last := by unfold row last; omega
+  have bar (i : Nat) (lo : input s ≤ i) (hi : i≤goal) : Site x (row s) i := by
+    refine ⟨lt_of_le_of_lt top (by decide),?_⟩
+    rcases lt_or_eq_of_le hi with lt|rfl
+    · exact ⟨s,.bar small lo lt (fun _ => test)⟩
+    · exact ⟨1,.answer top⟩
+  exact ((reachBar x small low).trans (traverse le bar)).trans
+    (climb top fun _ _ hi => ⟨lt_of_le_of_lt hi (by decide),1,.answer hi⟩)
 
-theorem increment (x : Nat) :
-    Reaches program.Step (pack x 0 (input 278)) (pack (x+1) 0 (input 278)) := by
-  have col : High (input 278) := .inl ⟨278,le_rfl,rfl⟩
-  have endAt := roadway (l := slots-4) x (by decide) (by decide) col (fun _ => rfl)
-  have start := high (l := 0) (x+1) (by decide) rfl col
-  have walk := rows (l := 0) (j := slots-4) x col rfl (by decide) (by decide) (by decide)
-    (fun _ => rfl)
-  exact walk.tail (rise_encode (encode endAt) (encode start) start (.inr ⟨rfl,rfl,rfl⟩))
+theorem increment (x : Nat) (low : l<5999) :
+    Reaches program.Step (pack x l (input 278)) (pack (x+1) 0 (input 278)) := by
+  have column (i : Nat) (_ : l ≤ i) (h : i≤slots-1) : Site x i (input 278) :=
+    ⟨by unfold slots at h ⊢; omega,278,.inputLine le_rfl (.inr rfl)⟩
+  have le : l≤slots-1 := by unfold slots; omega
+  have exit := column _ le le_rfl
+  have start := entry (x+1) (s := 278) le_rfl (l := 0) (by decide)
+  exact (climb le column).tail (rise_encode (encode exit) (encode start) start (.inr ⟨rfl,rfl,rfl⟩))
 
 end Planar.Street

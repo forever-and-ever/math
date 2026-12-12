@@ -1,11 +1,10 @@
 import Planar.Settlement
 
 /-!
-# Decoding a walk through the table
+# Decoding a walk through the comb
 
-The cursor records the simulated computation that justifies the
-current column. An unfinished crossing already specifies its destination;
-leaving that crossing necessarily writes the specified key.
+Only the last step onto the answer column can change the label during a
+translation. Every arithmetic departure from a tooth authenticates a request.
 -/
 
 namespace Planar.Street
@@ -20,115 +19,89 @@ private theorem reset (x : Nat) : Run x 278 := by
   | zero => exact .refl _
   | succ x ih => exact .tail ih (cleanup x)
 
-/-- An arithmetic result waiting to be installed, or the final destination. -/
-def Ready (x d : Nat) : Prop :=
-  (d=goal ∧ Run x 1) ∨
-    ∃ r s y, s≤278 ∧ d=key r s ∧ Effect r x y ∧ Run y s
+variable {x l c y j d n m s t : Nat}
 
-variable {x l c y j d n m s i : Nat}
+/-- Geometric information needed for the two translations. -/
+private theorem position (h : Road x s l c) :
+    s≤278 ∧ ((c=input s ∧ (l≤row s ∨ s=278)) ∨
+      (l=row s ∧ input s≤c ∧ c<goal ∧ (c+1=goal → Tests x s 1)) ∨
+      (l=row s+1 ∧ 4000≤c ∧ c≤35060 ∧ 2 ∣ c) ∨ (c=goal ∧ s=1)) := by
+  cases h with
+  | inputLine small top => exact ⟨small,.inl ⟨rfl,top⟩⟩
+  | bar small lo hi endAt => exact ⟨small,.inr (.inl ⟨rfl,lo,hi,endAt⟩)⟩
+  | tooth small gate => exact ⟨small,.inr (.inr (.inl ⟨rfl,gate.bound⟩))⟩
+  | answer => exact ⟨by decide,.inr (.inr (.inr ⟨rfl,rfl⟩))⟩
 
-theorem Ready.large (h : Ready x d) : 240000 ≤ d := by
-  rcases h with ⟨rfl,_⟩|⟨r,_,_,hs,rfl,_⟩
-  · decide
-  · exact (key_bound r hs).1
+private theorem up (a : Road x s l c) (b : Road x t (l+1) c) : s=t := by
+  have left := position a
+  have right := position b
+  unfold input row goal at left right
+  omega
 
-private theorem write (request : Request x s d) (run : Run x s) : Ready x d := by
-  rcases request with ⟨rfl,endAt⟩|⟨e,he,r,op,tests,⟨u,exec⟩,rfl⟩
-  · exact .inl ⟨rfl,run.trans (Tests.realize endAt)⟩
-  · exact .inr ⟨r,_,u,(Network.bounds he).2.1,rfl,effect op exec,
-      (run.trans (Tests.realize tests)).tail ⟨e,he,rfl,rfl,exec⟩⟩
+private theorem across (a : Road x s l c) (b : Road x t l (c+1)) : Tests x s t := by
+  have left := position a
+  have right := position b
+  unfold input row goal at left right
+  by_cases same : s=t
+  · rw [same]; exact .refl _
+  have stop : t=1 := by omega
+  rw [stop]
+  rcases left.2 with line|⟨_,_,_,test⟩|tooth|done
+  · omega
+  · exact test (by omega)
+  · omega
+  · omega
 
-/-- Justification of a reached physical position. -/
-inductive Cursor : Nat → Nat → Nat → Prop
-  | reading {x l q : Nat} (high : l%4=0) (bound : q≤278) (run : Run x q) :
-      Cursor x l (input q)
-  | editing {x l c i s d : Nat} (slot : l=8*i+3 ∨ l=8*i+2)
-      (gate : Open x i s d) (job : Ready x d) : Cursor x l c
-  | keyed {x l d : Nat} (slot : l%4=0 ∨ l%8=1) (job : Ready x d) : Cursor x l d
+/-- The current table position carries a reachable label. -/
+def Cursor (x l c : Nat) := ∃ s, Road x s l c ∧ Run x s
 
-private theorem row (state : Cursor x l c) (p : Site x l c) (q : Site x (l+4) c) :
-    Cursor x (l+4) c := by
-  have high : l%4=0 := by have := p.lanes; have := q.lanes; omega
-  cases state with
-  | reading _ bound run => exact .reading (by omega) bound run
-  | editing lane _ _ => omega
-  | keyed _ ready => exact .keyed (.inl (by omega)) ready
+private theorem resetAt (x l : Nat) : Cursor x l (input 278) :=
+  ⟨278,.inputLine le_rfl (.inr rfl),reset x⟩
 
-private theorem column (state : Cursor x l c) (p : Site x l c) (q : Site x l (c+1)) :
-    Cursor x l (c+1) := by
-  have middle : l%8=2 := by
-    by_contra wrong
-    have := p.even wrong
-    have := q.even wrong
-    omega
-  cases state with
-  | reading high _ _ => omega
-  | editing slot gate job => exact .editing slot gate job
-  | keyed slot _ => omega
-
-private theorem entry (h : (l+1)%4=0) (p : Site x l c) :
-    ∃ i q d, l=8*i+3 ∧ Open x i q d ∧ c=input q := by
-  have slot : l=8*(l/8)+3 := by have := p.lanes; omega
-  obtain ⟨q,d,gate,src⟩ := p.enter _ slot
-  exact ⟨_,q,d,slot,gate,src⟩
-
-private theorem descend (state : Cursor x (l+1) c) (p : Site x l c) : Cursor x l c := by
-  cases state with
-  | reading high _ run =>
-    obtain ⟨i,s,d,slot,gate,src⟩ := entry high p
-    have eq := Nat.eq_of_mul_eq_mul_left (by decide : 0 < 12) (Nat.add_left_cancel src)
-    exact .editing (.inl slot) gate (write gate.enabled (eq ▸ run))
-  | @editing _ i _ _ slot gate job =>
-    rcases slot with first|second
-    · exact .editing (.inr (by omega)) gate job
-    · obtain ⟨_,other⟩ := p.leave i (by omega)
-      exact .keyed (.inr (by omega)) ((gate.unique other).2 ▸ job)
-  | keyed slot job =>
-    rcases slot with high|lower
-    · obtain ⟨_,_,_,_,gate,src⟩ := entry high p
-      have small := input_bound gate.small
-      have large := job.large
-      omega
-    · exact .keyed (.inl (by omega)) job
+private theorem take_call {r : Ratio} (req : Request x s (key r t)) (small : t≤278)
+    (run : Run x s) (update : Effect r x y) : Run y t := by
+  obtain ⟨e,he,p,op,tests,⟨z,fire⟩,eq⟩ := req
+  obtain ⟨rfl,same⟩ := key_unique small (Network.bounds he).2.1 eq
+  obtain rfl := update.unique (effect op fire)
+  rw [same]
+  exact (run.trans (Tests.realize tests)).tail ⟨e,he,rfl,rfl,fire⟩
 
 private theorem dispatch {r : Ratio} (state : Cursor x l c)
     (a : Code n x l c) (p : Site x l c) (b : Code m y j d) (q : Site y j d)
     (act : Call r n m) : Cursor y j d := by
-  rcases forced a p b q act with ⟨high,rfl⟩|⟨s,hs,slot,code,rfl,rfl,update⟩
-  · exact .reading high le_rfl (reset y)
-  cases state with
-  | reading _ bound _ =>
-    have small := input_bound bound
-    have large := key_bound r hs
-    omega
-  | editing whereAt _ _ => unfold last at slot; omega
-  | keyed _ job =>
-    rcases job with ⟨rfl,_⟩|⟨o,v,z,hv,rfl,old,run⟩
-    · have := key_bound r hs; unfold goal at code; omega
-    · obtain ⟨rfl,rfl⟩ := key_unique hv hs code
-      obtain rfl := old.unique update
-      exact .reading rfl hs run
+  rcases forced a p b q act with rfl|⟨t,ht,notRow,code,low,rfl,update⟩
+  · exact resetAt _ _
+  refine ⟨t,.inputLine ht (.inl (by unfold row; omega)),?_⟩
+  obtain ⟨s,road,run⟩ := state
+  have bounds := key_bound r ht
+  cases road with
+  | inputLine small => have := input_bound small; omega
+  | bar => exact False.elim (notRow _ rfl)
+  | tooth _ req => exact take_call (code ▸ req) ht run update
+  | answer => unfold goal at code; omega
 
 theorem advance (state : Cursor x l c)
     (a : Code n x l c) (p : Site x l c) (b : Code m y j d) (q : Site y j d)
     (move : Move program.board n m) : Cursor y j d := by
   cases move with
-  | slide e _ eq =>
-    obtain ⟨rfl,shift⟩ := slide_decode a p b q eq
-    cases e with
-    | true => obtain ⟨rfl,rfl⟩ := shift; exact descend state q
-    | false => obtain ⟨rfl,rfl⟩ := shift; exact column state p q
+  | slide _ eq =>
+    obtain ⟨rfl,rfl,rfl⟩ := slide_decode a p b q eq
+    obtain ⟨s,h,run⟩ := state
+    obtain ⟨_,t,k⟩ := q
+    exact ⟨t,k,run.trans (Tests.realize (across h k))⟩
   | grow =>
     obtain ⟨rfl,⟨rfl,rfl⟩|⟨rfl,rfl,rfl⟩⟩ := rise_decode a p b q
-    · exact row state p q
-    · exact .reading rfl le_rfl (reset _)
+    · obtain ⟨s,h,run⟩ := state
+      obtain ⟨_,t,k⟩ := q
+      exact ⟨t,k,up h k ▸ run⟩
+    · exact resetAt _ _
   | contract _ _ _ eq bill => exact dispatch state a p b q (move_cut eq bill)
 
 private theorem track (run : Reaches program.Step n m)
     (source : Code n 0 0 (input 278)) (p : Site 0 0 (input 278)) :
     ∃ x l c, Code m x l c ∧ Site x l c ∧ Cursor x l c := by
   induction run with
-  | refl => exact ⟨_,_,_,source,p,.reading rfl le_rfl (.refl _)⟩
+  | refl => exact ⟨_,_,_,source,p,resetAt _ _⟩
   | tail _ step ih =>
     obtain ⟨x,l,c,a,h,cursor⟩ := ih
     obtain ⟨op,y,j,d,b,q⟩ := step
@@ -139,13 +112,11 @@ theorem decode (run : Reaches program.Step n m)
     (target : Code m y last goal) (q : Site y last goal) : Run y 1 := by
   obtain ⟨x,l,c,a,site,cursor⟩ := track run source p
   obtain ⟨rfl,seat,col⟩ := a.unique site target q
-  cases cursor with
-  | reading _ b _ => have := input_bound b; unfold goal at col; omega
-  | editing slot _ _ => unfold last at seat; omega
-  | keyed _ job =>
-    rw [col] at job
-    rcases job with ⟨_,run⟩|⟨r,_,_,b,eq,_⟩
-    · exact run
-    · have := key_bound r b; unfold goal at eq; omega
+  obtain ⟨s,road,done⟩ := cursor
+  have layout := position road
+  unfold input goal at layout
+  unfold goal at col
+  have : s=1 := by omega
+  exact this ▸ done
 
 end Planar.Street

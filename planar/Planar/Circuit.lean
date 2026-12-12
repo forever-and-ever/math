@@ -1,9 +1,9 @@
 import Planar.Prefix
 
 /-!
-# The eighteen instructions
+# The sixteen instructions
 
-The three translations and the initial split start with the synchronized
+The two translations and the initial split start with the synchronized
 table exit. The three single-digit deletions also serve as loops in the
 two arithmetic charts. The same split can be taken in either guessing phase.
 -/
@@ -20,55 +20,61 @@ structure Board where
   load : Pipe
   /-- After synchronization remove the table, exposing the unary stream. -/
   strip : Pipe
-  /-- A column or a lane. -/
-  skip : Bool → Nat
+  /-- One column. -/
+  skip : Nat
   /-- Fixed subtraction after a contraction. -/
   fee : Ratio → Nat
   /-- Advance to the next row. -/
   rise : Nat
 
-/-- The second chart. -/
-abbrev Q : Int := 162
-/-- The common scale unit. -/
-abbrev C : Int := 6*(1-P)
+/-- Numerator and denominator of the first marker in the split chart.
+The ratio is chosen so the first scan can reuse the three-fifths scan. -/
+abbrev L : Int := 9*(1-P)
+/-- Denominator of the first marker. -/
+abbrev T : Int := 7+2*P
+/-- Offset of the guessing chart. -/
+abbrev Q : Int := 162*(1-P)*(8+P)*T
+/-- Common scale unit. -/
+abbrev C : Int := 6*(1-P)^2*(8+P)*T
 /-- Writing this digit forever gives exactly Q. -/
 abbrev ink : Int := 27*C
 /-- Gain after leaving a guessing phase. -/
-abbrev G : Int := 101
+abbrev G : Int := 2*(8+P)^2*T^2
 /-- Gain of the final three-fifths pulse. -/
-abbrev H : Int := 103
+abbrev H : Int := -108*(1-P)^2*T^2
+/-- Gain of the unsplit input, equal to 3CL/T. -/
+abbrev kick : Int := 162*(1-P)^3*(8+P)
 
-theorem ink_def : ink = Q*(1-P) := by unfold ink C; change 27*(6*(1-P))=162*(1-P); ring
+theorem ink_def : ink = Q*(1-P) := by decide
 
-/-- The four instructions available at an aligned end. -/
-inductive Command | slide (lane : Bool) | rise | pick deriving DecidableEq, Repr
+/-- The three instructions available at an aligned end. -/
+inductive Command | slide | rise | pick deriving DecidableEq, Repr
 
 /-- The alphabet, including the three shared rotations. -/
 inductive Key
   | zero | one | two
-  | agree | issue (op : Command) | split | second | arm
-  | half | third | test | twins | pair | confirm | triple
+  | agree | issue (op : Command) | split | arm
+  | half | third | test | twins | pair | mirror | triple
   deriving DecidableEq, Repr
 
 namespace Key
 
 /-- The entire fixed deck. -/
 def all : List Key :=
-  [.zero, .one, .two, .agree, .issue (.slide false), .issue (.slide true), .issue .rise,
-    .issue .pick, .split, .second, .arm, .half, .third, .test, .twins, .pair, .confirm, .triple]
+  [.zero, .one, .two, .agree, .issue .slide, .issue .rise,
+    .issue .pick, .split, .arm, .half, .third, .test, .twins, .pair, .mirror, .triple]
 
 /-- First digit. -/
 def guard : Key → Int
   | .zero => 0
   | .one | .agree | .issue _ | .split => ink
   | .two | .twins => 2*ink
-  | .second => 4*G
   | .arm => 6*ink
   | .half => Q-18*C
   | .third => Q+738*C
   | .test => 3*G
   | .pair => Q-729*C
-  | .confirm => Q-3*C
+  | .mirror => Q-3*C
   | .triple => -9*H
 
 /-- Further compulsory deletions before the change of coordinates. -/
@@ -82,7 +88,7 @@ def extra : Key → List Int
 /-- Complete digit guard. -/
 def code (a : Key) := a.guard :: a.extra
 
-/-- The synchronization signature, common to all four commands. -/
+/-- The synchronization signature, common to all three commands. -/
 abbrev stop : List Int := [ink,2*ink,0]
 
 /-- Subtract a fixed cost and read the address table. -/
@@ -90,10 +96,10 @@ def pay (b : Board) (r : Ratio) := (Pipe.drain (b.fee r)).chain b.load
 
 /-- The command acts on the stream after the mask has been removed. -/
 def command (b : Board) : Command → Pipe
-  | .slide e => (Pipe.port 1 0 1 1 (by decide) (by decide)).chain
-      ((Pipe.drain (b.skip e)).chain b.load)
+  | .slide => (Pipe.port 1 0 1 1 (by decide) (by decide)).chain
+      ((Pipe.drain b.skip).chain b.load)
   | .rise => Pipe.port 1 0 (-9*H) (1-27*P^(b.rise+b.fee .three)) (by decide) (by decide)
-  | .pick => Pipe.port 1 Q (12*C) (-107) (by decide) (by decide)
+  | .pick => Pipe.port T Q (kick*T) (T-27*L) (by decide) (by decide)
 
 /-- Changes of coordinates following the guards. -/
 def action (b : Board) : Key → Pipe
@@ -101,14 +107,13 @@ def action (b : Board) : Key → Pipe
   | .agree => Pipe.shift Q
   | .issue op => b.strip.chain (command b op)
   | .split => (Pipe.shift (-Q)).chain (Pipe.port (3*C) 0 G (-1) (by decide) (by decide))
-  | .second => Pipe.port (16*G) 0 (6*ink) 13 (by decide) (by decide)
   | .arm => Pipe.port (6*ink) Q (-C) 1 (by decide) (by decide)
   | .half => (Pipe.port (729*C) 0 1 (-27) (by decide) (by decide)).chain (pay b .half)
   | .third => (Pipe.port (-19683*C) 0 1 (-27) (by decide) (by decide)).chain (pay b .third)
   | .test => Pipe.port (-3*G) 0 (6*C) (-2) (by decide) (by decide)
   | .twins => Pipe.port (2*ink) Q (9*C) (P^2) (by decide) (by decide)
   | .pair => (Pipe.port (-6561*C) 0 1 9 (by decide) (by decide)).chain (pay b .two)
-  | .confirm => Pipe.port (-3*C) 0 H (-1) (by decide) (by decide)
+  | .mirror => Pipe.port (-3*C) 0 H (-1) (by decide) (by decide)
   | .triple => (Pipe.port (-243*H) 0 1 27 (by decide) (by decide)).chain (pay b .three)
 
 /-- Remaining factors after the first digit. -/

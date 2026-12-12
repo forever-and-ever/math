@@ -35,47 +35,54 @@ private theorem split {r a b u v : Nat}
 
 private theorem separate (a : Code n x l c) (p : Site x l c)
     (b : Code m y j d) (q : Site y j d) (act : Call r n m) :
-    (slots*(r.num*(x+1))+r.num*l=slots*(r.den*(y+1))+(r.den*j+r.num*last)) ∧
+    (slots*(r.num*(x+1))+r.num*l=slots*(r.den*(y+1))+(r.den*j+r.num*launch)) ∧
       r.den*d+r.num*origin r=r.den*12+r.num*c := by
   have src := p.bound
   have dst := q.bound
   refine split (r := width) ?_ ?_ ?_
   · cases r <;>
-      norm_num [Code,Call,Ratio.den,Ratio.num,fee,bias,scale,stride,width,slots,origin,last]
+      norm_num [Code,Call,Ratio.den,Ratio.num,fee,bias,scale,stride,width,slots,origin,launch]
         at a b act ⊢ <;> linarith only [a,b,act]
   · cases r <;> norm_num [Ratio.den,Ratio.num,origin,width] <;> omega
   · cases r <;> norm_num [Ratio.den,Ratio.num,width] <;> omega
 
+/-- The landing slot scales the number of slots above the launch line.
+A bar cannot fire: it lies one slot short of a multiple of thirty. -/
 theorem forced (a : Code n x l c) (p : Site x l c)
     (b : Code m y j d) (q : Site y j d) (act : Call r n m) :
-    (j%4=0 ∧ d=input 278) ∨
-    ∃ s ≤ 278, l=last ∧ c=key r s ∧ j=0 ∧ d=input s ∧ Effect r x y := by
+    d=input 278 ∨
+    ∃ s ≤ 278, (∀ u, l≠row u) ∧ c=key r s ∧ j<5999 ∧ d=input s ∧ Effect r x y := by
   by_cases high : last<j
   · exact .inl (q.ridge high)
   right
   obtain ⟨eq,align⟩ := separate a p b q act
   have src : l≤last := by
     by_contra! big
-    have corner := (p.ridge big).2
+    have corner := p.ridge big
     cases r <;> norm_num [Ratio.den,Ratio.num,origin,input] at align corner <;> omega
   have lo : r.num*l < slots := by
     unfold last at src
     cases r <;> norm_num [Ratio.num,slots] <;> omega
-  have hi : r.den*j+r.num*last < slots := by
+  have hi : r.den*j+r.num*launch < slots := by
     unfold last at high
-    cases r <;> norm_num [Ratio.num,Ratio.den,slots,last] <;> omega
+    cases r <;> norm_num [Ratio.num,Ratio.den,launch,slots] <;> omega
   obtain ⟨update,seat⟩ := split eq lo hi
-  obtain ⟨slot,rfl⟩ : l=last ∧ j=0 := by
-    cases r <;> simp only [Ratio.num,Ratio.den] at seat <;> omega
-  have low : d<240000 := by
+  have low : j<5999 := by
+    unfold last at src
+    cases r <;> norm_num [Ratio.num,Ratio.den,launch] at seat <;> linarith only [seat,src]
+  have notRow (u : Nat) : l≠row u := by
+    unfold row
+    cases r <;> norm_num [Ratio.num,Ratio.den,launch] at seat <;> omega
+  have left : d<goal := by
     have wide := p.bound.2
-    cases r <;> norm_num [Ratio.den,Ratio.num,origin] at align <;> linarith only [align,wide]
-  rcases q.across rfl with ⟨s,hs,rfl⟩ | ⟨k,t,ht,rfl⟩ | rfl
-  · refine ⟨s,hs,slot,?_,rfl,rfl,update.symm⟩
+    cases r <;> norm_num [Ratio.num,Ratio.den,origin,goal] at align ⊢ <;> linarith only [align,wide]
+  obtain ⟨_,s,h⟩ := q
+  cases h with
+  | inputLine small =>
+    refine ⟨s,small,notRow,?_,low,rfl,update.symm⟩
     cases r <;> norm_num [key,origin,pitch,input,Ratio.den,Ratio.num] at align ⊢ <;> linarith only [align]
-  · have := key_bound k ht
-    omega
-  · unfold goal at low; omega
+  | bar | tooth => unfold row at low; omega
+  | answer => omega
 
 theorem move_cut {z : Nat} (h : n=r.den*z) (bill : m+program.board.fee r=r.num*z) :
     Call r n m := by
@@ -83,20 +90,28 @@ theorem move_cut {z : Nat} (h : n=r.den*z) (bill : m+program.board.fee r=r.num*z
   rw [show m+fee r=r.num*z from bill,h]
   ring
 
-theorem settle {s : Nat} (a : Code n x last (key r s)) (p : Site x last (key r s))
-    (b : Code m y 0 (input s)) (q : Site y 0 (input s)) (act : Effect r x y) :
-    program.Step n m := by
+/-- The landing slot after a call from a tooth belonging to q. -/
+def landing (r : Ratio) (q : Nat) := (30/r.den)*r.num*q
+
+theorem landing_low (r : Ratio) {u : Nat} (h : u≤278) : landing r u<5999 := by
+  cases r <;> norm_num [landing,Ratio.den,Ratio.num] <;> omega
+
+theorem settle {s u : Nat}
+    (a : Code n x (row u+1) (key r s)) (p : Site x (row u+1) (key r s))
+    (b : Code m y (landing r u) (input s)) (q : Site y (landing r u) (input s))
+    (act : Effect r x y) : program.Step n m := by
+  have bill : Call r n m := by
+    cases r <;>
+      norm_num [Code,Effect,Call,Ratio.den,Ratio.num,key,origin,pitch,input,scale,stride,slots,
+        width,bias,row,launch,landing,fee] at a b act ⊢ <;> omega
   have size := a.size p
   have pos := b.size q
   have multiple : r.den ∣ n := by
-    norm_num [Code,scale,stride,width,slots] at a
-    cases r <;> simp only [Ratio.den] <;> omega
+    cases r <;> simp only [Call,Ratio.den,Ratio.num] at bill ⊢ <;> omega
   obtain ⟨z,eq⟩ := multiple
-  refine ⟨.contract r (d := z) ?_ (by omega) eq ?_,y,0,input s,b,q⟩
+  refine ⟨.contract r (d := z) ?_ (by omega) eq ?_,y,_,_,b,q⟩
   · cases r <;> simp only [Ratio.den] at eq <;> omega
   · change m+fee r=r.num*z
-    cases r <;>
-      norm_num [Code,Effect,Ratio.den,Ratio.num,key,origin,pitch,input,scale,stride,slots,
-        width,bias,last,fee] at a b act eq ⊢ <;> omega
+    cases r <;> simp only [Call,Ratio.den,Ratio.num] at bill eq ⊢ <;> omega
 
 end Planar.Street
