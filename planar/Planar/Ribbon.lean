@@ -58,15 +58,11 @@ namespace Ribbon
 variable (r : Ribbon)
 
 /-- The unmodified cell value. -/
-def entry (c : Cell) := digits (c.digits false false)
+def entry (c : Cell) := digits (c.digits false)
 
-/-- Constant bias after activation. -/
-def bias (post : Bool) : Int := if post then Q else 0
-
-theorem stamp (c : Cell) (post marker : Bool) :
-    digits (c.digits post marker) =
-      entry c + bias post*(1-cellBase) - ink*P^6*(if marker then 1 else 0) := by
-  cases c <;> cases post <;> cases marker <;> rfl
+theorem stamp (c : Cell) (marker : Bool) :
+    digits (c.digits marker) = entry c - ink*P^6*(if marker then 1 else 0) := by
+  cases c <;> cases marker <;> rfl
 
 /-- Low-order value of k consecutive cells. -/
 def pack (i : Nat) : Nat → Int
@@ -123,11 +119,11 @@ theorem unit (n : Nat) : ¬P ∣ r.den n := by
     ((codingPrime_isPrime.int_dvd_mul hit).resolve_left r.safe)
 
 /-- Numerator of the superposition. -/
-def num (post : Bool) (i z n : Nat) :=
-  bias post*r.den n + r.word i*(1-P^sizeOfData n) - ink*P^6*cellBase^z*r.base
+def num (i z n : Nat) :=
+  r.word i*(1-P^sizeOfData n) - ink*P^6*cellBase^z*r.base
 
 /-- The table and data at the start of one cell. -/
-def mix (post : Bool) (i z n : Nat) := integerVector (r.num post i z n) (r.den n)
+def mix (i z n : Nat) := integerVector (r.num i z n) (r.den n)
 
 private theorem decrement (z n : Nat) :
     cellBase^z = (if z==0 then (1:Int) else 0)*(1-P^sizeOfData n)+cellBase*cellBase^(next n z) := by
@@ -135,10 +131,10 @@ private theorem decrement (z n : Nat) :
   | zero => simp [next, sizeOfData, pow_mul, cellBase, pow_succ']
   | succ z => simp [next, pow_succ']
 
-theorem cell_eq (post : Bool) (i z n : Nat) :
-    r.mix post i z n = wrap ((r.cell i).digits post (z==0))
-      (r.num post (i+1) (next n z) n) (r.den n) := by
-  have len : ((r.cell i).digits post (z==0)).length = 7 := by cases post <;> rfl
+theorem cell_eq (i z n : Nat) :
+    r.mix i z n = wrap ((r.cell i).digits (z==0))
+      (r.num (i+1) (next n z) n) (r.den n) := by
+  have len : ((r.cell i).digits (z==0)).length = 7 := by rfl
   rw [mix, wrap, stamp, len]
   congr 1
   change _ = _ + cellBase*_
@@ -146,26 +142,17 @@ theorem cell_eq (post : Bool) (i z n : Nat) :
   rw [r.rotate i,decrement z n]
   ring
 
-theorem read (post : Bool) (i z n : Nat) :
-    Spells (r.mix post i z n) ((r.cell i).digits post (z==0))
-      (r.mix post (i+1) (next n z) n) := by
+theorem read (i z n : Nat) :
+    Spells (r.mix i z n) ((r.cell i).digits (z==0))
+      (r.mix (i+1) (next n z) n) := by
   rw [r.cell_eq]
   exact wrapped _ _ (r.unit n)
 
-theorem begins (post : Bool) (i z n : Nat) : Window (r.mix post i z n) (Cell.start post) := by
-  have data := r.read post i z n
+theorem begins (i z n : Nat) : Window (r.mix i z n) Cell.start := by
+  have data := r.read i z n
   simp only [Cell.digits, Cell.lead,List.append_assoc] at data
   obtain ⟨_,front,_⟩ := data.cut
   exact front.initial
-
-theorem activate (i z n : Nat) :
-    SameLine ((Pipe.shift Q).act (r.mix false i z n)) (r.mix true i z n) := by
-  rw [mix,Pipe.shift,Pipe.change_act,mix]
-  have eq : 1*r.num false i z n + Q*r.den n = r.num true i z n := by
-    simp only [num,bias,Bool.false_eq_true,↓reduceIte]
-    ring
-  rw [eq, mul_zero, zero_mul, zero_add, one_mul]
-  exact .refl _
 
 end Ribbon
 end Planar.Sieve

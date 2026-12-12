@@ -12,13 +12,16 @@ structure Stencil where
   positive : 0 < span
   /-- Legal counter exponents. -/
   legal : Nat → Prop
-  outside : ∀ n, 7*span ∣ n → ¬legal n
+  full : ∀ n, 7*span ∣ n → legal n
+  multiples : ∀ {n m}, legal n → n ∣ m → legal m
   spaced : ∀ n, legal n → 7 ∣ n
   cycle : ∀ n, 0 < n → (legal (n+7*span) ↔ legal n)
   /-- One column. -/
   skip : Nat
   /-- Charge at the return from a proportional operation. -/
   fee : Ratio → Nat
+  /-- One compulsory zero after a half marker. -/
+  halfCharge : 0 < fee .half
   /-- Row length. -/
   rise : Nat
 
@@ -27,14 +30,14 @@ variable (s : Stencil)
 
 open Classical in
 /-- A permitted address selects the first code. The last cell always
-carries a delimiter, which is not an address. -/
+carries a delimiter, which also admits a marker. -/
 noncomputable def tab (i : Nat) : Cell :=
   if s.span ∣ i+1 then .endMark else if s.legal (sizeOfData i) then .free else .blank
 
-theorem tab_free (i : Nat) : s.tab i=.free ↔ s.legal (sizeOfData i) := by
+theorem tab_live (i : Nat) : s.tab i≠.blank ↔ s.legal (sizeOfData i) := by
   by_cases edge : s.span ∣ i+1
-  · have bad := s.outside _ (Nat.mul_dvd_mul_left 7 edge)
-    simp [tab,edge, sizeOfData,bad]
+  · have good := s.full _ (Nat.mul_dvd_mul_left 7 edge)
+    simp [tab,edge,good,sizeOfData]
   · simp [tab,edge]
 
 private theorem periodic (i : Nat) : s.tab (i+s.span)=s.tab i := by
@@ -57,7 +60,7 @@ noncomputable def ribbon : Ribbon where
 
 /-- Complete deck data. -/
 noncomputable def board : Board :=
-  ⟨s.ribbon.load,s.ribbon.strip,s.skip,s.fee,s.rise⟩
+  ⟨s.ribbon.load,s.ribbon.strip,s.skip,s.fee,s.halfCharge,s.rise⟩
 
 /-- A numerical step which lands in the table. -/
 def Step (n m : Nat) := Move s.board n m ∧ s.legal m

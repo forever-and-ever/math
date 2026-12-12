@@ -1,117 +1,138 @@
 import Planar.Motion
 
 /-!
-# Authentication by column spacing
+# Authentication of arithmetic calls
 
-Modulo one slot the arithmetic equation has no wrap-around. Outside
-the cleanup column, the same is true modulo a counter stride. The only
-possible exception is harmless: any arrival in the cleanup column could
-have been reached by cleanup alone.
+The column equation excludes the calibration path as a source. In the
+program, the slot equation puts every destination below the bars and
+rules out every source except a tooth.
 -/
 
-namespace Planar.Street
-open Mortality OneCounter Sieve
-set_option maxRecDepth 12000
-set_option maxHeartbeats 3000000
+namespace Planar.Street.Gauge
+open Mortality OneCounter Sieve Locks
+variable {g : Gauge} {w c n m x y j l s t d : Nat} {r : Ratio}
 
-/-- Arithmetic relation between addresses, with the step fee included. -/
-def Call (r : Ratio) (n m : Nat) := r.den*(m+fee r)=r.num*n
-
-variable {r : Ratio} {n m x y l j c d : Nat}
-
-private theorem split {r a b u v : Nat}
-    (eq : r*u+a=r*v+b) (lo : a<r) (hi : b<r) : u=v ∧ a=b := by
-  have same : u=v := by
-    rcases lt_trichotomy u v with lt|e|gt
-    · have h := Nat.mul_le_mul_left r lt
-      rw [Nat.mul_succ] at h
-      omega
-    · exact e
-    · have h := Nat.mul_le_mul_left r gt
-      rw [Nat.mul_succ] at h
-      omega
-  subst v
-  exact ⟨rfl,Nat.add_left_cancel eq⟩
-
-private theorem separate (a : Code n x l c) (p : Site x l c)
-    (b : Code m y j d) (q : Site y j d) (act : Call r n m) :
-    (slots*(r.num*(x+1))+r.num*l=slots*(r.den*(y+1))+(r.den*j+r.num*launch)) ∧
-      r.den*d+r.num*origin r=r.den*12+r.num*c := by
-  have src := p.bound
-  have dst := q.bound
-  refine split (r := width) ?_ ?_ ?_
-  · cases r <;>
-      norm_num [Code,Call,Ratio.den,Ratio.num,fee,bias,scale,stride,width,slots,origin,launch]
-        at a b act ⊢ <;> linarith only [a,b,act]
-  · cases r <;> norm_num [Ratio.den,Ratio.num,origin,width] <;> omega
-  · cases r <;> norm_num [Ratio.den,Ratio.num,width] <;> omega
-
-/-- The landing slot scales the number of slots above the launch line.
-A bar cannot fire: it lies one slot short of a multiple of thirty. -/
-theorem forced (a : Code n x l c) (p : Site x l c)
-    (b : Code m y j d) (q : Site y j d) (act : Call r n m) :
-    d=input 278 ∨
-    ∃ s ≤ 278, (∀ u, l≠row u) ∧ c=key r s ∧ j<5999 ∧ d=input s ∧ Effect r x y := by
-  by_cases high : last<j
-  · exact .inl (q.ridge high)
-  right
-  obtain ⟨eq,align⟩ := separate a p b q act
-  have src : l≤last := by
-    by_contra! big
-    have corner := p.ridge big
-    cases r <;> norm_num [Ratio.den,Ratio.num,origin,input] at align corner <;> omega
-  have lo : r.num*l < slots := by
-    unfold last at src
-    cases r <;> norm_num [Ratio.num,slots] <;> omega
-  have hi : r.den*j+r.num*launch < slots := by
-    unfold last at high
-    cases r <;> norm_num [Ratio.num,Ratio.den,launch,slots] <;> omega
-  obtain ⟨update,seat⟩ := split eq lo hi
-  have low : j<5999 := by
-    unfold last at src
-    cases r <;> norm_num [Ratio.num,Ratio.den,launch] at seat <;> linarith only [seat,src]
-  have notRow (u : Nat) : l≠row u := by
-    unfold row
-    cases r <;> norm_num [Ratio.num,Ratio.den,launch] at seat <;> omega
-  have left : d<goal := by
-    have wide := p.bound.2
-    cases r <;> norm_num [Ratio.num,Ratio.den,origin,goal] at align ⊢ <;> linarith only [align,wide]
-  obtain ⟨_,s,h⟩ := q
-  cases h with
-  | inputLine small =>
-    refine ⟨s,small,notRow,?_,low,rfl,update.symm⟩
-    cases r <;> norm_num [key,origin,pitch,input,Ratio.den,Ratio.num] at align ⊢ <;> linarith only [align]
-  | bar | tooth => unfold row at low; omega
-  | answer => omega
-
-theorem move_cut {z : Nat} (h : n=r.den*z) (bill : m+program.board.fee r=r.num*z) :
-    Call r n m := by
+/-- The intended key and landing line satisfy the physical equation. -/
+theorem discharge (src : g.Code n (g.level x l) (ramp+key r t))
+    (dst : g.Code m (g.level y j) (ramp+input t)) (act : Effect r x y)
+    (seat : r.num*l=r.den*j+r.num*launch) : g.Call r n m := by
+  have col : r.den*input t+r.num*origin r=r.num*key r t := by
+    cases r <;> simp only [Ratio.den,Ratio.num,input,origin,key,pitch] <;> ring
+  have cost := (g.priced r).2
+  unfold Code level at src dst
+  unfold stride at cost
   unfold Call
-  rw [show m+fee r=r.num*z from bill,h]
-  ring
+  linarith only [cost,col,congrArg (g.width * ·) seat,
+    congrArg (g.width*g.slots * ·) (show r.den*(y+1)=r.num*(x+1) from act),
+    congrArg (r.num * ·) src,congrArg (r.den * ·) dst]
 
-/-- The landing slot after a call from a tooth belonging to q. -/
-def landing (r : Ratio) (q : Nat) := (30/r.den)*r.num*q
+private theorem noAxis (r : Ratio) (c : Nat)
+    (col : r.den*ramp+r.num*c=r.num*(ramp+origin r)) : False := by
+  cases r <;> norm_num [Ratio.den,Ratio.num,ramp,origin] at col <;> omega
 
-theorem landing_low (r : Ratio) {u : Nat} (h : u≤278) : landing r u<5999 := by
-  cases r <;> norm_num [landing,Ratio.den,Ratio.num] <;> omega
+/-- A jump from a locked prefix would have to land well inside
+the calibration path. Its first lock already rules this out. -/
+private theorem skipLocked (lock : Locked w c) (code : g.Code n w c)
+    (op : g.Call r n m) (ok : g.Legal m) : False := by
+  have small := lock.small
+  unfold ramp at small
+  cases op.landing code (by unfold ramp goal; omega) ok with
+  | axis align => exact noAxis r c align
+  | @path i lo hi col _ test =>
+    have live : 0<c ∧ 3*launch < i-1 := by
+      cases r <;> norm_num [Ratio.den,Ratio.num,origin,launch,ramp] at col ⊢ <;> omega
+    have initial := (Nat.gcd_dvd_left anchor (i-1)).trans (lock.anchored live.1)
+    have zero := (dvd_mul_of_dvd_right initial r.num).modEq_zero_nat
+    exact anchor_block r live.2 (by omega) (Nat.modEq_zero_iff_dvd.mp (test.symm.trans zero))
+  | comb _ _ col =>
+    cases r <;> norm_num [Ratio.den,Ratio.num,origin,ramp] at col <;> omega
 
-theorem settle {s u : Nat}
-    (a : Code n x (row u+1) (key r s)) (p : Site x (row u+1) (key r s))
-    (b : Code m y (landing r u) (input s)) (q : Site y (landing r u) (input s))
-    (act : Effect r x y) : program.Step n m := by
-  have bill : Call r n m := by
-    cases r <;>
-      norm_num [Code,Effect,Call,Ratio.den,Ratio.num,key,origin,pitch,input,scale,stride,slots,
-        width,bias,row,launch,landing,fee] at a b act ⊢ <;> omega
-  have size := a.size p
-  have pos := b.size q
-  have multiple : r.den ∣ n := by
-    cases r <;> simp only [Call,Ratio.den,Ratio.num] at bill ⊢ <;> omega
-  obtain ⟨z,eq⟩ := multiple
-  refine ⟨.contract r (d := z) ?_ (by omega) eq ?_,y,_,_,b,q⟩
-  · cases r <;> simp only [Ratio.den] at eq <;> omega
-  · change m+fee r=r.num*z
-    cases r <;> simp only [Call,Ratio.den,Ratio.num] at bill eq ⊢ <;> omega
+private theorem slot_eq {i : Nat} (big : 0 < i) (bound : i≤ramp)
+    (src : l≤last) (dst : j≤last)
+    (slot : r.num*g.level x l ≡ r.den*j+r.num*launch [MOD pin i]) :
+    r.num*l=r.den*j+r.num*launch := by
+  have eq := ((g.level_pin big bound x l).symm.mul_left r.num).trans slot
+  have wide := pin_bound i
+  unfold limit ramp at wide
+  unfold last at src dst
+  exact eq.eq_of_lt_of_lt
+    (by cases r <;> simp only [Ratio.num] <;> omega)
+    (by cases r <;> simp only [Ratio.num,Ratio.den,launch] <;> omega)
 
-end Planar.Street
+private theorem noReturn (p : g.site x s l c) (lo : 0 < d) (hi : d≤ramp)
+    (col : r.den*ramp+r.num*(ramp+c) = r.den*d+r.num*(ramp+origin r))
+    (slot : r.num*g.level x l ≡ r.num*launch [MOD pin d]) : False := by
+  have same := slot_eq (r := r) (j := 0) lo hi (bounds p).1 (by decide)
+    (by simpa using slot)
+  have atLine : l=launch := by
+    cases r <;> simp only [Ratio.den,Ratio.num] at same <;> omega
+  cases p with
+  | inputLine =>
+    have even := (input_bound s).2
+    cases r <;> norm_num [Ratio.den,Ratio.num,origin,ramp] at col <;> omega
+  | bar | tooth => unfold row launch at atLine; omega
+  | answer =>
+    unfold ramp at hi
+    cases r <;> norm_num [Ratio.den,Ratio.num,origin,ramp,goal] at col <;> omega
+
+private theorem earned (p : g.site x s l c) (matchKey : c=key r t) (run : Run x s)
+    (target : t≤278) (seat : r.num*l=r.den*j+r.num*launch) :
+    ∃ y, Effect r x y ∧ Run y t := by
+  have bounds := key_bound r target
+  cases p with
+  | inputLine => have := input_bound s; omega
+  | bar =>
+    unfold row at seat
+    cases r <;> norm_num [Ratio.den,Ratio.num,launch] at seat <;> omega
+  | tooth _ req =>
+    obtain ⟨e,he,p,mode,test,⟨u,fire⟩,eq⟩ := req
+    obtain ⟨rfl,rfl⟩ := key_unique target (Network.bounds he).2.1 (matchKey.symm.trans eq)
+    exact ⟨u,effect mode fire,(run.trans (Tests.realize test)).tail ⟨e,he,rfl,rfl,fire⟩⟩
+  | answer => unfold goal at matchKey; omega
+
+private theorem tooth (src : g.Code n (g.level x l) (ramp+c))
+    (p : g.site x s l c) (run : Run x s) (act : g.Call r n m)
+    (q : g.site y t j d) (pos : 0<j)
+    (col : r.den*ramp+r.num*(ramp+c)=r.den*(ramp+d)+r.num*(ramp+origin r))
+    (slot : r.num*g.level x l ≡ r.den*j+r.num*launch [MOD pin (index j d)]) :
+    g.Cursor m := by
+  have left := bounds p
+  have right := bounds q
+  have idx := index_bound right.1 right.2
+  have seat := slot_eq idx.1 idx.2.le left.1 right.1 slot
+  have low : j<launch := by
+    have top := left.1
+    unfold last at top
+    cases r <;> norm_num [Ratio.den,Ratio.num,launch] at seat ⊢ <;> linarith only [top,seat]
+  have small : d<goal := by
+    have high := left.2
+    unfold goal at high
+    cases r <;> norm_num [Ratio.den,Ratio.num,ramp,origin,goal] at col ⊢ <;>
+      linarith only [col,high]
+  cases q with
+  | bar | tooth => unfold row launch at low; omega
+  | answer => omega
+  | inputLine limit _ _ =>
+    have keyEq : c=key r t := by
+      cases r <;> norm_num [Ratio.den,Ratio.num,ramp,origin,input,key,pitch] at col ⊢ <;>
+        linarith only [col]
+    subst c
+    obtain ⟨z,update,done⟩ := earned p rfl run limit seat
+    have output := g.encode z j right.2
+    have canonical := discharge src output update seat
+    have same : m=g.pack z j (input t) := by
+      cases r <;> simp only [Call,Ratio.den] at act canonical <;> omega
+    rw [same]
+    exact .comb output (.inputLine limit (by unfold row; unfold launch at low; omega) (by omega)) done
+
+theorem Cursor.pay (state : g.Cursor n) (act : g.Call r n m) (ok : g.Legal m) : g.Cursor m := by
+  cases state with
+  | path code lock => exact False.elim (skipLocked lock code act ok)
+  | @comb x l c s code p run =>
+    have bound := Nat.add_le_add_left (bounds p).2 ramp
+    cases act.landing code bound ok with
+    | axis col => exact False.elim (noAxis _ _ col)
+    | path lo hi col slot => exact False.elim (noReturn p lo hi col slot)
+    | comb pos q col slot => exact tooth code p run act q pos col slot
+
+end Planar.Street.Gauge

@@ -54,13 +54,13 @@ theorem cut (h : Spells v (xs++ys) w) : ∃ u, Spells v xs u ∧ Spells u ys w :
 end Spells
 
 /-- The rotation associated to a table digit. -/
-def spin (g : Int) : Key := if g=0 then .zero else if g=ink then .one else .two
+def spin (g : Int) : Key := if g=0 then .zero else .one
 
-theorem spin_key (g : Int) : spin g = .zero ∨ spin g = .one ∨ spin g = .two := by
+theorem spin_key (g : Int) : spin g = .zero ∨ spin g = .one := by
   unfold spin
   split
   · exact .inl rfl
-  · split <;> simp
+  · exact .inr rfl
 
 /-- Only the ordinary single-digit rotations can start anywhere in xs,
 given the ensuing digits ys. -/

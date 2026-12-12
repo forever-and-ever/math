@@ -13,37 +13,48 @@ namespace Planar.Street
 open Mortality OneCounter Sieve
 
 /-- Reverse the order so the cleanup column stands on its own at the left. -/
-def input (s : Nat) := 12+12*(278-s)
+def input (s : Nat) := 64800*(278-s)
 
 /-- Each contraction has its own interval of key columns. -/
 def origin : Ratio → Nat
-  | .half => 4000 | .third => 10800 | .two => 21000 | .three => 29500
+  | .half => 32399999 | .third => 75599999 | .two => 140399999 | .three => 194399999
 
-/-- Pitch which the contraction reduces to twelve. -/
+/-- Pitch which the contraction reduces to 64800. -/
 def pitch : Ratio → Nat
-  | .half => 24 | .third => 36 | .two => 30 | .three => 20
+  | .half => 129600 | .third => 194400 | .two => 162000 | .three => 108000
 
 /-- Key for one operation and destination. -/
 def key (r : Ratio) (s : Nat) := origin r+pitch r*(278-s)
 
 /-- Column reached by a final sequence of tests. -/
-abbrev goal : Nat := 36000
+abbrev goal : Nat := 248400001
 /-- First slot from which calls can be issued. -/
-abbrev launch : Nat := 6000
-/-- The row of a state lies one slot below its teeth. -/
-def row (s : Nat) := 5999+30*s
+abbrev launch : Nat := 4320002
+/-- The row indexed by z at label s lies one slot below the teeth for z. -/
+def row (s z : Nat) := 4320001+360*(30*s+30+z)
 /-- End of the answer column. -/
-abbrev last : Nat := 15000
-/-- Number of slots per counter value. -/
-abbrev slots : Nat := 100000
+abbrev last : Nat := 7600000
+/-- Enough columns before the program to number every slot-column pair. -/
+abbrev ramp : Nat := 10800000000000000
+/-- Number of calibration primes skipped per slot. -/
+abbrev pitchSlot : Nat := 270000000
 
-variable {s t x c d l : Nat}
+/-- Each positive-slot position has its own calibration index. -/
+def index (l c : Nat) := pitchSlot*l+c+1
 
-theorem input_bound (h : s≤278) : 0 < input s ∧ input s≤3348 ∧ 2 ∣ input s := by
+variable {s t x y c d l : Nat}
+
+theorem index_bound (h : l≤last) (k : c≤goal) : 0 < index l c ∧ index l c<ramp := by
+  unfold last at h
+  unfold goal at k
+  unfold index pitchSlot ramp
+  omega
+
+theorem input_bound (s : Nat) : input s≤18014400 ∧ 30 ∣ input s := by
   unfold input; omega
 
 theorem key_bound (r : Ratio) (h : s≤278) :
-    4000 ≤ key r s ∧ key r s ≤ 35060 ∧ 2 ∣ key r s := by
+    32000000 ≤ key r s ∧ key r s ≤ 225000000 ∧ 10800 ∣ key r s+1 := by
   cases r <;> simp only [key,origin,pitch] <;> omega
 
 theorem key_unique {r p : Ratio} (h : s≤278) (k : t≤278) (eq : key r s=key p t) :
@@ -55,7 +66,7 @@ def Request (x s d : Nat) : Prop :=
   ∃ e ∈ fixedProgram.edges, ∃ r, ratio e.instruction=some r ∧
     Tests x s e.source ∧ Enabled x e ∧ d=key r e.target
 
-theorem Request.bound (h : Request x s d) : 4000 ≤ d ∧ d ≤ 35060 ∧ 2 ∣ d := by
+theorem Request.bound (h : Request x s d) : 32000000 ≤ d ∧ d ≤ 225000000 ∧ 10800 ∣ d+1 := by
   obtain ⟨e,he,r,_,_,_,rfl⟩ := h
   exact key_bound r (Network.bounds he).2.1
 
@@ -66,51 +77,48 @@ theorem Request.periodic : Request (x+30) s d ↔ Request x s d := by
   · rintro ⟨e,he,r,m,tests,on,rfl⟩
     exact ⟨e,he,r,m,Tests.periodic.mpr tests,(Enabled.periodic he).mpr on,rfl⟩
 
-/-- The part of the table belonging to label s at counter x. -/
-inductive Road (x : Nat) : Nat → Nat → Nat → Prop
-  | inputLine {s l : Nat} (small : s≤278) (top : l≤row s ∨ s=278) :
-      Road x s l (input s)
-  | bar {s c : Nat} (small : s≤278) (lo : input s≤c) (hi : c<goal)
-      (endAt : c+1=goal → Tests x s 1) : Road x s (row s) c
-  | tooth {s c : Nat} (small : s≤278) (gate : Request x s c) : Road x s (row s+1) c
-  | answer {l : Nat} (top : l≤last) : Road x 1 l goal
+/-- Paths of tests and requests only depend on the counter residue. -/
+theorem periodic {R : Nat → Prop} (step : ∀ z, R (z+30) ↔ R z)
+    (h : x ≡ y [MOD 30]) : R x ↔ R y := by
+  have repeatAt (a n : Nat) : R (a+30*n) ↔ R a := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [Nat.mul_succ,← add_assoc,step,ih]
+  have fix (n : Nat) : R n ↔ R (n%30) := by
+    have p := repeatAt (n%30) (n/30)
+    rwa [Nat.mod_add_div] at p
+  exact (fix x).trans ((congrArg R (show x%30=y%30 from h)).to_iff.trans (fix y).symm)
 
-theorem Road.periodic : Road (x+30) s l c ↔ Road x s l c := by
-  constructor
-  · intro h
-    cases h with
-    | inputLine a b => exact .inputLine a b
-    | bar a b lo hi => exact .bar a b lo fun e => Tests.periodic.mp (hi e)
-    | tooth a b => exact .tooth a (Request.periodic.mp b)
-    | answer a => exact .answer a
-  · intro h
-    cases h with
-    | inputLine a b => exact .inputLine a b
-    | bar a b lo hi => exact .bar a b lo fun e => Tests.periodic.mpr (hi e)
-    | tooth a b => exact .tooth a (Request.periodic.mpr b)
-    | answer a => exact .answer a
+/-- A single residue of the counter chooses which of thirty bars can fire. -/
+inductive Road (x z : Nat) : Nat → Nat → Nat → Prop
+  | inputLine {s l : Nat} (small : s≤278) (top : l≤row s 29)
+      (start : l=0 → s=278) : Road x z s l (input s)
+  | bar {s c u : Nat} (small : s≤278) (id : u<30) (lo : input s≤c) (hi : c<goal)
+      (endAt : c+1=goal → u=z ∧ Tests x s 1) : Road x z s (row s u) c
+  | tooth {s c : Nat} (small : s≤278) (gate : Request x s c) : Road x z s (row s z+1) c
+  | answer {l : Nat} (lo : 0<l) (top : l≤last) : Road x z 1 l goal
 
-/-- A permitted address has no need to record the label separately. -/
-def Site (x l c : Nat) := l<slots ∧ ∃ s, Road x s l c
+variable {z : Nat}
 
-theorem Site.periodic : Site (x+30) l c ↔ Site x l c := by
-  simp only [Site,Road.periodic]
+theorem Road.bounds (h : Road x z s l c) (hz : z<30) : l≤last ∧ c≤goal := by
+  cases h with
+  | inputLine _ top =>
+    have := input_bound s
+    unfold row at top
+    unfold last goal; omega
+  | bar small id _ hi =>
+    exact ⟨by unfold row last; omega,hi.le⟩
+  | tooth _ gate =>
+    have := gate.bound
+    unfold row last goal; omega
+  | answer lo top => exact ⟨top,le_rfl⟩
 
-theorem Site.ridge (p : Site x l c) (h : last<l) : c=input 278 := by
-  obtain ⟨_,s,r⟩ := p
-  cases r with
-  | inputLine small top =>
-    have : s=278 := by unfold last at h; unfold row at top; omega
-    rw [this]
-  | bar small | tooth small => unfold last row at h; omega
-  | answer top => omega
-
-theorem Site.column (p : Site x l c) : 0<c ∧ c≤goal := by
-  obtain ⟨_,s,r⟩ := p
-  cases r with
-  | inputLine small => have := input_bound small; unfold goal; omega
-  | bar small lo hi => have := input_bound small; omega
-  | tooth small gate => have := gate.bound; unfold goal; omega
-  | answer => decide
+theorem Road.start (h : Road x z s l c) (base : l=0) : s=278 ∧ c=0 := by
+  cases h with
+  | inputLine small _ start =>
+    obtain rfl := start base
+    exact ⟨rfl,rfl⟩
+  | bar | tooth => unfold row at base; omega
+  | answer lo => omega
 
 end Planar.Street

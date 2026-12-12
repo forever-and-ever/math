@@ -66,16 +66,6 @@ theorem one (pos : 0 < n) (unit : ¬P ∣ B) (d : Int) (a : Key)
   exact (t.leading pos unit _ eq).thenDo
     (Reader.single (a := a) (stop_at s d unit low) pin.1 pin.2.1 (t.emit_at s d mark))
 
-/-- Both letters at a genuine fork consume the same marker. -/
-theorem choice (pos : 0 < n) (unit : ¬P ∣ B) (d : Int) (a b : Key)
-    (pin : Only (s*d) [a,b]) {U : Int} (low : P ∣ U) (eq : A = P^n*(d*B+U)) :
-    t.run (ray s A B) ⤳ fork (t.run ((a.rest t.board).act (ray s U B)))
-      (t.run ((b.rest t.board).act (ray s U B))) := by
-  have mark : a.guard = s*d ∧ b.guard = s*d := by simpa using pin.2.2
-  exact (t.leading pos unit _ eq).thenDo
-    (Reader.double (a := a) (b := b) (stop_at s d unit low) pin.1 pin.2.1
-      (t.emit_at s d mark.1) (t.emit_at s d mark.2))
-
 theorem port (s k q c h : Int) (ok : ¬P ∣ s*k) (oc : ¬P ∣ c) {f : Pipe}
     (code : f = Pipe.port (s*k) q c h ok oc)
     {U V : Int} (eq : B+h*U = V) :

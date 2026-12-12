@@ -12,19 +12,23 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [shared-digit construction](planar/README.md) gives **M₂(17)**:
-16 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 16 nonsingular controls: the endpoints are distinct, so the
-projective gap is nonempty. The open mortality counts in dimension two are 3–16.
+The [divisibility construction](planar/README.md) gives **M₂(15)**:
+14 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 14 nonsingular controls: the endpoints are distinct, so the
+projective gap is nonempty. The open mortality counts in dimension two are 3–14.
 
-Three digit deletions read the table and serve as arithmetic loops. One letter
-changes the table phase and three commands leave it. Two translations suffice:
-input columns end in horizontal rows, and only the enabled keys have teeth
-above those rows. Nine more letters implement the arithmetic. The split and
-one marker scan each do two jobs; both gains and denominator changes agree.
-The price of sharing is that a split can interrupt the wrong calculation.
-Any further merger has to rule out these unintended words, not just produce
-the right answers on intended inputs. This is not a decidability lower bound.
+Two digit deletions read the program and scan three arithmetic backgrounds:
+constant zero, constant one and alternating bits. The table has no switch
+between checking and synchronization. This forces the legal lengths to be
+closed under multiples. Assign prime divisors to columns and slots so that
+any reachable move into this enlarged set still has the intended meaning.
+One must also rule out contractions from the path that tests these primes.
+
+Three commands select a translation in either of two directions or a
+contraction. Nine letters finish the arithmetic. A split and two marker
+scans already have multiple uses. A further merger must exclude words
+that enter the wrong calculation, including false markers that pass the
+first digit check. The construction gives no decidability lower bound.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

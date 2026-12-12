@@ -18,16 +18,15 @@ def Ratio.wait : Ratio → Nat | .half | .third => 1 | .two | .three => 3
 namespace Test
 variable (t : Test) {a b : Nat}
 
-
 /-- The mirror reads both the output of the first guess and the
 confirmation marker of the three-fifths branch. -/
 private theorem reflect (U : Int) :
     t.run ((Key.mirror.rest t.board).act (ray (Q-3*C) (L*U) (T-L*U))) ⤳
-      t.run (ray (6*ink) U (1+9*U)) := by
+      t.run (ray (3*ink) U (1+9*U)) := by
   refine t.reader.same ?_
   change SameLine ((Pipe.port (-3*C) 0 H (-1) (by decide) (by decide)).act _) _
   rw [Pipe.port,ray,wire,Pipe.change_act,ray,wire]
-  have gain : H*(Q-3*C)*L = -3*C*T*(6*ink) := by decide
+  have gain : H*(Q-3*C)*L = -3*C*T*(3*ink) := by decide
   have shear : (Q-6*C)*L = 27*C*T := by decide
   refine scaled (s := -3*C*T) (by decide) ?_ ?_
   · linear_combination U*gain
@@ -58,17 +57,17 @@ theorem guessed (pa : 0 < a) (pb : 0 < b) :
   have first := t.one (s := Q-3*C) (A := T*P^a) pa unit 1 .mirror
     (by decide) (U := L*U) low (by ring)
   have live : ¬P ∣ 1+9*U := by simp (disch := omega) [U, mod_zero, zero_pow, one_live]
-  have second := t.one (s := 6*ink) (A := U) pa live 1 .arm (by decide)
+  have second := t.one (s := 3*ink) (A := U) pa live 1 .arm (by decide)
     (U := 1*probe a b) (by simp (disch := omega) [probe, mod_zero, zero_pow])
     (by unfold U probe period; rw [pow_add]; ring)
-  have emit := t.port (6*ink) 1 Q (-C) 1 (by decide) (by decide)
+  have emit := t.port (3*ink) 1 Q (-C) 1 (by decide) (by decide)
     (f := Key.arm.rest t.board) rfl (B := 1+9*U) (U := probe a b) (V := period b)
     (by unfold U probe period; rw [pow_add]; ring)
   exact port.thenDo (first.thenDo ((t.reflect U).thenDo (second.thenDo (emit.thenDo (t.decideSplit pa pb)))))
 
 /-- The exact set of admissible payments for a given input. -/
 def Offers (n : Nat) (win : Flow → Prop) : Prop :=
-  ∃ (r : Ratio) (d : Nat), 7 ≤ d ∧ n=r.den*d ∧ win (t.paid r (r.num*d))
+  ∃ (r : Ratio) (d : Nat), 7 ≤ d ∧ n=r.den*d ∧ (r=.two → 2 ∣ d) ∧ win (t.paid r (r.num*d))
 
 /-- A choice of a proportional operation. -/
 def menu (n : Nat) : Flow :=
@@ -77,10 +76,11 @@ def menu (n : Nat) : Flow :=
 private theorem bid_sound {n : Nat} (pb : 7 ≤ b)
     (h : (t.bid a b).within n) : (t.menu (a+b)).within n := by
   rcases h with ⟨eq,done⟩ | ⟨eq,done⟩ | ⟨⟨eq,lt⟩,done | done⟩
-  · exact ⟨.half,b,pb,by change _=2*b; omega,by simpa only [Ratio.num,one_mul] using done⟩
-  · exact ⟨.third,b,pb,by change _=3*b; omega,by simpa only [Ratio.num,one_mul] using done⟩
-  · exact ⟨.two,b-a,lt,by change _=5*(b-a); omega,by rw [Ratio.num,← eq]; exact done⟩
-  · exact ⟨.three,b-a,lt,by change _=5*(b-a); omega,by rw [Ratio.num,show 3*(b-a)=b by omega]; exact done⟩
+  · exact ⟨.half,b,pb,by change _=2*b; omega,by simp,by simpa only [Ratio.num,one_mul] using done⟩
+  · exact ⟨.third,b,pb,by change _=3*b; omega,by simp,by simpa only [Ratio.num,one_mul] using done⟩
+  · exact ⟨.two,b-a,lt,by change _=5*(b-a); omega,by have := done.1; omega,
+      by rw [Ratio.num,← eq]; exact done.2⟩
+  · exact ⟨.three,b-a,lt,by change _=5*(b-a); omega,by simp,by rw [Ratio.num,show 3*(b-a)=b by omega]; exact done⟩
 
 theorem firstGuess {n : Nat} (pos : 0 < n) :
     t.run (wire Q kick (P^n*T) (T-27*L*P^n)) ⤳ t.menu n := by
@@ -108,7 +108,7 @@ theorem firstGuess {n : Nat} (pos : 0 < n) :
   · rintro m ⟨j,lo,lt,hit⟩
     have good := t.bid_sound lo ((trial lo lt).1 m hit)
     rwa [Nat.sub_add_cancel lt.le] at good
-  · rintro ⟨r,d,lo,rfl,win⟩
+  · rintro ⟨r,d,lo,rfl,parity,win⟩
     refine ⟨r.wait*d,?_,?_,(trial ?_ ?_).2 ?_⟩
     · cases r <;> simp only [Ratio.wait] <;> omega
     · cases r <;> simp only [Ratio.wait,Ratio.den] <;> omega
@@ -117,7 +117,8 @@ theorem firstGuess {n : Nat} (pos : 0 < n) :
     · cases r <;> simp only [Ratio.den, Ratio.wait, Ratio.num, one_mul] at win ⊢
       · exact .inl ⟨by omega,win⟩
       · exact .inr (.inl ⟨by omega,win⟩)
-      · exact .inr (.inr ⟨by omega, .inl (by rwa [show 5*d-3*d=2*d by omega])⟩)
+      · exact .inr (.inr ⟨by omega, .inl ⟨by have := parity rfl; omega,
+          by rwa [show 5*d-3*d=2*d by omega]⟩⟩)
       · exact .inr (.inr ⟨by omega, .inr win⟩)
 
 end Test

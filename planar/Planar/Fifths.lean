@@ -82,14 +82,14 @@ private theorem tripleTest (pf : 0 < f) (pj : 0 < j) :
     exact t.confirmThree pf
 
 theorem projectThree (pf : 0 < f) (pj : 0 < j) :
-    t.run (ray (2*ink) (pivot f j) (baseThree f j)) ⤳ check (f=j) (t.paid .three (f+j+f)) := by
+    t.run (ray ink (pivot f j) (baseThree f j)) ⤳ check (f=j) (t.paid .three (f+j+f)) := by
   have unit : ¬P ∣ baseThree f j := by
     simp (disch := omega) [baseThree, mod_zero, x, y, zero_pow, one_live]
-  have lead := t.one (s := 2*ink) (A := pivot f j) pf unit 3 .arm (by decide)
+  have lead := t.one (s := ink) (A := pivot f j) pf unit 3 .arm (by decide)
     (U := 3*(2*x f+x f*x f-x j-x f*x j-2*y f j-x f*y f j))
     (by simp (disch := omega) [mod_zero, x, y, zero_pow])
     (by unfold pivot baseThree y x; ring)
   refine lead.thenDo (Routes.thenDo ?_ (t.tripleTest pf pj))
-  exact t.port (2*ink) 3 Q (-C) 1 (by decide) (by decide) rfl (by unfold baseThree; ring)
+  exact t.port ink 3 Q (-C) 1 (by decide) (by decide) rfl (by unfold baseThree; ring)
 
 end Planar.Sieve.Test

@@ -89,7 +89,7 @@ private theorem lateLit (pj : 0 < j) (pb : 0 < b) :
 private theorem long (pj : 0 < j) (pb : 0 < b) :
     t.run (wire Q (-C) (probe (j+b) b) (period b)) ⤳ check (j=b) (t.paid .third b) := by
   have lead := t.turn (s := -C) (A := probe (j+b) b) pb (period_unit pb)
-    27 (-9) (Or.inl rfl) (by decide) (U := late j b)
+    27 (-9) rfl (by decide) (U := late j b)
     (by simp (disch := omega) [mod_zero, late, zero_pow])
     (by unfold probe late period; rw [pow_add]; ring) (lateLit pj pb)
   exact lead.thenDo (t.lastThird pj pb)

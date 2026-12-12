@@ -40,9 +40,9 @@ theorem send {a : Key} {u : Vec2}
     | issue op => cases op <;> decide
     | _ => decide) act win
 
-theorem rotate {a : Key} (normal : a = .zero ∨ a = .one ∨ a = .two) :
+theorem rotate {a : Key} (normal : a = .zero ∨ a = .one) :
     (t.reader.deck.tile a).act v = (Pipe.cut a.guard).act v := by
-  rcases normal with rfl | rfl | rfl <;> rw [t.tile] <;>
+  rcases normal with rfl | rfl <;> rw [t.tile] <;>
     change ((Pipe.cut _).chain (Pipe.drain 0)).act v = _ <;>
     rw [Pipe.chain_act, Pipe.drain_zero]
 

@@ -19,7 +19,7 @@ scripts/check.sh all          # Full corpus, auxiliary certificates, references,
 larger parameters. `archive` checks earlier constructions without importing either frontier
 proof. Both are included in `publication`; neither proof is compiled through the other.
 `planar` uses the [pinned companion](planar/README.md) independently of these imports.
-Run `scripts/check-planar.sh frontier` for the 17-matrix proof without the historical
+Run `scripts/check-planar.sh frontier` for the 15-matrix proof without the historical
 parsers, or `scripts/check-planar.sh archive` for the five earlier bounds. The full
 planar and publication gates check both.
 

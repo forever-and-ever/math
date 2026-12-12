@@ -11,14 +11,14 @@ inductive Move (b : Board) (n : Nat) : Nat → Prop
   | slide {m : Nat} (pos : 0 < m) (eq : n=m+b.skip) : Move b n m
   | grow : Move b n (n+b.rise)
   | contract (r : Ratio) {d m : Nat} (h : 7 ≤ d) (pos : 0 < m)
-      (input : n=r.den*d) (output : m+b.fee r=r.num*d) : Move b n m
+      (input : n=r.den*d) (even : r=.two → 2 ∣ d) (output : m+b.fee r=r.num*d) : Move b n m
 
 /-- The unary stream just after the mask has been removed. -/
 def idle (n : Nat) := ray 1 (P^n) (1-P^n)
 
 theorem Move.pos {b : Board} {n m : Nat} (op : Move b n m) (hn : 0 < n) : 0 < m := by
   cases op with
-  | slide pos _ | contract _ _ pos _ _ => exact pos
+  | slide pos _ | contract _ _ pos _ _ _ => exact pos
   | grow => omega
 
 namespace Test
@@ -66,8 +66,8 @@ theorem decode (hn : 0 < n) (op : Command) (hit : (t.issue op n).within k) :
     exact ⟨_, .slide (by omega) (by omega),rest⟩
   | rise => exact ⟨_,.grow,(t.grow hn).1 k hit⟩
   | pick =>
-    obtain ⟨r, d, pos, eq, enough, next⟩ := (t.choose hn).1 k hit
-    exact ⟨_, .contract r pos (by omega) eq (by omega), next⟩
+    obtain ⟨r, d, pos, eq, even, enough, next⟩ := (t.choose hn).1 k hit
+    exact ⟨_, .contract r pos (by omega) eq even (by omega), next⟩
 
 theorem encode {m : Nat} (hn : 0 < n) (step : Move t.board n m) (h : (t.pending m).succeeds) :
     ∃ op, (t.issue op n).succeeds := by
@@ -76,8 +76,8 @@ theorem encode {m : Nat} (hn : 0 < n) (step : Move t.board n m) (h : (t.pending 
     refine ⟨.slide,(t.slide n).2 ⟨by omega, ?_⟩⟩
     rwa [show n-t.board.skip=m by omega]
   | grow => exact ⟨.rise,(t.grow hn).2 h⟩
-  | contract r pos target input output =>
-    refine ⟨.pick,(t.choose hn).2 ⟨r, _, pos, input, by omega, ?_⟩⟩
+  | contract r pos target input even output =>
+    refine ⟨.pick,(t.choose hn).2 ⟨r, _, pos, input, even, by omega, ?_⟩⟩
     rwa [← output, Nat.add_sub_cancel]
 
 end Test

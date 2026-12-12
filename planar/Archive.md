@@ -1,6 +1,14 @@
 # Earlier planar proofs
 
-The [17-matrix proof](README.md) is independent of these reductions.
+The [15-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 17 planar integer matrices
+
+The [signed 17-matrix version](https://github.com/forever-and-ever/math/tree/59ccb38baf7a194e5514f9be384c07639ccea3a9/planar)
+uses three digits and a phase switch. It checks only the first occurrence
+of the data marker, so the program needs no divisibility encoding. Its
+table has 6,300,000,000,000 digits. Replay with `scripts/check-planar.sh frontier`
+at that revision.
 
 ## Mortality of 19 planar integer matrices
 

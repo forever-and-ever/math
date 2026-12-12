@@ -4,8 +4,8 @@ import Planar.Guard
 # Two uses of one guess
 
 The digit ink represents a blank in the chart Q. At every such blank
-one may rotate, or read seven blanks and make the split. The table
-codes 1000 and 120 must not be allowed to interrupt the scan.
+one may rotate, or read seven blanks and make the split. The
+codes 10000 and 10(−1) must not be allowed to interrupt the scan.
 -/
 
 namespace Planar.Sieve
@@ -118,7 +118,7 @@ theorem guess {d : Int} (unit : ¬P ∣ B) (stamp : P ∣ D-d*B)
     | succ k ih =>
       obtain ⟨a,ha,m,lt,rest⟩ := t.before unit safe hit
       rcases List.mem_cons.mp ha with rfl | h
-      · rw [t.rotate (Or.inr (Or.inl rfl))] at rest
+      · rw [t.rotate (Or.inr rfl)] at rest
         rcases ih m (rest.transfer (track_step s D B k)) with done | ⟨j,p,l,win⟩
         · exact .inl (Reader.Hit.weaken lt.le done)
         · right
@@ -137,7 +137,7 @@ theorem guess {d : Int} (unit : ¬P ∣ B) (stamp : P ∣ D-d*B)
       | zero => exact h
       | succ j ih =>
         exact t.send (a := .one) (by
-          rw [t.rotate (Or.inr (Or.inl rfl))]
+          rw [t.rotate (Or.inr rfl)]
           exact track_step _ _ _ _) ih
     rintro (done | ⟨j,lo,hi,win⟩)
     · simpa using again 0 k done

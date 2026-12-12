@@ -18,7 +18,7 @@ private theorem follow (closed : s.Closed) (ok : s.legal (sizeOfData n))
     · obtain ⟨i,rfl⟩ := grid (op.pos (data_pos n)) (closed ok op)
       have check := s.ribbon.lookup (t := s.target m) (n := i) rfl rfl
       obtain ⟨on,next⟩ := check.1 j hit
-      have valid : s.legal (sizeOfData i) := (s.tab_free i).mp on
+      have valid : s.legal (sizeOfData i) := (s.tab_live i).mp on
       exact (Reaches.single (step := s.Step) ⟨op,valid⟩).trans (ih j lt valid next)
 
 private theorem replay {y : Nat} (path : Reaches s.Step (sizeOfData n) y)
@@ -38,8 +38,9 @@ private theorem replay {y : Nat} (path : Reaches s.Step (sizeOfData n) y)
   | tail path edge ih =>
     obtain ⟨i,rfl⟩ := valid path
     obtain ⟨j,rfl,next⟩ := rest
-    have pending := (s.ribbon.lookup (t := s.target m) (n := j) rfl rfl).2
-      ((s.tab_free j).mpr edge.2) next
+    have safe (z : Nat) (hz : j+1 ∣ z+1) : s.ribbon.cell z≠.blank :=
+      (s.tab_live z).mpr (s.multiples edge.2 (Nat.mul_dvd_mul_left 7 hz))
+    have pending := (s.ribbon.lookup (t := s.target m) (n := j) rfl rfl).2 safe next
     obtain ⟨op,issue⟩ := (s.target m).encode (data_pos i) edge.1 pending
     exact ih ⟨i,rfl,(s.target m).send (s.ribbon.command rfl op i) issue⟩
 
@@ -50,9 +51,7 @@ theorem exact_run (closed : s.Closed) (ok : s.legal (sizeOfData n)) :
   refine ((s.target m).reader.reachable _).trans ?_
   constructor
   · rintro ⟨k,hit⟩
-    rcases s.ribbon.openGate (t := s.target m) rfl hit with done | ⟨j,_,walk⟩
-    · exact s.follow closed ok done
-    · exact s.follow closed ok (s.ribbon.sound rfl walk)
+    exact s.follow closed ok (s.ribbon.openGate rfl hit)
   · exact fun path => s.replay path ⟨m,rfl,Reader.accept (SameLine.refl _)⟩
 
 end Planar.Sieve.Stencil

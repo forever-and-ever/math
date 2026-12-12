@@ -57,11 +57,11 @@ radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
 
 ## Planar mortality
 
-[Planar.Street.planar_17](planar/Planar/StreetEnd.lean) fixes 16 nonsingular
+[Planar.Street.planar_15](planar/Planar/StreetEnd.lean) fixes 14 nonsingular
 integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
 integer matrix. Only its kernel line varies. `Planar.Street.positive_reachable`
 proves the same reduction for nonempty projective words. The unrestricted parser,
-address decoder and primitive-recursive input map are in the
+Chinese remainder construction, address decoder and primitive-recursive input map are in the
 [frontier closure](planar/Frontier.lean). The [archive](planar/Archive.lean)
 checks the 112, 121, 502, 5,285 and 5,421 endpoints independently.
 Replay both with `scripts/check.sh planar`.

@@ -1,6 +1,6 @@
-# Mortality of 17 planar integer matrices
+# Mortality of 15 planar integer matrices
 
-**16 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**14 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -13,29 +13,30 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 1. [Calls](Planar/Calls.lean) groups the reversed program of [Quartz, Shevchenko,
    De Sterck and Liu](https://arxiv.org/html/2611.06562v1) into tests followed
    by one arithmetic step. The start is label 278 with counter zero.
-2. [Street](Planar/Street.lean) and [Numbering](Planar/Numbering.lean) put
-   the program on a periodic set of integers. Two translations walk up an
-   input column and along its row of keys. [Settlement](Planar/Settlement.lean) proves that a contraction either
-   starts at the right key or returns to the cleanup column, where every
-   counter is already reachable. [Decoding](Planar/DecodeStreet.lean) and
-   [compilation](Planar/Compile.lean) prove the two directions.
-3. [Circuit](Planar/Circuit.lean) lists all 16 matrices. Three delete digits,
-   one changes the table phase, three issue commands and nine complete the
-   arithmetic. In a translated coordinate, a stream of ones is a blank.
-   The same digit deletions read the [table](Planar/Lookup.lean) and advance
-   the [arithmetic scans](Planar/Guess.lean). [Division](Planar/Division.lean)
-   compares one distance with a multiple of another; [Collision](Planar/Collision.lean)
-   compares two more distances to get fifths. The [same marker](Planar/Quote.lean)
-   launches the first comparison and completes the last one.
-4. [Interpreter](Planar/Interpreter.lean) proves exact reachability for
+2. [Street](Planar/Street.lean) lays out the instructions in rows. Two
+   translations walk up an input column and along its row. Only enabled
+   instructions have exits one step above the row.
+3. The [table reader](Planar/Lookup.lean) must accept multiples of every
+   address it accepts. [Numbering](Planar/Numbering.lean) defines this
+   enlarged set. [Gauge](Planar/Gauge.lean) assigns prime divisors to
+   positions so that a [translation](Planar/Motion.lean) or a
+   [contraction](Planar/Settlement.lean) cannot exploit the extra addresses.
+   [Decoding](Planar/DecodeStreet.lean) and [compilation](Planar/Compile.lean)
+   prove the two directions.
+4. [Circuit](Planar/Circuit.lean) lists the 14 matrices. Two delete digits,
+   three issue commands and nine implement the arithmetic. Constant zeros,
+   constant ones and [alternating bits](Planar/Stripes.lean) serve as blanks.
+   [Division](Planar/Division.lean) compares distances to recognize halves
+   and thirds. [Collision](Planar/Collision.lean) and [Pair](Planar/Pair.lean)
+   compare two more distances to recognize fifths.
+5. [Interpreter](Planar/Interpreter.lean) proves exact reachability for
    unrestricted matrix words. [StreetEnd](Planar/StreetEnd.lean) supplies
    the primitive-recursive rank-one input, the nonempty projective reduction
-   and `Planar.Street.planar_17`.
+   and `Planar.Street.planar_15`.
 
-The generator count does not measure the size of the integers. A table
-period has 6,300,000,000,000 digits. Each entry is a finite
-calculation: unpack the address and check reachability in a finite graph
-of tests at one counter residue modulo thirty.
+The bound counts matrices, not bits. The fixed table uses a simultaneous
+congruence construction with more than 10¹⁶ primes. For a shorter route
+without this construction, see the [17-matrix proof](Archive.md).
 
 ## Verification
 

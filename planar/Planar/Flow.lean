@@ -202,21 +202,5 @@ theorem single (s : Sees v g) (away : ¬P ∣ g-r.stop) (one : r.deck.choices g 
   obtain ⟨xs, ok, bound, endAt⟩ := next.transfer act
   exact ⟨xs, ok, bound.trans lt.le, endAt⟩
 
-theorem double {b : α} {u : Vec2} (s : Sees v g) (away : ¬P ∣ g-r.stop)
-    (two : r.deck.choices g = [a, b])
-    (first : SameLine ((r.deck.tile a).act v) w)
-    (second : SameLine ((r.deck.tile b).act v) u) :
-    r.atLine v ⤳ fork (r.atLine w) (r.atLine u) := by
-  have ha : a ∈ r.deck.choices g := by simp [two]
-  have hb : b ∈ r.deck.choices g := by simp [two]
-  refine ⟨fun n h => ?_, (fun win => Or.elim win (prepend (List.mem_filter.mp ha).1 first)
-    (prepend (List.mem_filter.mp hb).1 second))⟩
-  obtain ⟨x, hx, m, lt, next⟩ := Hit.next h s away
-  rcases (show x = a ∨ x = b by simpa [two] using hx) with rfl | rfl
-  · obtain ⟨xs, ok, bound, endAt⟩ := next.transfer first
-    exact .inl ⟨xs, ok, bound.trans lt.le, endAt⟩
-  · obtain ⟨xs, ok, bound, endAt⟩ := next.transfer second
-    exact .inr ⟨xs, ok, bound.trans lt.le, endAt⟩
-
 end Reader
 end Planar.Sieve

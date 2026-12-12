@@ -1,114 +1,127 @@
-import Planar.Street
+import Planar.Gauge
 
 /-!
-# Separating counter, slot and column
+# The divisibility mask
 
-The column occupies less than an eighth of a slot. A whole
-number of slots encodes one logical increment. Only the cleanup
-column extends through all the slots.
+An ideal position has normalized length bias + width · w − c.
+A reader that has to accept all multiples can ask only whether each
+divisor of the period that divides an ideal length also divides the
+candidate. Column and slot locks will suffice to read off the program.
 -/
 
-namespace Planar.Street
-open Mortality OneCounter Sieve
-set_option maxHeartbeats 3000000
-set_option maxRecDepth 12000
+namespace Planar.Street.Gauge
+open Mortality OneCounter Sieve Locks
+variable (g : Gauge)
 
-/-- One cell. -/
-abbrev scale : Nat := 7
-/-- Width of a slot. -/
-abbrev width : Nat := 300000
-/-- Logical counter stride before scaling. -/
-abbrev stride : Nat := width*slots
-/-- Offset between the multiplicative data and the physical address. -/
-abbrev bias : Nat := stride-width/2
+/-- Stride of the logical counter. -/
+def stride := g.width*g.slots
 
-/-- The logical address relation, avoiding truncated subtraction. -/
-def Code (n x l c : Nat) : Prop := n + scale*c = scale*(stride*x+width*l+width/2)
+/-- Slot on the absolute scale. -/
+def level (x l : Nat) := g.slots*x+l
 
-/-- Physical exponent of a site. -/
-def pack (x l c : Nat) := scale*(stride*x+width*l+width/2)-scale*c
+/-- Which of the thirty rows can have teeth. -/
+def clock (x : Nat) := (g.weight*x)%30
 
-/-- The set of permitted exponents. -/
-def valid (n : Nat) : Prop := ∃ x l c, Code n x l c ∧ Site x l c
+/-- A program position with its counter test installed. -/
+abbrev site (x s l c : Nat) := Road x (g.clock x) s l c
 
-variable {n m x l c y j d : Nat}
+/-- Natural-number form of the length equation, without subtraction. -/
+def Code (n w c : Nat) : Prop := n+c=g.bias+g.width*w
 
-theorem Site.bound (p : Site x l c) : l < 100000 ∧ c ≤ 36000 :=
-  ⟨p.1,p.column.2⟩
+/-- Normalized length, in units of fourteen digits. -/
+def address (w c : Nat) := g.bias+g.width*w-c
 
-theorem encode (p : Site x l c) : Code (pack x l c) x l c := by
-  have := p.bound
-  norm_num [pack, Code, scale, stride, width, slots]
+/-- Normalized length inside the comb. -/
+def pack (x l c : Nat) := g.address (g.level x l) (ramp+c)
+
+/-- Each ideal position can authorize all multiples of its length. -/
+inductive Ideal : Nat → Nat → Prop
+  | axis (w : Nat) : Ideal w 0
+  | path (x c : Nat) (lo : 0<c) (hi : c≤ramp) : Ideal (g.level x 0) c
+  | comb {x s l c : Nat} (pos : 0<l) (p : g.site x s l c) : Ideal (g.level x l) (ramp+c)
+
+/-- A position transmits its divisibilities, not necessarily its value. -/
+def Marks (n w c : Nat) : Prop :=
+  ∀ d, d ∣ 30*g.stride → g.bias+g.width*w ≡ c [MOD d] → d ∣ n
+
+/-- The mask is the union over all ideal positions. -/
+def Legal (n : Nat) := ∃ w c, g.Ideal w c ∧ g.Marks n w c
+
+/-- Physical exponents occupy every other seven-digit cell. -/
+def valid (N : Nat) := ∃ n, N=14*n ∧ g.Legal n
+
+variable {g} {x y w l c n m s : Nat}
+
+theorem clock_lt (g : Gauge) (x : Nat) : g.clock x<30 := Nat.mod_lt _ (by decide)
+
+theorem bounds (h : g.site x s l c) : l≤last ∧ c≤goal := h.bounds (g.clock_lt _)
+
+theorem Ideal.bound (h : g.Ideal w c) : c≤ramp+goal := by
+  cases h with
+  | axis => omega
+  | path => omega
+  | comb _ p => exact Nat.add_le_add_left (bounds p).2 _
+
+theorem enter (g : Gauge) (w : Nat) (h : c≤ramp+goal) :
+    g.Code (g.address w c) w c := by
+  have := g.room
+  unfold Code address
   omega
 
-theorem Code.unique (a : Code n x l c) (p : Site x l c) (b : Code n y j d) (q : Site y j d) :
-    x=y ∧ l=j ∧ c=d := by
-  have := p.bound
-  have := q.bound
-  norm_num [Code,scale,stride,width,slots] at a b
-  have same : x=y := by omega
-  omega
+theorem encode (g : Gauge) (x l : Nat) (h : c≤goal) :
+    g.Code (g.pack x l c) (g.level x l) (ramp+c) :=
+  g.enter _ (Nat.add_le_add_left h _)
 
-theorem Code.size (a : Code n x l c) (p : Site x l c) : 100 ≤ n := by
-  have := p.bound
-  norm_num [Code,scale,stride,width,slots] at a
-  omega
+theorem Code.size (h : g.Code n w c) (hc : c≤ramp+goal) : 100<n := by
+  have := g.room
+  unfold Code at h; omega
 
-theorem cycle (n : Nat) (h : 0 < n) : valid (n+30*scale*stride) ↔ valid n := by
+theorem Code.eq (h : g.Code n w c) (k : g.Code m w c) : n=m :=
+  Nat.add_right_cancel (h.trans k.symm)
+
+theorem Code.marks (h : g.Code n w c) : g.Marks n w c := by
+  intro d _ eq
+  rw [← h] at eq
+  exact Nat.add_modEq_right_iff.mp eq
+
+theorem exact_site (h : g.site x s l c) (code : g.Code n (g.level x l) (ramp+c)) :
+    g.Legal n := by
+  refine ⟨_,_,?_,code.marks⟩
+  by_cases first : l=0
+  · obtain ⟨_,rfl⟩ := h.start first
+    subst l
+    exact .path _ _ (by decide) le_rfl
+  · exact .comb (by omega) h
+
+theorem Legal.multiple (a : g.Legal n) (b : n ∣ m) : g.Legal m := by
+  obtain ⟨w,c,h,r⟩ := a
+  exact ⟨w,c,h,fun d dv eq => (r d dv eq).trans b⟩
+
+theorem Legal.cycle (g : Gauge) (n : Nat) : g.Legal (n+30*g.stride) ↔ g.Legal n := by
   constructor
-  · rintro ⟨x,l,c,code,site⟩
-    have := site.bound
-    norm_num [Code,scale,stride,width,slots] at code
-    have bound : 30 ≤ x := by omega
-    refine ⟨x-30,l,c,by norm_num [Code,scale,stride,width,slots]; omega,Site.periodic.mp ?_⟩
-    rwa [Nat.sub_add_cancel bound]
-  · rintro ⟨x,l,c,code,site⟩
-    refine ⟨x+30,l,c,?_,Site.periodic.mpr site⟩
-    norm_num [Code,scale,stride,width,slots] at code ⊢
-    omega
+  · rintro ⟨w,c,p,r⟩
+    exact ⟨w,c,p,fun d dv eq => (Nat.dvd_add_left dv).mp (r d dv eq)⟩
+  · rintro ⟨w,c,p,r⟩
+    exact ⟨w,c,p,fun d dv eq => dvd_add (r d dv eq) dv⟩
 
-theorem spaced (n : Nat) (h : valid n) : 7 ∣ n := by
-  obtain ⟨x,l,c,code,_⟩ := h
-  norm_num [Code,scale,stride,width,slots] at code
-  omega
+theorem valid_cycle (g : Gauge) (N : Nat) :
+    g.valid (N+7*(60*g.stride)) ↔ g.valid N := by
+  constructor
+  · rintro ⟨n,eq,ok⟩
+    have ge : 30*g.stride≤n := by omega
+    refine ⟨n-30*g.stride,by omega,(Legal.cycle g _).mp ?_⟩
+    rwa [Nat.sub_add_cancel ge]
+  · rintro ⟨n,rfl,ok⟩
+    exact ⟨n+30*g.stride,by omega,(Legal.cycle g _).mpr ok⟩
 
-theorem outside (n : Nat) (h : 30*scale*stride ∣ n) : ¬valid n := by
-  rintro ⟨x,l,c,code,site⟩
-  have := site.bound
-  have small : 2100000 ∣ n := dvd_trans (by decide : 2100000 ∣ 30*scale*stride) h
-  norm_num [Code,scale,stride,width,slots] at code
-  omega
+theorem valid_full (g : Gauge) (N : Nat) (h : 7*(60*g.stride) ∣ N) : g.valid N := by
+  obtain ⟨k,rfl⟩ := h
+  refine ⟨30*g.stride*k,by ring,0,0,.axis _,?_⟩
+  exact fun _ dv _ => dvd_mul_of_dvd_left dv _
 
-/-- Charge for an operation of slope a/b. It sends the origin of
-the key interval in slot launch to the first input in row zero. -/
-def fee (r : Ratio) :=
-  scale*(bias+12) - (r.num*scale*(bias+origin r-width*launch))/r.den
+theorem valid_multiples {N M : Nat} (h : g.valid N) (dv : N ∣ M) : g.valid M := by
+  obtain ⟨n,rfl,ok⟩ := h
+  obtain ⟨k,rfl⟩ := dv
+  exact ⟨n*k,mul_assoc _ _ _,ok.multiple (dvd_mul_right _ _)⟩
 
-/-- The entire address program, independent of the input number. -/
-def program : Stencil where
-  span := 30*stride
-  positive := by decide
-  legal := valid
-  spaced := spaced
-  outside := outside
-  cycle := cycle
-  skip := scale
-  rise := scale*width
-  fee := fee
-
-theorem closed : program.Closed := by
-  intro n m ok op
-  have grid := spaced _ ok
-  cases op with
-  | slide pos eq =>
-    change n=m+7 at eq
-    omega
-  | grow =>
-    change 7 ∣ n+scale*width
-    exact dvd_add grid (dvd_mul_of_dvd_left (by decide : 7 ∣ scale) _)
-  | contract r _ _ eq bill =>
-    change m+fee r=_ at bill
-    have cover : 7 ∣ fee r := by cases r <;> decide
-    cases r <;> simp only [Ratio.den,Ratio.num] at eq bill <;> omega
-
-end Planar.Street
+end Planar.Street.Gauge
