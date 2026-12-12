@@ -5,12 +5,20 @@ parallel scheduling, and the content-addressed artifact cache. Named gates also 
 source-policy scans, environment lint, and transitive-axioms verification.
 
 ```sh
+scripts/check.sh frontier     # Nonplanar staircase and its entire upward closure
+scripts/check.sh planar       # Dimension two (separate compiler and Lean toolchain)
+scripts/check.sh archive      # Earlier nonplanar bounds and structured reductions
 scripts/check.sh rationalBlock # M₃(4), M₄(3), M₆(2): unary block certificates
 scripts/check.sh m82          # Only the M₈(2) proof closure and its verification
 scripts/check.sh m35 m44      # Multiple targets share dependency jobs
 scripts/check.sh publication  # Published proofs, HTML, and reproducible paper
 scripts/check.sh all          # Full corpus, auxiliary certificates, references, HTML, paper
 ```
+
+`frontier` imports the reductions for M₃(4), M₄(3), M₅(2) and a single theorem for all
+larger parameters. `archive` checks earlier constructions without importing the five-state
+pair. Both are included in `publication`; neither proof is compiled through the other.
+`planar` uses the [pinned companion](planar/README.md) independently of these imports.
 
 `m35`, `m44`, `m82`, and `m92` pin the types of their primitive-recursive reductions, many-one
 reductions, and noncomputability endpoints. `source`, `binary`, `packing`, `foundations`,

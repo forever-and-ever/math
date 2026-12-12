@@ -1,5 +1,24 @@
 # Formal Verification
 
+## Nonplanar mortality frontier
+
+[Verification.Frontier](Verification/Frontier.lean) checks the minimal cases and the
+[upward closure](MatrixMortality/Undecidability/MortalityFrontier.lean).
+`MortalityProblem.enlarge` is a primitive-recursive reduction in both parameters:
+pad by zero blocks and duplicate the first label. It requires a nonempty source
+alphabet. The earlier constructions are checked by [Verification.Archive](Verification/Archive.lean).
+Use `scripts/check.sh frontier archive` for both.
+
+[UniversalNeary.mortality52Reduction](MatrixMortality/Undecidability/UniversalMortality52.lean)
+and `mortality52_not_computable` have the ordinary five-dimensional integer target.
+The [proof](MatrixMortality/FiveState) uses two exact return compressions.
+`length_of_hit` forces the terminal positions to agree, and `match_of_hit` recovers
+the source certificate. On the plane, `action_det` rules out every false positive.
+`translation` constructs a word, not a group inverse. `mortal_of_hit` uses it to
+erase the surviving line. `pair_iff` covers both exterior waits and pure clock words.
+See the [audit and integer example](audits/five-state-mortality.md). Astra 6.3,
+elicited by @eternalism_4eva.
+
 ## Planar mortality
 
 [Planar](planar/README.md) checks the positive-counter construction, cycle dictionary, residue-addressed compiler and table interpreter.

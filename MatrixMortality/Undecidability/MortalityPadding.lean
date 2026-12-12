@@ -1,10 +1,12 @@
+import MatrixMortality.SingularReturnFamily
 import MatrixMortality.Undecidability.Problems
 
 /-!
-# Primitive-recursive dimension padding
+# Primitive-recursive padding
 
 Adjoining a zero block preserves every nonempty zero product. The entrywise padding map
-is primitive recursive, so a certified reduction transports to each larger dimension.
+is primitive recursive. Repeating the first generator increases the label count without
+changing the set of products.
 -/
 
 namespace MatrixMortality.Undecidability.MortalityProblem
@@ -39,5 +41,22 @@ theorem pad_mortal_iff {d k : Nat} (extra : Nat) (problem : MortalityProblem d k
     (zeroPad (κ := Fin extra) ∘ problem.matrix)) ↔ _
   rw [isMortal_reindex_iff, isMortal_zeroPad_iff]
   rfl
+
+/-- Duplicate the first label and pad every generator by the same zero block.
+The original alphabet must be nonempty. -/
+def enlarge {d k D K : ℕ} (hd : d ≤ D) (hk : k ≤ K) (pos : 0 < k) :
+    PrimrecReduction (Mortal (d := d) (k := k)) (Mortal (d := D) (k := K)) := by
+  let extra := D - d
+  have width : d + extra = D := Nat.add_sub_of_le hd
+  rw [← width]
+  let labels : Fin K → Fin k := fun i => if h : i.val < k then ⟨i.val, h⟩ else ⟨0, pos⟩
+  have lift : Function.RightInverse (Fin.castLE hk) labels := by
+    intro i
+    simp [labels, i.isLt]
+  refine ⟨fun problem => pad extra (problem ∘ labels), ?_, ?_⟩
+  · exact (pad_primrec _ _ _).comp (primrec _ fun i row col => entry_primrec (labels i) row col)
+  · intro problem
+    rw [pad_mortal_iff]
+    exact ReturnFamily.isMortal_comp_rightInverse_iff problem.matrix labels (Fin.castLE hk) lift
 
 end MatrixMortality.Undecidability.MortalityProblem

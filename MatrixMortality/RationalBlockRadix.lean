@@ -87,7 +87,7 @@ def packed (p q : ℕ) : ℕ → List ℕ → ℕ
   | _+1, [] => 0
   | k+1, a :: ds => a * q ^ k + p * packed p q k ds
 
-private theorem packed_eq (p q : ℕ) (pos : 0 < q) (k : ℕ) (ds : List ℕ)
+theorem packed_eq (p q : ℕ) (pos : 0 < q) (k : ℕ) (ds : List ℕ)
     (bound : ds.length ≤ k + 1) :
     (packed p q (k+1) ds : ℚ) = q ^ k * value (p / (q : ℚ)) ds := by
   induction k generalizing ds with

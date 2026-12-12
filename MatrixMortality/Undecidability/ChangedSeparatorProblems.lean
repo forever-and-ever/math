@@ -1,4 +1,5 @@
 import MatrixMortality.ChangedSeparatorEffectivity
+import MatrixMortality.Undecidability.MortalityPadding
 import MatrixMortality.Undecidability.NearyProblems
 import MatrixMortality.Undecidability.PairAlphabet
 
@@ -62,54 +63,11 @@ theorem nearyMortality92_mortal_iff_tagHaltsFrom (β : Nat)
 `extra`. -/
 noncomputable def nearyMortality9Plus (extra β : Nat) (body : List TagLetter) :
     MortalityProblem (9 + extra) 2 :=
-  fun label =>
-    Matrix.reindex finSumFinEquiv finSumFinEquiv
-      (zeroPad (κ := Fin extra) (nearyMortality92 β body label))
+  MortalityProblem.pad extra (nearyMortality92 β body)
 
-@[simp]
-private theorem nearyMortality9Plus_inl_inl (extra β : Nat) (body : List TagLetter)
-    (label : Fin 2) (row column : Fin 9) :
-    nearyMortality9Plus extra β body label
-        (Fin.castAdd extra row) (Fin.castAdd extra column) =
-      nearyMortality92 β body label row column := by
-  simp [nearyMortality9Plus, zeroPad]
-
-@[simp]
-private theorem nearyMortality9Plus_inl_inr (extra β : Nat) (body : List TagLetter)
-    (label : Fin 2) (row : Fin 9) (column : Fin extra) :
-    nearyMortality9Plus extra β body label
-        (Fin.castAdd extra row) (Fin.natAdd 9 column) = 0 := by
-  simp [nearyMortality9Plus, zeroPad]
-
-@[simp]
-private theorem nearyMortality9Plus_inr (extra β : Nat) (body : List TagLetter)
-    (label : Fin 2) (row : Fin extra) (column : Fin 9 ⊕ Fin extra) :
-    nearyMortality9Plus extra β body label
-        (Fin.natAdd 9 row)
-        (finSumFinEquiv column) = 0 := by
-  cases column <;> simp [nearyMortality9Plus, zeroPad]
-
-/-- Every fixed zero-padded nine-dimensional family remains primitive recursive in its source
-body. -/
 theorem nearyMortality9Plus_primrec (extra β : Nat) :
-    Primrec (nearyMortality9Plus extra β) := by
-  apply MortalityProblem.primrec
-  intro label row column
-  obtain ⟨sumRow, rfl⟩ := finSumFinEquiv.surjective row
-  obtain ⟨sumColumn, rfl⟩ := finSumFinEquiv.surjective column
-  cases sumRow with
-  | inl sourceRow =>
-      cases sumColumn with
-      | inl sourceColumn =>
-          simpa only [finSumFinEquiv_apply_left, nearyMortality9Plus_inl_inl] using
-            nearyMortality92_entry_primrec β label sourceRow sourceColumn
-      | inr _ =>
-          exact (Primrec.const 0).of_eq fun body => by
-            simp only [finSumFinEquiv_apply_left, finSumFinEquiv_apply_right,
-              nearyMortality9Plus_inl_inr]
-  | inr _ =>
-      exact (Primrec.const 0).of_eq fun body => by
-        simp only [finSumFinEquiv_apply_right, nearyMortality9Plus_inr]
+    Primrec (nearyMortality9Plus extra β) :=
+  (MortalityProblem.pad_primrec 9 2 extra).comp (nearyMortality92_primrec β)
 
 /-- Every zero-padded nine-dimensional pair is mortal exactly when its source tag instance
 halts. -/
@@ -119,10 +77,7 @@ theorem nearyMortality9Plus_mortal_iff_tagHaltsFrom (extra β : Nat)
     (body_divisible : β - 1 ∣ body.length) (b_mem : .b ∈ body) :
     (nearyMortality9Plus extra β body).Mortal ↔
       TagHaltsFrom β (tagOutput body) (body.drop (β - 1) ++ [.b]) := by
-  change IsMortal
-      (Matrix.reindex finSumFinEquiv finSumFinEquiv ∘
-        (zeroPad (κ := Fin extra) ∘ (nearyMortality92 β body).matrix)) ↔ _
-  rw [isMortal_reindex_iff, isMortal_zeroPad_iff]
+  rw [nearyMortality9Plus, MortalityProblem.pad_mortal_iff]
   exact nearyMortality92_mortal_iff_tagHaltsFrom β body β_large body_long
     body_divisible b_mem
 

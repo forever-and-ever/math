@@ -25,26 +25,26 @@ different test: a four-branch integer point orbit is represented by five matrice
 The reduction alone says nothing about decidability of that orbit class. The dated
 descriptions of the entire planar row as unresolved below predate the planar bound.
 
-## Mortality frontier, 2026-12-08
+## Nonplanar mortality
 
-The established minimal undecidable integer cells are **M₃(4), M₄(3), M₆(2)**.
-The [rational block proof](audits/rational-block-mortality-2026-12-08.md) closes these
-three directly and M₅(3), M₇(2) by dimension padding. Every raw control word is covered.
-The source is still the verified universal restricted binary tag system. The new route
-does not decide GPCP(3), prove the setter converse, or validate a parabolic source:
-none of those is needed for the corresponding mortality endpoint.
+The [nonplanar staircase](MatrixMortality/Undecidability/MortalityFrontier.lean) is
+**M₃(4), M₄(3), M₅(2)**. One Lean theorem covers every larger parameter pair.
+M₃(2), M₃(3) and M₄(2) remain open. The dated frontiers below are historical.
 
-The nearest unresolved cells immediately below the new bounds are M₃(3), M₅(2),
-and the dimension-two wall. M₃(2) and M₄(2) are also unresolved. For M₅(2), lowering
-the exact six-state chart by only deleting a transient does not work: at wait zero
-the rank-three invertible data map must be changed to a rank-one separator, so their
-difference has rank at least two. This is a constraint on that chart, not a dimension
-lower bound for mortality. For M₃(3), the four-coordinate binary scalar emitter
-uses both output channels to select productions of different lengths. A different
-binary scalar test or direct mortality mechanism is required.
+The [five-state pair](audits/five-state-mortality.md) avoids the two-transient cost
+of the [six-state proof](audits/rational-block-mortality-2026-12-08.md). A single
+transient replaces the extrapolated invertible return by a rank-two map. The
+induced plane action is singular exactly on tag certificates. On a yes-instance,
+two deliberately incorrect all-b passages give a translation, and a changed
+certificate clears the denominator of the surviving line. Exact scalar-language
+preservation is unnecessary.
 
-The dated campaigns below record their historical frontiers; their open-cell claims
-for the five cells above are superseded.
+For M₄(2) the next obstruction is the four-state data clock itself. Removing the
+only transient while retaining the same positive-wait sequence would restore
+the invertible data matrix at wait zero. A different singularity, a different
+source, or a different data realization is needed. M₃(3) asks for a further
+compression of the binary scalar test or a direct mortality mechanism. Neither
+problem requires deciding the older GPCP or fixed-column scalar conjectures.
 
 ## Reconciled mortality priorities, 2026-09-04
 

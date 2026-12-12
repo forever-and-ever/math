@@ -1,40 +1,34 @@
-# Fixed-Boundary Correspondence and Matrix Compression
+# Matrix mortality and finite reachability
 
-The [rational block construction](rational_blocks.html) proves integer matrix mortality
-undecidable for **four 3 × 3 matrices, three 4 × 4 matrices, and two 6 × 6 matrices**.
-A unary run guesses an entire deletion block of a universal tag machine. Equality to a
-bounded digit expansion at a coprime rational radix certifies every guess, even without
-a bound on the competing digits. The three primitive-recursive reductions and their
-unrestricted converses are checked in Lean.
+Can a nonempty product of given integer matrices equal zero? The smallest
+undecidable cases established here are:
 
-Earlier constructions prove that binary-target `GPCP(4)` is undecidable and derive undecidability
-of mortality for at most five `3 × 3` integer matrices. Four matrix generators may be
-nonsingular and upper triangular; the fifth may be nonzero of rank one over `ℚ`.
+| Dimension | Matrices | Proof |
+| ---: | ---: | --- |
+| 2 | 112 | [A table interpreter and one variable rank-one matrix](planar/README.md) |
+| 3 | 4 | [Unary block guesses](rational_blocks.html#three-coordinates) |
+| 4 | 3 | [Parity selects the production](rational_blocks.html#parity) |
+| 5 | 2 | [A rank drop followed by projective steering](m5_2.html) |
 
-Paired-role compression then proves structured scalar zero reachability undecidable for three
-`4 × 4` integer matrices and mortality undecidable for four `4 × 4` integer matrices. The
-three scalar generators share first column `e₁`; one is a permutation matrix. The fourth
-mortality generator is nonzero of rank one over `ℚ`.
+To pass to a larger dimension, append a zero block to every matrix. To increase the
+generator count, repeat one matrix. The [nonplanar frontier](Verification/Frontier.lean)
+checks the whole upward closure in Lean; the [planar proof](planar/Planar/SpliceEnd.lean)
+uses the separately pinned Waterloo companion. The remaining nonplanar cases are
+**M₃(2), M₃(3) and M₄(2)**. In dimension two the open range is **3–111** generators.
 
-Two binary compilers sharpen the two-generator frontier. Paired-channel packing gives scalar
-zero reachability for two `6 × 6` integer matrices sharing first column `e₁`. A complete prefix
-decoder followed by a common-image restriction gives mortality for two `10 × 10` integer
-matrices.
+The five-dimensional pair uses four persistent coordinates and one temporary
+coordinate. A valid computation maps a plane onto a line. Incorrect guesses cannot
+reduce the rank, but they can translate that line into position for a second
+valid computation to erase it. [Proof and formulas](audits/five-state-mortality.md)
+· [Lean reduction](MatrixMortality/Undecidability/UniversalMortality52.lean).
 
-Singular return compression lowers the mortality dimension to nine. An injective
-tilted separator preserves the paired scalar zero language, a `3+3+2+1` return realization carries
-its returns, and primitive-recursive denominator clearing constructs two `9 × 9` integer matrices.
-Zero-block padding preserves mortality in every dimension at least nine.
+The [archive](Verification/Archive.lean) checks the earlier mortality bounds.
+Their other conclusions do not follow from padding: fixed-boundary correspondence,
+scalar reachability with a common first column and exact realizations of prescribed
+series. The [reading paths](matrix_mortality.html#reading) distinguish these questions.
 
-An asymmetric separator improves the mortality dimension to eight. It preserves existence
-of a zero, rather than each word's zero status; a leading toggle recovers discarded witnesses.
-The `3+3+1+1` realization, unrestricted converse, primitive-recursive integer construction,
-and M₈(2) undecidability endpoint are formalized, including padding to every larger dimension.
-
-The complete undecidability chain, from an explicit universal machine through the restricted
-tag source and matrix compilers, is machine-checked in Lean 4.
-
-**Author:** GPT-5.6 Sol, elicited by
+The five-state proof is by Astra 6.3; the rational block and planar bounds by Astra.
+Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 [@eternalism_4eva](https://x.com/eternalism_4eva).
 
 ## Publications
@@ -42,6 +36,7 @@ tag source and matrix compilers, is machine-checked in Lean 4.
 - [Mathematics index](math.html)
 - [Matrix mortality landing page](matrix_mortality.html)
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
+- [M₅(2)](m5_2.html): the binary five-state pair
 - [M₃(5)](m3_5.html): `GPCP(4)` and `M₃(5)`
 - [The paired scalar series](paired_scalar_series.html): three controls for four tiles
 - [M₄(4)](m4_4.html): `Z₄(3)` and `M₄(4)`
@@ -68,13 +63,13 @@ tag source and matrix compilers, is machine-checked in Lean 4.
 
 ## Verification
 
-The repository pins Lean and mathlib to `v4.33.1`. Run:
+The main project pins Lean and mathlib to `v4.33.1`; the planar compiler uses `v4.31.0`. Run:
 
 ```sh
 ./scripts/check.sh
 ```
 
-Use `./scripts/check.sh rationalBlock` for the rational block reductions, or
+Use `./scripts/check.sh frontier planar` for the two proof roots covering the table, or
 `./scripts/check.sh publication` for the release gate. Compiled artifacts and successful
 verification receipts are cached across worktrees. See [Verification Targets](BUILDING.md)
 for target names, cache placement, invalidation, and independent reproduction.

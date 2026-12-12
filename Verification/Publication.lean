@@ -8,18 +8,13 @@ import MatrixMortality.ReturnGuardExamples
 import MatrixMortality.ReturnGuardSmith
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
-import MatrixMortality.Undecidability.PrefixProblems
-import MatrixMortality.Undecidability.UniversalNeary
-import Verification.M35
-import Verification.M44
-import Verification.M92
-import Verification.M82
-import Verification.RationalBlock
+import Verification.Archive
+import Verification.Frontier
 
 /-!
 # Published mathematics
 
-This aggregate owns the proof closure shipped by `scripts/publish.sh`. Research-only
-modules enter the full gate, not this publication closure. Add each new article's formal
-roots here before publishing its claims.
+This aggregate checks both the frontier and the archive alongside articles on
+individual techniques and restricted families. Research-only modules enter the
+full gate, not the publication closure.
 -/

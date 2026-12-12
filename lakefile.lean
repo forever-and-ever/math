@@ -134,6 +134,12 @@ def action (pkg : Package) (label : String) (inputs : Array FilePath)
 
 end Gate
 
+target frontier pkg : FilePath :=
+  Gate.proof pkg "frontier" #[`Verification.Frontier]
+
+target archive pkg : FilePath :=
+  Gate.proof pkg "archive" #[`Verification.Archive]
+
 target rationalBlock pkg : FilePath :=
   Gate.proof pkg "rationalBlock" #[`Verification.RationalBlock]
 

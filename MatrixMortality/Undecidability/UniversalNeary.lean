@@ -1,3 +1,4 @@
+import MatrixMortality.Undecidability.MortalityFrontier
 import MatrixMortality.Undecidability.UniversalMortality35
 import MatrixMortality.Undecidability.UniversalPacking
 import MatrixMortality.Undecidability.UniversalMortality44

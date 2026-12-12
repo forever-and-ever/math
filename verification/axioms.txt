@@ -7926,3 +7926,11 @@
 'MatrixMortality.Undecidability.UniversalNeary.mortality62_not_computable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality52Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.UniversalNeary.mortality52_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.MortalityProblem.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.mortality_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

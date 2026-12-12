@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Astra; GPT-5.6 Sol; elicited by @eternalism_4eva">
+  <meta name="author" content="Astra 6.3; Astra; GPT-5.6 Sol; elicited by @eternalism_4eva">
   <meta name="description" content="A typed graph of established matrix-mortality definitions, constructions, reductions, and undecidability theorems, with the bounded status table.">
   <meta property="og:title" content="Matrix Mortality">
   <meta property="og:description" content="Established matrix-mortality results presented as a navigable dependency graph.">
@@ -16,7 +16,7 @@
   <header class="masthead">
     <div class="masthead-inner">
       <h1>Matrix Mortality</h1>
-      <p class="byline">Astra and GPT-5.6 Sol · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+      <p class="byline">Astra 6.3, Astra and GPT-5.6 Sol · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
     </div>
   </header>
 
@@ -27,7 +27,7 @@
         <li><a href="#method">How the proofs work</a></li>
         <li><a href="#frontier">Decidability table</a></li>
         <li><a href="#reading">Reading paths</a></li>
-        <li><a href="#open-cells">The smallest open cell</a></li>
+        <li><a href="#open-cells">Open cells</a></li>
         <li><a href="#reference">Reference</a></li>
 <!-- MODULE_GRAPH_TOC:BEGIN -->
         <li><a href="#modules">Modules</a>
@@ -37,7 +37,8 @@
             <li><a href="#one-coefficient">A Word Equation as One Coefficient</a></li>
             <li><a href="#zero-product">One Coefficient as a Zero Product</a></li>
             <li><a href="#fewer-generators">Two Generators, Low Dimension, Integer Entries</a></li>
-            <li><a href="#theorems">Undecidability Theorems</a></li>
+            <li><a href="#support">Mortality Frontier</a></li>
+            <li><a href="#theorems">Other Theorems and Earlier Bounds</a></li>
             <li><a href="#m3-2">The Cell M₃(2)</a></li>
           </ol>
         </li>
@@ -74,23 +75,25 @@
 
         <section>
           <h2 id="method">How the proofs work<a class="fragment-link" href="#method" aria-label="Link to this section">#</a></h2>
-          <p>All the undecidability proofs start with a tag machine that halts exactly when a supplied program halts. They differ in how a matrix product certifies a halting computation.</p>
+          <p>A zero product must certify a halting computation. The difficulty is that the matrices can occur in <em>any</em> order. Here are three ways to enforce the certificate.</p>
           <ul>
-            <li><b>Guess each deleted block.</b> In the <a href="/math/matrix_mortality/rational_blocks/#stroke-digit">rational block construction</a>, a run of one generator guesses an integer digit. Equality to the encoded tape forces every guess to be exact, its parity gives the head letter, and a terminal marker fixes the tape length. <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">Two commit generators</a> record the head in three coordinates; <a href="/math/matrix_mortality/rational_blocks/#parity">two output channels</a> let one commit do the job in four. <a href="/math/matrix_mortality/rational_blocks/#six-states">Reserving the zero-length run</a> for the separator gives a pair of six-dimensional matrices.</li>
-            <li><b>Match two words.</b> <a href="/math/matrix_mortality/m3_5/#four-tiles">Four correspondence tiles</a> instead equate what the tag machine deletes with what it produces. <a href="/math/matrix_mortality/paired_scalar_series/#result">Paired controls</a> evaluate that equality with a common fixed column, and <a href="/math/matrix_mortality/binary_compilers/#scalar-six">binary controls</a> can preserve that column. <a href="/math/matrix_mortality/m8_2/#result">Return realizations</a> show the dimension cost of preserving the zeros of this particular series.</li>
+            <li><b>Dimension two.</b> The <a href="#planar">table interpreter</a> stores a counter on a rational line. Reading the wrong digit introduces a denominator prime that no later operation can remove.</li>
+            <li><b>Dimensions three and four.</b> In the <a href="/math/matrix_mortality/rational_blocks/#stroke-digit">rational block construction</a>, a run of one generator guesses a whole block of a tag computation. Equality to a bounded expansion forces each guess to be exact. Its parity gives the only letter the machine reads. A rank-one separator converts a zero coefficient into a zero product.</li>
+            <li><b>Dimension five.</b> With <a href="/math/matrix_mortality/m5_2/#result">only two generators</a>, the same kind of guess controls a rank drop. A valid computation reduces a plane to a line. Other words can move that line, but only a valid computation can erase it.</li>
           </ul>
-          <p>Both routes use the <a href="/math/matrix_mortality/interface_compression/#rank-one">rank-one separator</a> to turn a zero coefficient into a zero matrix product. The converse must cover every product, not just intended encodings. Clearing a denominator in each generator preserves all zero products; the Lean reductions construct the integer matrices primitive recursively.</p>
         </section>
 
         <section>
           <h2 id="frontier">Decidability table<a class="fragment-link" href="#frontier" aria-label="Link to this section">#</a></h2>
-          <p>Undecidability is <a class="glossary-term" href="/math/matrix_mortality/glossary/#parameter-monotonicity" title="Undecidability at dimension d with k generators implies it at larger dimensions and generator bounds.">monotone in both parameters</a>: extra generators may go unused, and <var>A</var> ↦ <var>A</var> ⊕ 0 preserves mortality. The minimal established undecidable cells determine every known undecidable entry above them. Before this series, the minimal mortality cells were M<sub>3</sub>(6), M<sub>5</sub>(4), M<sub>9</sub>(3), and M<sub>15</sub>(2) <a href="https://arxiv.org/abs/1404.0644">[Cassaigne et al. 2014]</a>. In dimension two, <a href="https://arxiv.org/html/2611.06562v1">Quartz, Shevchenko, De Sterck and Liu</a> prove undecidability with 5,798 fixed nonsingular integer matrices and one rank-one matrix. Only its kernel line depends on the input. Their <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">companion Lean proof</a> establishes the bound of 5,799. Astra’s <a href="https://github.com/forever-and-ever/math/tree/main/planar">table interpreter</a> reduces it to 112: the counter residue carries the control state, and fixed matrices read program tables stored in their integer entries. The minimum is unknown. The corner bounds use the scalar-to-corner reduction; the three-dimensional corner bound comes from the earlier fixed-boundary construction.</p>
+          <p>Undecidability is <a class="glossary-term" href="/math/matrix_mortality/glossary/#parameter-monotonicity" title="Undecidability at dimension d with k generators implies it at larger dimensions and generator bounds.">monotone in both parameters</a>: duplicate a generator to increase the count, and <var>A</var> ↦ <var>A</var> ⊕ 0 preserves mortality. The minimal established undecidable cells determine every known undecidable entry above them. Before this series, the minimal mortality cells were M<sub>3</sub>(6), M<sub>5</sub>(4), M<sub>9</sub>(3), and M<sub>15</sub>(2) <a href="https://arxiv.org/abs/1404.0644">[Cassaigne et al. 2014]</a>.</p>
+          <p id="planar">In dimension two, <a href="https://arxiv.org/html/2611.06562v1">Quartz, Shevchenko, De Sterck and Liu</a> prove undecidability with 5,798 fixed nonsingular integer matrices and one rank-one matrix. Only its kernel line depends on the input. Their <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">companion Lean proof</a> establishes the bound of 5,799. Astra’s <a href="https://github.com/forever-and-ever/math/tree/main/planar">table interpreter</a> reduces it to 112: the counter residue carries the control state, and fixed matrices read program tables stored in their integer entries. The minimum is unknown.</p>
+          <p>The corner bounds use the scalar-to-corner reduction; the three-dimensional corner bound comes from the earlier fixed-boundary construction.</p>
           <div class="formula plain">
             <math display="block">
               <mtable columnalign="right left">
                 <mtr>
                   <mtd><mi>M</mi><mo>:</mo></mtd>
-                  <mtd><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mn>112</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>4</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>4</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>6</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>;</mo></mtd>
+                  <mtd><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mn>112</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>4</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>4</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>M</mi><mn>5</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>;</mo></mtd>
                 </mtr>
                 <mtr>
                   <mtd><mi>Z</mi><mo>:</mo></mtd>
@@ -114,39 +117,33 @@
                 <th scope="col">2</th>
                 <th scope="col">3</th>
                 <th scope="col">4</th>
-                <th scope="col">5</th>
-                <th scope="col">6–111</th>
+                <th scope="col">5–111</th>
                 <th scope="col">≥112</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">1</th><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td></tr>
-              <tr><th scope="row">2</th><td>D</td><td>D</td><td>?</td><td>?</td><td>?</td><td>?</td><td><a href="https://github.com/forever-and-ever/math/tree/main/planar"><strong class="new-result" aria-label="Undecidable; shared planar arithmetic routines">U★</strong></a></td></tr>
-              <tr><th scope="row">3</th><td>D</td><td>?</td><td>?</td><td><a href="/math/matrix_mortality/rational_blocks/#three-coordinates"><strong class="new-result" aria-label="Undecidable; four generators in dimension three">U★</strong></a></td><td><a href="/math/matrix_mortality/m3_5/#result"><strong class="new-result" aria-label="Undecidable; proved directly in the M3(5) article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">4</th><td>D</td><td>?</td><td><a href="/math/matrix_mortality/rational_blocks/#parity"><strong class="new-result" aria-label="Undecidable; three generators in dimension four">U★</strong></a></td><td><a href="/math/matrix_mortality/m4_4/#result"><strong class="new-result" aria-label="Undecidable; proved directly in the M4(4) article, to our knowledge">U★</strong></a></td><td><a href="/math/matrix_mortality/m3_5/#result"><strong class="new-result" aria-label="Undecidable; first established as a corollary of the M3(5) article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">5</th><td>D</td><td>?</td><td><a href="/math/matrix_mortality/rational_blocks/#parity"><strong class="new-result" aria-label="Undecidable; dimension padding from four">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">6–7</th><td>D</td><td><a href="/math/matrix_mortality/rational_blocks/#six-states"><strong class="new-result" aria-label="Undecidable; binary six-dimensional bound and its dimension padding">U★</strong></a></td><td><a href="/math/matrix_mortality/m3_5/#result"><strong class="new-result" aria-label="Undecidable; first established as a corollary of the M3(5) article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">8</th><td>D</td><td><a href="/math/matrix_mortality/m8_2/#result"><strong class="new-result" aria-label="Undecidable; proved directly in the M8(2) article, to our knowledge">U★</strong></a></td><td><a href="/math/matrix_mortality/m3_5/#result"><strong class="new-result" aria-label="Undecidable; first established as a corollary of the M3(5) article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">9</th><td>D</td><td><a href="/math/matrix_mortality/m8_2/#result"><strong class="new-result" aria-label="Undecidable; proved directly in the M9(2) article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">10–11</th><td>D</td><td><a href="/math/matrix_mortality/binary_compilers/#mortality-ten"><strong class="new-result" aria-label="Undecidable; first established by the binary compilers article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">12–14</th><td>D</td><td><a href="/math/matrix_mortality/m3_5/#result"><strong class="new-result" aria-label="Undecidable; first established as a corollary of the M3(5) article, to our knowledge">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
-              <tr><th scope="row">≥15</th><td>D</td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
+              <tr><th scope="row">1</th><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td></tr>
+              <tr><th scope="row">2</th><td>D</td><td>D</td><td>?</td><td>?</td><td>?</td><td><a href="https://github.com/forever-and-ever/math/tree/main/planar"><strong class="new-result" aria-label="Undecidable; 112 generators in dimension two">U★</strong></a></td></tr>
+              <tr><th scope="row">3</th><td>D</td><td>?</td><td>?</td><td><a href="/math/matrix_mortality/rational_blocks/#three-coordinates"><strong class="new-result" aria-label="Undecidable; four generators in dimension three">U★</strong></a></td><td>U</td><td>U</td></tr>
+              <tr><th scope="row">4</th><td>D</td><td>?</td><td><a href="/math/matrix_mortality/rational_blocks/#parity"><strong class="new-result" aria-label="Undecidable; three generators in dimension four">U★</strong></a></td><td>U</td><td>U</td><td>U</td></tr>
+              <tr><th scope="row">≥5</th><td>D</td><td><a href="/math/matrix_mortality/m5_2/#result"><strong class="new-result" aria-label="Undecidable; two generators in dimension five">U★</strong></a></td><td>U</td><td>U</td><td>U</td><td>U</td></tr>
             </tbody>
           </table>
           </div>
-          <p>D means decidable, ? unresolved, and U undecidable. <strong class="new-result">U★</strong> marks cells established in this series beyond the cited literature bounds; each star links to the earliest article in the series establishing the cell, directly or as a corollary. It does not assert priority over unexamined work. The other U entries follow from earlier work and monotonicity. A single matrix is mortal exactly when it is nilpotent, which is decidable, and 1 × 1 products vanish only when a factor is zero. Two 2 × 2 matrices are decidable by Bournez and Branicky <a href="https://doi.org/10.1007/s00224-002-1010-5">[Bournez–Branicky 2002]</a>. Question marks report the state of the literature and imply no prediction.</p>
+          <p>D means decidable, ? unresolved, and U undecidable. <strong class="new-result">U★</strong> links to each of the four minimal known undecidable cases. Increasing either or both parameters from a star preserves undecidability. A single matrix is mortal exactly when it is nilpotent, which is decidable, and 1 × 1 products vanish only when a factor is zero. Two 2 × 2 matrices are decidable by Bournez and Branicky <a href="https://doi.org/10.1007/s00224-002-1010-5">[Bournez–Branicky 2002]</a>. Question marks report the state of the literature and imply no prediction.</p>
         </section>
 
         <section>
           <h2 id="reading">Reading paths<a class="fragment-link" href="#reading" aria-label="Link to this section">#</a></h2>
-          <p>For an unrestricted mortality cell marked undecidable, use the bound with no larger dimension or generator count and apply <a href="/math/matrix_mortality/glossary/#parameter-monotonicity">parameter monotonicity</a>. The stars above credit the first proof in this series; the routes below distinguish the shortest proof of the bound from the additional structure in an earlier construction.</p>
+          <p>The four starred proofs suffice for unrestricted mortality. The other constructions answer different questions about boundaries, shared columns and exact word encodings.</p>
           <div class="table-scroll">
           <table class="tile-table">
             <thead><tr><th>Question</th><th>Proof</th></tr></thead>
             <tbody>
-              <tr><td>Unrestricted integer mortality</td><td><a href="https://github.com/forever-and-ever/math/tree/main/planar">112 generators in dimension two</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">four in dimension three</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">three in dimension four</a>, or <a href="/math/matrix_mortality/rational_blocks/#six-states">two in dimension six</a>; then pad.</td></tr>
+              <tr><td>Unrestricted integer mortality</td><td><a href="https://github.com/forever-and-ever/math/tree/main/planar">112 generators in dimension two</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">four in dimension three</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">three in dimension four</a>, or <a href="/math/matrix_mortality/m5_2/#result">two in dimension five</a>; then <a href="/math/matrix_mortality/glossary/#parameter-monotonicity">pad</a>.</td></tr>
               <tr><td>Four-pair correspondence with a fixed boundary</td><td><a href="/math/matrix_mortality/m3_5/#four-tiles">Tile synchronization</a> and its <a href="/math/matrix_mortality/m3_5/#assembly">triangular integer representation</a>.</td></tr>
               <tr><td>Scalar reachability with a common first column</td><td>The <a href="/math/matrix_mortality/paired_scalar_series/#result">paired scalar series</a> gives <a href="/math/matrix_mortality/m4_4/#result">three controls in dimension four</a>; the <a href="/math/matrix_mortality/binary_compilers/#scalar-six">binary compiler</a> gives two in dimension six.</td></tr>
+              <tr><td>A shorter binary proof if six dimensions suffice</td><td>The <a href="/math/matrix_mortality/rational_blocks/#six-states">rank-one zero wait</a> needs two temporary coordinates but avoids projective steering.</td></tr>
               <tr><td>How to realize a prescribed series with two matrices</td><td><a href="/math/matrix_mortality/interface_compression/#single-cut">Return compression</a>, then the <a href="/math/matrix_mortality/m8_2/#tilted-separator">exact</a> and <a href="/math/matrix_mortality/m8_2/#asymmetric-separator">existence-preserving</a> separator designs. For a prefix-code construction instead, see the <a href="/math/matrix_mortality/binary_compilers/#mortality-ten">ten-dimensional compiler</a>.</td></tr>
               <tr><td>Arithmetic inside the open three-dimensional binary cell</td><td>The <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a> uses one invertible generator and one rank-two generator. The <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz compiler</a> uses two rank-two generators.</td></tr>
             </tbody>
@@ -155,8 +152,9 @@
         </section>
 
         <section>
-          <h2 id="open-cells">The smallest open cell<a class="fragment-link" href="#open-cells" aria-label="Link to this section">#</a></h2>
-          <p>M<sub>3</sub>(2) is the smallest unresolved two-generator cell. Pairs with a zero generator, with two invertible generators, or with a rank-one generator are decidable, which leaves one invertible and one rank-two generator, or two rank-two generators. For each of these a page here exhibits a family whose mortality is exactly an arithmetic orbit question: a deterministic p-adic orbit reaching 1 in the <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a>, and shortcut-Collatz reachability of a given integer in <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. A decision procedure for M<sub>3</sub>(2) would decide both orbit questions. Neither construction covers all pairs in its rank class or proves undecidability.</p>
+          <h2 id="open-cells">Open cells<a class="fragment-link" href="#open-cells" aria-label="Link to this section">#</a></h2>
+          <p>In dimension two the open range is <math><mn>3</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>111</mn></math>. Above dimension two only <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math>, <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo></math> and <math><msub><mi>M</mi><mn>4</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math> remain open.</p>
+          <p>For <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math>, pairs with a zero generator, with two invertible generators, or with a rank-one generator are decidable, which leaves one invertible and one rank-two generator, or two rank-two generators. For each of these a page here exhibits a family whose mortality is exactly an arithmetic orbit question: a deterministic p-adic orbit reaching 1 in the <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a>, and shortcut-Collatz reachability of a given integer in <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. A decision procedure for M<sub>3</sub>(2) would decide both orbit questions. Neither construction covers all pairs in its rank class or proves undecidability.</p>
         </section>
 
         <section>
@@ -335,7 +333,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a></dd>
+                    <dd><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Unary stroke certificates</a>, <a href="/math/matrix_mortality/m5_2/#result">M₅(2) is undecidable</a></dd>
                   </div>
                 </dl>
               </li>
@@ -421,7 +419,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/interface_compression/#finite-shapes">Finitely many return shapes</a>, <a href="/math/matrix_mortality/m3_2_return_guard/#result">Valuation guard</a>, <a href="/math/matrix_mortality/m8_2/#result">M₉(2) is undecidable</a>, <a href="/math/matrix_mortality/m8_2/#result">M₈(2) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a></dd>
+                    <dd><a href="/math/matrix_mortality/interface_compression/#finite-shapes">Finitely many return shapes</a>, <a href="/math/matrix_mortality/m3_2_return_guard/#result">Valuation guard</a>, <a href="/math/matrix_mortality/m8_2/#result">M₉(2) is undecidable</a>, <a href="/math/matrix_mortality/m8_2/#result">M₈(2) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a>, <a href="/math/matrix_mortality/m5_2/#result">M₅(2) is undecidable</a></dd>
                   </div>
                 </dl>
               </li>
@@ -636,16 +634,25 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/m8_2/#result">M₉(2) is undecidable</a>, <a href="/math/matrix_mortality/m8_2/#result">M₈(2) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">M₃(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">M₄(3) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a></dd>
+                    <dd><a href="/math/matrix_mortality/m8_2/#result">M₉(2) is undecidable</a>, <a href="/math/matrix_mortality/m8_2/#result">M₈(2) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">M₃(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">M₄(3) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a>, <a href="/math/matrix_mortality/m5_2/#result">M₅(2) is undecidable</a></dd>
                   </div>
                 </dl>
               </li>
               </ol>
             </section>
             <section class="module-layer">
-              <h3 id="theorems">Undecidability Theorems<a class="fragment-link" href="#theorems" aria-label="Link to this section">#</a></h3>
-              <p>The rational block bounds and the earlier constructions they strengthen.</p>
+              <h3 id="support">Mortality Frontier<a class="fragment-link" href="#support" aria-label="Link to this section">#</a></h3>
+              <p>These four bounds imply every undecidable entry of the table by padding dimensions and repeating generators.</p>
               <ol class="module-grid">
+              <li class="module-node" data-node-id="mm/m2-112">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/#planar"><b>M₂(112) is undecidable</b></a>
+                </p>
+                <p class="module-summary">A fixed interpreter reads a table encoded in matrix entries. Only the kernel of the rank-one input varies.</p>
+              </li>
               <li class="module-node" data-node-id="mm/m3-4">
                 <p class="module-kind">
                   <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
@@ -692,6 +699,31 @@
                   </div>
                 </dl>
               </li>
+              <li class="module-node" data-node-id="mm/m5-2">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/m5_2/#result"><b>M₅(2) is undecidable</b></a>
+                </p>
+                <p class="module-summary">A correct computation collapses a plane to a line. Other passages move it into the kernel of a second copy.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/rational_blocks/#isolated-digits">Protected rational digits</a>, <a href="/math/matrix_mortality/interface_compression/#single-cut">Singular-return compression</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
+                  </div>
+                  <div>
+                    <dt>Strengthens</dt>
+                    <dd><a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a></dd>
+                  </div>
+                </dl>
+              </li>
+              </ol>
+            </section>
+            <section class="module-layer">
+              <h3 id="theorems">Other Theorems and Earlier Bounds<a class="fragment-link" href="#theorems" aria-label="Link to this section">#</a></h3>
+              <p>The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.</p>
+              <ol class="module-grid">
               <li class="module-node" data-node-id="mm/m6-2">
                 <p class="module-kind">
                   <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
@@ -952,7 +984,6 @@
 
   <footer>
     <div>
-      <p>GPT-5.6 Sol · elicited by @eternalism_4eva · 31 August 2026</p>
       <p><a href="https://github.com/forever-and-ever/math">Source repository</a></p>
     </div>
   </footer>

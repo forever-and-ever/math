@@ -670,6 +670,41 @@
           "target": "mm/m8-2"
         }
       ]
+    },
+    {
+      "id": "mm/m2-112",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₂(112) is undecidable",
+      "summary": "A fixed interpreter reads a table encoded in matrix entries. Only the kernel of the rank-one input varies.",
+      "href": "/math/matrix_mortality/#planar",
+      "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/m5-2",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₅(2) is undecidable",
+      "summary": "A correct computation collapses a plane to a line. Other passages move it into the kernel of a second copy.",
+      "href": "/math/matrix_mortality/m5_2/#result",
+      "requires": [
+        "mm/protected-rational-digits",
+        "mm/singular-return-compression",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m6-2"
+        }
+      ]
     }
   ],
   "views": [
@@ -733,12 +768,21 @@
       ]
     },
     {
-      "id": "theorems",
-      "title": "Undecidability Theorems",
-      "summary": "The rational block bounds and the earlier constructions they strengthen.",
+      "id": "support",
+      "title": "Mortality Frontier",
+      "summary": "These four bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
+        "mm/m2-112",
         "mm/m3-4",
         "mm/m4-3",
+        "mm/m5-2"
+      ]
+    },
+    {
+      "id": "theorems",
+      "title": "Other Theorems and Earlier Bounds",
+      "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
+      "nodes": [
         "mm/m6-2",
         "mm/m3-5",
         "mm/m4-4",
