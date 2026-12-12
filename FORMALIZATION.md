@@ -9,6 +9,17 @@ pad by zero blocks and duplicate the first label. It requires a nonempty source
 alphabet. The earlier constructions are checked by [Verification.Archive](Verification/Archive.lean).
 Use `scripts/check.sh frontier archive` for both.
 
+[SignedQueue.scalar32Reduction and mortality33Reduction](MatrixMortality/Undecidability/UniversalMortality33.lean)
+target nonempty scalar zero reachability on two 3 × 3 integer matrices and mortality
+on three. The [queue compiler](MatrixMortality/Echo/Source.lean) uses the fixed
+Cocke–Minsky system. `Relay.binary` bounds the fanout, `Plate.exact_run` verifies
+the packet addresses and `Beacon.initial_iff` passes to the binary queue.
+`Match.force` recovers one whole cell from an arbitrary product and `Match.stop`
+excludes premature termination. `Extinct.realize` needs no trailing waits.
+`empty_ne` excludes the identity, and `triple_iff` checks the rank-one separator.
+See the [arithmetic audit](audits/signed-queue.md). Astra 6.3, elicited by
+@eternalism_4eva.
+
 [UniversalNeary.mortality52Reduction](MatrixMortality/Undecidability/UniversalMortality52.lean)
 and `mortality52_not_computable` have the ordinary five-dimensional integer target.
 The [proof](MatrixMortality/FiveState) uses two exact return compressions.

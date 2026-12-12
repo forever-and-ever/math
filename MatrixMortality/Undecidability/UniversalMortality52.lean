@@ -14,15 +14,7 @@ namespace MatrixMortality.FiveState.Radix
 
 open RationalBlock
 
-private noncomputable def constQ (x : ℚ) : Fraction :=
-  (EffectiveFraction.ofNat x.num.toNat - EffectiveFraction.ofNat (-x.num).toNat) /
-    EffectiveFraction.ofNat x.den
-
-private theorem value_constQ (x : ℚ) (body : List TagLetter) :
-    (constQ x).value body = x := by
-  have num : (x.num.toNat : ℚ) - (-x.num).toNat = x.num := by
-    exact_mod_cast Int.toNat_sub_toNat_neg x.num
-  simp [constQ, num, Rat.num_div_den]
+open EffectiveFraction (constQ value_constQ)
 
 variable (c : Radix)
 

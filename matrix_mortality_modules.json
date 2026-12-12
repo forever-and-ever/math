@@ -707,6 +707,46 @@
           "target": "mm/m6-2"
         }
       ]
+    },
+    {
+      "id": "mm/z3-2",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Z₃(2) is undecidable",
+      "summary": "Two fixed triangular controls count and commit waits. The input column determines the initial queue. Alternating signs bound every competing pulse train.",
+      "href": "/math/matrix_mortality/m3_3/#scalar",
+      "requires": [
+        "mm/denominator-clearing"
+      ],
+      "relations": []
+    },
+    {
+      "id": "mm/m3-3",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₃(3) is undecidable",
+      "summary": "A rank-one separator turns the two fixed controls of the signed queue into a three-matrix mortality instance.",
+      "href": "/math/matrix_mortality/m3_3/#result",
+      "requires": [
+        "mm/z3-2",
+        "mm/rank-one-separator"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m3-4"
+        },
+        {
+          "kind": "strengthens",
+          "target": "mm/m4-3"
+        }
+      ]
     }
   ],
   "views": [
@@ -772,11 +812,10 @@
     {
       "id": "support",
       "title": "Mortality Frontier",
-      "summary": "These four bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
+      "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
         "mm/m2-19",
-        "mm/m3-4",
-        "mm/m4-3",
+        "mm/m3-3",
         "mm/m5-2"
       ]
     },
@@ -785,6 +824,9 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/z3-2",
+        "mm/m3-4",
+        "mm/m4-3",
         "mm/m6-2",
         "mm/m3-5",
         "mm/m4-4",

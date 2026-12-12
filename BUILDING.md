@@ -15,9 +15,9 @@ scripts/check.sh publication  # Published proofs, HTML, and reproducible paper
 scripts/check.sh all          # Full corpus, auxiliary certificates, references, HTML, paper
 ```
 
-`frontier` imports the reductions for M₃(4), M₄(3), M₅(2) and a single theorem for all
-larger parameters. `archive` checks earlier constructions without importing the five-state
-pair. Both are included in `publication`; neither proof is compiled through the other.
+`frontier` imports the reductions for M₃(3) and M₅(2) and a single theorem for all
+larger parameters. `archive` checks earlier constructions without importing either frontier
+proof. Both are included in `publication`; neither proof is compiled through the other.
 `planar` uses the [pinned companion](planar/README.md) independently of these imports.
 Run `scripts/check-planar.sh frontier` for the 19-matrix proof without the historical
 parsers, or `scripts/check-planar.sh archive` for the five earlier bounds. The full

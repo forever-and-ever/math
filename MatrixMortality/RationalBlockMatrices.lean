@@ -1,6 +1,6 @@
 import MatrixMortality.RationalBlockMatch
 import MatrixMortality.EffectiveRational
-import MatrixMortality.TerminalTile
+import MatrixMortality.UnaryOrbit
 
 /-!
 # Matrix registers for unary block certificates
@@ -12,6 +12,7 @@ The two emitters share a single scalar invariant.
 namespace MatrixMortality.RationalBlock
 
 open scoped Matrix
+open Unary
 
 /-- Data needed by the finite matrix charts, independent of their scalar interpreter. -/
 structure Weights (R : Type*) where
@@ -157,34 +158,6 @@ theorem latch_split (w : Weights ℚ) (v : Fin 3 → ℚ) (t : ℕ) :
 
 end Execution
 
-/-- Reachability by any control word, including the empty word. -/
-private def Orbit {α : Type*} {n : ℕ} (m : α → Square (Fin n) ℚ)
-    (u v : Fin n → ℚ) : Prop := ∃ word : List α, wordProduct m word *ᵥ u = v
-
-private theorem Orbit.start {α : Type*} {n : ℕ} (m : α → Square (Fin n) ℚ) (u : Fin n → ℚ) :
-    Orbit m u u := ⟨[], by simp⟩
-
-private theorem Orbit.step {α : Type*} {n : ℕ} {m : α → Square (Fin n) ℚ}
-    {u v : Fin n → ℚ} (path : Orbit m u v) (a : α) : Orbit m u (m a *ᵥ v) := by
-  obtain ⟨word, hw⟩ := path
-  exact ⟨a :: word, by rw [wordProduct_cons, ← Matrix.mulVec_mulVec, hw]⟩
-
-/-- A two-operation register that counts unary pulses and commits the completed digit. -/
-private theorem orbit_counter {α : Type*} {n : ℕ} (m : α → Square (Fin n) ℚ)
-    (v : List ℕ → ℕ → Fin n → ℚ) (pulse : α) (commit : ℕ → α)
-    (tick : ∀ g t, m pulse *ᵥ v g t = v g (t+1))
-    (waits : ℕ → ℕ)
-    (push : ∀ g x, m (commit x) *ᵥ v g (waits x) = v (g ++ [x]) 0) (g : List ℕ) :
-    Orbit m (v [] 0) (v g 0) := by
-  induction g using List.reverseRecOn with
-  | nil => exact Orbit.start _ _
-  | append_singleton gs x ih =>
-    have run (t : ℕ) : Orbit m (v [] 0) (v gs t) := by
-      induction t with
-      | zero => exact ih
-      | succ t prev => simpa only [tick] using prev.step pulse
-    simpa only [push] using (run (waits x)).step (commit x)
-
 variable (b : ℕ) (initial body : List TagLetter)
 
 private theorem ternary_push (g : List ℕ) (t : ℕ) (h : TagLetter) :
@@ -214,17 +187,6 @@ private theorem bit_head (n : ℕ) : bit (head n) = n%2 := by
   · simp [head, even, bit]
   · have odd : n%2 = 1 := by omega
     simp [head, bit, odd]
-
-private theorem sound_orbit {α : Type*} {n : ℕ} (m : α → Square (Fin n) ℚ)
-    (v : List ℕ → ℕ → Fin n → ℚ)
-    (closed : ∀ a g t, ∃ g' t', m a *ᵥ v g t = v g' t') (word : List α) :
-    ∃ g t, wordProduct m word *ᵥ v [] 0 = v g t := by
-  induction word with
-  | nil => exact ⟨[], 0, by simp⟩
-  | cons a w ih =>
-    obtain ⟨g, t, reached⟩ := ih
-    obtain ⟨g', t', next⟩ := closed a g t
-    exact ⟨g', t', by rw [wordProduct_cons, ← Matrix.mulVec_mulVec, reached, next]⟩
 
 theorem ternary_mortal_iff_match :
     let w := weights b initial body
@@ -260,20 +222,15 @@ theorem binary_mortal_iff_match :
   rw [mortal_adjoin_outer_iff]
   let v := fun g t => split t (state b initial body g t)
   have start : v [] 0 = (weights b initial body).start₄ := split_start ..
+  unfold bridgeScalar
+  rw [← start,binary_orbit _ v (binary_tick b initial body) (binary_push b initial body)
+    (fun z => (weights b initial body).read₄ ⬝ᵥ z = 0)]
   constructor
-  · rintro ⟨word, zero⟩
-    obtain ⟨g, t, reached⟩ := sound_orbit _ v (fun a g t => by
-      cases a with
-      | false => exact ⟨_, _, binary_tick b initial body g t⟩
-      | true => exact ⟨_, 0, binary_push b initial body g t⟩) word
-    rw [bridgeScalar, ← start, reached, split_read] at zero
+  · rintro ⟨g,t,zero⟩
+    rw [split_read] at zero
     exact decode ((state_read b initial body g t).mp zero)
   · intro m
-    obtain ⟨g, _, yes⟩ := encode m
-    obtain ⟨word, path⟩ := orbit_counter (weights b initial body).binary v false (fun _ => true)
-      (binary_tick b initial body) id (binary_push b initial body) g
-    refine ⟨word, ?_⟩
-    rw [bridgeScalar, ← start, path, split_read]
-    exact (state_read b initial body g 0).mpr yes
+    obtain ⟨g,_,yes⟩ := encode m
+    exact ⟨g,0,by rw [split_read]; exact (state_read b initial body g 0).mpr yes⟩
 
 end MatrixMortality.RationalBlock

@@ -342,6 +342,17 @@ instance : FractionArithmetic (EffectiveFraction α) where
     (fraction ^ exponent).value input = fraction.value input ^ exponent :=
   value_pow fraction exponent input
 
+/-- A fixed rational parameter needs no computational oracle. -/
+noncomputable def constQ (x : ℚ) : EffectiveFraction α :=
+  (EffectiveFraction.ofNat x.num.toNat - EffectiveFraction.ofNat (-x.num).toNat) /
+    EffectiveFraction.ofNat x.den
+
+theorem value_constQ (x : ℚ) (body : α) :
+    (constQ x).value body = x := by
+  have num : (x.num.toNat : ℚ) - (-x.num).toNat = x.num := by
+    exact_mod_cast Int.toNat_sub_toNat_neg x.num
+  simp [constQ, num, Rat.num_div_den]
+
 end EffectiveFraction
 
 /-- One common-denominator clearing of a fixed finite vector of effective fractions. -/

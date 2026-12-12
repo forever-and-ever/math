@@ -7932,5 +7932,28 @@
 'MatrixMortality.Undecidability.UniversalNeary.mortality52_not_computable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MatrixMortality.Echo.Relay.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Plate.exact_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.initial_iff' depends on axioms: [propext, Quot.sound]
+'MatrixMortality.Echo.Scale.Stream.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.clock_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.exact_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.mortal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.triple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.empty_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.scalar32Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.scalar32_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.mortality33Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.mortality33_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MatrixMortality.Undecidability.MortalityProblem.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Undecidability.mortality_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

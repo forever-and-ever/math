@@ -32,8 +32,13 @@ descriptions of the entire planar row as unresolved below predate the planar bou
 ## Nonplanar mortality
 
 The [nonplanar staircase](MatrixMortality/Undecidability/MortalityFrontier.lean) is
-**M₃(4), M₄(3), M₅(2)**. One Lean theorem covers every larger parameter pair.
-M₃(2), M₃(3) and M₄(2) remain open. The dated frontiers below are historical.
+**M₃(3), M₅(2)**. One Lean theorem covers every larger parameter pair.
+M₃(2) and M₄(2) remain open. The dated frontiers below are historical.
+
+The [signed queue](audits/signed-queue.md) gives Z₃(2) for two fixed invertible
+upper triangular matrices with fixed row and varying column. This does not make
+the pair mortal. The direct reduction spends a third generator on a rank-one
+separator.
 
 The [five-state pair](audits/five-state-mortality.md) avoids the two-transient cost
 of the [six-state proof](audits/rational-block-mortality-2026-12-08.md). A single
@@ -43,12 +48,11 @@ two deliberately incorrect all-b passages give a translation, and a changed
 certificate clears the denominator of the surviving line. Exact scalar-language
 preservation is unnecessary.
 
-For M₄(2) the next obstruction is the four-state data clock itself. Removing the
-only transient while retaining the same positive-wait sequence would restore
-the invertible data matrix at wait zero. A different singularity, a different
-source, or a different data realization is needed. M₃(3) asks for a further
-compression of the binary scalar test or a direct mortality mechanism. Neither
-problem requires deciding the older GPCP or fixed-column scalar conjectures.
+For M₄(2), try the three-coordinate signed queue with the single transient
+from the five-state pair. The issue is not the first rank drop: compressing
+the inverse returns to a plane tests the desired coefficient. The issue is
+whether a second valid computation can remove the surviving line. An
+alternative is to make the terminal condition force two coordinates at once.
 
 ## Reconciled mortality priorities, 2026-09-04
 
