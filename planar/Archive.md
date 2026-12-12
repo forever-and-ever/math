@@ -1,6 +1,13 @@
 # Earlier planar proofs
 
-The [12-matrix proof](README.md) is independent of these reductions.
+The [11-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 12 planar integer matrices
+
+The [signed 12-matrix version](https://github.com/forever-and-ever/math/tree/3512d9ca2857700e14d8fc6fbee02fce23fb1ab3/planar)
+has a separate sixth exit. It uses the same two orders of the three
+inverse multipliers to store an instruction while advancing the clock.
+Replay with `scripts/check-planar.sh frontier` at that revision.
 
 ## Mortality of 13 planar integer matrices
 

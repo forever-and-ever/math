@@ -1,88 +1,107 @@
-import Planar.Thin
+import Planar.Guard
 
-/-!
-# Scans of the guessing pattern
+/-! # The seven-bit rotation and its exceptional last digit -/
 
-Only a negative pulse at the second position can permit an earlier
-split. At that position reading an ordinary zero or making a split
-must both be considered.
--/
+namespace Planar.Sieve
+open Mortality Compiler Tape
 
-namespace Planar.Sieve.Test
-open Mortality Compiler Tape Flow
-variable (t : Test) {A B D d E : Int} {i j : Phase} {k : Nat} {q : Chart}
+theorem block_hit {n : Nat} (h : 0<n) : P ∣ Z^n := by
+  rw [Z,← pow_mul]
+  exact power_hit (by omega)
 
-/-- Neither the pulse nor any split before it is readable. -/
-def Block (q : Chart) (j : Phase) (d : Int) :=
-  (d=1 ∨ d=2 ∨ d= -3 ∨ d= -2 ∨ (d= -1 ∧ j≠1)) ∧
-    -100 ≤ q.val j+d ∧ q.val j+d≤30000 ∧ q.Only j (q.val j+d) []
+theorem block_low {z : Int} (h : Z ∣ z) : P ∣ z :=
+  (show P ∣ Z by decide).trans h
 
-instance (q : Chart) (j : Phase) (d : Int) : Decidable (Block q j d) := by
-  unfold Block; infer_instance
+/-- The numerator is at the beginning of a seven-bit block. -/
+abbrev signal (q : Chart) := wire q.base
 
-theorem block (pk : 0<k) (u : Fresh B) (eq : A=P^k*D)
-    (phase : ahead i (k-1)=j) (lead : P ∣ D-d) (bad : Block q j d) :
-    t.start q i ink A B ⤳ dead := by
-  rw [eq]
-  exact (t.uninterrupted pk u lead phase bad.1).thenDo
-    (t.blocked _ (signal_head q j u.unit (unit_digit u lead) bad.2.1 bad.2.2.1) bad.2.2.2)
+/-- A line at the pulse position, after the six header bits. -/
+def crest (q : Chart) (s u b : Int) := integerVector (q.tag*b+s*u) b
 
-/-- An ordinary bit cancels the leading term, without a coordinate change. -/
-def Pass (q : Chart) (j : Phase) (d : Int) (b : Bool) :=
-  (d=1 ∨ d= -1 ∧ j≠1) ∧ -100 ≤ q.val j+d ∧ q.val j+d≤30000 ∧
-    q.Only j (q.val j+d) [Key.bit b] ∧ q.allows j b ∧
-    q.atBit j+ink*d=dye b+P*q.atBit (ahead j 1)
+namespace Chart
 
-instance (q : Chart) (j : Phase) (d : Int) (b : Bool) : Decidable (Pass q j d b) := by
-  unfold Pass; infer_instance
+theorem begin (q : Chart) : q.advance 0=q := by
+  cases q with
+  | q i => exact congrArg Chart.q (Fin.ext (by simp))
+  | r | c => rfl
 
-theorem pass {b : Bool} (pk : 0<k) (u : Fresh B) (eq : A=P^k*D)
-    (phase : ahead i (k-1)=j) (lead : P ∣ D-d) (yes : Pass q j d b)
-    (cut : D-d*B=E) : t.start q i ink A B ⤳ t.start q (ahead j 1) ink E B := by
-  obtain ⟨no,lo,hi,one,allow,act⟩ := yes
-  rw [eq]
-  have scan := t.uninterrupted (q := q) pk u lead phase
-    (no.imp_right fun h => .inr (.inr (.inr h)))
-  have see := signal_head q j u.unit (unit_digit u lead) lo hi
-  refine scan.thenDo (t.erase _ see one allow ?_)
-  exact cut_change (q := q) (i := j) act (by rw [← cut]; ring)
+theorem add (q : Chart) (m n : Nat) : (q.advance m).advance n=q.advance (m+n) := by
+  cases q with
+  | q i => exact congrArg Chart.q (Fin.ext (by dsimp; omega))
+  | r | c => rfl
 
-/-- The potential splits precisely before a negative pulse in position two. -/
-structure Bids (t : Test) (k : Nat) (D B : Int) (out : Flow) : Prop where
-  sound : ∀ {f : Nat}, 0<f → f<k → f%13=1 → ∀ n, (t.leave ink D B f).within n → out.within n
-  realize : out.succeeds → ∃ f, 0<f ∧ f+13<k ∧ f%13=1 ∧ (t.leave ink D B f).succeeds
+theorem same (q : Chart) (n : Nat) : (q.advance n).flag=.zero ↔ q.flag=.zero := by
+  cases q with
+  | q i =>
+    have clear : ∀ j : Fin 9, (Chart.q j).flag≠.zero := by decide
+    exact iff_of_false (clear _) (clear _)
+  | r | c => rfl
 
-theorem no_bids (bad : ∀ {f : Nat}, 0<f → f<k → f%13=1 → t.leave ink D B f ⤳ dead) :
-    t.Bids k D B dead :=
-  ⟨fun pos lt rf => (bad pos lt rf).1,False.elim⟩
+theorem digit (q : Chart) : q.tag=dye q.bit+P*(q.advance 1).base := rfl
 
-theorem intercept {out : Flow} (bg : q=.guess ∨ q=.confirm)
-    (pk : 0<k) (u : Fresh B) (eq : A=P^k*D) (phase : ahead i (k-1)=1)
-    (lead : P ∣ D- -1) (cut : D+B=E)
-    (bad : t.start q 2 ink E B ⤳ dead) (other : t.Bids k D B out) :
-    t.start q i ink A B ⤳ out := by
-  have scan := t.unfold_scan q ink pk u.unit eq phase
-  have stop : t.atPulse q 1 ink D B k ⤳ dead := by
-    have checks : q.val 1=1 ∧ q.Only 1 0 [.zero] ∧ q.allows 1 false ∧
-        q.atBit 1+ink*(-1)=dye false+P*q.atBit (ahead 1 1) := by
-      rcases bg with rfl|rfl <;> decide
-    obtain ⟨v,on,yes,change⟩ := checks
-    have see := signal_head q 1 u.unit (unit_digit u lead) (by rw [v]; decide) (by rw [v]; decide)
-    rw [v,show (1:Int)+ -1=0 by decide] at see
-    have a := cut_change (q := q) (i := 1) (b := false) (s := ink) (t := ink)
-      (B := B) (U := E) (D := D) change (by rw [← cut]; ring)
-    exact (t.erase (b := false) _ see on yes a).thenDo bad
-  have dj : (i.val+(k-1))%13=1 := congrArg Fin.val phase
-  refine scan.thenDo (Flow.right stop ?_)
-  constructor
-  · rintro n ⟨m,early,slot,hit⟩
-    have off : (i.val+m)%13=0 := congrArg Fin.val (Chart.slots slot).2
-    exact other.sound (f := k-1-m) (by omega) (by omega) (by omega) n hit
-  · intro h
-    obtain ⟨f,p,lt,rf,win⟩ := other.realize h
-    refine ⟨k-1-f,by omega,by omega,?_,?_⟩
-    · rw [advance_phase (i := i) (k := k-1-f) (j := 0) (by change (i.val+(k-1-f))%13=0; omega)]
-      rcases bg with rfl|rfl <;> rfl
-    · rwa [show k-1-(k-1-f)=f by omega]
+theorem enters (q : Chart) : q.base=digits (q.flag.bits.map dye)+P^6*q.tag := by
+  cases q with
+  | q i =>
+    have all : ∀ j : Fin 9, (Chart.q j).base=digits ((Chart.q j).flag.bits.map dye)+P^6*(Chart.q j).tag := by
+      decide +kernel
+    exact all i
+  | r | c => decide +kernel
 
-end Planar.Sieve.Test
+theorem mod_tag (q : Chart) : P ∣ q.tag-ink*(if q.bit then 1 else 0) := by
+  rw [digit,dye,mul_ite,mul_one,mul_zero,add_sub_cancel_left]
+  exact dvd_mul_right _ _
+
+end Chart
+
+variable {s A B U d u r : Int} {q : Chart}
+
+theorem header (q : Chart) (s A : Int) (unit : ¬ P ∣ B) :
+    Spells (signal q s (Z*A) B) (q.flag.bits.map dye) (crest q s A B) := by
+  let w := wrap (q.flag.bits.map dye) (q.tag*B+s*A) B
+  have move : SameLine (signal q s (Z*A) B) w := by
+    unfold w signal
+    rw [wire,wrap,List.length_map,Flag.size,q.enters,Z]
+    exact scaled (s := P) (by decide) (by ring) rfl
+  have step := wrapped (q.flag.bits.map dye) (q.tag*B+s*A) unit
+  exact (Spells.nil move).append step
+
+theorem coated (unit : ¬ P ∣ B) (eq : P ∣ q.tag*B+s*A-ink*d*B)
+    (lo : -2500≤d) (hi : d≤30000) : Reads (crest q s A B) d :=
+  ⟨⟨_,_,unit,eq,.refl _⟩,lo,hi⟩
+
+theorem crest_head (unit : ¬ P ∣ B) (eq : P ∣ s*A-ink*d*B)
+    (lo : -1500≤d) (hi : d≤2000) :
+    Reads (crest q s A B) ((if q.bit then 1 else 0)+d) := by
+  refine coated unit ?_ (by split <;> omega) (by split <;> omega)
+  rw [show q.tag*B+s*A-ink*((if q.bit then 1 else 0)+d)*B=
+      (q.tag-ink*(if q.bit then 1 else 0))*B+(s*A-ink*d*B) by ring]
+  exact dvd_add (dvd_mul_of_dvd_left q.mod_tag _) eq
+
+theorem crest_blank (q : Chart) (s : Int) (unit : ¬ P ∣ B) (low : P ∣ A) :
+    Reads (crest q s A B) (if q.bit then 1 else 0) := by
+  have eq : P ∣ s*A-ink*0*B := by simpa using dvd_mul_of_dvd_right low s
+  simpa only [add_zero] using crest_head (q := q) unit eq (by decide) (by decide)
+
+theorem crest_cut {g : Int} (eq : q.tag*B+s*A=g*B+r*U) :
+    SameLine ((Pipe.cut g).act (crest q s A B)) (ray r U B) := by
+  rw [crest,Pipe.cut_act,eq,add_sub_cancel_left,ray,wire]
+  simp only [mul_zero,zero_mul,add_zero]
+  exact .refl _
+
+theorem crest_pass {b : Bool} (eq : s*A+dye q.bit*B=dye b*B+r*U) :
+    SameLine ((Pipe.cut (dye b)).act (crest q s A B)) (signal (q.advance 1) r U B) := by
+  rw [crest,Pipe.cut_act,signal,wire,q.digit]
+  refine scaled (s := 1) (by decide) ?_ (by ring)
+  linear_combination eq
+
+theorem crest_same (q : Chart) (s A B : Int) :
+    SameLine ((Pipe.cut (dye q.bit)).act (crest q s A B)) (signal (q.advance 1) s A B) :=
+  crest_pass (by ring)
+
+theorem readable (q : Chart) (s : Int) (unit : ¬P ∣ B) (low : P ∣ A) :
+    Spells (crest q s A B) [dye q.bit] (signal (q.advance 1) s A B) := by
+  have bit := (crest_blank q s unit low).sees
+  simp only [mul_ite,mul_zero,mul_one] at bit
+  exact .cons bit (crest_same _ _ _ _) (.nil (.refl _))
+
+end Planar.Sieve

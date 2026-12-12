@@ -74,7 +74,7 @@ theorem opened (g : Scale) (n : Nat) :
     t,_,_,_,z,top,code,sh,site,past,.inl check⟩
 
 theorem exact_input (g : Scale) (n : Nat) :
-    Reaches g.stencil.Step (13*period) (13*g.input n) ↔ SourceMachine.U2Halts n := by
+    Reaches g.stencil.Step (9*period) (9*g.input n) ↔ SourceMachine.U2Halts n := by
   obtain ⟨big,ok,start⟩ := opened g n
   refine ⟨fun path => decode start (extract path),fun halt => ?_⟩
   obtain ⟨_,_,endAt,path⟩ := compile halt

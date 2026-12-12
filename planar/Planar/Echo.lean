@@ -1,75 +1,74 @@
-import Planar.Isolated
+import Planar.Charge
 
 /-!
-# The complete output of the pulse train
+# Excluding the two-term exit
 
-The isolated marker is at the second position modulo thirteen. Before
-the first repetition it can trigger either fifths exit. Once a repetition
-has been read, its residue rules out that option. The only remaining
-success is the exact collision on repetition five.
+Let X and Y be the two powers after payment, X earlier than Y. The
+loaded fraction is X/(1−X) − Y/((1−X)(1−X+Y)). Ordinary X pulses
+can travel through the table, but the first Y pulse falls off their
+grid. A common delimiter before Y is the only possible escape.
 -/
 
-namespace Planar.Sieve.Test
-open Mortality Compiler Tape Flow
-variable (t : Test) {a b k : Nat} {i : Phase}
+namespace Planar.Sieve.Ribbon
+open Mortality Compiler Tape
 
-private theorem tail (safe : t.Secure) (pa : 0<a) (rb : b%13=3) (pos : (i.val+a)%13=2)
-    (pk : 0<k) (cap : k≤4) (aligned : i.val+3*k=15) :
-    t.start .guess i ink (echo i a b) (1+P^b) ⤳ check (a=k*b) (t.paid .six b) := by
-  induction k generalizing a i with
-  | zero => omega
-  | succ k ih =>
-    rcases lt_trichotomy a b with lt|eq|gt
-    · have off : a≠2*(b-a) := by omega
-      have late := t.isolated safe pa rb pos (by unfold Orbit; omega) lt
-      rw [failed off] at late
-      have high := Nat.le_mul_of_pos_left b pk
-      rw [failed (show a≠(k+1)*b by omega)]
-      exact late
-    · subst a
-      have last : k=0 := by omega
-      subst k
-      rw [passed (by omega : b=(0+1)*b)]
-      obtain rfl : i=12 := Fin.ext (by change i.val=12; omega)
-      exact t.stop_two rb
-    · by_cases last : k=0
-      · subst k
-        rw [failed (show a≠(0+1)*b by omega)]
-        obtain rfl : i=12 := Fin.ext (by change i.val=12; omega)
-        exact t.stop_one rb gt
-      · have next : (ahead i 3).val=i.val+3 := by change (i.val+3)%13=_; omega
-        have step := t.pass_one (i := i) rb (by unfold Orbit; omega) (by omega) gt
-        have go := ih (a := a-b) (i := ahead i 3) (by omega) (by omega) (by omega)
-          (by omega) (by omega)
-        rw [show (a=(k+1)*b)=(a-b=k*b) by rw [Nat.succ_mul]; exact propext (by omega)]
-        exact step.thenDo go
+variable {r : Ribbon} {t : Test} {i k a b n : Nat}
 
-/-- Outcomes in terms of the two distances of the first split. -/
-def offer (t : Test) (a b : Nat) :=
-  if a<b then check (a=2*(b-a)) (t.fifths (b-a)) else check (a=5*b) (t.paid .six b)
+/-- No simultaneous delimiter before the second power. -/
+def Separated (r : Ribbon) (a b : Nat) :=
+  ∀ j, 0<j → j≤b → a ∣ j → ¬r.size ∣ j
 
-theorem offer_big {t : Test} (win : (t.offer a b).succeeds) :
-    14≤a ∧ 19≤b ∧ (a=5*b ∨ a<b ∧ a=2*(b-a)) := by
-  unfold offer at win
-  split at win
-  · have := fifths_big win.2
-    have eq := win.1
-    omega
-  · have := big win.2
-    have eq := win.1
-    omega
+private theorem reject {x : Int} (unit : ¬P ∣ (1-Z^(a+1))*x)
+    (base : Z ∣ x-1) (phase : 9 ∣ a+1) (miss : b%9=1)
+    (apart : r.Separated (a+1) b) {z w : Nat} (count : a+1 ∣ i+z+1)
+    (time : i+w+1=b)
+    (run : r.Visiting t k i (Z^z*x-Z^w) ((1-Z^(a+1))*x)) : False := by
+  induction w generalizing i z with
+  | zero =>
+    have grid := phase.trans count
+    have pos : 0<z := by omega
+    have low : Z ∣ Z^z*x-Z^0-(-1)*((1-Z^(a+1))*x) := by
+      rw [show Z^z*x-Z^0-(-1)*((1-Z^(a+1))*x)=Z^z*x+(x-1)-Z^(a+1)*x by ring]
+      exact dvd_sub (dvd_add (dvd_mul_of_dvd_left (dvd_pow_self _ pos.ne') _) base)
+        (dvd_mul_of_dvd_left (dvd_pow_self _ (by omega)) _)
+    obtain ⟨u,eq⟩ := low
+    have h := (run.test unit (d := -1) (u := u) (sub_eq_iff_eq_add'.mp eq) (by decide) (by decide)).1
+    contradiction
+  | succ w ih =>
+    cases z with
+    | succ z =>
+      refine ih (i := i+1) (z := z) ?_ (by omega)
+        (run.advance unit (d := 0) (by rw [pow_succ',pow_succ' Z w]; ring) (.inl rfl))
+      rwa [show i+1+z+1=i+z.succ+1 by omega]
+    | zero =>
+      rw [Nat.add_zero] at count
+      have eq : Z^0*x-Z^(w+1)=1*((1-Z^(a+1))*x)+Z*(Z^a*x-Z^w) := by
+        rw [pow_succ' Z a,pow_succ' Z w]; ring
+      have ok := (run.test unit eq (by decide) (by decide)).2
+      have no := mt (r.delimiter i).mp (apart (i+1) (by omega) (by omega) count)
+      have free : r.cell i=.free := by
+        cases h : r.cell i <;> first | rfl | contradiction
+      refine ih (i := i+1) (z := a) ?_ (by omega)
+        (run.advance unit eq (.inr ⟨rfl,free⟩))
+      rw [Nat.add_assoc]; exact dvd_add count (dvd_refl _)
 
-theorem evaluate (safe : t.Secure) (pa : 0<a) (ra : a%13=2) (rb : b%13=3) :
-    t.start .guess 0 ink (echo 0 a b) (1+P^b) ⤳ t.offer a b := by
-  have pos : ((0 : Phase).val+a)%13=2 := by simpa using ra
-  unfold offer
-  split
-  · exact t.isolated safe pa rb pos (by unfold Orbit; decide) (by assumption)
-  · have lt : b<a := by omega
-    have first := t.pass_one rb (i := 0) (by decide) (by decide) lt
-    have phase : (ahead 0 3).val=3 := rfl
-    rw [show (a=5*b)=(a-b=4*b) by exact propext (by omega)]
-    exact first.thenDo (t.tail (i := ahead 0 3) safe (by omega : 0<a-b) rb (by omega)
-      (by decide) le_rfl (by omega))
+theorem echo (load : t.board.load=r.load) (phase : 9 ∣ a+1) (miss : (b+1)%9=1)
+    (apart : r.Separated (a+1) (b+1))
+    (hit : Hit t k [] (t.board.load.act (ray 1 (Z^(a+1)-Z^(b+1)) 1))) : False := by
+  let x := 1-Z*(Z^a-Z^b)
+  have base : Z ∣ x-1 := ⟨-(Z^a-Z^b),by unfold x; ring⟩
+  have safe : ¬P ∣ x := fun bad => (by decide : ¬P ∣ (1:Int))
+    ((dvd_sub_right bad).mp (block_low base))
+  have unit : ¬P ∣ (1-Z^(a+1))*x :=
+    fun bad => safe ((codingPrime_isPrime.int_dvd_mul bad).resolve_left (unit_period a))
+  have nz : 1-Z^(a+1)≠0 := fun eq => unit_period a (eq ▸ dvd_zero _)
+  rw [pow_succ',pow_succ' Z b,← mul_sub] at hit
+  obtain ⟨c,h,ok,guard,run⟩ := begin load hit
+  refine reject (k := k) (t := t) unit base phase miss apart
+    (i := 0) (z := a) (w := b) (by simp) (by simp) ⟨c,h,ok,guard,run.transfer ?_⟩
+  rw [frame,frame]
+  refine (scaled nz ?_ ?_).symm
+  · unfold num x; rw [pow_succ']; ring
+  · ring
 
-end Planar.Sieve.Test
+end Planar.Sieve.Ribbon

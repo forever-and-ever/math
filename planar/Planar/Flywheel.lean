@@ -15,10 +15,8 @@ open Mortality Sieve
 denominator cleared. These are simultaneous congruence solutions. -/
 def cost : Ratio → Nat
   | .six => 4224586803302671319332188656024348936224157493294721162561575938516275
-  | .two => 8435431653034771098726020659902893915447123117701266894485950690062890
+  | .two => 8561649397870132987591897226878692760241221958494861612465381842406640
   | .three => 12628705940385765546893643505960841432447182311686143901445071049234650
-
-theorem cost_low (r : Ratio) : r.den ∣ 13*cost r + 5*r.num := by cases r <;> decide
 
 theorem cost_phase (r : Ratio) : cost r ≡ advanceBy r [MOD modulus] := by cases r <;> decide
 

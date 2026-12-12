@@ -1,92 +1,74 @@
-import Planar.Launch
+import Planar.Reader
 
 /-!
-# Reading an ordinary one in place of the mirror
+# The ordinary reading at a mirror
 
-This crosses from the split pattern back to the guessing pattern.
-In units of ink the next pulse would be minus one half. Splitting
-first changes it to minus one at the wrong position.
+Both before the first split and just after it, an ordinary one
+can leave the computation on the second block of Q. Its next
+negative pulse has amplitude m, not one.
 -/
 
-namespace Planar.Sieve.Test
-open Mortality Compiler Tape Flow
+namespace Planar.Sieve
+open Mortality Compiler Tape Chart
 
-/-- Gain at the first pulse of the split pattern. -/
-def amplitude := Chart.guess.atBit 0+ink-Chart.split.atBit 1
+variable {t : Test} {n a : Nat} {v b : Int}
 
-theorem crossing (h : List Bool) (read : Chart.split.Seen 1 h) :
-    Chart.cross.Seen 1 (h++[true]) := by
-  have pass {i : Phase} {l : List Bool} (seen : Chart.split.fits false (ahead i 1) l) :
-      Chart.cross.fits false i l := by
-    induction l generalizing i with
-    | nil => rfl
-    | cons d l ih =>
-      have shift : prev (ahead i 1)=ahead (prev i) 1 := by
-        rw [prev_next]; ext; change i.val=((i.val+12)%13+1)%13; omega
-      rw [Chart.fits,shift] at seen
-      have hit : ∀ j : Phase, ∀ b : Bool, Chart.split.allows (ahead j 1) b →
-          Chart.cross.allows j b := by decide
-      simp only [Bool.false_eq_true,if_false,Bool.and_eq_true] at seen
-      simp only [Chart.fits,Bool.false_eq_true,if_false,Bool.and_eq_true]
-      exact ⟨hit _ _ seen.1,ih seen.2⟩
-  have carried : Chart.cross.Seen 0 h := pass (i := 0) read
-  exact carried.push (by decide)
+theorem mod_amplitude (low : Z ∣ ink*v+amplitude*b) :
+    P ∣ v+b := by
+  refine (codingPrime_isPrime.int_dvd_mul ?_).resolve_left (by decide : ¬P ∣ ink)
+  rw [show ink*(v+b)=ink*v+amplitude*b+(ink-amplitude)*b by ring]
+  exact dvd_add (block_low low) (dvd_mul_of_dvd_left (by decide) _)
 
-variable (t : Test) {a b f : Nat} {B D : Int}
+theorem wrong_amplitude (unit : ¬P ∣ b) (low : Z ∣ ink*v+amplitude*b) : ¬Z ∣ v+b := by
+  intro bad
+  have hit : Z ∣ b*(amplitude-ink) := by
+    rw [show b*(amplitude-ink)=ink*v+amplitude*b-ink*(v+b) by ring]
+    exact dvd_sub low (dvd_mul_of_dvd_right bad _)
+  exact (by decide : ¬Z ∣ amplitude-ink) (discard_unit unit hit)
 
-private theorem shifted (rf : f%13=2) (u : ¬P ∣ B)
-    (lo : P ∣ B-T) (ld : P ∣ D-L) : t.leave (-amplitude) D B f ⤳ dead := by
-  let E := -amplitude*D
-  let V := ink*B+P^f*E
-  have pf : 0<f := by omega
-  have first : SameLine (ray (-amplitude) (P^f*D) B) (ray ink (P^f*E) (ink*B)) := by
-    apply SameLine.symm
-    rw [ray,wire]
-    exact scaled (s := ink) (by decide) (by unfold E; ring) (by ring)
-  have port := Pipe.port_act (c := ink) (q := Chart.split.atBit 0) (s := G) (h := 1)
-    (by decide) (by decide) (P^f*E) (ink*B)
-  rw [one_mul] at port
-  have go := (Key.action t.board .split).congruent first
-  refine (t.same [] (go.trans port)).thenDo ((t.start_here _ _ _ _ _).thenDo ?_)
-  have fresh : ¬P ∣ V := by
-    unfold V
-    rw [dvd_add_left (dvd_mul_of_dvd_left (power_hit pf) _)]
-    exact fun q => u ((codingPrime_isPrime.int_dvd_mul q).resolve_left (by decide))
-  have eq : P ∣ G*E-ink*(-1)*V := by
-    have offset : P ∣ -G*amplitude*L+ink*ink*T := by decide
-    rw [show G*E-ink*(-1)*V= -G*amplitude*L+ink*ink*T+
-      (-G*amplitude)*(D-L)+ink*ink*(B-T)+ink*(P^f*E) by unfold E V; ring]
-    exact dvd_add (dvd_add (dvd_add offset (dvd_mul_of_dvd_right ld _))
-      (dvd_mul_of_dvd_right lo _))
-      (dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (power_hit pf) _) _)
-  exact t.mute (j := 1) (by decide) pf fresh rfl
-    (advance_phase (by change (0+_)%13=1; omega)) eq (by decide) (by decide) (by decide)
+private theorem ink_neg (low : P ∣ v+b) (s : Int) (eq : P ∣ s-ink) :
+    P ∣ s*v-ink*(-1)*b := by
+  rw [show s*v-ink*(-1)*b=s*(v+b)-(s-ink)*b by ring]
+  exact dvd_sub (dvd_mul_of_dvd_right low _) (dvd_mul_of_dvd_left eq _)
 
-theorem cross_dead (ra : a%13=2) (rb : b%13=3) :
-    t.start .cross 1 (-amplitude) (L*(P^a*(1+P^b))) (T+L*(P^a*(1+P^b))) ⤳ dead := by
-  let D := L*(1+P^b)
-  let B := T+L*(P^a*(1+P^b))
-  have pa : 0<a := by omega
-  have lo : P ∣ B-T := by
-    unfold B; rw [add_sub_cancel_left]
-    exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (power_hit pa) _) _
-  have ld : P ∣ D-L := by
-    unfold D; rw [mul_add,mul_one,add_sub_cancel_left]
-    exact dvd_mul_of_dvd_right (power_hit (by omega)) _
-  have good : ¬P ∣ B := not_dvd_digit lo (by decide)
-  have eq : L*(P^a*(1+P^b))=P^a*D := by unfold D; ring
-  have scan := t.unfold_scan .cross (-amplitude) pa good eq (i := 1) (j := 2)
-    (advance_phase (by change (1+_)%13=2; omega))
-  refine scan.thenDo ⟨?_,False.elim⟩
-  rintro n (endAt | ⟨k,early,slot,hit⟩)
-  · have digit : P ∣ -amplitude*D-ink*25929*B := by
-      have offset : P ∣ -amplitude*L-ink*25929*T := by decide
-      rw [show -amplitude*D-ink*25929*B= -amplitude*L-ink*25929*T+
-        -amplitude*(D-L)-ink*25929*(B-T) by ring]
-      exact dvd_sub (dvd_add offset (dvd_mul_of_dvd_right ld _)) (dvd_mul_of_dvd_right lo _)
-    have see := signal_head Chart.cross 2 good digit (by decide) (by decide)
-    exact (t.blocked _ see (by decide)).1 n endAt
-  · have j : (1+k)%13=0 := congrArg Fin.val (Chart.slots slot).2
-    exact (t.shifted (by omega : (a-1-k)%13=2) good lo ld).1 n hit
+theorem no_cross (ra : a%9=1) (unit : ¬P ∣ b) (low : Z ∣ ink*v+amplitude*b)
+    (live : Along t n (.q 1) ink (Z^a*v) b) : False := by
+  have head := mod_amplitude low
+  rcases scan live (by omega) unit with ⟨h,code,_,run⟩|⟨f,_,pos,_,fire⟩
+  · have same : (q 1).advance (a-1)=q 1 := congrArg q (Fin.ext (by dsimp; omega))
+    rw [same] at code run
+    have seen : Reads (crest (.q 1) ink v b) (-1) := by
+      simpa [Chart.bit] using crest_head (q := .q 1) unit
+        (ink_neg head ink (by simp)) (by decide) (by decide)
+    have turn : Reading t n _ _ _ .pair := run.reading code seen
+    cases turn with
+    | bit bit eq => split at eq <;> contradiction
+    | pair _ go =>
+      have hit := go.exact (by decide) unit
+      rw [Key.tag,show (q 1).tag*b+ink*v-((q 1).tag-ink)*b=ink*(v+b) by ring] at hit
+      exact wrong_amplitude unit low (discard_unit (by decide) hit)
+  · let w := b+Z^f*v
+    have high : Z ∣ Z^f*v := dvd_mul_of_dvd_left (dvd_pow_self _ pos.ne') _
+    have safe : ¬P ∣ w := by unfold w; rwa [dvd_add_left (block_low high)]
+    have first : ¬P ∣ v := fun bad => unit ((dvd_add_right bad).mp head)
+    have here : Entered t n .r G (Z^f*v) w := fire.transfer (split_action _ _ _)
+    obtain ⟨_,reach⟩ := Reserved.seek (initial := true) here safe (by decide) first pos
+    rcases reach with ⟨l,ok,_,use⟩|⟨_,_,_,bad,_⟩
+    · have link : Z ∣ ink*v+amplitude*w := by
+        unfold w
+        rw [mul_add,← add_assoc]
+        exact dvd_add low (dvd_mul_of_dvd_right high _)
+      have seen : Reads (crest .r G v w) (-1) := by
+        simpa [Chart.bit] using crest_head (q := .r) safe
+          (ink_neg (mod_amplitude link) G (by decide)) (by decide) (by decide)
+      have turn : Reading t n l (crest .r G v w) (-1) .ray := use.reading ok seen
+      cases turn with
+      | bit bit eq => split at eq <;> contradiction
+      | reflect eq => contradiction
+      | test _ go =>
+        have hit := go.exact (by decide) safe
+        rw [Key.tag,show r.tag*w+G*v-(r.tag-G)*w=G*(v+w) by ring] at hit
+        exact wrong_amplitude safe link (discard_unit (by decide) hit)
+    · contradiction
 
-end Planar.Sieve.Test
+end Planar.Sieve

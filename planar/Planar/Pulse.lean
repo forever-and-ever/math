@@ -1,127 +1,125 @@
-import Planar.Guess
+import Planar.Ribbon
 
 /-!
-# Pulse calculus
+# Reading a table block
 
-A forced scan has only the first marker as an exit. A free scan also
-offers every split before that marker. The marker may be an ordinary bit,
-a change of coordinates or a dead end.
+Only a +1 pulse can survive, and only at an aligned nonblank address.
+A −1 pulse can turn a blank into a one, but it then makes the first bit
+of the next header negative.
 -/
 
-namespace Planar.Sieve
-open Mortality Compiler Tape Flow
+namespace Planar.Sieve.Ribbon
+open Mortality Compiler Tape
 
-/-- The denominator is one modulo the coding prime. -/
-def Fresh (B : Int) := P ∣ B-1
+variable {r : Ribbon} {t : Test} {n i : Nat} {x y u d : Int} {b : Bool}
 
-theorem Fresh.unit {B : Int} (f : Fresh B) : ¬P ∣ B := by
-  intro bad
-  exact (by decide : ¬P ∣ 1) (by simpa only [sub_sub_cancel] using dvd_sub bad f)
+/-- The carry may modify the first header bit after an aligned pulse. -/
+def Visiting (r : Ribbon) (t : Test) (n i : Nat) (x y : Int) :=
+  ∃ b h, (b=true → 9 ∣ i) ∧ (r.head i b).Ready h ∧ Hit t n h (r.frame i b x y)
 
-theorem Fresh.same {B D d : Int} (f : Fresh B) (x : P ∣ D-d) : P ∣ D-d*B := by
-  rw [show D-d*B=(D-d)-d*(B-1) by ring]
-  exact dvd_sub x (dvd_mul_of_dvd_right f _)
+theorem Visiting.sweep (run : r.Visiting t n i x y) (safe : ¬P ∣ y) :
+    ∃ h f, (f=Flag.bar ∨ f=.full ∨ f=.seal) ∧ (f=.seal → r.cell i=.endMark) ∧ f.bits <:+ h ∧
+      Hit t n h (r.pulse i x y) := by
+  obtain ⟨b,l,ok,guard,win⟩ := run
+  rw [r.atHeader i ok] at win
+  have scan := win.sweep guard.quietBits (wrapped _ _ (r.unit safe))
+  refine ⟨_,r.head i b,?_,?_,List.suffix_append _ _,scan⟩
+  · unfold head; cases b <;> cases r.cell i <;> decide
+  · unfold head; cases b <;> cases r.cell i <;> decide
 
-theorem advance_phase {i j : Phase} {k : Nat} (eq : (i.val+k)%13=j.val) : ahead i k=j :=
-  Fin.ext eq
+theorem top_eq (r : Ribbon) (i : Nat) (eq : x=d*y+Z*u) :
+    r.top i x y=ink*((r.cell i).bit-d)*(r.base*y)+
+      P*((r.word (i+1)+ink*d*r.base)*y+P^6*(tilt*u)*r.base) := by
+  rw [top,tilt,eq,Z]; ring
 
-namespace Test
-variable {q : Chart} {i j : Phase} {s d A B D : Int} {v w : Vec2} {k : Nat}
+theorem watch (r : Ribbon) (i : Nat) (safe : ¬P ∣ y) (eq : x=d*y+Z*u) (small : |d|<100) :
+    Reads (r.pulse i x y) ((r.cell i).bit-d) := by
+  have := (r.cell i).small
+  have := abs_lt.mp small
+  refine ⟨⟨_,_,r.unit safe,?_,.refl _⟩,by omega,by omega⟩
+  rw [r.top_eq i eq,add_sub_cancel_left]
+  exact dvd_mul_right _ _
 
-/-- At the beginning of a new scan. -/
-def start (t : Test) (q : Chart) (i : Phase) (s A B : Int) :=
-  t.lane q i 0 (wire (q.atBit i) s A B)
+private theorem negative {h : List Bool} {f : Flag}
+    (last : f.bits <:+ h) (safe : ¬P ∣ y) (base : (r.cell i).bit=0)
+    (eq : x= -1*y+Z*u)
+    (run : Hit t n (h++[true]) ((Pipe.cut (dye true)).act (r.pulse i x y))) : False := by
+  refine run.corrupt last (fun _ => rfl) (r.unit safe) (d := -1) (.inl rfl) ?_
+  obtain ⟨v,hv⟩ := r.clear (i+1)
+  rw [r.top_eq i eq,base,hv,show dye true=ink by rfl]
+  exact ⟨v*y+P^5*(tilt*u)*r.base,by ring⟩
 
-/-- After k−1 blanks, just before reading the pulse. -/
-def atPulse (t : Test) (q : Chart) (i : Phase) (s D B : Int) (k : Nat) :=
-  t.lane q i (k-1) (signal q i s D B 0)
+theorem Visiting.test (run : r.Visiting t n i x y) (safe : ¬P ∣ y) (eq : x=d*y+Z*u)
+    (nz : d≠0) (small : |d|<100) : d=1 ∧ r.cell i≠.blank := by
+  obtain ⟨h,f,table,mark,last,hit⟩ := run.sweep safe
+  have read := hit.reading last (r.watch i safe eq small)
+  have bounds := (r.cell i).small
+  have bits (b : Bool) (val : (r.cell i).bit-d=if b then 1 else 0)
+      (next : Hit t n (h++[b]) ((Pipe.cut (dye b)).act (r.pulse i x y))) :
+      d=1 ∧ r.cell i≠.blank := by
+    cases b with
+    | true =>
+      have one : d= -1 := by rw [if_pos rfl] at val; omega
+      exact (negative last safe (by rw [if_pos rfl] at val; omega) (one ▸ eq) next).elim
+    | false =>
+      rw [if_neg (by decide : false≠true)] at val
+      refine ⟨by omega,fun h => ?_⟩
+      rw [h,show Cell.blank.bit=0 by rfl] at val; omega
+  rcases table with rfl|rfl|rfl
+  · cases read with | bit b val next => exact bits b val next
+  · cases read with | bit b val next => exact bits b val next
+  · cases read with
+    | bit b val next => exact bits b val next
+    | endMark val =>
+      rw [mark rfl,show Cell.endMark.bit=0 by rfl] at val
+      exact ⟨by omega,by rw [mark rfl]; decide⟩
 
-theorem start_here (t : Test) (q : Chart) (i : Phase) (s A B : Int) :
-    t.run [] (wire (q.atBit i) s A B) ⤳ t.start q i s A B :=
-  t.enter q i _
+/-- Upon reading a data digit the new fraction is (x/y−d)/Z. -/
+theorem drop (r : Ribbon) (i : Nat) (eq : x=d*y+Z*u) {c : Bool} (step : ink*d=dye c)
+    (bit : ink*((r.cell i).bit-d)=dye b) :
+    SameLine ((Pipe.cut (dye b)).act (r.pulse i x y)) (r.frame (i+1) c u y) := by
+  rw [pulse,Pipe.cut_act,r.top_eq i eq,bit,step,add_sub_cancel_left,frame,num]
+  exact scaled (s := P) (by decide) rfl rfl
 
-theorem unfold_scan (t : Test) (q : Chart) (s : Int)
-    (pos : 0<k) (unit : ¬P ∣ B) (eq : A=P^k*D) (phase : ahead i (k-1)=j) :
-    t.start q i s A B ⤳ fork (t.atPulse q j s D B k) (t.bids q i s D B (k-1)) := by
-  have walk := t.scan q i s D unit (k-1) 0
-  rw [phase,zero_add] at walk
-  rw [eq,start,show P^k*D=P^(k-1+1)*D by rw [Nat.sub_add_cancel pos]]
-  exact walk
+/-- The two ordinary cases: no pulse, or a pulse on a free cell. -/
+def Ordinary (r : Ribbon) (i : Nat) (d : Int) := d=0 ∨ d=1 ∧ r.cell i=.free
 
-theorem quiet (t : Test) (closed : q≠.guess ∧ q≠.confirm ∧ q≠.cross) (s : Int)
-    (pos : 0<k) (unit : ¬P ∣ B) (eq : A=P^k*D) (phase : ahead i (k-1)=j) :
-    t.start q i s A B ⤳ t.atPulse q j s D B k := by
-  refine (t.unfold_scan q s pos unit eq phase).thenDo ⟨?_,Or.inl⟩
-  rintro n (here | ⟨_,_,slot,_⟩)
-  · exact here
-  · exact False.elim ((Chart.slots slot).1.elim closed.1 (fun h => h.elim closed.2.1 closed.2.2))
+theorem Ordinary.bits (ok : r.Ordinary i d) :
+    |d|<100 ∧ ink*d=dye (decide (d=1)) ∧ (d=1 → 9 ∣ i+1) ∧
+      ∃ b : Bool, (r.cell i).bit-d=if b then 1 else 0 := by
+  rcases ok with rfl|⟨rfl,cell⟩
+  · refine ⟨by decide,by decide,by omega,?_⟩
+    cases r.cell i <;> decide
+  · refine ⟨by decide,by decide,fun _ => r.spaced i (by rw [cell]; decide),?_⟩
+    rw [cell]; decide
 
-theorem mute (t : Test) (closed : q≠.guess ∧ q≠.confirm ∧ q≠.cross)
-    (pos : 0<k) (unit : ¬P ∣ B) (eq : A=P^k*D) (phase : ahead i (k-1)=j)
-    (digit : P ∣ s*D-ink*d*B) (lo : -100 ≤ q.val j+d) (hi : q.val j+d≤30000)
-    (none : q.Only j (q.val j+d) []) : t.start q i s A B ⤳ dead :=
-  (t.quiet closed s pos unit eq phase).thenDo
-    (t.blocked _ (signal_head _ _ unit digit lo hi) none)
+theorem Visiting.advance (run : r.Visiting t n i x y) (safe : ¬P ∣ y)
+    (eq : x=d*y+Z*u) (ok : r.Ordinary i d) : r.Visiting t n (i+1) u y := by
+  obtain ⟨h,f,table,_,last,hit⟩ := run.sweep safe
+  obtain ⟨low,step,next,b,bits⟩ := ok.bits
+  have read := hit.reading last (r.watch i safe eq low)
+  have tail (a : Bool) (val : (r.cell i).bit-d=if a then 1 else 0)
+      (go : Hit t n (h++[a]) ((Pipe.cut (dye a)).act (r.pulse i x y))) :
+      r.Visiting t n (i+1) u y := by
+    refine ⟨decide (d=1),_,fun m => next (of_decide_eq_true m),Flag.Ready.next last ?_,
+      go.transfer (r.drop i eq step ?_)⟩
+    · have nz : f≠.zero := by rcases table with rfl|rfl|rfl <;> decide
+      refine iff_of_false nz ?_
+      unfold head; split <;> cases r.cell (i+1) <;> decide
+    · rw [val,dye,mul_ite,mul_one,mul_zero]
+  rcases table with rfl|rfl|rfl
+  · cases read with | bit a val go => exact tail a val go
+  · cases read with | bit a val go => exact tail a val go
+  · cases read with
+    | bit a val go => exact tail a val go
+    | endMark val => split at bits <;> omega
 
-/-- When a marker changes one bit, ordinary deletion preserves the
-history but the estimate on the number of clean bits starts again at zero. -/
-theorem erase (t : Test) {b : Bool} (k : Nat) (see : Reads v d)
-    (one : q.Only i d [Key.bit b]) (ok : q.allows i b)
-    (act : SameLine ((Pipe.cut (dye b)).act v) w) :
-    t.lane q i k v ⤳ t.lane q (ahead i 1) 0 w := by
-  constructor
-  · rintro n ⟨h,hist,hit⟩
-    obtain ⟨x,mem,m,lt,tail⟩ := hit.options hist see one
-    obtain rfl : x=Key.bit b := List.mem_singleton.mp mem
-    rw [Key.bit_record,Key.bit_act] at tail
-    exact ⟨_,hist.push ok,(tail.transfer act).weaken lt.le⟩
-  · intro win h _
-    exact write b ((t.same _ act).2 (win _ (Chart.clean_zero _ _ _)))
+theorem restore (eq : x=d*y+Z*u) (ok : r.Ordinary i d) (prior : b → 9 ∣ i)
+    (win : Replays t (r.frame (i+1) (decide (d=1)) u y)) :
+    Replays t (r.frame i b x y) := by
+  obtain ⟨_,step,_,a,val⟩ := ok.bits
+  refine Test.prefix_bits (r.head i b).bits _ ((t.same _ (r.peel i prior x y)).2 ?_)
+  exact Test.write a ((t.same _ (r.drop i eq step (by rw [val,dye,mul_ite,mul_one,mul_zero]))).2
+    (win.prior _))
 
-/-- Invoke the loaded table. -/
-def pending (t : Test) (n : Nat) := t.run [] (t.board.load.act (ray 1 (P^n) 1))
-
-/-- Subtract a fixed cost if a positive length will remain. -/
-def pay (t : Test) (k n : Nat) := Flow.check (k<n) (t.pending (n-k))
-
-/-- Exit with the indicated charge. -/
-def paid (t : Test) (r : Ratio) (n : Nat) := t.pay (t.board.fee r) n
-
-theorem big {t : Test} {r : Ratio} {n : Nat} (win : (t.paid r n).succeeds) : 100<n :=
-  lt_of_le_of_lt (t.board.margin r) win.1
-
-theorem charge (t : Test) (r : Ratio) (n : Nat) :
-    t.run [] ((Key.pay t.board r).act (ray 1 (P^n) 1)) ⤳ t.paid r n := by
-  rw [Key.pay,Pipe.chain_act]
-  by_cases lt : t.board.fee r<n
-  · rw [paid,pay,Flow.passed lt]
-    have eq : SameLine ((Pipe.drain (t.board.fee r)).act (ray 1 (P^n) 1))
-        (ray 1 (P^(n-t.board.fee r)) 1) := by
-      have step := Pipe.drain_act (t.board.fee r) (P^(n-t.board.fee r)) 1
-      rwa [← pow_add,Nat.add_sub_of_le lt.le] at step
-    exact t.same _ (t.board.load.congruent eq)
-  · rw [paid,pay,Flow.failed lt]
-    refine ⟨fun _ hit => ?_,False.elim⟩
-    have alive := (Pipe.drain (t.board.fee r)).nz
-      (wire_nonzero 0 1 (P^n) (by decide : ¬P ∣ 1))
-    have live := t.board.load.back alive (hit.localAt (t.board.load.nz alive))
-    exact False.elim (lt (Pipe.drain_bound live))
-
-end Test
-
-theorem cut_change {q : Chart} {i : Phase} {b : Bool} {d s t D B U : Int}
-    (pulse : q.atBit i+d=dye b+P*q.atBit (ahead i 1)) (eq : s*D=d*B+t*U) :
-    SameLine ((Pipe.cut (dye b)).act (signal q i s D B 0))
-      (wire (q.atBit (ahead i 1)) t U B) := by
-  rw [signal,wire,Pipe.cut_act,wire,pow_one]
-  refine scaled (s := P) (by decide) ?_ rfl
-  linear_combination P*B*pulse + P*eq
-
-theorem cut_pulse {q : Chart} {i : Phase} {s d t D B U : Int}
-    (eq : s*D=d*B+t*U) :
-    SameLine ((Pipe.cut (q.atBit i+d)).act (signal q i s D B 0)) (ray t U B) := by
-  rw [signal,wire,Pipe.cut_act,ray,wire,pow_one]
-  refine scaled (s := P) (by decide) ?_ rfl
-  linear_combination P*eq
-
-end Planar.Sieve
+end Planar.Sieve.Ribbon

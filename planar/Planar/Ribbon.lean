@@ -1,105 +1,85 @@
-import Planar.Cell
+import Planar.Replay
 
-/-! Two periodic streams on one line, advanced a cell at a time. -/
+/-!
+# A periodic table over blocks
+
+An address is a positive number of blocks. Only multiples of nine
+can carry a one or the distinguished delimiter. This leaves the first
+bit of the following header free for a carry.
+-/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
 
-/-- Base-p evaluation, low end first. -/
-def digits : List Int → Int
-  | [] => 0
-  | g::gs => g+P*digits gs
+/-- A table block either rejects a pulse, admits it or opens the delimiter. -/
+inductive Cell | blank | free | endMark deriving DecidableEq
 
-/-- Install a fixed prefix on a homogeneous pair. -/
-def wrap (ds : List Int) (x y : Int) := integerVector (digits ds*y+P^ds.length*x) y
+namespace Cell
 
-theorem wrapped (ds : List Int) (x : Int) {y : Int} (hy : ¬P ∣ y) :
-    Spells (wrap ds x y) ds (integerVector x y) := by
-  induction ds with
-  | nil => simp [wrap,digits]; exact .nil (.refl _)
-  | cons g ds ih =>
-    have eq : digits (g::ds)*y+P^(g::ds).length*x =
-        g*y + P*(digits ds*y+P^ds.length*x) := by
-      rw [digits, List.length_cons, pow_succ']; ring
-    rw [wrap,eq]
-    refine .cons ⟨_,_,hy,?_,.refl _⟩ ?_ ih
-    · rw [add_sub_cancel_left]
-      exact dvd_mul_right _ _
-    · rw [Pipe.cut_act,add_sub_cancel_left]
-      exact scaled (s := P) (by decide) rfl rfl
+/-- Header before the carry from a previous pulse. -/
+def flag : Cell → Flag | .endMark => .seal | _ => .bar
+/-- Only a free block has data bit one. -/
+def bit : Cell → Int | .free => 1 | _ => 0
 
-theorem digits_append (xs ys : List Int) : digits (xs++ys) = digits xs + P^xs.length*digits ys := by
-  induction xs with
-  | nil => simp [digits]
-  | cons g gs ih => rw [List.cons_append, digits, ih, digits, List.length_cons, pow_succ']; ring
+theorem small (c : Cell) : 0≤c.bit ∧ c.bit≤1 := by cases c <;> decide
 
-theorem wrap_append (xs ys : List Int) (x y : Int) :
-    wrap (xs++ys) x y = wrap xs (digits ys*y + P^ys.length*x) y := by
-  rw [wrap,digits_append,List.length_append,pow_add,wrap]
-  congr 1
-  ring
+/-- The seven digits before superposition. -/
+def entry (c : Cell) := digits (c.flag.bits.map dye) + P^6*(ink*c.bit)
 
-/-- Base for a thirteen-position cell. -/
-def cellBase : Int := P^13
+theorem low (c : Cell) : P ∣ c.entry := by cases c <;> decide
 
-/-- Exponent of a data stream with n ordinary cells and one marker cell. -/
-def sizeOfData (n : Nat) := 13*(n+1)
+end Cell
 
-/-- A cyclic table with a specified delimiter. -/
+/-- A periodic divisibility table with one delimiter per period. -/
 structure Ribbon where
-  /-- Period in cells. -/
+  /-- Number of seven-digit blocks in a period. -/
   size : Nat
-  positive : 0 < size
-  /-- Periodic stream. -/
+  positive : 0<size
+  /-- The block after skipping the indicated number of blocks. -/
   cell : Nat → Cell
-  cycle : ∀ i, cell (i+size) = cell i
-  delimiter : ∀ i, cell i = .endMark ↔ size ∣ i+1
+  cycle : ∀ i, cell (i+size)=cell i
+  delimiter : ∀ i, cell i=.endMark ↔ size ∣ i+1
+  spaced : ∀ i, cell i≠.blank → 9 ∣ i+1
 
 namespace Ribbon
+open Cell
 variable (r : Ribbon)
-
-/-- The unmodified cell value. -/
-def entry (c : Cell) := digits (c.digits false)
-
-theorem stamp (c : Cell) (marker : Bool) :
-    digits (c.digits marker) = entry c - ink*P^12*(if marker then 1 else 0) := by
-  cases c <;> cases marker <;> rfl
 
 /-- Low-order value of k consecutive cells. -/
 def pack (i : Nat) : Nat → Int
   | 0 => 0
-  | k+1 => entry (r.cell i) + cellBase*pack (i+1) k
+  | k+1 => entry (r.cell i) + Z*pack (i+1) k
 
 /-- Numerator of the periodic table at index i. -/
 def word (i : Nat) := r.pack i r.size
 
 /-- Table denominator. -/
-def base := 1-cellBase^r.size
+def base := 1-Z^r.size
 
 theorem safe : ¬P ∣ r.base := by
-  rw [base,cellBase, ← pow_mul]
+  rw [base,Planar.Sieve.Z, ← pow_mul]
   exact power_unit _ (by have := r.positive; omega)
 
 private theorem last (i k : Nat) :
-    r.pack i (k+1) = r.pack i k + cellBase^k*entry (r.cell (i+k)) := by
+    r.pack i (k+1) = r.pack i k + Z^k*entry (r.cell (i+k)) := by
   induction k generalizing i with
   | zero => simp [pack]
   | succ k ih =>
-    rw [pack, ih, show r.pack i (k+1) = entry (r.cell i) + cellBase*r.pack (i+1) k from rfl, show i+1+k=i+(k+1) by omega, pow_succ]
+    rw [pack, ih, show r.pack i (k+1) = entry (r.cell i) + Z*r.pack (i+1) k from rfl, show i+1+k=i+(k+1) by omega, pow_succ]
     ring
 
-theorem rotate (i : Nat) : r.word i = entry (r.cell i)*r.base + cellBase*r.word (i+1) := by
+theorem rotate (i : Nat) : r.word i = entry (r.cell i)*r.base + Z*r.word (i+1) := by
   have h := r.last i r.size
   rw [pack, r.cycle] at h
   unfold word base
-  rw [show cellBase*r.pack (i+1) r.size = r.pack i r.size+cellBase^r.size*entry (r.cell i)-entry (r.cell i) by omega]
+  rw [show Z*r.pack (i+1) r.size = r.pack i r.size+Z^r.size*entry (r.cell i)-entry (r.cell i) by omega]
   ring
 
 private theorem turn (i k : Nat) : r.pack (i+r.size) k = r.pack i k := by
   induction k generalizing i with
   | zero => rfl
   | succ k ih =>
-    rw [pack, r.cycle, show i+r.size+1=i+1+r.size by omega, ih, show r.pack i (k+1) = entry (r.cell i) + cellBase*r.pack (i+1) k from rfl]
+    rw [pack, r.cycle, show i+r.size+1=i+1+r.size by omega, ih, show r.pack i (k+1) = entry (r.cell i) + Z*r.pack (i+1) k from rfl]
 
 theorem reset {i : Nat} (h : r.size ∣ i) : r.word i = r.word 0 := by
   obtain ⟨k, rfl⟩ := h
@@ -108,46 +88,62 @@ theorem reset {i : Nat} (h : r.size ∣ i) : r.word i = r.word 0 := by
   | zero => simp
   | succ k ih => rw [Nat.mul_succ, turn, ih]
 
-/-- Countdown to the next marker cell. -/
-def next (n : Nat) : Nat → Nat | 0 => n | z+1 => z
+theorem clear (i : Nat) : P ∣ r.word i := by
+  rw [r.rotate]
+  exact dvd_add (dvd_mul_of_dvd_left (Cell.low _) _)
+    (dvd_mul_of_dvd_left (by decide : P ∣ Z) _)
 
-/-- Denominator of the sum of the two streams. -/
-def den (n : Nat) := r.base*(1-P^sizeOfData n)
+/-- Coefficient of a signal. Each one subtracts a digit and adds one
+to the next header. -/
+def tilt := ink*(P-1)
 
-theorem unit (n : Nat) : ¬P ∣ r.den n := by
-  intro hit
-  exact (power_unit (sizeOfData n) (by unfold sizeOfData; omega))
-    ((codingPrime_isPrime.int_dvd_mul hit).resolve_left r.safe)
+theorem tilt_unit : ¬P ∣ tilt := by decide
 
-/-- Numerator of the superposition. -/
-def num (i z n : Nat) :=
-  r.word i*(1-P^sizeOfData n) - ink*P^12*cellBase^z*r.base
+/-- Between blocks. The signal is x/y in units of P⁶ times the tilt. -/
+def num (i : Nat) (carry : Bool) (x y : Int) :=
+  (r.word i+dye carry*r.base)*y + P^6*(tilt*x)*r.base
 
-/-- The table and data at the start of one cell. -/
-def mix (i z n : Nat) := integerVector (r.num i z n) (r.den n)
+/-- Line at the first bit of a block. -/
+def frame (i : Nat) (carry : Bool) (x y : Int) :=
+  integerVector (r.num i carry x y) (r.base*y)
 
-private theorem decrement (z n : Nat) :
-    cellBase^z = (if z==0 then (1:Int) else 0)*(1-P^sizeOfData n)+cellBase*cellBase^(next n z) := by
-  cases z with
-  | zero => simp [next, sizeOfData, pow_mul, cellBase, pow_succ']
-  | succ z => simp [next, pow_succ']
+/-- Last digit of a block. -/
+def top (i : Nat) (x y : Int) :=
+  (ink*(r.cell i).bit*y+tilt*x)*r.base+P*r.word (i+1)*y
 
-theorem cell_eq (i z n : Nat) :
-    r.mix i z n = wrap ((r.cell i).digits (z==0))
-      (r.num (i+1) (next n z) n) (r.den n) := by
-  have len : ((r.cell i).digits (z==0)).length = 13 := by rfl
-  rw [mix, wrap, stamp, len]
+/-- Line immediately after reading the six-bit header. -/
+def pulse (i : Nat) (x y : Int) := integerVector (r.top i x y) (r.base*y)
+
+/-- A carry changes the header of the following blank to six ones. -/
+def head (i : Nat) (carry : Bool) : Flag :=
+  if carry then .full else (r.cell i).flag
+
+theorem shifted (i : Nat) {b : Bool} (ok : b → 9 ∣ i) :
+    digits ((r.head i b).bits.map dye)=digits ((r.cell i).flag.bits.map dye)+dye b := by
+  cases b with
+  | false => simp [head,dye]
+  | true =>
+    have off : r.cell i=.blank := by
+      by_contra h
+      have := r.spaced i h
+      have := ok rfl
+      omega
+    rw [head,off]
+    decide
+
+theorem atHeader (i : Nat) {b : Bool} (ok : b → 9 ∣ i) (x y : Int) :
+    r.frame i b x y=wrap ((r.head i b).bits.map dye) (r.top i x y) (r.base*y) := by
+  rw [frame,num,wrap,shifted _ _ ok,List.length_map,Flag.size,r.rotate,Cell.entry,top,Z]
   congr 1
-  change _ = _ + cellBase*_
-  unfold num den
-  rw [r.rotate i,decrement z n]
   ring
 
-theorem read (i z n : Nat) :
-    Spells (r.mix i z n) ((r.cell i).digits (z==0))
-      (r.mix (i+1) (next n z) n) := by
-  rw [r.cell_eq]
-  exact wrapped _ _ (r.unit n)
+theorem peel (i : Nat) {b : Bool} (ok : b → 9 ∣ i) (x y : Int) :
+    SameLine (readBits (r.head i b).bits (r.frame i b x y)) (r.pulse i x y) := by
+  rw [r.atHeader i ok]
+  exact prefix_line _ _ _
+
+theorem unit {y : Int} (safe : ¬P ∣ y) : ¬P ∣ r.base*y :=
+  fun h => safe ((codingPrime_isPrime.int_dvd_mul h).resolve_left r.safe)
 
 end Ribbon
 end Planar.Sieve

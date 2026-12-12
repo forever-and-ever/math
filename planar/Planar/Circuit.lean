@@ -1,19 +1,18 @@
 import Planar.Wire
 
 /-!
-# Eleven instructions
+# Ten instructions
 
-The digits are zero and one unit of ink. Each scan has a thirteen-bit
-periodic background. Some pulses write ordinary digits over this
-background. Others require a matrix that recognizes both the digit and a
-short preceding word. The two commands also recognize the same word.
+A block contains a six-bit header and a pulse position. Nine
+blocks form the arithmetic cycle. Each special matrix reads its own header
+before processing the pulse. The two commands share a header.
 -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
 
 /-- The three proportional exits. -/
-inductive Ratio | six | two | three deriving DecidableEq, Repr
+inductive Ratio | six | two | three deriving DecidableEq
 
 /-- Numerator of the fraction. -/
 def Ratio.num : Ratio → Nat | .six => 1 | .two => 2 | .three => 3
@@ -21,139 +20,169 @@ def Ratio.num : Ratio → Nat | .six => 1 | .two => 2 | .three => 3
 /-- Denominator of the fraction. -/
 def Ratio.den : Ratio → Nat | .six => 6 | .two | .three => 5
 
-/-- The program table, three charges and the length of one translation. -/
+/-- The program and the parameters of its affine maps. -/
 structure Board where
-  /-- Superimpose the table on the unary stream. -/
+  /-- Adjoin the periodic table to a power after payment. -/
   load : Pipe
-  /-- At synchronization, remove the table. -/
+  /-- Strip the table when the two periods coincide. -/
   strip : Pipe
-  /-- Fixed cost in digits, subtracted after division. -/
-  fee : Ratio → Nat
-  /-- A payable output has enough preceding blanks for every instruction. -/
-  margin : ∀ r, 100 ≤ fee r
-  /-- The three-fifths charge shifts discrepancies to the fixed check bits. -/
-  shift : fee .three % 13=3
-  /-- Translation in digits. -/
+  /-- The first two ratios have the same charge. -/
+  fee : Bool → Nat
+  /-- Length added to the input in the split equations. -/
+  delay : Nat
+  /-- Number of blocks added by a translation. -/
   rise : Nat
+  margin : ∀ r, 100 ≤ fee r
+  shift : ∀ r, fee r%9=1
+  high : 100 ≤ delay
+  phase : delay%9=3
 
-/-- Copies of a background have different permissions on ordinary bits. -/
-inductive Chart | guess | confirm | cross | split | fork | trap | table deriving DecidableEq, Repr
+/-- Seven physical deletions per block. -/
+abbrev Z := P^7
 
-/-- A digit position, starting at zero. -/
-abbrev Phase := Fin 13
+/-- Six ordinary digits identifying the possible readings of the seventh. -/
+inductive Flag | ray | pair | split | seal | bar | full | zero
+  deriving DecidableEq
 
-/-- Index after n deletions. -/
-def ahead (i : Phase) (n : Nat) : Phase := ⟨(i.val+n)%13, Nat.mod_lt _ (by decide)⟩
+/-- The word checked by each header. -/
+def Flag.bits : Flag → List Bool
+  | .ray => [false,true,true,true,true,false]
+  | .pair => [true,false,true,false,false,true]
+  | .split => [false,true,true,false,false,true]
+  | .seal => [false,true,true,true,false,false]
+  | .bar => [false,true,true,true,true,true]
+  | .full => List.replicate 6 true
+  | .zero => List.replicate 6 false
 
-theorem ahead_zero (i : Phase) : ahead i 0=i := by
-  ext; simp [ahead]
+theorem Flag.size (f : Flag) : f.bits.length=6 := by cases f <;> rfl
 
-theorem ahead_add (i : Phase) (k n : Nat) : ahead (ahead i k) n=ahead i (k+n) := by
-  ext; simp only [ahead]; omega
+/-- Positions count completed blocks, starting at zero. -/
+inductive Chart | q (i : Fin 9) | r | c deriving DecidableEq
 
 namespace Chart
 
-/-- Default digits. The table row describes a forbidden address. -/
-def bit (q : Chart) (i : Phase) : Bool :=
-  match q with
-  | .guess | .confirm | .cross => [false,true,false,false,false,true,false,true,false,false,false,true,false][i.val]?.getD false
-  | .split => [false,false,true,true,true,false,true,false,true,false,false,false,true][i.val]?.getD false
-  | .fork | .trap => false
-  | .table => [true,false,false,false,false,false,true,false,false,true,true,false,false][i.val]?.getD false
+/-- Rotate the current background by a number of whole blocks. -/
+def advance : Chart → Nat → Chart
+  | .q i, n => .q ⟨(i.val+n)%9, Nat.mod_lt _ (by decide)⟩
+  | .r, _ => .r
+  | .c, _ => .c
 
-/-- Little-endian expansion of a bit word. -/
+/-- Header at the current block. -/
+def flag : Chart → Flag
+  | .q i => if i=0 then .ray else if i=1 then .pair else if i=8 then .split else .full
+  | .r => .ray
+  | .c => .zero
+
+/-- Unmodified seventh digit of the current block. -/
+def bit : Chart → Bool
+  | .q i => i==3 || i==7
+  | .r | .c => false
+
+/-- The seven bits of one unperturbed block. -/
+def block (q : Chart) := q.flag.bits ++ [q.bit]
+
+/-- Low-first evaluation of a binary word in base P. -/
 def pack : List Bool → Int
   | [] => 0
   | b::l => (if b then 1 else 0)+P*pack l
 
-/-- Numerator of the periodic background. -/
-def raw (q : Chart) (i : Phase) := pack ((List.range 13).map fun k => q.bit (ahead i k))
+/-- Numerator obtained by repeating nine blocks with denominator L. -/
+def raw (q : Chart) :=
+  (List.range 9).foldr (fun n x => pack (q.advance n).block+Z*x) (0 : Int)
 
 end Chart
 
-/-- Common denominator of the periodic words. -/
-abbrev L := 1-P^13
-/-- The first pulse, measured relative to the split background. -/
-abbrev M := Chart.guess.raw 0 + L - Chart.split.raw 1
-/-- The numerator of that pulse plus one unit. -/
-abbrev T := M+L
-/-- Scale clearing the denominators of every chart and gain. -/
-abbrev ink := L^2*M*T
-/-- The gain after splitting. -/
-abbrev G := M^2*T^2
-/-- The gain after reflection. -/
-abbrev H := L^2*T^2
-/-- The gain before the first guess. -/
-abbrev kick := L^3*M
+/-- Common denominator of the periodic backgrounds. -/
+def L := 1-P^63
+/-- The response required on the first split, in units of 1/L. -/
+def M := L + P*((Chart.q 1).raw - Chart.r.raw)
+/-- Denominator of the initial gain L/T. -/
+def T := L+Z*M
 
-/-- Starting value of the background in units of the chosen scale. -/
-def Chart.atBit (q : Chart) (i : Phase) := L*M*T*q.raw i
+/-- Clearing all rational gains at once. -/
+def ink := L^2*M*T
+/-- Gain after a split, in integer units. -/
+def G := M^2*T^2
+/-- Gain of the reflected signal, in integer units. -/
+def H := L^2*T^2
+/-- Gain on the initial choice of split. -/
+def kick := L^3*M
 
-/-- Physical digit of the binary word. -/
+/-- Value of the periodic background in integer units. -/
+def Chart.base (q : Chart) := L*M*T*q.raw
+
+/-- One binary digit in the common units. -/
 def dye (b : Bool) := if b then ink else (0 : Int)
 
+/-- Exact value of the background beginning at a pulse. -/
+def Chart.tag (q : Chart) := dye q.bit+P*(q.advance 1).base
+
+/-- Add the unmodified background to a signal. -/
+def Pipe.offset (q : Chart) := Pipe.change 1 q.base 0 1 (by decide) (by decide)
+
+/-- Four leading blocks are required before any pulse. -/
+def enterLane (q : Chart) := (Pipe.drain 28).chain (Pipe.offset (q.advance 4))
+
 /-- The two commands at a synchronized address. -/
-inductive Command | rise | pick deriving DecidableEq, Repr
+inductive Command | rise | pick deriving DecidableEq
 
 /-- The alphabet of fixed matrices. -/
 inductive Key
   | zero | one | issue (op : Command) | split | mirror | arm
-  | six | test | pair | triple
-  deriving DecidableEq, Repr
+  | test | pair | triple
+  deriving DecidableEq
 
 namespace Key
 open Chart
 
 /-- All nonsingular controls. -/
 def all : List Key :=
-  [.zero,.one,.issue .rise,.issue .pick,.split,.mirror,.arm,.six,.test,.pair,.triple]
+  [.zero,.one,.issue .rise,.issue .pick,.split,.mirror,.arm,.test,.pair,.triple]
 
-/-- The first twelve bits of the delimiter cell. -/
-def stop := [false,false,false,false,false,false,true,false,false,true,true,false]
+/-- Guard common to stopping and issuing either command. -/
+def stop := Flag.seal.bits
 
-/-- Ordinary deletions required immediately before the pulse. -/
+/-- Required history immediately before the pulse. -/
 def pre : Key → List Bool
   | .issue _ => stop
-  | .split => [false,true,false,false,false,true,false,true,false,false,false,true,false]
-  | .mirror => [false,true,false,true,false,false,false,true,false]
-  | .arm => List.replicate 13 false
-  | .six => [false,true,false,true,false,false,false,true,false,false,true,false,false]
-  | .test => [false,false,true,true,true,false,true,false,true,false,false,false,true]
-  | .pair => [false,false,true,false,true,false,false,false,true,false,false,true,false]
-  | .triple => List.replicate 12 false
+  | .split => Flag.split.bits
+  | .mirror | .test => Flag.ray.bits
+  | .arm => List.replicate 7 false
+  | .triple => Flag.zero.bits
+  | .pair => Flag.pair.bits
   | .zero | .one => []
 
-/-- Exact integer removed by the last deletion. -/
+/-- Digit subtracted at the pulse, including any fixed tail. -/
 def tag : Key → Int
   | .zero => 0
   | .one | .arm => ink
   | .issue _ => -ink
-  | .split => guess.atBit 0
-  | .mirror => guess.atBit 0 + ink
-  | .six => guess.atBit 4 - ink
-  | .test => Chart.split.atBit 0 - G
-  | .pair => guess.atBit 3 - ink
+  | .split => (q 8).tag
+  | .mirror => (q 0).tag+ink
+  | .test => r.tag-G
+  | .pair => (q 1).tag-ink
   | .triple => H
 
-/-- Charge an exit and read the table. -/
-def pay (b : Board) (r : Ratio) := (Pipe.drain (b.fee r)).chain b.load
+/-- Consume the charge and install the table. -/
+def pay (b : Board) (third : Bool) := (Pipe.drain (7*b.fee third)).chain b.load
 
-/-- The table leaves a geometric series. Change its denominator before scanning. -/
+/-- Start a translation or a split search on the recovered stream. -/
 def command (b : Board) : Command → Pipe
-  | .rise => Pipe.port 1 0 H (1-P^(b.rise+b.fee .three)) (by decide) (by decide)
-  | .pick => Pipe.port T (guess.atBit 3) (kick*T) (T+L*P^5) (by decide) (by decide)
+  | .rise => Pipe.port 1 0 H (1-Z^(b.rise+b.fee true)) (by decide) (by decide)
+  | .pick => Pipe.port T (q 1).base (kick*T) (T+L*Z^b.delay) (by decide) (by decide)
 
-/-- Each change of coordinates includes its denominator update. -/
+/-- The test first drains one block. This realizes the shear
+−(1+1/Z) without a nonintegral matrix entry. -/
 def action (b : Board) : Key → Pipe
   | .zero | .one => Pipe.drain 0
   | .issue op => b.strip.chain (command b op)
-  | .split => Pipe.port ink (Chart.split.atBit 0) G 1 (by decide) (by decide)
-  | .mirror => Pipe.port ink 0 (-H) (-1) (by decide) (by decide)
-  | .arm => Pipe.port ink (guess.atBit 0) ink 1 (by decide) (by decide)
-  | .six => (Pipe.port ink 0 1 (-1) (by decide) (by decide)).chain (pay b .six)
-  | .test => Pipe.port G 0 ink (-2) (by decide) (by decide)
-  | .pair => (Pipe.port (-ink) 0 1 1 (by decide) (by decide)).chain (pay b .two)
-  | .triple => (Pipe.port H 0 1 1 (by decide) (by decide)).chain (pay b .three)
+  | .split => (Pipe.port ink 0 G 1 (by decide) (by decide)).chain (enterLane r)
+  | .mirror => (Pipe.port ink 0 (-H) (-Z) (by decide) (by decide)).chain (enterLane c)
+  | .arm => (Pipe.port ink 0 ink 1 (by decide) (by decide)).chain (enterLane (q 0))
+  | .test => (Pipe.drain 7).chain
+      ((Pipe.port G 0 ink (-(Z+1)) (by decide) (by decide)).chain (Pipe.drain 21))
+  | .pair => (Pipe.port (-ink) 0 1 1 (by decide) (by decide)).chain (pay b false)
+  | .triple => (Pipe.port H 0 1 1 (by decide) (by decide)).chain (pay b true)
 
 /-- Action from the pulse itself. -/
 def fire (a : Key) (b : Board) := (Pipe.cut a.tag).chain (action b a)

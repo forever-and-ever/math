@@ -1,12 +1,7 @@
 import Planar.Assemble
-import Planar.Guess
 
 /-!
-# Reading a block of table digits
-
-On the table calendar no change of coordinates can start or end
-in an ordinary bit. The scan costs one step per bit.
--/
+# Reading guarded sequences of digits -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Flow
@@ -55,51 +50,44 @@ theorem Spells.drop {l : List Bool} {v w : Vec2} (h : Spells v (l.map dye) w) :
   have eq := h.read (Pipe.drain 0)
   rwa [read_action,Pipe.drain_zero,Pipe.drain_zero] at eq
 
-namespace Chart
+/-- Base-p evaluation, low end first. -/
+def digits : List Int → Int
+  | [] => 0
+  | g::gs => g+P*digits gs
 
-/-- All bits in this segment are allowed table entries. -/
-def segment (i : Phase) : List Bool → Bool
-  | [] => true
-  | b::l => table.allows i b && segment (ahead i 1) l
+/-- Install a fixed prefix on a homogeneous pair. -/
+def wrap (ds : List Int) (x y : Int) := integerVector (digits ds*y+P^ds.length*x) y
 
-theorem ordinary_table (i : Phase) (b : Bool) (yes : table.allows i b) :
-    table.Only i (if b then 1 else 0) [Key.bit b] := by
-  have checked : ∀ j : Phase, ∀ d : Bool, table.allows j d →
-      table.Only j (if d then 1 else 0) [Key.bit d] := by decide
-  exact checked i b yes
+theorem wrapped (ds : List Int) (x : Int) {y : Int} (hy : ¬P ∣ y) :
+    Spells (wrap ds x y) ds (integerVector x y) := by
+  induction ds with
+  | nil => simp [wrap,digits]; exact .nil (.refl _)
+  | cons g ds ih =>
+    have eq : digits (g::ds)*y+P^(g::ds).length*x =
+        g*y + P*(digits ds*y+P^ds.length*x) := by
+      rw [digits, List.length_cons, pow_succ']; ring
+    rw [wrap,eq]
+    refine .cons ⟨_,_,hy,?_,.refl _⟩ ?_ ih
+    · rw [add_sub_cancel_left]
+      exact dvd_mul_right _ _
+    · rw [Pipe.cut_act,add_sub_cancel_left]
+      exact scaled (s := P) (by decide) rfl rfl
 
-end Chart
+theorem digits_append (xs ys : List Int) : digits (xs++ys) = digits xs + P^xs.length*digits ys := by
+  induction xs with
+  | nil => simp [digits]
+  | cons g gs ih => rw [List.cons_append, digits, ih, digits, List.length_cons, pow_succ']; ring
 
-namespace Test
-variable {v w : Vec2} {l h : List Bool} {i : Phase} {t : Test} {n : Nat}
+theorem wrap_append (xs ys : List Int) (x y : Int) :
+    wrap (xs++ys) x y = wrap xs (digits ys*y + P^ys.length*x) y := by
+  rw [wrap,digits_append,List.length_append,pow_add,wrap]
+  congr 1
+  ring
 
-theorem sweep (code : Chart.segment i l) (data : Spells v (l.map dye) w)
-    (start : Chart.table.Seen i h) (hit : Hit t n h v) :
-    ∃ k, k+l.length≤n ∧ Chart.table.Seen (ahead i l.length) (h++l) ∧ Hit t k (h++l) w := by
-  induction l generalizing i n v h with
-  | nil =>
-    rw [List.length_nil,ahead_zero,List.append_nil]
-    exact ⟨n,le_rfl,start,hit.transfer data.drop⟩
-  | cons b l ih =>
-    rw [Chart.segment,Bool.and_eq_true] at code
-    cases data with
-    | cons seen step tail =>
-      have digit : Reads v (if b then 1 else 0) := by
-        refine ⟨?_,by split <;> decide,by split <;> decide⟩
-        simpa [dye] using seen
-      obtain ⟨a,mem,m,lt,go⟩ := hit.options start digit (Chart.ordinary_table i b code.1)
-      obtain rfl : a=Key.bit b := List.mem_singleton.mp mem
-      rw [Key.bit_record,Key.bit_act] at go
-      obtain ⟨k,le,finish,run⟩ := ih code.2 tail (start.push code.1) (go.transfer step)
-      rw [List.length_cons,Nat.add_comm l.length 1,← ahead_add]
-      simp only [List.append_assoc,List.cons_append,List.nil_append] at finish run
-      exact ⟨k,by omega,finish,run⟩
-
-theorem rotations (data : Spells v (l.map dye) w)
+theorem Test.rotations {t : Test} {v w : Vec2} {l : List Bool} (data : Spells v (l.map dye) w)
     (win : (t.run [] w).succeeds) : (t.run [] v).succeeds := by
   obtain ⟨n,hit⟩ := win
   have run := hit.transfer data.drop.symm
   exact prefix_bits l v ⟨n,by simpa using extend run l⟩
 
-end Test
 end Planar.Sieve

@@ -87,7 +87,7 @@ namespace Scale
 def Code (g : Scale) (p y t : Nat) := p+g.bias=g.stride*y+t
 
 theorem offset_low (g : Scale) : 72 ∣ g.bias :=
-  (dvd_mul_of_dvd_left (by decide : 72 ∣ 360) period).trans g.offset
+  (dvd_mul_right 72 period).trans g.offset
 
 theorem offset_high (g : Scale) : period ∣ g.bias := (dvd_mul_left _ _).trans g.offset
 
