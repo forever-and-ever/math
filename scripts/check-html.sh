@@ -344,7 +344,7 @@ check_collection() {
   assert_xpath_count 1 \
     "$article/section[h2[@id='frontier']]//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]"
   local table_stars="$article//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]//strong[contains(concat(' ', normalize-space(@class), ' '), ' new-result ') and normalize-space()='U★']"
-  assert_xpath_count 4 "$table_stars"
+  assert_xpath_count 11 "$table_stars"
   assert_xpath_count 4 "$table_stars/parent::a"
   local basis order column href
   basis="$article/section[h2[@id='frontier']]//table/tbody"
@@ -352,11 +352,23 @@ check_collection() {
     assert_xpath_count 1 \
       "$basis/tr[th[normalize-space()='$order']]/td[$column]/a[@href='$href']/strong[normalize-space()='U★']"
   done <<'BASIS'
-2 6 https://github.com/forever-and-ever/math/tree/main/planar
+2 7 https://github.com/forever-and-ever/math/tree/main/planar
 3 4 /math/matrix_mortality/rational_blocks/#three-coordinates
 4 3 /math/matrix_mortality/rational_blocks/#parity
-≥5 2 /math/matrix_mortality/m5_2/#result
+5 2 /math/matrix_mortality/m5_2/#result
 BASIS
+  while read -r order column; do
+    assert_xpath_count 1 \
+      "$basis/tr[th[normalize-space()='$order']]/td[$column]/strong[normalize-space()='U★']"
+  done <<'PRIORITY'
+3 5
+4 4
+4 5
+5 3
+6–8 2
+6–8 3
+9–14 2
+PRIORITY
 
   local formulas='//div[contains(concat(" ", normalize-space(@class), " "), " formula ")]'
   local formula_count
