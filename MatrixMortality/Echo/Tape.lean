@@ -175,16 +175,19 @@ theorem initial_nodes (b : Beacon) (q : List ℕ) (valid : ∀ i ∈ q, i<b.peri
     b.nodes 0 (b.initial q)=q := by
   simp [initial,nodes_append,(b.read_input q valid 0 (dvd_zero _)).1]
 
+theorem extinct_iff (phase : (j+w.length)%b.period=(2*k)%b.period) :
+    b.Extinct j w ↔ Ends b.emit k (b.nodes j w) :=
+  ⟨fun h => reflect h phase,fun ⟨_,run⟩ => realize run phase⟩
+
+theorem initial_size (b : Beacon) (q : List ℕ) (valid : ∀ i ∈ q, i<b.period) :
+    b.period ∣ (b.initial q).length := by
+  rw [initial,List.length_append,List.length_replicate]
+  exact dvd_add (b.read_input q valid 0 (dvd_zero _)).2 (dvd_mul_left _ _)
+
 theorem initial_iff (b : Beacon) (q : List ℕ) (valid : ∀ i ∈ q, i<b.period) :
     b.Extinct 0 (b.initial q) ↔ Ends b.emit 0 q := by
-  have size := (b.read_input q valid 0 (dvd_zero _)).2
-  have input := b.initial_nodes q valid
   have start : (0+(b.initial q).length)%b.period=(2*0)%b.period := by
-    have div : b.period ∣ (b.initial q).length := by
-      rw [initial,List.length_append,List.length_replicate]
-      exact dvd_add size (dvd_mul_left _ _)
-    simp [Nat.mod_eq_zero_of_dvd div]
-  conv => rhs; rw [← input]
-  exact ⟨fun h => reflect h start,fun ⟨_,run⟩ => realize run start⟩
+    simp [Nat.mod_eq_zero_of_dvd (b.initial_size q valid)]
+  rw [extinct_iff start,initial_nodes _ _ valid]
 
 end MatrixMortality.Echo.Beacon

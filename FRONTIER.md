@@ -32,27 +32,23 @@ descriptions of the entire planar row as unresolved below predate the planar bou
 ## Nonplanar mortality
 
 The [nonplanar staircase](MatrixMortality/Undecidability/MortalityFrontier.lean) is
-**M₃(3), M₅(2)**. One Lean theorem covers every larger parameter pair.
-M₃(2) and M₄(2) remain open. The dated frontiers below are historical.
+**M₃(3), M₄(2)**. One Lean theorem covers every larger parameter pair.
+**M₃(2)** is the only open nonplanar case. The dated frontiers below are historical.
 
-The [signed queue](audits/signed-queue.md) gives Z₃(2) for two fixed invertible
-upper triangular matrices with fixed row and varying column. This does not make
-the pair mortal. The direct reduction spends a third generator on a rank-one
-separator.
+Both bounds use the [signed queue](audits/signed-queue.md). Two fixed invertible
+upper triangular matrices with fixed row and varying column suffice for Z₃(2).
+The three-dimensional proof adds a rank-one separator. The
+[four-dimensional pair](audits/four-state-mortality.md) instead uses a transient
+coordinate to cut the inverse computation down to a plane. The determinant
+tests the computation. Other passages translate a surviving line and adjust
+its residue so that a second successful computation kills it. The earlier
+[five-state proof](audits/five-state-mortality.md) needs only one translation.
 
-The [five-state pair](audits/five-state-mortality.md) avoids the two-transient cost
-of the [six-state proof](audits/rational-block-mortality-2026-12-08.md). A single
-transient replaces the extrapolated invertible return by a rank-two map. The
-induced plane action is singular exactly on tag certificates. On a yes-instance,
-two deliberately incorrect all-b passages give a translation, and a changed
-certificate clears the denominator of the surviving line. Exact scalar-language
-preservation is unnecessary.
-
-For M₄(2), try the three-coordinate signed queue with the single transient
-from the five-state pair. The issue is not the first rank drop: compressing
-the inverse returns to a plane tests the desired coefficient. The issue is
-whether a second valid computation can remove the surviving line. An
-alternative is to make the terminal condition force two coordinates at once.
+M₃(2) needs a genuinely planar mechanism. With two rank-two letters the
+remaining problem is projective incidence for two controls. With ranks three
+and two the plane maps are a whole sequence V Gⁿ U with one common invertible
+three-dimensional clock G. In either case a singular plane map leaves at most
+a line. There is no longer a three-coordinate queue between successive cuts.
 
 ## Reconciled mortality priorities, 2026-09-04
 

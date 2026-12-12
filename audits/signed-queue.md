@@ -31,7 +31,10 @@ three 3 × 3 integer matrices. See the [construction](../m3_3.html) and
 ## Independent small instance
 
 Take period 4, offset 1 on row 0 and silence elsewhere. Start with one mark
-and 15 blanks. Then h = 28, b = 59, q = 473, p = 947. The first block has
+and 15 blanks. Use h = 28, b = 59, q = 473, p = 947. This replay uses the
+smallest q > 8b. The Lean specialization multiplies q by (2P−1)Pb and sets
+p = 2q+1 so that the same radix also works for the [binary
+pair](four-state-mortality.md). The first block has
 prefix 2, 0, 27 and four waits of 59. Pad to index 27, use 58, 59, 60,
 then two waits of 59, 30 and padding to length 59. This costs 590 waits
 and produces two marks at positions 5 and 6 in the appended word. They

@@ -13,19 +13,6 @@ namespace MatrixMortality.FiveState
 open scoped Matrix
 open RationalBlock
 
-/-- Inverse of the triangular matrix with top row (1,a,−H) and places t,σ. -/
-def backward (a H t σ : ℚ) : Square (Fin 3) ℚ :=
-  !![1, -a/t, H/σ; 0, 1/t, 0; 0, 0, 1/σ]
-
-private theorem backward_mul (a H b K t σ u τ : ℚ)
-    (ht : t ≠ 0) (hs : σ ≠ 0) (hu : u ≠ 0) (hr : τ ≠ 0) :
-    backward a H t σ * backward b K u τ =
-      backward (a+t*b) (H+σ*K) (t*u) (σ*τ) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [backward, Matrix.mul_apply, Fin.sum_univ_succ] <;> field_simp
-  ring
-
 namespace Radix
 
 variable (c : Radix)

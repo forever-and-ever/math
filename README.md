@@ -7,13 +7,13 @@ undecidable cases established here are:
 | ---: | ---: | --- |
 | 2 | 19 | [Three digit deletions shared by the program and arithmetic](planar/README.md) |
 | 3 | 3 | [A queue written by signed pulses](m3_3.html#scalar) |
-| 5 | 2 | [A rank drop followed by projective steering](m5_2.html) |
+| 4 | 2 | [A rank drop followed by projective steering](m4_2.html) |
 
 To pass to a larger dimension, append a zero block to every matrix. To increase the
 generator count, repeat one matrix. The [nonplanar frontier](Verification/Frontier.lean)
 checks the whole upward closure in Lean; the [planar proof](planar/Planar/StreetEnd.lean)
-uses the separately pinned Waterloo companion. The remaining nonplanar cases are
-**M₃(2) and M₄(2)**. In dimension two the open range is **3–18** generators.
+uses the separately pinned Waterloo companion. The sole open nonplanar case is
+**M₃(2)**. In dimension two the open range is **3–18** generators.
 
 Two fixed upper triangular 3 × 3 matrices and a fixed test row suffice for
 undecidable scalar zero reachability. Equal-time pulses cancel; a pulse sent
@@ -21,11 +21,11 @@ one tick early writes a bit. A rational base forces the wait counts on every
 successful word. Add one rank-one input for mortality.
 [Proof](m3_3.html) · [Lean reduction](MatrixMortality/Undecidability/UniversalMortality33.lean).
 
-The five-dimensional pair uses four persistent coordinates and one temporary
-coordinate. A valid computation maps a plane onto a line. Incorrect guesses cannot
-reduce the rank, but they can translate that line into position for a second
-valid computation to erase it. [Proof and formulas](audits/five-state-mortality.md)
-· [Lean reduction](MatrixMortality/Undecidability/UniversalMortality52.lean).
+The four-dimensional pair uses the same queue. A clock tick clears a spare
+coordinate. Without a tick, that coordinate projects the computation onto a
+plane. A correct run maps the plane onto a line; incorrect runs can steer
+the line into the kernel of a second correct run.
+[Proof](m4_2.html) · [Lean reduction](MatrixMortality/Undecidability/UniversalMortality42.lean).
 
 The [archive](Verification/Archive.lean) checks the earlier mortality bounds.
 Their other conclusions do not follow from padding: fixed-boundary correspondence,
@@ -43,6 +43,7 @@ Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
 - [M₂(19)](planar_mortality.html): 18 fixed matrices and one variable rank-one matrix
 - [M₃(3)](m3_3.html): `Z₃(2)` with fixed controls and row, and `M₃(3)`
+- [M₄(2)](m4_2.html): the signed queue with one temporary coordinate
 - [M₅(2)](m5_2.html): the binary five-state pair
 - [M₃(5)](m3_5.html): `GPCP(4)` and `M₃(5)`
 - [The paired scalar series](paired_scalar_series.html): three controls for four tiles

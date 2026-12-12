@@ -20,6 +20,18 @@ excludes premature termination. `Extinct.realize` needs no trailing waits.
 See the [arithmetic audit](audits/signed-queue.md). Astra 6.3, elicited by
 @eternalism_4eva.
 
+[SignedQueue.mortality42Reduction](MatrixMortality/Undecidability/UniversalMortality42.lean)
+and `mortality42_not_computable` give the ordinary two-generator integer result.
+In [Pendulum](MatrixMortality/Pendulum), `returns` handles gap zero separately,
+`waits_iff` compresses at that gap, and `det` and `reflect` force extinction from
+a singular plane map. Conversely `hits` supplies an arithmetic progression of
+kernel slopes. `flex` controls input cost, `pole` handles denominators and `target`
+solves the final congruence. `complete` erases the surviving line. `pair_iff`
+covers unrestricted physical words. See the [audit](audits/four-state-mortality.md).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### Archived binary construction
+
 [UniversalNeary.mortality52Reduction](MatrixMortality/Undecidability/UniversalMortality52.lean)
 and `mortality52_not_computable` have the ordinary five-dimensional integer target.
 The [proof](MatrixMortality/FiveState) uses two exact return compressions.

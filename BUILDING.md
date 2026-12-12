@@ -15,7 +15,7 @@ scripts/check.sh publication  # Published proofs, HTML, and reproducible paper
 scripts/check.sh all          # Full corpus, auxiliary certificates, references, HTML, paper
 ```
 
-`frontier` imports the reductions for M₃(3) and M₅(2) and a single theorem for all
+`frontier` imports the reductions for M₃(3) and M₄(2) and a single theorem for all
 larger parameters. `archive` checks earlier constructions without importing either frontier
 proof. Both are included in `publication`; neither proof is compiled through the other.
 `planar` uses the [pinned companion](planar/README.md) independently of these imports.

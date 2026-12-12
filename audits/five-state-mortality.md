@@ -194,4 +194,4 @@ a projective calculation. No numerical witness is used in the proof.
 [Lean checks the reduction and no-decider theorem](../MatrixMortality/Undecidability/UniversalMortality52.lean)
 with the standard nonempty-product predicate on integer matrices. The
 transitive axioms of both are exactly `propext`, `Classical.choice`, and
-`Quot.sound`. Run `scripts/check.sh frontier` to verify the proof closure.
+`Quot.sound`. Run `scripts/check.sh archive` to verify the proof closure.

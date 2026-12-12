@@ -15,10 +15,10 @@ noncomputable example :
   SignedQueue.mortality33Reduction
 
 noncomputable example :
-    PrimrecReduction CodeHalts (MortalityProblem.Mortal (d := 5) (k := 2)) :=
-  UniversalNeary.mortality52Reduction
+    PrimrecReduction CodeHalts (MortalityProblem.Mortal (d := 4) (k := 2)) :=
+  SignedQueue.mortality42Reduction
 
-example (d k : ℕ) (h : (3 ≤ d ∧ 3 ≤ k) ∨ (5 ≤ d ∧ 2 ≤ k)) :
+example (d k : ℕ) (h : (3 ≤ d ∧ 3 ≤ k) ∨ (4 ≤ d ∧ 2 ≤ k)) :
     ¬ComputablePred (MortalityProblem.Mortal (d := d) (k := k)) :=
   mortality_frontier h
 

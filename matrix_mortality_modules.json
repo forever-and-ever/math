@@ -709,6 +709,19 @@
       ]
     },
     {
+      "id": "mm/signed-queue",
+      "kind": "reduction",
+      "prominence": "load-bearing",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "The signed queue",
+      "summary": "An early pair of pulses writes two marks. Rational digit isolation forces the prescribed waits for every successful word, even with unbounded guesses.",
+      "href": "/math/matrix_mortality/m3_3/#machine",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/z3-2",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -719,6 +732,7 @@
       "summary": "Two fixed triangular controls count and commit waits. The input column determines the initial queue. Alternating signs bound every competing pulse train.",
       "href": "/math/matrix_mortality/m3_3/#scalar",
       "requires": [
+        "mm/signed-queue",
         "mm/denominator-clearing"
       ],
       "relations": []
@@ -747,6 +761,28 @@
           "target": "mm/m4-3"
         }
       ]
+    },
+    {
+      "id": "mm/m4-2",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "M₄(2) is undecidable",
+      "summary": "One extra coordinate projects the signed queue onto a plane. A valid computation drops the rank; other words steer any surviving line into a kernel.",
+      "href": "/math/matrix_mortality/m4_2/#result",
+      "requires": [
+        "mm/signed-queue",
+        "mm/singular-return-compression",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m5-2"
+        }
+      ]
     }
   ],
   "views": [
@@ -770,15 +806,16 @@
     },
     {
       "id": "one-coefficient",
-      "title": "A Word Equation as One Coefficient",
-      "summary": "Matrix representations whose single coefficient vanishes exactly on solutions, with fewer generators or coordinates than the naive encoding.",
+      "title": "Computation in One Coefficient",
+      "summary": "A scalar test can compare two words or detect the extinction of a queue.",
       "nodes": [
         "mm/word-pair-representation",
         "mm/paired-role-compression",
         "mm/paired-scalar-series",
         "mm/shared-partial-binary-compiler",
         "mm/protected-rational-digits",
-        "mm/rational-stroke-certificates"
+        "mm/rational-stroke-certificates",
+        "mm/signed-queue"
       ]
     },
     {
@@ -816,7 +853,7 @@
       "nodes": [
         "mm/m2-19",
         "mm/m3-3",
-        "mm/m5-2"
+        "mm/m4-2"
       ]
     },
     {
@@ -827,6 +864,7 @@
         "mm/z3-2",
         "mm/m3-4",
         "mm/m4-3",
+        "mm/m5-2",
         "mm/m6-2",
         "mm/m3-5",
         "mm/m4-4",

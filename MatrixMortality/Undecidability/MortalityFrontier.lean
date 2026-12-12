@@ -1,17 +1,15 @@
 import MatrixMortality.Undecidability.MortalityPadding
 import MatrixMortality.Undecidability.UniversalMortality33
-import MatrixMortality.Undecidability.UniversalMortality52
+import MatrixMortality.Undecidability.UniversalMortality42
 
 /-!
 # The upward closure of the nonplanar mortality bounds
 
 Only the two minimal families are needed. In particular, this proof does not
-import the older binary realizations in six, eight, nine or ten dimensions.
+import the older binary realizations in five or more dimensions.
 -/
 
 namespace MatrixMortality.Undecidability
-
-open UniversalNeary
 
 private theorem above {d k D K : ℕ} (hd : d ≤ D) (hk : k ≤ K) (pos : 0 < k)
     (hard : ¬ComputablePred (MortalityProblem.Mortal (d := d) (k := k))) :
@@ -20,10 +18,10 @@ private theorem above {d k D K : ℕ} (hd : d ≤ D) (hk : k ≤ K) (pos : 0 < k
 
 /-- Undecidability at every point on or above the nonplanar staircase. -/
 theorem mortality_frontier {d k : ℕ}
-    (covered : (3 ≤ d ∧ 3 ≤ k) ∨ (5 ≤ d ∧ 2 ≤ k)) :
+    (covered : (3 ≤ d ∧ 3 ≤ k) ∨ (4 ≤ d ∧ 2 ≤ k)) :
     ¬ComputablePred (MortalityProblem.Mortal (d := d) (k := k)) := by
   rcases covered with ⟨hd, hk⟩ | ⟨hd, hk⟩
   · exact above hd hk (by decide) SignedQueue.mortality33_not_computable
-  · exact above hd hk (by decide) mortality52_not_computable
+  · exact above hd hk (by decide) SignedQueue.mortality42_not_computable
 
 end MatrixMortality.Undecidability

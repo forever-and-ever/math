@@ -14,8 +14,20 @@ open Scale RationalBlock
 
 variable (p : Beacon)
 
-/-- Space for the signed program, including all remote contributions. -/
-def scale : Scale := ⟨8*(p.b:ℤ)+1,by omega⟩
+/-- Excess waits contributed by one blank period. -/
+def stride := (2*p.period-1)*p.periodSize
+
+theorem stride_pos : 0<p.stride :=
+  Nat.mul_pos (by have := p.pos; omega) p.period_pos
+
+/-- The denominator clears the stride as well as separating signed digits. -/
+def scale : Scale :=
+  ⟨(8*(p.b:ℤ)+1)*p.stride, mul_pos (by omega) (by exact_mod_cast p.stride_pos)⟩
+
+theorem room : 8*(p.b:ℤ)<p.scale.q := by
+  have high : (1:ℤ)≤p.stride := by exact_mod_cast p.stride_pos
+  exact lt_of_lt_of_le (by omega : 8*(p.b:ℤ)<8*p.b+1)
+    (le_mul_of_one_le_right (by positivity) high)
 
 /-- The scalar equation with an arbitrary trailing wait u. -/
 def Match (s : Scale) (j : ℕ) (q : List Bool) (ks : List ℕ) (u : ℕ) : Prop :=
@@ -34,7 +46,7 @@ private theorem Match.read (hit : p.Match p.scale j q ks u)
   have good : ((p.drum p.scale j).add (p.data p.scale q)).Bound (2*p.b) := by
     rw [two_mul]
     exact (p.drum_small _ _).add (p.data_small _ _)
-  have eq := Stream.observe _ _ _ _ (by simp [scale]) good (p.drum_small p.scale 0)
+  have eq := Stream.observe _ _ _ _ p.room good (p.drum_small p.scale 0)
     bound (ks++[u]) ks.length (p.b*q.length) (by
       simp only [Stream.add,data_value,val]
       exact hit) early

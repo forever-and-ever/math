@@ -7955,5 +7955,25 @@
 'MatrixMortality.Undecidability.SignedQueue.mortality33_not_computable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.launch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.flex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.phase_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.waits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Seed.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.chart_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.mortality42Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.mortality42_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MatrixMortality.Undecidability.MortalityProblem.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Undecidability.mortality_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -77,20 +77,34 @@ private theorem can_stop (p : Beacon) (j n : ℕ) (sync : j%p.period=0) :
   push_cast
   ring
 
+/-- The commits finish on a period boundary; the output uses whole pairs of cells. -/
+def Aligned (p : Beacon) (j : ℕ) (ks : List ℕ) : Prop :=
+  p.periodSize ∣ j*p.b+ks.length ∧ 2*p.b ∣ ks.sum
+
+theorem Aligned.tick {tail : List ℕ} (h : p.Aligned (j+1) tail) (bit : Bool) :
+    p.Aligned j (p.clock j bit ++ tail) := by
+  rw [Aligned,List.length_append,List.sum_append,clock_length,clock_sum]
+  have pairs := Nat.dvd_of_mod_eq_zero (p.output_even j bit)
+  rw [← add_assoc,← Nat.succ_mul]
+  exact ⟨h.1,dvd_add (by rw [mul_comm p.b]; exact mul_dvd_mul_right pairs _) h.2⟩
+
 private theorem can_wait (p : Beacon) (t j n : ℕ) (pos : 0<n) (sync : (j+t)%p.period=0) :
-    ∃ ks, p.Match p.scale j (List.replicate n false) ks 0 := by
+    ∃ ks, p.Match p.scale j (List.replicate n false) ks 0 ∧ p.Aligned j ks := by
   induction t generalizing j n with
-  | zero => exact ⟨[],can_stop p j n (by simpa using sync)⟩
+  | zero =>
+    have same : j%p.period=0 := by simpa using sync
+    exact ⟨[],can_stop p j n same,by
+      simpa [Aligned,periodSize] using mul_dvd_mul_right (Nat.dvd_of_mod_eq_zero same) p.b⟩
   | succ t ih =>
     obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
     have next : 0<n+p.period+p.period := by have := p.pos; omega
-    obtain ⟨ks,h⟩ := ih (j+1) _ next (by rwa [show j+1+t=j+(t+1) by omega])
-    refine ⟨p.clock j false ++ ks,?_⟩
+    obtain ⟨ks,h,aligned⟩ := ih (j+1) _ next (by rwa [show j+1+t=j+(t+1) by omega])
+    refine ⟨p.clock j false ++ ks,?_,aligned.tick false⟩
     rw [List.replicate_succ,tick]
     simpa [output,add_assoc] using h
 
 theorem Extinct.realize (run : p.Extinct j q) (live : 0<q.length) :
-    ∃ ks, p.Match p.scale j q ks 0 := by
+    ∃ ks, p.Match p.scale j q ks 0 ∧ p.Aligned j ks := by
   induction run with
   | @blank j q base =>
     have := Nat.mod_lt j p.pos
@@ -103,14 +117,14 @@ theorem Extinct.realize (run : p.Extinct j q) (live : 0<q.length) :
       rw [List.length_append,output_size]
       have := p.pos
       omega
-    obtain ⟨ks,next⟩ := ih room
-    exact ⟨_,(p.tick _ _ _ _ _ _).mpr next⟩
+    obtain ⟨ks,next,aligned⟩ := ih room
+    exact ⟨_,(p.tick _ _ _ _ _ _).mpr next,aligned.tick x⟩
 
 theorem exact_match (p : Beacon) (w : List ℕ) (valid : ∀ i ∈ w, i<p.period) :
     (∃ ks u, p.Match p.scale 0 (p.initial w) ks u) ↔ Ends p.emit 0 w := by
   rw [← p.initial_iff w valid]
   refine ⟨fun ⟨_,_,hit⟩ => hit.reflect (p.long w),fun run => ?_⟩
-  obtain ⟨ks,eq⟩ := run.realize (lt_of_lt_of_le (by have := p.pos; omega) (p.long w))
+  obtain ⟨ks,eq,_⟩ := run.realize (lt_of_lt_of_le (by have := p.pos; omega) (p.long w))
   exact ⟨ks,0,eq⟩
 
 end MatrixMortality.Echo.Beacon
