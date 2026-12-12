@@ -62,6 +62,11 @@ theorem Book.nonsingular (b : Book) : ∀ m ∈ b.matrices, m.Nonsingular := by
   obtain ⟨blk, _, rfl⟩ := List.mem_map.mp hm
   exact block_nonsingular blk
 
+private theorem flatten_cast (bs : List Block) :
+    matrixWordProduct (bs.map fun k => (blockMatrix k).cast) =
+      matrixWordProduct (bs.flatten.map interpret) := by
+  simpa using flat_product id bs
+
 private theorem Book.lift_run (b : Book) {s t : Vec2}
     (h : ProjectivelyReachable (b.matrices.map IntMatrix2.cast) s t) :
     ProjectivelyReachable (listedMatrices.map IntMatrix2.cast) s t := by
@@ -72,10 +77,7 @@ private theorem Book.lift_run (b : Book) {s t : Vec2}
     obtain ⟨l, hl, rfl⟩ := List.mem_map.mp hm
     obtain ⟨k, hk, hl⟩ := List.mem_flatten.mp hl
     exact cast_mem (b.safe_block (hb k hk) l hl)
-  · have eq : matrixWordProduct (bs.map fun k => (blockMatrix k).cast) =
-        matrixWordProduct (bs.flatten.map interpret) := by
-      simpa using flat_product id bs
-    exact eq ▸ path
+  · exact flatten_cast bs ▸ path
 
 private theorem Book.compile_step (b : Book) {s t : Configuration Nat} (step : Guarded s t) :
     ∃ bs, WordOver b.blocks bs ∧ SameLine (physicalWordAction codingPrime bs.flatten
@@ -124,10 +126,7 @@ theorem Book.mortal_iff (b : Book) (n : Nat) :
       exact fun m hm => by
         obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm
         exact List.mem_map.mpr ⟨_, List.mem_map.mpr ⟨k, hb k hk, rfl⟩, rfl⟩
-    · have eq : matrixWordProduct (bs.map fun k => (blockMatrix k).cast) =
-          matrixWordProduct (bs.flatten.map interpret) := by
-        simpa using flat_product id bs
-      rw [eq]
+    · rw [flatten_cast]
       exact (physicalWordAction_eq_product codingPrime bs.flatten _ ▸ path)
 
 end Planar

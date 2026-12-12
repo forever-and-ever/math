@@ -21,9 +21,13 @@ elicited by @eternalism_4eva.
 
 ## Planar mortality
 
-[Planar](planar/README.md) checks the positive-counter construction, cycle dictionary, residue-addressed compiler and table interpreter.
-`Planar.Splice.planar_112` excludes a computable decider on the varying rank-one integer matrix.
-Replay with `scripts/check.sh planar`, including the transitive axioms and environment linters.
+[Planar.Street.planar_33](planar/Planar/StreetEnd.lean) fixes 32 nonsingular
+integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
+integer matrix. Only its kernel line varies. The unrestricted parser,
+address decoder and primitive-recursive input map are in the
+[frontier closure](planar/Frontier.lean). The [archive](planar/Archive.lean)
+checks the 112, 121, 502, 5,285 and 5,421 endpoints independently.
+Replay both with `scripts/check.sh planar`.
 
 ## Planar mortality with few generators: a point-orbit equivalence
 

@@ -352,7 +352,7 @@ check_collection() {
     assert_xpath_count 1 \
       "$basis/tr[th[normalize-space()='$order']]/td[$column]/a[@href='$href']/strong[normalize-space()='U★']"
   done <<'BASIS'
-2 7 https://github.com/forever-and-ever/math/tree/main/planar
+2 7 /math/matrix_mortality/planar_mortality/#result
 3 4 /math/matrix_mortality/rational_blocks/#three-coordinates
 4 3 /math/matrix_mortality/rational_blocks/#parity
 5 2 /math/matrix_mortality/m5_2/#result
@@ -431,6 +431,7 @@ check_publication m4_4.html 0
 check_publication binary_compilers.html 0
 check_publication m8_2.html 0
 check_publication rational_blocks.html 0
+check_publication planar_mortality.html 0
 check_publication m5_2.html 0
 check_publication m3_2_return_guard.html 0
 check_publication paired_scalar_series.html 0

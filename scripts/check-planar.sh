@@ -16,13 +16,21 @@ fi
    -z "$(git -C "$upstream" status --porcelain)" ]] || {
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
-modules=(Seed Blocks Address Tape Live Boundary ROM Filter Store StoreSound StoreComplete Frame
-  Prune Book Cycles Endpoint Network Layout Arithmetic Trace Routine Decode Encode Undecidable
-  Small ReadMask EmitMask SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd
-  WordPath Splice SpliceRun SpliceEnd)
-sources=()
-for mod in "${modules[@]}"; do sources+=("$root/planar/Planar/$mod.lean"); done
-bash "$root/scripts/check-proof-sources.sh" "${sources[@]}" "$root/planar/Audit.lean"
+shared=(Seed Blocks Tape Live Boundary)
+frontier=(Pipe Flow Wire Circuit Pulse Division Fifths Collision Delay Quote Dispatch
+  Ribbon Synchronize Lookup Stencil Interpreter Street Numbering Settlement
+  DecodeStreet EncodeStreet StreetEnd)
+archive=(Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
+  Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
+  SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)
+modules=("${shared[@]}")
+case ${1:-all} in
+  all) modules+=("${frontier[@]}" Frontier parsers "${archive[@]}" Archive) ;;
+  frontier) modules+=("${frontier[@]}" Frontier) ;;
+  archive) modules+=(parsers "${archive[@]}" Archive) ;;
+  *) echo 'usage: scripts/check-planar.sh [frontier|archive|all]' >&2; exit 2 ;;
+esac
+bash "$root/scripts/check-proof-sources.sh" "$root"/planar/{Planar/,}*.lean
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 mkdir -p "$out/Planar" "$out/Verification" "$out/PortParser"
@@ -40,22 +48,32 @@ fi
   export LEAN_PATH="$out:$LEAN_PATH"
   opts=(-DautoImplicit=false -DwarningAsError=true)
   lean "${opts[@]}" --root="$root" -o "$out/Verification/Audit.olean" "$root/Verification/Audit.lean"
-  for mod in GlobalOddHalving GlobalTernaryDivision GlobalContractions; do
-    # Re-elaborate exactly the pinned parser proof in a sibling namespace.
-    # Its finite-word lemma is private upstream; only that interface is exposed.
-    # No upstream source or generated derivative is distributed with this repository.
-    sed -e "s/namespace Mortality.Compiler.$mod$/namespace Mortality.Compiler.Port$mod/" \
-      -e "s/end Mortality.Compiler.$mod$/end Mortality.Compiler.Port$mod/" \
-      -e "s/^private theorem localOddHalvingWord_forced_to_endpoint$/theorem localOddHalvingWord_forced_to_endpoint/" \
-      -e "s/^private theorem localTernaryWord_unique$/theorem localTernaryWord_unique/" \
-      -e "s/^private theorem localContractTwoWord_unique$/theorem localContractTwoWord_unique/" \
-      -e "s/^private theorem localContractThreeWord_unique$/theorem localContractThreeWord_unique/" \
-      "Mortality/Compiler/$mod.lean" > "$out/PortParser/$mod.lean"
-    lean "${opts[@]}" --root="$out" -o "$out/PortParser/$mod.olean" "$out/PortParser/$mod.lean"
-  done
   for mod; do
-    lean "${opts[@]}" --root="$root/planar" -o "$out/Planar/$mod.olean" "$root/planar/Planar/$mod.lean"
+    case $mod in
+      parsers)
+        for parser in GlobalOddHalving GlobalTernaryDivision GlobalContractions; do
+          # Re-elaborate exactly the pinned parser proof in a sibling namespace.
+          # Its finite-word lemma is private upstream; only that interface is exposed.
+          # No upstream source or generated derivative is distributed with this repository.
+          sed -e "s/namespace Mortality.Compiler.$parser$/namespace Mortality.Compiler.Port$parser/" \
+            -e "s/end Mortality.Compiler.$parser$/end Mortality.Compiler.Port$parser/" \
+            -e "s/^private theorem localOddHalvingWord_forced_to_endpoint$/theorem localOddHalvingWord_forced_to_endpoint/" \
+            -e "s/^private theorem localTernaryWord_unique$/theorem localTernaryWord_unique/" \
+            -e "s/^private theorem localContractTwoWord_unique$/theorem localContractTwoWord_unique/" \
+            -e "s/^private theorem localContractThreeWord_unique$/theorem localContractThreeWord_unique/" \
+            "Mortality/Compiler/$parser.lean" > "$out/PortParser/$parser.lean"
+          lean "${opts[@]}" --root="$out" -o "$out/PortParser/$parser.olean" "$out/PortParser/$parser.lean"
+        done
+        ;;
+      Frontier|Archive)
+        lean "${opts[@]}" "$root/planar/$mod.lean" > "$out/$mod.txt" || {
+          cat "$out/$mod.txt" >&2; exit 1;
+        }
+        diff -u "$root/planar/$mod.txt" "$out/$mod.txt"
+        ;;
+      *)
+        lean "${opts[@]}" --root="$root/planar" -o "$out/Planar/$mod.olean" "$root/planar/Planar/$mod.lean"
+        ;;
+    esac
   done
-  lean "${opts[@]}" "$root/planar/Audit.lean" > "$out/axioms" || { cat "$out/axioms" >&2; exit 1; }
-  diff -u "$root/planar/axioms.txt" "$out/axioms"
 ' -- "$root" "$out" "${modules[@]}"

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Mortality of 33 Planar Integer Matrices">
+  <meta property="og:type" content="article">
+  <title>Mortality of 33 Planar Integer Matrices | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Mortality of 33 Planar Integer Matrices</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Mortality is undecidable for 33 integer 2 × 2 matrices.</strong>
+      <p>Thirty-two nonsingular matrices are fixed. The input changes only the kernel line of one rank-one matrix. Six matrices read the program table and the four fractions share a single zero scan. The minimum number of generators remains unknown.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#one-line">From a zero product to a line</a></li>
+        <li><a href="#digits">Why a wrong digit is fatal</a></li>
+        <li><a href="#source">A reversed counter program</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Thirty-two fixed matrices and one input</a></li>
+        <li><a href="#streets">A table with only three moves</a></li>
+        <li><a href="#address">Why a wrong arithmetic call cannot land</a></li>
+        <li><a href="#mask">Six matrices read the entire table</a></li>
+        <li><a href="#shared">One zero scan for all four fractions</a></li>
+        <li><a href="#division">One collision decides a division</a></li>
+        <li><a href="#fifths">Two collisions decide the fifths</a></li>
+        <li><a href="#count">Closing the count</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#verification">Verification and scope</a></li>
+        <li><a href="#sources">Sources and provenance</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Requires</b> <a href="/math/matrix_mortality/interface_compression/#rank-one">rank-one separation</a>. <b>Implies</b> the <a href="/math/matrix_mortality/#frontier">planar undecidability range</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="one-line">From a zero product to a line<a class="fragment-link" href="#one-line" aria-label="Link to this section">#</a></h3>
+          <p>Suppose every generator but one is nonsingular. Write the exception as <math><mi>R</mi><mo>=</mo><mi>u</mi><msup><mi>v</mi><mi>T</mi></msup></math> with both vectors nonzero. For any product <math><mi>W</mi></math> of the other generators, including the empty one,</p>
+          <div class="formula plain"><math display="block"><mi>R</mi><mi>W</mi><mi>R</mi><mo>=</mo><mo>(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>W</mi><mi>u</mi><mo>)</mo><mi>R</mi><mo>.</mo></math></div>
+          <p>Thus a zero product exists exactly when some <math><mi>W</mi></math> carries the line of <math><mi>u</mi></math> to the kernel of <math><msup><mi>v</mi><mi>T</mi></msup></math>. Indeed the exterior nonsingular factors can be stripped, and each gap between consecutive occurrences of <math><mi>R</mi></math> contributes just one scalar. The zero product still has at least two factors.</p>
+          <p>In dimension two the lines are points of the projective line. A matrix acts on the ratio of the two coordinates by a fractional linear transformation. We list transformations in the order in which they act.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="digits">Why a wrong digit is fatal<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://arxiv.org/html/2611.06562v1">construction of Quartz, Shevchenko, De Sterck and Liu</a> reads a periodic stream on a rational line. Use their prime <math><mi>p</mi><mo>=</mo><mn>51859</mn></math>. Call a point local if it has a fraction with denominator prime to <math><mi>p</mi></math>. A local point has a digit: its residue modulo <math><mi>p</mi></math>.</p>
+          <div class="formula plain"><math display="block"><msub><mi>D</mi><mi>g</mi></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><mi>g</mi></mrow><mi>p</mi></mfrac><mo>,</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mspace width="1em"></mspace><mi>C</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><mi>z</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>p</mi><mi>c</mi><mi>z</mi><mo>+</mo><mi>d</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mi>p</mi><mo>∤</mo><mi>a</mi><mi>d</mi><mo>.</mo></math></div>
+          <p>Each deletion <math><msub><mi>D</mi><mi>g</mi></msub></math> checks a digit. Local input gives local output exactly on digit <math><mi>g</mi></math>. Neither map can bring a nonlocal point back: the inverse deletion maps local points to local points, as does the inverse of <math><mi>C</mi></math>. These maps are nonsingular integer matrices. A fixed composition of them costs one generator.</p>
+          <p>For a positive integer <math><mi>N</mi></math> put <math><msub><mi>T</mi><mi>N</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>p</mi><mi>N</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>p</mi><mi>N</mi></msup></mrow></mfrac></math>. The point <math><msub><mi>T</mi><mi>N</mi></msub><mo>/</mo><mi>p</mi></math> has <math><mi>N</mi><mo>−</mo><mn>1</mn></math> zeros followed by one marker, repeated forever. Deleting zeros divides by <math><mi>p</mi></math>. Deleting the marker restores the original point.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="source">A reversed counter program<a class="fragment-link" href="#source" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">Waterloo companion</a> supplies a fixed program with 378 edges. A state consists of a label <math><mi>q</mi><mo>≤</mo><mn>278</mn></math> and a counter <math><mi>x</mi></math>. The arithmetic edges multiply <math><mi>x</mi><mo>+</mo><mn>1</mn></math> by one of</p>
+          <div class="formula plain"><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mfrac><mrow><mn>2</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math></div>
+          <p>on their integral domains. Other edges preserve the counter subject to a residue test, or increment it during cleanup. All domains depend only on <math><mi>x</mi><mo>+</mo><mn>1</mn></math> modulo thirty.</p>
+          <p>The simulated two counters and clock are the exponents of 2, 3 and 5 in <math><mi>x</mi><mo>+</mo><mn>1</mn></math>. Starting the clock at one, as in <a href="https://github.com/forever-and-ever/math/issues/17">Dot’s positive-clock argument</a>, makes the reversed start <math><mo>(</mo><mn>278</mn><mo>,</mo><mn>4</mn><mo>)</mo></math> and the input destination <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>·</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></math>. Every halting input has a witnessing path with <math><mi>x</mi><mo>≥</mo><mn>4</mn></math> throughout. Any path between those endpoints implies halting, even without the lower bound.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Thirty-two fixed matrices and one input<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> There is a fixed list of 32 nonsingular integer 2 × 2 matrices for which no algorithm decides mortality after adjoining a given rank-one integer matrix. The image of that last matrix can also be fixed.</p>
+          <p>An instruction is chosen by walking through a table. <strong>The blank positions do the checking.</strong> The same three translations are available everywhere, but a move into a blank position cannot complete. The four arithmetic operations share one guessing procedure. A wrong guess either collides with the wrong digit or leads to a blank address.</p>
+          <p>For the count: six generators test the table, three move within it, three implement the two additions and their common return, and twenty implement all four fractions. One rank-one matrix turns path existence into mortality.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="streets">A table with only three moves<a class="fragment-link" href="#streets" aria-label="Link to this section">#</a></h3>
+          <p>Arrange the permitted addresses in slots with numbered columns. Three moves advance by four slots, one slot or one column. In slots <math><mn>4</mn><mi>i</mi></math> allow only isolated even columns: one input column per state, and one key column per pair of operation and destination.</p>
+          <p>For edge <math><mi>i</mi></math>, open a crossing in slots <math><mn>8</mn><mi>i</mi><mo>+</mo><mn>1</mn></math>, <math><mn>8</mn><mi>i</mi><mo>+</mo><mn>2</mn></math> and <math><mn>8</mn><mi>i</mi><mo>+</mo><mn>3</mn></math>. Its entrance has just the source column, and its exit just the key for that edge. Open the two gates only if the edge is enabled. The middle slot permits a walk to the right. Every other slot between the main rows is empty.</p>
+          <p>Now four slots at a time can never change the edge mid-crossing. A one-column move works only in a middle slot. One-slot moves force the source at entry and the key at exit. A key cannot enter a second crossing. A computation therefore chooses a row, writes its key, then advances to the arithmetic call. The table needs no separate test for each edge.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="address">Why a wrong arithmetic call cannot land<a class="fragment-link" href="#address" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>D</mi><mo>=</mo><mn>600000</mn></math> be a slot width, <math><mi>K</mi><mo>=</mo><msup><mn>10</mn><mrow><mn>11</mn></mrow></msup></math> the stride, and <math><mi>A</mi><mo>=</mo><mi>D</mi><mi>l</mi><mo>+</mo><mi>c</mi></math> the address in slot <math><mi>l</mi></math> and column <math><mi>c</mi></math>. Install the exponent</p>
+          <div class="formula plain"><math display="block"><mi>N</mi><mo>=</mo><mn>210</mn><mo>(</mo><mi>K</mi><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mn>2</mn><mi>K</mi><mo>−</mo><mi>A</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>The boundary for state <math><mi>q</mi></math> is slot zero, column <math><mi>I</mi><mo>(</mo><mi>q</mi><mo>)</mo><mo>=</mo><mn>12</mn><mo>+</mo><mn>12</mn><mi>q</mi></math>. The last slot is 3200. For an operation of slope <math><mi>a</mi><mo>/</mo><mi>b</mi></math>, place its key for destination <math><mi>q</mi></math> in column <math><msub><mi>J</mi><mi>o</mi></msub><mo>(</mo><mi>q</mi><mo>)</mo><mo>=</mo><msub><mi>J</mi><mi>o</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>+</mo><mn>12</mn><mi>b</mi><mi>q</mi><mo>/</mo><mi>a</mi></math>. The six starting columns are 240000, 264000, 288000, 312000, 336000 and 360000, in the order of the four fractions, the unchanged value and the increment. Every column lies between 1 and 370008.</p>
+          <p>After multiplying the exponent by <math><mi>a</mi><mo>/</mo><mi>b</mi></math>, subtract the constant that sends the last slot’s key for state zero to its input column at slot zero. Explicitly, for a fractional call the charge is</p>
+          <div class="formula plain"><math display="block"><mn>210</mn><mo>(</mo><mn>2</mn><mi>K</mi><mo>+</mo><mn>12</mn><mo>)</mo><mo>−</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>·</mo><mn>210</mn><mo>(</mo><mn>2</mn><mi>K</mi><mo>+</mo><mn>3200</mn><mi>D</mi><mo>+</mo><msub><mi>J</mi><mi>o</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>For a test, add <math><mn>210</mn><mo>(</mo><mn>3200</mn><mi>D</mi><mo>+</mo><msub><mi>J</mi><mi>o</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>−</mo><mn>12</mn><mo>)</mo></math> instead. For an increment add one extra scaled stride. These fixed corrections need no knowledge of the destination.</p>
+          <p>Suppose both addresses are permitted. After clearing the denominator, the terms involving the addresses are smaller than one stride. Hence the logical counters satisfy exactly the intended arithmetic equation. What remains is</p>
+          <div class="formula plain"><math display="block"><mi>A</mi><mo>′</mo><mo>=</mo><mn>12</mn><mo>+</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>(</mo><mi>A</mi><mo>−</mo><mn>3200</mn><mi>D</mi><mo>−</mo><msub><mi>J</mi><mi>o</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>The right side is below 240000 even at the largest address. A legal result that small is an input column in slot zero. Solving backwards forces exactly the matching key in slot 3200. This is why no separate dispatcher is counted.</p>
+          <p>Legality is periodic in <math><mi>N</mi></math> with period <math><mi>M</mi><mo>=</mo><mn>30</mn><mo>·</mo><mn>210</mn><mi>K</mi></math>: increasing the counter by thirty preserves every gate. Every legal exponent, and every candidate produced from one, is divisible by seven. No multiple of <math><mi>M</mi></math> is legal.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="mask">Six matrices read the entire table<a class="fragment-link" href="#mask" aria-label="Link to this section">#</a></h3>
+          <p>Number positions from one. Give a permitted exponent digit 2 and the others digit 0. Also put 2 at positions <math><mi>M</mi><mo>−</mo><mn>2</mn></math> and <math><mi>M</mi><mo>−</mo><mn>1</mn></math>. These two spare positions form the only adjacent pair of twos; neither can be a candidate, by divisibility by seven. Store this cyclic stream as a rational number: its low-end-first integer polynomial divided by <math><mn>1</mn><mo>−</mo><msup><mi>p</mi><mi>M</mi></msup></math>. Add it to <math><msub><mi>T</mi><mi>N</mi></msub><mo>/</mo><mi>p</mi></math> on every return to the table.</p>
+          <p>The data and table digits add without ambiguity. While the data digit is zero, delete 0 or 2. At the first marker the digit is 1 or 3. There is no deletion of 1. Deleting 3 doubles the remaining sum, so the first test has checked exactly position <math><mi>N</mi></math>.</p>
+          <p>After doubling, all ordinary rotations have digits 0, 2, 4 or 6. The sixth generator guesses the end by reading <strong>4, 4, 2</strong> as a single block. These digits require table digits 2, 2, 0 and data digits 0, 0, 1. Thus both streams are restored. Divide by two and subtract the known table; the data are back at the command boundary. Such a simultaneous end always occurs, for instance after <math><mi>M</mi><mi>N</mi></math> deletions. The last three digits then lie after the first test.</p>
+          <p>In total: the four rotations, the doubling deletion of 3 and the three-digit exit. A common offset of 10000 separates the reader from all arithmetic digits. For example, for a period of 21 and allowed residues 7 and 14, the adjacent pair at 19 and 20 identifies the end. A counter of length seven passes at position seven and can leave at position 21.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="shared">One zero scan for all four fractions<a class="fragment-link" href="#shared" aria-label="Link to this section">#</a></h3>
+          <p>In a calculation represent a fraction <math><mi>A</mi><mo>/</mo><mi>B</mi></math> by the physical coordinate <math><mi>q</mi><mo>+</mo><mi>s</mi><mi>A</mi><mo>/</mo><mo>(</mo><mi>p</mi><mi>B</mi><mo>)</mo></math>, with <math><mi>p</mi><mo>∣</mo><mi>A</mi></math> and <math><mi>p</mi><mo>∤</mo><mi>s</mi><mi>B</mi></math>. Here <math><mi>q</mi></math> is a chart offset, unrelated to the program label, and <math><mi>s</mi></math> is a gain. All automatic scans have offset zero. They can therefore share one zero deletion. At a nonzero digit the gain identifies the scan.</p>
+          <p>If <math><mi>A</mi><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup><mo>(</mo><mi>d</mi><mi>B</mi><mo>+</mo><mi>U</mi><mo>)</mo></math> with <math><mi>p</mi><mo>∣</mo><mi>U</mi></math> and <math><mi>p</mi><mo>∤</mo><mi>d</mi></math>, the next marker has digit <math><mi>s</mi><mi>d</mi></math>. After <math><mi>k</mi><mo>−</mo><mn>1</mn></math> zero deletions and that marker, the coordinate is <math><mi>s</mi><mi>U</mi><mo>/</mo><mo>(</mo><mi>p</mi><mi>B</mi><mo>)</mo></math>. In the same marker matrix we may divide the residual by a unit, change gain, and add a multiple of the new numerator to the denominator. In formulas below a scan means exactly this operation. The <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Circuit.lean">gain and digit list</a> also separates the possible <em>wrong</em> leading coefficients, checked in Lean by finite comparisons.</p>
+          <p>Take an arbitrary split <math><mi>N</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi></math> by deleting <math><mi>b</mi><mo>≥</mo><mn>2</mn></math> zeros, leaving <math><mi>a</mi><mo>≥</mo><mn>1</mn></math>. Two private actions choose whether to continue or exit. Adjust the denominator on entry and exit to give</p>
+          <div class="formula plain"><math display="block"><mfrac><mrow><msup><mi>p</mi><mi>a</mi></msup></mrow><mrow><mn>1</mn><mo>−</mo><mn>4</mn><msup><mi>p</mi><mi>a</mi></msup><mo>−</mo><mn>32</mn><msup><mi>p</mi><mi>N</mi></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>Scan the 1 and add twice the resulting numerator to the denominator. Writing <math><mi>V</mi><mo>=</mo><mn>4</mn><msup><mi>p</mi><mi>a</mi></msup><mo>+</mo><mn>32</mn><msup><mi>p</mi><mi>N</mi></msup></math>, this gives <math><mi>V</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>V</mi><mo>)</mo></math>. Scan the 4, divide the residual numerator by four and add it to the denominator. The result is</p>
+          <div class="formula plain"><math display="block"><mo>−</mo><mn>4</mn><msup><mi>p</mi><mi>a</mi></msup><mo>+</mo><mfrac><mrow><mn>8</mn><msup><mi>p</mi><mi>b</mi></msup></mrow><mrow><mn>1</mn><mo>+</mo><mn>8</mn><msup><mi>p</mi><mi>b</mi></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>One isolated marker now competes with a periodic stream. The two possible exits at the preceding 4 choose a division or a fifths test.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="division">One collision decides a division<a class="fragment-link" href="#division" aria-label="Link to this section">#</a></h3>
+          <p>If the first digit is 4, necessarily <math><mi>a</mi><mo>=</mo><mi>b</mi></math>. The residual numerator after reading it is <math><mo>−</mo><mn>64</mn><msup><mi>p</mi><mi>b</mi></msup></math> over <math><mn>1</mn><mo>+</mo><mn>8</mn><msup><mi>p</mi><mi>b</mi></msup></math>. Normalize to the pure power <math><msup><mi>p</mi><mi>b</mi></msup></math>. This gives half the input length.</p>
+          <p>If the first digit is 8, necessarily <math><mi>b</mi><mo>&lt;</mo><mi>a</mi></math>. Reading it gives <math><mo>−</mo><mn>4</mn><msup><mi>p</mi><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></msup><mo>−</mo><mn>64</mn><msup><mi>p</mi><mi>b</mi></msup><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>8</mn><msup><mi>p</mi><mi>b</mi></msup><mo>)</mo></math>. Requiring the next digit to be <math><mo>−</mo><mn>68</mn></math> forces <math><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>b</mi></math>. The remaining numerator is <math><mn>512</mn><msup><mi>p</mi><mi>b</mi></msup></math> over the same denominator. This gives one third. The other possible first digit, <math><mo>−</mo><mn>4</mn></math>, has no exit on this branch.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="fifths">Two collisions decide the fifths<a class="fragment-link" href="#fifths" aria-label="Link to this section">#</a></h3>
+          <p>On the other branch, guess another positive wait <math><mi>j</mi></math>. Divide the shifted numerator by two and add it to the denominator. The required digit <math><mo>−</mo><mn>2</mn></math> forces <math><mi>a</mi><mo>&lt;</mo><mi>b</mi></math>. Write <math><mi>f</mi><mo>=</mo><mi>a</mi><mo>−</mo><mi>j</mi></math>, <math><mi>e</mi><mo>=</mo><mi>b</mi><mo>−</mo><mi>a</mi></math>, <math><mi>X</mi><mo>=</mo><mn>2</mn><msup><mi>p</mi><mi>f</mi></msup></math>, <math><mi>Z</mi><mo>=</mo><mn>2</mn><msup><mi>p</mi><mi>e</mi></msup></math> and <math><mi>Y</mi><mo>=</mo><mn>8</mn><msup><mi>p</mi><mi>b</mi></msup></math>. Both remaining lengths are positive; trying to delete a marker as a zero is fatal.</p>
+          <p>After reading <math><mo>−</mo><mn>2</mn></math> and dividing the residual by two, the numerator is</p>
+          <div class="formula plain"><math display="block"><mi>A</mi><mo>=</mo><mi>Z</mi><mo>−</mo><mi>X</mi><mo>+</mo><mi>X</mi><mi>Z</mi><mo>−</mo><mi>X</mi><mi>Y</mi><mo>.</mo></math></div>
+          <p>Subtract twice this numerator from the denominator, obtaining <math><mn>1</mn><mo>+</mo><mi>Y</mi><mo>−</mo><mi>Z</mi><mo>−</mo><mi>A</mi></math>. The next digit must be 4. When <math><mi>e</mi><mo>≠</mo><mi>f</mi></math> it is 2 or <math><mo>−</mo><mn>2</mn></math>. Hence <math><mi>e</mi><mo>=</mo><mi>f</mi></math>, and the numerator is <math><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mi>X</mi><mi>Y</mi></math>. We have <math><mi>a</mi><mo>=</mo><mi>f</mi><mo>+</mo><mi>j</mi></math>, <math><mi>b</mi><mo>=</mo><mn>2</mn><mi>f</mi><mo>+</mo><mi>j</mi></math>. Put <math><mi>W</mi><mo>=</mo><mn>2</mn><msup><mi>p</mi><mi>j</mi></msup></math>, so <math><mi>Y</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup><mi>W</mi></math>.</p>
+          <p>Scan 4 and divide the residual by four. The pair before the choice of denominator update is</p>
+          <div class="formula plain"><math display="block"><mi>U</mi><mo>=</mo><mi>X</mi><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mi>X</mi><mi>W</mi><mo>−</mo><mi>Y</mi><mo>−</mo><mi>X</mi><mi>Y</mi><mo>,</mo><mspace width="1em"></mspace><mspace width="1em"></mspace><mi>V</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>X</mi><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>+</mo><mi>Y</mi><mo>+</mo><mi>X</mi><mi>Y</mi><mo>.</mo></math></div>
+          <p><strong>Two fifths.</strong> Add <math><mi>U</mi></math> to <math><mi>V</mi></math> to get <math><mn>1</mn><mo>−</mo><mi>X</mi><mi>W</mi></math>. Read the leading 2 and divide the residual by two. This leaves <math><mi>X</mi><mo>−</mo><mi>W</mi><mo>−</mo><mi>Y</mi></math> over <math><mn>1</mn><mo>−</mo><mi>X</mi><mi>W</mi></math>. The next required digit is <math><mo>−</mo><mn>8</mn></math>, possible only when <math><mi>f</mi><mo>=</mo><mi>j</mi></math>. That scan leaves <math><mo>−</mo><mn>32</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>f</mi></mrow></msup></math> over <math><mn>1</mn><mo>−</mo><mn>4</mn><msup><mi>p</mi><mrow><mn>2</mn><mi>f</mi></mrow></msup></math>.</p>
+          <p><strong>Three fifths.</strong> Keep <math><mi>V</mi></math> unchanged instead. Read 2, divide the residual by two, then add it to the denominator. The new numerator is</p>
+          <div class="formula plain"><math display="block"><mn>2</mn><mi>X</mi><mo>+</mo><msup><mi>X</mi><mn>2</mn></msup><mo>−</mo><mi>W</mi><mo>−</mo><mi>X</mi><mi>W</mi><mo>−</mo><mn>2</mn><mi>Y</mi><mo>−</mo><mi>X</mi><mi>Y</mi><mo>.</mo></math></div>
+          <p>Its leading digit is 4 if <math><mi>f</mi><mo>&lt;</mo><mi>j</mi></math> and <math><mo>−</mo><mn>2</mn></math> if <math><mi>j</mi><mo>&lt;</mo><mi>f</mi></math>. Requiring 2 forces <math><mi>f</mi><mo>=</mo><mi>j</mi></math>. Now read that 2, halve the residual and subtract it from the denominator. The pair is <math><mo>(</mo><mo>−</mo><msup><mi>X</mi><mn>2</mn></msup><mo>,</mo><mn>1</mn><mo>−</mo><mi>Y</mi><mo>)</mo></math>. Reading <math><mo>−</mo><mn>4</mn></math> leaves <math><mo>−</mo><mn>32</mn><msup><mi>p</mi><mrow><mn>3</mn><mi>f</mi></mrow></msup></math> over <math><mn>1</mn><mo>−</mo><mn>8</mn><msup><mi>p</mi><mrow><mn>3</mn><mi>f</mi></mrow></msup></math>.</p>
+          <p>In both cases <math><mi>N</mi><mo>=</mo><mn>5</mn><mi>f</mi></math>. The terminal marker normalizes to the pure power of length <math><mn>2</mn><mi>f</mi></math> or <math><mn>3</mn><mi>f</mi></math> respectively. Conversely choosing these exact splits realizes each required operation.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="count">Closing the count<a class="fragment-link" href="#count" aria-label="Link to this section">#</a></h3>
+          <p>To subtract a fixed length, divide a pure power by the corresponding fixed power of <math><mi>p</mi></math> and restore the periodic denominator. Overdrawing the length leaves the local region. To add <math><mi>h</mi></math>, change the denominator at the first zero to <math><mn>1</mn><mo>−</mo><msup><mi>p</mi><mrow><mi>N</mi><mo>+</mo><mi>h</mi></mrow></msup></math> while retaining the old position. On reading the next marker the period is <math><mi>N</mi><mo>+</mo><mi>h</mi></math>. The two additions share that marker and the common zero scan.</p>
+          <p>The twenty fractional instructions comprise one zero scan, the first guess and its two marker scans (six letters including the fork), three division exits, and ten letters for the second guess and its two projections. There are three translations, three addition letters and six table letters. The total is <math><mn>20</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>32</mn></math>. All are fixed. The addresses at the two endpoints supply the image and kernel lines of the extra rank-one matrix.</p>
+          <p>In the converse, every completed operation consumes at least one physical matrix. Induction on the remaining length therefore decodes even words with no prescribed format. An empty projective word merely preserves the address and cannot take the halt label to the input label.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="verification">Verification and scope<a class="fragment-link" href="#verification" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/StreetEnd.lean">Lean endpoint</a> is <code>Planar.Street.planar_33</code>. The input entries are primitive recursive. <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Dispatch.lean">Command parsing</a>, <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Lookup.lean">table synchronization</a> and <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/DecodeStreet.lean">decoding the program</a> provide the unrestricted converse.</p>
+          <p>Run <code>scripts/check-planar.sh frontier</code> for the proof, environment lint and <a href="https://github.com/forever-and-ever/math/blob/main/planar/Frontier.txt">axiom snapshot</a>. The number 33 bounds the generator count, not the bit size of the coefficients. The period is 630 trillion. No claim of optimality is made.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sources">Sources and provenance<a class="fragment-link" href="#sources" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>. The underlying planar undecidability theorem and the fixed counter program are due to <a href="https://arxiv.org/html/2611.06562v1">Quartz, Shevchenko, De Sterck and Liu</a>. The clock shift is from <a href="https://github.com/forever-and-ever/math/issues/17">Dot</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/planar/Archive.md">earlier bounds</a> use Astra’s shared routines and table interpreter.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

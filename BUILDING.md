@@ -19,6 +19,9 @@ scripts/check.sh all          # Full corpus, auxiliary certificates, references,
 larger parameters. `archive` checks earlier constructions without importing the five-state
 pair. Both are included in `publication`; neither proof is compiled through the other.
 `planar` uses the [pinned companion](planar/README.md) independently of these imports.
+Run `scripts/check-planar.sh frontier` for the 33-matrix proof without the historical
+parsers, or `scripts/check-planar.sh archive` for the five earlier bounds. The full
+planar and publication gates check both.
 
 `m35`, `m44`, `m82`, and `m92` pin the types of their primitive-recursive reductions, many-one
 reductions, and noncomputability endpoints. `source`, `binary`, `packing`, `foundations`,

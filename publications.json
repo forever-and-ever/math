@@ -66,6 +66,11 @@
     },
     {
       "kind": "result",
+      "source": "planar_mortality.html",
+      "route": "matrix_mortality/planar_mortality"
+    },
+    {
+      "kind": "result",
       "source": "m5_2.html",
       "route": "matrix_mortality/m5_2"
     },
