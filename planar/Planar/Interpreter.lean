@@ -41,7 +41,7 @@ private theorem replay {y : Nat} (path : Reaches s.Step (sizeOfData n) y)
     have safe (z : Nat) (hz : j+1 ∣ z+1) : s.ribbon.cell z≠.blank :=
       (s.tab_live z).mpr (s.multiples edge.2 (Nat.mul_dvd_mul_left 13 hz))
     have pending := (s.ribbon.lookup (t := s.target m) (n := j) rfl rfl).2 safe next
-    obtain ⟨op,issue⟩ := (s.target m).encode (data_pos i) (dvd_mul_right 13 _) edge.1 pending
+    obtain ⟨op,issue⟩ := (s.target m).encode (s.ribbon.secure rfl) (data_pos i) (dvd_mul_right 13 _) edge.1 pending
     exact ih ⟨i,rfl,s.ribbon.send rfl op i issue⟩
 
 theorem exact_run (closed : s.Closed) (ok : s.legal (sizeOfData n)) :
@@ -51,7 +51,7 @@ theorem exact_run (closed : s.Closed) (ok : s.legal (sizeOfData n)) :
   refine (Test.unrestricted (t := s.target m) (s.ribbon.align m).drop).trans ?_
   constructor
   · rintro ⟨k,hit⟩
-    exact s.follow closed ok (s.ribbon.openGate (h := []) rfl rfl hit)
+    exact s.follow closed ok (s.ribbon.openGate (h := []) rfl rfl rfl hit)
   · exact fun path => s.replay path ⟨m,rfl,s.ribbon.accept (SameLine.refl _)⟩
 
 end Planar.Sieve.Stencil

@@ -1,4 +1,6 @@
 'Planar.Sieve.Test.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Sieve.Ribbon.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Sieve.Test.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Sieve.Test.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Sieve.Test.firstGuess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Sieve.Ribbon.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,4 +23,4 @@
 'Planar.Drum.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Drum.positive_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Drum.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Planar.Drum.planar_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Drum.planar_12' depends on axioms: [propext, Classical.choice, Quot.sound]

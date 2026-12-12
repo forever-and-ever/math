@@ -1,10 +1,10 @@
 import Planar.Wire
 
 /-!
-# Four calendars and twelve instructions
+# Eleven instructions
 
-The digits are zero and one unit of ink. Each arithmetic scan has a
-thirteen-bit background. Some pulses write ordinary digits over this
+The digits are zero and one unit of ink. Each scan has a thirteen-bit
+periodic background. Some pulses write ordinary digits over this
 background. Others require a matrix that recognizes both the digit and a
 short preceding word. The two commands also recognize the same word.
 -/
@@ -31,11 +31,13 @@ structure Board where
   fee : Ratio → Nat
   /-- A payable output has enough preceding blanks for every instruction. -/
   margin : ∀ r, 100 ≤ fee r
+  /-- The three-fifths charge shifts discrepancies to the fixed check bits. -/
+  shift : fee .three % 13=3
   /-- Translation in digits. -/
   rise : Nat
 
-/-- The guessing background is used twice with different permitted changes. -/
-inductive Chart | guess | confirm | split | fork | pair | table deriving DecidableEq, Repr
+/-- Copies of a background have different permissions on ordinary bits. -/
+inductive Chart | guess | confirm | cross | split | fork | trap | table deriving DecidableEq, Repr
 
 /-- A digit position, starting at zero. -/
 abbrev Phase := Fin 13
@@ -54,11 +56,10 @@ namespace Chart
 /-- Default digits. The table row describes a forbidden address. -/
 def bit (q : Chart) (i : Phase) : Bool :=
   match q with
-  | .guess | .confirm => [false,false,true,false,false,true,false,false,true,true,true,true,true][i.val]?.getD false
-  | .split => [true,true,false,false,false,false,false,false,false,true,true,true,true][i.val]?.getD false
-  | .fork => [true,false,false,false,true,false,false,false,true,false,true,true,false][i.val]?.getD false
-  | .pair => decide (i.val=3)
-  | .table => [false,true,false,false,true,false,false,false,true,false,true,false,false][i.val]?.getD false
+  | .guess | .confirm | .cross => [false,true,false,false,false,true,false,true,false,false,false,true,false][i.val]?.getD false
+  | .split => [false,false,true,true,true,false,true,false,true,false,false,false,true][i.val]?.getD false
+  | .fork | .trap => false
+  | .table => [true,false,false,false,false,false,true,false,false,true,true,false,false][i.val]?.getD false
 
 /-- Little-endian expansion of a bit word. -/
 def pack : List Bool → Int
@@ -73,15 +74,15 @@ end Chart
 /-- Common denominator of the periodic words. -/
 abbrev L := 1-P^13
 /-- The first pulse, measured relative to the split background. -/
-abbrev M := Chart.guess.raw 0 - L - Chart.split.raw 1
-/-- The numerator of that pulse minus one unit. -/
-abbrev T := M-L
+abbrev M := Chart.guess.raw 0 + L - Chart.split.raw 1
+/-- The numerator of that pulse plus one unit. -/
+abbrev T := M+L
 /-- Scale clearing the denominators of every chart and gain. -/
 abbrev ink := L^2*M*T
 /-- The gain after splitting. -/
 abbrev G := M^2*T^2
 /-- The gain after reflection. -/
-abbrev H := -L^2*T^2
+abbrev H := L^2*T^2
 /-- The gain before the first guess. -/
 abbrev kick := L^3*M
 
@@ -97,7 +98,7 @@ inductive Command | rise | pick deriving DecidableEq, Repr
 /-- The alphabet of fixed matrices. -/
 inductive Key
   | zero | one | issue (op : Command) | split | mirror | arm
-  | six | test | twins | pair | triple
+  | six | test | pair | triple
   deriving DecidableEq, Repr
 
 namespace Key
@@ -105,56 +106,54 @@ open Chart
 
 /-- All nonsingular controls. -/
 def all : List Key :=
-  [.zero,.one,.issue .rise,.issue .pick,.split,.mirror,.arm,.six,.test,.twins,.pair,.triple]
+  [.zero,.one,.issue .rise,.issue .pick,.split,.mirror,.arm,.six,.test,.pair,.triple]
 
-/-- Six bits before the common end marker. -/
-def stop := [true,false,true,false,true,false]
+/-- The first twelve bits of the delimiter cell. -/
+def stop := [false,false,false,false,false,false,true,false,false,true,true,false]
 
 /-- Ordinary deletions required immediately before the pulse. -/
 def pre : Key → List Bool
   | .issue _ => stop
-  | .split | .mirror => [false,true,true,true,true,true]
-  | .arm => [true,false,true,true,false,true,false]
-  | .six => [false]
-  | .test => [false,true,true,true,true]
-  | .twins => [true,true,false,true]
-  | .pair => [false,false,false]
-  | _ => []
+  | .split => [false,true,false,false,false,true,false,true,false,false,false,true,false]
+  | .mirror => [false,true,false,true,false,false,false,true,false]
+  | .arm => List.replicate 13 false
+  | .six => [false,true,false,true,false,false,false,true,false,false,true,false,false]
+  | .test => [false,false,true,true,true,false,true,false,true,false,false,false,true]
+  | .pair => [false,false,true,false,true,false,false,false,true,false,false,true,false]
+  | .triple => List.replicate 12 false
+  | .zero | .one => []
 
 /-- Exact integer removed by the last deletion. -/
 def tag : Key → Int
   | .zero => 0
-  | .one => ink
+  | .one | .arm => ink
   | .issue _ => -ink
   | .split => guess.atBit 0
-  | .mirror => guess.atBit 0 - ink
-  | .arm => Chart.fork.atBit 2 - ink
-  | .six => guess.atBit 1 - 2*ink
+  | .mirror => guess.atBit 0 + ink
+  | .six => guess.atBit 4 - ink
   | .test => Chart.split.atBit 0 - G
-  | .twins => Chart.fork.atBit 1 + ink
-  | .pair => Chart.pair.atBit 3 + ink
-  | .triple => Chart.fork.atBit 2 + H
+  | .pair => guess.atBit 3 - ink
+  | .triple => H
 
 /-- Charge an exit and read the table. -/
 def pay (b : Board) (r : Ratio) := (Pipe.drain (b.fee r)).chain b.load
 
 /-- The table leaves a geometric series. Change its denominator before scanning. -/
 def command (b : Board) : Command → Pipe
-  | .rise => Pipe.port 1 (Chart.fork.atBit 3) H (1+P^(b.rise+b.fee .three)) (by decide) (by decide)
+  | .rise => Pipe.port 1 0 H (1-P^(b.rise+b.fee .three)) (by decide) (by decide)
   | .pick => Pipe.port T (guess.atBit 3) (kick*T) (T+L*P^5) (by decide) (by decide)
 
 /-- Each change of coordinates includes its denominator update. -/
 def action (b : Board) : Key → Pipe
   | .zero | .one => Pipe.drain 0
   | .issue op => b.strip.chain (command b op)
-  | .split => Pipe.port ink (Chart.split.atBit 0) G (-1) (by decide) (by decide)
-  | .mirror => Pipe.port ink (Chart.fork.atBit 1) H 1 (by decide) (by decide)
-  | .arm => Pipe.port (-ink) (guess.atBit 0) ink 1 (by decide) (by decide)
-  | .six => (Pipe.port (-ink) 0 1 1 (by decide) (by decide)).chain (pay b .six)
-  | .test => Pipe.port G (Chart.fork.atBit 0) ink (-2) (by decide) (by decide)
-  | .twins => Pipe.port ink (Chart.pair.atBit 0) (-ink) 1 (by decide) (by decide)
-  | .pair => (Pipe.port ink 0 1 1 (by decide) (by decide)).chain (pay b .two)
-  | .triple => (Pipe.port (-H) 0 1 (-1) (by decide) (by decide)).chain (pay b .three)
+  | .split => Pipe.port ink (Chart.split.atBit 0) G 1 (by decide) (by decide)
+  | .mirror => Pipe.port ink 0 (-H) (-1) (by decide) (by decide)
+  | .arm => Pipe.port ink (guess.atBit 0) ink 1 (by decide) (by decide)
+  | .six => (Pipe.port ink 0 1 (-1) (by decide) (by decide)).chain (pay b .six)
+  | .test => Pipe.port G 0 ink (-2) (by decide) (by decide)
+  | .pair => (Pipe.port (-ink) 0 1 1 (by decide) (by decide)).chain (pay b .two)
+  | .triple => (Pipe.port H 0 1 1 (by decide) (by decide)).chain (pay b .three)
 
 /-- Action from the pulse itself. -/
 def fire (a : Key) (b : Board) := (Pipe.cut a.tag).chain (action b a)

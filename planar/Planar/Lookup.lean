@@ -28,7 +28,7 @@ private theorem advanceCell (h : (z==0)=true → r.cell i=.free)
   rw [len] at lt endAt
   exact ⟨m,by omega,_,endAt,more⟩
 
-theorem sound (fit : t.board.strip=r.strip)
+theorem sound (load : t.board.load=r.load) (fit : t.board.strip=r.strip)
     (hit : (block t (r.mix i z n)).within k) : r.Delivered t n k := by
   induction k using Nat.strong_induction_on generalizing i z with
   | h k ih =>
@@ -46,8 +46,8 @@ theorem sound (fit : t.board.strip=r.strip)
         exact False.elim (Test.readForbidden data hist run)
       | endMark =>
         obtain ⟨_,hist,run⟩ := hit
-        obtain ⟨m,le,h,step⟩ := Test.sweep (by decide) (r.gateStep cell) hist run
-        exact (r.openGate fit h step).mono (by omega)
+        rw [r.gateStep cell] at run
+        exact r.openGate load fit hist run
     · exact normal (by simp [mark])
 
 private theorem advance (j : Nat) :
@@ -83,7 +83,8 @@ private theorem turns (safe : ∀ z, n+1 ∣ z+1 → r.cell z≠.blank)
       (t.run [] (r.mix p n n)).succeeds := by
     have scan := r.advance (t := t) (i := p) (z := 0) (n := n) n
     rw [zero_add] at scan
-    exact scan.2 (Test.rotations (r.gateStep ((r.delimiter _).mpr edge)) win)
+    apply scan.2
+    rwa [r.gateStep ((r.delimiter _).mpr edge)]
   induction j generalizing i with
   | zero => exact last (by simpa [Nat.add_assoc] using endAt)
   | succ j ih =>
@@ -113,7 +114,7 @@ theorem lookup (load : t.board.load=r.load) (strip : t.board.strip=r.strip) :
     rw [Test.pending,load]
     have move := t.same [] (r.load_act n)
     exact ⟨fun k h => ⟨[],rfl,move.1 k h⟩,move.2⟩
-  refine ⟨fun k h => ⟨r.legal (enter.1 k h),r.sound strip (enter.1 k h)⟩,?_⟩
+  refine ⟨fun k h => ⟨r.legal (enter.1 k h),r.sound load strip (enter.1 k h)⟩,?_⟩
   intro safe win
   refine enter.2 (r.turns safe win (r.size-1) (dvd_zero _) ?_)
   rw [zero_add, Nat.sub_add_cancel r.positive]

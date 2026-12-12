@@ -672,14 +672,14 @@
       ]
     },
     {
-      "id": "mm/m2-13",
+      "id": "mm/m2-12",
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
       "assurance": "formalized",
       "status": "established",
-      "title": "M₂(13) is undecidable",
-      "summary": "Four periodic pulses pass as ordinary bits; the fifth must collide with a second signal. Three contractions and one translation simulate a universal machine. Only the kernel line of the rank-one input varies.",
+      "title": "M₂(12) is undecidable",
+      "summary": "One gate supplies two different fractions, depending on when it is read. Three fixed bits of the address table catch false exits. Only the kernel line of the rank-one input varies.",
       "href": "/math/matrix_mortality/planar_mortality/#result",
       "requires": [
         "mm/rank-one-separator"
@@ -872,7 +872,7 @@
       "title": "Mortality Frontier",
       "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
-        "mm/m2-13",
+        "mm/m2-12",
         "mm/m3-3",
         "mm/m4-2"
       ]

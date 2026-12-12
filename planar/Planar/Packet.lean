@@ -14,7 +14,7 @@ open Mortality Sieve
 def Header (s c b u : Nat) :=
   (2+b)*(6*u) ≡ 5*(c*card s)+(2+b)*(6*b) [MOD 5^23]
 
-/-- Bits appended through the eighteenth beat. -/
+/-- The seventeen digits checked before the closing pair. -/
 def Packet (u m v : Nat) :=
   v ≡ 25^17*u+m [MOD 5^57]
 

@@ -4,7 +4,7 @@ import Planar.Spells
 # A thirteen-position cell
 
 The last bit is one exactly at allowed, nonterminal addresses.
-The final six bits before the marker recognize the delimiter.
+The twelve bits before the marker recognize the delimiter.
 -/
 
 namespace Planar.Sieve
@@ -15,12 +15,8 @@ inductive Cell | free | blank | endMark deriving DecidableEq, Repr
 
 namespace Cell
 
-/-- The common six bits at the beginning of every cell. -/
-def lead := [false,true,false,false,true,false]
-
-/-- The word preceding a marker. -/
-def body (c : Cell) :=
-  lead ++ [c==.endMark,false,true,false,true,false]
+/-- Twelve bits precede the data marker. Only the delimiter begins with zero. -/
+def body (c : Cell) := [c != .endMark,false,false,false,false,false,true,false,false,true,true,false]
 
 /-- The thirteen bits of a readable cell, including a possible pulse. -/
 def bits (c : Cell) (marker : Bool) := c.body ++ [c==.free && !marker]

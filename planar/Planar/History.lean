@@ -13,7 +13,7 @@ open Mortality Compiler Tape Flow
 
 /-- A query ending at the last digit of the synchronization word. -/
 structure Test where
-  /-- Alphabet of the twelve fixed matrices. -/
+  /-- Alphabet of the eleven fixed matrices. -/
   board : Board
   /-- Destination after reading the ordinary part of the delimiter. -/
   target : Vec2
@@ -47,19 +47,17 @@ theorem mem (a : Key) : a ∈ all := by cases a with
 /-- Small representatives of the marker residues, in units of ink. -/
 def digit : Key → Int
   | .zero | .split => 0
-  | .one | .twins => 1
-  | .issue _ | .arm | .mirror => -1
-  | .six => -2
-  | .test => -5
-  | .pair => 2
-  | .triple => 25928
+  | .one | .arm | .mirror => 1
+  | .issue _ | .six | .pair => -1
+  | .test => -2
+  | .triple => 2
 
 theorem exact_digit (a : Key) : P ∣ ink*a.digit-a.tag := by
   cases a with
   | issue op => cases op <;> decide
   | _ => decide
 
-theorem small (a : Key) : -5 ≤ a.digit ∧ a.digit ≤ 25928 := by
+theorem small (a : Key) : -2 ≤ a.digit ∧ a.digit ≤ 2 := by
   cases a with
   | issue op => cases op <;> decide
   | _ => decide

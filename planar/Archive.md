@@ -1,6 +1,14 @@
 # Earlier planar proofs
 
-The [13-matrix proof](README.md) is independent of these reductions.
+The [12-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 13 planar integer matrices
+
+The [signed 13-matrix version](https://github.com/forever-and-ever/math/tree/8f612fcb813890748179eeac5c678e9f766f12bb/planar)
+uses distinct gates to distinguish the two fifths. It checks every
+incorrect reading before the arithmetic exit, so no check bits are
+needed in the table. Replay with `scripts/check-planar.sh frontier`
+at that revision.
 
 ## Mortality of 14 planar integer matrices
 

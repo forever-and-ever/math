@@ -1,9 +1,9 @@
 import Planar.EncodeDrum
 
 /-!
-# Mortality of thirteen planar integer matrices
+# Mortality of twelve planar integer matrices
 
-There are twelve fixed nonsingular matrices. The image line of the
+There are eleven fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
@@ -21,7 +21,7 @@ abbrev table := frame.stencil
 /-- The full fixed part of the instance. -/
 def matrices := table.board.matrices
 
-theorem count : matrices.length+1=13 := rfl
+theorem count : matrices.length+1=12 := rfl
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := table.board.nonsingular
 
@@ -110,8 +110,8 @@ theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMac
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular (nonzero _ _) (nonzero _ _)).trans
     (reachable n)
 
-theorem planar_13 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=13 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_12 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=12 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩

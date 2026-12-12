@@ -3,6 +3,8 @@ import Verification.Audit
 
 verify_environment Planar
 #print axioms Planar.Sieve.Test.unrestricted
+#print axioms Planar.Sieve.Ribbon.secure
+#print axioms Planar.Sieve.Test.pivot
 #print axioms Planar.Sieve.Test.evaluate
 #print axioms Planar.Sieve.Test.firstGuess
 #print axioms Planar.Sieve.Ribbon.lookup
@@ -25,4 +27,4 @@ verify_environment Planar
 #print axioms Planar.Drum.reachable
 #print axioms Planar.Drum.positive_reachable
 #print axioms Planar.Drum.mortal_iff
-#print axioms Planar.Drum.planar_13
+#print axioms Planar.Drum.planar_12

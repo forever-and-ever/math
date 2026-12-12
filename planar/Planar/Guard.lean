@@ -23,11 +23,13 @@ namespace Chart
 /-- Positions where a marker may have changed an ordinary bit. -/
 def mutableBit (q : Chart) (i : Phase) : Bool :=
   match q with
-  | .guess => [2,5,8,11].contains i.val
-  | .confirm => i.val==0
-  | .pair | .fork => i.val<2
+  | .guess => [1,2,5,8,11].contains i.val
+  | .confirm => [0,1,6].contains i.val
+  | .cross => [0,2,3].contains i.val
+  | .fork => [1,2,3,4].contains i.val
+  | .trap => [0,6,12].contains i.val
   | .split => false
-  | .table => i.val==6 || i.val==12
+  | .table => i.val==0 || i.val==12
 
 /-- Permitted values of the bit at i. -/
 def allows (q : Chart) (i : Phase) (b : Bool) := q.mutableBit i || (q.bit i == b)
@@ -103,15 +105,15 @@ def Only (q : Chart) (i : Phase) (d : Int) (as : List Key) : Prop :=
 instance (q : Chart) (i : Phase) (d : Int) (as : List Key) : Decidable (q.Only i d as) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- A sufficient guard for a legal letter after seven or more blanks. -/
+/-- A clean background contains the indicated preceding word. -/
 def Can (q : Chart) (i : Phase) (a : Key) : Prop :=
-  a.pre.length≤7 ∧ q.fits true i a.pre.reverse=true
+  q.fits true i a.pre.reverse=true
 
 instance (q : Chart) (i : Phase) (a : Key) : Decidable (q.Can i a) :=
-  inferInstanceAs (Decidable (_ ∧ _))
+  inferInstanceAs (Decidable (_ = true))
 
-theorem Clean.has {l : List Bool} {a : Key} (h : q.Clean i k l) (room : 7≤k) (ok : q.Can i a) :
-    a.pre <:+ l := h _ (ok.1.trans room) ok.2
+theorem Clean.has {l : List Bool} {a : Key} (h : q.Clean i k l) (room : a.pre.length≤k) (ok : q.Can i a) :
+    a.pre <:+ l := h _ room ok
 
 end Chart
 
@@ -139,10 +141,6 @@ theorem enter (t : Test) (q : Chart) (i : Phase) (v : Vec2) :
     t.run [] v ⤳ t.lane q i 0 v :=
   ⟨fun _ h => ⟨[],rfl,h⟩,fun f => f [] (Chart.clean_zero _ _ _)⟩
 
-theorem lane_same (t : Test) (q : Chart) (i : Phase) (k : Nat) (eq : SameLine v w) :
-    t.lane q i k v ⤳ t.lane q i k w :=
-  ⟨fun _ ⟨h,a,p⟩ => ⟨h,a,p.transfer eq⟩,fun f h ok => (t.same h eq).2 (f h ok)⟩
-
 theorem blocked (t : Test) (k : Nat) (see : Reads v d) (none : q.Only i d []) :
     t.lane q i k v ⤳ dead := by
   refine ⟨fun n ⟨_,a,h⟩ => ?_,False.elim⟩
@@ -152,7 +150,7 @@ theorem blocked (t : Test) (k : Nat) (see : Reads v d) (none : q.Only i d []) :
 theorem fire {a : Key} {b : Flow} (see : Reads v d)
     (one : q.Only i d [a]) (ok : q.Can i a) (reset : ∀ h, a.record h=[])
     (act : SameLine ((a.fire t.board).act v) w) (go : t.run [] w ⤳ b)
-    (room : b.succeeds → 7≤k) : t.lane q i k v ⤳ b := by
+    (room : b.succeeds → a.pre.length≤k) : t.lane q i k v ⤳ b := by
   constructor
   · rintro n ⟨h,hist,hit⟩
     obtain ⟨x,mem,m,lt,tail⟩ := hit.options hist see one

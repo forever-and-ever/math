@@ -1,67 +1,83 @@
-import Planar.Turn
+import Planar.Switch
 
 /-!
-# The shared final pulse
+# The three-fifths exit
 
-The translation and the three-fifths exit have the same last action.
-After removing its marker they differ only in the exponent still in
-the denominator.
+The same exit implements translation. On a false reading of the mirror
+the leading coefficient can be right, but the check bits of the table
+catch the discrepancy.
 -/
 
-namespace Planar.Sieve
+namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
+variable (t : Test) {A B D E : Int} {k n : Nat} {out : Flow}
 
-/-- Numerator of the confirmation request after the arm. -/
-def confirm (x w : Int) := -2*x+x^2+w-x*w+2*x^2*w-x^3*w
+theorem Silent.exit {q : Chart} (s : Silent q) (i : Phase) :
+    q.Only i 2 [.triple] ∧ q.Can i .triple ∧ q.val i=0 := by
+  have all : ∀ j : Phase, q.Only j 2 [.triple] ∧ q.Can j .triple ∧ q.val j=0 := by
+    rcases s with rfl|rfl <;> decide
+  exact all i
 
-/-- Denominator at the confirmation request. -/
-def joint (x w : Int) := 1-x+w-x*w+x^2*w
+theorem close (pk : 0<k) (u : Fresh B) (eq : A=P^k*(B+E)) (low : P ∣ E)
+    (go : t.run [] ((Key.pay t.board .three).act (ray 1 E (B+E))) ⤳ out)
+    (room : out.succeeds → 13≤k) :
+    t.start .fork 0 H A B ⤳ out := by
+  let j := ahead 0 (k-1)
+  have s : Silent .fork := .inl rfl
+  have scan := t.quiet (q := .fork) s.quiet H pk u.unit eq rfl (i := 0)
+  obtain ⟨only,can,value⟩ := s.exit j
+  have digit := gain_digit (s := H) (r := 2) (B := B) u (D := B+E) (d := 1) (u.add low)
+    (by decide)
+  have see := signal_head Chart.fork j u.unit digit (by rw [value]; decide) (by rw [value]; decide)
+  rw [value,zero_add] at see
+  refine scan.thenDo (fire (a := .triple) see only can (by intro; rfl) ?_ go
+    (fun h => by change 12≤k-1; have := room h; omega))
+  have cut := cut_pulse (q := .fork) (i := j) (s := H) (d := H)
+    (D := B+E) (B := B) (t := H) (U := E) (by ring)
+  rw [s.empty,zero_add] at cut
+  have port := Pipe.port_act (c := H) (q := 0) (s := 1) (h := 1)
+    (by decide) (by decide) E B
+  rw [one_mul] at port
+  exact Pipe.follow cut (Pipe.follow port (.refl _))
 
-namespace Test
-variable (t : Test) {f j k n : Nat}
+theorem triple (pk : 0<k) (pn : 0<n) (long : (t.paid .three n).succeeds → 13≤k) :
+    t.start .fork 0 H (P^k) (1-P^n) ⤳ t.paid .three n := by
+  have step := t.charge .three n
+  have repay : 1-P^n+P^n=1 := sub_add_cancel _ _
+  refine t.close (E := P^n) pk ?_ (by rw [repay,mul_one]) (power_hit pn) ?_ long
+  · exact Fresh.sub (B := 1) (by simp [Fresh]) (power_hit pn)
+  · rwa [repay]
 
-theorem triple (pk : 0<k) (pn : 0<n)
-    (long : (t.paid .three n).succeeds → 8≤k) {i : Phase} (phase : ahead i (k-1)=2) :
-    t.start .fork i H (P^k) (1+P^n) ⤳ t.paid .three n := by
-  have fresh : Fresh (1+P^n) := by simp [Fresh,power_hit pn]
-  rw [show P^k=P^k*1 by ring]
-  have scan := t.quiet (q := .fork) (by decide) H (by omega : 0<k) fresh.unit
-    (D := 1) (A := P^k*1) rfl phase
-  have digit : P ∣ H*1-ink*25928*(1+P^n) := by
-    rw [show H*1-ink*25928*(1+P^n)=H-ink*25928-ink*25928*P^n by ring]
-    exact dvd_sub (by decide) (dvd_mul_of_dvd_right (power_hit pn) _)
-  have see := signal_head Chart.fork 2 fresh.unit (d := 25928) digit (by decide) (by decide)
-  refine scan.thenDo (fire (a := .triple) see (by decide) (by decide) (by intro; rfl)
-    ?_ (t.charge .three n) (fun h => by have := long h; omega))
-  have first := cut_pulse (q := .fork) (i := 2) (s := H) (d := H)
-    (D := 1) (B := 1+P^n) (t := -H) (U := P^n) (by ring)
-  have port := Pipe.port_act (c := -H) (q := 0) (s := 1) (h := -1)
-    (by decide) (by decide) (P^n) (1+P^n)
-  rw [show 1+P^n+ -1*P^n=1 by ring] at port
-  exact Pipe.follow first (Pipe.follow port (.refl _))
+theorem wrong_exit (safe : t.Secure) {d : Int}
+    (pk : 0<k) (u : Fresh B) (eq : A=P^k*(B+P^n*D)) (pn : 0<n)
+    (off : Stray n d) (lead : P ∣ D-d) :
+    t.start .fork 0 H A B ⤳ dead := by
+  have low := dvd_mul_of_dvd_left (power_hit pn) D
+  refine t.close pk u eq low ⟨?_,False.elim⟩ False.elim
+  exact fun _ hit => safe off lead (u.add low) hit
 
-theorem confirm_close (pf : 0<f) (rf : f%13=1) :
-    t.start .confirm 0 ink (confirm (P^f) (P^f)) (joint (P^f) (P^f)) ⤳
-      t.paid .three (3*f) := by
-  let D := -1+2*(P^f)^2-(P^f)^3
-  let B := joint (P^f) (P^f)
-  have u : Fresh B := by simp (disch := omega) [Fresh,B,joint,mod_zero,zero_pow]
-  have lead : P ∣ D- -1 := by simp (disch := omega) [D,mod_zero,zero_pow]
-  have go : t.start .fork 1 H (P^(2*f)) (1+P^(3*f)) ⤳ t.paid .three (3*f) := by
-    exact t.triple (by omega) (by omega) (fun h => by have := big h; omega)
-      (advance_phase (by change (1+_)%13=2; omega))
-  rw [show confirm (P^f) (P^f)=P^f*D by unfold confirm D; ring]
-  have path := t.uninterrupted (q := .confirm) (i := 0) (j := 0) pf u lead
-    (advance_phase (by change (0+_)%13=0; omega)) (by decide)
-  have see := signal_head Chart.confirm 0 u.unit (unit_digit u lead) (by decide) (by decide)
-  refine path.thenDo (fire (a := .mirror) see (by decide) (by decide) (by intro; rfl)
-    ?_ ((t.start_here _ _ _ _ _).thenDo go) (fun h => by have := big h; omega))
-  have first := cut_pulse (q := .confirm) (i := 0) (s := ink) (d := -ink)
-    (t := ink) (U := P^(2*f)) (D := D) (B := B) (by unfold D B joint; rw [pow_mul']; ring)
-  have port := Pipe.port_act (c := ink) (q := Chart.fork.atBit 1) (s := H) (h := 1)
-    (by decide) (by decide) (P^(2*f)) B
-  rw [show B+1*P^(2*f)=1+P^(3*f) by unfold B joint; rw [pow_mul',pow_mul' P 3]; ring] at port
-  exact Pipe.follow first port
+theorem negative {i : Phase} {q : Chart} {d : Int} (s : Silent q)
+    (pk : 0<k) (u : Fresh B) (eq : A=P^k*D)
+    (lead : P ∣ D-d) (no : d= -1 ∨ d= -2 ∨ d= -3 ∨ d= -4) :
+    t.start q i ink A B ⤳ dead := by
+  let j := ahead i (k-1)
+  have law : ∀ l : Phase, q.val l=0 ∧ q.Only l d [] := by
+    rcases s with rfl|rfl <;> rcases no with rfl|rfl|rfl|rfl <;> decide
+  obtain ⟨value,off⟩ := law j
+  refine t.mute s.quiet pk u.unit eq rfl (unit_digit u lead) ?_ ?_ ?_
+  · rw [value]; omega
+  · rw [value]; omega
+  · rwa [value,zero_add]
 
-end Test
-end Planar.Sieve
+theorem minus_gain (pk : 0<k) (u : Fresh B) (eq : A=P^k*D)
+    (lead : P ∣ D- -1) : t.start .fork 0 H A B ⤳ dead := by
+  let j := ahead 0 (k-1)
+  have law : ∀ l : Phase, Chart.fork.val l=0 ∧ Chart.fork.Only l (-2) [] := by decide
+  obtain ⟨value,off⟩ := law j
+  refine t.mute (by decide) pk u.unit eq rfl
+    (gain_digit (s := H) (r := -2) u lead (by decide)) ?_ ?_ ?_
+  · rw [value]; decide
+  · rw [value]; decide
+  · rwa [value,zero_add]
+
+end Planar.Sieve.Test

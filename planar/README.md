@@ -1,6 +1,6 @@
-# Mortality of 13 planar integer matrices
+# Mortality of 12 planar integer matrices
 
-**12 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**11 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -27,16 +27,17 @@ the next instruction in a register.
    [even under this enlargement](Planar/Impact.lean). Every route must
    [cross the required test](Planar/DecodeDrum.lean).
    [EncodeDrum](Planar/EncodeDrum.lean) proves exactness.
-3. [Circuit](Planar/Circuit.lean) lists the twelve matrices. Two delete
-   bits, two issue commands and eight implement arithmetic. To divide by
-   six, the [reader](Planar/Echo.lean) lets four periodic pulses pass as
-   ordinary bits. A fifth must collide with a single isolated pulse.
-   [Fifths](Planar/Fifths.lean) compares two more distances for the other
-   two fractions.
+3. [Circuit](Planar/Circuit.lean) lists the eleven matrices. Two delete
+   bits, two issue commands and seven implement arithmetic. Four pulses
+   pass as ordinary bits. The fifth must meet an isolated pulse for the
+   [division by six](Planar/Refrain.lean) to work. [Fifths](Planar/Fifths.lean)
+   uses one gate for both remaining fractions. Its timing determines the
+   fraction. At a wrong time the exit can still fire, but the
+   [table](Planar/Barrier.lean) catches the first corrupted digit.
 4. [Assemble](Planar/Assemble.lean) and [Interpreter](Planar/Interpreter.lean)
    prove exact reachability for unrestricted matrix words.
    [DrumEnd](Planar/DrumEnd.lean) supplies the primitive-recursive rank-one
-   input, the nonempty projective reduction and `Planar.Drum.planar_13`.
+   input, the nonempty projective reduction and `Planar.Drum.planar_12`.
 
 The bound counts matrices, not bits. The fixed table uses more than 10⁶⁹
 primes. For a shorter route without a divisibility table, see the

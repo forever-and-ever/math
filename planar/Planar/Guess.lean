@@ -3,7 +3,7 @@ import Planar.Guard
 /-!
 # Reading to the first pulse
 
-Every blank can be read with a digit deletion. Only the two scans of the
+Every blank can be read with a digit deletion. Only the copies of the
 guessing word allow another action, and only at position zero modulo
 thirteen. The history bounds suffice in both directions.
 -/
@@ -14,14 +14,14 @@ open Mortality Compiler Tape Flow
 namespace Chart
 
 /-- Signature of a possible guess, including its phase. -/
-def slot (q : Chart) (i : Phase) := (q==.guess || q==.confirm) && i==0
+def slot (q : Chart) (i : Phase) := (q==.guess || q==.confirm || q==.cross) && i==0
 
 theorem slots {q : Chart} {i : Phase} (h : q.slot i=true) :
-    (q=.guess ∨ q=.confirm) ∧ i=0 := by simpa [slot] using h
+    (q=.guess ∨ q=.confirm ∨ q=.cross) ∧ i=0 := by simpa [slot,or_assoc] using h
 
 theorem slot_can {q : Chart} {i : Phase} (h : q.slot i=true) : q.Can i .split := by
   obtain ⟨q',rfl⟩ := slots h
-  rcases q' with rfl|rfl <;> decide
+  rcases q' with rfl|rfl|rfl <;> decide
 
 /-- Numerical value of a background bit. -/
 def val (q : Chart) (i : Phase) : Int := if q.bit i then 1 else 0
@@ -92,7 +92,7 @@ def leave (s D B : Int) (r : Nat) :=
 /-- All guesses made before the first pulse. Short guesses are included
 in soundness but are not needed for completeness. -/
 def bids (q : Chart) (i : Phase) (s D B : Int) (k : Nat) : Flow :=
-  ⟨∃ j, j<k ∧ 7≤j ∧ q.slot (ahead i j) ∧ (t.leave s D B (k-j)).succeeds,
+  ⟨∃ j, j<k ∧ 13≤j ∧ q.slot (ahead i j) ∧ (t.leave s D B (k-j)).succeeds,
    fun n => ∃ j, j<k ∧ q.slot (ahead i j) ∧ (t.leave s D B (k-j)).within n⟩
 
 private theorem split_line (slot : q.slot i) (s D B : Int) (k : Nat) :
@@ -102,7 +102,7 @@ private theorem split_line (slot : q.slot i) (s D B : Int) (k : Nat) :
   refine Pipe.congruent _ ?_
   rw [signal,pow_succ' P (k+1),mul_assoc]
   obtain ⟨choice,rfl⟩ := Chart.slots slot
-  rcases choice with rfl|rfl <;> exact cut_zero _ _ _ _
+  rcases choice with rfl|rfl|rfl <;> exact cut_zero _ _ _ _
 
 private theorem skip (q : Chart) (i : Phase) (s D B : Int) (k l : Nat)
     (win : (t.lane q (ahead i 1) (l+1) (signal q (ahead i 1) s D B k)).succeeds) :
@@ -144,7 +144,7 @@ theorem scan (q : Chart) (i : Phase) (s D : Int) (unit : ¬P ∣ B) (k l : Nat) 
       | succ k ih =>
         refine t.skip q i s D B k l (ih (ahead i 1) (l+1) ?_)
         rwa [ahead_add,Nat.add_assoc,Nat.one_add]
-    · have enough : 7≤l+j := by omega
+    · have enough : 13≤l+j := by omega
       clear room
       induction j generalizing i k l with
       | zero =>

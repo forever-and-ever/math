@@ -20,6 +20,8 @@ structure Stencil where
   fee : Ratio → Nat
   /-- Every output exceeds the length of the guards before charging. -/
   margin : ∀ r, 100 ≤ fee r
+  /-- Alignment of the check bits after the three-fifths charge. -/
+  shift : fee .three%13=3
   /-- Row length. -/
   rise : Nat
 
@@ -58,7 +60,7 @@ noncomputable def ribbon : Ribbon where
 
 /-- Complete deck data. -/
 noncomputable def board : Board :=
-  ⟨s.ribbon.load,s.ribbon.strip,s.fee,s.margin,s.rise⟩
+  ⟨s.ribbon.load,s.ribbon.strip,s.fee,s.margin,s.shift,s.rise⟩
 
 /-- A numerical step which lands in the table. -/
 def Step (n m : Nat) := Move s.board n m ∧ s.legal m

@@ -12,12 +12,12 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [binary calendar construction](planar/README.md) gives **M₂(13)**:
-12 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 12 nonsingular controls. The endpoints are distinct, so the
-projective word is nonempty. The open mortality counts in dimension two are 3–12.
+The [binary calendar construction](planar/README.md) gives **M₂(12)**:
+11 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 11 nonsingular controls. The endpoints are distinct, so the
+projective word is nonempty. The open mortality counts in dimension two are 3–11.
 
-Two digit deletions serve both the divisibility table and four periodic
+Two digit deletions serve both the divisibility table and three periodic
 backgrounds. An isolated pulse meets the fifth of a train of periodic pulses;
 the preceding four look like ordinary bits. This implements division by six.
 In the reverse graph the three multipliers 6, 5/2 and 5/3 have two useful
@@ -25,11 +25,13 @@ properties. Their 2- and 3-adic valuations span both counter directions by
 nonnegative combinations. Two orders of the three letters multiply by 25
 but write different digits in a register. This leaves just one translation.
 
-The arithmetic reader uses five internal matrices and three exits. Removing
-an internal letter requires checking all the unintended ways in which the
-remaining ones can read a background. Two fixed multipliers alone cannot
-move both prime exponents freely by nonnegative combinations. Neither
-restriction is a general decidability bound.
+The two fifths use the same gate at different pulses. False exits need not
+fail immediately: some are caught only by three invariant bits of the table.
+That leaves two deletions, two commands, four internal operations and three
+exits. Further mergers must control both the intended operations and their
+out-of-order readings. Two multipliers by themselves cannot generate both
+counter directions by nonnegative combinations. This gives no general
+decidability threshold.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

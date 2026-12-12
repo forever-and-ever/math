@@ -1,142 +1,91 @@
-import Planar.Triple
+import Planar.Pair
 
 /-!
-# Rejecting an early confirmation
+# Delaying the gate
 
-The three-fifths test expects the two distances to match. If the
-positive pulse is early, deleting it can expose a second negative
-pulse. A split aimed at that pulse has to be ruled out too.
+There is no syntax that forces the shared gate to be used at the
+first or second pulse. This file eliminates the third and fourth.
+A delayed reflection can reach the three-fifths exit, but only with
+a negative leading error.
 -/
 
 namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
-variable (t : Test) {e f j k : Nat} {A B D E d : Int}
+variable (t : Test) {f : Nat}
 
-theorem race_left (pf : 0<f) (lt : f<e) (fresh : Fresh B) (lead : P ∣ D-d)
-    (eq : A=P^f*D+P^e*E) (i : Phase) (phase : ahead 0 (f-1)=i)
-    (lo : -100 ≤ Chart.fork.val i+d) (hi : Chart.fork.val i+d≤30000)
-    (off : Chart.fork.Only i (Chart.fork.val i+d) []) :
-    t.start .fork 0 ink A B ⤳ dead := by
-  refine t.mute (q := .fork) (by decide) pf fresh.unit (D := D+P^(e-f)*E) ?_
-    phase (unit_digit fresh ?_) lo hi off
-  · rw [eq,factor lt.le]; ring
-  · rw [add_sub_right_comm]
-    exact dvd_add lead (dvd_mul_of_dvd_left (power_hit (by omega)) E)
-
-theorem contradiction_scan (pos : 0<k) (u : Fresh B) (lead : P ∣ D-d)
-    {i m : Phase} (eq : A=P^k*D) (phase : ahead i (k-1)=m)
-    (no : d=1 ∨ d = -2 ∨ (d = -1 ∧ m≠1))
-    (lo : -100≤Chart.confirm.val m+d) (hi : Chart.confirm.val m+d≤30000)
-    (off : Chart.confirm.Only m (Chart.confirm.val m+d) []) :
-    t.start .confirm i ink A B ⤳ dead := by
-  rw [eq]
-  exact (t.uninterrupted pos u lead phase no).thenDo
-    (t.blocked _ (signal_head _ _ u.unit (unit_digit u lead) lo hi) off)
-
-private theorem late (pf : 0<f) (rf : f%13=1) (lt : f<j) :
-    t.start .confirm 0 ink (confirm (P^f) (P^j)) (joint (P^f) (P^j)) ⤳ dead := by
-  let D := -2+P^f+P^(j-f)-P^j+2*P^f*P^j-(P^f)^2*P^j
-  have fresh : Fresh (joint (P^f) (P^j)) := by
-    simp (disch := omega) [Fresh,joint,mod_zero,zero_pow]
-  have lo : P ∣ D- -2 := by simp (disch := omega) [D,mod_zero,zero_pow]
-  refine t.contradiction_scan pf fresh lo (m := 0) ?_
-    (advance_phase (by change (0+_)%13=0; omega)) (by decide) (by decide) (by decide) (by decide)
-  unfold D confirm; rw [factor lt.le]; ring
-
-/-- After the premature positive pulse, in units of the squared distance. -/
-def decoy (x w a : Int) := -1-2*a+x*a*(1+2*w-x*w)+x-x^2
-
-private theorem trap (rj : j%13=1) (rf : f%13=1) (long : 2*j<f)
-    (pk : 0<k) (rk : k%13=1) (short : k<j) :
-    t.leave ink (decoy (P^f) (P^j) (P^(f-2*j))) (joint (P^f) (P^j)) k ⤳ dead := by
+private theorem fourth (rf : f%13=1) :
+    t.start .confirm 0 ink (-(P^f)^2-2*(P^f)^3-(P^f)^4)
+      (1-P^f-2*(P^f)^2-(P^f)^3) ⤳ dead := by
   let x := P^f
-  let w := P^j
-  let a := P^(f-2*j)
-  let D := decoy x w a
-  let B := joint x w
-  let V := B-P^k*D
-  let L := D+V
-  let K := -2+x*(1+2*w-x*w)-w^2*(x+w-x*w)
-  let Y := P^(j-k)-D
-  have good : Fresh B := by simp (disch := omega) [B,joint,x,w,Fresh,mod_zero,zero_pow]
-  have neg : P ∣ D- -1 := by simp (disch := omega) [D,decoy,x,w,a,mod_zero,zero_pow]
-  refine t.test_split pk rk good neg (V := V) (U := L) rfl rfl ?_ False.elim
-  have vanish : P ∣ L := by
-    simp (disch := omega) [L,V,D,B,decoy,joint,a,w,x,mod_zero,zero_pow]
-  have fresh : Fresh (V-2*L) :=
-    (good.sub (dvd_mul_of_dvd_left (power_hit pk) D)).sub (dvd_mul_of_dvd_right vanish _)
-  have eq : L=P^(f-2*j)*K+P^k*Y := by
-    have split : x=w^2*a := by
-      unfold x w a
-      rw [← pow_mul',← pow_add,Nat.add_sub_of_le long.le]
-    unfold L V B K Y D joint
-    rw [show P^(f-2*j)=a from rfl,show P^k*(P^(j-k)-decoy x w a)=
-      w-P^k*decoy x w a by unfold w; rw [factor short.le]; ring]
-    unfold decoy
-    rw [split]; ring
-  rcases lt_or_gt_of_ne (show f-2*j ≠ k by omega) with before|after
-  · have low : P ∣ K- -2 := by simp (disch := omega) [K,x,w,mod_zero,zero_pow]
-    exact t.race_left (by omega) before fresh low eq 11
-      (advance_phase (by change (0+_)%13=11; omega)) (by decide) (by decide) (by decide)
-  · have low : P ∣ Y-1 := by simp (disch := omega) [Y,D,decoy,x,w,a,mod_zero,zero_pow]
-    rw [add_comm] at eq
-    exact t.race_left pk after fresh low eq 0
-      (advance_phase (by change (0+_)%13=0; omega)) (by decide) (by decide) (by decide)
+  let B := 1-x-2*x^2-x^3
+  let D := -1-2*x-x^2
+  let S := -3-3*x-x^2
+  have pf : 0<f := by omega
+  have fresh : Fresh B := by simp (disch := omega) [Fresh,B,x,mod_zero,zero_pow]
+  have low : P ∣ D- -1 := by simp (disch := omega) [D,x,mod_zero,zero_pow]
+  have next : P ∣ S- -3 := by simp (disch := omega) [S,x,mod_zero,zero_pow]
+  have eq : D+B=P^f*S := by unfold D B S x; ring
+  refine t.intercept (D := D) (by decide) (by omega : 0<2*f) fresh
+    (by unfold D x; rw [pow_mul']; ring) (advance_phase (by change (0+_)%13=1; omega))
+    low eq ?_ (t.no_bids ?_)
+  · exact t.block (j := 2) pf fresh rfl (advance_phase (by change (2+_)%13=2; omega)) next (by decide)
+  · intro k p _ r
+    exact t.negative_bid p r pf fresh eq next (.inr (.inl rfl))
 
-private theorem decoy_dead (rj : j%13=1) (rf : f%13=1) (long : 2*j<f) :
-    t.start .confirm 1 ink (P^j*decoy (P^f) (P^j) (P^(f-2*j))) (joint (P^f) (P^j)) ⤳ dead := by
-  let D := decoy (P^f) (P^j) (P^(f-2*j))
-  have pj : 0<j := by omega
-  have u : Fresh (joint (P^f) (P^j)) := by
-    simp (disch := omega) [Fresh,joint,mod_zero,zero_pow]
-  have neg : P ∣ D- -1 := by simp (disch := omega) [D,decoy,mod_zero,zero_pow]
-  have scan := t.unfold_scan .confirm ink pj u.unit (A := P^j*D) rfl
-    (i := 1) (j := 1) (advance_phase (by change (1+_)%13=1; omega))
-  refine scan.thenDo ⟨?_,False.elim⟩
-  rintro n (endAt|⟨i,early,slot,hit⟩)
-  · have see := signal_head Chart.confirm 1 u.unit (unit_digit u neg) (by decide) (by decide)
-    exact (t.blocked _ see (by decide)).1 n endAt
-  · have eq : (1+i)%13=0 := congrArg Fin.val (Chart.slots slot).2
-    exact (t.trap rj rf long (k := j-1-i) (by omega) (by omega) (by omega)).1 n hit
-
-private theorem early (rf : f%13=1) (rj : j%13=1) (lt : j<f) :
-    t.start .confirm 0 ink (confirm (P^f) (P^j)) (joint (P^f) (P^j)) ⤳ dead := by
+private theorem third (safe : t.Secure) (rf : f%13=1) :
+    t.start .confirm 0 ink (P^f-(P^f)^2-2*(P^f)^3-(P^f)^4)
+      (1-2*(P^f)^2-(P^f)^3) ⤳ dead := by
   let x := P^f
-  let w := P^j
-  let D := -2*P^(f-j)+x*P^(f-j)+1-x+2*x^2-x^3
-  let B := joint x w
-  have fresh : Fresh B := by simp (disch := omega) [Fresh,B,joint,x,w,mod_zero,zero_pow]
-  have low : P ∣ D-1 := by simp (disch := omega) [D,x,mod_zero,zero_pow]
-  have phase : ahead 0 (j-1)=0 := advance_phase (by change (0+_)%13=0; omega)
-  rw [show confirm (P^f) (P^j)=P^j*D by unfold confirm D x; rw [factor lt.le]; ring]
-  have path := t.uninterrupted (q := .confirm) (by omega) fresh low phase (by decide)
-  have see := signal_head Chart.confirm 0 fresh.unit (unit_digit fresh low) (by decide) (by decide)
-  have move := cut_change (q := .confirm) (i := 0) (b := true) (d := ink)
-    (s := ink) (D := D) (B := B) (t := ink) (U := D-B) (by decide) (by ring)
-  refine path.thenDo ((t.erase (b := true) _ see (by decide) (by decide) move).thenDo ?_)
-  change t.start .confirm 1 ink (D-B) B ⤳ dead
-  rcases lt_or_gt_of_ne (show f≠2*j by omega) with fast|slow
-  · let E := -2+x+2*x*w-x^2*w-P^(2*j-f)*(1-x+x^2)
-    have neg : P ∣ E- -2 := by simp (disch := omega) [E,x,w,mod_zero,zero_pow]
-    refine t.contradiction_scan (by omega : 0<f-j) fresh neg (m := 0) ?_
-      (advance_phase (by change (1+_)%13=0; omega)) (by decide) (by decide) (by decide) (by decide)
-    have gap : P^j=P^(f-j)*P^(2*j-f) := by rw [← pow_add,show f-j+(2*j-f)=j by omega]
-    unfold B D E joint x w
-    rw [factor lt.le,gap]; ring
-  · rw [show D-B=P^j*decoy (P^f) (P^j) (P^(f-2*j)) by
-      have gap : P^(f-j)=P^j*P^(f-2*j) := by rw [← pow_add,show j+(f-2*j)=f-j by omega]
-      unfold B D joint x w decoy
-      rw [factor lt.le,gap]; ring]
-    exact t.decoy_dead rj rf slow
+  let B := 1-2*x^2-x^3
+  let E := -x
+  have pf : 0<f := by omega
+  have b : Fresh B := by simp (disch := omega) [B,x,Fresh,mod_zero,zero_pow]
+  have low : P ∣ E := dvd_neg.mpr (power_hit pf)
+  have eq : x-x^2-2*x^3-x^4=P^f*(B+E) := by unfold B E x; ring
+  have exit : t.start .fork 0 H (-E) (B-E) ⤳ dead := by
+    refine t.wrong_exit (D := -1+2*x+x^2) safe pf (b.sub low) ?_ pf (.inl ⟨rfl,.inr rf⟩) ?_
+    · unfold E B x; ring
+    · simp (disch := omega) [x,mod_zero,zero_pow]
+  refine (t.reflect (i := 0) pf b eq low (advance_phase (by change (0+_)%13=0; omega))
+    exit False.elim).thenDo (Flow.left ?_ (Flow.refl _))
+  let S := -2-x
+  have step : -1+B=P^(2*f)*S := by unfold B S x; rw [pow_mul']; ring
+  have next : P ∣ S- -2 := by simp (disch := omega) [S,x,mod_zero,zero_pow]
+  refine t.intercept (D := -1) (by decide) pf b (by unfold E x; ring)
+    (advance_phase (by change (1+_)%13=1; omega)) (by simp) step ?_ (t.no_bids ?_)
+  · exact t.block (j := 3) (by omega : 0<2*f) b rfl
+      (advance_phase (by change (2+_)%13=3; omega)) next (by decide)
+  · intro k p l r
+    exact t.negative_bid p r (by omega) b step next (.inr (.inr (by omega)))
 
-theorem confirmation (rf : f%13=1) (rj : j%13=1) :
-    t.start .confirm 0 ink (confirm (P^f) (P^j)) (joint (P^f) (P^j)) ⤳
-      check (f=j) (t.paid .three (3*f)) := by
-  rcases lt_trichotomy f j with lt|eq|gt
-  · rw [failed lt.ne]; exact t.late (by omega) rf lt
-  · subst j
-    rw [passed rfl]
-    exact t.confirm_close (by omega) rf
-  · rw [failed gt.ne']; exact t.early rf rj gt
+/-- Denominator at the choice between the two fifths. -/
+def pivotBase (x w : Int) := 1-x-x^2+x^2*w+x^3*w
+
+/-- Numerator after two ordinary readings of a one. -/
+def extra (x w : Int) := 2*x+x^2-w-x*w-2*x^2*w-x^3*w
+
+theorem delay (safe : t.Secure) (rf : f%13=1) :
+    t.start .fork 3 ink (extra (P^f) (P^f)) (pivotBase (P^f) (P^f)) ⤳ dead := by
+  let x := P^f
+  let B := pivotBase x x
+  let E := x-x^2-2*x^3-x^4
+  let R := -x^2-2*x^3-x^4
+  have pf : 0<f := by omega
+  have b : Fresh B := by simp (disch := omega) [Fresh,B,pivotBase,x,mod_zero,zero_pow]
+  have e : P ∣ E := by simp (disch := omega) [E,x,mod_zero,zero_pow]
+  have r : P ∣ R := by simp (disch := omega) [R,x,mod_zero,zero_pow]
+  have lead : extra x x=P^f*(B+E) := by unfold B E pivotBase extra x; ring
+  have first : B+E=1-2*x^2-x^3 := by unfold B E pivotBase; ring
+  have step : E=P^f*(B+R) := by unfold B E R pivotBase x; ring
+  have last : B+R=1-x-2*x^2-x^3 := by unfold B R pivotBase; ring
+  refine (t.arm (i := 3) (j := 3) (q := .fork) (r := .confirm) (by decide) rfl pf b lead e
+    (advance_phase (by change (3+_)%13=3; omega)) (by decide) first
+    (t.third safe rf) False.elim).thenDo (Flow.left ?_ (Flow.refl _))
+  refine (t.arm (i := 4) (j := 4) (q := .fork) (r := .confirm) (by decide) rfl pf b step r
+    (advance_phase (by change (4+_)%13=4; omega)) (by decide) last
+    (t.fourth rf) False.elim).thenDo (Flow.left ?_ (Flow.refl _))
+  exact t.negative (D := -1-2*x-x^2) (by decide) (by omega : 0<2*f) b
+    (by unfold R x; rw [pow_mul']; ring) (d := -1)
+    (by simp (disch := omega) [x,mod_zero,zero_pow]) (.inl rfl)
 
 end Planar.Sieve.Test

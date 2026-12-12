@@ -68,6 +68,10 @@ def stencil : Stencil where
   rise := 13*period
   fee := g.price
   margin r := (g.priced r).1
+  shift := by
+    have h := (g.priced .three).2
+    change 5*g.price .three=13*(_+_)+5*3 at h
+    omega
 
 theorem closed : g.stencil.Closed := by
   intro n m ok op

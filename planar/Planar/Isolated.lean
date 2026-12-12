@@ -1,77 +1,89 @@
-import Planar.Collision
+import Planar.Refrain
 
 /-!
-# Between two periodic pulses
+# Reading the isolated pulse
 
-If the isolated pulse will come first, it cannot be read on its own.
-A split before it forces two equalities. They place the isolated pulse
-at twice the chosen distance and the periodic one at three times it.
+If it comes before the next periodic pulse, the only successful
+reading is a split exactly halfway to it. In that case the three
+successive gaps are equal.
 -/
 
 namespace Planar.Sieve.Test
 open Mortality Compiler Tape Flow
+variable (t : Test) {i : Phase} {a b f : Nat} {D : Int}
 
-/-- There are at most four ordinary markers before the decisive one. -/
-def Orbit (i : Phase) := i.val=0 ∨ i.val=3 ∨ i.val=6 ∨ i.val=9 ∨ i.val=12
+private theorem strike (safe : t.Secure) (rf : f%13=1) (rb : b%13=3)
+    (lt : f<a) (gap : b-a=f) (step : D+(1+P^b)=P^f) :
+    t.leave ink D (1+P^b) f ⤳ check (a=2*f) (t.fifths f) := by
+  let j := a-f
+  let x := P^f
+  let w := P^j
+  let V := 1+P^b+x*D
+  let U := x^2-x^3*w
+  have pf : 0<f := by omega
+  have rj : j%13=1 := by unfold j; omega
+  have y : P^b=x^2*w := by
+    unfold x w; rw [← pow_mul',← pow_add,show 2*f+j=b by unfold j; omega]
+  have lead : P ∣ D- -1 := by
+    rw [show D- -1=P^f-P^b by linear_combination step]
+    exact dvd_sub (power_hit pf) (power_hit (by omega))
+  have den : V-2*U=pivotBase x w := by
+    unfold V U pivotBase
+    rw [y,show D=x-(1+x^2*w) by rw [← y]; unfold x; linear_combination step]
+    ring
+  have go := t.pivot safe rf rj
+  change t.start .fork 0 ink U (pivotBase x w) ⤳ _ at go
+  rw [← den,show (f=j)=(a=2*f) by unfold j; exact propext (by omega)] at go
+  refine t.test_split (q := .fork) (by decide) pf rf (train_unit rb) lead
+    (V := V) rfl ?_ go (fun h => fifths_big h.2)
+  unfold V U
+  rw [y,show D=x-(1+x^2*w) by rw [← y]; unfold x; linear_combination step]
+  ring
 
-/-- A pair of negative pulses. Only the second repeats. -/
-def echo (a b : Nat) := -P^a*(1-P^b)-P^b
-
-variable (t : Test) {i : Phase} {a b f j : Nat}
-
-private theorem select_fifths (pf : 0<f) (rf : f%13=1) (rb : b%13=3)
-    (pj : 0<j) (size : a=f+j) (pos : (i.val+a)%13=2) (place : Orbit i) (lt : a<b) :
-    t.leave ink (-1+P^b-P^(b-a)) (1-P^b) f ⤳
+private theorem select (safe : t.Secure) (rf : f%13=1) (rb : b%13=3)
+    (lt : f<a) (pos : (i.val+a)%13=2) (place : Orbit i) (early : a<b)
+    (step : D+(1+P^b)=P^(b-a)*tone i) :
+    t.leave ink D (1+P^b) f ⤳
       check (a=2*(b-a) ∧ f=b-a) (t.fifths (b-a)) := by
-  have re : EchoPosition (b-a) := by unfold Orbit at place; unfold EchoPosition; omega
-  have choose := t.compare pf (e := b-a) (b := b) (by omega) (by omega) rf re
-    (out := check (f=j) (t.fifths f)) (fun _ h => fifths_big h.2)
-  have strike : t.leave ink (-1+P^b-P^(b-a)) (1-P^b) f ⤳
-      check (f=b-a) (check (f=j) (t.fifths f)) := by
-    refine choose ?_
-    intro same
-    have rj : j%13=1 := by omega
-    rw [← same,show P^b=(P^f)^2*P^j by rw [← pow_mul',← pow_add,show 2*f+j=b by omega]]
-    rw [show clash (P^f) (P^f) ((P^f)^2*P^j)=(P^f)^2-(P^f)^3*P^j by unfold clash; ring,
-      show chamber (P^f) (P^f) ((P^f)^2*P^j)=right (P^f) (P^j) by unfold chamber right; ring]
-    exact t.pivot rf rj
+  have pf : 0<f := by omega
+  have pe : 0<b-a := by omega
   by_cases tie : f=b-a
-  · rw [← tie,show (a=2*f ∧ f=f)=(f=j) by exact propext (by omega)]
-    rw [passed tie,← tie] at strike
-    exact strike
-  · rw [failed tie] at strike
-    rw [failed (show ¬(a=2*(b-a) ∧ f=b-a) by omega)]
-    exact strike
+  · have first : i=0 := Fin.ext (by change i.val=0; unfold Orbit at place; omega)
+    rw [first,show tone 0=1 by decide,mul_one,← tie] at step
+    rw [← tie,show (a=2*f ∧ f=f)=(a=2*f) by exact propext (by omega)]
+    exact t.strike safe rf rb lt tie.symm step
+  rw [failed (show ¬(a=2*(b-a) ∧ f=b-a) by omega)]
+  have cases : (tone i=1 ∧ ((b-a)%13=1 ∨ (b-a)%13=7 ∨ (b-a)%13=0)) ∨ tone i= -1 := by
+    unfold Orbit at place; unfold tone; split <;> omega
+  rcases cases with ⟨one,loc⟩|other
+  · let W := -P^(a-f)
+    have gap : 1=1+P^b+P^f*P^(b-a)*W := by
+      unfold W
+      rw [mul_neg,← pow_add,← pow_add,show f+(b-a)+(a-f)=b by omega]
+      ring
+    rw [one] at step
+    exact t.missed pe loc pf rf (Ne.symm tie) (train_unit rb) (by simp [Fresh])
+      (dvd_neg.mpr (power_hit (by omega))) gap step
+  · exact t.negative_bid (d := -1) pf rf pe (train_unit rb) step
+      (by rw [other]; simp) (.inl rfl)
 
-theorem isolated (pa : 0<a) (rb : b%13=3) (pos : (i.val+a)%13=2)
+theorem isolated (safe : t.Secure) (pa : 0<a) (rb : b%13=3) (pos : (i.val+a)%13=2)
     (place : Orbit i) (lt : a<b) :
-    t.start .guess i ink (echo a b) (1-P^b) ⤳
+    t.start .guess i ink (echo i a b) (1+P^b) ⤳
       check (a=2*(b-a)) (t.fifths (b-a)) := by
-  let D := -1+P^b-P^(b-a)
-  have u := power_unit b (by omega)
-  have low : P ∣ D- -1 := by simp (disch := omega) [D,mod_zero,zero_pow]
-  have fresh : Fresh (1-P^b) := by simp [Fresh,power_hit (by omega : 0<b)]
-  have scan := t.unfold_scan .guess ink pa u (D := D) (A := echo a b)
-    (i := i) (j := 1) (by unfold D echo; rw [factor lt.le]; ring)
-    (advance_phase (by change (i.val+_)%13=1; omega))
-  refine scan.thenDo ⟨?_,?_⟩
-  · rintro n (endAt|⟨k,early,slot,hit⟩)
-    · have see := signal_head Chart.guess 1 u (unit_digit fresh low) (by decide) (by decide)
-      exact False.elim ((t.blocked _ see (by decide)).1 n endAt)
-    · have landing : (i.val+k)%13=0 := congrArg Fin.val (Chart.slots slot).2
-      have path := t.select_fifths (f := a-1-k) (by omega) (by omega) rb
-        (by omega : 0<k+1) (by omega) pos place lt
-      obtain ⟨⟨ok,_⟩,win⟩ := path.1 n hit
-      exact ⟨ok,win⟩
+  let D := -(1+P^b)+P^(b-a)*tone i
+  have lead : P ∣ D- -1 := by simp (disch := omega) [D,mod_zero,zero_pow]
+  have step : D+(1+P^b)=P^(b-a)*tone i := by unfold D; ring
+  refine t.intercept (D := D) (by decide) pa (train_unit rb)
+    (by unfold D echo; rw [factor lt.le]; ring)
+    (advance_phase (by change (i.val+_)%13=1; omega)) lead step ?_ ⟨?_,?_⟩
+  · exact t.unpaired rb (by omega) place (by change (2+_)%13=_; omega)
+  · intro f _ short rf n hit
+    obtain ⟨eq,win⟩ := (t.select safe rf rb short pos place lt step).1 n hit
+    exact ⟨eq.1,win⟩
   · rintro ⟨choice,win⟩
-    have high : 8≤b-a := fifths_big win
-    have home : i.val=0 := by omega
-    refine .inr ⟨b-a-1,by omega,by omega,?_,?_⟩
-    · have aligned : ahead i (b-a-1)=0 := advance_phase (by change (i.val+_)%13=0; omega)
-      rw [aligned]; rfl
-    · rw [show a-1-(b-a-1)=b-a by omega]
-      have path := t.select_fifths (f := b-a) (by omega) (by omega) rb
-        (by omega : 0<b-a) (by omega) pos place lt
-      exact path.2 ⟨⟨choice,rfl⟩,win⟩
+    have high := fifths_big win
+    have path := t.select (f := b-a) safe (by omega) rb (by omega) pos place lt step
+    exact ⟨b-a,by omega,by omega,by omega,path.2 ⟨⟨choice,rfl⟩,win⟩⟩
 
 end Planar.Sieve.Test

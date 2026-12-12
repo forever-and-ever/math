@@ -28,13 +28,14 @@ theorem wrapped (ds : List Int) (x : Int) {y : Int} (hy : ¬P ∣ y) :
     · rw [Pipe.cut_act,add_sub_cancel_left]
       exact scaled (s := P) (by decide) rfl rfl
 
+theorem digits_append (xs ys : List Int) : digits (xs++ys) = digits xs + P^xs.length*digits ys := by
+  induction xs with
+  | nil => simp [digits]
+  | cons g gs ih => rw [List.cons_append, digits, ih, digits, List.length_cons, pow_succ']; ring
+
 theorem wrap_append (xs ys : List Int) (x y : Int) :
     wrap (xs++ys) x y = wrap xs (digits ys*y + P^ys.length*x) y := by
-  have h : digits (xs++ys) = digits xs + P^xs.length*digits ys := by
-    induction xs with
-    | nil => simp [digits]
-    | cons g gs ih => rw [List.cons_append, digits, ih, digits, List.length_cons, pow_succ']; ring
-  rw [wrap,h,List.length_append,pow_add,wrap]
+  rw [wrap,digits_append,List.length_append,pow_add,wrap]
   congr 1
   ring
 

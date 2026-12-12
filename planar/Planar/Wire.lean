@@ -89,29 +89,37 @@ theorem drain_act (k : Nat) (A B : Int) :
     rw [pow_succ', mul_assoc, drain]
     exact follow (cut_zero _ _ _ _) ih
 
-theorem drain_bound {k n : Nat} (live : LocalAt codingPrime ((drain k).act (ray 1 (P^n) 1))) :
-    k < n := by
+theorem drain_dvd {k : Nat} {x y : Int} (hy : ¬P ∣ y)
+    (live : LocalAt codingPrime ((drain k).act (ray 1 x y))) : P^(k+1) ∣ x := by
+  have visible {v : Int} (localRay : LocalAt codingPrime (ray 1 v y)) : P ∣ v := by
+    have imp : LocalAt codingPrime ((cut 0).act (integerVector v y)) := by
+      simpa [cut_act,ray,wire] using localRay
+    have hit := (deletion_local_iff_dvd codingPrime_isPrime 0 (local_integerVector
+      (numerator := v) hy).1 hy (.refl _)).mp imp
+    simpa using hit
+  induction k generalizing x with
+  | zero =>
+    rw [drain_zero] at live
+    simpa only [Nat.zero_add,pow_one] using visible live
+  | succ k ih =>
+    have nz := wire_nonzero 0 1 x hy
+    obtain ⟨z,rfl⟩ := visible ((drain (k+1)).back nz live)
+    rw [drain,chain_act] at live
+    have eq := (drain k).congruent (cut_zero 0 1 z y)
+    have next := LocalAt.of_sameLine live ((drain k).nz (wire_nonzero 0 1 z hy)) eq.symm
+    rw [pow_succ']
+    exact mul_dvd_mul_left P (ih next)
+
+theorem drain_limit {k n : Nat} {x y : Int} (hx : ¬P ∣ x) (hy : ¬P ∣ y)
+    (live : LocalAt codingPrime ((drain k).act (ray 1 (P^n*x) y))) : k < n := by
   by_contra! le
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le le
-  have join (v : Vec2) : (drain (n+j)).act v = (drain j).act ((drain n).act v) := by
-    clear live le
-    induction n generalizing v with
-    | zero => simp [drain_zero]
-    | succ n ih =>
-      rw [Nat.succ_add, drain, chain_act, ih,
-        show drain (n+1) = (cut 0).chain (drain n) from rfl, chain_act]
-  rw [join] at live
-  have nz := (drain n).nz (wire_nonzero 0 1 (P^n) (B := 1) (by decide))
-  have eq : SameLine ((drain n).act (ray 1 (P^n) 1)) (ray 1 1 1) := by
-    simpa only [mul_one] using drain_act n 1 1
-  have bad := LocalAt.of_sameLine ((drain j).back nz live)
-    (wire_nonzero 0 1 1 (B := 1) (by decide)) eq.symm
-  have imp : LocalAt codingPrime ((cut 0).act (integerVector 1 1)) := by
-    simpa [cut_act, ray, wire] using bad
-  exact (by decide : ¬P ∣ (1 : Int) - 0*1)
-    ((deletion_local_iff_dvd codingPrime_isPrime 0 (local_integerVector
-      (numerator := 1) (denominator := 1) (by decide : ¬P ∣ 1)).1
-      (by decide : ¬P ∣ 1) (.refl _)).mp imp)
+  have div := (pow_dvd_pow P (Nat.succ_le_succ le)).trans (drain_dvd hy live)
+  obtain ⟨z,eq⟩ := div
+  rw [pow_succ,mul_assoc] at eq
+  exact hx ⟨z,mul_left_cancel₀ (pow_ne_zero _ (by decide : P≠0)) eq⟩
+
+theorem drain_bound {k n : Nat} (live : LocalAt codingPrime ((drain k).act (ray 1 (P^n) 1))) :
+    k < n := drain_limit (k := k) (n := n) (x := 1) (y := 1) (by decide) (by decide) (by simpa using live)
 
 end Pipe
 

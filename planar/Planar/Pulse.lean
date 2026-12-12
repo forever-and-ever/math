@@ -48,15 +48,15 @@ theorem unfold_scan (t : Test) (q : Chart) (s : Int)
   rw [eq,start,show P^k*D=P^(k-1+1)*D by rw [Nat.sub_add_cancel pos]]
   exact walk
 
-theorem quiet (t : Test) (closed : q≠.guess ∧ q≠.confirm) (s : Int)
+theorem quiet (t : Test) (closed : q≠.guess ∧ q≠.confirm ∧ q≠.cross) (s : Int)
     (pos : 0<k) (unit : ¬P ∣ B) (eq : A=P^k*D) (phase : ahead i (k-1)=j) :
     t.start q i s A B ⤳ t.atPulse q j s D B k := by
   refine (t.unfold_scan q s pos unit eq phase).thenDo ⟨?_,Or.inl⟩
   rintro n (here | ⟨_,_,slot,_⟩)
   · exact here
-  · exact False.elim ((Chart.slots slot).1.elim closed.1 closed.2)
+  · exact False.elim ((Chart.slots slot).1.elim closed.1 (fun h => h.elim closed.2.1 closed.2.2))
 
-theorem mute (t : Test) (closed : q≠.guess ∧ q≠.confirm)
+theorem mute (t : Test) (closed : q≠.guess ∧ q≠.confirm ∧ q≠.cross)
     (pos : 0<k) (unit : ¬P ∣ B) (eq : A=P^k*D) (phase : ahead i (k-1)=j)
     (digit : P ∣ s*D-ink*d*B) (lo : -100 ≤ q.val j+d) (hi : q.val j+d≤30000)
     (none : q.Only j (q.val j+d) []) : t.start q i s A B ⤳ dead :=
