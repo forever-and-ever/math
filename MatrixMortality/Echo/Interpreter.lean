@@ -13,14 +13,14 @@ open RationalBlock
 
 variable (p : Beacon) (s : Scale) (j : ℕ)
 
-private theorem clock_gain (x : Bool) :
+theorem clock_gain (x : Bool) :
     gain s.r (p.clock j x) = -s.r^(p.b*(p.output j x).length) := by
   have even : p.b*(p.output j x).length%2=0 := by
     rw [Nat.mul_mod,output_even]; simp
   rw [gain,clock_length,clock_sum,neg_pow_of_odd 1 p.b_odd,
     neg_pow_of_even _ even,one_pow,neg_one_mul]
 
-private theorem transport (x : Bool) (ks : List ℕ) (u : ℕ) :
+theorem transport (x : Bool) (ks : List ℕ) (u : ℕ) :
     p.noise s j (p.clock j x++ks) u =
       p.marks s.r (p.output j x) + s.r^(p.b*(p.output j x).length)*p.noise s (j+1) ks u := by
   rw [noise,noise,pulse_append,gain_append,clock_gain,pow_succ]

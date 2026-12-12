@@ -7975,5 +7975,26 @@
 'MatrixMortality.Undecidability.SignedQueue.mortality42_not_computable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MatrixMortality.Echo.Plate.tree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Plate.wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Wired.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Return.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.double_overlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.Return.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.return_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Beacon.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Echo.Plate.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.triangular_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.corner32Reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.corner32_triangular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.Undecidability.SignedQueue.corner32_not_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MatrixMortality.Undecidability.MortalityProblem.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Undecidability.mortality_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

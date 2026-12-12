@@ -44,6 +44,10 @@ tests the computation. Other passages translate a surviving line and adjust
 its residue so that a second successful computation kills it. The earlier
 [five-state proof](audits/five-state-mortality.md) needs only one translation.
 
+For the [upper-right corner](audits/triangular-corner.md), a different initial
+condition gives **R₃(2)** even with two nonsingular upper triangular integer
+matrices. A return to a zero entry does not give a zero product.
+
 M₃(2) needs a genuinely planar mechanism. With two rank-two letters the
 remaining problem is projective incidence for two controls. With ranks three
 and two the plane maps are a whole sequence V Gⁿ U with one common invertible

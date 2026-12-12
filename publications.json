@@ -76,6 +76,11 @@
     },
     {
       "kind": "result",
+      "source": "r3_2.html",
+      "route": "matrix_mortality/r3_2"
+    },
+    {
+      "kind": "result",
       "source": "m4_2.html",
       "route": "matrix_mortality/m4_2"
     },

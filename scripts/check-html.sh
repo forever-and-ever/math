@@ -435,6 +435,7 @@ check_publication m8_2.html 0
 check_publication rational_blocks.html 0
 check_publication planar_mortality.html 0
 check_publication m3_3.html 0
+check_publication r3_2.html 0
 check_publication m4_2.html 0
 check_publication m5_2.html 0
 check_publication m3_2_return_guard.html 0

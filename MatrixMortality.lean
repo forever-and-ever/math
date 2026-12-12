@@ -164,6 +164,7 @@ import MatrixMortality.NearyEncoding
 /- Computable endpoint reductions. -/
 import MatrixMortality.Undecidability.ChangedSeparatorProblems
 import MatrixMortality.Undecidability.PackingProblems
+import MatrixMortality.Undecidability.UniversalCorner32
 import MatrixMortality.Undecidability.UniversalNeary
 
 /- Source-specific obstructions and finite certificates. -/

@@ -54,11 +54,13 @@ private def spray (p : Plate α) (k : ℕ) (child : Option α) (i n : ℕ) (q : 
   | none => q=[]
   | some a => p.Strip (a,offbeat k) (2*i) (2*n) q
 
+variable (d : ℕ)
+
 private theorem halfStep (t : Beat α) (k : ℕ)
     (slot : j=0 ∨ j=p.half) (room : i+n ≤ p.half)
     (h : p.Strip s (j+i) n v) :
     spray p k (t s.1 s.2)[if j=0 then 0 else 1]? i n
-      (batch (p.board t).emit (p.width*k+(j+i)) v) := by
+      (batch (p.scatter t d) (p.width*k+(j+i)) v) := by
   induction n generalizing i v with
   | zero =>
     cases h
@@ -89,13 +91,13 @@ private theorem halfStep (t : Beat α) (k : ℕ)
       have next := ih (by omega : i+1+n≤p.half) tail
       let z := p.addr s (j+i) g
       let u := stripe (p.depth+1) (j+i)
-      have fire : (p.board t).fire z =
-          (t s.1 s.2)[if j=0 then 0 else 1]?.map (p.offset z u) := by
+      have fire : p.route t d z =
+          (t s.1 s.2)[if j=0 then 0 else 1]?.map (p.offset (z+d) u) := by
         change (p.read z).bind _ = _
         rw [p.read_addr s (j+i) bit, Option.bind_some]
-        exact congrArg (Option.map (p.offset z u)) side
+        exact congrArg (Option.map (p.offset (z+d) u)) side
       rw [batch,show p.width*k+(j+i)+1=p.width*k+(j+(i+1)) by omega]
-      unfold Beacon.emit
+      simp only [scatter,burst]
       rw [fire]
       cases child : (t s.1 s.2)[if j=0 then 0 else 1]? with
       | none =>
@@ -103,7 +105,7 @@ private theorem halfStep (t : Beat α) (k : ℕ)
         exact next
       | some x =>
         rw [child] at next
-        have pair (e : ℕ) (b : e<2) := p.place k z i (j+i) x low rank high b
+        have pair (e : ℕ) (b : e<2) := p.place k (z+d) i (j+i) x low rank high b
         change p.Strip (x,offbeat k) (2*(i+1)) (2*n) _ at next
         rw [show 2*(i+1)=2*i+1+1 by omega] at next
         simp only [Option.map_some,spray,List.cons_append,List.nil_append]
@@ -161,11 +163,11 @@ private theorem join (r : List α) (short : r.length ≤ 2) (k : ℕ)
 
 private theorem one (t : Beat α) (small : ∀ a b, (t a b).length≤2) (k : ℕ)
     (h : p.Strip s 0 p.width v) :
-    p.Bundle (direct (stamp t) k s) (batch (p.board t).emit (p.width*k) v) := by
+    p.Bundle (direct (stamp t) k s) (batch (p.scatter t d) (p.width*k) v) := by
   have cut : p.Strip s 0 (p.half+p.half) v := by simpa [width,two_mul] using h
   obtain ⟨a,b,rfl,left,right⟩ := cut.cut
-  have lo := halfStep t k (j := 0) (i := 0) (.inl rfl) (by omega : 0+p.half≤p.half) left
-  have hi := halfStep t k (j := p.half) (i := 0) (.inr rfl)
+  have lo := halfStep d t k (j := 0) (i := 0) (.inl rfl) (by omega : 0+p.half≤p.half) left
+  have hi := halfStep d t k (j := p.half) (i := 0) (.inr rfl)
     (by omega : 0+p.half≤p.half) (by simpa using right)
   simp only [if_true, Nat.add_zero] at lo
   simp only [if_neg p.positive.ne', Nat.add_zero] at hi
@@ -174,15 +176,15 @@ private theorem one (t : Beat α) (small : ∀ a b, (t a b).length≤2) (k : ℕ
 
 theorem Bundle.emit (t : Beat α) (small : ∀ a b, (t a b).length≤2) (k : ℕ)
     (h : p.Bundle q v) :
-    p.Bundle (batch (direct (stamp t)) k q) (batch (p.board t).emit (p.width*k) v) := by
+    p.Bundle (batch (direct (stamp t)) k q) (batch (p.scatter t d) (p.width*k) v) := by
   induction h generalizing k with
   | nil => exact .nil
   | cons head _ ih =>
     rw [batch,batch_append,head.size,← Nat.mul_succ]
-    exact (one t small k head).append (ih (k+1))
+    exact (one d t small k head).append (ih (k+1))
 
 theorem Bundle.reflect (t : Beat α) (small : ∀ a b, (t a b).length≤2)
-    (h : p.Bundle q v) (hit : Drains (p.board t).emit (p.width*k) v n) :
+    (h : p.Bundle q v) (hit : Drains (p.scatter t d) (p.width*k) v n) :
     Ends (direct (stamp t)) k q := by
   induction n using Nat.strong_induction_on generalizing k q v with
   | h n ih =>
@@ -195,11 +197,11 @@ theorem Bundle.reflect (t : Beat α) (small : ∀ a b, (t a b).length≤2)
         (List.length_pos_of_ne_nil empty)
     obtain ⟨m,cost,rest⟩ := Drains.round.mp hit
     rw [h.size,← Nat.mul_add] at rest
-    exact Ends.round.mpr (ih m (by omega) (h.emit t small k) rest)
+    exact Ends.round.mpr (ih m (by omega) (h.emit d t small k) rest)
 
 theorem Bundle.realize (t : Beat α) (small : ∀ a b, (t a b).length≤2)
     (h : p.Bundle q v) (hit : Drains (direct (stamp t)) k q n) :
-    Ends (p.board t).emit (p.width*k) v := by
+    Ends (p.scatter t d) (p.width*k) v := by
   induction n using Nat.strong_induction_on generalizing k q v with
   | h n ih =>
     by_cases empty : q=[]
@@ -209,11 +211,11 @@ theorem Bundle.realize (t : Beat α) (small : ∀ a b, (t a b).length≤2)
     have pos := List.length_pos_of_ne_nil empty
     obtain ⟨m,cost,rest⟩ := Drains.round.mp hit
     rw [Ends.round,h.size,← Nat.mul_add]
-    exact ih m (by omega) (h.emit t small k) rest
+    exact ih m (by omega) (h.emit d t small k) rest
 
-theorem exact_run (p : Plate α) (t : Beat α) (small : ∀ a b, (t a b).length≤2)
+theorem run_iff (p : Plate α) (t : Beat α) (small : ∀ a b, (t a b).length≤2)
     (q : List (Signal α)) :
-    Ends (p.board t).emit 0 (q.flatMap p.canonical) ↔ Ends (direct (stamp t)) 0 q := by
+    Ends (p.scatter t d) 0 (q.flatMap p.canonical) ↔ Ends (direct (stamp t)) 0 q := by
   have code : p.Bundle q (q.flatMap p.canonical) := by
     induction q with
     | nil => exact .nil
@@ -221,8 +223,13 @@ theorem exact_run (p : Plate α) (t : Beat α) (small : ∀ a b, (t a b).length�
   rw [← Nat.mul_zero p.width]
   constructor
   · rintro ⟨_,run⟩
-    simpa using code.reflect t small run
+    simpa using code.reflect d t small run
   · rintro ⟨_,run⟩
-    simpa using code.realize t small run
+    simpa using code.realize d t small run
+
+theorem exact_run (p : Plate α) (t : Beat α) (small : ∀ a b, (t a b).length≤2)
+    (q : List (Signal α)) :
+    Ends (p.board t).emit 0 (q.flatMap p.canonical) ↔ Ends (direct (stamp t)) 0 q :=
+  p.run_iff 0 t small q
 
 end MatrixMortality.Echo.Plate

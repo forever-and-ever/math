@@ -783,6 +783,27 @@
           "target": "mm/m5-2"
         }
       ]
+    },
+    {
+      "id": "mm/r3-2",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "R₃(2) is undecidable",
+      "summary": "Two nonsingular upper triangular matrices suffice for a zero in the upper-right corner. One mark starts the computation and forces a nonempty return.",
+      "href": "/math/matrix_mortality/r3_2/#result",
+      "requires": [
+        "mm/signed-queue",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/r7-2"
+        }
+      ]
     }
   ],
   "views": [
@@ -862,6 +883,7 @@
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
         "mm/z3-2",
+        "mm/r3-2",
         "mm/m3-4",
         "mm/m4-3",
         "mm/m5-2",

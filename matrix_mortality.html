@@ -87,7 +87,7 @@
           <h2 id="frontier">Decidability table<a class="fragment-link" href="#frontier" aria-label="Link to this section">#</a></h2>
           <p>Undecidability is <a class="glossary-term" href="/math/matrix_mortality/glossary/#parameter-monotonicity" title="Undecidability at dimension d with k generators implies it at larger dimensions and generator bounds.">monotone in both parameters</a>: duplicate a generator to increase the count, and <var>A</var> ↦ <var>A</var> ⊕ 0 preserves mortality. The minimal established undecidable cells determine every known undecidable entry above them. Before this series, the minimal mortality cells were M<sub>3</sub>(6), M<sub>5</sub>(4), M<sub>9</sub>(3), and M<sub>15</sub>(2) <a href="https://arxiv.org/abs/1404.0644">[Cassaigne et al. 2014]</a>.</p>
           <p id="planar">In dimension two, <a href="https://arxiv.org/html/2611.06562v1">Quartz, Shevchenko, De Sterck and Liu</a> prove undecidability with 5,798 fixed nonsingular integer matrices and one rank-one matrix. Only its kernel line depends on the input. Their <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">companion Lean proof</a> establishes the bound of 5,799. Astra 6.3’s <a href="/math/matrix_mortality/planar_mortality/#result">construction</a> needs 19 matrices under the same restrictions. Three of them read digits both in the program table and in the arithmetic operations. The minimum is unknown.</p>
-          <p>For the corner bounds, add one dimension to a scalar test, or use the <a href="/math/matrix_mortality/m3_3/#corner">three-dimensional construction</a> with a separate terminal matrix.</p>
+          <p>For the <a href="/math/matrix_mortality/r3_2/#result">corner problem</a>, two upper triangular matrices of order three suffice. Both have nonzero diagonal, so these pairs cannot be mortal.</p>
           <div class="formula plain">
             <math display="block">
               <mtable columnalign="right left">
@@ -101,7 +101,7 @@
                 </mtr>
                 <mtr>
                   <mtd><mi>R</mi><mo>:</mo></mtd>
-                  <mtd><msub><mi>R</mi><mn>3</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo><mo>,</mo><mspace width="0.4em"></mspace><msub><mi>R</mi><mn>4</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>.</mo></mtd>
+                  <mtd><msub><mi>R</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo><mo>.</mo></mtd>
                 </mtr>
               </mtable>
             </math>
@@ -147,6 +147,7 @@
             <tbody>
               <tr><td>Unrestricted integer mortality</td><td><a href="/math/matrix_mortality/planar_mortality/#result">19 generators in dimension two</a>, <a href="/math/matrix_mortality/m3_3/#result">three in dimension three</a>, or <a href="/math/matrix_mortality/m4_2/#result">two in dimension four</a>; then <a href="/math/matrix_mortality/glossary/#parameter-monotonicity">pad</a>.</td></tr>
               <tr><td>Two fixed matrices and a fixed test row</td><td>The <a href="/math/matrix_mortality/m3_3/#scalar">signed queue</a> needs only three dimensions. Only the starting column varies.</td></tr>
+              <tr><td>One designated entry</td><td>The <a href="/math/matrix_mortality/r3_2/#result">upper-right corner</a> of a nonempty product of two upper triangular matrices of order three.</td></tr>
               <tr><td>A direct proof from a binary tag system</td><td><a href="/math/matrix_mortality/rational_blocks/#stroke-digit">Rational block digits</a> trade a fourth matrix for a shorter construction.</td></tr>
               <tr><td>Four-pair correspondence with a fixed boundary</td><td><a href="/math/matrix_mortality/m3_5/#four-tiles">Tile synchronization</a> and its <a href="/math/matrix_mortality/m3_5/#assembly">triangular integer representation</a>.</td></tr>
               <tr><td>Integer scalar controls fixing <math><msub><mi>e</mi><mn>1</mn></msub></math></td><td>Adjoin a leading <math><mn>1</mn><mo>×</mo><mn>1</mn></math> identity block to each <a href="/math/matrix_mortality/m3_3/#scalar">three-dimensional control</a> and prepend zero to both test vectors. This gives two controls in dimension four. For word-by-word compilers see the <a href="/math/matrix_mortality/paired_scalar_series/#result">paired series</a> and <a href="/math/matrix_mortality/binary_compilers/#scalar-six">binary compiler</a>.</td></tr>
@@ -375,7 +376,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/m3_3/#scalar">Z₃(2) is undecidable</a>, <a href="/math/matrix_mortality/m4_2/#result">M₄(2) is undecidable</a></dd>
+                    <dd><a href="/math/matrix_mortality/m3_3/#scalar">Z₃(2) is undecidable</a>, <a href="/math/matrix_mortality/m4_2/#result">M₄(2) is undecidable</a>, <a href="/math/matrix_mortality/r3_2/#result">R₃(2) is undecidable</a></dd>
                   </div>
                 </dl>
               </li>
@@ -657,7 +658,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/m8_2/#result">M₉(2) is undecidable</a>, <a href="/math/matrix_mortality/m8_2/#result">M₈(2) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">M₃(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">M₄(3) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a>, <a href="/math/matrix_mortality/m5_2/#result">M₅(2) is undecidable</a>, <a href="/math/matrix_mortality/m3_3/#scalar">Z₃(2) is undecidable</a>, <a href="/math/matrix_mortality/m4_2/#result">M₄(2) is undecidable</a></dd>
+                    <dd><a href="/math/matrix_mortality/m8_2/#result">M₉(2) is undecidable</a>, <a href="/math/matrix_mortality/m8_2/#result">M₈(2) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#three-coordinates">M₃(4) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#parity">M₄(3) is undecidable</a>, <a href="/math/matrix_mortality/rational_blocks/#six-states">M₆(2) is undecidable</a>, <a href="/math/matrix_mortality/m5_2/#result">M₅(2) is undecidable</a>, <a href="/math/matrix_mortality/m3_3/#scalar">Z₃(2) is undecidable</a>, <a href="/math/matrix_mortality/m4_2/#result">M₄(2) is undecidable</a>, <a href="/math/matrix_mortality/r3_2/#result">R₃(2) is undecidable</a></dd>
                   </div>
                 </dl>
               </li>
@@ -746,6 +747,25 @@
                   <div>
                     <dt>Used by</dt>
                     <dd><a href="/math/matrix_mortality/m3_3/#result">M₃(3) is undecidable</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/r3-2">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/r3_2/#result"><b>R₃(2) is undecidable</b></a>
+                </p>
+                <p class="module-summary">Two nonsingular upper triangular matrices suffice for a zero in the upper-right corner. One mark starts the computation and forces a nonempty return.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/m3_3/#machine">The signed queue</a>, <a href="/math/matrix_mortality/m8_2/#unreduced-clearing">Denominator clearing</a></dd>
+                  </div>
+                  <div>
+                    <dt>Strengthens</dt>
+                    <dd><a href="/math/matrix_mortality/binary_compilers/#consequences">R₇(2) is undecidable</a></dd>
                   </div>
                 </dl>
               </li>

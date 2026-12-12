@@ -27,6 +27,11 @@ plane. A correct run maps the plane onto a line; incorrect runs can steer
 the line into the kernel of a second correct run.
 [Proof](m4_2.html) · [Lean reduction](MatrixMortality/Undecidability/UniversalMortality42.lean).
 
+For a zero in the upper-right corner, two upper triangular integer matrices of
+order three suffice. The identity already passes this test. The [one-mark
+construction](r3_2.html) makes a nonempty return equivalent to halting. Unlike
+the mortality instances, every product is nonsingular.
+
 The [archive](Verification/Archive.lean) checks the earlier mortality bounds.
 Their other conclusions do not follow from padding: fixed-boundary correspondence,
 scalar reachability with a common first column and exact realizations of prescribed
@@ -43,6 +48,7 @@ Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
 - [M₂(19)](planar_mortality.html): 18 fixed matrices and one variable rank-one matrix
 - [M₃(3)](m3_3.html): `Z₃(2)` with fixed controls and row, and `M₃(3)`
+- [R₃(2)](r3_2.html): a first return to the upper-right zero
 - [M₄(2)](m4_2.html): the signed queue with one temporary coordinate
 - [M₅(2)](m5_2.html): the binary five-state pair
 - [M₃(5)](m3_5.html): `GPCP(4)` and `M₃(5)`

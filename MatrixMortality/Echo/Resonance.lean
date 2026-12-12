@@ -40,7 +40,7 @@ private theorem front_pulse : (-1:ℚ)^j*pulse r (p.front j) = -phase j ∧
   · rw [gain,← mul_assoc,coeff,one_mul,← pow_add,Nat.add_sub_of_le (by omega)]
     exact neg_pow_of_odd _ (by omega)
 
-private theorem left_score (unit : 1-r^p.b≠0) :
+theorem left_score (unit : 1-r^p.b≠0) :
     (-1:ℚ)^j*(pulse r (p.left j)+gain r (p.left j)*rest r p.b) =
         -phase j - r^(p.h+1)/(1-r^p.b) ∧
     (-1:ℚ)^j*gain r (p.left j)=r^(p.h+1)*(r^p.b)^p.before j := by

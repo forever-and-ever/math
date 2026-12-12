@@ -20,11 +20,18 @@ structure Beacon where
   fire : ℕ → Option ℕ
   safe : ∀ i j, fire i=some j → j<period ∧ (i+j)%2=1
 
-/-- Raw nodes, in the order in which they are produced. -/
-def Beacon.emit (b : Beacon) : Rule ℕ := fun k i =>
-  match b.fire i with
+/-- Raw children at a given residue of the output clock. -/
+def burst (m : ℕ) (f : ℕ → Option ℕ) (k i : ℕ) :=
+  match f i with
   | none => []
-  | some j => [(2*k+j)%b.period,(2*k+j+1)%b.period]
+  | some j => [(k+j)%m,(k+j+1)%m]
+
+/-- Raw nodes when the initial end of the tape has residue d. -/
+def Beacon.fromPhase (b : Beacon) (d : ℕ) : Rule ℕ :=
+  fun k => burst b.period b.fire (2*k+d)
+
+/-- Raw nodes for a tape occupying whole periods. -/
+abbrev Beacon.emit (b : Beacon) := b.fromPhase 0
 
 namespace Plate
 variable {α : Type} (p : Plate α)
@@ -59,7 +66,7 @@ theorem read_addr (s : Signal α) (i : ℕ) {g : ℕ} (bit : g<2) :
 def offset (a u : ℕ) (x : α) :=
   (p.span-2*u+2*4^(p.tag x+2)+7*(1-a%2))%p.span
 
-private theorem offset_safe (a u : ℕ) (x : α) :
+theorem offset_safe (a u : ℕ) (x : α) :
     p.offset a u x < p.span ∧ (a+p.offset a u x)%2=1 := by
   refine ⟨Nat.mod_lt _ p.span_pos,?_⟩
   have even := p.span_even
@@ -72,12 +79,20 @@ private theorem offset_safe (a u : ℕ) (x : α) :
 def choose (t : Beat α) (s : Signal α) (r : ℕ) :=
   (t s.1 s.2)[if r<p.half then 0 else 1]?
 
+/-- Choose the low correction for a given output-clock parity. -/
+noncomputable def route (t : Beat α) (d a : ℕ) :=
+  (p.read a).bind fun z => (p.choose t z.1 z.2).map (p.offset (a+d) z.2)
+
+/-- Logical output after cancelling the initial clock offset. -/
+noncomputable def scatter (t : Beat α) (d : ℕ) : Rule ℕ :=
+  fun k => burst p.span (p.route t d) (2*k)
+
 /-- Install a finite rule in the table. -/
 noncomputable def board (t : Beat α) : Beacon where
   period := p.span
   pos := p.span_pos
   even := p.span_even
-  fire a := (p.read a).bind fun z => (p.choose t z.1 z.2).map (p.offset a z.2)
+  fire := p.route t 0
   safe := by
     intro i j h
     obtain ⟨z,_,out⟩ := Option.bind_eq_some_iff.mp h

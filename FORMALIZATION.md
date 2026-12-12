@@ -42,6 +42,19 @@ erase the surviving line. `pair_iff` covers both exterior waits and pure clock w
 See the [audit and integer example](audits/five-state-mortality.md). Astra 6.3,
 elicited by @eternalism_4eva.
 
+## Upper-right corner
+
+[SignedQueue.corner32Reduction](MatrixMortality/Undecidability/UniversalCorner32.lean)
+targets `ZeroCorner` on two integer matrices of order three. The theorem
+`corner32_triangular` certifies that both are upper triangular with nonzero
+diagonal on every input. In [Corner](MatrixMortality/Corner), `Return.opening`
+forces the first block, `double_overlay` rules out a concealed mark in the last,
+and `return_iff` characterizes extinction. `Plate.tree_iff` loads the entire
+input from one mark. The control matrices, including the input-dependent
+radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
+[arithmetic audit](audits/triangular-corner.md). Astra 6.3, elicited by
+@eternalism_4eva.
+
 ## Planar mortality
 
 [Planar.Street.planar_19](planar/Planar/StreetEnd.lean) fixes 18 nonsingular

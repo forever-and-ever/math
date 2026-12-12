@@ -71,4 +71,35 @@ theorem binary_orbit {n : ℕ} (m : Bool → Square (Fin n) ℚ)
     obtain ⟨w,h⟩ := run t
     exact ⟨w,by rwa [h]⟩
 
+/-- Split off the leftmost letter to exclude the empty product, even when
+the initial state itself passes the test. -/
+theorem positive_orbit {n : ℕ} (m : Bool → Square (Fin n) ℚ)
+    (v : List ℕ → ℕ → Fin n → ℚ)
+    (tick : ∀ g t, m false *ᵥ v g t = v g (t+1))
+    (push : ∀ g t, m true *ᵥ v g t = v (g ++ [t]) 0)
+    (p : (Fin n → ℚ) → Prop) :
+    (∃ word, word ≠ [] ∧ p (wordProduct m word *ᵥ v [] 0)) ↔
+      ∃ g t, (g≠[] ∨ t≠0) ∧ p (v g t) := by
+  have tail (a : Bool) :
+      (∃ w, p (wordProduct m (a::w) *ᵥ v [] 0)) ↔ ∃ g t, p (m a *ᵥ v g t) := by
+    simp only [wordProduct_cons,← Matrix.mulVec_mulVec]
+    exact binary_orbit m v tick push (fun x => p (m a *ᵥ x))
+  constructor
+  · rintro ⟨w,live,hit⟩
+    obtain ⟨a,w,rfl⟩ := List.exists_cons_of_ne_nil live
+    obtain ⟨g,t,endAt⟩ := (tail a).mp ⟨w,hit⟩
+    cases a with
+    | false => exact ⟨g,t+1,.inr (by omega),tick g t ▸ endAt⟩
+    | true => exact ⟨g++[t],0,.inl (by simp),push g t ▸ endAt⟩
+  · rintro ⟨g,t,live,hit⟩
+    suffices ∃ a w, p (wordProduct m (a::w) *ᵥ v [] 0) by
+      obtain ⟨a,w,h⟩ := this
+      exact ⟨a::w,by simp,h⟩
+    cases t with
+    | succ t => exact ⟨false,(tail false).mpr ⟨g,t,by rw [tick]; exact hit⟩⟩
+    | zero =>
+      cases g using List.reverseRecOn with
+      | nil => simp at live
+      | append_singleton w x => exact ⟨true,(tail true).mpr ⟨w,x,by rw [push]; exact hit⟩⟩
+
 end MatrixMortality.Unary

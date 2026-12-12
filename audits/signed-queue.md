@@ -49,5 +49,6 @@ to (q(d−by), px, −qy). Checking the dot product before each of the first
 each break the zero. This replay exercises signs, multiplication order
 and tail alignment. The universal quantifiers come from Lean, not the replay.
 
-The designated-corner consequences in the exposition are separate paper
-arguments. They are not premises of the formal mortality reduction.
+The [upper-right corner proof](triangular-corner.md) uses the same packet and
+clock identities. Its initial column already passes the test, so excluding the
+empty word requires a separate argument.

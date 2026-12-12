@@ -93,6 +93,25 @@ theorem single (s : Scale) (i : ℕ) :
     (one s).digit i = if i=0 then 1 else 0 := by
   cases i <;> simp [one,finite,List.getD]
 
+/-- Recover all prescribed digits, with no bound on the nonnegative guesses. -/
+theorem recover (spec : s.Stream) (ds : List ℕ) {b : ℤ}
+    (bound : spec.Bound b) (room : b<s.q) (eq : value s.r ds=spec.val 0) (i : ℕ) :
+    (ds.getD i 0 : ℤ) = spec.digit i := by
+  let diff := spec.add ((finite s ds).times (-1))
+  have zero : diff.val 0=0 := by simp [diff,add,times,finite,eq]
+  have up (t : ℕ) : diff.digit t<s.q := by
+    have upper := le_trans (le_abs_self _) (bound t)
+    change spec.digit t + -1*(ds.getD t 0 : ℤ)<s.q
+    omega
+  have lo (t : ℕ) (long : t≥ds.length) : -s.q<diff.digit t := by
+    have lower := abs_le.mp (bound t)
+    change -s.q<spec.digit t + -1*(ds.getD t 0 : ℤ)
+    rw [List.getD_eq_default _ _ long]
+    omega
+  have same := diff.isolate zero up ⟨_,lo⟩ i
+  change spec.digit i + -1*(ds.getD i 0 : ℤ)=0 at same
+  omega
+
 /-- Compare a finite nonnegative word with prescribed digits, a
 terminal correction and an unknown remote continuation. -/
 theorem observe (v u w : s.Stream) (m : ℤ) (room : 8*m<s.q)
@@ -102,28 +121,16 @@ theorem observe (v u w : s.Stream) (m : ℤ) (room : 8*m<s.q)
     {i : ℕ} (hi : i<h) :
     (ds.getD i 0 : ℤ) = v.digit i - (u.delay n).digit i := by
   let spec := (v.add ((u.delay n).times (-1))).add (w.delay h)
-  let diff := spec.add ((finite s ds).times (-1))
-  have lim := (small.add ((cap.delay n).times (-1))).add (tail.delay h)
-  have bound : spec.Bound (2*m+|-1| * m+4*m) := lim
-  have zero : diff.val 0=0 := by
-    simp only [diff,spec,add,times,delay_zero,Int.cast_neg,Int.cast_one,finite,List.drop_zero,eq]
-    ring
-  have up (t : ℕ) : diff.digit t<s.q := by
-    have le := le_trans (le_abs_self _) (bound t)
-    change spec.digit t + -1*(ds.getD t 0 : ℤ)<s.q
-    norm_num at le
+  have bound : spec.Bound (2*m+|-1| * m+4*m) :=
+    (small.add ((cap.delay n).times (-1))).add (tail.delay h)
+  have budget : 2*m+|-1| * m+4*m<s.q := by
     have := (abs_nonneg _).trans (cap 0)
+    norm_num
     omega
-  have lo (t : ℕ) (long : t≥ds.length) : -s.q<diff.digit t := by
-    have le := abs_le.mp (bound t)
-    change -s.q<spec.digit t + -1*(ds.getD t 0 : ℤ)
-    rw [List.getD_eq_default _ _ long]
-    norm_num at le
-    have := (abs_nonneg _).trans (cap 0)
-    omega
-  have same := diff.isolate zero up ⟨_,lo⟩ i
-  change v.digit i + -1*(u.delay n).digit i+(w.delay h).digit i+
-    -1*(ds.getD i 0 : ℤ)=0 at same
+  have same := spec.recover ds bound budget (by
+    simp only [spec,add,times,delay_zero,Int.cast_neg,Int.cast_one,eq]
+    ring) i
+  change (ds.getD i 0 : ℤ) = v.digit i + -1*(u.delay n).digit i+(w.delay h).digit i at same
   rw [show (w.delay h).digit i=0 from if_pos hi] at same
   omega
 

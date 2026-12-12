@@ -8,6 +8,7 @@ import MatrixMortality.ReturnGuardExamples
 import MatrixMortality.ReturnGuardSmith
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
+import MatrixMortality.Undecidability.UniversalCorner32
 import Verification.Archive
 import Verification.Frontier
 

@@ -68,15 +68,15 @@ theorem blank_iff (i : ℕ) (w : List Bool) :
   | cons a w ih =>
     cases a <;> simp [nodes,ih,List.replicate_succ]
 
-private theorem produce (j k u : ℕ) (phase : u%b.period=(2*k)%b.period) :
-    b.nodes u (b.output j true) = b.emit k (j%b.period) := by
+private theorem produce (d j k u : ℕ) (phase : u%b.period=(2*k+d)%b.period) :
+    b.nodes u (b.output j true) = b.fromPhase d k (j%b.period) := by
   cases act : b.fire (j%b.period) with
-  | none => simp [output,emit,act]
+  | none => simp [output,fromPhase,burst,act]
   | some i =>
-    have shift (n : ℕ) : (u+n)%b.period=(2*k+n)%b.period := by
+    have shift (n : ℕ) : (u+n)%b.period=(2*k+d+n)%b.period := by
       rw [Nat.add_mod u,phase,← Nat.add_mod]
-    simp [output,emit,act,nodes_append,nodes,Nat.add_assoc,shift,
-      add_left_comm (2*k) b.period]
+    simp [output,fromPhase,burst,act,nodes_append,nodes,Nat.add_assoc,shift,
+      add_left_comm (2*k+d) b.period]
 
 /-- Eventually only blank cells remain. -/
 inductive Extinct : ℕ → List Bool → Prop
@@ -84,28 +84,28 @@ inductive Extinct : ℕ → List Bool → Prop
   | tick {j : ℕ} {x : Bool} {w : List Bool} :
       Extinct (j+1) (w++b.output j x) → Extinct j (x::w)
 
-variable {b} {w : List Bool} {k j n : ℕ}
+variable {b} {w : List Bool} {d k j n : ℕ}
 
 private theorem shift (x : Bool) (j k : ℕ)
-    (phase : (j+(x::w).length)%b.period=(2*k)%b.period) :
-    (j+1+(w++b.output j x).length)%b.period=(2*(k+x.toNat))%b.period := by
+    (phase : (j+(x::w).length)%b.period=(2*k+d)%b.period) :
+    (j+1+(w++b.output j x).length)%b.period=(2*(k+x.toNat)+d)%b.period := by
   have pass := congrArg (fun a => (a+2*x.toNat)%b.period) phase
   rw [List.length_append,b.output_size]
   rw [show j+1+(w.length+(2*b.period+2*x.toNat))=
     j+(x::w).length+2*x.toNat+b.period+b.period by simp; omega,Nat.add_mod_right,
-    Nat.add_mod_right,mul_add]
+    Nat.add_mod_right,mul_add,add_right_comm (2*k) (2*x.toNat)]
   simpa only [Nat.mod_add_mod] using pass
 
 private theorem active (j k : ℕ)
-    (phase : (j+(true::w).length)%b.period=(2*k)%b.period) :
+    (phase : (j+(true::w).length)%b.period=(2*k+d)%b.period) :
     b.nodes (j+1) (w++b.output j true) =
-      b.nodes (j+1) w ++ b.emit k (j%b.period) := by
-  rw [nodes_append,produce b j k]
+      b.nodes (j+1) w ++ b.fromPhase d k (j%b.period) := by
+  rw [nodes_append,produce b d j k]
   rwa [show j+1+w.length=j+(true::w).length by simp; omega]
 
 private theorem reflect (run : b.Extinct j w)
-    (phase : (j+w.length)%b.period=(2*k)%b.period) :
-    Ends b.emit k (b.nodes j w) := by
+    (phase : (j+w.length)%b.period=(2*k+d)%b.period) :
+    Ends (b.fromPhase d) k (b.nodes j w) := by
   induction run generalizing k with
   | blank empty => rw [empty]; exact ⟨0,.nil _⟩
   | @tick j x w _ ih =>
@@ -117,13 +117,13 @@ private theorem reflect (run : b.Extinct j w)
       obtain ⟨m,hit⟩ := next
       exact ⟨m+1,.cons hit⟩
 
-private theorem realize (run : Drains b.emit k (b.nodes j w) n)
-    (phase : (j+w.length)%b.period=(2*k)%b.period) :
+private theorem realize (run : Drains (b.fromPhase d) k (b.nodes j w) n)
+    (phase : (j+w.length)%b.period=(2*k+d)%b.period) :
     b.Extinct j w := by
   induction n using Nat.strong_induction_on generalizing j k w with
   | h n ih =>
-    suffices ∀ (p q : List Bool), (j+(p++q).length)%b.period=(2*k)%b.period →
-        Drains b.emit k (b.nodes j (p++q)) n → b.nodes (j+p.length) q=[] →
+    suffices ∀ (p q : List Bool), (j+(p++q).length)%b.period=(2*k+d)%b.period →
+        Drains (b.fromPhase d) k (b.nodes j (p++q)) n → b.nodes (j+p.length) q=[] →
         b.Extinct j (p++q) from by
       simpa using this w [] (by simpa) (by simpa) rfl
     intro p
@@ -175,9 +175,13 @@ theorem initial_nodes (b : Beacon) (q : List ℕ) (valid : ∀ i ∈ q, i<b.peri
     b.nodes 0 (b.initial q)=q := by
   simp [initial,nodes_append,(b.read_input q valid 0 (dvd_zero _)).1]
 
+theorem phase_iff (phase : (j+w.length)%b.period=(2*k+d)%b.period) :
+    b.Extinct j w ↔ Ends (b.fromPhase d) k (b.nodes j w) :=
+  ⟨fun h => reflect h phase,fun ⟨_,run⟩ => realize run phase⟩
+
 theorem extinct_iff (phase : (j+w.length)%b.period=(2*k)%b.period) :
     b.Extinct j w ↔ Ends b.emit k (b.nodes j w) :=
-  ⟨fun h => reflect h phase,fun ⟨_,run⟩ => realize run phase⟩
+  phase_iff (d := 0) phase
 
 theorem initial_size (b : Beacon) (q : List ℕ) (valid : ∀ i ∈ q, i<b.period) :
     b.period ∣ (b.initial q).length := by
