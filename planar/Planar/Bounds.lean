@@ -4,7 +4,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Linear certificates for the pulse calculation
 
-Each exponent has a known residue modulo nine. Its remaining part
+Each exponent has a known residue modulo seven. Its remaining part
 is a linear form in the input lengths and any later split times.
 A certificate of nonnegativity lists inequalities to add. Index
 zero selects another copy of the strict opposite of the claim.
@@ -12,7 +12,7 @@ zero selects another copy of the strict opposite of the claim.
 
 namespace Planar.Sieve.Calendar
 
-/-- Coefficients of the ninefold part. New variables go at the front. -/
+/-- Coefficients of the sevenfold part. New variables go at the front. -/
 abbrev Weights := List Int
 
 namespace Weights
@@ -61,18 +61,18 @@ theorem dot_zero (a : Weights) (v : List Int) (h : a.all (· == 0)) :
 
 end Weights
 
-/-- The exponent c + 9⟨w,v⟩. -/
+/-- The exponent c + 7⟨w,v⟩. -/
 structure Form where
-  /-- Constant term, fixing the exponent modulo nine. -/
+  /-- Constant term, fixing the exponent modulo seven. -/
   c : Int
-  /-- Coefficients of the integer variables after factoring out nine. -/
+  /-- Coefficients of the integer variables after factoring out seven. -/
   w : Weights
   deriving BEq, ReflBEq, LawfulBEq
 
 namespace Form
 
 /-- Evaluate the exponent at integer parameters. -/
-def atV (x : Form) (v : List Int) := x.c + 9 * x.w.dot v
+def atV (x : Form) (v : List Int) := x.c + 7 * x.w.dot v
 
 /-- Add a fixed displacement. -/
 def move (x : Form) (n : Int) : Form := ⟨x.c+n,x.w⟩
@@ -89,7 +89,7 @@ def diff (x y : Form) := x.plus (y.scale (-1))
 /-- Keep the exponent unchanged when introducing a new first variable. -/
 def push (x : Form) : Form := ⟨x.c,0::x.w⟩
 
-/-- An independent time with prescribed residue modulo nine. -/
+/-- An independent time with prescribed residue modulo seven. -/
 def fresh (x : Form) (r : Int) : Form := ⟨r,1::x.w.map (fun _ => 0)⟩
 
 variable (x y : Form) (v : List Int) (n : Int)
@@ -107,16 +107,16 @@ theorem diff_at : (x.diff y).atV v=x.atV v-y.atV v := by
 
 theorem push_at : x.push.atV (n::v)=x.atV v := by simp [push,atV,Weights.dot]
 
-theorem fresh_at (r : Int) : (x.fresh r).atV (n::v)=r+9*n := by
+theorem fresh_at (r : Int) : (x.fresh r).atV (n::v)=r+7*n := by
   have h := Weights.dot_zero (x.w.map (fun _ => 0)) v (by simp)
   simp only [fresh,atV,Weights.dot,h,one_mul,add_zero]
 
-theorem phase : x.atV v%9=x.c%9 := by unfold atV; omega
+theorem phase : x.atV v%7=x.c%7 := by unfold atV; omega
 
 /-- Rounding each constraint before summing is valid for integer variables. -/
-def lower (x : Form) : Form := ⟨x.c/9,x.w⟩
+def lower (x : Form) : Form := ⟨x.c/7,x.w⟩
 
-/-- Evaluate without the factor of nine, for rounded bounds. -/
+/-- Evaluate without the factor of seven, for rounded bounds. -/
 def small (x : Form) (v : List Int) := x.c+x.w.dot v
 
 theorem lower_nonneg : 0≤x.lower.small v ↔ 0≤x.atV v := by

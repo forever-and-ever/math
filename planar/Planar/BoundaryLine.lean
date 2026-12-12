@@ -13,14 +13,14 @@ namespace Ribbon
 variable (r : Ribbon)
 
 /-- Attach the periodic table to x/(y−Zx), with a tilt of (P−1)ink. -/
-def load := (Pipe.port 1 0 1 (-1) (by decide) (by decide)).chain
+def load := (Pipe.port 1 1 (-1) (by decide) (by decide)).chain
   (Pipe.change (tilt*r.base) (r.word 0) 0 r.base
     (fun h => r.safe ((codingPrime_isPrime.int_dvd_mul h).resolve_left tilt_unit)) r.safe)
 
 theorem load_act (x y : Int) :
     SameLine (r.load.act (ray 1 (Z*x) y)) (r.frame 0 false x (y-Z*x)) := by
   refine Pipe.follow (Pipe.port_act _ _ _ _) ?_
-  rw [wire,Pipe.change_act,frame,num,show dye false=0 by rfl,Z]
+  rw [ray,Pipe.change_act,frame,num,show dye false=0 by rfl,Z]
   exact scaled (s := P) (by decide) (by ring) (by ring)
 
 /-- Numerator and denominator after the delimiter pulse. -/
@@ -28,7 +28,7 @@ def tail (n : Nat) := r.num 0 true (Z^n) (1-Z^(n+1))
 /-- Common denominator of the table and unary streams. -/
 def den (n : Nat) := r.base*(1-Z^(n+1))
 
-/-- The six guard bits followed by the digit −1. -/
+/-- The ten guard bits followed by the digit −1. -/
 def signature := Key.stop.map dye ++ [-ink]
 /-- The last digit, where a command can fire or the query can end. -/
 def marker (n : Nat) := wrap [-ink] (r.tail n) (r.den n)
@@ -43,7 +43,7 @@ theorem align (n : Nat) : Spells (r.gate n) (Key.stop.map dye) (r.marker n) := b
   rw [gate,signature,wrap_append]
   exact wrapped _ _ (r.unit (unit_period n))
 
-theorem gateStep {i : Nat} {b : Bool} (n : Nat) (ok : b → 9 ∣ i)
+theorem gateStep {i : Nat} {b : Bool} (n : Nat) (ok : b → 7 ∣ i)
     (edge : r.cell i=.endMark) : r.frame i b 1 (1-Z^(n+1))=r.gate n := by
   have time := r.reset ((r.delimiter i).mp edge)
   have grid := r.spaced i (by rw [edge]; decide)
@@ -66,7 +66,7 @@ theorem strip_act (n : Nat) :
     SameLine (r.strip.act (r.frame 0 true (Z^n) (1-Z^(n+1)))) (idle (n+1)) := by
   have u : r.base≠0 := fun h => r.safe (h ▸ dvd_zero _)
   have nz := mul_ne_zero (mul_ne_zero (by decide : tilt≠0) u) u
-  rw [strip,frame,Pipe.change_act,idle,ray,wire]
+  rw [strip,frame,Pipe.change_act,idle,ray]
   refine ⟨((tilt*r.base*r.base : Int) : Rat)/P, ?_, ?_⟩
   · exact div_ne_zero (by exact_mod_cast nz) (by decide)
   · simp only [num,show dye true=ink by rfl,Z,integerVector,Vec2.scale]

@@ -21,16 +21,8 @@ def value (z : Int) (v : List Int) : Series → Rat
   | [] => 0
   | (x,d)::l => (z : Rat)^x.atV v*d+value z v l
 
-/-- Estimate for the magnitude of any coefficient, including coincidences. -/
-def mass : Series → Int
-  | [] => 0
-  | (_,d)::l => |d|+mass l
-
 /-- Embed a sum into a region with one more coordinate. -/
 def push (a : Series) : Series := a.map fun (x,d) => (x.push,d)
-
-/-- Shift all exponents by an integer. -/
-def slide (a : Series) (n : Int) : Series := a.map fun (x,d) => (x.move n,d)
 
 /-- Divide through by the selected monomial. -/
 def align (a : Series) (k : Form) : Series := a.map fun (x,d) => (x.diff k,d)
@@ -105,15 +97,6 @@ theorem align_at (hz : (z : Rat) ≠ 0) (k : Form) :
     change _= _*value z v ((x.diff k,d)::align a k)
     rw [value,value,Form.diff_at,mul_add,← mul_assoc,← zpow_add₀ hz,
       show k.atV v+(x.atV v-k.atV v)=x.atV v by ring,← ih]
-
-theorem slide_at (hz : (z : Rat) ≠ 0) (n : Int) :
-    value z v (a.slide n)=(z : Rat)^n*value z v a := by
-  induction a with
-  | nil => simp [value,slide]
-  | cons p a ih =>
-    obtain ⟨x,d⟩ := p
-    change value z v ((x.move n,d)::slide a n)=_
-    rw [value,value,Form.move_at,ih,zpow_add₀ hz]; ring
 
 theorem delay_at (hz : (z : Rat) ≠ 0) (k : Form) :
     value z v (a.delay k)=(z : Rat)^k.atV v*value z v a := by

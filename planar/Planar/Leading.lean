@@ -3,16 +3,14 @@ import Planar.Series
 /-!
 # Isolating a pulse
 
-The least exponent determines the next event. Clearing the power
-also controls the next coefficient, needed when a positive pulse
-arrives on a second split.
+The least exponent determines the next event. All higher terms
+leave an integer multiple of the block base after alignment.
 -/
 
 namespace Planar.Sieve.Calendar
 
-/-- Two coefficients at the front of the signal. -/
-def Low (z : Int) (u : Rat) (d : Int) (m : Int) : Prop :=
-  ∃ i j : Int, |i| ≤ m ∧ u=d+z*(i+z*(j : Rat))
+/-- The low coefficient of an integral signal. -/
+def Low (z : Int) (u : Rat) (d : Int) := ∃ i : Int, u=d+z*(i : Rat)
 
 namespace Series
 open Form Region
@@ -34,35 +32,31 @@ def above (s : Region) (k : Form) : Series → List (List Nat) → Bool
 variable {z : Int} {v : List Int} {s : Region} {k x : Form}
 
 private theorem higher (d : Int) (h : k.atV v<x.atV v) :
-    Low z ((z : Rat)^(x.diff k).atV v*d) 0 |d| := by
-  rw [diff_at]
-  rcases eq_or_lt_of_le (show k.atV v+1≤x.atV v by omega) with one|many
-  · exact ⟨d,0,le_rfl,by rw [show x.atV v-k.atV v=1 by omega]; simp⟩
-  · obtain ⟨n,hn⟩ := Int.eq_ofNat_of_zero_le
-      (show 0≤x.atV v-k.atV v-2 by omega)
-    refine ⟨0,z^n*d,by simp,?_⟩
-    rw [show x.atV v-k.atV v=↑(n+2) by omega,zpow_natCast,pow_add]
-    push_cast
-    ring
+    Low z ((z : Rat)^(x.diff k).atV v*d) 0 := by
+  obtain ⟨n,hn⟩ := Int.eq_ofNat_of_zero_le (show 0≤x.atV v-k.atV v-1 by omega)
+  refine ⟨z^n*d,?_⟩
+  rw [diff_at,show x.atV v-k.atV v=↑(n+1) by omega,zpow_natCast,pow_succ]
+  push_cast
+  ring
 
-private theorem sum_low {x y : Rat} {d e a b : Int} (h : Low z x d a) (g : Low z y e b) :
-    Low z (x+y) (d+e) (a+b) := by
-  obtain ⟨i,j,hi,rfl⟩ := h
-  obtain ⟨u,w,hu,rfl⟩ := g
-  exact ⟨i+u,j+w,(abs_add_le _ _).trans (add_le_add hi hu),by push_cast; ring⟩
+private theorem sum_low {x y : Rat} {d e : Int} (h : Low z x d) (g : Low z y e) :
+    Low z (x+y) (d+e) := by
+  obtain ⟨i,rfl⟩ := h
+  obtain ⟨u,rfl⟩ := g
+  exact ⟨i+u,by push_cast; ring⟩
 
 theorem isolate (h : s.Holds v) {w : List (List Nat)} {a : Series}
     (check : above s k a w=true) :
-    Low z (value z v (a.align k)) (count k a) (mass a) := by
+    Low z (value z v (a.align k)) (count k a) := by
   induction a generalizing w with
-  | nil => exact ⟨0,0,le_rfl,by simp [value,align,count]⟩
+  | nil => exact ⟨0,by simp [value,align,count]⟩
   | cons p a ih =>
     obtain ⟨x,d⟩ := p
-    change Low z (value z v ((x.diff k,d)::align a k)) _ _
-    rw [value,count,mass]
+    change Low z (value z v ((x.diff k,d)::align a k)) _
+    rw [value,count]
     by_cases eq : x==k
     · have step : above s k a w=true := by simpa [above,eq] using check
-      exact sum_low ⟨0,0,by simp,by rw [eq_of_beq eq,diff_at]; simp⟩ (ih step)
+      exact sum_low ⟨0,by rw [eq_of_beq eq,diff_at]; simp⟩ (ih step)
     · cases w with
       | nil => simp [above,eq] at check
       | cons i w =>

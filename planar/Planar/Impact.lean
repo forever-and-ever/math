@@ -1,4 +1,4 @@
-import Planar.Tariff
+import Planar.Mark
 
 /-!
 # A landing fixes the slot
@@ -8,8 +8,8 @@ cleared equation are smaller than the prime, even on an attempted escape
 from the range of slots. The remaining equation acts on the counter.
 -/
 
-namespace Planar.Drum.Scale
-open Mortality Sieve
+namespace Planar.Shuttle.Scale
+open Mortality
 variable {g : Scale} {p m t j y : Nat} {r : Ratio}
 
 theorem stamp_at (low : j≤limit) (tag : pin j ∣ m) :
@@ -21,13 +21,13 @@ theorem Code.at_slot (h : g.Code p y t) (low : j≤limit) :
   rw [h]
   simpa only [zero_add] using ((dvd_mul_of_dvd_left (g.clear j low) y).modEq_zero_nat.add_right t)
 
-theorem Code.drop (src : g.Code p y t) (step : p=m+period)
+theorem Code.drop (src : g.Code p y t) (step : p=m+stepSize)
     (hi : t≤limit) (low : j≤limit) (tag : pin j ∣ m) :
-    t=j+period ∧ g.Code m y j := by
+    t=j+stepSize ∧ g.Code m y j := by
   have eq := src.at_slot low
   rw [step,add_right_comm m] at eq
-  have land : t ≡ j+period [MOD pin j] :=
-    eq.symm.trans ((stamp_at (g := g) low tag).add_right period)
+  have land : t ≡ j+stepSize [MOD pin j] :=
+    eq.symm.trans ((stamp_at (g := g) low tag).add_right stepSize)
   have big := large j
   unfold limit at hi low
   have same := land.eq_of_lt_of_lt (by omega) (by omega)
@@ -58,7 +58,7 @@ theorem Code.counter (src : g.Code p y t) (step : g.Fire r p m)
   have co : Nat.Coprime r.num g.stride := by
     have small : Nat.Coprime 6 g.stride := by
       rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_rec 6,
-        show g.stride%6=1 by have := g.low; omega]
+        g.low]
       decide
     exact small.of_dvd_left (by cases r <;> decide)
   obtain ⟨x,update⟩ := co.dvd_of_dvd_mul_left div
@@ -66,16 +66,16 @@ theorem Code.counter (src : g.Code p y t) (step : g.Fire r p m)
   rw [update,Nat.mul_left_comm g.stride r.num,← Nat.mul_add] at eq
   exact (Nat.eq_of_mul_eq_mul_left (num_pos r) eq).symm
 
-theorem Fire.exit (step : g.Fire r p m) (src : g.Code p y t) (endAt : period ∣ m) :
-    r.den*t+cost r ≡ r.num*0 [MOD period] := by
+theorem Fire.exit (step : g.Fire r p m) (src : g.Code p y t) (endAt : stepSize ∣ m) :
+    r.den*t+cost r ≡ r.num*0 [MOD stepSize] := by
   have eq := ((src.vertical.add g.offset_high.modEq_zero_nat).mul_left r.den).add_right (cost r)
   rw [step,add_zero t] at eq
   exact eq.symm.trans ((dvd_add endAt g.offset_high).modEq_zero_nat.mul_left _)
 
 theorem landing_bounds (r : Ratio) (hit : r.den*t+cost r=r.num*j)
-    (ok : j≤limit) : t≤100*period ∧ 200*period≤j := by
+    (ok : j≤limit) : t≤100*stepSize ∧ 200*stepSize≤j := by
   have bounds := (cost_size r).1
   unfold limit at ok
   cases r <;> simp only [Ratio.num,Ratio.den] at bounds hit <;> omega
 
-end Planar.Drum.Scale
+end Planar.Shuttle.Scale

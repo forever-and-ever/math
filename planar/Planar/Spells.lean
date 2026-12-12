@@ -4,7 +4,7 @@ import Planar.Assemble
 # Reading guarded sequences of digits -/
 
 namespace Planar.Sieve
-open Mortality Compiler Tape Flow
+open Mortality Compiler Tape
 
 /-- A readable sequence of digits, with its residual point. -/
 inductive Spells : Vec2 → List Int → Vec2 → Prop
@@ -32,16 +32,6 @@ theorem read (a : Spells v xs w) (f : Pipe) :
   induction a with
   | nil eq => exact Pipe.congruent _ eq
   | cons _ step _ ih => exact Pipe.follow step ih
-
-/-- Split a readable word at a prescribed position. -/
-theorem cut (h : Spells v (xs++ys) w) : ∃ u, Spells v xs u ∧ Spells u ys w := by
-  induction xs generalizing v with
-  | nil => exact ⟨_,.nil (.refl _),h⟩
-  | cons d ds ih =>
-    cases h with
-    | cons seen step tail =>
-      obtain ⟨u,first,last⟩ := ih tail
-      exact ⟨u,.cons seen step first,last⟩
 
 end Spells
 
@@ -83,11 +73,5 @@ theorem wrap_append (xs ys : List Int) (x y : Int) :
   rw [wrap,digits_append,List.length_append,pow_add,wrap]
   congr 1
   ring
-
-theorem Test.rotations {t : Test} {v w : Vec2} {l : List Bool} (data : Spells v (l.map dye) w)
-    (win : (t.run [] w).succeeds) : (t.run [] v).succeeds := by
-  obtain ⟨n,hit⟩ := win
-  have run := hit.transfer data.drop.symm
-  exact prefix_bits l v ⟨n,by simpa using extend run l⟩
 
 end Planar.Sieve

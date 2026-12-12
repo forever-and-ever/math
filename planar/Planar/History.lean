@@ -9,11 +9,11 @@ consumes that entire suffix and the pulse at once.
 -/
 
 namespace Planar.Sieve
-open Mortality Compiler Tape Flow
+open Mortality Compiler Tape
 
 /-- A query ending at the last digit of the synchronization word. -/
 structure Test where
-  /-- Alphabet of the ten fixed matrices. -/
+  /-- Alphabet of the nine fixed matrices. -/
   board : Board
   /-- Destination after reading the ordinary part of the delimiter. -/
   target : Vec2
@@ -46,9 +46,9 @@ theorem mem (a : Key) : a ∈ all := by cases a with
 
 /-- Small representatives of the marker residues, in units of ink. -/
 def digit : Key → Int
-  | .zero | .split => 0
-  | .one | .arm | .mirror | .triple => 1
-  | .issue _ | .test | .pair => -1
+  | .zero | .split | .arm => 0
+  | .one | .bend | .veer | .exit => 1
+  | .issue _ => -1
 
 theorem exact_digit (a : Key) : P ∣ ink*a.digit-a.tag := by
   cases a with
@@ -127,13 +127,21 @@ theorem Hit.peel (run : Hit t n h v) (s : Reads v d) :
     have small := a.small
     exact .inr ⟨a,s.unique ⟨obs,by omega,by omega⟩,p,_,lt,tail⟩
 
+/-- Success given a bound on expanded length. -/
+structure Flow where
+  /-- Some word succeeds within this budget. -/
+  within : Nat → Prop
+
+/-- Success without an imposed budget. -/
+def Flow.succeeds (a : Flow) := ∃ n, a.within n
+
 namespace Test
 
 /-- All continuations from a line with the given history. -/
-def run (t : Test) (h : List Bool) (v : Vec2) : Flow := ⟨∃ n, Hit t n h v,fun n => Hit t n h v⟩
+def run (t : Test) (h : List Bool) (v : Vec2) : Flow := ⟨fun n => Hit t n h v⟩
 
 theorem same (t : Test) (h : List Bool) (eq : SameLine v w) :
-    t.run h v ⤳ t.run h w :=
+    (∀ n, Hit t n h v → Hit t n h w) ∧ ((t.run h w).succeeds → (t.run h v).succeeds) :=
   ⟨fun _ win => win.transfer eq,fun ⟨n,win⟩ => ⟨n,win.transfer eq.symm⟩⟩
 
 theorem prepend {a : Key} (p : a.pre <:+ h) (win : (t.run (a.record h) ((a.fire t.board).act v)).succeeds) :

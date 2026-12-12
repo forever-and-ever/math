@@ -22,49 +22,41 @@ private theorem Fits.second (hz : (z : Rat)≠0) (h : t.Fits z x a b v) {u : Ser
     (read : tested z x i (k.atV v) (u.value z v) (t.den.value z v)) :
     (t.second i k u).occurs z x a b := by
   obtain ⟨f,lo,hi,r,step⟩ := read
-  let m := f/9
-  have dist : (k.fresh i).atV (m::v)=f := by rw [fresh_at]; unfold m; omega
+  let m := f/7
+  have dist : (k.fresh ((i-4)%7)).atV (m::v)=f := by rw [fresh_at]; unfold m; omega
   refine ⟨m::v,?_,(push_at _ _ _).trans h.left,(push_at _ _ _).trans h.right,?_⟩
   · refine ((h.holds.push m).cons ?_).cons ?_
     · rw [move_at,diff_at,push_at,dist]; omega
     · rw [move_at,dist]; omega
-  · simp only [Node.second,Series.join_at,Series.push_at,Series.neg_at,Series.slide_at z _ _ hz,
-      Series.delay_at z _ _ hz,dist,← sub_eq_add_neg]
+  · simp only [Node.second,Series.join_at,Series.push_at,Series.delay_at z _ _ hz,dist]
     exact step
-
-private theorem Fits.zero (h : t.Fits z x a b v) {u : Series}
-    (read : onZero x (k.atV v) d (u.value z v) (t.den.value z v)) :
-    Pending z x a b (t.zero k d u) := by
-  rcases read with ⟨rfl,run|⟨late,run⟩⟩
-  · refine ⟨_,List.mem_cons_self, v, h.toLane ?_⟩
-    rw [Series.join_at,Series.neg_at,← sub_eq_add_neg]
-    exact run
-  · rw [zero,if_pos (by decide)]
-    refine ⟨_,List.mem_cons_of_mem _ List.mem_cons_self,v,(h.toLane ?_).restrict ?_⟩
-    · rw [Series.join_at,Series.neg_at,← sub_eq_add_neg]
-      exact run
-    · rw [move_at]; omega
 
 private theorem present {b : Bool} {t : Node} (ok : b) : t∈offer b t := by simp [offer,ok]
 
-private theorem Fits.cycle (hz : (z : Rat)≠0) (h : t.Fits z x a b v) {u : Series} {i : Int}
-    (read : onCycle z x i (k.atV v) d (u.value z v) (t.den.value z v)) :
-    Pending z x a b (t.cycle i k d u) := by
+private theorem Fits.cycle (hz : (z : Rat)≠0) (h : t.Fits z x a b v) {u : Series}
+    {i : Int} {q : Bool} (read : onCycle z x q i (k.atV v) d (u.value z v) (t.den.value z v)) :
+    Pending z x a b (t.cycle q i k d u) := by
   let r := u.join (t.den.scale (-d))
   have residual : r.value z v=u.value z v-d*t.den.value z v := by
     rw [Series.join_at,Series.scale_at,Int.cast_neg,neg_mul,sub_eq_add_neg]
   simp only [Pending,Node.cycle,List.mem_append]
-  rcases read with ⟨ok,p⟩|⟨one,mark,p⟩|⟨neg,mark,p⟩|⟨neg,p⟩
-  · refine ⟨_,.inl (.inl (.inl (present ok))),v,h.toLane ?_⟩
+  rcases read with ⟨ok,p⟩|⟨zero,neg,mark,p⟩|⟨zero,one,mark,p⟩|⟨zero,one,mark,p⟩|
+    ⟨yes,one,mark,p⟩|⟨yes,p⟩
+  · refine ⟨_,.inl (.inl (.inl (.inl (.inl (present ok))))),v,h.toLane ?_⟩
     rwa [residual]
-  · refine ⟨_,.inl (.inl (.inr (present (by simp [one,mark])))),v,h.toLane ?_⟩
-    rw [Series.neg_at,residual,Series.join_at,Series.neg_at,Series.slide_at z _ _ hz,
-      zpow_one,residual,← sub_eq_add_neg]
-    exact p
-  · refine ⟨_,.inl (.inr (present (by simp [neg,mark]))),v,h.toLane ?_⟩
-    rw [Series.neg_at,residual,Series.join_at,Series.neg_at,residual,← sub_eq_add_neg]
-    exact p
-  · exact ⟨_,.inr (present (by simp [neg])),h.second hz p⟩
+  · refine ⟨_,.inl (.inl (.inl (.inl (.inr (present ?_))))),v,h.toLane ?_⟩
+    · simp [zero,neg,mark]
+    · rwa [residual,Series.neg_at]
+  · refine ⟨_,.inl (.inl (.inl (.inr (present ?_)))),v,h.toLane ?_⟩
+    · simp [zero,one,mark]
+    · rwa [Series.neg_at,residual]
+  · refine ⟨_,.inl (.inl (.inr (present ?_))),v,h.toLane ?_⟩
+    · simp [zero,one,mark]
+    · rwa [Series.neg_at,residual]
+  · refine ⟨_,.inl (.inr (present ?_)),v,h.toLane ?_⟩
+    · simp [yes,one,mark]
+    · rwa [residual]
+  · exact ⟨_,.inr (present yes),h.second hz p⟩
 
 theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
     (read : event z x t.lane (k.atV v) d ((t.num.align k).value z v) (t.den.value z v)) :
@@ -76,29 +68,14 @@ theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
     rw [move_at]; omega
   unfold children
   cases lane : t.lane with
-  | initial =>
+  | row q i fresh =>
     rw [lane] at e
-    exact (reserve (by rw [lane]; rfl)).zero e
-  | bare =>
-    rw [lane] at e
-    exact h.zero e
-  | armed =>
-    rw [lane] at e
-    have eq := k.phase v
+    have eq : (i+k.atV v)%7=(i+k.c)%7 := by have := k.phase v; omega
     simp only [eq] at e
-    exact (reserve (by rw [lane]; rfl)).cycle hz e
-  | scan i =>
-    rw [lane] at e
-    have eq : (i+k.atV v)%9=(i+k.c)%9 := by have := k.phase v; omega
-    simp only [eq] at e
-    exact h.cycle hz e
-  | echo =>
-    rw [lane] at e
-    obtain ⟨rfl,run⟩ := e
-    refine ⟨_,present (by decide),v,(reserve (by rw [lane]; rfl)).toLane ?_⟩
-    rw [Series.join_at,Series.neg_at,← sub_eq_add_neg]
-    exact run
-  | pay third =>
+    cases fresh with
+    | true => exact (reserve (by rw [lane]; rfl)).cycle hz e
+    | false => exact h.cycle hz e
+  | pay =>
     rw [lane] at e
     obtain ⟨rfl,phase,len⟩ := e
     rw [k.phase] at phase

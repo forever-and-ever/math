@@ -3,10 +3,9 @@ import Planar.Spells
 /-!
 # Synchronizing headers
 
-Inside a six-bit header no special can fire, even if the previous
-pulse changed a bit. At the block boundary the header determines
-the available specials. This is a consequence of the matrices,
-not a restriction on the input language.
+A proper prefix never authorizes a special matrix, even after
+arbitrary changes to the payload of the preceding block. A complete
+header determines the available specials.
 -/
 
 namespace Planar.Sieve
@@ -14,69 +13,93 @@ open Mortality Compiler Tape
 
 namespace Flag
 
-/-- Enumeration for checking overlaps between consecutive headers. -/
-def all := [ray,pair,split,Flag.seal,bar,full,zero]
+/-- Headers of both kinds of blocks. -/
+def all := [split,arm,bend,veer,exit,plain,Flag.seal,bar,full]
 
 theorem listed (f : Flag) : f ∈ all := by cases f <;> decide
 
-/-- No special is enabled by this history and digit. -/
-def isolated (h : List Bool) (d : Int) : Prop :=
-  ¬ ray.bits <:+ h ∧ ¬ pair.bits <:+ h ∧ ¬ split.bits <:+ h ∧ ¬ seal.bits <:+ h ∧
-    (zero.bits <:+ h → d=0)
+theorem short (f : Flag) : f.bits.length≤10 := by cases f <;> decide
 
-instance (h : List Bool) (d : Int) : Decidable (isolated h d) :=
-  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
+/-- No special keyword is a suffix. -/
+def isolated (h : List Bool) : Prop :=
+  ¬ seal.bits <:+ h ∧ ¬ split.bits <:+ h ∧ ¬ arm.bits <:+ h ∧
+  ¬ bend.bits <:+ h ∧ ¬ veer.bits <:+ h ∧ ¬ exit.bits <:+ h
+
+instance (h : List Bool) : Decidable (isolated h) :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _))
 
 /-- Each bit is isolated when reached from the given history. -/
 def quiet (h : List Bool) : List Bool → Bool
   | [] => true
-  | b::l => decide (isolated h (if b then 1 else 0)) && quiet (h++[b]) l
+  | b::l => decide (isolated h) && quiet (h++[b]) l
 
-/-- Before a fresh block, only the previous block matters. -/
-def Ready (f : Flag) (h : List Bool) : Prop :=
-  h=[] ∨ ∃ g : Flag, ∃ b : Bool, (g=zero ↔ f=zero) ∧ (g.bits++[b]) <:+ h
+/-- All one- and two-bit payloads. -/
+def pairs := [[false],[true],[false,false],[false,true],[true,false],[true,true]]
 
-theorem Ready.next {h : List Bool} {f g : Flag} {b : Bool}
-    (last : f.bits <:+ h) (same : f=zero ↔ g=zero) : g.Ready (h++[b]) := by
+/-- A fresh history or a completed header and payload. -/
+def Ready (h : List Bool) : Prop :=
+  h=[] ∨ ∃ f : Flag, ∃ l ∈ pairs, (f.bits++l) <:+ h
+
+variable {f g : Flag} {l h : List Bool}
+
+theorem next (last : f.bits <:+ h) (a : Bool) : Ready (h++[a]) := by
   obtain ⟨l,rfl⟩ := last
-  exact .inr ⟨f,b,same,l,List.append_assoc _ _ _ |>.symm⟩
+  exact .inr ⟨f,[a],by cases a <;> decide,l,(List.append_assoc _ _ _).symm⟩
 
-private theorem quiet_longer (l s h : List Bool) (len : 6≤h.length)
+theorem both (last : f.bits <:+ h) (a b : Bool) : Ready (h++[a]++[b]) := by
+  obtain ⟨l,rfl⟩ := last
+  exact .inr ⟨f,[a,b],by cases a <;> cases b <;> decide,l,by simp⟩
+
+private theorem longer (ok : isolated h) (len : 10≤h.length) (s : List Bool) :
+    isolated (s++h) := by
+  have tail (f : Flag) : f.bits <:+ s++h → f.bits <:+ h :=
+    fun m => List.suffix_of_suffix_length_le m (List.suffix_append _ _) (f.short.trans len)
+  exact ⟨mt (tail _) ok.1,mt (tail _) ok.2.1,mt (tail _) ok.2.2.1,
+    mt (tail _) ok.2.2.2.1,mt (tail _) ok.2.2.2.2.1,mt (tail _) ok.2.2.2.2.2⟩
+
+private theorem quiet_longer (l s h : List Bool) (len : 10≤h.length)
     (clear : quiet h l) : quiet (s++h) l := by
   induction l generalizing h with
   | nil => rfl
   | cons b l ih =>
     obtain ⟨a,u⟩ := Bool.and_eq_true_iff.mp clear
-    have ok := of_decide_eq_true a
-    have tail (f : Flag) : f.bits <:+ s++h → f.bits <:+ h :=
-      fun m => List.suffix_of_suffix_length_le m (List.suffix_append _ _) (by rwa [size])
     rw [quiet,Bool.and_eq_true,decide_eq_true_eq,List.append_assoc]
-    exact ⟨⟨mt (tail _) ok.1,mt (tail _) ok.2.1,mt (tail _) ok.2.2.1,
-      mt (tail _) ok.2.2.2.1,fun z => ok.2.2.2.2 (tail _ z)⟩,
-      ih _ (by simp; omega) u⟩
+    exact ⟨longer (of_decide_eq_true a) len s,ih _ (by simp; omega) u⟩
 
-theorem Ready.quietBits {h : List Bool} {f : Flag} (start : f.Ready h) :
-    quiet h f.bits := by
-  rcases start with rfl|⟨g,b,same,l,rfl⟩
+private def check (s : List Bool) :=
+  decide (10≤s.length ∧ isolated s) && all.all fun g => quiet s g.bits
+
+-- Check all pairs of headers with every possible payload in between.
+set_option maxHeartbeats 4000000 in
+private theorem clean : (all.all fun f => pairs.all fun l => check (f.bits++l)) := by
+  decide +kernel
+
+private theorem prior (f : Flag) (p : l ∈ pairs) :
+    (10≤(f.bits++l).length ∧ isolated (f.bits++l)) ∧ ∀ g : Flag, quiet (f.bits++l) g.bits := by
+  have c := List.all_eq_true.mp (List.all_eq_true.mp clean f (listed _)) l p
+  rw [check,Bool.and_eq_true,decide_eq_true_eq] at c
+  exact ⟨c.1,fun g => List.all_eq_true.mp c.2 _ (listed _)⟩
+
+theorem Ready.safe (start : Ready h) : isolated h := by
+  rcases start with rfl|⟨f,_,p,s,rfl⟩
+  · decide
+  · exact longer (prior f p).1.2 (prior f p).1.1 s
+
+theorem Ready.quietBits (start : Ready h) : quiet h f.bits := by
+  rcases start with rfl|⟨g,_,p,s,rfl⟩
   · cases f <;> decide
-  · have allPairs : all.all (fun f => all.all (fun g =>
-        decide (g=zero ↔ f=zero) == false ||
-          (quiet (g.bits++[false]) f.bits && quiet (g.bits++[true]) f.bits))) := by
-      decide +kernel
-    have chosen := List.all_eq_true.mp (List.all_eq_true.mp allPairs f (listed _)) g (listed _)
-    simp [same] at chosen
-    refine quiet_longer _ _ _ (by simp [size]) ?_
-    cases b with
-    | false => exact chosen.1
-    | true => exact chosen.2
+  · exact quiet_longer _ s _ (prior g p).1.1 ((prior g p).2 f)
 
-theorem exclusive {f g : Flag} {h : List Bool} (one : f.bits <:+ h) (two : g.bits <:+ h) :
-    f=g := by
-  obtain ⟨l,e⟩ := List.suffix_of_suffix_length_le one two (by simp [size])
-  have len := congrArg List.length e
-  have nil : l=[] := by simpa [size] using len
-  have same : f.bits=g.bits := by simpa [nil] using e
-  cases f <;> cases g <;> first | rfl | exact absurd same (by decide)
+private theorem distinct (one : f.bits <:+ g.bits) : f=g := by
+  have good : (all.all fun a => all.all fun b => decide (a.bits <:+ b.bits → a=b)) := by
+    decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp
+    (List.all_eq_true.mp good f (listed _)) g (listed _)) one
+
+theorem exclusive (one : f.bits <:+ h) (two : g.bits <:+ h) : f=g := by
+  rcases le_total f.bits.length g.bits.length with le|le
+  · exact distinct (List.suffix_of_suffix_length_le one two le)
+  · exact (distinct (List.suffix_of_suffix_length_le two one le)).symm
 
 end Flag
 
@@ -91,16 +114,11 @@ inductive Reading (t : Test) (n : Nat) (h : List Bool) (v : Vec2) (d : Int) : Fl
   | bit {f} (b : Bool) (eq : d=if b then 1 else 0)
       (run : Hit t n (h++[b]) ((Pipe.cut (dye b)).act v)) : Reading t n h v d f
   | endMark (eq : d= -1) : Reading t n h v d .seal
-  | fork (eq : d=0) (run : Firing t n .split v) : Reading t n h v d .split
-  | reflect (eq : d=1) (run : Firing t n .mirror v) : Reading t n h v d .ray
-  | test (eq : d= -1) (run : Firing t n .test v) : Reading t n h v d .ray
-  | arm (eq : d=1) (guard : Key.arm.pre <:+ h)
-      (run : Firing t n .arm v) : Reading t n h v d .zero
-  | pair (eq : d= -1) (run : Firing t n .pair v) : Reading t n h v d .pair
-  | triple (eq : d=1) (run : Firing t n .triple v) : Reading t n h v d .zero
-
-theorem arm_suffix {h : List Bool} (ok : Key.arm.pre <:+ h) : Flag.zero.bits <:+ h :=
-  List.IsSuffix.trans (by decide) ok
+  | split (eq : d=0) (run : Firing t n .split v) : Reading t n h v d .split
+  | arm (eq : d=0) (run : Firing t n .arm v) : Reading t n h v d .arm
+  | bend (eq : d=1) (run : Firing t n .bend v) : Reading t n h v d .bend
+  | veer (eq : d=1) (run : Firing t n .veer v) : Reading t n h v d .veer
+  | exit (eq : d=1) (run : Firing t n .exit v) : Reading t n h v d .exit
 
 theorem Hit.reading {f : Flag} (run : Hit t n h v) (code : f.bits <:+ h)
     (seen : Reads v d) : Reading t n h v d f := by
@@ -114,30 +132,25 @@ theorem Hit.reading {f : Flag} (run : Hit t n h v) (code : f.bits <:+ h)
       | exact .bit false eq (by rw [← Key.bit_act]; exact go)
       | exact .bit true eq (by rw [← Key.bit_act]; exact go)
     | issue _ => rw [Flag.exclusive code (g := .seal) ready]; exact .endMark eq
-    | split => rw [Flag.exclusive code (g := .split) ready]; exact .fork eq go
-    | mirror => rw [Flag.exclusive code (g := .ray) ready]; exact .reflect eq go
-    | test => rw [Flag.exclusive code (g := .ray) ready]; exact .test eq go
-    | arm => rw [Flag.exclusive code (arm_suffix ready)]; exact .arm eq ready go
-    | pair => rw [Flag.exclusive code (g := .pair) ready]; exact .pair eq go
-    | triple => rw [Flag.exclusive code (g := .zero) ready]; exact .triple eq go
+    | split => rw [Flag.exclusive code (g := .split) ready]; exact .split eq go
+    | arm => rw [Flag.exclusive code (g := .arm) ready]; exact .arm eq go
+    | bend => rw [Flag.exclusive code (g := .bend) ready]; exact .bend eq go
+    | veer => rw [Flag.exclusive code (g := .veer) ready]; exact .veer eq go
+    | exit => rw [Flag.exclusive code (g := .exit) ready]; exact .exit eq go
 
-theorem Hit.alone (run : Hit t n h v) (seen : Reads v d) (quiet : Flag.isolated h d) :
+theorem Hit.alone (run : Hit t n h v) (seen : Reads v d) (quiet : Flag.isolated h) :
     ∃ b : Bool, d=(if b then 1 else 0) ∧ Hit t n (h++[b]) ((Pipe.cut (dye b)).act v) := by
   rcases run.peel seen with done | ⟨a,eq,ready,k,lt,tail⟩
-  · exact False.elim (quiet.2.2.2.1 done.2.1)
+  · exact False.elim (quiet.1 done.2.1)
   · cases a with
     | zero => exact ⟨false,eq,by rw [← Key.bit_act]; exact tail.weaken lt.le⟩
     | one => exact ⟨true,eq,by rw [← Key.bit_act]; exact tail.weaken lt.le⟩
-    | split => exact False.elim (quiet.2.2.1 ready)
-    | mirror | test => exact False.elim (quiet.1 ready)
-    | pair => exact False.elim (quiet.2.1 ready)
-    | issue _ => exact False.elim (quiet.2.2.2.1 ready)
-    | arm =>
-      have bad := quiet.2.2.2.2 (arm_suffix ready)
-      exact False.elim (by rw [eq] at bad; contradiction)
-    | triple =>
-      have bad := quiet.2.2.2.2 ready
-      exact False.elim (by rw [eq] at bad; contradiction)
+    | issue _ => exact False.elim (quiet.1 ready)
+    | split => exact False.elim (quiet.2.1 ready)
+    | arm => exact False.elim (quiet.2.2.1 ready)
+    | bend => exact False.elim (quiet.2.2.2.1 ready)
+    | veer => exact False.elim (quiet.2.2.2.2.1 ready)
+    | exit => exact False.elim (quiet.2.2.2.2.2 ready)
 
 theorem Hit.sweep (hit : Hit t n h v) (code : Flag.quiet h l)
     (data : Spells v (l.map dye) w) : Hit t n (h++l) w := by

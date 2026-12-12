@@ -4,7 +4,7 @@ import Planar.Children
 # Soundness of the pulse certificate
 
 The invariant is existential: a successful run either has one of
-the four listed outcomes, or realizes some node still on the stack.
+the two listed outcomes, or realizes some node still on the stack.
 Only closing an exact symbolic expression can discharge a live node.
 -/
 
@@ -16,45 +16,27 @@ variable {z a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
 theorem identity_at (t : Node) (v : List Int) : t.identity.atV v=0 := by
   rw [identity,scale_at,zero_mul]
 
-private theorem Fits.close (h : t.Fits z x a b v) {e : Ending}
-    (ok : t.matchesEnd e) (eq : (t.claim e).atV v=0) : Landings z x a b := by
-  obtain ⟨matchUp,den⟩ : (t.lane,t.num)=t.output e ∧ t.den=[(t.identity,1)] := by
+private theorem Fits.close (h : t.Fits z x a b v) {e : Bool}
+    (ok : t.matchesEnd) (eq : (t.claim e).atV v=0) : Landings z x a b := by
+  obtain ⟨⟨side,line⟩,den⟩ : (t.lane=.pay ∧ t.num=[(t.b,1)]) ∧ t.den=[(t.identity,1)] := by
     simpa [matchesEnd] using ok
   have good := h.hit
-  rw [den,Series.value,Series.value,identity_at,zpow_zero,Int.cast_one,one_mul,add_zero] at good
-  have side : t.lane=(t.output e).1 := congrArg Prod.fst matchUp
-  have line : t.num=(t.output e).2 := congrArg Prod.snd matchUp
-  rw [side,line] at good
-  cases e with
-  | six =>
-    rw [claim,diff_at,scale_at,h.left,h.right] at eq
-    refine .inl ⟨by omega,?_⟩
-    simpa [output,Series.value,move_at,h.right,sub_eq_add_neg] using good
-  | two =>
-    simp only [claim,diff_at,scale_at,move_at,h.left,h.right] at eq
-    refine .inr ⟨by omega,.inl ?_⟩
-    simpa [output,Series.value,h.left] using good
-  | three =>
-    simp only [claim,diff_at,scale_at,move_at,h.left,h.right] at eq
-    refine .inr ⟨by omega,.inr (.inl ?_)⟩
-    simpa [output,Series.value,move_at,h.right,sub_eq_add_neg] using good
-  | mimic =>
-    simp only [claim,diff_at,scale_at,move_at,h.left,h.right] at eq
-    refine .inr ⟨by omega,.inr (.inr ?_)⟩
-    simpa [output,Series.value,h.left,h.right,sub_eq_add_neg] using good
+  refine ⟨?_,by simpa [side,line,den,Series.value,identity_at,h.right] using good⟩
+  cases e <;> simp only [claim,Bool.false_eq_true,if_false,if_true,diff_at,scale_at,h.left,h.right]
+    at eq <;> omega
 
 private theorem Fits.expose (hz : (z : Rat)≠0) (law : Follows z x)
     (h : t.Fits z x a b v) {p w} (ok : t.front k d p w) :
     Pending z x a b (t.children k d) := by
   simp only [front,Bool.and_eq_true,bne_iff_ne,decide_eq_true_eq,beq_iff_eq] at ok
-  obtain ⟨⟨⟨⟨⟨pos,nz⟩,small⟩,size⟩,first⟩,rest⟩ := ok
+  obtain ⟨⟨⟨⟨pos,nz⟩,small⟩,first⟩,rest⟩ := ok
   have len := cert h.holds pos
   rw [move_at] at len
   have live := h.hit
   rw [Series.align_at z v t.num hz k] at live
-  obtain ⟨i,j,bound,e⟩ := Series.isolate (z := z) h.holds rest
+  obtain ⟨i,e⟩ := Series.isolate (z := z) h.holds rest
   rw [first] at e
-  exact h.next hz (law _ _ _ _ _ (by omega) nz small ⟨i,j,bound.trans size,e⟩ live)
+  exact h.next hz (law _ _ _ _ _ (by omega) nz small ⟨i,e⟩ live)
 
 theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z x)
     (h : t.Fits z x a b v) {r : Ticket} {ts : List Node}
@@ -102,7 +84,7 @@ theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z x)
       have lo := cert h.holds ok.1.2
       have hi := cert h.holds ok.2
       rw [scale_at] at hi
-      exact .inl (h.close ok.1.1 (by omega))
+      exact .inl (h.close (e := e) ok.1.1 (by omega))
     · contradiction
 
 theorem discharge (hz : (z : Rat)≠0) (law : Follows z x) {ts : List Node}
@@ -129,15 +111,15 @@ theorem discharge (hz : (z : Rat)≠0) (law : Follows z x) {ts : List Node}
           · exact ih ⟨i,List.mem_append_left _ inList,occurs⟩ ok
         · exact ih ⟨y,List.mem_append_right _ old,v,fit⟩ ok
 
-theorem start (pa : 0<a) (ha : a%9=1) (hb : b%9=2) (big : 100<b)
-    (hit : x .initial ((z : Rat)^a+(z : Rat)^(a+b)) (1+((z : Rat)^a+(z : Rat)^(a+b)))) :
+theorem start (pa : 0<a) (ha : a%7=5) (hb : b%7=3) (big : 100<b)
+    (hit : x (.row false 0 true) ((z : Rat)^a) (1+((z : Rat)^a+(z : Rat)^(a+b)))) :
     Pending z x a b [root] := by
-  let v := [a/9,b/9]
+  let v := [a/7,b/7]
   have ha' : root.a.atV v=a := by
-    change (1 : Int)+9*(1*(a/9)+(0*(b/9)+0))=a
+    change (5 : Int)+7*(1*(a/7)+(0*(b/7)+0))=a
     omega
   have hb' : root.b.atV v=b := by
-    change (2 : Int)+9*(0*(a/9)+(1*(b/9)+0))=b
+    change (3 : Int)+7*(0*(a/7)+(1*(b/7)+0))=b
     omega
   refine ⟨_,List.mem_cons_self,v,?_,ha',hb',?_⟩
   · change Holds [root.a.move (-1),root.b.move (-101)] v
@@ -146,7 +128,7 @@ theorem start (pa : 0<a) (ha : a%9=1) (hb : b%9=2) (big : 100<b)
     · rw [move_at,ha']; omega
     · rw [move_at,hb']; omega
   · let A := [(root.a,(1 : Int)),(root.a.plus root.b,1)]
-    change x .initial (Series.value z v A) (Series.value z v ((root.identity,1)::A))
+    change x (.row false 0 true) (Series.value z v [(root.a,1)]) (Series.value z v ((root.identity,1)::A))
     simpa only [A,Series.value,identity_at,plus_at,ha',hb',Int.cast_one,zpow_zero,mul_one,
       add_zero] using hit
 

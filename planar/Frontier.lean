@@ -1,4 +1,4 @@
-import Planar.DrumEnd
+import Planar.ShuttleEnd
 import Verification.Audit
 
 verify_environment Planar
@@ -6,33 +6,36 @@ verify_environment Planar
 #print axioms Planar.Sieve.Calendar.classify
 #print axioms Planar.Sieve.outcomes
 #print axioms Planar.Sieve.chosen
-#print axioms Planar.Sieve.buy_six
+#print axioms Planar.Sieve.raised
 #print axioms Planar.Sieve.buy_two
 #print axioms Planar.Sieve.buy_three
 #print axioms Planar.Sieve.Ribbon.strict
-#print axioms Planar.Sieve.Ribbon.echo
 #print axioms Planar.Sieve.Test.decode
 #print axioms Planar.Sieve.Test.encode
 #print axioms Planar.Sieve.Ribbon.lookup
 #print axioms Planar.Sieve.Stencil.exact_run
-#print axioms Planar.Drum.diagram
-#print axioms Planar.Drum.Past.next
-#print axioms Planar.Drum.Past.axis
-#print axioms Planar.Drum.follow
-#print axioms Planar.Drum.compile
-#print axioms Planar.Drum.scale_exists
-#print axioms Planar.Drum.Shows.read
-#print axioms Planar.Drum.Scale.fire_iff
-#print axioms Planar.Drum.Scale.closed
-#print axioms Planar.Drum.Scale.Code.land
-#print axioms Planar.Drum.Scale.decode
-#print axioms Planar.Drum.Scale.exact_input
-#print axioms Planar.Drum.count
-#print axioms Planar.Drum.nonsingular
-#print axioms Planar.Drum.target_effective
-#print axioms Planar.Drum.effective
-#print axioms Planar.Drum.rank
-#print axioms Planar.Drum.reachable
-#print axioms Planar.Drum.positive_reachable
-#print axioms Planar.Drum.mortal_iff
-#print axioms Planar.Drum.planar_11
+#print axioms Planar.Shuttle.drive
+#print axioms Planar.Shuttle.Current.next
+#print axioms Planar.Shuttle.Paths.parse
+#print axioms Planar.Shuttle.Paths.ticks
+#print axioms Planar.Shuttle.Paths.fund
+#print axioms Planar.Shuttle.Paths.transfer
+#print axioms Planar.Shuttle.Wins.sound
+#print axioms Planar.Shuttle.send
+#print axioms Planar.Shuttle.scale_exists
+#print axioms Planar.Shuttle.rotate
+#print axioms Planar.Shuttle.factor
+#print axioms Planar.Shuttle.Scale.Code.land
+#print axioms Planar.Shuttle.Scale.decode
+#print axioms Planar.Shuttle.Scale.exact_input
+#print axioms Planar.Shuttle.Scale.fire_iff
+#print axioms Planar.Shuttle.Scale.simulate
+#print axioms Planar.Shuttle.count
+#print axioms Planar.Shuttle.nonsingular
+#print axioms Planar.Shuttle.target_effective
+#print axioms Planar.Shuttle.effective
+#print axioms Planar.Shuttle.rank
+#print axioms Planar.Shuttle.reachable
+#print axioms Planar.Shuttle.positive_reachable
+#print axioms Planar.Shuttle.mortal_iff
+#print axioms Planar.Shuttle.planar_10

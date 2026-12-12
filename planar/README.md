@@ -1,49 +1,45 @@
-# Mortality of 11 planar integer matrices
+# Mortality of 10 planar integer matrices
 
-**10 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**9 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
 Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/math/matrix_mortality/planar_mortality/)
-· [Lean theorem](Planar/DrumEnd.lean) · [Axiom snapshot](Frontier.txt)
+· [Lean theorem](Planar/ShuttleEnd.lean) · [Axiom snapshot](Frontier.txt)
 · [Earlier proofs](Archive.md)
 
 ## Reading the proof
 
-Encode two counters as the exponents of 2 and 3 in a positive integer.
-Read the numerical moves backwards: **H** multiplies by 6, **U** by 5/2
-and **V** by 5/3. Both **UVH** and **VHU** multiply by 25. They advance
-the clock without changing either counter, but write different bits of
-the next instruction in a register.
+The numerical graph has a translation and two contractions. Read it
+backwards. The contractions act on the data by **3/2** and **8/3**:
+one takes a factor of two and gives a three, the other takes a three
+and gives three twos. Their orders act differently on the control.
 
-1. [Machine](Planar/Machine.lean) gives the arithmetic of each instruction
-   of Ivanov’s U2. [Drum](Planar/Drum.lean) forces the order of the beats.
-   [Packet](Planar/Packet.lean) recovers the operation, destination and
-   residue test. [Unwind](Planar/Unwind.lean) rules out all false runs;
-   [Program](Planar/Program.lean) writes every halting computation.
-2. [Flywheel](Planar/Flywheel.lean) puts the schedule and register in one
-   slot. The [table](Planar/Mark.lean) accepts every multiple of a permitted
-   address. A distinct prime for each slot forces the right landing
-   [even under this enlargement](Planar/Impact.lean). Every route must
-   [cross the required test](Planar/DecodeDrum.lean).
-   [EncodeDrum](Planar/EncodeDrum.lean) proves exactness.
-3. [Circuit](Planar/Circuit.lean) lists the ten controls.
-   [Prologue](Planar/Prologue.lean) sets up the first split.
-   [Sixth](Planar/Sixth.lean) and [Fifths](Planar/Fifths.lean) give actual
-   words for the three fractions. A second split lets the sixth use
-   the same exit as two fifths.
-4. [Reader](Planar/Reader.lean) proves that every successful product
-   obeys the [pulse rules](Planar/Events.lean). The
-   [certificate](Planar/Attack.lean) checks all timings symbolically:
-   three outputs are powers, one is a difference of powers.
-   [Echo](Planar/Echo.lean) and [Tariff](Planar/Tariff.lean) exclude that
-   last output by its second pulse and the slot congruences.
-5. [Assemble](Planar/Assemble.lean) and [Interpreter](Planar/Interpreter.lean)
-   prove exact reachability for unrestricted matrix words.
-   [DrumEnd](Planar/DrumEnd.lean) supplies the primitive-recursive rank-one
-   input, the nonempty projective reduction and `Planar.Drum.planar_11`.
+1. [Cargo](Planar/Cargo.lean) stores both counters in one positive load.
+   [Crossbar](Planar/Crossbar.lean) moves that load between two balances.
+   [ScanLoad](Planar/ScanLoad.lean) and [LoadPath](Planar/LoadPath.lean)
+   recover and realize the instructions of Ivanov’s U2.
+2. [Dials](Planar/Dials.lean) checks the current instruction while the
+   next is written. [Keys](Planar/Keys.lean) gives six explicit words.
+   Their [parsing](Planar/ReturnWord.lean), [dial action](Planar/Rotate.lean)
+   and [balances](Planar/Stroke.lean) turn single fractions into whole
+   transfers. [Wins](Planar/Wins.lean) covers even an unchecked last division.
+3. [Mark](Planar/Mark.lean) uses only divisibility to allow or reject
+   addresses. A [slot prime](Planar/Impact.lean) forces each landing;
+   [Reap](Planar/Reap.lean) forces the data test on the descent.
+   [Carry](Planar/Carry.lean) proves exactness for numerical walks.
+4. [Circuit](Planar/Circuit.lean) lists the nine matrices.
+   [Fractions](Planar/Fractions.lean) constructs both paths to their
+   common exit. [Reader](Planar/Reader.lean) and the
+   [certificate](Planar/Attack.lean) cover every choice of split times.
+   [Lookup](Planar/Lookup.lean) checks each destination.
+5. [Interpreter](Planar/Interpreter.lean) proves exactness for unrestricted
+   words. [Tariff](Planar/Tariff.lean) identifies the lengths.
+   [ShuttleEnd](Planar/ShuttleEnd.lean) supplies the primitive-recursive
+   rank-one input, the nonempty projective reduction and
+   `Planar.Shuttle.planar_10`.
 
-The bound counts matrices, not bits. The fixed table uses more than 10⁶⁹
+The bound counts matrices, not bits. The fixed table uses more than 10³³
 primes. For a shorter route without a divisibility table, see the
 [17-matrix proof](Archive.md#mortality-of-17-planar-integer-matrices).
 

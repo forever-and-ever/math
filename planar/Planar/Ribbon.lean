@@ -3,7 +3,7 @@ import Planar.Replay
 /-!
 # A periodic table over blocks
 
-An address is a positive number of blocks. Only multiples of nine
+An address is a positive number of blocks. Only multiples of seven
 can carry a one or the distinguished delimiter. This leaves the first
 bit of the following header free for a carry.
 -/
@@ -23,8 +23,8 @@ def bit : Cell → Int | .free => 1 | _ => 0
 
 theorem small (c : Cell) : 0≤c.bit ∧ c.bit≤1 := by cases c <;> decide
 
-/-- The seven digits before superposition. -/
-def entry (c : Cell) := digits (c.flag.bits.map dye) + P^6*(ink*c.bit)
+/-- The eleven digits before superposition. -/
+def entry (c : Cell) := digits (c.flag.bits.map dye) + P^10*(ink*c.bit)
 
 theorem low (c : Cell) : P ∣ c.entry := by cases c <;> decide
 
@@ -32,14 +32,14 @@ end Cell
 
 /-- A periodic divisibility table with one delimiter per period. -/
 structure Ribbon where
-  /-- Number of seven-digit blocks in a period. -/
+  /-- Number of eleven-digit blocks in a period. -/
   size : Nat
   positive : 0<size
   /-- The block after skipping the indicated number of blocks. -/
   cell : Nat → Cell
   cycle : ∀ i, cell (i+size)=cell i
   delimiter : ∀ i, cell i=.endMark ↔ size ∣ i+1
-  spaced : ∀ i, cell i≠.blank → 9 ∣ i+1
+  spaced : ∀ i, cell i≠.blank → 7 ∣ i+1
 
 namespace Ribbon
 open Cell
@@ -99,9 +99,9 @@ def tilt := ink*(P-1)
 
 theorem tilt_unit : ¬P ∣ tilt := by decide
 
-/-- Between blocks. The signal is x/y in units of P⁶ times the tilt. -/
+/-- Between blocks. The signal is x/y in units of P¹⁰ times the tilt. -/
 def num (i : Nat) (carry : Bool) (x y : Int) :=
-  (r.word i+dye carry*r.base)*y + P^6*(tilt*x)*r.base
+  (r.word i+dye carry*r.base)*y + P^10*(tilt*x)*r.base
 
 /-- Line at the first bit of a block. -/
 def frame (i : Nat) (carry : Bool) (x y : Int) :=
@@ -111,14 +111,14 @@ def frame (i : Nat) (carry : Bool) (x y : Int) :=
 def top (i : Nat) (x y : Int) :=
   (ink*(r.cell i).bit*y+tilt*x)*r.base+P*r.word (i+1)*y
 
-/-- Line immediately after reading the six-bit header. -/
+/-- Line immediately after reading the ten-bit header. -/
 def pulse (i : Nat) (x y : Int) := integerVector (r.top i x y) (r.base*y)
 
-/-- A carry changes the header of the following blank to six ones. -/
+/-- A carry changes the leading digit of the following blank. -/
 def head (i : Nat) (carry : Bool) : Flag :=
   if carry then .full else (r.cell i).flag
 
-theorem shifted (i : Nat) {b : Bool} (ok : b → 9 ∣ i) :
+theorem shifted (i : Nat) {b : Bool} (ok : b → 7 ∣ i) :
     digits ((r.head i b).bits.map dye)=digits ((r.cell i).flag.bits.map dye)+dye b := by
   cases b with
   | false => simp [head,dye]
@@ -131,13 +131,17 @@ theorem shifted (i : Nat) {b : Bool} (ok : b → 9 ∣ i) :
     rw [head,off]
     decide
 
-theorem atHeader (i : Nat) {b : Bool} (ok : b → 9 ∣ i) (x y : Int) :
+theorem head_size (i : Nat) (b : Bool) : (r.head i b).bits.length=10 := by
+  unfold head
+  cases b <;> cases r.cell i <;> rfl
+
+theorem atHeader (i : Nat) {b : Bool} (ok : b → 7 ∣ i) (x y : Int) :
     r.frame i b x y=wrap ((r.head i b).bits.map dye) (r.top i x y) (r.base*y) := by
-  rw [frame,num,wrap,shifted _ _ ok,List.length_map,Flag.size,r.rotate,Cell.entry,top,Z]
+  rw [frame,num,wrap,shifted _ _ ok,List.length_map,r.head_size i b,r.rotate,Cell.entry,top,Z]
   congr 1
   ring
 
-theorem peel (i : Nat) {b : Bool} (ok : b → 9 ∣ i) (x y : Int) :
+theorem peel (i : Nat) {b : Bool} (ok : b → 7 ∣ i) (x y : Int) :
     SameLine (readBits (r.head i b).bits (r.frame i b x y)) (r.pulse i x y) := by
   rw [r.atHeader i ok]
   exact prefix_line _ _ _

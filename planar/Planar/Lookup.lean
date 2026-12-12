@@ -28,10 +28,6 @@ private theorem sound (run : r.Visiting t k i (Z^n) (1-Z^(n+1))) (j : Nat)
     by_cases edge : r.cell (i+n)=.endMark
     · obtain ⟨b,h,ok,hist,hit⟩ := ahead
       rw [r.gateStep n ok edge] at hit
-      have off : b=false := by
-        have := r.spaced _ live
-        cases b <;> first | rfl | have := ok rfl; omega
-      rw [head,off,edge] at hist
       exact ⟨h,hist,hit⟩
 
   · exact (edge ((r.delimiter _).mpr (by simpa [Nat.add_assoc] using last))).elim
@@ -40,8 +36,8 @@ private theorem sound (run : r.Visiting t k i (Z^n) (1-Z^(n+1))) (j : Nat)
     have next := ahead.advance (unit_period n) (next_pulse n) (.inr ⟨rfl,free⟩)
     exact (ih next (by rw [Nat.mul_succ] at last; convert last using 1; ring)).2
 
-private theorem gaps {y : Int} {b : Bool} (ok : b → 9 ∣ i)
-    (win : ∀ c, (c=true → 9 ∣ i+n) → Replays t (r.frame (i+n) c 1 y)) :
+private theorem gaps {y : Int} {b : Bool} (ok : b → 7 ∣ i)
+    (win : ∀ c, (c=true → 7 ∣ i+n) → Replays t (r.frame (i+n) c 1 y)) :
     Replays t (r.frame i b (Z^n) y) := by
   induction n generalizing i b with
   | zero => simpa using win b ok
@@ -51,7 +47,7 @@ private theorem gaps {y : Int} {b : Bool} (ok : b → 9 ∣ i)
 
 private theorem turns (safe : ∀ z, n+1 ∣ z+1 → r.cell z≠.blank)
     (win : Replays t (r.gate n)) (j : Nat)
-    (start : n+1 ∣ i) (last : r.size ∣ i+(n+1)*(j+1)) {b : Bool} (ok : b → 9 ∣ i) :
+    (start : n+1 ∣ i) (last : r.size ∣ i+(n+1)*(j+1)) {b : Bool} (ok : b → 7 ∣ i) :
     Replays t (r.frame i b (Z^n) (1-Z^(n+1))) := by
   induction j generalizing i b
   all_goals

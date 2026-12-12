@@ -1,7 +1,7 @@
 import Planar.Events
 
 /-!
-# Linear regions of the four-exit calculation
+# Linear regions of the two-exit calculation
 
 A node stands for any split distances in a region. The coefficients
 of the two Laurent polynomials are integers. Each exponent is affine.
@@ -16,7 +16,7 @@ structure Node where
   bounds : Region
   /-- Background and entry condition for this signal. -/
   lane : Band
-  /-- Distance from the first split to the mirror. -/
+  /-- Distance from the first split to the first pulse. -/
   a : Form
   /-- Complementary length including the delay. -/
   b : Form
@@ -48,44 +48,34 @@ def rename (t : Node) (p q : Form) :=
 def toLane (t : Node) (lane : Band) (num den : Series) :=
   {t with lane,num,den}
 
-/-- Introduce the independent gap from a second split to a negative pulse. -/
+/-- Introduce the independent gap from a Q split to the pulse. -/
 def second (t : Node) (i : Int) (k : Form) (u : Series) : Node :=
-  let f := k.fresh i
-  let v := u.push
-  let d := t.den.push.join (v.delay f)
-  let a := v.join d
-  let b := (d.join a.neg).join (a.slide (-1)).neg
+  let f := k.fresh ((i-4)%7)
+  let v := u.push.delay f
   ⟨f.move (-5)::(k.push.diff f).move (-1)::t.bounds.map Form.push,
-    .initial,t.a.push,t.b.push,a,b⟩
-
-/-- Zero background: read a one normally, or arm the nine-block cycle. -/
-def zero (t : Node) (k : Form) (d : Int) (u : Series) : List Node :=
-  if d==1 then
-    let r := u.join t.den.neg
-    [t.toLane .bare r t.den,(t.toLane .armed r u).restrict (k.move (-2))]
-  else []
+    .row false 0 true,t.a.push,t.b.push,v,t.den.push.join v⟩
 
 /-- Include the proposed successor only when its guard passes. -/
 def offer (ok : Bool) (t : Node) : List Node := if ok then [t] else []
 
-/-- Every cycle reading, including a split before the marker. -/
-def cycle (t : Node) (i : Int) (k : Form) (d : Int) (u : Series) : List Node :=
+/-- Ordinary reading, four ports at the pulse, or a preceding split. -/
+def cycle (t : Node) (q : Bool) (i : Int) (k : Form) (d : Int) (u : Series) : List Node :=
   let r := u.join (t.den.scale (-d))
-  offer (passes i d) (t.toLane (.scan i) r t.den) ++
-  offer (d==1 && i==1) (t.toLane .echo r.neg (t.den.join (r.slide 1).neg)) ++
-  offer (d== -1 && i==2) (t.toLane (.pay false) r.neg (t.den.join r.neg)) ++
-  offer (d== -1) (t.second i k u)
+  offer (passes q i d) (t.toLane (.row q i false) r t.den) ++
+  offer (!q && d== -1 && i==3) (t.toLane (.row true 0 true) r u.neg) ++
+  offer (!q && d==1 && i==4) (t.toLane (.row false 3 true) r.neg u) ++
+  offer (!q && d==1 && i==5) (t.toLane .pay r.neg u) ++
+  offer (q && d==1 && i==5) (t.toLane (.row true 3 true) r u) ++
+  offer q (t.second i k u)
 
 /-- Shift the numerator down to its leading term. -/
 def children (t : Node) (k : Form) (d : Int) : List Node :=
   let u := t.num.align k
-  let s := if t.lane.reserved then t.restrict (k.move (-5)) else t
   match t.lane with
-  | .initial | .bare => s.zero k d u
-  | .armed => s.cycle (k.c%9) k d u
-  | .scan i => s.cycle ((i+k.c)%9) k d u
-  | .echo => offer (d==1) (s.toLane (.pay true) (u.join t.den.neg) u)
-  | .pay _ => offer (d==1 && k.c%9==1) (t.restrict (k.move (-101)))
+  | .row q i fresh =>
+    let s := if fresh then t.restrict (k.move (-5)) else t
+    s.cycle q ((i+k.c)%7) k d u
+  | .pay => offer (d==1 && k.c%7==3) (t.restrict (k.move (-101)))
 
 end Node
 end Planar.Sieve.Calendar

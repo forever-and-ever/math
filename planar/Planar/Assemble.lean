@@ -5,7 +5,7 @@ import Planar.History
 
 A run keeps the deletions since its last change of coordinates in reserve.
 When a guard matches, cut its bits off that reserve and include them in the
-next matrix. The final six deletions are instead omitted: their source is
+next matrix. The final ten deletions are instead omitted: their source is
 the boundary line.
 -/
 

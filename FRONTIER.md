@@ -12,27 +12,29 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [binary calendar construction](planar/README.md) gives **M₂(11)**:
-10 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 10 nonsingular controls. The endpoints are distinct, so the
-projective word is nonempty. The open mortality counts in dimension two are 3–10.
+The [two-fraction construction](planar/README.md) gives **M₂(10)**:
+9 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
+reachability for 9 nonsingular controls. The endpoints are distinct, so the
+projective word is nonempty. The open mortality counts in dimension two are 3–9.
 
-Two digit deletions serve both the divisibility table and three periodic
-backgrounds. An isolated pulse meets the fifth of a train of periodic pulses;
-the preceding four look like ordinary bits. This implements division by six.
-In the reverse graph the three multipliers 6, 5/2 and 5/3 have two useful
-properties. Their 2- and 3-adic valuations span both counter directions by
-nonnegative combinations. Two orders of the three letters multiply by 25
-but write different digits in a register. This leaves just one translation.
+Two binary deletions serve both the divisibility table and the arithmetic.
+The arithmetic has two commands, a split, three changes of direction and one
+exit. The contractions are 2/3 and 3/8 of a shifted length, with identical
+payment. A pair of data bits can accept a positive pulse, a negative pulse
+or neither. The last case excludes every unintended landing.
 
-The 1/6 and 2/5 routes share an exit. The 2/5 and 3/5 routes use
-the same gate on different pulses. The only false output surviving the arithmetic
-looks correct until a second pulse arrives off the table grid. This leaves
-two deletions, two commands, four internal operations and two exits.
-For a smaller alphabet the main opportunities are merging the exits and
-using a different set of inverse multipliers. Two valuation vectors alone
-cannot generate both counter directions by nonnegative combinations, but
-that rules out only the direct encoding, not encodings with changes of scale.
+In reverse, 3/2 and 8/3 transfer the exponents of two and three at different
+rates. Neither can lower their sum. Put the entire counter load into one
+exponent instead. Transfer it in groups and back again, multiplying by 55
+per instruction to pay for the unwanted growth. The order of paired transfers
+writes the control independently of the net transfer.
+
+A smaller alphabet need not reproduce the fractions. A target pair should
+permit both transfers, a family of exchange rates coprime to the counter
+primes after clearing a common scale, and control words with equal net
+transfer but distinct residues. For the present pair the most direct cuts
+would be to share a port between the two backgrounds or to launch a split
+from the translation command itself.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.

@@ -1,123 +1,96 @@
-import Planar.Plain
+import Planar.Active
 
-/-!
-# The nine pulse positions
-
-The first positive pulse can be reflected, and the second position
-can cash a negative one. A split at position nine may reach a
-negative pulse in any phase.
--/
+/-! # The two cycles realize the event law -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape Chart Calendar
 
-variable {t : Test} {n k f : Nat} {h : List Bool} {v b d : Int} {i : Fin 9}
+variable {t : Test} {n k f : Nat} {h : List Bool} {v b d : Int} {c : Chart}
 
-/-- One-based pulse position on the cycle, with nine represented by zero. -/
-def position (i : Fin 9) := ((i.val : Int)+1)%9
+/-- Phase at the end of the current block. -/
+def position (c : Chart) := ((c.i.val : Int)+1)%7
 
-theorem cycle_after (i : Fin 9) : cycleAt (position i)=(q i).advance 1 := by
-  rw [cycleAt,advance]
-  exact congrArg q (Fin.ext (by dsimp [position]; omega))
+theorem cycle_after (c : Chart) : cycleAt c.q (position c)=c.advance 1 :=
+  congrArg (mk c.q) (Fin.ext (by dsimp [cycleAt,position,advance]; omega))
 
-private theorem lamp (i : Fin 9) : bright (position i)=(q i).bit := by
-  have all : ∀ j : Fin 9, bright (position j)=(q j).bit := by decide
-  exact all i
+theorem pair_rule {x y : Bool} (nz : d≠0) (first : mark c.bit+d=mark x)
+    (second : mark c.tail+d=mark y) : passes c.q (position c) d := by
+  have rule : ∀ q : Bool, ∀ i : Fin 7, ∀ a b : Bool,
+      let j := mk q i
+      let u := mark a-mark j.bit
+      u≠0 → mark j.tail+u=mark b → passes q (position j) u := by decide +kernel
+  have hit := rule c.q c.i x y
+  dsimp only at hit
+  rw [show mark x-mark c.bit=d by omega] at hit
+  exact hit nz second
 
-private theorem regular {bit : Bool} (den : Steady b) (nz : d≠0)
-    (eq : (if (q i).bit then 1 else 0)+d=if bit then 1 else 0)
-    (last : (q i).flag.bits <:+ h)
-    (go : Hit t n (h++[bit]) ((Pipe.cut (dye bit)).act (crest (.q i) ink v b))) :
-    onCycle Z (active t n) (position i) k d v b := by
-  have flip : passes (position i) d := by
-    rw [passes,lamp]
-    split <;> rename_i light
-    · have : d= -1 := by rw [if_pos light] at eq; split at eq <;> omega
-      rw [this]; rfl
-    · have : d=1 := by rw [if_neg light] at eq; split at eq <;> omega
-      rw [this]; rfl
-  have change : ink*v+dye (q i).bit*b=dye bit*b+ink*(v-d*b) := by
-    have form (x : Bool) : dye x=ink*(if x then 1 else 0) := by cases x <;> simp [dye]
-    rw [form,form]
-    linear_combination ink*b*eq
-  have here : Along t n ((q i).advance 1) ink (v-d*b) b :=
-    Along.after last (by simp) (go.transfer (crest_pass change))
-  rw [← cycle_after] at here
-  exact .inl ⟨flip,_,_,by rw [Int.cast_sub,Int.cast_mul],rfl,den,here⟩
+private theorem regular {x : Bool} (sig : Tone v d) (den : Steady b)
+    (nz : d≠0) (small : |d|<100) (eq : mark c.bit+d=mark x)
+    (last : c.flag.bits <:+ h)
+    (go : Hit t n (h++[x]) ((Pipe.cut (dye x)).act (crest c v b))) :
+    onCycle Z (active t n) c.q (position c) k d v b := by
+  obtain ⟨⟨y,tail⟩,next⟩ := second_bit den.unit (sig.relative den) small last eq go
+  rw [← cycle_after] at next
+  exact .inl ⟨pair_rule nz eq tail,_,_,by rw [Int.cast_sub,Int.cast_mul],rfl,den,next⟩
 
 theorem cycle_pulse (sig : Tone v d) (den : Steady b) (nz : d≠0) (small : |d|<100)
-    (last : (q i).flag.bits <:+ h) (go : Hit t n h (crest (.q i) ink v b)) :
-    onCycle Z (active t n) (position i) k d v b := by
-  have flags : ∀ j : Fin 9, ((q j).flag=.ray → j=0) ∧ ((q j).flag=.pair → j=1) ∧
-      ((q j).flag=.split → j=8) ∧ (q j).flag≠.seal ∧ (q j).flag≠.zero := by decide
-  obtain ⟨rayTag,pairTag,lastTag,noEnd,lit⟩ := flags i
-  have turn := go.reading last (sig.sees den small)
-  generalize hf : (q i).flag=u at turn
+    (last : c.flag.bits <:+ h) (go : Hit t n h (crest c v b)) :
+    onCycle Z (active t n) c.q (position c) k d v b := by
+  obtain ⟨no,fork,arm,bend,veer,exit⟩ := c.locks
+  have turn := go.reading last (crest_head c den.unit (sig.relative den) small)
+  generalize hf : c.flag=u at turn
   cases turn with
-  | bit bit eq run => exact regular den nz eq last run
+  | bit bit eq run => exact regular sig den nz small eq last run
   | endMark => contradiction
-  | arm | triple => contradiction
-  | fork eq =>
-    obtain rfl := lastTag hf
-    exact (nz (by simpa [Chart.bit] using eq)).elim
-  | test eq fire =>
-    obtain rfl := rayTag hf
-    have e : d= -1 := by simpa [Chart.bit] using eq
-    rw [e] at sig
-    exact (fire.reject (by decide) den.unit (sig.sameMark den ink) (by decide)).elim
-  | reflect eq fire =>
-    obtain rfl := rayTag hf
-    have e : d=1 := by simpa [Chart.bit] using eq
-    subst d
-    have low : Z ∣ v-b := by simpa using sig.relative den
-    have steady : Steady (b-Z*(v-b)) := by
-      refine den.shift ?_
-      rw [sub_right_comm,sub_self,zero_sub,sq]
-      exact dvd_neg.mpr (mul_dvd_mul_left _ low)
-    refine .inr (.inl ⟨rfl,by decide,-(v-b),b-Z*(v-b),?_,?_,steady,
-      fire.transfer (mirror_action _ _ _)⟩)
-    · simp
-    · simp
-  | pair eq fire =>
-    obtain rfl := pairTag hf
-    have e : d= -1 := by simpa [Chart.bit] using eq
-    subst d
-    have steady : Steady (b-(v+b)) := by simpa using sig.sign
-    refine .inr (.inr (.inl ⟨rfl,by decide,-(v+b),b-(v+b),?_,?_,steady,
-      fire.transfer (pair_action _ _ _)⟩))
-    · simp
-    · push_cast; ring
+  | split eq =>
+    obtain rfl := fork hf
+    change 0+d=0 at eq
+    omega
+  | arm eq fire =>
+    obtain rfl := arm hf
+    change 1+d=0 at eq
+    obtain rfl : d= -1 := by omega
+    refine .inr (.inl ⟨rfl,rfl,by decide,v+b,-v,?_,?_,sig.sign,
+      fire.transfer (arm_action _ _ _)⟩) <;> simp
+  | bend eq fire =>
+    obtain rfl := bend hf
+    change 0+d=1 at eq
+    obtain rfl : d=1 := by omega
+    refine .inr (.inr (.inl ⟨rfl,rfl,by decide,-(v-b),v,?_,rfl,sig,
+      fire.transfer (bend_action _ _ _)⟩))
+    simp
+  | exit eq fire =>
+    obtain rfl := exit hf
+    change 0+d=1 at eq
+    obtain rfl : d=1 := by omega
+    refine .inr (.inr (.inr (.inl ⟨rfl,rfl,by decide,-(v-b),v,?_,rfl,sig,
+      fire.transfer (exit_action _ _ _)⟩)))
+    simp
+  | veer eq fire =>
+    obtain rfl := veer hf
+    change 0+d=1 at eq
+    obtain rfl : d=1 := by omega
+    refine .inr (.inr (.inr (.inr (.inl ⟨rfl,rfl,by decide,v-b,v,?_,rfl,sig,
+      fire.transfer (veer_action _ _ _)⟩))))
+    simp
 
-theorem cycle_split (sig : Tone v d) (den : Steady b) (nz : d≠0) (small : |d|<100)
-    (lt : f<k) (pos : 0<f) (split : Firing t n .split (crest (.q 8) ink (Z^f*v) b)) :
-    onCycle Z (active t n) ((f : Int)%9) k d v b := by
-  let D := b+Z^f*v
-  have low : ¬P ∣ D := by
-    intro bad
-    exact den.unit ((dvd_add_left (dvd_mul_of_dvd_left (block_hit pos) _)).mp bad)
-  have entry : Entered t n .r G (Z^f*v) D := split.transfer (split_action _ _ _)
-  obtain ⟨big,turn⟩ := Reserved.seek (initial := true) entry low (by decide)
-    (sig.first nz small) pos
-  have high : 4<f := big rfl
-  have base : Steady D := den.from_height v (by omega)
-  rcases turn with ⟨l,endAt,_,more⟩|⟨_,_,_,bad,_⟩
-  · obtain ⟨eq,test⟩ := follow_test sig base nz small endAt more
-    subst d
-    refine .inr (.inr (.inr ⟨rfl,f,by omega,by omega,rfl,?_⟩))
-    have done := test.negative sig base
-    simpa only [D,Int.cast_add,Int.cast_mul,Int.cast_pow,zpow_natCast] using done
-  · contradiction
-
-theorem on_cycle {p : Int} (pk : 0<k) (sig : Tone v d) (den : Steady b)
-    (nz : d≠0) (small : |d|<100) (run : Arrive t n (cycleAt p) ink v b k) :
-    onCycle Z (active t n) ((p+k)%9) k d v b := by
-  rcases run with ⟨l,last,_,hit⟩|⟨f,lt,pos,slot,go⟩
-  · let j : Fin 9 := ⟨((p%9).toNat+(k-1))%9,by omega⟩
-    rw [show (p+k)%9=position j by unfold position j; dsimp; omega]
-    exact cycle_pulse (i := j) sig den nz small last hit
-  · have seq := congrArg Fin.val (Chart.q.inj slot)
+theorem on_cycle {q : Bool} {p : Int} (pk : 0<k) (sig : Tone v d) (den : Steady b)
+    (nz : d≠0) (small : |d|<100) (run : Arrive t n (cycleAt q p) v b k) :
+    onCycle Z (active t n) q ((p+k)%7) k d v b := by
+  rcases run with ⟨l,last,hit⟩|⟨f,lt,pos,slot,go⟩
+  · have eq : (p+k)%7=position ((cycleAt q p).advance (k-1)) := by
+      dsimp [cycleAt,advance,position]; omega
+    rw [eq]
+    exact cycle_pulse sig den nz small last hit
+  · have seq := congrArg (fun c => c.i.val) slot
+    have right : q=true := congrArg Chart.q slot
     dsimp [cycleAt,advance] at seq
-    rw [show (p+k)%9=(f : Int)%9 by omega]
-    exact cycle_split sig den nz small lt pos go
+    have base := den.from_height v pos
+    have step : Entered t n ⟨false,0⟩ (Z^f*v) (b+Z^f*v) := go.transfer (split_action _ _ _)
+    have high := (step.unwind base.unit (sig.from_unit (small_unit nz small))).1
+    refine .inr (.inr (.inr (.inr (.inr ⟨right,f,by omega,by omega,by omega,
+      _,_,?_,?_,base,step⟩))))
+    · rw [zpow_natCast,Int.cast_mul,Int.cast_pow Z f]
+    · rw [zpow_natCast,Int.cast_add,Int.cast_mul,Int.cast_pow Z f]
 
 end Planar.Sieve

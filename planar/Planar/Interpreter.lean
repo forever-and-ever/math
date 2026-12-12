@@ -6,11 +6,11 @@ namespace Planar.Sieve.Stencil
 open Mortality Compiler Tape OneCounter
 variable (s : Stencil) {n m k : Nat}
 
-private theorem follow (closed : s.Closed) (ok : s.legal (n+1))
+private theorem follow (ok : s.legal (n+1))
     (arrive : s.ribbon.Arrived (s.target m) n k) : Reaches s.Step (n+1) (m+1) := by
   induction k using Nat.strong_induction_on generalizing n with
   | h k ih =>
-    rcases s.ribbon.openGate rfl rfl (closed ok) (s.spaced _ ok) arrive with
+    rcases s.ribbon.openGate rfl rfl (s.spaced _ ok) arrive with
       done|⟨y,j,op,lt,hit⟩
     · rw [s.ribbon.marker_injective (m := m) done]
       exact .refl _
@@ -40,17 +40,17 @@ private theorem replay {y : Nat} (start : s.legal (n+1)) (path : Reaches s.Step 
     have safe (z : Nat) (hz : j+1 ∣ z+1) : s.ribbon.cell z≠.blank :=
       (s.tab_live z).mpr (s.multiples edge.2 hz)
     have pending := (s.ribbon.lookup (t := s.target m) (n := j) rfl).2 safe next
-    obtain ⟨op,issue⟩ := (s.target m).encode s.large pos (s.spaced _ on)
+    obtain ⟨op,issue⟩ := (s.target m).encode pos (s.spaced _ on)
       (s.spaced _ edge.2) edge.1 pending
     exact ih ⟨i,rfl,s.ribbon.send rfl op i issue⟩
 
-theorem exact_run (closed : s.Closed) (ok : s.legal (n+1)) :
+theorem exact_run (ok : s.legal (n+1)) :
     ProjectivelyReachable (s.board.matrices.map IntMatrix2.cast)
       (s.ribbon.gate n) (s.ribbon.gate m) ↔ Reaches s.Step (n+1) (m+1) := by
   refine (Test.unrestricted (t := s.target m) (s.ribbon.align m).drop).trans ?_
   constructor
   · rintro ⟨k,hit⟩
-    exact s.follow closed ok ⟨[],.inl rfl,hit⟩
+    exact s.follow ok ⟨[],.inl rfl,hit⟩
   · exact fun path => s.replay ok path ⟨m,rfl,s.ribbon.accept (SameLine.refl _)⟩
 
 end Planar.Sieve.Stencil

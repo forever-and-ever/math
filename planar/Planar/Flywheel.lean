@@ -1,96 +1,101 @@
 import Planar.Seal
 
 /-!
-# An arithmetic instruction acts on two dials
+# One equation updates both registers
 
-The modulus of the phase is coprime to five. The second dial stores
-the last 59 base-five digits relative to the halt word. A factor of five clears
-the division by five when the charge is chosen.
+Lengths have the form K·y−B+t. The slot t carries the control
+residue H+2t mod D, with H the target. Clearing the denominator
+fixes a simultaneous update for y and t. The constants are chosen
+modulo D to realize U and V, then lifted to put arrivals high.
 -/
 
-namespace Planar.Drum
-open Mortality Sieve
+namespace Planar.Shuttle
 
-/-- The cost after the input bias has been removed and the
-denominator cleared. These are simultaneous congruence solutions. -/
+/-- Additive terms in the cleared slot equations. -/
 def cost : Ratio → Nat
-  | .six => 4224586803302671319332188656024348936224157493294721162561575938516275
-  | .two => 8561649397870132987591897226878692760241221958494861612465381842406640
-  | .three => 12628705940385765546893643505960841432447182311686143901445071049234650
-
-theorem cost_phase (r : Ratio) : cost r ≡ advanceBy r [MOD modulus] := by cases r <;> decide
-
-theorem cost_word (r : Ratio) :
-    cost r+r.num*(5*stop) ≡ r.den*(5*stop)+5*writeBy r [MOD 5*width] := by cases r <;> decide
+  | .two => 3691445908449541051496951951292697
+  | .three => 5539881192751633033360580437493629
 
 theorem cost_size (r : Ratio) :
-    r.num*(200*period) ≤ cost r ∧ cost r ≤ r.num*(210*period) := by cases r <;> decide
-
-theorem den_pos (r : Ratio) : 0<r.den := by cases r <;> decide
+    r.num*(200*stepSize) ≤ cost r ∧ cost r ≤ r.num*(210*stepSize) := by cases r <;> decide
 
 theorem num_pos (r : Ratio) : 0<r.num := by cases r <;> decide
 
-/-- Phase and register carried by a slot. -/
-structure Shows (t e u : Nat) : Prop where
-  phase : t ≡ e [MOD modulus]
-  word : t+5*stop ≡ 5*u [MOD 5*width]
+/-- Control residue in a slot. -/
+def angle (t : Nat) := (stop+2*t)%stepSize
 
-variable {t e u s f v : Nat} {r : Ratio}
+variable {t j a b c d x : Nat} {r : Ratio}
 
-theorem Shows.transfer (h : Shows t e u) (k : s ≡ t [MOD period]) : Shows s e u :=
-  ⟨(k.of_dvd (dvd_mul_right _ _)).trans h.phase,
-   ((k.of_dvd (dvd_mul_left _ _)).add_right _).trans h.word⟩
+theorem angle_eq (same : t ≡ j [MOD stepSize]) : angle t=angle j :=
+  (same.mul_left 2).add_left stop
 
-theorem Shows.unique (h : Shows t e u) (k : Shows t f v) (lo : e<modulus) (hi : f<modulus) :
-    e=f ∧ u ≡ v [MOD width] :=
-  ⟨(h.phase.symm.trans k.phase).eq_of_lt_of_lt lo hi,
-    Nat.ModEq.mul_left_cancel' (by decide : 5≠0) (h.word.symm.trans k.word)⟩
+theorem axis : angle t=stop ↔ stepSize ∣ t := by
+  have zero : angle 0=stop := by decide
+  rw [← zero]
+  constructor
+  · intro eq
+    have turn : stop+2*t ≡ stop+2*0 [MOD stepSize] := eq
+    exact Nat.modEq_zero_iff_dvd.mp (Nat.ModEq.cancel_left_of_coprime
+      (by decide : stepSize.Coprime 2) (Nat.ModEq.add_left_cancel' _ turn))
+  · exact fun h => angle_eq h.modEq_zero_nat
 
-theorem Shows.axis : Shows 0 0 stop := ⟨.rfl,by rw [zero_add]⟩
+theorem rotate (hit : r.den*t+cost r ≡ r.num*j [MOD stepSize]) :
+    r.go (angle t)=angle j := by
+  have coef : r.num*r.coefficient ≡ r.den [MOD stepSize] := by cases r <;> decide
+  have shift : r.den*stop+r.num*r.ink ≡ r.num*stop+2*cost r [MOD stepSize] := by
+    cases r <;> decide
+  have beginAt : angle t ≡ stop+2*t [MOD stepSize] := Nat.mod_mod _ _
+  have first : r.coefficient*angle t+r.ink ≡ stop+2*j [MOD stepSize] := by
+    apply Nat.ModEq.cancel_left_of_coprime (by cases r <;> decide : stepSize.Coprime r.num)
+    rw [Nat.mul_add r.num,← Nat.mul_assoc]
+    refine ((coef.mul beginAt).add_right _).trans ?_
+    rw [show r.den*(stop+2*t)+r.num*r.ink=r.den*stop+r.num*r.ink+2*(r.den*t) by ring]
+    refine (shift.add_right _).trans ?_
+    rw [show r.num*stop+2*cost r+2*(r.den*t)=r.num*stop+2*(r.den*t+cost r) by ring,
+      Nat.mul_add r.num stop, Nat.mul_left_comm r.num 2]
+    exact (hit.mul_left _).add_left _
+  exact first
 
-theorem Shows.exact (h : Shows t 0 u) (endAt : u ≡ stop [MOD width]) : period ∣ t := by
-  have low : t+5*stop ≡ 0+5*stop [MOD 5*width] := by
-    rw [zero_add]
-    exact h.word.trans (endAt.mul_left' _)
-  have co : Nat.Coprime modulus (5*width) := by decide
-  exact co.mul_dvd_of_dvd_of_dvd (Nat.modEq_zero_iff_dvd.mp h.phase)
-    (Nat.modEq_zero_iff_dvd.mp (Nat.ModEq.add_right_cancel' _ low))
+/-- The data part of the length. -/
+def data (a b : Nat) := 2^a*3^b
 
-private theorem phase_step (h : Shows t e u) (r : Ratio) :
-    r.den*t+cost r ≡ r.den*e+advanceBy r [MOD modulus] :=
-  (h.phase.mul_left _).add (cost_phase r)
+theorem data_pos (a b : Nat) : 0<data a b := by unfold data; positivity
 
-private theorem bit_step (h : Shows t e u) (r : Ratio) :
-    r.den*t+cost r+r.num*(5*stop) ≡ 5*(r.den*u+writeBy r) [MOD 5*width] := by
-  rw [Nat.add_assoc]
-  refine Nat.ModEq.trans ((cost_word r).add_left _) ?_
-  rw [← Nat.add_assoc,← Nat.mul_add,Nat.mul_add 5,Nat.mul_left_comm 5 r.den]
-  exact (h.word.mul_left _).add_right _
+theorem Ratio.Move.bill (h : r.Move a b c d) : r.den*data a b=r.num*data c d := by
+  cases r with
+  | two =>
+    obtain ⟨rfl,rfl⟩ := h
+    simp only [data,Ratio.num,Ratio.den,pow_succ]
+    ring
+  | three =>
+    obtain ⟨rfl,rfl⟩ := h
+    simp only [data,Ratio.num,Ratio.den,pow_add]
+    ring
 
-theorem Shows.read (h : Shows t e u) (k : Shows s f v) (hi : f<modulus)
-    (hit : r.den*t+cost r ≡ r.num*s [MOD period]) :
-    go r e=f ∧ r.den*u+writeBy r ≡ r.num*v [MOD width] := by
-  have first := hit.of_dvd (dvd_mul_right modulus (5*width))
-  have next := hit.of_dvd (dvd_mul_left (5*width) modulus)
-  refine ⟨(go_eq hi).mpr ((phase_step h r).symm.trans
-    (first.trans (k.phase.mul_left _))),Nat.ModEq.mul_left_cancel' (by decide : 5≠0) ?_⟩
-  refine (bit_step h r).symm.trans ((next.add_right _).trans ?_)
-  rw [← Nat.mul_add,Nat.mul_left_comm 5 r.num]
-  exact k.word.mul_left _
+theorem factor (h : r.den*data a b=r.num*x) :
+    ∃ c d, r.Move a b c d ∧ data c d=x := by
+  suffices ∃ c d, r.Move a b c d by
+    obtain ⟨c,d,move⟩ := this
+    exact ⟨_,_,move,Nat.eq_of_mul_eq_mul_left (num_pos r) (move.bill.symm.trans h)⟩
+  cases r with
+  | two =>
+    cases a with
+    | zero =>
+      have bad : 2 ∣ 3*3^b := by simpa [Ratio.den,data] using
+        (show 2 ∣ Ratio.two.den*data 0 b from ⟨x,h⟩)
+      have co : Nat.Coprime 2 3 := by decide
+      have := (co.mul_right (co.pow_right b)).eq_one_of_dvd bad
+      contradiction
+    | succ a => exact ⟨a,b+1,rfl,rfl⟩
+  | three =>
+    cases b with
+    | zero =>
+      have bad : 3 ∣ 8*2^a := by simpa [Ratio.den,data] using
+        (show 3 ∣ Ratio.three.den*data a 0 from ⟨x,h⟩)
+      have co : Nat.Coprime 3 2 := by decide
+      have first : Nat.Coprime 3 8 := by decide
+      have := (first.mul_right (co.pow_right a)).eq_one_of_dvd bad
+      contradiction
+    | succ b => exact ⟨a+3,b,rfl,rfl⟩
 
-theorem Shows.send (h : Shows t e u) (hit : r.den*t+cost r=r.num*s)
-    (turn : go r e=f) (ink : r.den*u+writeBy r ≡ r.num*v [MOD width]) :
-    Shows s f v := by
-  have small : f<modulus := by subst f; cases r <;> exact Nat.mod_lt _ (by decide)
-  have one := phase_step h r
-  have two := bit_step h r
-  rw [hit] at one
-  rw [hit,← Nat.mul_add] at two
-  have co : Nat.Coprime modulus r.num := by cases r <;> decide
-  have unit : Nat.Coprime (5*width) r.num := by cases r <;> decide
-  refine ⟨Nat.ModEq.cancel_left_of_coprime co (one.trans ((go_eq small).mp turn)),
-    Nat.ModEq.cancel_left_of_coprime unit (two.trans ?_)⟩
-  rw [Nat.mul_left_comm r.num 5]
-  exact ink.mul_left' _
-
-end Planar.Drum
+end Planar.Shuttle
