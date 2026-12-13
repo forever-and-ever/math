@@ -15321,19 +15321,22 @@ H' = αH,      G' = (α²/β)G
 for which `α'=β'=1`. Lean proves both identities and preserves the zero coefficient of every
 word, including the empty word.
 
-**Scope:** the exact exceptional locus, common-set cardinality, two-point transition mechanism,
-and unit normalization are formalized. The finite first-exit synthesis is independently audited.
+**Scope:** Lean checks first exit and the entire primitive-recursive reduction from
+arbitrary integer planar triples to two rank-(2,2) integer pairs. It includes
+terminal hits, coincident rays, singular controls and denominator clearing.
 This is a bounded truth-table reduction, not a many-one reduction to one generic instance, and
 it does not decide GPI₂. The residual fixed-ray and order-three one-query forms are culled from
 the master frontier because closing them would not decide any additional master stratum.
 
 **Artifact:** `ProjectiveIncidence.generic_iff_sourcePoint_not_mem_badSources`,
-`ProjectiveIncidence.commonBadSources_two_transition_iff`, and
-`ProjectiveIncidence.exists_unitNormalized` in
+`ProjectiveIncidence.commonBadSources_two_transition_iff`, `ProjectiveIncidence.exit_iff`,
+and `ProjectiveIncidence.exists_unitNormalized` in
 [`ProjectiveIncidence.lean`](MatrixMortality/ProjectiveIncidence.lean), with reconstruction in
 [`m32-three-query-genericization-2026-08-09.md`](audits/m32-three-query-genericization-2026-08-09.md)
 and
 [`m32-two-query-genericization-2026-08-09.md`](audits/m32-two-query-genericization-2026-08-09.md).
+[`PlanarLift.triple_queries`](MatrixMortality/Undecidability/PlanarReduction.lean)
+gives the integer endpoint.
 
 **Use:** identify PI₂ and GPI₂ at the level of decidability and normalize all further attacks to
 `α=β=1`. The live rank-(2,2) enemy is GPI₂ itself; exceptional-scalar plumbing is retired.

@@ -4816,6 +4816,16 @@
  Classical.choice,
  Quot.sound]
 'MatrixMortality.ProjectiveIncidence.exists_unitNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ProjectiveIncidence.incidence_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ProjectiveIncidence.exit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PlanarOrbit.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PlanarOrbit.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.PlanarLift.power_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.PlanarLift.incidence_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.PlanarLift.pair_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.PlanarLift.triple_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.PlanarLift.spatial_of_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Undecidability.mortality_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.CoprimeBranches.Program.mortal_iff_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ProjectiveCollatz.reachesOne_iff_shortcutCollatz' depends on axioms: [propext,
  Classical.choice,

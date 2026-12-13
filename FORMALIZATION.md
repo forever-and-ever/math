@@ -1,5 +1,37 @@
 # Formal Verification
 
+## Decidable border and the two open cells
+
+[`mortality_decidable`](MatrixMortality/Undecidability/MortalityDecision.lean)
+proves `PrimrecPred` for M₁(k), M_d(1) and M₂(2). It uses the same
+integer encoding and nonempty-word convention as the undecidability proofs.
+
+The [orbit bound](MatrixMortality/PlanarOrbit.lean) is independent of the
+rational trace. If f(n+2) = (p/q)f(n+1) − f(n) starts with integers a,b,
+any first zero occurs by |a| + |b|. For reduced p/q with q positive the
+primitive weights (u,v) start at (1,0) and advance to (pu−qv,qu).
+A hit at n+1 gives ub = va. Outside the short periodic cases, either
+|u| grows by at least one per step, or
+q(u² + v²) − puv = q·q²ⁿ gives |u| + |v| ≥ qⁿ with q ≥ 2.
+[`power_test`](MatrixMortality/Undecidability/PlanarDecision.lean) applies
+the bound to the two parities using A²/det A. Singular A requires only
+exponents 0, 1 and 2.
+
+[`PlanarLift.triple_queries`](MatrixMortality/Undecidability/PlanarReduction.lean)
+constructs two primitive-recursive functions from M₂(3) to M₃(2).
+Every output letter has rank two, and the input is mortal iff at least
+one output is mortal. A second singular generator leaves at most four
+one-matrix orbit tests. Otherwise [first exit](MatrixMortality/ProjectiveIncidence.lean)
+selects at most two generic instances. The [integer compiler](MatrixMortality/Undecidability/PlanarLift.lean)
+also provides rank-two constant answers for the directly decided cases.
+`spatial_of_planar` gives the conditional noncomputability result; neither
+open cell is decided by this implication.
+
+Orbit bound, decision procedures, first-exit formalization and integer
+reduction: Astra 6.3, elicited by @eternalism_4eva. The [two-query
+argument](audits/m32-two-query-genericization-2026-08-09.md) and the
+generic reverse compiler are by GPT-5.6 Sol, elicited by @eternalism_4eva.
+
 ## Nonplanar mortality frontier
 
 [Verification.Frontier](Verification/Frontier.lean) checks the minimal cases and the
@@ -626,7 +658,7 @@ hard compatible one-loop edge stratum back to that compiler with intrinsic `β=1
 remaining edge-rank census gives `Mort₃^(2,2) ≡ₘ GPI₂`. `ProjectiveIncidence` now proves the
 exact two-ray exceptional locus and rescales every generic instance to `α=β=1` while preserving
 all word zeros. It also proves that the relative projectivity permutes every two-point common
-bad set, forcing both labelled transitions to exit together. The positive first-exit audit then
+bad set, forcing both labelled transitions to exit together. The checked positive first-exit argument
 reduces arbitrary PI₂ to at most two GPI₂ queries. The surviving enemy is GPI₂ itself, not
 genericization or the edge graph.
 

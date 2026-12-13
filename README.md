@@ -14,6 +14,12 @@ generator count, repeat one matrix. The [nonplanar frontier](Verification/Fronti
 checks the whole upward closure in Lean; the [planar proof](planar/Planar/ShuttleEnd.lean)
 uses the separately pinned Waterloo companion. The only open cases are **M₂(3)** and **M₃(2)**.
 
+The [decidable border](MatrixMortality/Undecidability/MortalityDecision.lean) is
+primitive recursive: one dimension, one generator, or two planar matrices.
+The two open cells are linked. [Two calls](MatrixMortality/Undecidability/PlanarReduction.lean)
+to a decider for M₃(2) would decide M₂(3). Both inputs can be computed in advance,
+and every matrix sent to the decider has rank two.
+
 Two fixed affine maps on the rational line can read bits and write a pattern.
 A third matrix changes the denominator. The same pair of affine maps checks
 every transition by testing the input both on the real line and modulo a prime.

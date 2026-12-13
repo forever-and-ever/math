@@ -34,6 +34,12 @@ the entire burst to its endpoints. On a translation or payment an extra
 correction is too close to the previous pulse. During division the
 [certificate](planar/Planar/Splits.lean) handles all possible burst lengths.
 
+[R32-S35](SALVAGE.md#r32-s35-positive-projective-incidence-genericization)
+gives a Lean-checked implication between the open cells: **undecidability
+of M₂(3) implies undecidability of M₃(2)**, already for two rank-two
+matrices. A decision procedure for M₂(3) would still leave the mixed
+rank profile in M₃(2).
+
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
 operation in this coordinate. One possible route is to seek affine

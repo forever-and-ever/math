@@ -456,4 +456,275 @@ theorem exists_unitNormalized
 
 end
 
+/-!
+## Two mortality queries for arbitrary projective incidence
+
+The two-plane construction needs two nonzero scalars. Try both orders of
+the controls. If neither works, a shortest successful walk can visit at
+most two exceptional lines. A move between distinct exceptional lines
+forces *both* next lines to be exceptional. Thus only one line can have
+exits, and the two queries can be selected without seeing either answer.
+-/
+
+open ReverseEdge
+
+noncomputable section
+
+variable (G H : Square (Fin 2) ℚ) (r c : Fin 2 → ℚ)
+
+/-- The two tests before adapting bases in the two planes. -/
+def Ready : Prop := alpha H r c ≠ 0 ∧ beta G H r c ≠ 0
+
+/-- Neither order of the two letters works at this column. -/
+def Blocked : Prop := ¬Ready G H r c ∧ ¬Ready H G r c
+
+/-- A neighbor on a second exceptional line. -/
+def Second (d : Fin 2 → ℚ) : Prop :=
+  Blocked G H r d ∧ c 0 * d 1 ≠ c 1 * d 0
+
+/-- The rational pair before clearing its two denominators. -/
+def pair := TwoPlaneEdges.generator (adaptedEdge G H r c)
+
+/-- Test the empty suffix, otherwise use the first available orientation. -/
+def Probe : Prop :=
+  r ⬝ᵥ c = 0 ∨
+    (Ready G H r c ∧ IsMortal (pair G H r c)) ∨
+    (¬Ready G H r c ∧ Ready H G r c ∧ IsMortal (pair H G r c))
+
+/-- The children of a column, in the order in which the matrices act. -/
+def Fork : Prop := Probe G H r (G *ᵥ c) ∨ Probe G H r (H *ᵥ c)
+
+/-- Only the first new exceptional line needs to be explored. -/
+private def Reach : Prop :=
+  Probe G H r c ∨ Blocked G H r c ∧
+    (Fork G H r c ∨
+      Second G H r c (G *ᵥ c) ∧ Fork G H r (G *ᵥ c) ∨
+      ¬Second G H r c (G *ᵥ c) ∧ Second G H r c (H *ᵥ c) ∧ Fork G H r (H *ᵥ c))
+
+private def Hit := ∃ w, incidence G H r c w = 0
+
+theorem incidence_swap : (∃ w, incidence H G r c w = 0) ↔ ∃ w, incidence G H r c w = 0 := by
+  have turn (A B : Square (Fin 2) ℚ) (w : List Bool) :
+      incidence A B r c w = incidence B A r c (w.map not) := by
+    have eq : incidenceGenerator A B = incidenceGenerator B A ∘ not := by
+      funext b
+      cases b <;> rfl
+    rw [incidence, incidence, eq, wordProduct_comp]
+  exact ⟨fun ⟨w,h⟩ => ⟨_,(turn H G w).symm.trans h⟩,
+    fun ⟨w,h⟩ => ⟨_,(turn G H w).symm.trans h⟩⟩
+
+variable {G H r c} {d : Fin 2 → ℚ}
+
+private theorem extend (b : Bool)
+    (h : Hit G H r (incidenceGenerator G H b *ᵥ c)) : Hit G H r c := by
+  obtain ⟨w,hit⟩ := h
+  refine ⟨w ++ [b],?_⟩
+  simpa only [incidence,wordProduct_append,wordProduct_cons,wordProduct_nil,
+    mul_one,Matrix.mulVec_mulVec] using hit
+
+private theorem probe_iff (ug : IsUnit G) (uh : IsUnit H) :
+    Probe G H r c ↔ Hit G H r c ∧ (r ⬝ᵥ c = 0 ∨ ¬Blocked G H r c) := by
+  have left (h : Ready G H r c) : IsMortal (pair G H r c) ↔ Hit G H r c :=
+    isMortal_adaptedGenerator_iff G H r c ug uh h.1 h.2
+  have right (h : Ready H G r c) : IsMortal (pair H G r c) ↔ Hit G H r c :=
+    (isMortal_adaptedGenerator_iff H G r c uh ug h.1 h.2).trans (incidence_swap G H r c)
+  constructor
+  · rintro (now|⟨good,yes⟩|⟨_,good,yes⟩)
+    · exact ⟨⟨[],by simpa [incidence] using now⟩,.inl now⟩
+    · exact ⟨(left good).mp yes,.inr fun h => h.1 good⟩
+    · exact ⟨(right good).mp yes,.inr fun h => h.2 good⟩
+  · rintro ⟨yes,now|out⟩
+    · exact .inl now
+    by_cases good : Ready G H r c
+    · exact .inr (.inl ⟨good,(left good).mpr yes⟩)
+    have other := not_not.mp fun bad => out ⟨good,bad⟩
+    exact .inr (.inr ⟨good,other,(right other).mpr yes⟩)
+
+private theorem fork_hit (ug : IsUnit G) (uh : IsUnit H) (h : Fork G H r c) : Hit G H r c := by
+  rcases h with first|last
+  · exact extend false ((probe_iff ug uh).mp first).1
+  · exact extend true ((probe_iff ug uh).mp last).1
+
+private theorem blocked_iff (ug : IsUnit G) (uh : IsUnit H) (nr : r ≠ 0) (nc : c ≠ 0) :
+    Blocked G H r c ↔ sourcePoint c ∈ commonBadSources G H r := by
+  simp only [Blocked,Ready,generic_iff_sourcePoint_not_mem_badSources _ _ _ _ ug uh nr nc,
+    generic_iff_sourcePoint_not_mem_badSources _ _ _ _ uh ug nr nc,
+    commonBadSources,Finset.mem_inter,not_not]
+
+private theorem same (nc : c ≠ 0) (nd : d ≠ 0) :
+    sourcePoint c = sourcePoint d ↔ c 0 * d 1 = c 1 * d 0 := by
+  exact (sourcePoint_eq_iff_cross_eq_zero nc nd).trans sub_eq_zero
+
+private theorem transfer (nc : c ≠ 0) (nd : d ≠ 0) (eq : sourcePoint c = sourcePoint d)
+    {w : List Bool} (hit : incidence G H r c w = 0) : incidence G H r d w = 0 := by
+  have ray (v : Fin 2 → ℚ) (nv : v ≠ 0) :
+      incidence G H r v w = 0 ↔ incidence G H r (ProjectiveLine.ray (sourcePoint v)) w = 0 := by
+    have repr : ![v 0,v 1] = v := by ext i; fin_cases i <;> rfl
+    have nz := ProjectiveLine.pairWeight_ne_zero (show ![v 0,v 1] ≠ 0 by rwa [repr])
+    have scale := repr.symm.trans (ProjectiveLine.pair_eq_weight_smul_ray (v 0) (v 1))
+    conv_lhs => rw [scale]
+    rw [incidence,Matrix.mulVec_smul,dotProduct_smul,smul_eq_mul,
+      mul_eq_zero,or_iff_right nz]
+    rfl
+  exact (ray d nd).mpr (eq ▸ (ray c nc).mp hit :
+    incidence G H r (ProjectiveLine.ray (sourcePoint d)) w = 0)
+
+private theorem third {e : Fin 2 → ℚ}
+    (ug : IsUnit G) (uh : IsUnit H) (nr : r ≠ 0) (nc : c ≠ 0) (nd : d ≠ 0) (ne : e ≠ 0)
+    (a : Blocked G H r c) (b : Blocked G H r d) (f : Blocked G H r e)
+    (diff : sourcePoint c ≠ sourcePoint d) :
+    sourcePoint e = sourcePoint c ∨ sourcePoint e = sourcePoint d := by
+  have inside (v : Fin 2 → ℚ) (nv : v ≠ 0) (bad : Blocked G H r v) :
+      sourcePoint v = badSource G H r false ∨ sourcePoint v = badSource G H r true := by
+    have h := (Finset.mem_inter.mp ((blocked_iff ug uh nr nv).mp bad)).1
+    simpa only [badSources,Finset.mem_insert,Finset.mem_singleton] using h
+  have hc := inside c nc a
+  have hd := inside d nd b
+  have he := inside e ne f
+  grind
+
+/-- A second line rules out either child of the first as a generic query. -/
+private theorem no_first_exit (ug : IsUnit G) (uh : IsUnit H) (nr : r ≠ 0) (nc : c ≠ 0)
+    (bad : Blocked G H r c) {b : Bool}
+    (next : Second G H r c (incidenceGenerator G H b *ᵥ c)) :
+    Blocked G H r (G *ᵥ c) ∧ Blocked G H r (H *ᵥ c) := by
+  have unit : IsUnit (incidenceGenerator G H b) := by cases b; exact ug; exact uh
+  have nd := unit_mulVec_ne_zero unit nc
+  have two : (commonBadSources G H r).card = 2 := by
+    have lower : ¬(commonBadSources G H r).card ≤ 1 := by
+      intro low
+      have eq := Finset.card_le_one.mp low _ ((blocked_iff ug uh nr nc).mp bad)
+        _ ((blocked_iff ug uh nr nd).mp next.1)
+      exact next.2 ((same nc nd).mp eq)
+    have upper := commonBadSources_card_le_two G H r
+    omega
+  have iff := (blocked_iff ug uh nr (unit_mulVec_ne_zero ug nc)).trans
+    ((commonBadSources_two_transition_iff G H r c ug uh nr nc two).trans
+      (blocked_iff ug uh nr (unit_mulVec_ne_zero uh nc)).symm)
+  cases b with
+  | false => exact ⟨next.1,iff.mp next.1⟩
+  | true => exact ⟨iff.mpr next.1,next.1⟩
+
+private theorem reaches_exit (ug : IsUnit G) (uh : IsUnit H) (h : Hit G H r c) : Reach G H r c := by
+  classical
+  by_cases now : r ⬝ᵥ c = 0
+  · exact .inl (.inl now)
+  have nr : r ≠ 0 := by intro e; exact now (by rw [e,zero_dotProduct])
+  have nc : c ≠ 0 := by intro e; exact now (by rw [e,dotProduct_zero])
+  by_cases bad : Blocked G H r c
+  case neg => exact .inl ((probe_iff ug uh).mpr ⟨h,.inr bad⟩)
+  refine .inr ⟨bad,?_⟩
+  have exists_length : ∃ n, ∃ w : List Bool, w.length = n ∧ incidence G H r c w = 0 :=
+    h.imp' (fun w => w.length) (fun w hw => ⟨w,rfl,hw⟩)
+  obtain ⟨w,len,hit⟩ := Nat.find_spec exists_length
+  have shortest {v : List Bool} (hv : incidence G H r c v = 0) : w.length ≤ v.length :=
+    len.trans_le (Nat.find_min' exists_length ⟨v,rfl,hv⟩)
+  have un (x : Bool) : IsUnit (incidenceGenerator G H x) := by cases x; exact ug; exact uh
+  have fork {v : Fin 2 → ℚ} {x : Bool} (p : Probe G H r (incidenceGenerator G H x *ᵥ v)) :
+      Fork G H r v := by cases x; exact .inl p; exact .inr p
+  have peel (l : List Bool) (x : Bool) (v : Fin 2 → ℚ) :
+      incidence G H r v (l ++ [x]) = incidence G H r (incidenceGenerator G H x *ᵥ v) l := by
+    simp only [incidence,wordProduct_append,wordProduct_cons,wordProduct_nil,
+      mul_one,Matrix.mulVec_mulVec]
+  cases w using List.reverseRecOn with
+  | nil => exact (now (by simpa [incidence] using hit)).elim
+  | append_singleton l x =>
+    let d := incidenceGenerator G H x *ᵥ c
+    have nd : d ≠ 0 := unit_mulVec_ne_zero (un x) nc
+    have tail : incidence G H r d l = 0 := (peel l x c) ▸ hit
+    by_cases found : Probe G H r d
+    · exact .inl (fork (x := x) found)
+    have pending := mt (fun hit => (probe_iff ug uh).mpr ⟨⟨l,tail⟩,hit⟩) found
+    have bd : Blocked G H r d := not_not.mp fun free => pending (.inr free)
+    have diff : sourcePoint c ≠ sourcePoint d := by
+      intro eq
+      have short := shortest (transfer nd nc eq.symm tail)
+      simp at short
+    cases l using List.reverseRecOn with
+    | nil => exact (pending (.inl (by simpa [incidence] using tail))).elim
+    | append_singleton l y =>
+      have exit {v : Fin 2 → ℚ} (nv : v ≠ 0) (eq : sourcePoint d = sourcePoint v) :
+          Fork G H r v := by
+        let e := incidenceGenerator G H y *ᵥ v
+        have ne : e ≠ 0 := unit_mulVec_ne_zero (un y) nv
+        have last : incidence G H r e l = 0 :=
+          (peel l y v) ▸ transfer nd nv eq tail
+        have free : ¬Blocked G H r e := by
+          intro block
+          rcases third ug uh nr nc nd ne bad bd block diff with sameStart|sameNext
+          · have short := shortest (transfer ne nc sameStart last)
+            simp at short
+          · have short := shortest (v := l ++ [x])
+              (by rw [peel]; exact transfer ne nd sameNext last)
+            simp at short
+        exact fork (x := y) ((probe_iff ug uh).mpr ⟨⟨l,last⟩,.inr free⟩)
+      by_cases first : Second G H r c (G *ᵥ c)
+      · have ng := unit_mulVec_ne_zero ug nc
+        have eq := (third ug uh nr nc nd ng bad bd first.1 diff).resolve_left
+          (fun e => first.2 ((same nc ng).mp e.symm))
+        exact .inr (.inl ⟨first,exit ng eq.symm⟩)
+      · have second : Second G H r c d := ⟨bd,fun eq => diff ((same nc nd).mpr eq)⟩
+        cases x with
+        | false => exact (first second).elim
+        | true => exact .inr (.inr ⟨first,second,exit nd rfl⟩)
+
+/-- Both the empty word and all nongeneric starts are included. -/
+private theorem reach_iff (ug : IsUnit G) (uh : IsUnit H) :
+    Reach G H r c ↔ ∃ w, incidence G H r c w = 0 := by
+  refine ⟨?_,reaches_exit ug uh⟩
+  rintro (done|⟨_,now|⟨_,left⟩|⟨_,_,right⟩⟩)
+  · exact ((probe_iff ug uh).mp done).1
+  · exact fork_hit ug uh now
+  · exact extend false (fork_hit ug uh left)
+  · exact extend true (fork_hit ug uh right)
+
+/-- Decide the first two levels directly, then choose a single pair of children. -/
+def Exit (G H : Square (Fin 2) ℚ) (r c : Fin 2 → ℚ) : Prop :=
+  r ⬝ᵥ c = 0 ∨ r ⬝ᵥ G *ᵥ c = 0 ∨ r ⬝ᵥ H *ᵥ c = 0 ∨
+    (Blocked G H r c ∧
+      ((Second G H r c (G *ᵥ c) ∧ Fork G H r (G *ᵥ c)) ∨
+        (¬Second G H r c (G *ᵥ c) ∧
+          ((Second G H r c (H *ᵥ c) ∧ Fork G H r (H *ᵥ c)) ∨
+           (¬Second G H r c (H *ᵥ c) ∧ Fork G H r c))))) ∨
+    (¬Blocked G H r c ∧ Probe G H r c)
+
+/-- Two probes suffice; the tested words use no inverse letters. -/
+theorem exit_iff {A B : Square (Fin 2) ℚ} {row col : Fin 2 → ℚ}
+    (ug : IsUnit A) (uh : IsUnit B) :
+    Exit A B row col ↔ ∃ w, incidence A B row col w = 0 := by
+  unfold Exit
+  have child (b : Bool) (z : row ⬝ᵥ incidenceGenerator A B b *ᵥ col = 0) :
+      ∃ w, incidence A B row col w = 0 := ⟨[b],by simpa [incidence] using z⟩
+  by_cases now : row ⬝ᵥ col = 0
+  · exact iff_of_true (.inl now) ⟨[],by simpa [incidence] using now⟩
+  by_cases g : row ⬝ᵥ A *ᵥ col = 0
+  · exact iff_of_true (.inr (.inl g)) (child false g)
+  by_cases h : row ⬝ᵥ B *ᵥ col = 0
+  · exact iff_of_true (.inr (.inr (.inl h))) (child true h)
+  have nr : row ≠ 0 := fun e => now (by rw [e,zero_dotProduct])
+  have nc : col ≠ 0 := fun e => now (by rw [e,dotProduct_zero])
+  rw [← reach_iff ug uh,Reach,or_iff_right now,or_iff_right g,or_iff_right h]
+  by_cases bad : Blocked A B row col
+  case neg => simp only [bad,false_and,not_false_eq_true,true_and,false_or,or_false]
+  have deny {v : Fin 2 → ℚ} (blocked : Blocked A B row v) (miss : row ⬝ᵥ v ≠ 0) :
+      ¬Probe A B row v := by
+    rintro (hit|⟨ok,_⟩|⟨_,ok,_⟩)
+    · exact miss hit
+    · exact blocked.1 ok
+    · exact blocked.2 ok
+  have closed {b : Bool} (move : Second A B row col (incidenceGenerator A B b *ᵥ col)) :
+      ¬Fork A B row col := by
+    obtain ⟨left,right⟩ := no_first_exit ug uh nr nc bad move
+    exact not_or.mpr ⟨deny left g,deny right h⟩
+  rw [or_iff_right (deny bad now),or_iff_left (not_and.mpr fun no => (no bad).elim),
+    and_iff_right bad,and_iff_right bad]
+  by_cases first : Second A B row col (A *ᵥ col)
+  · simp only [first,closed (b := false) first,not_true_eq_false,true_and,false_and,
+      or_false,false_or]
+  by_cases last : Second A B row col (B *ᵥ col)
+  · simp only [first,last,closed (b := true) last,not_false_eq_true,not_true_eq_false,
+      true_and,false_and,false_or,or_false]
+  · simp only [first,last,not_false_eq_true,true_and,false_and,false_or,or_false]
+
+end
 end MatrixMortality.ProjectiveIncidence
