@@ -5,8 +5,9 @@ import Mathlib.Tactic.DeriveFintype
 /-!
 # Pulse grammar with an unbounded burst
 
-A blade negates the numerator and subtracts its old value from the denominator.
-It can fire again after h positions. At the first subsequent pulse the entire
+At a fixed clock position the map (A,B) ↦ (−A,B−A) is a reflection:
+it negates the numerator and fixes the line A = 0 pointwise.
+It can recur after h positions. At the first subsequent pulse the entire
 burst has a closed form: multiply both coordinates by 1+Z^h to telescope the
 alternating geometric sum. The parity of the initial gap fixes the sign,
 because h is odd and the final arithmetic gap is even.
@@ -16,7 +17,7 @@ namespace Planar.Sieve.Calendar
 
 /-- Positions at which a pulse is sought. -/
 inductive Band
-  | blade | waitFour | waitSix | waitThree
+  | reflection | waitFour | waitSix | waitThree
   | twice | pair | due | notch | long | short | tail | last | pay
   deriving BEq, ReflBEq, LawfulBEq, DecidableEq, Fintype
 
@@ -26,10 +27,10 @@ def tint (k : Int) := (42*k)%82
 /-- Sign after a burst ending at an even gap. -/
 def polarity (k : Int) : Int := if k%2=0 then -1 else 1
 
-/-- The first pulse after the blade fixes the next position. -/
-def struck : Int → Int → Option Band
+/-- The first pulse after the reflection fixes the next position. -/
+def burstExit : Int → Int → Option Band
   | 8,-1 => some .twice
-  | 4,-1 => some .blade
+  | 4,-1 => some .reflection
   | 8,1 => some .pair
   | 4,1 => some .due
   | 9,1 => some .waitSix
@@ -40,17 +41,17 @@ def struck : Int → Int → Option Band
 
 /-- Ordinary pulses, with distance taken modulo 82. -/
 def plain : Band → Int → Int → Option Band
-  | .twice,8,-1 => some .blade
+  | .twice,8,-1 => some .reflection
   | .pair,4,1 => some .waitFour
   | .due,8,-1 => some .pay
   | .notch,6,-1 => some .waitThree
   | .long,12,1 => some .short
-  | .short,44,-1 => some .blade
+  | .short,44,-1 => some .reflection
   | .tail,6,1 => some .last
   | .last,50,-1 => some .pay
   | _,_,_ => none
 
-/-- Three positions offer a delayed blade instead of an ordinary pulse. -/
+/-- Three positions offer a delayed reflection instead of an ordinary pulse. -/
 def waitFor : Band → Option Int
   | .waitFour => some 4
   | .waitSix => some 6
@@ -63,11 +64,11 @@ def reserved (i : Int) := i==12 || i==37 || i==38
 /-- Successful continuations in coordinates at the most recent pulse. -/
 abbrev Live := Band → Rat → Rat → Prop
 
-/-- The pulse following a blade or burst. The final alternative includes
-every positive number of extra firings. -/
+/-- The pulse following a reflection or burst. The final alternative includes
+every positive number of extra applications. -/
 def burst (z : R) (h : Int) (x : Live) (k d : Int) (v b : Rat) : Prop :=
   reserved (k%41) ∨
-    ∃ j, struck (k%41) (polarity k*d)=some j ∧
+    ∃ j, burstExit (k%41) (polarity k*d)=some j ∧
       ((k%2=0 ∧ let y := b-(z : Rat)^k*v
         x j (-v+d*y) y) ∨
        ∃ f : Int, 4*h<f ∧ f%82=tint k ∧ (if k%2=0 then 2 else 1)*h≤k-f ∧
@@ -81,8 +82,8 @@ def event (z : R) (h : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop
   4*h<k ∧
     ((∃ j, plain s (k%82) d=some j ∧ x j (v-d*b) b) ∨
      (∃ r, waitFor s=some r ∧ ∃ m : Int, 4*h<m ∧ 4*h<k-m ∧ m%82=(k-r)%82 ∧
-       x .blade ((z : Rat)^m*v) b) ∨
-     (s=.blade ∧ burst z h x k d v b) ∨ s=.pay)
+       x .reflection ((z : Rat)^m*v) b) ∨
+     (s=.reflection ∧ burst z h x k d v b) ∨ s=.pay)
 
 /-- The cost bounds control the real tails; the low coefficient tests divisibility. -/
 def Follows (z : R) (h : Int) (x : Live) : Prop :=

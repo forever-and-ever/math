@@ -6,7 +6,7 @@ namespace Planar.Shuttle.Scale
 open Sieve.Calendar
 variable {g : Scale} {n m : Nat}
 
-/-- All arithmetic gaps end well after a blade could fire. -/
+/-- All arithmetic gaps end well after a reflection could occur. -/
 theorem beat_pos : 4<beat := by decide
 theorem beat_phase : beat%82=41 := by decide
 

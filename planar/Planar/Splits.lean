@@ -4,7 +4,7 @@ import Planar.Tickets
 # The split calculation
 
 The two trees follow the short and long divisions respectively.
-At each blade the single firing precedes all longer bursts.
+At each reflection the single application precedes all longer bursts.
 The two closing instructions require exact equality of both signals.
 -/
 

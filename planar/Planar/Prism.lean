@@ -16,18 +16,18 @@ def Run (m : Machine V) (z : Goal V) (n : Nat) (i : V) (a b : R) :=
 def Can (m : Machine V) (z : Goal V) (i : V) (a b : R) :=
   ∀ u : IsUnit b, m.Win z (m.graph.state i (ratio a u))
 
-/-- Conditions on a use of the blade. -/
+/-- Conditions on a use of the reflection. -/
 structure Fired (m : Machine V) (z : Goal V) (n : Nat) (a b : R) : Prop where
   fit : pole ∣ a
   next : ∀ r, a=m.graph.Z*r → ∃ k<n, m.Run z k m.dst (-r) (b-m.weightAt r)
 
-private theorem fire {k : Nat} {x : R} (lt : k<n) (u : IsUnit b)
-    (eq : m.graph.point m.src (ratio a u)=m.blade x) (tail : m.Hit z k x) :
+private theorem reflectionStep {k : Nat} {x : R} (lt : k<n) (u : IsUnit b)
+    (eq : m.graph.point m.src (ratio a u)=m.inverseReflection x) (tail : m.Hit z k x) :
     m.Fired z n a b := by
   let g := m.graph
   refine ⟨?_,?_⟩
   · have h := eq
-    rw [g.frame,blade] at h
+    rw [g.frame,inverseReflection] at h
     have div : g.Z ∣ g.K*a := by
       have hit := dvd_mul_of_dvd_left (show g.Z ∣ g.K*ratio a u from
         ⟨_,add_left_cancel h⟩) b
@@ -61,7 +61,7 @@ theorem decode (small : -100≤d ∧ d≤100) (light : |r|≤50000000)
       obtain ⟨tag,reached⟩ := m.graph.inject same
       exact .inl ⟨tag,by rw [← reached,restore]⟩
     · obtain rfl := Graph.Header.unique (m.graph.header i (ratio a u)) (m.graph.special cut)
-      exact .inr (.inl ⟨rfl,fire lt u cut tail⟩)
+      exact .inr (.inl ⟨rfl,reflectionStep lt u cut tail⟩)
   · exact .inr (.inr ⟨j,h,tag,k,lt,u,out⟩)
 
 theorem encode (edge : m.graph.edge i j) (label : d=m.graph.label j)

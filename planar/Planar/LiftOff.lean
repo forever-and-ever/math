@@ -1,6 +1,6 @@
 import Planar.Noise
 
-/-! # A single blade loads, two translate -/
+/-! # A single reflection loads, two translate -/
 
 namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve

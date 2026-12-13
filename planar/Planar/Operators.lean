@@ -8,9 +8,9 @@ noncomputable section
 
 variable {V : Type} (m : Machine V)
 
-/-- The two affine inverse branches and the inverse blade. -/
+/-- The two affine inverse branches and the inverse reflection. -/
 def branch : Option Bool → R → R
-  | none => m.blade
+  | none => m.inverseReflection
   | some b => m.graph.lens.letter b
 
 theorem exists_matrix (letter : Option Bool) : ∃ f, Realizes (m.branch letter) f := by
@@ -24,7 +24,7 @@ theorem exists_matrix (letter : Option Bool) : ∃ f, Realizes (m.branch letter)
     · rw [show (-s*w-g.Z)*(1+w*t)-(s+s*w*t+g.Z*t)*(-w)= -g.Z by ring]
       exact neg_ne_zero.mpr g.Z_pos.ne'
     · intro x
-      change m.blade x*_=_
+      change m.inverseReflection x*_=_
       linear_combination m.equation x
   | some false =>
     refine represent _ (-g.lens.A) g.lens.A 0 1 ?_ ?_

@@ -16,7 +16,7 @@ one line to another. Read the word backwards from the target.
 1. [Alphabet](Planar/Alphabet.lean) and [Gains](Planar/Gains.lean) give
    three equal-slope words in **two** affine maps. They read a bit or
    write a pattern. [Net](Planar/Net.lean) checks prefixes by real
-   intervals and residues. [Decipher](Planar/Decipher.lean) proves
+   intervals and residues. [ParserSoundness](Planar/ParserSoundness.lean) proves
    completeness of this check; [Spelling](Planar/Spelling.lean)
    recovers the digit.
 2. [Straight](Planar/Straight.lean) forces every write to start in a
@@ -28,8 +28,8 @@ one line to another. Read the word backwards from the target.
    [Operators](Planar/Operators.lean) handles unrestricted products.
 3. [Tracks](Planar/Tracks.lean) gives the pulse rules. The reflected
    shear in [Taps](Planar/Taps.lean) reverses the sign and changes
-   the denominator. [Knife](Planar/Knife.lean) sums any number of
-   consecutive firings. [LiftOff](Planar/LiftOff.lean) gives translation,
+   the denominator. [GeometricSum](Planar/GeometricSum.lean) sums any number of
+   consecutive reflections. [LiftOff](Planar/LiftOff.lean) gives translation,
    [Timer](Planar/Timer.lean) removes a fixed cost, and
    [Trades](Planar/Trades.lean) gives the division traces.
    [Mass](Planar/Mass.lean) controls the real tails of Laurent sums.
@@ -45,7 +45,7 @@ two twos. Their order changes the control but not the net trade.
    [ScanLoad](Planar/ScanLoad.lean) and [LoadPath](Planar/LoadPath.lean)
    recover and realize the instructions of Ivanov’s U2.
 5. [Dials](Planar/Dials.lean) checks the current instruction while the
-   next is written. [Keys](Planar/Keys.lean) gives six explicit words.
+   next is written. [ControlWords](Planar/ControlWords.lean) gives six explicit words.
    Their [parsing](Planar/ReturnWord.lean), [dial action](Planar/Rotate.lean)
    and [balances](Planar/Stroke.lean) turn single fractions into whole
    transfers. [Wins](Planar/Wins.lean) covers even an unchecked last division.

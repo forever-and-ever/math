@@ -3,16 +3,16 @@ import Planar.Margin
 /-!
 # A whole burst at once
 
-The first blade changes the sign. Every further firing changes it back
-and costs one beat. Clearing the geometric sum needs just one copy
-of 1+Z^beat, regardless of the number of firings.
+Each reflection reverses the sign. Consecutive reflections are one beat
+apart. Clearing the geometric sum needs just one copy
+of 1+Z^beat, regardless of the number of applications.
 -/
 
 namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve
 noncomputable section
 
-/-- Sign after the mandatory blade and j additional blades. -/
+/-- Sign after the mandatory reflection and j additional reflections. -/
 def flip (j : Nat) : Int := if j%2=0 then -1 else 1
 
 /-- Exit data for a burst. The pulse is read at f, leaving r. -/
@@ -35,7 +35,7 @@ private theorem trace_burst (den : g.Margin b k) (head : g.Pulse v d)
   induction n using Nat.strong_induction_on generalizing k v d b with
   | h n ih =>
     obtain ⟨u,eq,tail⟩ := run
-    have space := room_at_blade head eq
+    have space := room_at_reflection head eq
     have pos : 0<k := by unfold span at space; omega
     have low := (den.spend head pos).room
     obtain ⟨r,read⟩ := head.neg.tone.relative low

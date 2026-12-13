@@ -1,7 +1,7 @@
-import Planar.Knife
+import Planar.GeometricSum
 
 /-!
-# Physical bursts satisfy the symbolic pulse rule
+# Repeated reflections satisfy the symbolic pulse rule
 
 The extra factor 1+Z^beat does not change a projective continuation.
 Both coordinates remain integral and the denominator stays a unit.
@@ -11,11 +11,11 @@ namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve Calendar
 noncomputable section
 
-/-- Coordinates just after a pulse or at a delayed blade, with a successful tail. -/
+/-- Coordinates just after a pulse or at a delayed reflection, with a successful tail. -/
 def active (g : Scale) (z n : Nat) : Calendar.Live := fun s x y =>
   ∃ a b : R, x=↑a ∧ y=↑b ∧ g.radix ∣ b-1 ∧
     ((∃ r, a=g.radix*r ∧ g.Run z n (.read (.cycle s) 1) r b) ∨
-      s=.blade ∧ g.Primed z n a b)
+      s=.reflection ∧ g.Primed z n a b)
 
 variable {g : Scale} {z n k j f l : Nat} {v b y r : R} {d : Int} {p : Place}
 
@@ -32,7 +32,7 @@ theorem timing (out : g.ExitAt z n k v d b j f y r p l) :
   omega
 
 private theorem spare (e : Exit f (flip j*d) p) (no : ¬reserved ((f:Int)%41)) :
-    (f:Int)%2=0 ∧ ∃ i, struck ((f:Int)%41) (flip j*d)=some i ∧ p=.read (.cycle i) 1 := by
+    (f:Int)%2=0 ∧ ∃ i, burstExit ((f:Int)%41) (flip j*d)=some i ∧ p=.read (.cycle i) 1 := by
   rcases e with hit|⟨ret,_⟩|⟨clock,_⟩
   · exact hit
   · exact (no (by rw [show (f:Int)%41=12 by omega]; rfl)).elim
@@ -40,7 +40,7 @@ private theorem spare (e : Exit f (flip j*d) p) (no : ¬reserved ((f:Int)%41)) :
 
 theorem Primed.law (den : g.Tone b 1) (head : g.Pulse v d)
     (run : g.Primed z n (g.radix^k*v) b) :
-    event g.radix beat (g.active z n) .blade k d v b := by
+    event g.radix beat (g.active z n) .reflection k d v b := by
   obtain ⟨j,f,y,r,p,l,out⟩ := run.burst den head
   have high := out.high
   have dist := out.distance

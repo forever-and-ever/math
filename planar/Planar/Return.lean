@@ -16,8 +16,8 @@ theorem Can.translate (high : 4*beat<k) (tag : k%41=12)
     g.Can z (.read .rise 1) (g.radix^(k-1)*(-1)) (g.echo k) := by
   have home : g.Path z .home (g.radix^(k+beat)) (g.echo (k+beat)) :=
     Path.read (k+beat) ⟨by omega,rfl,rfl⟩ (.inl rfl) (by rw [echo]; ring) tail
-  have final : g.LitBlade z (g.radix^k) (g.echo k+g.radix^(k+beat)) := by
-    refine LitBlade.read (v := 1) k high (.inr (.inl ⟨tag,.inr ⟨rfl,rfl⟩⟩))
+  have final : g.AfterReflection z (g.radix^k) (g.echo k+g.radix^(k+beat)) := by
+    refine AfterReflection.read (v := 1) k high (.inr (.inl ⟨tag,.inr ⟨rfl,rfl⟩⟩))
       (.inr rfl) (by ring) (u := g.radix^(k+beat)) (by rw [echo]; ring) ?_
     rwa [show g.echo k+g.radix^(k+beat)-g.radix^k=g.echo (k+beat) by rw [echo,echo]; ring]
   have room : span≤k := by have := beat_pos; unfold span; omega
@@ -37,18 +37,18 @@ theorem Can.translate (high : 4*beat<k) (tag : k%41=12)
 
 theorem Path.load (high : 4*beat<t) (tag : t%41=12)
     (win : g.Path z .entry (-(g.radix^t)) (g.echo t)) :
-    g.Path z (.cycle .blade) (-(g.radix^t)) 1 :=
-  strike t high (.inr (.inl ⟨tag,.inl ⟨rfl,rfl⟩⟩)) (.inl rfl)
+    g.Path z (.cycle .reflection) (-(g.radix^t)) 1 :=
+  reflectAndRead t high (.inr (.inl ⟨tag,.inl ⟨rfl,rfl⟩⟩)) (.inl rfl)
     (v := -1) (by ring) (by rw [echo]; ring) (by rw [echo]; ring) win
 
 theorem Path.strip (high : 4*beat<t) (tag : t%41=12) (room : 4*beat<f) (clock : Timer f)
     (win : g.Path z .entry (-(g.radix^t)) (g.echo t)) :
-    g.LitBlade z (g.radix^f) (g.echo (t+f)) := by
-  have exit (d : Int) : Exit f d (.read (.cycle .blade) 1) := .inr (.inr ⟨clock,rfl⟩)
-  have next : g.Path z (.cycle .blade) (g.radix^(t+f)-g.radix^f) (g.echo (t+f)-g.radix^f) :=
-    strike f room (exit 1) (.inl rfl) (v := -1+g.radix^t) (by rw [pow_add]; ring)
+    g.AfterReflection z (g.radix^f) (g.echo (t+f)) := by
+  have exit (d : Int) : Exit f d (.read (.cycle .reflection) 1) := .inr (.inr ⟨clock,rfl⟩)
+  have next : g.Path z (.cycle .reflection) (g.radix^(t+f)-g.radix^f) (g.echo (t+f)-g.radix^f) :=
+    reflectAndRead f room (exit 1) (.inl rfl) (v := -1+g.radix^t) (by rw [pow_add]; ring)
       (by rw [echo]; ring) (by ring) (load high tag win)
-  exact LitBlade.read f room (exit (-1)) (.inr rfl) (v := 1) (by ring) (by rw [echo]; ring) next
+  exact AfterReflection.read f room (exit (-1)) (.inr rfl) (v := 1) (by ring) (by rw [echo]; ring) next
 
 theorem Path.pay {a : Nat} (paid : a=g.addr m+fee long) (high : g.floor<a)
     (win : g.Ready z m) : g.Path z (.cycle .pay) (g.radix^a) (g.echo a) := by

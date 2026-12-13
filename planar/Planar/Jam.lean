@@ -29,7 +29,7 @@ theorem Run.scan (pos : 0<k) (den : g.Tone b 1) (pulse : g.Pulse v d)
 
 theorem Run.cut (pos : 0<k) (den : g.Tone b 1) (pulse : g.Pulse v d)
     (eq : g.radix*r=g.radix^k*v)
-    (run : g.Run z n (.read (.cycle .blade) 1) r b) :
+    (run : g.Run z n (.read (.cycle .reflection) 1) r b) :
     ∃ l<n, g.Primed z l (g.radix^k*v) b := by
   obtain ⟨_,read⟩ := pulse.tone.relative den
   rcases run.scan pos den pulse read eq with ⟨_,signal,_⟩|⟨i,f,delay,dist,_,tail⟩
@@ -69,10 +69,10 @@ theorem timer_phase (long : Bool) : fee long%41=if long then 38 else 37 := by
   cases long <;> decide
 
 theorem Exit.timer (e : Exit k d p) {long : Bool} (eq : k%41=fee long%41) :
-    k=fee long ∧ p=.read (.cycle .blade) 1 := by
+    k=fee long ∧ p=.read (.cycle .reflection) 1 := by
   rcases e with ⟨_,i,rule,_⟩|⟨bad,_⟩|⟨hit,rfl⟩
   · rw [show (k:Int)%41=↑(fee long%41) by omega] at rule
-    cases long <;> rw [timer_phase] at rule <;> simp [struck] at rule
+    cases long <;> rw [timer_phase] at rule <;> simp [burstExit] at rule
   · cases long <;> rw [timer_phase] at eq <;> simp at eq <;> omega
   · refine ⟨?_,rfl⟩
     rcases hit with rfl|rfl <;> cases long <;> first | rfl | exact ((by decide : ¬_) eq).elim
@@ -81,7 +81,7 @@ theorem Exit.home (e : Exit k d p) (tag : k%41=12) :
     (d=1 ∧ p=front) ∨ (d= -1 ∧ p=.read .home 1) := by
   rcases e with ⟨_,i,rule,_⟩|⟨_,ret⟩|⟨hit,_⟩
   · rw [show (k:Int)%41=12 by omega] at rule
-    simp [struck] at rule
+    simp [burstExit] at rule
   · exact ret
   · rcases hit with rfl|rfl <;> rw [timer_phase] at tag <;> contradiction
 

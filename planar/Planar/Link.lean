@@ -14,9 +14,9 @@ def target (g : Scale) (n : Nat) : Goal (Vertex g) :=
 /-- Color for states reached without writing a digit. -/
 def reset : Color := (0,false)
 
-/-- Two affine letters and a single blade. -/
+/-- Two affine letters and a single reflection. -/
 def motor (g : Scale) : Machine (Vertex g) :=
-  ⟨g.engine,.inl .blade,g.face (.read .after span) reset,beat+2,by omega⟩
+  ⟨g.engine,.inl .reflection,g.face (.read .after span) reset,beat+2,by omega⟩
 
 /-- Some incoming color has a successful continuation of this length or less. -/
 def Run (g : Scale) (z n : Nat) (p : Place) (a b : R) :=
@@ -49,7 +49,7 @@ theorem Run.next (den : g.Tone b 1 20000) (light : |r|≤50000000)
 
 theorem Run.atGate (den : g.Tone b 1 20000) (clear : g.Clear a b) (run : g.Run z n (.gate j) a b) :
     (j=.stop ∧ a*g.echo (g.addr z)=g.radix^(g.addr z-1)*b) ∨
-    (j=.blade ∧ g.motor.Fired (g.target z) n a b) := by
+    (j=.reflection ∧ g.motor.Fired (g.target z) n a b) := by
   obtain ⟨_,h⟩ := run
   obtain ⟨d,r,lo,hi,light,eq⟩ := clear
   rcases Machine.decode (m := g.motor) ⟨lo,hi⟩ light den.large eq h with ⟨endAt,e⟩|⟨same,fired⟩|⟨_,edge,_⟩
@@ -73,7 +73,7 @@ theorem Can.step (edge : g.Feed q i d p) (ok : -1≤d ∧ d≤1) (eq : a=d*b+g.r
 
 theorem Can.gate (eq : a=g.radix*r)
     (win : g.Can z (.read .after span) (-r) (b-g.radix^span*r)) :
-    g.Can z (.gate .blade) a b := by
+    g.Can z (.gate .reflection) a b := by
   intro _
   exact Machine.issue (m := g.motor) eq (win reset)
 

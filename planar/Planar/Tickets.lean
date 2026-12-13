@@ -55,12 +55,12 @@ def step (t : Node) : Ticket → Option (List Node)
     if t.matchesEnd && t.bounds.proves r (t.claim e) && t.bounds.proves s ((t.claim e).scale (-1))
     then some [] else none
 
-/-- Initial blade, with a prescribed sign and phases. -/
+/-- Initial reflection, with a prescribed sign and phases. -/
 def root (i j d : Int) : Node :=
   let a : Form := ⟨i,[1,0,0]⟩
   let b : Form := ⟨j,[0,1,0]⟩
   let h : Form := ⟨41,[0,0,1]⟩
-  ⟨[room a h,room b h,h.move (-1)],.blade,a,b,h,[(a,d)],[(a.scale 0,1),(a.plus b,1)]⟩
+  ⟨[room a h,room b h,h.move (-1)],.reflection,a,b,h,[(a,d)],[(a.scale 0,1),(a.plus b,1)]⟩
 
 /-- Process nodes in depth-first order. The empty list of tickets does not
 close any unfinished node. -/

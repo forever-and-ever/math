@@ -15,7 +15,7 @@ variable {g : Scale} {z n m a b t p : Nat} {long : Bool}
 /-- Numerator of the requested division. -/
 def rate (long : Bool) := if long then 3 else 2
 
-/-- Sign of the pulse at the initial blade. -/
+/-- Sign of the pulse at the initial reflection. -/
 def sign (long : Bool) : Int := if long then -1 else 1
 
 theorem sign_pulse (g : Scale) (long : Bool) : g.Pulse (sign long) (sign long) := by

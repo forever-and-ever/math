@@ -41,7 +41,7 @@ theorem Match.interval (h : Match l d t w x) :
   rw [← l.endpoints,← h.hit] at box
   exact find h.small (l.window h.bounded h.small) box.1 box.2
 
-/-- The possible endpoint and the image of the blade lie in one tiny interval. -/
+/-- The possible endpoint and the image of the inverse reflection lie in one tiny interval. -/
 def Tight (l : Lens) (x : R) := |grid*(x-l.origin)|≤1000000
 
 theorem Match.opened (h : Match l d t w x) (near : Tight l x) : ¬(trace w).shut := by

@@ -2,7 +2,7 @@ import Planar.Tick
 import Planar.Ratios
 
 /-!
-# Six words over the fractions
+# Six control words over the fractions
 
 Each UV or VU pair doubles the control residue, with offsets
 differing by one half. By choosing the order of consecutive pairs we

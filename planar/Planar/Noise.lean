@@ -1,7 +1,7 @@
 import Planar.Jam
 
 /-!
-# Detecting an extra copy of a blade
+# Detecting an extra copy of a reflection
 
 A burst gives a pulse followed by a geometric series of corrections,
 one beat apart. Except at an intended cancellation, the first correction
@@ -15,7 +15,7 @@ variable {g : Scale} {z n k a f j l : Nat} {v b r t y : R} {d : Int} {p : Place}
 
 /-- The only destinations at a reserved gap. -/
 def Landing (k : Nat) (p : Place) :=
-  p=front ∨ p=.read .home 1 ∨ (Timer k ∧ p=.read (.cycle .blade) 1)
+  p=front ∨ p=.read .home 1 ∨ (Timer k ∧ p=.read (.cycle .reflection) 1)
 
 theorem Landing.of_home (tag : a%41=12) (e : Exit a d p) (k : Nat) : Landing k p := by
   rcases e.home tag with ⟨_,rfl⟩|⟨_,rfl⟩
@@ -23,13 +23,13 @@ theorem Landing.of_home (tag : a%41=12) (e : Exit a d p) (k : Nat) : Landing k p
   · exact .inr (.inl rfl)
 
 theorem ExitAt.timer {long : Bool} (out : g.ExitAt z n k v d b j f y r p l)
-    (tag : k%41=fee long%41) : f=fee long ∧ p=.read (.cycle .blade) 1 := by
+    (tag : k%41=fee long%41) : f=fee long ∧ p=.read (.cycle .reflection) 1 := by
   have := timing out
   exact out.rule.timer (by omega : f%41=fee long%41)
 
 theorem ExitAt.once (out : g.ExitAt z n k v d b j f y r p l) (clock : Timer k) :
-    j=0 ∧ p=.read (.cycle .blade) 1 := by
-  have eq : f=k ∧ p=.read (.cycle .blade) 1 := by
+    j=0 ∧ p=.read (.cycle .reflection) 1 := by
+  have eq : f=k ∧ p=.read (.cycle .reflection) 1 := by
     rcases clock with rfl|rfl <;> exact out.timer rfl
   have dist := out.distance
   have := beat_pos
@@ -96,7 +96,7 @@ theorem ExitAt.noise (out : g.ExitAt z n k d d b j f y r p l)
   · exact ⟨-1+g.radix^q*t,by rw [← eq]; linear_combination proof,mag⟩
   · exact ⟨-(-1+g.radix^q*t),by rw [mul_neg,← eq]; linear_combination -proof,by rw [abs_neg]; exact mag⟩
 
-/-- Extra blades produce a pulse one beat too close. The old denominator
+/-- Extra reflections produce a pulse one beat too close. The old denominator
 may have a remote term; the estimate only uses its initial blank run. -/
 theorem ExitAt.lone (out : g.ExitAt z n k d d b j f y r p l) (sign : d=1 ∨ d= -1)
     (land : Landing f p) (quiet : g.Tail (f+beat+1) (b-1) 1) : j=0 := by

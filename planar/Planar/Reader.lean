@@ -1,4 +1,4 @@
-import Planar.Blade
+import Planar.ReflectionStep
 
 /-! # Unrestricted successful words obey the pulse language -/
 
@@ -75,7 +75,7 @@ theorem Primed.divide {a t : Nat} (dt : Int) (pa : 4*beat<a) (pt : 4*beat<t)
     (kind : (a%82=8 ∧ t%82=4 ∧ dt=1) ∨ (a%82=50 ∧ t%82=44 ∧ dt= -1))
     (run : g.Primed z n (g.radix^a*dt) (g.echo (a+t))) :
     (a=2*t ∨ a=3*t) ∧ g.Run z n (.read (.cycle .pay) 1) (g.radix^(a-1)) (g.echo a) := by
-  have line : g.active z n .blade ((g.radix:Rat)^(a:Int)*dt) (1+(g.radix:Rat)^((a:Int)+t)) := by
+  have line : g.active z n .reflection ((g.radix:Rat)^(a:Int)*dt) (1+(g.radix:Rat)^((a:Int)+t)) := by
     refine ⟨_,_,?_,?_,by simpa [echo] using
       (dvd_pow_self g.radix (show a+t≠0 by omega)),.inr ⟨rfl,run⟩⟩
     · rw [zpow_natCast]; push_cast; rfl

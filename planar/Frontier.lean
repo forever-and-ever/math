@@ -47,8 +47,8 @@ verify_environment Planar
 #print axioms Planar.Shuttle.Scale.inverse
 #print axioms Planar.Shuttle.Scale.Can.translate
 #print axioms Planar.Shuttle.Scale.Path.strip
-#print axioms Planar.Shuttle.Scale.LitBlade.two
-#print axioms Planar.Shuttle.Scale.LitBlade.three
+#print axioms Planar.Shuttle.Scale.AfterReflection.two
+#print axioms Planar.Shuttle.Scale.AfterReflection.three
 #print axioms Planar.Shuttle.Scale.transmit
 #print axioms Planar.Shuttle.Scale.exact_run
 #print axioms Planar.Shuttle.Scale.simulate

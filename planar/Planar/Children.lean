@@ -20,7 +20,7 @@ theorem Fits.toLane (h : t.Fits z beat x a b v) {l : Band} {u w : Series}
 
 private theorem Fits.pause (hz : (z : Rat)≠0) (h : t.Fits z beat x a b v) {u : Series}
     {m r : Int} (lo : 4*beat<m) (hi : 4*beat<k.atV v-m) (res : m%82=(k.atV v-r)%82)
-    (step : x .blade ((z : Rat)^m*u.value z v) (t.den.value z v)) :
+    (step : x .reflection ((z : Rat)^m*u.value z v) (t.den.value z v)) :
     (t.pause k u r).occurs z beat x a b := by
   let l := m/82
   have dist : (k.fresh ((k.c-r)%82)).atV (l::v)=m := by
@@ -73,7 +73,7 @@ theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z beat x a b v)
   have reserve : (t.restrict (room k t.beat)).Fits z beat x a b v :=
     h.restrict (by rw [room,move_at,diff_at,scale_at,h.rhythm]; omega)
   simp only [Pending,children,List.mem_append]
-  rcases e with ⟨j,read,step⟩|⟨r,wait,m,lo,hi,res,step⟩|⟨blade,run⟩|pay
+  rcases e with ⟨j,read,step⟩|⟨r,wait,m,lo,hi,res,step⟩|⟨reflection,run⟩|pay
   · rw [k.phase v] at read
     rw [read]
     refine ⟨_,.inl (.inl (.inl List.mem_cons_self)),v,reserve.toLane ?_⟩
@@ -81,7 +81,7 @@ theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z beat x a b v)
     exact step
   · rw [wait]
     exact ⟨_,.inl (.inl (.inr List.mem_cons_self)),reserve.pause hz lo hi res step⟩
-  · rw [if_pos blade]
+  · rw [if_pos reflection]
     obtain ⟨_,mem,fit⟩ := reserve.options hz run
     exact ⟨_,.inl (.inr mem),fit⟩
   · rw [if_pos pay]

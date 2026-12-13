@@ -4,8 +4,8 @@ import Planar.Pulse
 # Crossing a gap
 
 Wait through zero digits up to the first pulse. Either the pulse
-itself is read, or the blade fires in a run of blanks. Distances refer to the
-logical pulse clock, not to the physical index at the blade.
+itself is read, or the reflection occurs in a run of blanks. Distances refer to the
+logical pulse clock, not to the physical index at the reflection.
 -/
 
 namespace Planar.Shuttle.Scale
@@ -14,27 +14,27 @@ noncomputable section
 
 variable {g : Scale} {z n i k : Nat} {q : Mode} {v b r : R} {d : Int}
 
-/-- A successful word after one blade, in coordinates just before it. -/
+/-- A successful word after one reflection, in coordinates just before it. -/
 def Primed (g : Scale) (z n : Nat) (a b : R) :=
   ∃ u, a=g.radix^span*u ∧ g.Run z n (.read .after span) (-u) (b-a)
 
 theorem Run.ignite (den : g.Tone b 1 20000) (pulse : g.Pulse v d)
-    (run : g.Run z n (.gate .blade) (g.radix^k*v) b) :
+    (run : g.Run z n (.gate .reflection) (g.radix^k*v) b) :
     ∃ t, k=t+1 ∧ ∃ l<n, g.Primed z l (g.radix^(span+t)*v) b := by
-  rcases run.atGate den (pulse.clear den k) with ⟨bad,_⟩|⟨_,fire⟩
+  rcases run.atGate den (pulse.clear den k) with ⟨bad,_⟩|⟨_,ready⟩
   · contradiction
   have pos : 1≤k := by
     cases k with
-    | zero => exact (of_unit pulse.unit (by simpa using fire.fit)).elim
+    | zero => exact (of_unit pulse.unit (by simpa using ready.fit)).elim
     | succ k => omega
   obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show k≠0 by omega)
-  obtain ⟨l,lt,next⟩ := fire.next (g.radix^t*v) (by
+  obtain ⟨l,lt,next⟩ := ready.next (g.radix^t*v) (by
     change _=g.radix*_; rw [pow_succ',mul_assoc])
   refine ⟨t,rfl,l,lt,g.radix^t*v,by rw [pow_add,mul_assoc],reset,?_⟩
   rw [pow_add,mul_assoc]
   exact next
 
-/-- Scan k blanks starting at i. The gate and the blade use one blank each. -/
+/-- Scan k blanks starting at i. The gate and the reflection use one blank each. -/
 theorem Run.seek (den : g.Tone b 1 20000) (pulse : g.Pulse v d)
     (eq : v=d*b+g.radix*r) (run : g.Run z n (.read q i) (g.radix^k*v) b) :
     (∃ p, g.Signal q (i+k) d p ∧ ∃ l<n, g.Run z l p r b) ∨

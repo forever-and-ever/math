@@ -1,6 +1,6 @@
 import Planar.Gap
 
-/-! # A uniform budget for arbitrarily many strokes -/
+/-! # A uniform budget for arbitrarily many reflections -/
 
 namespace Planar.Shuttle.Scale
 open Prism Mortality Compiler Tape Sieve
@@ -8,7 +8,7 @@ noncomputable section
 
 variable {g : Scale} {b v : R} {k f : Nat} {d : Int}
 
-/-- At remaining distance k, previous strokes have spent at most a
+/-- At remaining distance k, previous reflections have spent at most a
 geometric tail beginning one position beyond k. -/
 def Margin (g : Scale) (b : R) (k : Nat) := g.Tone b 1 (10000+200*g.radix^k)
 
@@ -34,7 +34,7 @@ theorem Margin.spend (credit : g.Margin b k) (pulse : g.Pulse v d) (debt : f<k) 
 theorem Margin.room (credit : g.Margin b k) : g.Tone b 1 20000 :=
   credit.relax (by linarith only [pow_le_one₀ (n := k) g.positive.le g.light.le])
 
-theorem room_at_blade {u : R} (head : g.Pulse v d) (eq : g.radix^k*v=g.radix^span*u) :
+theorem room_at_reflection {u : R} (head : g.Pulse v d) (eq : g.radix^k*v=g.radix^span*u) :
     span≤k := by
   by_contra! bad
   have h := (pow_dvd_pow g.radix bad).trans (show g.radix^span ∣ g.radix^k*v from ⟨u,eq⟩)

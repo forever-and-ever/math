@@ -124,7 +124,7 @@ theorem discharge (hz : (z : Rat)≠0) (law : Follows z beat x) {ts : List Node}
         · exact ih ⟨y,List.mem_append_right _ old,v,fit⟩ ok
 
 theorem start (ph : 0<beat) (clock : beat%82=41) (pa : 4*beat<a) (big : 4*beat<b)
-    (hit : x .blade ((z : Rat)^a*d) (1+(z : Rat)^(a+b))) :
+    (hit : x .reflection ((z : Rat)^a*d) (1+(z : Rat)^(a+b))) :
     (root (a%82) (b%82) d).occurs z beat x a b := by
   let t := root (a%82) (b%82) d
   let v := [a/82,b/82,beat/82]
@@ -144,7 +144,7 @@ theorem start (ph : 0<beat) (clock : beat%82=41) (pa : 4*beat<a) (big : 4*beat<b
     · rw [room,move_at,diff_at,scale_at,ht,ha]; omega
     · rw [room,move_at,diff_at,scale_at,ht,hb]; omega
     · rw [move_at,ht]; omega
-  · change x .blade (Series.value z v [(t.a,d)]) (Series.value z v [(t.identity,1),(t.a.plus t.b,1)])
+  · change x .reflection (Series.value z v [(t.a,d)]) (Series.value z v [(t.identity,1),(t.a.plus t.b,1)])
     simpa only [Series.value,identity_at,plus_at,ha,hb,Int.cast_one,zpow_zero,mul_one,add_zero] using hit
 
 end Planar.Sieve.Calendar.Node

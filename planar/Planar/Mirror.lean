@@ -1,6 +1,6 @@
 import Planar.Channel
 
-/-! # The blade on a guarded line -/
+/-! # The reflection on a guarded line -/
 
 namespace Planar.Prism.Machine
 open Mortality Compiler Tape Sieve
@@ -15,11 +15,11 @@ theorem preserve {b : R} (u : IsUnit b) (a : R) : IsUnit (b-m.weightAt a) :=
   unit_sub u (dvd_mul_of_dvd_left (m.graph.Z_low.trans (dvd_pow_self _ (by omega))) _)
 
 theorem equation (x : R) :
-    (m.blade x-m.graph.gate m.src)*(1+m.shear*(m.graph.gate m.dst-x)) =
+    (m.inverseReflection x-m.graph.gate m.src)*(1+m.shear*(m.graph.gate m.dst-x)) =
       m.graph.Z*(m.graph.gate m.dst-x) := by
-  simp only [blade,add_sub_cancel_left,mul_assoc,restore]
+  simp only [inverseReflection,add_sub_cancel_left,mul_assoc,restore]
 
-theorem injective : Function.Injective m.blade := by
+theorem injective : Function.Injective m.inverseReflection := by
   intro x y eq
   let g := m.graph
   have left := m.equation x
@@ -29,7 +29,7 @@ theorem injective : Function.Injective m.blade := by
     (1+m.shear*(m.graph.gate m.dst-x))*m.equation y
 
 theorem reflected {b : R} (u : IsUnit b) (a : R) :
-    m.blade (m.graph.point m.dst (ratio (-a) (m.preserve u a))) =
+    m.inverseReflection (m.graph.point m.dst (ratio (-a) (m.preserve u a))) =
       m.graph.point m.src (ratio (m.graph.Z*a) u) := by
   let g := m.graph
   let r := ratio (-a) (m.preserve u a)

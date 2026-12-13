@@ -1,6 +1,6 @@
 import Planar.Inverse
 
-/-! # Synthesizing block words from pulses and blades -/
+/-! # Synthesizing block words from pulses and reflections -/
 
 namespace Planar.Shuttle.Scale
 open Sieve Calendar
@@ -12,8 +12,8 @@ variable {g : Scale} {z k i j : Nat} {p : Place} {q : Mode} {s : Band}
 def Path (g : Scale) (z : Nat) (q : Mode) (x y : R) :=
   ∃ r, x=g.radix*r ∧ g.Can z (.read q 1) r y
 
-/-- A continuation after the obligatory blade. -/
-def LitBlade (g : Scale) (z : Nat) (x y : R) :=
+/-- A continuation after the obligatory reflection. -/
+def AfterReflection (g : Scale) (z : Nat) (x y : R) :=
   ∃ r, x=g.radix^span*r ∧ g.Can z (.read .after span) (-r) (y-x)
 
 theorem Path.pulse (k : Nat) (edge : g.Signal q k d p) (ok : d=1 ∨ d= -1)
@@ -40,36 +40,36 @@ theorem Can.expose (ask : Delay q j) (le : i≤j)
 
 private theorem fire_time (i k : Nat) : i+k+1-1+2+1=i+(k+3) := by omega
 
-theorem Path.fire (t : Nat) (ask : Delay q (t+beat+1)) (eq : x=g.radix^t*u)
-    (tail : g.LitBlade z u y) : g.Path z q x y := by
+theorem Path.reflectAt (t : Nat) (ask : Delay q (t+beat+1)) (eq : x=g.radix^t*u)
+    (tail : g.AfterReflection z u y) : g.Path z q x y := by
   obtain ⟨r,rfl,win⟩ := tail
   refine ⟨_,?_,Can.expose ask (by omega) rfl win⟩
   rw [eq,← mul_assoc,← mul_assoc,← pow_add,← pow_succ',fire_time,span]
 
-theorem LitBlade.read (k : Nat) {q' : Mode} (high : 4*beat<k) (rule : Exit k d (.read q' 1))
+theorem AfterReflection.read (k : Nat) {q' : Mode} (high : 4*beat<k) (rule : Exit k d (.read q' 1))
     (sign : d=1 ∨ d= -1) (head : x=g.radix^k*v) (change : -v=d*(y-x)+u)
-    (tail : g.Path z q' u (y-x)) : g.LitBlade z x y := by
+    (tail : g.Path z q' u (y-x)) : g.AfterReflection z x y := by
   have room : span≤k := by have := beat_pos; unfold span; omega
   obtain ⟨r,eq,win⟩ := tail
   refine ⟨g.radix^(k-span)*v,by rw [← mul_assoc,← pow_add,Nat.add_sub_of_le room,head],?_⟩
   rw [← mul_neg]
   exact Can.seek (by rw [Nat.add_sub_of_le room]; exact ⟨high,rule⟩) sign (eq ▸ change) win
 
-theorem Path.once (tail : g.LitBlade z x y) : g.Path z (.cycle .blade) x y :=
-  fire 0 (.inr (.inr (.inl ⟨rfl,by rw [Nat.zero_add]⟩))) (by rw [pow_zero,one_mul]) tail
+theorem Path.once (tail : g.AfterReflection z x y) : g.Path z (.cycle .reflection) x y :=
+  reflectAt 0 (.inr (.inr (.inl ⟨rfl,by rw [Nat.zero_add]⟩))) (by rw [pow_zero,one_mul]) tail
 
-theorem Path.strike {w : R} {q' : Mode} (k : Nat) (high : 4*beat<k)
+theorem Path.reflectAndRead {w : R} {q' : Mode} (k : Nat) (high : 4*beat<k)
     (rule : Exit k d (.read q' 1)) (ok : d=1 ∨ d= -1)
     (head : x=g.radix^k*v) (den : w=y-x) (change : -v=d*w+u) (tail : g.Path z q' u w) :
-    g.Path z (.cycle .blade) x y :=
-  once (LitBlade.read k high rule ok head (den ▸ change) (den ▸ tail))
+    g.Path z (.cycle .reflection) x y :=
+  once (AfterReflection.read k high rule ok head (den ▸ change) (den ▸ tail))
 
 theorem Path.delayed (k : Nat) (wait : Wait q k) (eq : x=g.radix^k*u)
-    (tail : g.LitBlade z u y) : g.Path z q x y := by
+    (tail : g.AfterReflection z u y) : g.Path z q x y := by
   have ask : Delay q (k+beat+1) := by
     refine .inr (.inr (.inr ⟨by omega,?_⟩))
     rwa [show k+beat+1-(beat+1)=k by omega]
-  exact fire k ask eq tail
+  exact reflectAt k ask eq tail
 
 end
 end Planar.Shuttle.Scale

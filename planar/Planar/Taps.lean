@@ -12,7 +12,7 @@ from the denominator. -/
 structure Machine (V : Type) where
   /-- Finite controller. -/
   graph : Graph V
-  /-- Blade gate. -/
+  /-- Source of the reflection. -/
   src : V
   /-- Return state. -/
   dst : V
@@ -79,8 +79,8 @@ theorem shear_small : 4*|m.shear|≤1 := by
 theorem unit (t : R) : IsUnit (1+m.shear*t) :=
   unit_add isUnit_one (dvd_mul_of_dvd_left m.shear_low _)
 
-/-- Inverse of the physical blade. -/
-def blade (x : R) : R :=
+/-- Inverse on the raw line: recenter, undo the reflected shear, restore a blank block. -/
+def inverseReflection (x : R) : R :=
   let t := m.graph.gate m.dst-x
   m.graph.gate m.src+m.graph.Z*ratio t (m.unit t)
 

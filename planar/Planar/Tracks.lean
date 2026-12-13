@@ -1,4 +1,4 @@
-import Planar.Attack
+import Planar.ExactDivisions
 import Planar.Carry
 import Planar.Operators
 
@@ -13,10 +13,10 @@ positive and conversely. This selects the initial sign of a division.
 namespace Planar.Shuttle.Scale
 open Sieve.Calendar
 
-/-- Length of one translation, also the distance between repeated blades. -/
+/-- Length of one translation, also the distance between repeated reflections. -/
 def beat := 41*stepSize
 
-/-- After the blade the next position has this index on the logical clock. -/
+/-- After the reflection the next position has this index on the logical clock. -/
 def span := beat+3
 
 /-- Position of a length in the register. The offset is divisible by 24
@@ -43,7 +43,7 @@ inductive Mode
 
 /-- The two places without ordinary successors. -/
 inductive Gate
-  | blade | stop
+  | reflection | stop
   deriving DecidableEq, Fintype
 
 /-- Unbounded clock, to be folded to a finite one. -/
@@ -57,7 +57,7 @@ def front := Place.read .entry 1
 /-- The first wait in either division. -/
 def phase (long : Bool) : Int := if long then 44 else 4
 
-/-- Which delay can be chosen before the first blade? -/
+/-- Which delay can be chosen before the first reflection? -/
 def Wait (q : Mode) (t : Nat) :=
   4*beat<t ∧ match q with
     | .arm long => (t:Int)%82=phase long
@@ -65,18 +65,18 @@ def Wait (q : Mode) (t : Nat) :=
     | .aim => t%41=12
     | _ => False
 
-/-- The state exposing the blade is installed two positions before
+/-- The state exposing the reflection is installed two positions before
 the physical read index. A rise reaches back one beat in logical time. -/
 def Delay (q : Mode) (n : Nat) :=
   (q=.rise ∧ n=1) ∨ (q=.after ∧ n=2*beat+1) ∨
-  (q=.cycle .blade ∧ n=beat+1) ∨
+  (q=.cycle .reflection ∧ n=beat+1) ∨
   (beat+1≤n ∧ Wait q (n-(beat+1)))
 
 /-- All choices at the end of a burst. -/
 def Exit (k : Nat) (d : Int) (p : Place) :=
-  ((k:Int)%2=0 ∧ ∃ j, struck ((k:Int)%41) d=some j ∧ p=.read (.cycle j) 1) ∨
+  ((k:Int)%2=0 ∧ ∃ j, burstExit ((k:Int)%41) d=some j ∧ p=.read (.cycle j) 1) ∨
   (k%41=12 ∧ ((d=1 ∧ p=front) ∨ (d= -1 ∧ p=.read .home 1))) ∨
-  (Timer k ∧ p=.read (.cycle .blade) 1)
+  (Timer k ∧ p=.read (.cycle .reflection) 1)
 
 /-- Authorized transitions at a nonzero digit. -/
 def Signal (g : Scale) (q : Mode) (k : Nat) (d : Int) (out : Place) : Prop :=
@@ -93,14 +93,14 @@ def Signal (g : Scale) (q : Mode) (k : Nat) (d : Int) (out : Place) : Prop :=
   | .home => d=1 ∧ out=front
   | .rise | .arm _ | .aim => False
 
-/-- At zero continue scanning or expose the one blade. -/
+/-- At zero continue scanning or expose the one reflection. -/
 def Feed (g : Scale) (q : Mode) (n : Nat) (d : Int) (out : Place) :=
-  (d=0 ∧ (out=.read q (n+1) ∨ Delay q n ∧ out=.gate .blade)) ∨
+  (d=0 ∧ (out=.read q (n+1) ∨ Delay q n ∧ out=.gate .reflection)) ∨
   (d≠0 ∧ g.Signal q n d out)
 
 /-- At either gate the incoming digit is determined. -/
 def Gate.label : Gate → Int
-  | .blade => 0
+  | .reflection => 0
   | .stop => -1
 
 theorem Feed.gate {g : Scale} {q : Mode} {n : Nat} {j : Gate} {d : Int}

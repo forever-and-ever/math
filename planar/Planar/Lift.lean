@@ -36,8 +36,8 @@ theorem Path.contract (space : 2*g.charge<p) (drop : Drop (m+g.shift) (p+g.charg
   · rw [tally.enter,pow_add]; ring
   · rw [tally.enter]
     cases long
-    · exact LitBlade.two high tally.mark endAt
-    · exact LitBlade.three high tally.mark endAt
+    · exact AfterReflection.two high tally.mark endAt
+    · exact AfterReflection.three high tally.mark endAt
 
 theorem transmit (pos : 0<z) (legal : Legal z) (path : Reaches g.Jump z m) : g.Ready z m := by
   induction path with

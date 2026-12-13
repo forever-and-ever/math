@@ -61,7 +61,7 @@ radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
 integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
 integer matrix. Only its kernel line varies. `Planar.Shuttle.positive_reachable`
 proves the same reduction for nonempty projective words. The two-place [prefix check](planar/Planar/Net.lean) and
-[parser theorem](planar/Planar/Decipher.lean) establish the three admissible
+[parser theorem](planar/Planar/ParserSoundness.lean) establish the three admissible
 spellings. The unrestricted matrix simulation of U2, divisibility tests and
 primitive-recursive input map are in the
 [frontier closure](planar/Frontier.lean). The [archive](planar/Archive.lean)

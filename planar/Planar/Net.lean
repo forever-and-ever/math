@@ -55,7 +55,7 @@ def reject (c : Cell) (k : Nat) :=
   let hi := upper (max c.a.r c.b.r)
   decide (hi<lo) || (if k<8 then c.misses k 0 else lo==hi && c.misses k lo)
 
-/-- Neither the blade nor the target can be reached at this prefix. -/
+/-- The prefix excludes both the inverse reflection and the target. -/
 def shut (c : Cell) :=
   let x := (c.a.blend c.b center).r
   decide (upper (x+5000000) < lower (x-5000000))

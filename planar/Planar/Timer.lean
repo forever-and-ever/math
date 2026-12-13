@@ -3,9 +3,9 @@ import Planar.LiftOff
 /-!
 # The payment timer
 
-A pulse at distance u is repeated with denominator 1+Z^u. Fire a blade
+A pulse at distance u is repeated with denominator 1+Z^u. Reflect
 with f still to go. A negative and a positive pulse, each immediately
-followed by a blade, erase the old denominator and load the new one.
+followed by a reflection, erase the old denominator and load the new one.
 -/
 
 namespace Planar.Shuttle.Scale

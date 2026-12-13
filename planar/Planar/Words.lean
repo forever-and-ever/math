@@ -40,7 +40,7 @@ theorem Graph.point_tight (g : Graph V) (i : V) {s : R} (h : |s|≤2) :
 namespace Machine
 variable (m : Machine V) (z : Goal V)
 
-theorem blade_tight {x : R} (h : Inside x) : Cell.Tight m.graph.lens (m.blade x) := by
+theorem inverseReflection_tight {x : R} (h : Inside x) : Cell.Tight m.graph.lens (m.inverseReflection x) := by
   have close : Cell.Tight m.graph.lens (m.graph.gate m.dst) := (m.graph.gate_near _).trans
     (by norm_num)
   have a := m.graph.admitted close
@@ -59,11 +59,11 @@ theorem blade_tight {x : R} (h : Inside x) : Cell.Tight m.graph.lens (m.blade x)
 inductive Hit : Nat → R → Prop
   | done {n} : Hit n (m.graph.point z.state z.x)
   | bit {n k x} (b : Bool) (lt : k<n) (tail : Hit k x) : Hit n (m.graph.lens.letter b x)
-  | cut {n k x} (lt : k<n) (tail : Hit k x) : Hit n (m.blade x)
+  | cut {n k x} (lt : k<n) (tail : Hit k x) : Hit n (m.inverseReflection x)
 
 /-- A hit not starting with an affine letter. -/
 def Port (n : Nat) (x : R) :=
-  x=m.graph.point z.state z.x ∨ ∃ k<n, ∃ y, m.Hit z k y ∧ x=m.blade y
+  x=m.graph.point z.state z.x ∨ ∃ k<n, ∃ y, m.Hit z k y ∧ x=m.inverseReflection y
 
 theorem reader : Cell.Reader m.graph.lens (m.Hit z) (m.Port z) := by
   have safe {n : Nat} {x : R} (r : m.Hit z n x) : Inside x ∧ (pole ∣ x ∨ pole ∣ x-1) := by
@@ -74,12 +74,12 @@ theorem reader : Cell.Reader m.graph.lens (m.Hit z) (m.Port z) := by
           ((dvd_pow_self _ (show (8:Nat)≠0 by decide)).trans m.graph.lens.scale_low) _))⟩
     | bit b _ _ ih => exact ⟨m.graph.lens.in_letter b ih.1,m.graph.lens.low b ih.2⟩
     | cut _ _ ih =>
-      exact ⟨m.graph.admitted (m.blade_tight ih.1),.inl (dvd_add
+      exact ⟨m.graph.admitted (m.inverseReflection_tight ih.1),.inl (dvd_add
         (m.graph.gate_low _) (dvd_mul_of_dvd_left m.graph.Z_low _))⟩
   refine ⟨safe,?_,?_⟩
   · rintro n x (rfl|⟨_,_,_,tail,rfl⟩)
     · exact m.graph.point_tight _ z.small
-    · exact m.blade_tight (safe tail).1
+    · exact m.inverseReflection_tight (safe tail).1
   · intro n x h
     cases h with
     | done => exact .inl (.inl rfl)

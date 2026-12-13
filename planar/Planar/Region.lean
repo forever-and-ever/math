@@ -5,7 +5,7 @@ import Planar.Events
 
 A node stands for any split distances in a region. The coefficients
 of the two Laurent polynomials are integers. Each exponent is affine.
-A delay or repeated blade adds one variable. Its size is unbounded.
+A delay or repeated reflection adds one variable. Its size is unbounded.
 -/
 
 namespace Planar.Sieve.Calendar
@@ -20,7 +20,7 @@ structure Node where
   a : Form
   /-- Complementary length including the delay. -/
   b : Form
-  /-- Distance between blades in a burst. -/
+  /-- Distance between reflections in a burst. -/
   beat : Form
   /-- Residual numerator as a Laurent sum. -/
   num : Series
@@ -54,13 +54,13 @@ def toLane (t : Node) (lane : Band) (num den : Series) :=
 /-- Require a gap greater than four beats. -/
 def room (k h : Form) := (k.diff (h.scale 4)).move (-1)
 
-/-- A blade at an unspecified position before the next pulse. -/
+/-- A reflection at an unspecified position before the next pulse. -/
 def pause (t : Node) (k : Form) (u : Series) (r : Int) : Node :=
   let m := k.fresh ((k.c-r)%82)
   ⟨room m t.beat.push::room (k.push.diff m) t.beat.push::t.bounds.map Form.push,
-    .blade,t.a.push,t.b.push,t.beat.push,u.push.delay m,t.den.push⟩
+    .reflection,t.a.push,t.b.push,t.beat.push,u.push.delay m,t.den.push⟩
 
-/-- Single blade, including the first pulse. -/
+/-- Single reflection, including the first pulse. -/
 def single (t : Node) (k : Form) (d : Int) (u : Series) (j : Band) : Node :=
   let y := t.den.join (u.delay k).neg
   t.toLane j (u.neg.join (y.scale d)) y
@@ -79,7 +79,7 @@ def sweep (t : Node) (k : Form) (d : Int) (u : Series) (j : Band) : Node :=
 /-- A reserved phase cannot be dismissed by an arithmetic rule. -/
 def options (t : Node) (k : Form) (d : Int) (u : Series) : List Node :=
   if reserved (k.c%41) then [t] else
-  match struck (k.c%41) (polarity k.c*d) with
+  match burstExit (k.c%41) (polarity k.c*d) with
   | none => []
   | some j =>
     (if k.c%2=0 then [t.single k d u j] else []) ++ [t.sweep k d u j]
@@ -94,7 +94,7 @@ def children (t : Node) (k : Form) (d : Int) : List Node :=
   let wait := match waitFor t.lane with
     | some r => [s.pause k u r]
     | none => []
-  pass ++ wait ++ (if t.lane=.blade then s.options k d u else []) ++
+  pass ++ wait ++ (if t.lane=.reflection then s.options k d u else []) ++
     (if t.lane=.pay then [s] else [])
 
 end Node
