@@ -1,35 +1,38 @@
 import Planar.Pipe
 
-/-! # A signal of gain s on the line sA/(PB) -/
+/-! # Reading runs of zero and testing homogeneous residues -/
 
 namespace Planar.Sieve
 open Mortality Compiler Tape
 
-/-- Homogeneous coordinates immediately after a pulse cut. -/
-def ray (s A B : Int) := integerVector (s*A) (P*B)
+theorem power_unit (n : Nat) (h : 0 < n) : ¬P ∣ 1-P^n :=
+  one_sub_power_not_dvd _ _ codingPrime_isPrime.1 h
 
-theorem ray_nonzero (s A : Int) {B : Int} (unit : ¬P ∣ B) : (ray s A B).Nonzero := by
-  right
-  have nz : B ≠ 0 := fun h => unit (h ▸ dvd_zero P)
-  change ((P*B : Int) : Rat) ≠ 0
-  exact_mod_cast mul_ne_zero (by decide : P ≠ 0) nz
+theorem mul_unit {a b : Int} (ha : ¬P ∣ a) (hb : ¬P ∣ b) : ¬P ∣ a*b :=
+  fun h => hb ((codingPrime_isPrime.int_dvd_mul h).resolve_left ha)
+
+theorem unit_ne {a : Int} (h : ¬P ∣ a) : a ≠ 0 := fun e => h (e ▸ dvd_zero P)
+
+theorem cancel_unit {a b : Int} {k : Nat} (ha : ¬P ∣ a) (div : P^k ∣ a*b) :
+    P^k ∣ b := by
+  induction k generalizing b with
+  | zero => simp
+  | succ k ih =>
+    have h := (codingPrime_isPrime.int_dvd_mul
+      ((dvd_pow_self _ (Nat.succ_ne_zero k)).trans div)).resolve_left ha
+    obtain ⟨b,rfl⟩ := h
+    rw [pow_succ',mul_left_comm a] at div
+    rw [pow_succ']
+    exact mul_dvd_mul_left P (ih ((mul_dvd_mul_iff_left (by decide : P ≠ 0)).mp div))
+
+theorem cross {a b c d : Int} (h : SameLine (integerVector a b) (integerVector c d)) :
+    a*d=c*b := by
+  obtain ⟨s,_,h⟩ := h
+  simp only [integerVector,Vec2.scale,Vec2.mk.injEq] at h
+  have eq : (a:Rat)*d=c*(b:Rat) := by rw [h.1,h.2]; ring
+  exact_mod_cast eq
 
 namespace Pipe
-
-/-- Change gain from c to s and add h times the numerator to the denominator. -/
-def port (c s h : Int) (hc : ¬P ∣ c) (hs : ¬P ∣ s) : Pipe :=
-  change s 0 h c hs hc
-
-theorem port_act {c s h : Int} (hc : ¬P ∣ c) (hs : ¬P ∣ s) (A B : Int) :
-    SameLine ((port c s h hc hs).act (ray c A B)) (ray s A (B+h*A)) := by
-  have nz : c ≠ 0 := fun e => hc (e ▸ dvd_zero P)
-  rw [port,ray,change_act,ray]
-  exact scaled nz (by ring) (by ring)
-
-private theorem cut_zero (a b : Int) :
-    SameLine ((cut 0).act (ray 1 (P*a) b)) (ray 1 a b) := by
-  rw [ray,cut_act,ray]
-  exact scaled (s := P) (by decide) (by ring) rfl
 
 /-- Fixed-length zero deletion. -/
 def drain : Nat → Pipe
@@ -39,46 +42,47 @@ def drain : Nat → Pipe
 theorem drain_zero (v : Vec2) : (drain 0).act v = v := by
   simp [drain, act, change, IntMatrix2.cast, Matrix2.apply]
 
-theorem drain_act (k : Nat) (A B : Int) :
-    SameLine ((drain k).act (ray 1 (P^k*A) B)) (ray 1 A B) := by
-  induction k with
-  | zero => simp only [pow_zero, one_mul, drain_zero]; exact .refl _
-  | succ k ih =>
-    rw [pow_succ', mul_assoc, drain]
-    exact follow (cut_zero _ _) ih
+theorem delete (d x y : Int) :
+    SameLine ((cut d).act (integerVector (d*y+P*x) y)) (integerVector x y) := by
+  rw [cut_act,add_sub_cancel_left]
+  exact scaled (s := P) (by decide) rfl rfl
 
-theorem drain_dvd {k : Nat} {x y : Int} (hy : ¬P ∣ y)
-    (live : LocalAt codingPrime ((drain k).act (ray 1 x y))) : P^(k+1) ∣ x := by
-  have visible {v : Int} (localRay : LocalAt codingPrime (ray 1 v y)) : P ∣ v := by
-    have imp : LocalAt codingPrime ((cut 0).act (integerVector v y)) := by
-      simpa [cut_act,ray] using localRay
-    have hit := (deletion_local_iff_dvd codingPrime_isPrime 0 (local_integerVector
-      (numerator := v) hy).1 hy (.refl _)).mp imp
-    simpa using hit
-  induction k generalizing x with
-  | zero =>
-    rw [drain_zero] at live
-    simpa only [Nat.zero_add,pow_one] using visible live
+theorem zero_delete (x y : Int) :
+    SameLine ((cut 0).act (integerVector (P*x) y)) (integerVector x y) := by
+  simpa using delete 0 x y
+
+theorem drain_act (k : Nat) (x y : Int) :
+    SameLine ((drain k).act (integerVector (P^k*x) y)) (integerVector x y) := by
+  induction k with
+  | zero => simp only [pow_zero,one_mul,drain_zero]; exact .refl _
   | succ k ih =>
-    have nz := ray_nonzero 1 x hy
-    obtain ⟨z,rfl⟩ := visible ((drain (k+1)).back nz live)
+    rw [pow_succ',mul_assoc,drain]
+    exact follow (zero_delete _ _) ih
+
+theorem drain_dvd {x y : Int} {k : Nat} (hy : ¬P ∣ y)
+    (live : LocalAt codingPrime ((drain k).act (integerVector x y))) : P^k ∣ x := by
+  induction k generalizing x with
+  | zero => simp
+  | succ k ih =>
+    have nz := (local_integerVector (numerator := x) hy).1
     rw [drain,chain_act] at live
-    have eq := (drain k).congruent (cut_zero z y)
-    have next := LocalAt.of_sameLine live ((drain k).nz (ray_nonzero 1 z hy)) eq.symm
+    have start := (drain k).back ((cut _).nz nz) live
+    have hit := (deletion_local_iff_dvd codingPrime_isPrime 0 nz hy (.refl _)).mp start
+    obtain ⟨z,rfl⟩ := (show P ∣ x by simpa using hit)
+    have eq := (drain k).congruent (zero_delete z y)
+    have next := LocalAt.of_sameLine live ((drain k).nz (local_integerVector hy).1) eq.symm
     rw [pow_succ']
     exact mul_dvd_mul_left P (ih next)
 
-theorem drain_limit {k n : Nat} {x y : Int} (hx : ¬P ∣ x) (hy : ¬P ∣ y)
-    (live : LocalAt codingPrime ((drain k).act (ray 1 (P^n*x) y))) : k < n := by
-  by_contra! le
-  have div := (pow_dvd_pow P (Nat.succ_le_succ le)).trans (drain_dvd hy live)
-  obtain ⟨z,eq⟩ := div
-  rw [pow_succ,mul_assoc] at eq
-  exact hx ⟨z,mul_left_cancel₀ (pow_ne_zero _ (by decide : P≠0)) eq⟩
-
 end Pipe
+/-- Base-p evaluation, low end first. -/
+def digits : List Int → Int
+  | [] => 0
+  | g::gs => g+P*digits gs
 
-theorem power_unit (n : Nat) (h : 0 < n) : ¬P ∣ 1-P^n :=
-  one_sub_power_not_dvd _ _ codingPrime_isPrime.1 h
+theorem digits_append (xs ys : List Int) : digits (xs++ys) = digits xs + P^xs.length*digits ys := by
+  induction xs with
+  | nil => simp [digits]
+  | cons g gs ih => rw [List.cons_append, digits, ih, digits, List.length_cons, pow_succ']; ring
 
 end Planar.Sieve

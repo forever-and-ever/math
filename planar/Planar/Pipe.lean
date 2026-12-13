@@ -99,43 +99,11 @@ theorem cut_act (g x y : Int) :
     (cut g).act (integerVector x y) = integerVector (x-g*y) (P*y) :=
   deletion_apply_integerVector codingPrime g x y
 
-/-- Consecutive digit checks followed by one fixed transformation. -/
-def read : List Int → Pipe → Pipe
-  | [], tail => tail
-  | d::ds, tail => (cut d).chain (read ds tail)
-
 end Pipe
 
 theorem scaled {s : Int} (hs : s ≠ 0) {x y u v : Int} (hx : x = s*u) (hy : y = s*v) :
     SameLine (integerVector x y) (integerVector u v) := by
   refine ⟨s, by exact_mod_cast hs, ?_⟩
   simp [hx, hy, integerVector, Vec2.scale]
-
-/-- A certified next digit of a local projective point. -/
-def Sees (v : Vec2) (g : Int) : Prop :=
-  ∃ x y : Int, ¬P ∣ y ∧ P ∣ x-g*y ∧ SameLine v (integerVector x y)
-
-theorem Sees.live {v : Vec2} {g : Int} (h : Sees v g) : LocalAt codingPrime v := by
-  obtain ⟨x, y, hy, _, eq⟩ := h
-  have nz := integerVector_nonzero_of_denominator hy (numerator := x)
-  refine ⟨?_, x, y, hy, eq⟩
-  obtain ⟨c, hc, rfl⟩ := eq
-  exact Vec2.scale_nonzero hc nz
-
-theorem Sees.same {v w : Vec2} {g : Int} (h : Sees v g) (eq : SameLine w v) : Sees w g := by
-  obtain ⟨x, y, hy, d, r⟩ := h
-  exact ⟨x, y, hy, d, eq.trans r⟩
-
-theorem Sees.cut {v : Vec2} {g t : Int} (h : Sees v g) :
-    LocalAt codingPrime ((Pipe.cut t).act v) ↔ P ∣ g-t := by
-  have nz := h.live.1
-  obtain ⟨x, y, hy, d, r⟩ := h
-  refine (deletion_local_iff_dvd codingPrime_isPrime t nz hy r).trans ?_
-  rw [← dvd_sub_left d, show x - t*y - (x - g*y) = (g-t)*y by ring]
-  exact ⟨fun h => (codingPrime_isPrime.int_dvd_mul h).resolve_right hy,
-    fun h => dvd_mul_of_dvd_left h y⟩
-
-theorem Sees.digit {v : Vec2} {a b : Int} (sa : Sees v a) (sb : Sees v b) : P ∣ a-b :=
-  sa.cut.mp (sb.cut.mpr (by rw [sub_self]; exact dvd_zero _))
 
 end Planar.Sieve

@@ -2,19 +2,14 @@ import Planar.ShuttleEnd
 import Verification.Audit
 
 verify_environment Planar
-#print axioms Planar.Sieve.Test.unrestricted
+#print axioms Planar.Prism.ruler_exists
+#print axioms Planar.Prism.Graph.force
+#print axioms Planar.Prism.Graph.fits
+#print axioms Planar.Prism.Graph.etch
+#print axioms Planar.Prism.Machine.unrestricted
+#print axioms Planar.Prism.Machine.decode
+#print axioms Planar.Prism.Machine.encode
 #print axioms Planar.Sieve.Calendar.classify
-#print axioms Planar.Sieve.outcomes
-#print axioms Planar.Sieve.chosen
-#print axioms Planar.Sieve.raised
-#print axioms Planar.Sieve.buy_level
-#print axioms Planar.Sieve.buy_two
-#print axioms Planar.Sieve.buy_three
-#print axioms Planar.Sieve.reader
-#print axioms Planar.Sieve.Test.decode
-#print axioms Planar.Sieve.Test.encode
-#print axioms Planar.Sieve.Ribbon.lookup
-#print axioms Planar.Sieve.Stencil.exact_run
 #print axioms Planar.Shuttle.drive
 #print axioms Planar.Shuttle.Current.next
 #print axioms Planar.Shuttle.Paths.parse
@@ -31,7 +26,15 @@ verify_environment Planar
 #print axioms Planar.Shuttle.Scale.decode
 #print axioms Planar.Shuttle.Scale.exact_input
 #print axioms Planar.Shuttle.Scale.fire_iff
-#print axioms Planar.Shuttle.Scale.octave
+#print axioms Planar.Shuttle.Scale.Run.seek
+#print axioms Planar.Shuttle.Scale.Run.split
+#print axioms Planar.Shuttle.Scale.reader
+#print axioms Planar.Shuttle.Scale.Run.outcomes
+#print axioms Planar.Shuttle.Scale.Run.inverse
+#print axioms Planar.Shuttle.Scale.Route.two
+#print axioms Planar.Shuttle.Scale.Route.three
+#print axioms Planar.Shuttle.Scale.transmit
+#print axioms Planar.Shuttle.Scale.exact_run
 #print axioms Planar.Shuttle.Scale.simulate
 #print axioms Planar.Shuttle.count
 #print axioms Planar.Shuttle.nonsingular
@@ -41,4 +44,4 @@ verify_environment Planar
 #print axioms Planar.Shuttle.reachable
 #print axioms Planar.Shuttle.positive_reachable
 #print axioms Planar.Shuttle.mortal_iff
-#print axioms Planar.Shuttle.planar_9
+#print axioms Planar.Shuttle.planar_7

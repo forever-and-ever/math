@@ -20,16 +20,11 @@ def Check.divisor : Check → Nat
 /-- The selected lifts in the compulsory interval. -/
 def Inspect (t : Nat) := 100*stepSize≤t ∧ t≤110*stepSize ∧ t%6=5
 
-/-- An axis or a marked slot. Every condition is preserved by taking multiples. -/
+/-- An axis or a marked slot. -/
 def Legal (p : Nat) := stepSize ∣ p ∨
   ∃ t h, t≤limit ∧ Lit (angle t) h ∧ pin t ∣ p ∧ (Inspect t → h.divisor ∣ p)
 
 variable {p m t j a b y : Nat} {g : Scale} {h : Check}
-
-theorem Legal.multiple (ok : Legal p) (d : p ∣ m) : Legal m := by
-  rcases ok with done|⟨t,h,ht,rule,mark,test⟩
-  · exact .inl (done.trans d)
-  · exact .inr ⟨t,h,ht,rule,mark.trans d,fun c => (test c).trans d⟩
 
 theorem Legal.periodic (g : Scale) (p : Nat) : Legal (p+6*g.stride) ↔ Legal p := by
   have done : stepSize ∣ 6*g.stride := dvd_mul_of_dvd_right g.high _
@@ -143,7 +138,7 @@ theorem Code.collected (src : g.Code p (data a b) t) (ask : Inspect t)
 def Fire (g : Scale) (r : Ratio) (p m : Nat) :=
   r.den*(p+g.bias)+cost r=r.num*(m+g.bias)
 
-/-- Net charge at the exit, in units of eight blocks. -/
+/-- Net charge at the exit, in blocks. -/
 def charge (g : Scale) := g.bias+boost
 
 /-- Launch delay in the same units as the charge. -/

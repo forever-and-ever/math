@@ -23,10 +23,8 @@ def den : Ratio → Nat
 
 end Ratio
 
-/-- Possible pairs of uncharged lengths. The mark is read on the
-output length. The two surplus moves are excluded by the phase filters. -/
+/-- A paid contraction. Both ratios use the same output phase. -/
 inductive Drop (u v : Nat) : Prop
-  | trade (r : Ratio) (bill : r.den*v=r.num*u) (mark : v%7=r.num)
-  | half (bill : 2*v=u) (mark : v%7=2)
-  | level (bill : v=u) (mark : v%7=3)
+  | trade (r : Ratio) (bill : r.den*v=r.num*u) (mark : v%7=2)
+
 end Planar.Shuttle

@@ -1,6 +1,6 @@
-# Mortality of 9 planar integer matrices
+# Mortality of 7 planar integer matrices
 
-**8 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**6 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -10,39 +10,48 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 
 ## Reading the proof
 
-Read the numerical graph backwards. Multiplying by **3/2** trades a
-factor of two for a three. Multiplying by **4/3** trades a three for
-two twos. Swapping these operations preserves the data but changes
-the control. Two other moves are possible on the projective line;
-the control rules both out on every computing walk.
+Three matrices read the digits under finite control. Three more change
+the denominator. The seventh asks whether a product of these six carries
+one specified line to another.
 
-1. [Cargo](Planar/Cargo.lean) stores both counters in one positive load.
+1. [Sidon](Planar/Sidon.lean) separates ordered pairs by their distances.
+   [Masks](Planar/Masks.lean) and [Fields](Planar/Fields.lean) make a
+   misplaced mark or a wrong input force a non-bit. [Etch](Planar/Etch.lean)
+   gives the block identity. [Corridor](Planar/Corridor.lean) forces
+   synchronization. [Prism](Planar/Prism.lean) proves both directions of
+   the finite-state compiler.
+2. [Tracks](Planar/Tracks.lean) gives the language of pulse gaps and
+   [Motor](Planar/Motor.lean) the three remaining controls. The
+   [two traces](Planar/Trades.lean) construct the contractions 2/3 and
+   3/4. [Reader](Planar/Reader.lean) and the [split certificate](Planar/Attack.lean)
+   cover every choice of waiting times.
+
+The numerical graph computes **backwards**. Multiplying by 3/2 trades
+a factor of two for a three. Multiplying by 4/3 trades a three for
+two twos. Their order changes the control but not the net trade.
+
+3. [Cargo](Planar/Cargo.lean) stores both counters in one positive load.
    [Crossbar](Planar/Crossbar.lean) moves that load between two balances.
    [ScanLoad](Planar/ScanLoad.lean) and [LoadPath](Planar/LoadPath.lean)
    recover and realize the instructions of Ivanov’s U2.
-2. [Dials](Planar/Dials.lean) checks the current instruction while the
+4. [Dials](Planar/Dials.lean) checks the current instruction while the
    next is written. [Keys](Planar/Keys.lean) gives six explicit words.
    Their [parsing](Planar/ReturnWord.lean), [dial action](Planar/Rotate.lean)
    and [balances](Planar/Stroke.lean) turn single fractions into whole
    transfers. [Wins](Planar/Wins.lean) covers even an unchecked last division.
-3. [Mark](Planar/Mark.lean) uses only divisibility to allow or reject
+5. [Mark](Planar/Mark.lean) uses only divisibility to allow or reject
    addresses. A [slot prime](Planar/Impact.lean) forces each landing;
    [Reap](Planar/Reap.lean) forces the data test on the descent.
    [Carry](Planar/Carry.lean) proves exactness for numerical walks.
-4. [Circuit](Planar/Circuit.lean) lists the eight matrices.
-   [Fractions](Planar/Fractions.lean) constructs the paths to the
-   common exit. [Reader](Planar/Reader.lean) and the
-   [certificate](Planar/Attack.lean) cover every choice of split times.
-   [Lookup](Planar/Lookup.lean) checks each destination.
-5. [Interpreter](Planar/Interpreter.lean) proves exactness for unrestricted
-   words. [Tariff](Planar/Tariff.lean) identifies the lengths.
-   [ShuttleEnd](Planar/ShuttleEnd.lean) supplies the primitive-recursive
-   rank-one input, the nonempty projective reduction and
-   `Planar.Shuttle.planar_9`.
+6. [Inverse](Planar/Inverse.lean) and [Lift](Planar/Lift.lean) connect
+   arbitrary products to the numerical graph in both directions.
+   [ShuttleEnd](Planar/ShuttleEnd.lean) gives the primitive-recursive
+   rank-one input, the nonempty-word reduction and
+   `Planar.Shuttle.planar_7`.
 
-The bound counts matrices, not bits. The fixed table uses more than 10³²
-primes. For a shorter route without a divisibility table, see the
-[17-matrix proof](Archive.md#mortality-of-17-planar-integer-matrices).
+The bound counts matrices, not bits. Even the set of slot primes alone
+has more than 10³² elements. [Earlier proofs](Archive.md) include
+constructions with much smaller control tables.
 
 ## Verification
 

@@ -5,7 +5,7 @@ import Planar.Events
 
 A node stands for any split distances in a region. The coefficients
 of the two Laurent polynomials are integers. Each exponent is affine.
-A split or a charge adds one variable. No bound is placed on its size.
+A delayed split adds one variable. No bound is placed on its size.
 -/
 
 namespace Planar.Sieve.Calendar
@@ -14,7 +14,7 @@ namespace Planar.Sieve.Calendar
 structure Node where
   /-- Constraints on all lengths chosen so far. -/
   bounds : Region
-  /-- Background and entry condition for this signal. -/
+  /-- Position in the pulse grammar for this signal. -/
   lane : Band
   /-- Distance from the first split to the first pulse. -/
   a : Form
@@ -48,47 +48,26 @@ def rename (t : Node) (p q : Form) :=
 def toLane (t : Node) (lane : Band) (num den : Series) :=
   {t with lane,num,den}
 
-/-- Introduce the independent gap from a Q split to the pulse. -/
-def second (t : Node) (i : Int) (k : Form) (u : Series) : Node :=
-  let f := k.fresh ((i-1)%7)
+/-- Give a delayed split its own length variable. -/
+def second (t : Node) (k : Form) (u : Series) : Node :=
+  let f := k.fresh ((k.c-3)%7)
   let v := u.push.delay f
-  ⟨f.move (-5)::(k.push.diff f)::t.bounds.map Form.push,
-    .row false 0 true,t.a.push,t.b.push,v,t.den.push.join v⟩
-
-/-- Pay f and start reading the table 2f blocks in. We keep all
-charges congruent to one modulo seven, not only the actual charge. -/
-def pay (t : Node) (k : Form) (u : Series) : Node :=
-  let f := k.fresh 1
-  let e := k.push.diff (f.scale 3)
-  let n := u.push.delay e
-  let d := t.den.push.join (u.push.delay (k.push.diff f)).neg
-  ⟨f.move (-100)::e.move (-1)::t.bounds.map Form.push,
-    .table 2,t.a.push,t.b.push,n,d⟩
+  ⟨f.move (-5)::(k.push.diff f).move (-5)::t.bounds.map Form.push,
+    .split,t.a.push,t.b.push,v,t.den.push.join v.neg⟩
 
 /-- Include the proposed successor only when its guard passes. -/
 def offer (ok : Bool) (t : Node) : List Node := if ok then [t] else []
 
-/-- Ordinary reading, three ports at the pulse, or a preceding split. -/
-def cycle (t : Node) (q : Bool) (i : Int) (k : Form) (d : Int) (u : Series) : List Node :=
-  let r := u.join (t.den.scale (-d))
-  offer (passes q i d) (t.toLane (.row q i false) r t.den) ++
-  offer (!q && d==1 && i==1) (t.toLane (.row true 0 true) r.neg t.den) ++
-  offer (!q && d== -1 && i==1) (t.toLane (.row false 6 true) r u.neg) ++
-  offer (q && d==1 && i==2) (t.toLane .pay r.neg u) ++
-  offer q (t.second i k u)
-
-/-- Shift the numerator down to its leading term. -/
+/-- All the alternatives at the leading pulse. The payment test alone
+does not close a branch: the exact series still have to be checked. -/
 def children (t : Node) (k : Form) (d : Int) : List Node :=
   let u := t.num.align k
-  match t.lane with
-  | .row q i fresh =>
-    let s := if fresh then t.restrict (k.move (-5)) else t
-    s.cycle q ((i+k.c)%7) k d u
-  | .pay => [t.pay k u]
-  | .table i =>
-    let j := (i+k.c)%7
-    if d != 1 then [] else if j==0 then [t]
-    else [t.toLane (.table j) (u.join t.den.neg) t.den]
+  let r := u.join (t.den.scale (-d))
+  let s := if t.lane==.split then t.restrict (k.move (-5)) else t
+  let pass := match advance t.lane (k.c%7) d with
+    | some j => [s.toLane j r (if j.shear then t.den.join r.neg else t.den)]
+    | none => []
+  pass ++ offer t.lane.wait (s.second k u) ++ offer (t.lane==.pay && k.c%7==2) t
 
 end Node
 end Planar.Sieve.Calendar

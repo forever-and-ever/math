@@ -17,12 +17,12 @@ fi
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
 shared=(Base)
-frontier=(Pipe Wire Bounds Series Leading Ratios Events Region Tickets Children Census
-  Attack Circuit History Assemble Spells Guard Block Scan Tone Transfer Replay Ribbon
-  Pulse BoundaryLine Charge Active Revolution Reader Choosing Prologue Fractions
-  Dispatch Synchronize Lookup Stencil Interpreter Cargo Crossbar ScanLoad Sweep LoadPath
+frontier=(Pipe Wire Sidon Pad Masks Fields Etch FrameCode Taps Words Straight Corridor
+  Engrave Prism Bounds Series Leading Ratios Cargo Crossbar ScanLoad Sweep LoadPath
   Dials Current CopyDial Tick Keys Signal ReturnWord Rotate Stroke Light Wins Raw Seal
-  Flywheel Mark Impact Descent Reap Carry Tariff ShuttleEnd)
+  Flywheel Mark Impact Descent Reap Carry Events Region Tickets Children Census Attack
+  Tracks Fold Faces Motor Link Gap Knife Invoice Reader Output Opening Inverse Route
+  Trades Lift ShuttleEnd)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)

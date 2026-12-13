@@ -20,12 +20,12 @@ theorem start_bounds : 200*stepSize≤startSlot ∧ startSlot≤limit := by deci
 
 variable {t j m p a b y : Nat} {g : Scale}
 
-/-- Lifts 8 and 16 meet the two simultaneous tests. -/
+/-- Lifts 8 and 22 meet the two simultaneous tests. -/
 theorem select (r : Ratio) (t : Nat) :
     ∃ s j, s<42*stepSize ∧ s ≡ t [MOD stepSize] ∧ r.den*s+cost r=r.num*j ∧
-      (s+boost)%7=r.num ∧ 200*stepSize≤j ∧ j≤limit := by
+      (s+boost)%7=2 ∧ 200*stepSize≤j ∧ j≤limit := by
   let x := t%stepSize
-  let k := (42+8*(r.num-1)-x%42)%42
+  let k := (42+8+14*(r.num-2)-x%42)%42
   let s := x+k*stepSize
   have small : x<stepSize := Nat.mod_lt _ stepSize_pos
   have low : s<42*stepSize := by
@@ -36,7 +36,7 @@ theorem select (r : Ratio) (t : Nat) :
     simpa only [Nat.add_zero] using rem.add (dvd_mul_left stepSize k).modEq_zero_nat
   have clock : s ≡ x+k [MOD 42] := by
     simpa only [mul_one] using (show stepSize ≡ 1 [MOD 42] by decide).mul_left k |>.add_left x
-  have ready : r.num ∣ r.den*s+cost r ∧ (s+boost)%7=r.num := by
+  have ready : r.num ∣ r.den*s+cost r ∧ (s+boost)%7=2 := by
     have := boost_phase
     unfold Nat.ModEq k at clock
     cases r <;> simp only [Ratio.num,Ratio.den,cost] at clock ⊢ <;> omega

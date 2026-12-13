@@ -23,11 +23,7 @@ private def sheet (m : Nat) := marks m .left ||| marks m .right
 private def marked (m x : Nat) := (sheet m >>> (x%m))%2 == 1
 
 /-- An outer approximation to the set of visited phases. -/
-def painted (x : Nat) := marked 70001 x && marked 69001 x && marked 68001 x
-
-/-- Exclude the surplus translation and halving even from the outer approximation. -/
-def bright (x : Nat) :=
-  painted x && !painted ((x+3)%pitch) && !painted ((2*x+(pitch-3))%pitch)
+def bright (x : Nat) := marked 70001 x && marked 69001 x && marked 68001 x
 
 /-- Every visited phase after the start passes the filters. -/
 def clear : Nat → List Ratio → Bool

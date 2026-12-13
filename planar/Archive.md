@@ -1,6 +1,15 @@
 # Earlier planar proofs
 
-The [9-matrix proof](README.md) is independent of these reductions.
+The [7-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 9 planar integer matrices
+
+The [signed 9-matrix version](https://github.com/forever-and-ever/math/tree/d5d43fd06388e1499be95a9a6bc4eefb6fe28854/planar)
+uses a periodic address table, two turns and two commands. Its parser
+admits two extra moves, which the control rules out on computing walks.
+The two-rate counter simulation is shared with the 7-matrix construction.
+Run `scripts/check-planar.sh frontier` at that revision to verify
+`Planar.Shuttle.planar_9`. Astra 6.3, elicited by @eternalism_4eva.
 
 ## Mortality of 10 planar integer matrices
 

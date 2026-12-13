@@ -12,15 +12,26 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [two-fraction construction](planar/README.md) gives **M₂(9)**:
-8 fixed nonsingular matrices and one rank-one input. It also gives scalar zero
-reachability for 8 nonsingular controls. The endpoints are distinct, so the
-projective word is nonempty. The open mortality counts in dimension two are 3–8.
+The [finite-state construction](planar/README.md) gives **M₂(7)**:
+six fixed nonsingular controls and one rank-one input. It gives scalar zero
+reachability for six nonsingular controls with a nonempty word. The open
+mortality counts in dimension two are 3–6.
 
-Two digit deletions serve both the address table and arithmetic. Of the six
-remaining matrices, two launch commands, one splits, two turn and one exits.
-The split restores a block, so a pulse can be read normally and the remainder
-split at the same logical time. The two useful fractions are 2/3 and 3/4.
+Two bit deletions and one shifted mask read a stream subject to arbitrary
+finite transition constraints. The mask marks the previous transition.
+Forbidden differences make it impossible to cheat a state change. A pair
+of central digits tests the signed input. A long run of zeros synchronizes
+all non-affine operations. The price of more states is larger fixed
+integers, not more generators.
+
+One shear suffices for the two contractions. The other two operations
+restore the delayed copy, with different charges, after a contraction or
+a translation. The two operations differ only by their cost and their
+entry checks. A common cost would make translation by the difference of
+delay and charge automatic. It would also tie the two affine offsets to
+the same difference: if translation preserves the control residue, the
+two induced multiplications become commuting after recentering. A new
+encoding must preserve the ability to write control.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups
@@ -28,19 +39,6 @@ and back again, multiplying by 55 per instruction to pay for the unwanted
 growth. Swapping two consecutive transfers writes control information
 without changing the net transfer. The two orders both double the control
 residue, so the switches of a word write a binary number.
-
-The important relaxation is to allow extra arithmetic which cannot occur
-on computing walks. Halving and a second translation survive even the
-full table lookup. Their reverse phase maps are 2z−3 and z+3. The routing
-filter rejects both from every permitted phase. A nonmonomial that mimics
-a legitimate first pulse is a different problem: follow the next pulses
-until a coefficient fails, before any common delimiter.
-
-To reduce the alphabet, try launching both the translation and the split
-from one command. Another target is a pair of rates using a single turn.
-It is enough to block surplus moves on the computation, not on every line.
-A family with an unbounded choice of divisor would need a new argument:
-a check of finitely many residual maps would not suffice.
 
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.
