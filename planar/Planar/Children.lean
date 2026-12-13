@@ -48,7 +48,7 @@ theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
   have residual : r.value z v=u.value z v-d*t.den.value z v := by
     rw [Series.join_at,Series.scale_at,Int.cast_neg,neg_mul,sub_eq_add_neg]
   simp only [Pending,children,List.mem_append]
-  rcases e with ⟨j,read,step⟩|⟨wait,test⟩|⟨pay,phase⟩
+  rcases e with ⟨j,read,step⟩|⟨wait,test⟩|⟨pay,phase⟩|⟨timer,phase⟩
   · rw [k.phase v] at read
     rw [read]
     refine ⟨_,.inl (.inl List.mem_cons_self),v,reserve.toLane ?_⟩
@@ -65,5 +65,7 @@ theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
     exact ⟨_,.inl (.inr (present wait)),reserve.second hz test⟩
   · rw [k.phase v] at phase
     exact ⟨_,.inr (present (by simp [pay,phase])),v,h⟩
+  · rw [k.phase v] at phase
+    exact ⟨_,.inr (present (by simp [timer,phase])),v,h⟩
 
 end Planar.Sieve.Calendar.Node

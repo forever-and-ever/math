@@ -1,9 +1,9 @@
 import Planar.Lift
 
 /-!
-# Mortality of seven planar integer matrices
+# Mortality of six planar integer matrices
 
-There are six fixed nonsingular matrices. The image line of the
+There are five fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
@@ -18,7 +18,7 @@ def frame := Classical.choice scale_exists
 /-- The full fixed part of the instance. -/
 def matrices := frame.motor.matrices
 
-theorem count : matrices.length+1=7 := rfl
+theorem count : matrices.length+1=6 := rfl
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := frame.motor.nonsingular
 
@@ -98,8 +98,8 @@ theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMac
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular origin_nonzero (goal_nonzero n)).trans
     (reachable n)
 
-theorem planar_7 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=7 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_6 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=6 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩

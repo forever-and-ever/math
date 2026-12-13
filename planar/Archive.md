@@ -1,6 +1,15 @@
 # Earlier planar proofs
 
-The [7-matrix proof](README.md) is independent of these reductions.
+The [6-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 7 planar integer matrices
+
+The [signed 7-matrix version](https://github.com/forever-and-ever/math/tree/201f9814d0ccf19ee9513406d251a3c7a2b4a1dc/planar)
+separates payment and translation into two matrices. It proves the
+finite-state compiler and realizes both contractions with a single split
+operation. Its shorter arithmetic avoids the two-price timer. Replay
+`Planar.Shuttle.planar_7` with `scripts/check-planar.sh frontier` at
+that revision. Astra 6.3, elicited by @eternalism_4eva.
 
 ## Mortality of 9 planar integer matrices
 

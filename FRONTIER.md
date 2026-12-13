@@ -12,10 +12,10 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [finite-state construction](planar/README.md) gives **M₂(7)**:
-six fixed nonsingular controls and one rank-one input. It gives scalar zero
-reachability for six nonsingular controls with a nonempty word. The open
-mortality counts in dimension two are 3–6.
+The [finite-state construction](planar/README.md) gives **M₂(6)**:
+five fixed nonsingular controls and one rank-one input. It gives scalar zero
+reachability for five nonsingular controls with a nonempty word. The open
+mortality counts in dimension two are 3–5.
 
 Two bit deletions and one shifted mask read a stream subject to arbitrary
 finite transition constraints. The mask marks the previous transition.
@@ -24,14 +24,17 @@ of central digits tests the signed input. A long run of zeros synchronizes
 all non-affine operations. The price of more states is larger fixed
 integers, not more generators.
 
-One shear suffices for the two contractions. The other two operations
-restore the delayed copy, with different charges, after a contraction or
-a translation. The two operations differ only by their cost and their
-entry checks. A common cost would make translation by the difference of
-delay and charge automatic. It would also tie the two affine offsets to
-the same difference: if translation preserves the control residue, the
-two induced multiplications become commuting after recentering. A new
-encoding must preserve the ability to write control.
+The two non-affine controls are a split and a load. A negative pulse,
+two splits and a positive pulse trim a repeating stream to a pure power.
+The amount trimmed is chosen in advance. Its residue survives the first
+split, and a spare phase in the arithmetic calculation is dedicated to
+the timer. The load can thus restore the delayed copy at either price,
+without tying the two rates to the translation distance.
+
+The next cost to attack is the common load. A shear with a long delay
+can affect either the far end of the stream or the current position
+by varying the wait before it. It must still work after every state
+reset, including an unintended second use before the next pulse.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

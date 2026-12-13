@@ -1,6 +1,6 @@
 import Planar.Faces
 
-/-! # The three operations and the two boundary streams -/
+/-! # The two operations and the two boundary streams -/
 
 namespace Planar.Shuttle.Scale
 open Prism Mortality Compiler Tape Sieve
@@ -58,8 +58,7 @@ def reset : Color := (0,false)
 /-- Additional blanks skipped at a gate. -/
 def skip (g : Scale) : Gate → Nat
   | .split | .stop => 1
-  | .pay => g.charge-1
-  | .rise => g.shift-stepSize-1
+  | .load => g.shift-stepSize-12
 
 theorem skip_pos (g : Scale) (j : Gate) : 0 < g.skip j := by
   have := g.fee_high
@@ -69,21 +68,19 @@ theorem skip_pos (g : Scale) (j : Gate) : 0 < g.skip j := by
 /-- The new clock starts partway through the compulsory blank run. -/
 def land : Gate → Place
   | .split => .read (.cycle .split) 3
-  | .pay => .read (.entry true) 0
-  | .rise | .stop => .read (.entry false) 0
+  | .load | .stop => .read .entry 0
 
-/-- After draining, subtract the original numerator and, at the two
-length-changing gates, add the new delayed copy. -/
+/-- At the split subtract the numerator. At the load add its delayed copy. -/
 def weight (g : Scale) (j : Gate) :=
-  if j=.split then -(g.radix^2) else g.radix^(g.shift-1)-g.radix^(g.skip j)
+  if j=.split then -(g.radix^2) else g.radix^(g.shift-1)
 
 /-- Gate data; no tap for stop is included among the matrices. -/
 abbrev valve (g : Scale) (j : Gate) : Tap (Vertex g) :=
   ⟨.inl j,g.face (land j) reset,g.skip j,g.skip_pos j,g.weight j⟩
 
-/-- Three affine controls, a split, a paid exit, and a translation. -/
+/-- Three affine controls, a split and the common load. -/
 abbrev motor (g : Scale) : Machine (Vertex g) :=
-  ⟨g.engine,[g.valve .split,g.valve .pay,g.valve .rise]⟩
+  ⟨g.engine,[g.valve .split,g.valve .load]⟩
 
 theorem listed {j : Gate} (ne : j ≠ .stop) : g.valve j ∈ g.motor.ports := by
   cases j <;> first | contradiction | simp
@@ -91,10 +88,9 @@ theorem listed {j : Gate} (ne : j ≠ .stop) : g.valve j ∈ g.motor.ports := by
 theorem named {p : Tap (Vertex g)} (h : p ∈ g.motor.ports) :
     ∃ j, j≠.stop ∧ p=g.valve j := by
   simp only [List.mem_cons,List.not_mem_nil,or_false] at h
-  rcases h with e|e|e
+  rcases h with e|e
   · exact ⟨.split,by decide,e⟩
-  · exact ⟨.pay,by decide,e⟩
-  · exact ⟨.rise,by decide,e⟩
+  · exact ⟨.load,by decide,e⟩
 
 /-- The gain starts within one block, so a nonzero pulse cannot be
 hidden in any whole block deleted by a port. -/

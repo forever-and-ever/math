@@ -1,4 +1,4 @@
-import Planar.Invoice
+import Planar.Knife
 
 /-!
 # Every successful arithmetic word meets the pulse language
@@ -20,19 +20,30 @@ def active (g : Scale) (z n : Nat) : Calendar.Live := fun s x y =>
 
 variable {g : Scale} {z n k i : Nat} {v b d : Int} {s : Band}
 
+private theorem Run.receipt (den : g.Tone b 1) (pulse : g.Pulse v d)
+    (run : g.Run z n (.read (.issue true) 1) (g.radix^k*v) b) : (k+1)%7=2 := by
+  obtain ⟨_,eq⟩ := pulse.tone.relative den
+  rcases run.seek (by decide) den pulse eq with ⟨_,⟨_,test,_⟩,_⟩|⟨_,_,ask,_⟩
+  · rw [Nat.add_comm]
+    exact (test.2 rfl).2
+  · simp [Delay] at ask
+
 private theorem Run.cycle (den : g.Tone b 1) (pulse : g.Pulse v d)
     (run : g.Run z n (.read (.cycle s) i) (g.radix^k*v) b) :
     event g.radix (g.active z n) s (i+k) d v b := by
   obtain ⟨r,eq⟩ := pulse.tone.relative den
   rcases run.seek (by simp) den pulse eq with ⟨p,sig,l,lt,tail⟩|⟨t,f,ask,dist,l,lt,tail⟩
-  · obtain ⟨high,j,edge,rfl⟩ := sig
-    refine ⟨fun h => by have := high h; omega,.inl ⟨j,?_,r,b,?_,?_,den,tail.relax lt.le⟩⟩
-    · simpa only [Int.natCast_add] using edge
-    · rw [show g.radix*r=v-d*b by omega]
-      push_cast; rfl
-    · split
-      · rw [show g.radix*r=v-d*b by omega]; push_cast; rfl
-      · rfl
+  · obtain ⟨high,⟨j,edge,rfl⟩|⟨rfl,clock,_⟩⟩ := sig
+    · refine ⟨fun h => by have := high h; omega,.inl ⟨j,?_,r,b,?_,?_,den,tail.relax lt.le⟩⟩
+      · simpa only [Int.natCast_add] using edge
+      · rw [show g.radix*r=v-d*b by omega]
+        push_cast; rfl
+      · split
+        · rw [show g.radix*r=v-d*b by omega]; push_cast; rfl
+        · rfl
+    · have phase : (i+k)%7=4 := by
+        rcases clock with eq|eq <;> rw [eq,timer_phase]
+      exact ⟨fun _ => by have := high rfl; omega,.inr (.inr (.inr ⟨rfl,by omega⟩))⟩
   · obtain ⟨room,wait,phase⟩ := ask
     have high := tail.space den pulse
     refine ⟨fun h => by subst s; contradiction,.inr (.inl ⟨wait,
@@ -55,7 +66,7 @@ private theorem Run.event (den : g.Tone b 1) (pulse : g.Pulse v d)
     exact more
   | pay =>
     have phase := run.receipt den pulse
-    exact ⟨by simp,.inr (.inr ⟨rfl,by omega⟩)⟩
+    exact ⟨by simp,.inr (.inr (.inl ⟨rfl,by omega⟩))⟩
   | either | later | one | three =>
     rw [add_comm (k:Int)]
     exact run.cycle den pulse

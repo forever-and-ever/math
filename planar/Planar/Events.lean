@@ -8,7 +8,8 @@ import Mathlib.Tactic.DeriveFintype
 A pulse is named by its sign and its distance from the preceding
 event modulo seven. An immediate split takes place at that pulse;
 a delayed split takes place strictly before the following one. The
-cash test needs only the phase of the first residual pulse.
+cash test needs only the phase of the first residual pulse. Phase
+four is reserved for a separate timer, not an arithmetic successor.
 -/
 
 namespace Planar.Sieve.Calendar
@@ -51,7 +52,8 @@ def event (z : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop :=
     ((∃ j, advance s (k%7) d=some j ∧
       let r := v-d*b
       x j r (if j.shear then b-r else b)) ∨
-    (s.wait ∧ tested z x k v b) ∨ (s=.pay ∧ k%7=2))
+    (s.wait ∧ tested z x k v b) ∨ (s=.pay ∧ k%7=2) ∨
+    (s=.split ∧ k%7=4))
 
 /-- No bound is assumed on the number of pulses. -/
 def Follows (z : Int) (x : Live) : Prop :=

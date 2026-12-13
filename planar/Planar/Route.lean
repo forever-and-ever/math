@@ -29,7 +29,7 @@ theorem Route.read (k : Nat) (high : 4<k) (sign : d=1 ∨ d= -1)
     rw [after]
     split <;> simp
   rw [prior] at win
-  have event : g.Signal (.cycle s) k d (resume j) := ⟨fun _ => high,j,rule,rfl⟩
+  have event : g.Signal (.cycle s) k d (resume j) := ⟨fun _ => high,.inl ⟨j,rule,rfl⟩⟩
   have pass (i : Nat) (low : i≤k) :
       g.Can z (.read (.cycle s) i) (g.radix^(k-i)*(d*y+u)) y := by
     refine Can.seek (by simp) ?_ sign (by rw [eq]) win

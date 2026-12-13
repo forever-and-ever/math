@@ -58,7 +58,7 @@ def second (t : Node) (k : Form) (u : Series) : Node :=
 /-- Include the proposed successor only when its guard passes. -/
 def offer (ok : Bool) (t : Node) : List Node := if ok then [t] else []
 
-/-- All the alternatives at the leading pulse. The payment test alone
+/-- All the alternatives at the leading pulse. Neither the payment nor the timer test alone
 does not close a branch: the exact series still have to be checked. -/
 def children (t : Node) (k : Form) (d : Int) : List Node :=
   let u := t.num.align k
@@ -67,7 +67,7 @@ def children (t : Node) (k : Form) (d : Int) : List Node :=
   let pass := match advance t.lane (k.c%7) d with
     | some j => [s.toLane j r (if j.shear then t.den.join r.neg else t.den)]
     | none => []
-  pass ++ offer t.lane.wait (s.second k u) ++ offer (t.lane==.pay && k.c%7==2) t
+  pass ++ offer t.lane.wait (s.second k u) ++ offer ((t.lane==.pay && k.c%7==2) || (t.lane==.split && k.c%7==4)) t
 
 end Node
 end Planar.Sieve.Calendar

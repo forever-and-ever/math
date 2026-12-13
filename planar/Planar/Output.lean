@@ -18,7 +18,7 @@ theorem restored (g : Scale) (pos : 0<y) : g.radix*g.radix^(y-1)=g.radix^y := by
 
 theorem Run.outcomes (pa : 4<a) (ha : a%7=2) (pb : 4<b) (hb : b%7=1 ∨ b%7=3)
     (hit : g.Run z n (.read .cut 1) (g.radix^(a-1)) (g.echo (a+b))) :
-    ∃ y, 0<y ∧ Drop (a+b) y ∧ g.Run z n (.gate .pay) (g.radix^(y-1)) (g.echo y) := by
+    ∃ y, 0<y ∧ Drop (a+b) y ∧ g.Run z n (.read (.issue true) 1) (g.radix^(y-1)) (g.echo y) := by
   have start : g.active z n .split ((g.radix:Rat)^(a:Int))
       (1+(-(g.radix:Rat)^(a:Int)+(g.radix:Rat)^((a:Int)+b))) := by
     refine ⟨_,_,?_,?_,g.echo_low (by omega : 0<a+b),hit⟩
@@ -40,25 +40,8 @@ theorem Run.outcomes (pa : 4<a) (ha : a%7=2) (pb : 4<b) (hb : b%7=1 ∨ b%7=3)
   rw [power,den] at out
   exact ⟨l,high,by simpa only [← Int.natCast_add,Int.toNat_natCast] using shape,out⟩
 
-/-- The initial place with length m, after payment or on the ordinary track. -/
-def front (paid : Bool) := Place.read (.entry paid) 0
-
-theorem Run.paid (pos : 0<y)
-    (run : g.Run z n (.gate .pay) (g.radix^(y-1)) (g.echo y)) :
-    ∃ p, y=p+g.charge ∧ g.Admit true p ∧
-      ∃ l<n, g.Run z l (front true) (g.radix^p) (g.backing p) := by
-  have den := g.echo_low pos
-  have hit : g.Run z n (.gate .pay) (g.radix^(y-1)*1) (g.echo y) := by rwa [mul_one]
-  have room := hit.room den.one (by decide) ((Pulse.positive g).clear den _) (by decide)
-  obtain ⟨l,lt,next⟩ := hit.change den.one (by decide) (by decide) room
-  let p := y-1-g.skip .pay
-  have high := g.fee_high
-  have eq : y=p+g.charge := by unfold p; rw [skip] at room ⊢; omega
-  rw [mul_one,mul_one,Nat.sub_add_cancel pos,echo,add_sub_cancel_right,
-    mul_comm (g.radix^g.shift),← pow_add] at next
-  have test : g.Admit true p := Run.entry (g.constant p) (Pulse.positive g)
-    (by rw [mul_one]; exact next : g.Run z l (front true) (g.radix^p*1) (g.backing p))
-  exact ⟨p,eq,test,l,lt,next⟩
+/-- The length validation starts with clock zero. -/
+def front := Place.read .entry 0
 
 end
 end Planar.Shuttle.Scale

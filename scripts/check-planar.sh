@@ -21,8 +21,8 @@ frontier=(Pipe Wire Sidon Pad Masks Fields Etch FrameCode Taps Words Straight Co
   Engrave Prism Bounds Series Leading Ratios Cargo Crossbar ScanLoad Sweep LoadPath
   Dials Current CopyDial Tick Keys Signal ReturnWord Rotate Stroke Light Wins Raw Seal
   Flywheel Mark Impact Descent Reap Carry Events Region Tickets Children Census Attack
-  Tracks Fold Faces Motor Link Gap Knife Invoice Reader Output Opening Inverse Route
-  Trades Lift ShuttleEnd)
+  Tracks Fold Faces Motor Link Gap Knife Reader Output Blade Timer Needle Reload Opening
+  Inverse Route Trades Lift ShuttleEnd)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)

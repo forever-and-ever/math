@@ -30,6 +30,10 @@ verify_environment Planar
 #print axioms Planar.Shuttle.Scale.Run.split
 #print axioms Planar.Shuttle.Scale.reader
 #print axioms Planar.Shuttle.Scale.Run.outcomes
+#print axioms Planar.Shuttle.Scale.Run.stripEcho
+#print axioms Planar.Shuttle.Scale.Run.aimed
+#print axioms Planar.Shuttle.Scale.Run.reload
+#print axioms Planar.Shuttle.Scale.Can.reload
 #print axioms Planar.Shuttle.Scale.Run.inverse
 #print axioms Planar.Shuttle.Scale.Route.two
 #print axioms Planar.Shuttle.Scale.Route.three
@@ -44,4 +48,4 @@ verify_environment Planar
 #print axioms Planar.Shuttle.reachable
 #print axioms Planar.Shuttle.positive_reachable
 #print axioms Planar.Shuttle.mortal_iff
-#print axioms Planar.Shuttle.planar_7
+#print axioms Planar.Shuttle.planar_6
