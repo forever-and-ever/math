@@ -27,19 +27,27 @@ theorem Primed.strip (clock : Timer f) (high : 4*beat<f)
     run.burst (echo_low (by omega : 0<t+f)) (Pulse.positive g)
   obtain ⟨rfl,rfl⟩ := first.once clock
   obtain ⟨rfl,rfl,line,_⟩ := first.single
-  have head : g.Pulse (-1+g.radix^t*1) (-1) :=
-    ⟨(Pulse.negative g).tone.plus 1 (by omega),by decide,by decide⟩
+  have head : g.Pulse (-1+g.radix^t*1) (-1) := by
+    refine ⟨?_,by decide,by decide⟩
+    simpa only [Int.cast_neg,Int.cast_one] using
+      (Tone.from_tail (g := g) (d := -1) (by omega : 0<t)
+        (cap_one.trans (by norm_num : (1:R)≤10000)))
+  have den : g.Tone (g.echo (t+f)-g.radix^f*1) 1 := by
+    rw [show g.echo (t+f)-g.radix^f*1=↑(1:Int)+g.radix^f*(-1+g.radix^t*1) by
+      rw [echo,pow_add,Int.cast_one]; ring]
+    exact Tone.from_tail (by omega) (head.light.trans (by norm_num))
   have amount : g.radix*r=g.radix^f*(-1+g.radix^t*1) := by
     rw [echo,pow_add] at line
+    push_cast at line
     linear_combination -line
-  obtain ⟨i,lt,next⟩ := first.tail.cut (by omega : 0<f) first.low head amount
-  obtain ⟨_,_,_,s,_,_,second⟩ := next.burst first.low head
+  obtain ⟨i,lt,next⟩ := first.tail.cut (by omega : 0<f) den head amount
+  obtain ⟨_,_,_,s,_,_,second⟩ := next.burst den head
   obtain ⟨rfl,rfl⟩ := second.once clock
   obtain ⟨rfl,rfl,bill,_⟩ := second.single
   have plain : g.echo (t+f)-g.radix^f*1-g.radix^f*(-1+g.radix^t*1)=1 := by
     rw [echo,pow_add]; ring
   rw [plain] at bill second
-  have pure : g.radix*s=g.radix^t*(-1) := by omega
+  have pure : g.radix*s=g.radix^t*(-1) := by push_cast at bill; linear_combination -bill
   obtain ⟨_,low,tail⟩ := second.tail.cut (by omega : 0<t) g.first (Pulse.negative g) pure
   obtain ⟨_,less,out⟩ := tail.load tag
   exact ⟨_,less.trans (low.trans (second.less.trans (lt.trans first.less))),out⟩
@@ -50,10 +58,10 @@ theorem Primed.bill (far : 4*beat<t) (tag : t%41=12)
     k=fee long ∧ ∃ l<n, g.Run z l front (g.radix^(t-1)*(-1)) (g.echo t) := by
   obtain ⟨j,f,y,r,p,l,out⟩ := run.burst (echo_low (by omega : 0<t+k)) (Pulse.positive g)
   obtain ⟨eq,rfl⟩ := out.timer phase
-  have quiet : g.radix^(f+beat+1) ∣ g.echo (t+k)-1 := by
+  have quiet : g.Tail (f+beat+1) (g.echo (t+k)-1) 1 := by
     rw [echo,add_sub_cancel_left]
     have := out.distance
-    exact pow_dvd_pow _ (by omega)
+    exact Tail.power (by omega)
   obtain rfl := out.lone (.inl rfl) (.inr (.inr ⟨eq.symm ▸ timer long,rfl⟩)) quiet
   have same : k=f := out.single.1
   have high := out.high

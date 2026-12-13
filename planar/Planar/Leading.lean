@@ -4,13 +4,13 @@ import Planar.Series
 # Isolating a pulse
 
 The least exponent determines the next event. All higher terms
-leave an integer multiple of the block base after alignment.
+leave an local multiple of the block base after alignment.
 -/
 
 namespace Planar.Sieve.Calendar
 
 /-- The low coefficient of an integral signal. -/
-def Low (z : Int) (u : Rat) (d : Int) := ∃ i : Int, u=d+z*(i : Rat)
+def Low (z : R) (u : Rat) (d : Int) := ∃ i : R, u=d+z*(i : Rat)
 
 namespace Series
 open Form Region
@@ -29,7 +29,7 @@ def above (s : Region) (k : Form) : Series → List (List Nat) → Bool
       | [] => false
       | i::l => s.proves i ((x.diff k).move (-1)) && above s k a l
 
-variable {z : Int} {v : List Int} {s : Region} {k x : Form}
+variable {z : R} {v : List Int} {s : Region} {k x : Form}
 
 private theorem higher (d : Int) (h : k.atV v<x.atV v) :
     Low z ((z : Rat)^(x.diff k).atV v*d) 0 := by

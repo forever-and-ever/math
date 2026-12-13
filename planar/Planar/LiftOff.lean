@@ -5,7 +5,7 @@ import Planar.Noise
 namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve
 noncomputable section
-variable {g : Scale} {z n k f j l : Nat} {y r : Int} {p : Place}
+variable {g : Scale} {z n k f j l : Nat} {y r : R} {p : Place}
 
 theorem ExitAt.home (out : g.ExitAt z n k (-1) (-1) (g.echo (k-beat)) j f y r p l)
     (room : 4*beat<k-beat) (tag : (k-beat)%41=12) : j=1 := by
@@ -25,30 +25,32 @@ theorem ExitAt.home (out : g.ExitAt z n k (-1) (-1) (g.echo (k-beat)) j f y r p 
   · obtain ⟨_,eq,line,_⟩ := out.single
     apply False.elim
     apply out.noise (.inr rfl) (.of_home phase out.rule _) room (by omega : 0<beat)
-      (by omega) (Pulse.negative g)
+      (by omega) (Speck.negative g)
     rw [eq,echo] at line
+    push_cast at line
     have same : g.radix^(k-beat)*g.radix^beat=g.radix^k := by
       rw [← pow_add,Nat.sub_add_cancel (by omega)]
     linear_combination -line+same
   · exact hit
   · apply False.elim
     apply out.noise (.inr rfl) (.of_home phase out.rule _) out.high
-      (by omega : 0<2*beat) (by omega) (Pulse.negative g)
+      (by omega : 0<2*beat) (by omega) (Speck.negative g)
     rw [show k-beat=f+beat by omega,show k+beat=f+3*beat by omega,
       show flip 2= -1 by rfl,echo,echo,pow_add,pow_add,pow_mul] at sum
     rw [show flip 2= -1 by rfl] at pulse
+    push_cast at pulse sum
     apply mul_left_cancel₀ g.echo_ne
     rw [echo,pow_mul]
     linear_combination -(1+g.radix^beat)*pulse-sum
-  · have quiet : g.radix^(f+beat+1) ∣ g.echo (k-beat)-1 := by
+  · have quiet : g.Tail (f+beat+1) (g.echo (k-beat)-1) 1 := by
       rw [echo,add_sub_cancel_left]
       have := Nat.mul_le_mul_right beat more
-      exact pow_dvd_pow _ (by omega)
+      exact Tail.power (by omega)
     have := out.lone (.inr rfl) (.of_home phase out.rule _) quiet
     omega
 
 /-- A constant sign and a distant echo give the next constant sign. -/
-theorem echo_digit (g : Scale) (pos : 0<k) (d : Int) :
+theorem echo_digit (g : Scale) (pos : 0<k) (d : R) :
     d=d*g.echo k+g.radix*(g.radix^(k-1)*(-d)) := by
   rw [← mul_assoc g.radix,g.restored pos,echo]; ring
 
@@ -57,7 +59,7 @@ theorem Primed.load (tag : k%41=12)
     ∃ l<n, g.Run z l front (g.radix^(k-1)*(-1)) (g.echo k) := by
   obtain ⟨j,f,y,r,p,l,out⟩ := run.burst g.first (Pulse.negative g)
   have phase : f%41=12 := by have := timing out; omega
-  have none := out.lone (.inr rfl) (.of_home phase out.rule _) (by simp)
+  have none := out.lone (.inr rfl) (.of_home phase out.rule _) ⟨0,by simp,by norm_num⟩
   subst j
   obtain ⟨rfl,rfl,eq,rule⟩ := out.single
   rcases rule.home tag with ⟨_,rfl⟩|⟨bad,_⟩
@@ -67,7 +69,8 @@ theorem Primed.load (tag : k%41=12)
     have same : r=g.radix^(k-1)*(-1) := by
       apply mul_left_cancel₀ g.radix_ne
       have digit := g.echo_digit (by have := out.high; omega : 0<k) 1
-      omega
+      push_cast at eq
+      linear_combination digit-eq
     rw [← den,← same]
     exact out.tail
   · contradiction
@@ -97,14 +100,15 @@ theorem Run.rise (room : 4*beat<k) (tag : k%41=12)
   subst p
   have same : y=g.echo (k+beat) := by
     apply mul_left_cancel₀ g.echo_ne
-    rw [out.sum,show flip 1=1 by rfl,echo,echo,echo,pow_add,pow_add]; ring
+    rw [out.sum,show flip 1=1 by rfl,echo,echo,echo,pow_add,pow_add]; push_cast; ring
   subst y
   have line : g.radix*r=g.radix^(k+beat)*1 := by
     have := out.pulse
     rw [show flip 1=1 by rfl,echo] at this
-    omega
+    push_cast at this
+    linear_combination -this
   have later : 0<k+beat := by omega
-  rcases out.tail.scan later out.low (Pulse.positive g) (g.echo_digit later 1) line with
+  rcases out.tail.scan later (echo_low later) (Pulse.positive g) (g.echo_digit later 1) line with
     ⟨_,⟨_,_,rfl⟩,s,less,next⟩|⟨_,_,delay,_⟩
   · exact ⟨s,less.trans (out.less.trans lt),next⟩
   · simp [Delay,Wait] at delay

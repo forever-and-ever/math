@@ -18,13 +18,13 @@ theorem Run.stopped
   have later := g.addr_pos z
   have den := echo_low (g := g) pos
   have clear : g.Clear (g.radix^(g.addr m-1)) (g.echo (g.addr m)) := by
-    simpa only [mul_one] using (Pulse.positive g).clear den (g.addr m-1)
-  rcases run.atGate den.one clear with ⟨_,eq⟩|⟨bad,_⟩
+    simpa only [mul_one] using (Pulse.positive g).clear den.room (g.addr m-1)
+  rcases run.atGate den.room clear with ⟨_,eq⟩|⟨bad,_⟩
   · have same : g.radix^(g.addr m-1)=g.radix^(g.addr z-1) := by
       unfold echo at eq
       rw [← g.restored pos,← g.restored later] at eq
       linear_combination eq
-    have lt := (pow_right_strictMono₀ g.radix_big).injective same
+    have lt := (pow_right_strictAnti₀ g.positive g.light).injective same
     unfold addr at lt pos later
     omega
   · contradiction

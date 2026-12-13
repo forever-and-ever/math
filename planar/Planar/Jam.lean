@@ -1,4 +1,4 @@
-import Planar.Reader
+import Planar.Tail
 
 /-!
 # A close pair of pulses rules out a word
@@ -11,13 +11,7 @@ namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve Calendar
 noncomputable section
 
-variable {g : Scale} {z n k a f j l : Nat} {q : Mode} {v d b r t y : Int} {p : Place}
-
-theorem echo_cancel {x : Int} (div : g.radix^a ∣ g.echo beat*x) : g.radix^a ∣ x := by
-  have unit := (echo_low (g := g) (k := beat) (by have := beat_pos; omega)).one
-  unfold radix Prism.Graph.Z at div ⊢
-  rw [← pow_mul] at div ⊢
-  exact cancel_unit unit div
+variable {g : Scale} {z n k a f j l : Nat} {q : Mode} {v b r t y : R} {d : Int} {p : Place}
 
 theorem unshift (g : Scale) (pos : 0<k) (eq : g.radix*r=g.radix^k*v) :
     r=g.radix^(k-1)*v := by
@@ -30,7 +24,7 @@ theorem Run.scan (pos : 0<k) (den : g.Tone b 1) (pulse : g.Pulse v d)
     (∃ p, g.Signal q k d p ∧ ∃ l<n, g.Run z l p t b) ∨
     ∃ i f, Delay q i ∧ i+2+f=k+span ∧ span≤f ∧ ∃ l<n, g.Primed z l (g.radix^f*v) b := by
   rw [g.unshift pos head] at run
-  have := run.seek den pulse eq
+  have := run.seek den.room pulse eq
   rwa [Nat.add_sub_of_le pos] at this
 
 theorem Run.cut (pos : 0<k) (den : g.Tone b 1) (pulse : g.Pulse v d)
@@ -60,11 +54,14 @@ theorem Run.far (pos : 0<k) (den : g.Tone b 1) (pulse : g.Pulse v d)
     unfold span at dist; omega
 
 /-- A pulse and its close follower cannot precede another scan. -/
-theorem Run.jam (low : 0<k) (high : k≤2*beat) (pulse : g.Pulse t d) (den : g.Tone b 1)
-    (eq : g.radix*r=g.radix^k*t+g.radix^(k+1)*v)
+theorem Run.jam (low : 0<k) (high : k≤2*beat) (pulse : g.Speck t) (den : g.Tone b 1)
+    (extra : |v|≤1000) (eq : g.radix*r=g.radix^k*t+g.radix^(k+1)*v)
     (run : g.Run z n (.read q 1) r b) : False := by
-  have head : g.Pulse (t+g.radix^1*v) d :=
-    ⟨pulse.tone.plus v (by decide),pulse.nz,pulse.small⟩
+  obtain ⟨d,s,u,hit,bound⟩ := pulse
+  have head : g.Pulse (t+g.radix^1*v) d := by
+    refine ⟨?_,by omega,by rw [abs_lt]; omega⟩
+    rw [show t+g.radix^1*v=(d:R)+g.radix^1*(u+v) by linear_combination hit]
+    exact Tone.from_tail (by decide) (cap_add bound extra (by norm_num))
   have := run.far low den head (by rw [eq,pow_add,mul_assoc,mul_add])
   omega
 

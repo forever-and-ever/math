@@ -1,4 +1,4 @@
-import Planar.Leading
+import Planar.Funding
 import Planar.Ratios
 import Mathlib.Tactic.DeriveFintype
 
@@ -65,7 +65,7 @@ abbrev Live := Band → Rat → Rat → Prop
 
 /-- The pulse following a blade or burst. The final alternative includes
 every positive number of extra firings. -/
-def burst (z h : Int) (x : Live) (k d : Int) (v b : Rat) : Prop :=
+def burst (z : R) (h : Int) (x : Live) (k d : Int) (v b : Rat) : Prop :=
   reserved (k%41) ∨
     ∃ j, struck (k%41) (polarity k*d)=some j ∧
       ((k%2=0 ∧ let y := b-(z : Rat)^k*v
@@ -77,20 +77,21 @@ def burst (z h : Int) (x : Live) (k d : Int) (v b : Rat) : Prop :=
          x j (c*(1+p)*v-c*d*y) y)
 
 /-- All possible successors of the first pulse. -/
-def event (z h : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop :=
+def event (z : R) (h : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop :=
   4*h<k ∧
     ((∃ j, plain s (k%82) d=some j ∧ x j (v-d*b) b) ∨
      (∃ r, waitFor s=some r ∧ ∃ m : Int, 4*h<m ∧ 4*h<k-m ∧ m%82=(k-r)%82 ∧
        x .blade ((z : Rat)^m*v) b) ∨
      (s=.blade ∧ burst z h x k d v b) ∨ s=.pay)
 
-/-- Only the leading coefficient must be in the decoder's window. -/
-def Follows (z h : Int) (x : Live) : Prop :=
+/-- The cost bounds control the real tails; the low coefficient tests divisibility. -/
+def Follows (z : R) (h : Int) (x : Live) : Prop :=
   ∀ lane k d v b, (0 : Int)<k → d≠0 → |d|<100 → Low z v d →
+    Funded z v 800 → Funded z b 800 →
     x lane ((z : Rat)^k*v) b → event z h x lane k d v b
 
 /-- The output is the same fraction of the total as the first gap. -/
-def Landings (z : Int) (x : Live) (a b : Int) : Prop :=
+def Landings (z : R) (x : Live) (a b : Int) : Prop :=
   (a=2*b ∨ a=3*b) ∧ x .pay ((z : Rat)^a) (1+(z : Rat)^a)
 
 end Planar.Sieve.Calendar

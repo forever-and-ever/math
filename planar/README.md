@@ -1,6 +1,6 @@
-# Mortality of 5 planar integer matrices
+# Mortality of 4 planar integer matrices
 
-**4 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**3 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -10,22 +10,29 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 
 ## Reading the proof
 
-Three matrices read the digits under finite control. One changes the
-denominator. The fifth asks whether a product of those four carries
-one specified line to another.
+A rank-one separator asks whether a word in three fixed matrices takes
+one line to another. Read the word backwards from the target.
 
-1. [Sidon](Planar/Sidon.lean) separates ordered pairs by their distances.
-   [Masks](Planar/Masks.lean) and [Fields](Planar/Fields.lean) make a
-   misplaced mark or a wrong input force a non-bit. [Etch](Planar/Etch.lean)
-   gives the block identity. [Corridor](Planar/Corridor.lean) forces
-   synchronization. [Prism](Planar/Prism.lean) proves both directions of
-   the finite-state compiler.
-2. [Tracks](Planar/Tracks.lean) gives the pulse rules. The only
-   non-affine matrix in [Motor](Planar/Motor.lean) reverses the sign
-   and shears the denominator. [Knife](Planar/Knife.lean) sums any
-   number of consecutive firings. [LiftOff](Planar/LiftOff.lean) gives
-   translation, [Timer](Planar/Timer.lean) removes a fixed cost, and
-   [Trades](Planar/Trades.lean) gives the two division traces.
+1. [Alphabet](Planar/Alphabet.lean) and [Gains](Planar/Gains.lean) give
+   three equal-slope words in **two** affine maps. They read a bit or
+   write a pattern. [Net](Planar/Net.lean) checks prefixes by real
+   intervals and residues. [Decipher](Planar/Decipher.lean) proves
+   completeness of this check; [Spelling](Planar/Spelling.lean)
+   recovers the digit.
+2. [Straight](Planar/Straight.lean) forces every write to start in a
+   long zero corridor. The offset of the write chooses a graph edge.
+   [Fields](Planar/Fields.lean) and [Etch](Planar/Etch.lean) check
+   the old state and the digit and install the new state. A third
+   matrix changes the denominator only at a designated gate.
+   [Prism](Planar/Prism.lean) proves both directions and
+   [Operators](Planar/Operators.lean) handles unrestricted products.
+3. [Tracks](Planar/Tracks.lean) gives the pulse rules. The reflected
+   shear in [Taps](Planar/Taps.lean) reverses the sign and changes
+   the denominator. [Knife](Planar/Knife.lean) sums any number of
+   consecutive firings. [LiftOff](Planar/LiftOff.lean) gives translation,
+   [Timer](Planar/Timer.lean) removes a fixed cost, and
+   [Trades](Planar/Trades.lean) gives the division traces.
+   [Mass](Planar/Mass.lean) controls the real tails of Laurent sums.
    [Reader](Planar/Reader.lean) and the [certificate](Planar/Splits.lean)
    exclude all unintended division exits.
 
@@ -33,24 +40,25 @@ The numerical graph computes **backwards**. Multiplying by 3/2 trades
 a factor of two for a three. Multiplying by 4/3 trades a three for
 two twos. Their order changes the control but not the net trade.
 
-3. [Cargo](Planar/Cargo.lean) stores both counters in one positive load.
+4. [Cargo](Planar/Cargo.lean) stores both counters in one positive load.
    [Crossbar](Planar/Crossbar.lean) moves that load between two balances.
    [ScanLoad](Planar/ScanLoad.lean) and [LoadPath](Planar/LoadPath.lean)
    recover and realize the instructions of Ivanov’s U2.
-4. [Dials](Planar/Dials.lean) checks the current instruction while the
+5. [Dials](Planar/Dials.lean) checks the current instruction while the
    next is written. [Keys](Planar/Keys.lean) gives six explicit words.
    Their [parsing](Planar/ReturnWord.lean), [dial action](Planar/Rotate.lean)
    and [balances](Planar/Stroke.lean) turn single fractions into whole
    transfers. [Wins](Planar/Wins.lean) covers even an unchecked last division.
-5. [Mark](Planar/Mark.lean) uses only divisibility to allow or reject
+6. [Mark](Planar/Mark.lean) uses only divisibility to allow or reject
    addresses. A [slot prime](Planar/Impact.lean) forces each landing;
    [Reap](Planar/Reap.lean) forces the data test on the descent.
    [Carry](Planar/Carry.lean) proves exactness for numerical walks.
-6. [Inverse](Planar/Inverse.lean) and [Lift](Planar/Lift.lean) connect
+7. [Inverse](Planar/Inverse.lean) and [Lift](Planar/Lift.lean) connect
    arbitrary products to the numerical graph in both directions.
-   [ShuttleEnd](Planar/ShuttleEnd.lean) gives the primitive-recursive
+   [Mesh](Planar/Mesh.lean) and [ShuttleEnd](Planar/ShuttleEnd.lean)
+   give the primitive-recursive
    rank-one input, the nonempty-word reduction and
-   `Planar.Shuttle.planar_5`.
+   `Planar.Shuttle.planar_4`.
 
 The bound counts matrices, not bits. Even the set of slot primes alone
 has more than 10³² elements. [Earlier proofs](Archive.md) include
@@ -74,8 +82,8 @@ forward trajectory from *n* hits *h*. An invalid inverse introduces an odd denom
 prime; later additions of integers, multiplications by four and divisions by nonzero
 odd integers cannot remove it. One rank-one separator turns this point query into
 mortality of five integer matrices. The [Lean theorem](../MatrixMortality/CoprimeBranches.lean)
-holds for every positive modulus with multipliers coprime to it. It does **not**
-establish undecidability at five: that would require a matching undecidable point-orbit problem.
+holds for every positive modulus with multipliers coprime to it. It isolates a single deterministic
+trajectory, unlike the branching reduction above.
 
 For a concrete comparison, write the shortcut Collatz map as *C*(2*t*) = *t*,
 *C*(2*t*+1) = 3*t*+2. Two steps give four branches:

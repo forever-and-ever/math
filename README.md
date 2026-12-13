@@ -5,15 +5,19 @@ undecidable cases established here are:
 
 | Dimension | Matrices | Proof |
 | ---: | ---: | --- |
-| 2 | 5 | [Moving both counters in one exponent](planar/README.md) |
+| 2 | 4 | [Moving both counters in one exponent](planar/README.md) |
 | 3 | 3 | [A queue written by signed pulses](m3_3.html#scalar) |
 | 4 | 2 | [A rank drop followed by projective steering](m4_2.html) |
 
 To pass to a larger dimension, append a zero block to every matrix. To increase the
 generator count, repeat one matrix. The [nonplanar frontier](Verification/Frontier.lean)
 checks the whole upward closure in Lean; the [planar proof](planar/Planar/ShuttleEnd.lean)
-uses the separately pinned Waterloo companion. The sole open nonplanar case is
-**M₃(2)**. In dimension two the open range is **3–4** generators.
+uses the separately pinned Waterloo companion. The only open cases are **M₂(3)** and **M₃(2)**.
+
+Two fixed affine maps on the rational line can read bits and write a pattern.
+A third matrix changes the denominator. The same pair of affine maps checks
+every transition by testing the input both on the real line and modulo a prime.
+[Proof](planar_mortality.html#spelling) · [Lean reduction](planar/Planar/ShuttleEnd.lean).
 
 Two fixed upper triangular 3 × 3 matrices and a fixed test row suffice for
 undecidable scalar zero reachability. Equal-time pulses cancel; a pulse sent
@@ -46,7 +50,7 @@ Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 - [Mathematics index](math.html)
 - [Matrix mortality landing page](matrix_mortality.html)
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
-- [M₂(5)](planar_mortality.html): 4 fixed matrices and one variable rank-one matrix
+- [M₂(4)](planar_mortality.html): 3 fixed matrices and one variable rank-one matrix
 - [M₃(3)](m3_3.html): `Z₃(2)` with fixed controls and row, and `M₃(3)`
 - [R₃(2)](r3_2.html): a first return to the upper-right zero
 - [M₄(2)](m4_2.html): the signed queue with one temporary coordinate

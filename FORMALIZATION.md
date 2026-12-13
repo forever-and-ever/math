@@ -57,11 +57,13 @@ radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
 
 ## Planar mortality
 
-[Planar.Shuttle.planar_5](planar/Planar/ShuttleEnd.lean) fixes 4 nonsingular
+[Planar.Shuttle.planar_4](planar/Planar/ShuttleEnd.lean) fixes 3 nonsingular
 integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
 integer matrix. Only its kernel line varies. `Planar.Shuttle.positive_reachable`
-proves the same reduction for nonempty projective words. The unrestricted parser,
-two-fraction simulation of U2, divisibility tests and primitive-recursive input map are in the
+proves the same reduction for nonempty projective words. The two-place [prefix check](planar/Planar/Net.lean) and
+[parser theorem](planar/Planar/Decipher.lean) establish the three admissible
+spellings. The unrestricted matrix simulation of U2, divisibility tests and
+primitive-recursive input map are in the
 [frontier closure](planar/Frontier.lean). The [archive](planar/Archive.lean)
 checks the 112, 121, 502, 5,285 and 5,421 endpoints independently.
 Replay both with `scripts/check.sh planar`.
@@ -74,7 +76,7 @@ integer *aᵢ* must be coprime to *d*. An integer *n* reaches the specified inte
 in finitely many iterations exactly when the associated integer 2 × 2 family is mortal.
 The alphabet is `Option (Fin d)`: *d* fixed controls and one rank-one matrix of image
 (*h*,1) and kernel (*n*,1). At modulus four this uses **five matrices**. This is a
-pointwise equivalence, not undecidability for five generators. Astra, elicited by
+pointwise equivalence; it does not rely on the undecidability proof above. Astra, elicited by
 @eternalism_4eva.
 
 ## Rational block reductions, 2026-12-08

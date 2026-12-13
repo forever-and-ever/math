@@ -30,7 +30,7 @@ structure Node where
 namespace Node
 
 /-- A realization retaining the original input lengths. -/
-structure Fits (t : Node) (z h : Int) (x : Live) (a b : Int) (v : List Int) : Prop where
+structure Fits (t : Node) (z : R) (h : Int) (x : Live) (a b : Int) (v : List Int) : Prop where
   holds : t.bounds.Holds v
   left : t.a.atV v=a
   right : t.b.atV v=b
@@ -38,7 +38,7 @@ structure Fits (t : Node) (z h : Int) (x : Live) (a b : Int) (v : List Int) : Pr
   hit : x t.lane (t.num.value z v) (t.den.value z v)
 
 /-- A feasible continuation at some point of this region. -/
-def occurs (t : Node) (z h : Int) (x : Live) (a b : Int) := ∃ v, t.Fits z h x a b v
+def occurs (t : Node) (z : R) (h : Int) (x : Live) (a b : Int) := ∃ v, t.Fits z h x a b v
 
 /-- Impose one more nonnegative form. -/
 def restrict (t : Node) (e : Form) := {t with bounds := e::t.bounds}

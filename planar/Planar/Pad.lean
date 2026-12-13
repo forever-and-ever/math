@@ -4,6 +4,7 @@ import Planar.Sidon
 
 namespace Planar.Prism
 open Mortality Compiler Tape Sieve
+noncomputable section
 
 /-- Each field starts at a negative address, so a choice can shift it right. -/
 def strip (f : Int → Int) (s : Int) : Nat → List Int
@@ -39,7 +40,7 @@ private theorem trim (f : Int → Int) {s : Int} {n : Nat} (e : f (s+n)=0) :
 def spot (r : Int) := if r=0 then (1:Int) else 0
 
 private theorem single {s n : Nat} (low : s<n) :
-    digits (strip spot (-(s:Int)) n) = P^s := by
+    digits (strip spot (-(s:Int)) n) = grain^s := by
   induction s generalizing n with
   | zero =>
     cases n with
@@ -82,21 +83,21 @@ theorem row_all (Q : Int → Prop) (f : Int → Int) :
   exact ⟨fun h r l b => h _ l (by omega),fun h r l b => h _ l (by omega)⟩
 
 theorem sum (f g h : Int → Int) (a b : Int) :
-    u.val (fun r => f r+a*g r+b*h r) = u.val f+a*u.val g+b*u.val h := by
+    u.val (fun r => f r+a*g r+b*h r) = u.val f+(a:R)*u.val g+(b:R)*u.val h := by
   unfold val row
   generalize -(u.span:Int)=s
   generalize u.width=n
   induction n generalizing s with
   | zero => simp [strip,digits]
   | succ n ih =>
-    simp only [strip,digits,ih]
+    simp only [strip,digits,ih,Int.cast_add,Int.cast_mul]
     ring
 
-theorem center : u.val spot=P^u.span := single (by unfold width; omega)
+theorem center : u.val spot=grain^u.span := single (by unfold width; omega)
 
 theorem translate (f : Int → Int) (outside : ∀ r, r < -(u.span:Int) ∨ u.span < r → f r=0)
     {k : Nat} (ok : k≤u.span) :
-    u.val (fun r => f (r-k)) = P^k*u.val f := by
+    u.val (fun r => f (r-k)) = grain^k*u.val f := by
   have shift (s : Int) (n : Nat) :
       strip (fun r => f (r-k)) s n = strip f (s-k) n := by
     induction n generalizing s with
@@ -114,7 +115,8 @@ theorem translate (f : Int → Int) (outside : ∀ r, r < -(u.span:Int) ∨ u.sp
     have last := trim (s := -(u.span:Int)-k) (n := n) f (outside _ (.inr (by
       unfold width at len; omega)))
     rw [strip,digits,outside _ (.inl (by omega)),show -(u.span:Int)-↑(k+1)+1= -(u.span:Int)-k by omega,
-      ← last,ih (by omega),pow_succ',zero_add,mul_assoc]
+      ← last,ih (by omega),pow_succ',Int.cast_zero,zero_add,mul_assoc]
 
 end Ruler
+end
 end Planar.Prism

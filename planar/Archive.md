@@ -1,6 +1,14 @@
 # Earlier planar proofs
 
-The [5-matrix proof](README.md) is independent of these reductions.
+The [4-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 5 planar integer matrices
+
+The [signed 5-matrix version](https://github.com/forever-and-ever/math/tree/c74d485e84ddd168a6bfcece1bf896666581b473/planar)
+uses two bit deletions and a separate pattern writer. It requires no
+real bounds or binary prefix check. Run `scripts/check-planar.sh frontier`
+at that revision to verify `Planar.Shuttle.planar_5`. Astra 6.3, elicited by
+@eternalism_4eva.
 
 ## Mortality of 6 planar integer matrices
 

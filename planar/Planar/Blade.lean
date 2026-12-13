@@ -13,15 +13,16 @@ noncomputable section
 
 /-- Coordinates just after a pulse or at a delayed blade, with a successful tail. -/
 def active (g : Scale) (z n : Nat) : Calendar.Live := fun s x y =>
-  ∃ a b : Int, x=↑a ∧ y=↑b ∧ g.Tone b 1 ∧
+  ∃ a b : R, x=↑a ∧ y=↑b ∧ g.radix ∣ b-1 ∧
     ((∃ r, a=g.radix*r ∧ g.Run z n (.read (.cycle s) 1) r b) ∨
       s=.blade ∧ g.Primed z n a b)
 
-variable {g : Scale} {z n k j f l : Nat} {v d b y r : Int} {p : Place}
+variable {g : Scale} {z n k j f l : Nat} {v b y r : R} {d : Int} {p : Place}
 
-theorem tone_echo (low : g.Tone y 1) : g.Tone (g.echo beat*y) 1 := by
-  rw [echo,add_mul,one_mul]
-  exact low.plus y (by have := beat_pos; omega)
+theorem tone_echo (low : g.Tone y 1 20000) : g.radix ∣ g.echo beat*y-1 := by
+  rw [echo,add_mul,one_mul,add_sub_right_comm]
+  exact dvd_add (by simpa only [Int.cast_one] using low.div)
+    (dvd_mul_of_dvd_left (dvd_pow_self _ (by have := beat_pos; omega)) _)
 
 theorem timing (out : g.ExitAt z n k v d b j f y r p l) :
     (k:Int)%41=(f:Int)%41 := by
@@ -61,7 +62,7 @@ theorem Primed.law (den : g.Tone b 1) (head : g.Pulse v d)
   by_cases none : j=0
   · subst j
     obtain ⟨rfl,rfl,pulse,_⟩ := out.single
-    refine .inl ⟨even,g.radix*r,b-g.radix^k*v,?_,?_,out.low,.inl ⟨r,rfl,out.tail.relax out.less.le⟩⟩
+    refine .inl ⟨even,g.radix*r,b-g.radix^k*v,?_,?_,by simpa only [Int.cast_one] using out.low.div,.inl ⟨r,rfl,out.tail.relax out.less.le⟩⟩
     · rw [zpow_natCast]
       push_cast
       have a : -(v:Rat)= -d*(b-(g.radix:Rat)^k*v)+g.radix*r := by exact_mod_cast pulse
@@ -81,7 +82,7 @@ theorem Primed.law (den : g.Tone b 1) (head : g.Pulse v d)
         rw [sign,← Int.natCast_add,zpow_natCast,zpow_natCast,zpow_natCast,power]
         exact_mod_cast out.sum.symm
       refine ⟨g.radix*(u*r),u*y,?_,amount,tone_echo out.low,.inl
-        ⟨u*r,rfl,(out.tail.scale g.echo_ne).relax out.less.le⟩⟩
+        ⟨u*r,rfl,(out.tail.scale (echo_low (g := g) (by have := beat_pos; omega : 0<beat)).one).relax out.less.le⟩⟩
       rw [amount,sign,zpow_natCast,power]
       push_cast
       have q : (flip j:Rat)*v=flip j*d*(y:Rat)+(g.radix:Rat)*r := by exact_mod_cast out.pulse

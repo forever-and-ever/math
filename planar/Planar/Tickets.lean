@@ -35,7 +35,7 @@ def matchesEnd (t : Node) : Bool :=
 /-- Certify the first exponent, its coefficient and the order of the remaining terms. -/
 def front (t : Node) (k : Form) (d : Int) (pos : List Nat) (higher : List (List Nat)) : Bool :=
   t.bounds.proves pos (k.move (-1)) && d != 0 && |d|<100 &&
-  Series.count k t.num==d && Series.above t.bounds k t.num higher
+  Series.count k t.num==d && Series.above t.bounds k t.num higher && t.num.mass≤800 && t.den.mass≤800
 
 /-- Validate one instruction and return every successor still requiring proof. -/
 def step (t : Node) : Ticket → Option (List Node)

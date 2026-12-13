@@ -338,7 +338,7 @@ def render_toc(views: tuple[View, ...]) -> str:
     return "\n".join(lines)
 
 
-def relation_links(ids: tuple[str, ...], nodes: dict[str, Node]) -> str:
+def relation_links(ids: list[str], nodes: dict[str, Node]) -> str:
     return ", ".join(
         f'<a href="{html.escape(nodes[node_id].href, quote=True)}">'
         f"{html.escape(nodes[node_id].title)}</a>"
@@ -362,17 +362,16 @@ def render_node(
         "                </p>",
         f'                <p class="module-summary">{html.escape(node.summary)}</p>',
     ]
-    relations: list[tuple[str, tuple[str, ...]]] = []
+    relations: dict[str, list[str]] = defaultdict(list)
     if node.requires:
-        relations.append(("Requires", node.requires))
+        relations["Requires"].extend(node.requires)
     if used_by[node.id]:
-        relations.append(("Used by", used_by[node.id]))
-    relations.extend(
-        (display(relation.kind), (relation.target,)) for relation in node.relations
-    )
+        relations["Used by"].extend(used_by[node.id])
+    for relation in node.relations:
+        relations[display(relation.kind)].append(relation.target)
     if relations:
         lines.append('                <dl class="module-relations">')
-        for label, targets in relations:
+        for label, targets in relations.items():
             lines.extend(
                 [
                     "                  <div>",

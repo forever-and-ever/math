@@ -5,10 +5,10 @@ import Planar.Tickets
 namespace Planar.Sieve.Calendar.Node
 open Form
 
-variable {z beat a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
+variable {z : R} {beat a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
 
 /-- Feasibility of at least one pending region. -/
-def Pending (z beat : Int) (x : Live) (a b : Int) (ts : List Node) :=
+def Pending (z : R) (beat : Int) (x : Live) (a b : Int) (ts : List Node) :=
   ∃ t ∈ ts, t.occurs z beat x a b
 
 theorem Fits.restrict (h : t.Fits z beat x a b v) {p : Form} (hp : 0≤p.atV v) :

@@ -9,9 +9,9 @@ identities in x and congruences on the gaps.
 -/
 
 namespace Planar.Shuttle.Scale
-open Sieve.Calendar
+open Sieve Calendar
 noncomputable section
-variable {g : Scale} {z b : Nat} {s j : Band} {x y u w d : Int}
+variable {g : Scale} {z b : Nat} {s j : Band} {x y u w : R} {d : Int}
 
 private theorem LitBlade.take (k : Nat) (high : 4*beat<k) (even : (k:Int)%2=0)
     (rule : struck ((k:Int)%41) d=some j) (ok : d=1 ∨ d= -1)
@@ -32,7 +32,7 @@ theorem LitBlade.two (high : 4*beat<b) (color : (b:Int)%82=4)
   have phase : ((b*2:Nat):Int)%82=8 := by omega
   have one : (b:Int)%41=4 := by omega
   have two : ((b*2:Nat):Int)%41=8 := by omega
-  rw [echo,pow_add,pow_mul,show sign false=1 by rfl,mul_one]
+  rw [echo,pow_add,pow_mul,show sign false=1 by rfl,Int.cast_one,mul_one]
   rw [echo,pow_mul] at endAt
   refine take (b*2) (j := .twice) (u := -x^2+x^3) (w := 1-x^2+x^3)
     (by omega) (by omega) (by rw [two]; rfl) (.inr rfl) (by rw [pow_mul]; unfold x; ring)

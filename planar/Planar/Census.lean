@@ -11,7 +11,7 @@ Only closing an exact symbolic expression can discharge a live node.
 namespace Planar.Sieve.Calendar.Node
 open Form Region Planar.Shuttle
 
-variable {beat z a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
+variable {z : R} {beat a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
 
 theorem identity_at (t : Node) (v : List Int) : t.identity.atV v=0 := by
   rw [identity,scale_at,zero_mul]
@@ -28,14 +28,15 @@ private theorem Fits.expose (hz : (z : Rat)≠0) (law : Follows z beat x)
     (h : t.Fits z beat x a b v) {p w} (ok : t.front k d p w) :
     4*beat<k.atV v ∧ Pending z beat x a b (t.children k d) := by
   simp only [front,Bool.and_eq_true,bne_iff_ne,decide_eq_true_eq,beq_iff_eq] at ok
-  obtain ⟨⟨⟨⟨pos,nz⟩,small⟩,first⟩,rest⟩ := ok
+  obtain ⟨⟨⟨⟨⟨⟨pos,nz⟩,small⟩,first⟩,rest⟩,num⟩,den⟩ := ok
   have len := cert h.holds pos
   rw [move_at] at len
   have live := h.hit
   rw [Series.align_at z v t.num hz k] at live
   obtain ⟨i,e⟩ := Series.isolate (z := z) h.holds rest
   rw [first] at e
-  have pulse := law _ _ _ _ _ (by omega) nz small ⟨i,e⟩ live
+  have pulse := law _ _ _ _ _ (by omega) nz small ⟨i,e⟩
+    (Series.budget hz v (by rw [Series.mass_align]; exact num)) (Series.budget hz v den) live
   exact ⟨pulse.1,h.next hz pulse⟩
 
 theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z beat x)

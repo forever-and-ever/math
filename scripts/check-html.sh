@@ -311,7 +311,7 @@ check_publication() {
 check_collection() {
   PUBLICATION="$1"
   local route="$2"
-  local article='//main[@id="article"]/article'
+  local article='//main[@id="article"]'
   local collection_references graph_source graph_nodes graph_views
   collection_references="$(jq --arg prefix "$route/" \
     '[.publications[] | select(.kind == "reference" and (.route | startswith($prefix)))] | length' \
@@ -344,7 +344,7 @@ check_collection() {
   assert_xpath_count 1 \
     "$article/section[h2[@id='frontier']]//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]"
   local table_stars="$article//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]//strong[contains(concat(' ', normalize-space(@class), ' '), ' new-result ') and normalize-space()='U★']"
-  assert_xpath_count 15 "$table_stars"
+  assert_xpath_count 16 "$table_stars"
   assert_xpath_count 3 "$table_stars/parent::a"
   local basis order column href
   basis="$article/section[h2[@id='frontier']]//table/tbody"
@@ -352,7 +352,7 @@ check_collection() {
     assert_xpath_count 1 \
       "$basis/tr[th[normalize-space()='$order']]/td[$column]/a[@href='$href']/strong[normalize-space()='U★']"
   done <<'BASIS'
-2 5 /math/matrix_mortality/planar_mortality/#result
+2 4 /math/matrix_mortality/planar_mortality/#result
 3 3 /math/matrix_mortality/m3_3/#result
 4 2 /math/matrix_mortality/m4_2/#result
 BASIS
@@ -360,6 +360,7 @@ BASIS
     assert_xpath_count 1 \
       "$basis/tr[th[normalize-space()='$order']]/td[$column]/strong[normalize-space()='U★']"
   done <<'PRIORITY'
+2 5
 2 6
 2 7
 3 4
@@ -395,7 +396,7 @@ PRIORITY
 
 check_reference() {
   PUBLICATION="$1"
-  local article='//main[@id="article"]/article'
+  local article='//main[@id="article"]'
   local entries="$article//dl[contains(concat(' ', normalize-space(@class), ' '), ' glossary ')]/div[contains(concat(' ', normalize-space(@class), ' '), ' glossary-entry ')]"
   local entry_count
   entry_count="$(xpath_count "$entries")"

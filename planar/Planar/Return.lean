@@ -3,7 +3,7 @@ import Planar.Route
 /-! # The two return paths -/
 
 namespace Planar.Shuttle.Scale
-open Sieve.Calendar
+open Sieve Calendar
 noncomputable section
 variable {g : Scale} {z m k f t : Nat} {long : Bool}
 

@@ -2,13 +2,19 @@ import Planar.ShuttleEnd
 import Verification.Audit
 
 verify_environment Planar
+#print axioms Planar.Sieve.Cell.Reader.unique
+#print axioms Planar.Sieve.Lens.peel
 #print axioms Planar.Prism.ruler_exists
 #print axioms Planar.Prism.Graph.force
 #print axioms Planar.Prism.Graph.fits
 #print axioms Planar.Prism.Graph.etch
+#print axioms Planar.Prism.Machine.Read.pass
+#print axioms Planar.Prism.Machine.route
+#print axioms Planar.Prism.Machine.reflected
 #print axioms Planar.Prism.Machine.unrestricted
 #print axioms Planar.Prism.Machine.decode
 #print axioms Planar.Prism.Machine.encode
+#print axioms Planar.Sieve.Calendar.Funded.cap
 #print axioms Planar.Sieve.Calendar.classify
 #print axioms Planar.Shuttle.drive
 #print axioms Planar.Shuttle.Current.next
@@ -54,4 +60,4 @@ verify_environment Planar
 #print axioms Planar.Shuttle.reachable
 #print axioms Planar.Shuttle.positive_reachable
 #print axioms Planar.Shuttle.mortal_iff
-#print axioms Planar.Shuttle.planar_5
+#print axioms Planar.Shuttle.planar_4

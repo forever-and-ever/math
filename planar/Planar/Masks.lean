@@ -63,7 +63,7 @@ def note (r : Int) := if h : ∃ j, r = -g.atV j then g.label h.choose else 0
 def backing (r : Int) :=
   if ∃ i j, r≠0 ∧ r=g.atV i-g.atV j ∧ g.label j=1 then (1:Int) else 0
 
-theorem memory_val (i : V) : g.u.val (g.memory i)=P^(g.u.loc i)*P^g.u.span := by
+theorem memory_val (i : V) : g.u.val (g.memory i)=grain^(g.u.loc i)*grain^g.u.span := by
   rw [← g.u.center]
   exact g.u.translate spot (by intro r o; unfold spot; split <;> omega) (g.u.short i)
 

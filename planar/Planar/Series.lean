@@ -1,9 +1,10 @@
 import Planar.Bounds
+import Planar.LocalRing
 
 /-!
 # Sparse signals
 
-A signal is a quotient of Laurent polynomials evaluated at an integer
+A signal is a quotient of Laurent polynomials evaluated at an rational
 base. Exponents are affine functions of the split positions. We need
 only their order, not an evaluation of the large integers involved.
 -/
@@ -17,7 +18,7 @@ namespace Series
 open Form
 
 /-- Evaluate each exponent and sum in the rationals, allowing negative powers. -/
-def value (z : Int) (v : List Int) : Series → Rat
+def value (z : R) (v : List Int) : Series → Rat
   | [] => 0
   | (x,d)::l => (z : Rat)^x.atV v*d+value z v l
 
@@ -60,7 +61,7 @@ def fuse (x y : Form) : Series → Series
   | (t,d)::l =>
     if t==x then join [(y,d)] l else join [(t,d)] (fuse x y l)
 
-variable (z : Int) (v : List Int) (a b : Series)
+variable (z : R) (v : List Int) (a b : Series)
 
 theorem push_at (m : Int) : value z (m::v) (push a)=value z v a := by
   induction a with

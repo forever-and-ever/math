@@ -61,26 +61,26 @@ theorem transmit (pos : 0<z) (legal : Legal z) (path : Reaches g.Jump z m) : g.R
 def startAt (g : Scale) := g.face front reset
 
 /-- Origin of all queries. -/
-def source (g : Scale) := g.engine.point g.startAt
-  (g.radix^(g.addr stepSize-1)*(-1)) (g.echo (g.addr stepSize))
+def source (g : Scale) := ray (g.engine.point g.startAt
+  (ratio (g.radix^(g.addr stepSize-1)*(-1)) (echo_low (g := g) (g.addr_pos stepSize)).one))
 
 /-- Input-dependent destination, after checking the input length. -/
-def destination (g : Scale) (z : Nat) :=
-  g.engine.point (.inl .stop) (g.radix^(g.addr z-1)) (g.echo (g.addr z))
+def destination (g : Scale) (z : Nat) := ray (g.engine.point (.inl .stop) (g.target z).x)
 
 theorem exact_run (g : Scale) (pos : 0<z) (legal : Legal z) :
     ProjectivelyReachable (g.motor.matrices.map IntMatrix2.cast) g.source (g.destination z) ↔
       Reaches g.Jump z stepSize := by
-  refine (Machine.unrestricted (m := g.motor) (z := g.target z) (v := g.source)).trans ?_
+  refine (g.motor.unrestricted (z := g.target z) (g.engine.point g.startAt
+    (ratio (g.radix^(g.addr stepSize-1)*(-1)) (echo_low (g := g) (g.addr_pos stepSize)).one))).trans ?_
   constructor
   · rintro ⟨n,h⟩
-    exact inverse (g := g) (n := n) ⟨reset,h⟩
+    exact inverse (g := g) (n := n) ⟨reset,(echo_low (g := g) (g.addr_pos stepSize)).one,h⟩
   · intro path
     obtain ⟨r,eq,win⟩ := transmit pos legal path
     have same : r=g.radix^(g.addr stepSize-1)*(-1) :=
       g.unshift (g.addr_pos _) (by rw [← eq,mul_neg_one])
     rw [same] at win
-    exact win reset
+    exact win reset (echo_low (g := g) (g.addr_pos stepSize)).one
 
 theorem simulate (g : Scale) (n : Nat) :
     ProjectivelyReachable (g.motor.matrices.map IntMatrix2.cast) g.source (g.destination (g.input n)) ↔

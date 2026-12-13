@@ -5,7 +5,7 @@ import Planar.Splits
 
 namespace Planar.Sieve.Calendar
 
-theorem classify {z h a b d : Int} {x : Live} (hz : (z : Rat)≠0) (law : Follows z h x)
+theorem classify {z : R} {h a b d : Int} {x : Live} (hz : (z : Rat)≠0) (law : Follows z h x)
     (pos : 0<h) (clock : h%82=41) (pa : 4*h<a) (big : 4*h<b)
     (kind : (a%82=8 ∧ b%82=4 ∧ d=1) ∨ (a%82=50 ∧ b%82=44 ∧ d= -1))
     (hit : x .blade ((z : Rat)^a*d) (1+(z : Rat)^(a+b))) : Landings z x a b := by

@@ -3,17 +3,17 @@ import Planar.Inverse
 /-! # Synthesizing block words from pulses and blades -/
 
 namespace Planar.Shuttle.Scale
-open Sieve.Calendar
+open Sieve Calendar
 noncomputable section
 variable {g : Scale} {z k i j : Nat} {p : Place} {q : Mode} {s : Band}
-  {x y d v r u : Int}
+  {x y v r u : R} {d : Int}
 
 /-- A continuation with the current position already consumed. -/
-def Path (g : Scale) (z : Nat) (q : Mode) (x y : Int) :=
+def Path (g : Scale) (z : Nat) (q : Mode) (x y : R) :=
   ∃ r, x=g.radix*r ∧ g.Can z (.read q 1) r y
 
 /-- A continuation after the obligatory blade. -/
-def LitBlade (g : Scale) (z : Nat) (x y : Int) :=
+def LitBlade (g : Scale) (z : Nat) (x y : R) :=
   ∃ r, x=g.radix^span*r ∧ g.Can z (.read .after span) (-r) (y-x)
 
 theorem Path.pulse (k : Nat) (edge : g.Signal q k d p) (ok : d=1 ∨ d= -1)
@@ -58,7 +58,7 @@ theorem LitBlade.read (k : Nat) {q' : Mode} (high : 4*beat<k) (rule : Exit k d (
 theorem Path.once (tail : g.LitBlade z x y) : g.Path z (.cycle .blade) x y :=
   fire 0 (.inr (.inr (.inl ⟨rfl,by rw [Nat.zero_add]⟩))) (by rw [pow_zero,one_mul]) tail
 
-theorem Path.strike {w : Int} {q' : Mode} (k : Nat) (high : 4*beat<k)
+theorem Path.strike {w : R} {q' : Mode} (k : Nat) (high : 4*beat<k)
     (rule : Exit k d (.read q' 1)) (ok : d=1 ∨ d= -1)
     (head : x=g.radix^k*v) (den : w=y-x) (change : -v=d*w+u) (tail : g.Path z q' u w) :
     g.Path z (.cycle .blade) x y :=

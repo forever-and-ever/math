@@ -1,85 +1,75 @@
-import Planar.Etch
+import Planar.Paint
 
-/-! # Recognizing the state before reading the signal -/
+/-! # Reading the control mark -/
 
 namespace Planar.Prism.Graph
 open Mortality Compiler Tape Sieve
 noncomputable section
+
 variable {V : Type} (g : Graph V)
 
-/-- Background plus the old mark, over the common denominator D. -/
-def anchor (i : V) := g.ground+g.D*g.mark (g.u.loc i)
+/-- The periodic background. -/
+def carpet := ratio g.ground g.clear
 
-/-- Homogeneous numerator with an arbitrary extra mark. -/
-def num (m a b : Int) := (g.ground+g.D*m)*b+g.D*g.gain*a
+theorem carpet_eq : g.carpet=g.ground+g.Z*g.carpet := by
+  have h : g.carpet*g.D=g.ground := restore _ _
+  unfold D at h
+  linear_combination h
 
-/-- State i with input stream a/b. -/
-def point (i : V) (a b : Int) := integerVector (g.num (g.mark (g.u.loc i)) a b) (g.D*b)
+/-- Offset of the control mark. -/
+def base (i : V) := g.carpet+g.mark (g.u.loc i)
 
-theorem live (i : V) (a : Int) {b : Int} (unit : ¬P ∣ b) :
-    LocalAt codingPrime (g.point i a b) := local_integerVector (mul_unit g.clear unit)
+/-- The stream before changing to raw coordinates. -/
+def state (i : V) (x : R) := g.base i+g.gain*x
 
-theorem quiet (i : V) : P^g.hall ∣ g.anchor i := dvd_add (dvd_mul_right _ _)
-  (dvd_mul_of_dvd_right (dvd_mul_of_dvd_left
-    (pow_dvd_pow _ (show g.hall≤g.origin by unfold origin; omega)) _) _)
+theorem focus_pos : 0<g.focus := by unfold focus origin; omega
 
-/-- Congruence to the header, including the whole state field. -/
-def Header (i : V) (x y : Int) := P^g.focus ∣ g.D*x-g.anchor i*y
+theorem D_large : 1≤2*|g.D| := by
+  have low : 1000000000*g.Z≤1 := faint g.size_pos
+  unfold D
+  linarith only [low,le_abs_self (1-g.Z)]
 
-theorem header (i : V) (a b : Int) :
-    g.Header i (g.num (g.mark (g.u.loc i)) a b) (g.D*b) := by
-  refine ⟨g.D*g.D*g.U*a,?_⟩
-  unfold num anchor gain
-  ring
+theorem quiet (i : V) : grain^g.hall ∣ g.base i :=
+  dvd_add (ratio_dvd _ (dvd_mul_right ..)) (dvd_mul_of_dvd_left
+    (pow_dvd_pow _ (show g.hall≤g.origin by unfold origin; omega)) _)
 
-theorem Header.quiet {g : Graph V} {i : V} {x y : Int} (h : g.Header i x y) :
-    P^g.hall ∣ x := by
-  have small : g.hall ≤ g.focus := by unfold focus origin; omega
-  exact cancel_unit g.clear ((dvd_sub_left (dvd_mul_of_dvd_left (g.quiet i) y)).mp
-    ((pow_dvd_pow P small).trans h))
+/-- Congruence through the control field. -/
+def Header (i : V) (x : R) := grain^g.focus ∣ x-g.base i
+
+theorem header (i : V) (x : R) : g.Header i (g.state i x) := by
+  rw [Header,state,add_sub_cancel_left]
+  exact dvd_mul_of_dvd_left (dvd_mul_right ..) _
+
+theorem Header.quiet {g : Graph V} {i : V} {x : R} (h : g.Header i x) : grain^g.hall ∣ x :=
+  (dvd_sub_left (g.quiet i)).mp
+    ((pow_dvd_pow _ (show g.hall≤g.focus by unfold focus origin; omega)).trans h)
 
 private theorem ordered {i j : V} (lt : g.u.loc i < g.u.loc j)
-    (hit : P^g.focus ∣ g.mark (g.u.loc i)-g.mark (g.u.loc j)) : False := by
-  have small : g.origin+g.u.loc i+1≤g.focus := Nat.add_le_add_right (Nat.add_le_add_left (g.u.short i) g.origin) 1 |>.trans g.bounds.2.2.1
-  have next := (pow_dvd_pow P small).trans hit
-  unfold mark at next
-  rw [← pow_add,← pow_add] at next
-  have bad := (dvd_sub_left (pow_dvd_pow P (show g.origin+g.u.loc i+1≤g.origin+g.u.loc j by omega))).mp next
-  rw [pow_succ] at bad
-  have hitOne := dvd_mul_of_dvd_left bad (1:Int)
-  have unit : P ∣ 1 := (mul_dvd_mul_iff_left (by exact pow_ne_zero _ (by decide : P≠0))).mp hitOne
-  exact (by decide : ¬P ∣ 1) unit
+    (hit : grain^g.focus ∣ g.base i-g.base j) : False := by
+  have b := g.u.short i
+  have low : g.origin+g.u.loc i+1≤g.focus := by have := g.bounds; omega
+  have diff := (pow_dvd_pow grain low).trans hit
+  rw [base,base,add_sub_add_left_eq_sub,mark,mark,← pow_add,← pow_add] at diff
+  have h := (dvd_sub_left (pow_dvd_pow grain
+    (show g.origin+g.u.loc i+1≤g.origin+g.u.loc j by omega))).mp diff
+  rw [pow_succ] at h
+  have bad := (mul_dvd_mul_iff_left (pow_ne_zero _ grain_ne)).mp (dvd_mul_of_dvd_left h (1:R))
+  exact pole_one (grain_dvd.trans bad)
 
-theorem Header.unique {g : Graph V} {x y : Int} {i j : V} (unit : ¬P ∣ y)
-    (first : g.Header i x y) (second : g.Header j x y) : i=j := by
-  have div := dvd_sub second first
-  rw [show g.D*x-g.anchor j*y-(g.D*x-g.anchor i*y) =
-      y*(g.D*(g.mark (g.u.loc i)-g.mark (g.u.loc j))) by unfold anchor; ring] at div
-  have small := cancel_unit g.clear (cancel_unit unit div)
+theorem Header.unique {g : Graph V} {i j : V} {x : R} (a : g.Header i x) (b : g.Header j x) :
+    i=j := by
+  have h := dvd_sub b a
+  rw [sub_sub_sub_cancel_left] at h
   rcases lt_trichotomy (g.u.loc i) (g.u.loc j) with lt|eq|gt
-  · exact (g.ordered lt small).elim
+  · exact (g.ordered lt h).elim
   · exact g.u.unique eq
-  · exact (g.ordered gt (by rw [← neg_sub]; exact dvd_neg.mpr small)).elim
+  · exact (g.ordered gt (by rw [← neg_sub]; exact dvd_neg.mpr h)).elim
 
-theorem match_point {x y a b : Int} {i : V} (unit : ¬P ∣ b)
-    (same : SameLine (integerVector x y) (g.point i a b)) : g.Header i x y := by
-  have hit := dvd_mul_of_dvd_right (g.header i a b) y
-  refine cancel_unit (mul_unit g.clear unit) ?_
-  rw [show g.D*b*(g.D*x-g.anchor i*y) =
-      y*(g.D*g.num (g.mark (g.u.loc i)) a b-g.anchor i*(g.D*b)) by
-        linear_combination g.D*cross same]
-  exact hit
+theorem gain_ne : g.gain≠0 := mul_ne_zero (pow_ne_zero _ grain_ne) g.unscaled.ne_zero
 
-theorem inject {i j : V} {a b c d : Int} (hb : ¬P ∣ b) (hd : ¬P ∣ d)
-    (same : SameLine (g.point i a b) (g.point j c d)) : i=j ∧ a*d=c*b := by
-  have eq := Header.unique (mul_unit g.clear hb) (g.header i a b) (g.match_point hd same)
-  subst j
-  have nz : g.D*g.D*g.gain ≠ 0 := mul_ne_zero (mul_ne_zero (unit_ne g.clear) (unit_ne g.clear))
-    (mul_ne_zero (pow_ne_zero _ (by decide : P≠0)) (unit_ne g.unscaled))
-  refine ⟨rfl,mul_left_cancel₀ nz ?_⟩
-  have hit := cross same
-  unfold num at hit
-  linear_combination hit
+theorem inject {i j : V} {x y : R} (eq : g.state i x=g.state j y) : i=j ∧ x=y := by
+  obtain rfl := Header.unique (g.header i x) (eq.symm ▸ g.header j y : g.Header j (g.state i x))
+  exact ⟨rfl,mul_left_cancel₀ g.gain_ne (add_left_cancel eq)⟩
 
 end
 end Planar.Prism.Graph

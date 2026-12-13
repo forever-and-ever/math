@@ -12,16 +12,20 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [finite-state construction](planar/README.md) gives **M₂(5)**:
-four fixed nonsingular controls and one rank-one input. The image line is
+The [two-place reader](planar/README.md) gives **M₂(4)**:
+three fixed nonsingular controls and one rank-one input. The image line is
 fixed, so the same reduction gives nonempty scalar zero reachability with
-four fixed controls. The open planar counts are 3 and 4.
+three fixed controls. **M₂(3)** is the remaining planar question.
 
-Two bit deletions and one shifted mask read a stream under arbitrary
-finite transition constraints. The mask marks the previous transition.
-Forbidden differences exclude every unauthorized state change. Two
-central digits test the signed input. The price of more states is larger
-fixed integers, not more generators.
+Two inverse affine maps preserve the real unit interval and the rationals
+integral at 51,859. One contracts at that prime, one is a unit. Words
+of equal slope spell a zero, a one or a zero with a delayed write. At a
+wrong prefix either its real interval misses the digit window or its two
+possible residues miss the target. The [prefix test](planar/Planar/Net.lean)
+excludes every other reading. A forced string of ones makes the write
+available only in long zero corridors. The offset of the write chooses
+a transition of a finite graph. Its old state and incoming digit are
+checked before reading the next block.
 
 One reflected shear supplies all non-affine arithmetic. A second use one
 beat later can translate a length. All further uses before a pulse form
@@ -30,12 +34,11 @@ the entire burst to its endpoints. On a translation or payment an extra
 correction is too close to the previous pulse. During division the
 [certificate](planar/Planar/Splits.lean) handles all possible burst lengths.
 
-For M₂(4), reducing the affine scanner to two strictly expanding p-adic
-readers would lose the free choice. Their inverse maps contract. If their
-fixed points differ, their images of the smallest p-adic ball containing both
-are disjoint; if they agree, affine maps commute. A more promising target
-is to let a nonlinear command double as a bit operation, or use a second
-place rather than a single synchronized p-adic tape.
+For M₂(3), the remaining two nonsingular maps must do both jobs.
+A pair with a common fixed point cannot directly supply the non-affine
+operation in this coordinate. One possible route is to seek affine
+*return words*: products that bring a distinguished point back, while
+other products of the same two maps change the denominator.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

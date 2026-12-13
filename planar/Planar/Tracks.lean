@@ -1,6 +1,6 @@
 import Planar.Attack
 import Planar.Carry
-import Planar.Prism
+import Planar.Operators
 
 /-!
 # A checker with one reflected shear
