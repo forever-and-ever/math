@@ -11,26 +11,22 @@ Only closing an exact symbolic expression can discharge a live node.
 namespace Planar.Sieve.Calendar.Node
 open Form Region Planar.Shuttle
 
-variable {z a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
+variable {beat z a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
 
 theorem identity_at (t : Node) (v : List Int) : t.identity.atV v=0 := by
   rw [identity,scale_at,zero_mul]
 
-private theorem Fits.close (h : t.Fits z x a b v) {e : Ratio}
-    (ok : t.matchesEnd k) (pos : 0<k.atV v)
-    (eq : (t.claim k e).atV v=0) : Landings z x a b := by
+private theorem Fits.close (h : t.Fits z beat x a b v) {e : Ratio}
+    (ok : t.matchesEnd) (eq : (t.claim e).atV v=0) : Landings z x a b := by
   simp only [matchesEnd,Bool.and_eq_true,beq_iff_eq] at ok
-  obtain ⟨⟨⟨side,line⟩,den⟩,mark⟩ := ok
-  refine ⟨_,pos,?_,?_⟩
-  · have phase := (k.phase v).trans mark
-    refine .trade e ?_ (by omega)
-    cases e <;> simp only [claim,Ratio.den,Ratio.num,diff_at,scale_at,plus_at,h.left,h.right]
-      at eq ⊢ <;> omega
-  · simpa [side,line,den,Series.value,identity_at] using h.hit
+  obtain ⟨⟨side,line⟩,den⟩ := ok
+  constructor
+  · cases e <;> simp only [claim,Ratio.num,diff_at,scale_at,h.left,h.right] at eq <;> omega
+  · simpa [side,line,den,Series.value,identity_at,h.left] using h.hit
 
-private theorem Fits.expose (hz : (z : Rat)≠0) (law : Follows z x)
-    (h : t.Fits z x a b v) {p w} (ok : t.front k d p w) :
-    Pending z x a b (t.children k d) := by
+private theorem Fits.expose (hz : (z : Rat)≠0) (law : Follows z beat x)
+    (h : t.Fits z beat x a b v) {p w} (ok : t.front k d p w) :
+    4*beat<k.atV v ∧ Pending z beat x a b (t.children k d) := by
   simp only [front,Bool.and_eq_true,bne_iff_ne,decide_eq_true_eq,beq_iff_eq] at ok
   obtain ⟨⟨⟨⟨pos,nz⟩,small⟩,first⟩,rest⟩ := ok
   have len := cert h.holds pos
@@ -39,11 +35,12 @@ private theorem Fits.expose (hz : (z : Rat)≠0) (law : Follows z x)
   rw [Series.align_at z v t.num hz k] at live
   obtain ⟨i,e⟩ := Series.isolate (z := z) h.holds rest
   rw [first] at e
-  exact h.next hz (law _ _ _ _ _ (by omega) nz small ⟨i,e⟩ live)
+  have pulse := law _ _ _ _ _ (by omega) nz small ⟨i,e⟩ live
+  exact ⟨pulse.1,h.next hz pulse⟩
 
-theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z x)
-    (h : t.Fits z x a b v) {r : Ticket} {ts : List Node}
-    (check : t.step r=some ts) : Landings z x a b ∨ Pending z x a b ts := by
+theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z beat x)
+    (h : t.Fits z beat x a b v) {r : Ticket} {ts : List Node}
+    (check : t.step r=some ts) : Landings z x a b ∨ Pending z beat x a b ts := by
   cases r with
   | void p =>
     rw [step] at check
@@ -69,31 +66,40 @@ theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z x)
       have right := cert h.holds hi
       rw [diff_at] at left right
       have eq : p.atV v=q.atV v := by omega
-      refine .inr ⟨_,List.mem_cons_self,v,h.holds,h.left,h.right,?_⟩
+      refine .inr ⟨_,List.mem_cons_self,v,h.holds,h.left,h.right,h.rhythm,?_⟩
       simpa only [rename,Series.fuse_at z v _ eq] using h.hit
     · contradiction
-  | pulse k d p w =>
-    rw [step] at check
+  | pulse k d p w shut =>
+    simp only [step.eq_def] at check
     split at check
     · rename_i ok
-      obtain rfl := Option.some.inj check
-      exact .inr (h.expose hz law ok)
+      obtain ⟨room,next⟩ := h.expose hz law ok
+      cases shut with
+      | none =>
+        obtain rfl := Option.some.inj check
+        exact .inr next
+      | some hi =>
+        dsimp only at check
+        split at check
+        · rename_i small
+          have := cert h.holds small
+          rw [diff_at,scale_at,h.rhythm] at this
+          omega
+        · contradiction
     · contradiction
-  | close e k p u w =>
+  | close e u w =>
     rw [step] at check
     split at check
     · rename_i ok
       simp only [Bool.and_eq_true] at ok
-      have pos := cert h.holds ok.1.1.2
       have lo := cert h.holds ok.1.2
       have hi := cert h.holds ok.2
       rw [scale_at] at hi
-      rw [move_at] at pos
-      exact .inl (h.close (e := e) ok.1.1.1 (by omega) (by omega))
+      exact .inl (h.close (e := e) ok.1.1 (by omega))
     · contradiction
 
-theorem discharge (hz : (z : Rat)≠0) (law : Follows z x) {ts : List Node}
-    (live : Pending z x a b ts) {script : List Ticket} (ok : replay script ts=some []) :
+theorem discharge (hz : (z : Rat)≠0) (law : Follows z beat x) {ts : List Node}
+    (live : Pending z beat x a b ts) {script : List Ticket} (ok : replay script ts=some []) :
     Landings z x a b := by
   induction script generalizing ts with
   | nil =>
@@ -116,26 +122,28 @@ theorem discharge (hz : (z : Rat)≠0) (law : Follows z x) {ts : List Node}
           · exact ih ⟨i,List.mem_append_left _ inList,occurs⟩ ok
         · exact ih ⟨y,List.mem_append_right _ old,v,fit⟩ ok
 
-theorem start (pa : 4<a) (ha : a%7=2) (big : 4<b)
-    (hit : x .split ((z : Rat)^a) (1+(-(z : Rat)^a+(z : Rat)^(a+b)))) :
-    Pending z x a b [root (b%7)] := by
-  let t := root (b%7)
-  let v := [a/7,b/7]
-  have ha' : t.a.atV v=a := by
-    change (2 : Int)+7*(1*(a/7)+(0*(b/7)+0))=a
+theorem start (ph : 0<beat) (clock : beat%82=41) (pa : 4*beat<a) (big : 4*beat<b)
+    (hit : x .blade ((z : Rat)^a*d) (1+(z : Rat)^(a+b))) :
+    (root (a%82) (b%82) d).occurs z beat x a b := by
+  let t := root (a%82) (b%82) d
+  let v := [a/82,b/82,beat/82]
+  have ha : t.a.atV v=a := by
+    change a%82+82*(1*(a/82)+(0*(b/82)+(0*(beat/82)+0)))=a
     omega
-  have hb' : t.b.atV v=b := by
-    change b%7+7*(0*(a/7)+(1*(b/7)+0))=b
+  have hb : t.b.atV v=b := by
+    change b%82+82*(0*(a/82)+(1*(b/82)+(0*(beat/82)+0)))=b
     omega
-  refine ⟨_,List.mem_cons_self,v,?_,ha',hb',?_⟩
-  · change Holds [t.a.move (-5),t.b.move (-5)] v
+  have ht : t.beat.atV v=beat := by
+    change 41+82*(0*(a/82)+(0*(b/82)+(1*(beat/82)+0)))=beat
+    omega
+  refine ⟨v,?_,ha,hb,ht,?_⟩
+  · change Holds [room t.a t.beat,room t.b t.beat,t.beat.move (-1)] v
     simp only [Holds,List.mem_cons,List.not_mem_nil,or_false]
-    rintro y (rfl|rfl)
-    · rw [move_at,ha']; omega
-    · rw [move_at,hb']; omega
-  · let A := [(t.a,(-1 : Int)),(t.a.plus t.b,1)]
-    change x .split (Series.value z v [(t.a,1)]) (Series.value z v ((t.identity,1)::A))
-    simpa only [A,Series.value,identity_at,plus_at,ha',hb',Int.cast_neg,Int.cast_one,zpow_zero,mul_one,mul_neg_one,
-      add_zero] using hit
+    rintro y (rfl|rfl|rfl)
+    · rw [room,move_at,diff_at,scale_at,ht,ha]; omega
+    · rw [room,move_at,diff_at,scale_at,ht,hb]; omega
+    · rw [move_at,ht]; omega
+  · change x .blade (Series.value z v [(t.a,d)]) (Series.value z v [(t.identity,1),(t.a.plus t.b,1)])
+    simpa only [Series.value,identity_at,plus_at,ha,hb,Int.cast_one,zpow_zero,mul_one,add_zero] using hit
 
 end Planar.Sieve.Calendar.Node

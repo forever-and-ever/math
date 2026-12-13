@@ -1,7 +1,7 @@
 import Planar.FrameCode
 
 /-!
-# Shears with a state guard
+# Reflected shears with a state guard
 
 Each port drains at least one block. Even on an arbitrary word it must
 therefore start at a complete corridor, in the specified state. It is
@@ -38,8 +38,8 @@ def unload (i : V) := Pipe.change g.D (-g.anchor i) 0 g.D g.clear g.clear
 /-- Restore the background with the new mark. -/
 def load (j : V) := Pipe.change g.D (g.anchor j) 0 g.D g.clear g.clear
 
-/-- Shear in the physical coordinates. -/
-def shear (w : Int) := Pipe.change g.U 0 (P^(g.size-(g.focus+1))*w) g.U g.unscaled g.unscaled
+/-- Negate the signal and shear the denominator in physical coordinates. -/
+def shear (w : Int) := Pipe.change (-g.U) 0 (P^(g.size-(g.focus+1))*w) g.U (by simpa using g.unscaled) g.unscaled
 
 /-- One physical matrix, including both the guard and the change of coordinates. -/
 def tap (p : Tap V) :=
@@ -93,7 +93,7 @@ private theorem lift_shear (w : Int) :
 
 theorem tap_act (p : Tap V) (a b : Int) :
     SameLine ((g.tap p).act (g.point p.src (g.Z^p.skip*a) b))
-      (g.point p.dst a (b+g.Z*p.weight*a)) := by
+      (g.point p.dst (-a) (b+g.Z*p.weight*a)) := by
   have nz := unit_ne g.clear
   have strip : SameLine ((g.unload p.src).act (g.point p.src (g.Z^p.skip*a) b))
       (integerVector (P^(g.size*p.skip)*(g.gain*a)) b) := by
@@ -101,7 +101,7 @@ theorem tap_act (p : Tap V) (a b : Int) :
     exact scaled (mul_ne_zero nz nz) (by unfold num anchor; ring) (by ring)
   refine Pipe.follow strip (Pipe.follow (Pipe.drain_act _ _ _) ?_)
   have change : SameLine ((g.shear p.weight).act (integerVector (g.gain*a) b))
-      (integerVector (g.gain*a) (b+g.Z*p.weight*a)) := by
+      (integerVector (g.gain*(-a)) (b+g.Z*p.weight*a)) := by
     rw [shear,Pipe.change_act]
     exact scaled (unit_ne g.unscaled) (by ring) (by
       linear_combination a*g.lift_shear p.weight)

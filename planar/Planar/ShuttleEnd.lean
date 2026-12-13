@@ -1,9 +1,9 @@
 import Planar.Lift
 
 /-!
-# Mortality of six planar integer matrices
+# Mortality of five planar integer matrices
 
-There are five fixed nonsingular matrices. The image line of the
+There are four fixed nonsingular matrices. The image line of the
 extra rank-one matrix is fixed too; only its kernel encodes the input.
 -/
 
@@ -18,7 +18,7 @@ def frame := Classical.choice scale_exists
 /-- The full fixed part of the instance. -/
 def matrices := frame.motor.matrices
 
-theorem count : matrices.length+1=6 := rfl
+theorem count : matrices.length+1=5 := rfl
 
 theorem nonsingular : ∀ m ∈ matrices, m.Nonsingular := frame.motor.nonsingular
 
@@ -36,19 +36,20 @@ theorem target_effective : Primrec frame.input := by
 /-- Integral representative of the projective origin. -/
 def origin : IntVec2 :=
   ⟨frame.engine.num (frame.engine.mark (frame.engine.u.loc frame.startAt))
-    (frame.radix^stepSize) (frame.backing stepSize),frame.engine.D*frame.backing stepSize⟩
+    (frame.radix^(frame.addr stepSize-1)*(-1)) (frame.echo (frame.addr stepSize)),
+    frame.engine.D*frame.echo (frame.addr stepSize)⟩
 
 /-- Integral representative at the halt gate. -/
 def goal (n : Nat) : IntVec2 :=
   ⟨frame.engine.num (frame.engine.mark (frame.engine.u.loc (.inl .stop)))
-    (frame.radix^(frame.input n+frame.shift-1)) (frame.backing (frame.input n)),
-    frame.engine.D*frame.backing (frame.input n)⟩
+    (frame.radix^(frame.addr (frame.input n)-1)) (frame.echo (frame.addr (frame.input n))),
+    frame.engine.D*frame.echo (frame.addr (frame.input n))⟩
 
 theorem origin_nonzero : origin.Nonzero :=
-  .inr (unit_ne (mul_unit frame.engine.clear (frame.constant _).one))
+  .inr (unit_ne (mul_unit frame.engine.clear (Scale.echo_low (g := frame) (frame.addr_pos _)).one))
 
 theorem goal_nonzero (n : Nat) : (goal n).Nonzero :=
-  .inr (unit_ne (mul_unit frame.engine.clear (frame.constant _).one))
+  .inr (unit_ne (mul_unit frame.engine.clear (Scale.echo_low (g := frame) (frame.addr_pos _)).one))
 
 /-- The varying rank-one matrix. -/
 def query (n : Nat) := integerRankOneMatrix origin (goal n)
@@ -64,7 +65,8 @@ theorem effective : Primrec query := by
     refine p.of_eq fun n => ?_
     change ((frame.radix.toNat^f n : Nat):Int)=_
     rw [Int.natCast_pow,Int.toNat_of_nonneg nonneg]
-  have time := Primrec.nat_add.comp target_effective (Primrec.const frame.shift)
+  have length := Primrec.nat_add.comp target_effective (Primrec.const frame.shift)
+  have time := Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 41) length) (Primrec.const 504)
   have b := intAdd.comp (Primrec.const (1:Int)) (powerInt time)
   have a := powerInt (Primrec.pred.comp time)
   have den := intMul.comp (Primrec.const frame.engine.D) b
@@ -72,7 +74,7 @@ theorem effective : Primrec query := by
     (intMul.comp (Primrec.const (frame.engine.anchor (.inl .stop))) b)
     (intMul.comp (Primrec.const (frame.engine.D*frame.engine.gain)) a)
   refine (rankOne_effective origin num den).of_eq fun n => ?_
-  simp only [query,goal,Scale.backing,Prism.Graph.num,Prism.Graph.anchor,Nat.pred_eq_sub_one]
+  simp only [query,goal,Scale.echo,Scale.addr,Prism.Graph.num,Prism.Graph.anchor,Nat.pred_eq_sub_one]
 
 theorem reachable (n : Nat) :
     ProjectivelyReachable (matrices.map IntMatrix2.cast) origin.cast (goal n).cast ↔
@@ -89,17 +91,18 @@ theorem positive_reachable (n : Nat) :
   refine ⟨w,?_,over,hit⟩
   rintro rfl
   rw [matrixWordProduct_nil, Matrix2.apply_identity] at hit
-  have eq := frame.engine.inject (frame.constant stepSize).one (frame.constant (frame.input n)).one
-    (i := frame.startAt) (j := .inl .stop) (a := frame.radix^stepSize)
-    (c := frame.radix^(frame.input n+frame.shift-1)) hit
+  have eq := frame.engine.inject (Scale.echo_low (g := frame) (frame.addr_pos stepSize)).one
+    (Scale.echo_low (g := frame) (frame.addr_pos (frame.input n))).one
+    (i := frame.startAt) (j := .inl .stop) (a := frame.radix^(frame.addr stepSize-1)*(-1))
+    (c := frame.radix^(frame.addr (frame.input n)-1)) hit
   exact Sum.inr_ne_inl eq.1
 
 theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMachine.U2Halts n :=
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular origin_nonzero (goal_nonzero n)).trans
     (reachable n)
 
-theorem planar_6 :
-    ∃ fixed : List IntMatrix2, fixed.length+1=6 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
+theorem planar_5 :
+    ∃ fixed : List IntMatrix2, fixed.length+1=5 ∧ (∀ m ∈ fixed, m.Nonsingular) ∧
       ¬ ∃ accepts : IntMatrix2 → Prop, ComputablePred accepts ∧
         ∀ m, m.RankOne → (accepts m ↔ IntegerMortal (m::fixed)) :=
   ⟨matrices,count,nonsingular,exclude_decider effective rank mortal_iff⟩

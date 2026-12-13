@@ -1,63 +1,92 @@
-import Planar.Route
+import Planar.Return
 
 /-!
-# The two intended traces
+# The two division traces
 
-Here x is one block power Z^b. Each line of a trace gives the
-distance to the next pulse (or split), then the new numerator and
-denominator. The residual at the paid exit is exactly x² or x³.
+Write x=Z^b. Every pulse gives the new numerator u. At a blade
+we give the new denominator w as well. The checks are polynomial
+identities in x and congruences on the gaps.
 -/
 
 namespace Planar.Shuttle.Scale
 open Sieve.Calendar
 noncomputable section
-variable {g : Scale} {z b : Nat}
+variable {g : Scale} {z b : Nat} {s j : Band} {x y u w d : Int}
 
-theorem Route.two (high : 4<b) (phase : b%7=1)
-    (endAt : g.Route z .pay (g.radix^(b*2)) 1) :
-    g.Route z .split (g.radix^(b*2)) (1+g.radix^(b*3)-g.radix^(b*2)) := by
-  let x := g.radix^b
-  have one : (b:Int)%7=1 := by omega
-  have two : ((b*2:Nat):Int)%7=2 := by omega
-  rw [pow_mul] at endAt
-  rw [pow_mul,pow_mul]
-  refine read (b*2) (j := .either) (u := x^2-x^3) (w := 1-x^2+x^3)
-    (by omega) (.inl rfl) (by rw [two]; rfl) (by rw [pow_mul]; unfold x; ring)
-    (by rw [if_neg (by decide : Band.either.shear≠true)]; unfold x; ring) ?_
-  refine read (b*2) (j := .one) (u := -x+x^2-x^3) (w := 1-x^2+x^3)
-    (by omega) (.inl rfl) (by rw [two]; rfl) (by rw [pow_mul]; unfold x; ring) rfl ?_
-  refine read b (j := .split) (u := x-2*x^2+x^3) (w := 1-x+x^2)
-    high (.inr rfl) (by rw [one]; rfl) (by unfold x; ring)
-    (by rw [if_pos (by decide : Band.split.shear=true)]; ring) ?_
-  refine read b (j := .split) (u := -x) (w := 1+x^2)
-    high (.inl rfl) (by rw [one]; rfl) (by unfold x; ring)
-    (by rw [if_pos (by decide : Band.split.shear=true)]; ring) ?_
-  exact read b high (.inr rfl) (by rw [one]; rfl) (by unfold x; ring)
-    (by rw [if_pos (by decide : Band.pay.shear=true)]; unfold x; ring) endAt
+private theorem LitBlade.take (k : Nat) (high : 4*beat<k) (even : (k:Int)%2=0)
+    (rule : struck ((k:Int)%41) d=some j) (ok : d=1 ∨ d= -1)
+    (head : x=g.radix^k* -(d*w+u)) (den : w=y-x) (tail : g.Path z (.cycle j) u w) :
+    g.LitBlade z x y := by
+  subst w
+  exact read k high (.inl ⟨even,j,rule,rfl⟩) ok head (by rw [neg_neg]) tail
 
-theorem Route.three (high : 4<b) (phase : b%7=3)
-    (endAt : g.Route z .pay (g.radix^(b*3)) 1) :
-    g.Route z .split (g.radix^(b*3)) (1+g.radix^(b*4)-g.radix^(b*3)) := by
+private theorem Path.take (k : Nat) (high : 4*beat<k) (rule : plain s ((k:Int)%82) d=some j)
+    (ok : d=1 ∨ d= -1) (head : x=g.radix^k*(d*y+u)) (tail : g.Path z (.cycle j) u y) :
+    g.Path z (.cycle s) x y :=
+  read k ⟨high,.inl ⟨j,rule,rfl⟩⟩ ok head tail
+
+theorem LitBlade.two (high : 4*beat<b) (color : (b:Int)%82=4)
+    (endAt : g.Path z (.cycle .pay) (g.radix^(b*2)) (g.echo (b*2))) :
+    g.LitBlade z (g.radix^(b*2)*sign false) (g.echo (b*2+b)) := by
   let x := g.radix^b
-  have three : (b:Int)%7=3 := by omega
-  have six : ((b*2:Nat):Int)%7=6 := by omega
-  have two : ((b*3:Nat):Int)%7=2 := by omega
-  rw [pow_mul] at endAt
-  rw [pow_mul,pow_mul]
-  refine read (b*3) (j := .either) (u := x^3-x^4) (w := 1-x^3+x^4)
-    (by omega) (.inl rfl) (by rw [two]; rfl) (by rw [pow_mul]; unfold x; ring)
-    (by rw [if_neg (by decide : Band.either.shear≠true)]; unfold x; ring) ?_
-  refine defer b high phase (u := x^2-x^3) (w := 1-x^2+x^4) rfl (by unfold x; ring) (by ring) ?_
-  refine read (b*2) (j := .three) (u := -x+x^2-x^4) (w := 1-x^2+x^4)
-    (by omega) (.inl rfl) (by rw [six]; rfl) (by rw [pow_mul]; unfold x; ring) rfl ?_
-  refine read b (j := .split) (u := x-x^2-x^3+x^4) (w := 1-x+x^3)
-    high (.inr rfl) (by rw [three]; rfl) (by unfold x; ring)
-    (by rw [if_pos (by decide : Band.split.shear=true)]; ring) ?_
-  refine read b (j := .later) (u := -(x^2)) (w := 1-x+x^3)
-    high (.inl rfl) (by rw [three]; rfl) (by unfold x; ring) rfl ?_
-  refine defer b high phase (u := -x) (w := 1+x^3) rfl (by unfold x; ring) (by ring) ?_
-  exact read b high (.inr rfl) (by rw [three]; rfl) (by unfold x; ring)
-    (by rw [if_pos (by decide : Band.pay.shear=true)]; unfold x; ring) endAt
+  have phase : ((b*2:Nat):Int)%82=8 := by omega
+  have one : (b:Int)%41=4 := by omega
+  have two : ((b*2:Nat):Int)%41=8 := by omega
+  rw [echo,pow_add,pow_mul,show sign false=1 by rfl,mul_one]
+  rw [echo,pow_mul] at endAt
+  refine take (b*2) (j := .twice) (u := -x^2+x^3) (w := 1-x^2+x^3)
+    (by omega) (by omega) (by rw [two]; rfl) (.inr rfl) (by rw [pow_mul]; unfold x; ring)
+    (by unfold x; ring) ?_
+  refine Path.take (b*2) (j := .blade) (u := x-x^2+x^3)
+    (by omega) (by rw [phase]; rfl) (.inr rfl) (by rw [pow_mul]; unfold x; ring) (Path.once ?_)
+  refine take b (j := .blade) (u := -x^2) (w := 1-x)
+    high (by omega) (by rw [one]; rfl) (.inr rfl) (by unfold x; ring) (by ring) (Path.once ?_)
+  refine take (b*2) (j := .pair) (u := x-x^2) (w := 1-x+x^2)
+    (by omega) (by omega) (by rw [two]; rfl) (.inl rfl) (by rw [pow_mul]; unfold x; ring)
+    (by ring) ?_
+  refine Path.take b (j := .waitFour) (u := -x^2)
+    high (by rw [color]; rfl) (.inl rfl) (by unfold x; ring) ?_
+  refine Path.delayed b ⟨high,by rw [color]; rfl⟩ (u := -x) (by unfold x; ring) ?_
+  refine take b (j := .due) (u := -x^2) (w := 1+x^2)
+    high (by omega) (by rw [one]; rfl) (.inl rfl) (by unfold x; ring) (by ring) ?_
+  exact Path.take (b*2) (by omega) (by rw [phase]; rfl) (.inr rfl)
+    (by rw [pow_mul]; unfold x; ring) endAt
+
+theorem LitBlade.three (high : 4*beat<b) (color : (b:Int)%82=44)
+    (endAt : g.Path z (.cycle .pay) (g.radix^(b*3)) (g.echo (b*3))) :
+    g.LitBlade z (g.radix^(b*3)*sign true) (g.echo (b*3+b)) := by
+  let x := g.radix^b
+  have double : ((b*2:Nat):Int)%82=6 := by omega
+  have triple : ((b*3:Nat):Int)%82=50 := by omega
+  have quad : ((b*4:Nat):Int)%82=12 := by omega
+  have one : (b:Int)%41=3 := by omega
+  have two : ((b*2:Nat):Int)%41=6 := by omega
+  have three : ((b*3:Nat):Int)%41=9 := by omega
+  rw [echo,pow_add,pow_mul,show sign true= -1 by rfl]
+  rw [echo,pow_mul] at endAt
+  refine take (b*3) (j := .waitSix) (u := -x^3-x^4) (w := 1+x^3+x^4)
+    (by omega) (by omega) (by rw [three]; rfl) (.inl rfl) (by rw [pow_mul]; unfold x; ring)
+    (by unfold x; ring) ?_
+  refine Path.delayed (b*2) ⟨by omega,by rw [double]; rfl⟩ (u := -x-x^2)
+    (by rw [pow_mul]; unfold x; ring) ?_
+  refine take b (j := .notch) (u := -x^2-x^3-x^4) (w := 1+x+x^2+x^3+x^4)
+    high (by omega) (by rw [one]; rfl) (.inl rfl) (by unfold x; ring) (by ring) ?_
+  refine Path.take (b*2) (j := .waitThree) (u := x^3+x^4)
+    (by omega) (by rw [double]; rfl) (.inr rfl) (by rw [pow_mul]; unfold x; ring) ?_
+  refine Path.delayed b ⟨high,by rw [color]; rfl⟩ (u := x^2+x^3) (by unfold x; ring) ?_
+  refine take (b*2) (j := .long) (u := x^4) (w := 1+x+x^4)
+    (by omega) (by omega) (by rw [two]; rfl) (.inr rfl) (by rw [pow_mul]; unfold x; ring)
+    (by ring) ?_
+  refine Path.take (b*4) (j := .short) (u := -x-x^4)
+    (by omega) (by rw [quad]; rfl) (.inl rfl) (by rw [pow_mul]; unfold x; ring) ?_
+  refine Path.take b (j := .blade) (u := x-x^3+x^4)
+    high (by rw [color]; rfl) (.inr rfl) (by unfold x; ring) (Path.once ?_)
+  refine take b (j := .tail) (u := x^2) (w := 1+x^3)
+    high (by omega) (by rw [one]; rfl) (.inr rfl) (by unfold x; ring) (by ring) ?_
+  refine Path.take (b*2) (j := .last) (u := -x^3)
+    (by omega) (by rw [double]; rfl) (.inl rfl) (by rw [pow_mul]; unfold x; ring) ?_
+  exact Path.take (b*3) (by omega) (by rw [triple]; rfl) (.inr rfl)
+    (by rw [pow_mul]; unfold x; ring) endAt
 
 end
 end Planar.Shuttle.Scale

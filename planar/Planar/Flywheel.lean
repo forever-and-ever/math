@@ -106,6 +106,5 @@ def stagger := 3*cost .three-4*cost .two
 
 theorem boost_small : boost<10*stepSize := by decide
 
-theorem boost_phase : boost%7=1 := by decide
 
 end Planar.Shuttle

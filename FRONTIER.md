@@ -12,29 +12,30 @@ records only their strategic consequences.
 
 Quartz, Shevchenko, De Sterck and Liu prove M₂(5799) undecidable with just one varying
 rank-one generator ([paper, v1](https://arxiv.org/html/2611.06562v1)). M₂(2) is decidable.
-The [finite-state construction](planar/README.md) gives **M₂(6)**:
-five fixed nonsingular controls and one rank-one input. It gives scalar zero
-reachability for five nonsingular controls with a nonempty word. The open
-mortality counts in dimension two are 3–5.
+The [finite-state construction](planar/README.md) gives **M₂(5)**:
+four fixed nonsingular controls and one rank-one input. The image line is
+fixed, so the same reduction gives nonempty scalar zero reachability with
+four fixed controls. The open planar counts are 3 and 4.
 
-Two bit deletions and one shifted mask read a stream subject to arbitrary
+Two bit deletions and one shifted mask read a stream under arbitrary
 finite transition constraints. The mask marks the previous transition.
-Forbidden differences make it impossible to cheat a state change. A pair
-of central digits tests the signed input. A long run of zeros synchronizes
-all non-affine operations. The price of more states is larger fixed
-integers, not more generators.
+Forbidden differences exclude every unauthorized state change. Two
+central digits test the signed input. The price of more states is larger
+fixed integers, not more generators.
 
-The two non-affine controls are a split and a load. A negative pulse,
-two splits and a positive pulse trim a repeating stream to a pure power.
-The amount trimmed is chosen in advance. Its residue survives the first
-split, and a spare phase in the arithmetic calculation is dedicated to
-the timer. The load can thus restore the delayed copy at either price,
-without tying the two rates to the translation distance.
+One reflected shear supplies all non-affine arithmetic. A second use one
+beat later can translate a length. All further uses before a pulse form
+an alternating geometric sum. Multiplying by one fixed binomial reduces
+the entire burst to its endpoints. On a translation or payment an extra
+correction is too close to the previous pulse. During division the
+[certificate](planar/Planar/Splits.lean) handles all possible burst lengths.
 
-The next cost to attack is the common load. A shear with a long delay
-can affect either the far end of the stream or the current position
-by varying the wait before it. It must still work after every state
-reset, including an unintended second use before the next pulse.
+For M₂(4), reducing the affine scanner to two strictly expanding p-adic
+readers would lose the free choice. Their inverse maps contract. If their
+fixed points differ, their images of the smallest p-adic ball containing both
+are disjoint; if they agree, affine maps commute. A more promising target
+is to let a nonlinear command double as a bit operation, or use a second
+place rather than a single synchronized p-adic tape.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

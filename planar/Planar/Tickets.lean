@@ -17,8 +17,8 @@ inductive Ticket
   | bisect (test : Form)
   | void (proof : List Nat)
   | fuse (p q : Form) (back forth : List Nat)
-  | pulse (k : Form) (d : Int) (pos : List Nat) (higher : List (List Nat))
-  | close (rate : Ratio) (output : Form) (pos back forth : List Nat)
+  | pulse (k : Form) (d : Int) (pos : List Nat) (higher : List (List Nat)) (short : Option (List Nat))
+  | close (rate : Ratio) (back forth : List Nat)
 
 namespace Node
 
@@ -26,13 +26,11 @@ namespace Node
 def identity (t : Node) : Form := t.a.scale 0
 
 /-- The linear relation that must vanish at an exit. -/
-def claim (t : Node) (k : Form) : Ratio → Form :=
-  fun r => (k.scale r.den).diff ((t.a.plus t.b).scale r.num)
+def claim (t : Node) (r : Ratio) := t.a.diff (t.b.scale r.num)
 
-/-- Check the whole signal and the phase of its one output pulse. -/
-def matchesEnd (t : Node) (k : Form) : Bool :=
-  t.lane==.pay && t.num==[(k,1)] && t.den==[(t.identity,1)] &&
-    k.c%7==2
+/-- Require exactly the echo of the first gap. -/
+def matchesEnd (t : Node) : Bool :=
+  t.lane==.pay && t.num==[(t.a,1)] && t.den==[(t.identity,1),(t.a,1)]
 
 /-- Certify the first exponent, its coefficient and the order of the remaining terms. -/
 def front (t : Node) (k : Form) (d : Int) (pos : List Nat) (higher : List (List Nat)) : Bool :=
@@ -47,19 +45,22 @@ def step (t : Node) : Ticket → Option (List Node)
     if t.bounds.proves r (p.diff q) && t.bounds.proves s (q.diff p) then
       some [t.rename p q]
     else none
-  | .pulse k d p w => if t.front k d p w then some (t.children k d) else none
-  | .close e k p r s =>
-    if t.matchesEnd k && t.bounds.proves p (k.move (-1)) &&
-      t.bounds.proves r (t.claim k e) && t.bounds.proves s ((t.claim k e).scale (-1))
+  | .pulse k d p w shut =>
+    if t.front k d p w then
+      match shut with
+      | some hi => if t.bounds.proves hi ((t.beat.scale 4).diff k) then some [] else none
+      | none => some (t.children k d)
+    else none
+  | .close e r s =>
+    if t.matchesEnd && t.bounds.proves r (t.claim e) && t.bounds.proves s ((t.claim e).scale (-1))
     then some [] else none
 
-/-- Start with the two lengths in their prescribed congruence classes. -/
-def root (i : Int) : Node :=
-  let a : Form := ⟨2,[1,0]⟩
-  let b : Form := ⟨i,[0,1]⟩
-  let y := a.scale 0
-  let A := [(a,-1),(a.plus b,1)]
-  ⟨[a.move (-5),b.move (-5)],.split,a,b,[(a,1)],(y,1)::A⟩
+/-- Initial blade, with a prescribed sign and phases. -/
+def root (i j d : Int) : Node :=
+  let a : Form := ⟨i,[1,0,0]⟩
+  let b : Form := ⟨j,[0,1,0]⟩
+  let h : Form := ⟨41,[0,0,1]⟩
+  ⟨[room a h,room b h,h.move (-1)],.blade,a,b,h,[(a,d)],[(a.scale 0,1),(a.plus b,1)]⟩
 
 /-- Process nodes in depth-first order. The empty list of tickets does not
 close any unfinished node. -/

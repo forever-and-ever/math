@@ -5,67 +5,86 @@ import Planar.Tickets
 namespace Planar.Sieve.Calendar.Node
 open Form
 
-variable {z a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
+variable {z beat a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
 
 /-- Feasibility of at least one pending region. -/
-def Pending (z : Int) (x : Live) (a b : Int) (ts : List Node) :=
-  ∃ t ∈ ts, t.occurs z x a b
+def Pending (z beat : Int) (x : Live) (a b : Int) (ts : List Node) :=
+  ∃ t ∈ ts, t.occurs z beat x a b
 
-theorem Fits.restrict (h : t.Fits z x a b v) {p : Form} (hp : 0≤p.atV v) :
-    (t.restrict p).Fits z x a b v := ⟨h.holds.cons hp,h.left,h.right,h.hit⟩
+theorem Fits.restrict (h : t.Fits z beat x a b v) {p : Form} (hp : 0≤p.atV v) :
+    (t.restrict p).Fits z beat x a b v := ⟨h.holds.cons hp,h.left,h.right,h.rhythm,h.hit⟩
 
-theorem Fits.toLane (h : t.Fits z x a b v) {l : Band} {u w : Series}
-    (hit : x l (u.value z v) (w.value z v)) : (t.toLane l u w).Fits z x a b v :=
-  ⟨h.holds,h.left,h.right,hit⟩
+theorem Fits.toLane (h : t.Fits z beat x a b v) {l : Band} {u w : Series}
+    (hit : x l (u.value z v) (w.value z v)) : (t.toLane l u w).Fits z beat x a b v :=
+  ⟨h.holds,h.left,h.right,h.rhythm,hit⟩
 
-private theorem Fits.second (hz : (z : Rat)≠0) (h : t.Fits z x a b v) {u : Series}
-    (read : tested z x (k.atV v) (u.value z v) (t.den.value z v)) :
-    (t.second k u).occurs z x a b := by
-  obtain ⟨f,lo,hi,r,step⟩ := read
-  let m := f/7
-  have dist : (k.fresh ((k.c-3)%7)).atV (m::v)=f := by rw [fresh_at]; have := k.phase v; unfold m; omega
-  refine ⟨m::v,?_,(push_at _ _ _).trans h.left,(push_at _ _ _).trans h.right,?_⟩
-  · refine ((h.holds.push m).cons ?_).cons ?_
-    · rw [move_at,diff_at,push_at,dist]; omega
-    · rw [move_at,dist]; omega
-  · simp only [Node.second,Series.join_at,Series.neg_at,← sub_eq_add_neg,Series.push_at,Series.delay_at z _ _ hz,dist]
+private theorem Fits.pause (hz : (z : Rat)≠0) (h : t.Fits z beat x a b v) {u : Series}
+    {m r : Int} (lo : 4*beat<m) (hi : 4*beat<k.atV v-m) (res : m%82=(k.atV v-r)%82)
+    (step : x .blade ((z : Rat)^m*u.value z v) (t.den.value z v)) :
+    (t.pause k u r).occurs z beat x a b := by
+  let l := m/82
+  have dist : (k.fresh ((k.c-r)%82)).atV (l::v)=m := by
+    rw [fresh_at]; have := k.phase v; unfold l; omega
+  refine ⟨l::v,?_,(push_at _ _ _).trans h.left,(push_at _ _ _).trans h.right,
+    (push_at _ _ _).trans h.rhythm,?_⟩
+  · refine ((h.holds.push l).cons ?_).cons ?_
+    · rw [room,move_at,diff_at,scale_at,diff_at,push_at,push_at,dist,h.rhythm]; omega
+    · rw [room,move_at,diff_at,scale_at,push_at,dist,h.rhythm]; omega
+  · simp only [Node.pause,Series.delay_at z _ _ hz,dist,Series.push_at]
     exact step
 
-private theorem present {b : Bool} {t : Node} (ok : b) : t∈offer b t := by simp [offer,ok]
+theorem Fits.options (hz : (z : Rat)≠0) (h : t.Fits z beat x a b v) {u : Series}
+    (read : burst z beat x (k.atV v) d (u.value z v) (t.den.value z v)) :
+    Pending z beat x a b (t.options k d u) := by
+  have same : k.atV v%41=k.c%41 := by have := k.phase v; omega
+  have odd : k.atV v%2=k.c%2 := by have := k.phase v; omega
+  unfold Node.options
+  split
+  · exact ⟨_,List.mem_cons_self,v,h⟩
+  next spare =>
+    rcases read with stop|⟨j,rule,hit⟩
+    · exact False.elim (spare (same ▸ stop))
+    have color : polarity (k.atV v)=polarity k.c := by rw [polarity,odd]; rfl
+    rw [same,color] at rule
+    simp only [rule]
+    rcases hit with ⟨even,step⟩|⟨f,lo,modulo,hi,step⟩
+    · rw [if_pos (odd ▸ even)]
+      refine ⟨_,List.mem_cons_self,v,h.toLane ?_⟩
+      simp only [Series.join_at,Series.neg_at,Series.scale_at,Series.delay_at z _ _ hz,
+        ← sub_eq_add_neg]
+      exact step
+    · let l := f/82
+      have dist : (k.fresh (tint k.c)).atV (l::v)=f := by
+        rw [fresh_at]; have := k.phase v; unfold tint at modulo ⊢; unfold l; omega
+      refine ⟨_,List.mem_append_right _ List.mem_cons_self,l::v,?_,(push_at _ _ _).trans h.left,
+        (push_at _ _ _).trans h.right,(push_at _ _ _).trans h.rhythm,?_⟩
+      · refine ((h.holds.push l).cons ?_).cons ?_
+        · rw [diff_at,diff_at,scale_at,push_at,push_at,dist,h.rhythm,← odd]; omega
+        · rw [room,move_at,diff_at,scale_at,push_at,dist,h.rhythm]; omega
+      · simp only [Node.sweep,Series.join_at,Series.neg_at,Series.push_at,Series.scale_at,
+          Series.delay_at z _ _ hz,dist,h.rhythm,plus_at,Int.cast_neg,Int.cast_mul]
+        simp only [color] at step
+        convert step using 1 <;> ring
 
-theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z x a b v)
-    (read : event z x t.lane (k.atV v) d ((t.num.align k).value z v) (t.den.value z v)) :
-    Pending z x a b (t.children k d) := by
+theorem Fits.next (hz : (z : Rat)≠0) (h : t.Fits z beat x a b v)
+    (read : event z beat x t.lane (k.atV v) d ((t.num.align k).value z v) (t.den.value z v)) :
+    Pending z beat x a b (t.children k d) := by
   obtain ⟨guard,e⟩ := read
-  let s := if t.lane==.split then t.restrict (k.move (-5)) else t
-  have reserve : s.Fits z x a b v := by
-    unfold s
-    split
-    · next yes => exact h.restrict (by rw [move_at]; have := guard (eq_of_beq yes); omega)
-    · exact h
-  let u := t.num.align k
-  let r := u.join (t.den.scale (-d))
-  have residual : r.value z v=u.value z v-d*t.den.value z v := by
-    rw [Series.join_at,Series.scale_at,Int.cast_neg,neg_mul,sub_eq_add_neg]
+  have reserve : (t.restrict (room k t.beat)).Fits z beat x a b v :=
+    h.restrict (by rw [room,move_at,diff_at,scale_at,h.rhythm]; omega)
   simp only [Pending,children,List.mem_append]
-  rcases e with ⟨j,read,step⟩|⟨wait,test⟩|⟨pay,phase⟩|⟨timer,phase⟩
+  rcases e with ⟨j,read,step⟩|⟨r,wait,m,lo,hi,res,step⟩|⟨blade,run⟩|pay
   · rw [k.phase v] at read
     rw [read]
-    refine ⟨_,.inl (.inl List.mem_cons_self),v,reserve.toLane ?_⟩
-    have change : (if j.shear then t.den.join r.neg else t.den).value z v =
-        if j.shear then t.den.value z v-r.value z v else t.den.value z v := by
-      split
-      · rw [Series.join_at,Series.neg_at,← sub_eq_add_neg]
-      · rfl
-    change x j (r.value z v) ((if j.shear then t.den.join r.neg else t.den).value z v)
-    rw [change,residual]
+    refine ⟨_,.inl (.inl (.inl List.mem_cons_self)),v,reserve.toLane ?_⟩
+    rw [Series.join_at,Series.scale_at,Int.cast_neg,neg_mul,← sub_eq_add_neg]
     exact step
-  · have same : s.den=t.den := by unfold s; split <;> rfl
-    rw [← same] at test
-    exact ⟨_,.inl (.inr (present wait)),reserve.second hz test⟩
-  · rw [k.phase v] at phase
-    exact ⟨_,.inr (present (by simp [pay,phase])),v,h⟩
-  · rw [k.phase v] at phase
-    exact ⟨_,.inr (present (by simp [timer,phase])),v,h⟩
+  · rw [wait]
+    exact ⟨_,.inl (.inl (.inr List.mem_cons_self)),reserve.pause hz lo hi res step⟩
+  · rw [if_pos blade]
+    obtain ⟨_,mem,fit⟩ := reserve.options hz run
+    exact ⟨_,.inl (.inr mem),fit⟩
+  · rw [if_pos pay]
+    exact ⟨_,.inr List.mem_cons_self,v,reserve⟩
 
 end Planar.Sieve.Calendar.Node

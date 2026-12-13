@@ -672,14 +672,14 @@
       ]
     },
     {
-      "id": "mm/m2-6",
+      "id": "mm/m2-5",
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
       "assurance": "formalized",
       "status": "established",
-      "title": "M₂(6) is undecidable",
-      "summary": "Three controls read a signed stream. Two splits turn a repeating stream into one pulse at a chosen distance, so one matrix can charge two prices.",
+      "title": "M₂(5) is undecidable",
+      "summary": "Three matrices check a stream. One reflected shear can increase its period or enforce either of two divisions.",
       "href": "/math/matrix_mortality/planar_mortality/#result",
       "requires": [
         "mm/rank-one-separator"
@@ -872,7 +872,7 @@
       "title": "Mortality Frontier",
       "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
-        "mm/m2-6",
+        "mm/m2-5",
         "mm/m3-3",
         "mm/m4-2"
       ]

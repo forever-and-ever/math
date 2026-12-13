@@ -25,7 +25,7 @@ def Can (m : Machine V) (z : Goal V) (i : V) (a b : Int) :=
 structure Fired (m : Machine V) (z : Goal V) (n : Nat) (p : Tap V) (a b : Int) : Prop where
   fit : m.graph.Z^p.skip ∣ m.graph.gain*a
   next : ∀ u, a=m.graph.Z^p.skip*u →
-    ∃ k<n, m.Run z k p.dst u (b+m.graph.Z*p.weight*u)
+    ∃ k<n, m.Run z k p.dst (-u) (b+m.graph.Z*p.weight*u)
 
 private theorem fire {p : Tap V} {k : Nat} (unit : ¬P ∣ b) (lt : k<n)
     (tail : m.Hit z k ((m.graph.tap p).act (m.graph.point p.src a b))) :
@@ -65,7 +65,7 @@ theorem encode (edge : m.graph.edge i j) (label : d=m.graph.label j)
   exact Win.write (m.graph.write edge) win
 
 theorem issue {p : Tap V} (mem : p ∈ m.ports) (eq : a=m.graph.Z^p.skip*r)
-    (win : m.Can z p.dst r (b+m.graph.Z*p.weight*r)) : m.Can z p.src a b := by
+    (win : m.Can z p.dst (-r) (b+m.graph.Z*p.weight*r)) : m.Can z p.src a b := by
   subst a
   exact Win.step (tap mem) win (m.graph.tap_act _ _ _)
 

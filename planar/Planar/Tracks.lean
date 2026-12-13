@@ -3,126 +3,113 @@ import Planar.Carry
 import Planar.Prism
 
 /-!
-# The checker for the two contractions
+# A checker with one reflected shear
 
-A length N is presented as Z^N/(1+Z^(N+d)). It begins with a positive
-pulse and then, at distance N+d, a negative one. Only after the second
-pulse can we halt, translate, or enter the split calculation.
-
-Distances start at one after a pulse. A delayed split at distance t is
-selected while reading the zero at t. Immediate and delayed splits then
-use exactly the same instruction.
+At address y the register holds −Z^y/(1+Z^y). Pulses at successive
+distances y alternate in sign. At a negative pulse the residual is
+positive and conversely. This selects the initial sign of a division.
 -/
 
 namespace Planar.Shuttle.Scale
 open Sieve.Calendar
 
-/-- What the next pulse means. -/
+/-- Length of one translation, also the distance between repeated blades. -/
+def beat := 41*stepSize
+
+/-- After the blade the next position has this index on the logical clock. -/
+def span := beat+3
+
+/-- Position of a length in the register. The offset is divisible by 24
+and represents 12 modulo 41. -/
+def addr (g : Scale) (m : Nat) := 41*(m+g.shift)+504
+
+/-- Check the represented positive length. -/
+def Accept (g : Scale) (k : Nat) := ∃ m, k=g.addr m ∧ 0<m ∧ Legal m
+
+/-- Cost of turning a division output back into a register. -/
+def fee (long : Bool) := 41*(boost+stagger)-(if long then 126 else 168)
+
+/-- The two reserved gaps. -/
+def Timer (n : Nat) := n=fee false ∨ n=fee true
+
+/-- A payment may leave only above the compulsory inspection. -/
+def floor (g : Scale) := 41*(3*g.charge)+378
+
+/-- The pulse checker and its ordinary control states. -/
 inductive Mode
-  | entry
-  | issue (paid : Bool)
-  | aim (residue : Fin 49)
-  | check
-  | arm (long : Bool)
-  | cycle (s : Band)
-  | cut
+  | entry | plus | minus | rise | arm (long : Bool)
+  | cycle (s : Band) | invoice | aim | after | home
   deriving DecidableEq, Fintype
 
-/-- Positions with no ordinary successors. -/
+/-- The two places without ordinary successors. -/
 inductive Gate
-  | split | load | stop
+  | blade | stop
   deriving DecidableEq, Fintype
 
-/-- The literal, unbounded distance will be folded into a finite clock. -/
+/-- Unbounded clock, to be folded to a finite one. -/
 inductive Place
   | read (q : Mode) (t : Nat)
   | gate (j : Gate)
 
-/-- Phase 1 for the split a=2b, phase 3 for the split a=3b. -/
-def phase (long : Bool) : Nat := if long then 3 else 1
+/-- The position at the start of a register test. -/
+def front := Place.read .entry 1
 
-/-- Regular test on a length. -/
-def Admit (n : Nat) := 0<n ∧ Legal n
+/-- The first wait in either division. -/
+def phase (long : Bool) : Int := if long then 44 else 4
 
-/-- Extra distance removed before the common load, for growth and for payment. -/
-def trim (paid : Bool) : Nat :=
-  if paid then 11+stepSize+boost+stagger else 11
-
-/-- Exact lengths reserved for both signs of the timer. -/
-def Timer (n : Nat) := n=trim false ∨ n=trim true
-
-theorem timer_phase (paid : Bool) : (trim paid)%7=4 := by cases paid <;> decide
-
-theorem trim_pos (paid : Bool) : 4 < trim paid := by cases paid <;> decide
-
-/-- Store the residue of the incoming gap. -/
-def residue (y : Nat) : Fin 49 := ⟨y%49,by omega⟩
-
-/-- The amount requested survives a state reset by reserving a residue
-class for the complementary wait. -/
-def aim (paid : Bool) (y : Nat) := Mode.aim (residue (y+49-(trim paid)%49))
-
-/-- Before preparing the timer, test the gap and any charge on it. -/
-def Charge (g : Scale) (paid : Bool) (y : Nat) :=
-  trim paid+4<y ∧ (paid=true → 3*g.charge<y ∧ y%7=2)
-
-/-- Position reached by an arithmetic pulse. -/
-def resume : Band → Place
-  | .split => .read .cut 1
-  | .pay => .read (.issue true) 1
-  | j => .read (.cycle j) 1
-
-/-- A split may precede the pulse being sought. -/
-def Delay (q : Mode) (n : Nat) :=
-  4<n ∧ match q with
-    | .arm long => n%7=phase long
-    | .aim r => n%49=r.val
-    | .cycle s => s.wait ∧ n%7=3
+/-- Which delay can be chosen before the first blade? -/
+def Wait (q : Mode) (t : Nat) :=
+  4*beat<t ∧ match q with
+    | .arm long => (t:Int)%82=phase long
+    | .cycle s => waitFor s=some ((t:Int)%82)
+    | .aim => t%41=12
     | _ => False
 
-/-- The nonzero edges of the checker. -/
-def Signal (g : Scale) (q : Mode) (n : Nat) (d : Int) (out : Place) : Prop :=
-  match q with
-  | .entry => d=1 ∧ Admit n ∧ out=.read .check 1
-  | .issue paid => d=1 ∧ g.Charge paid n ∧ out=.read (aim paid n) 1
-  | .check => d= -1 ∧ (out=.gate .stop ∨ out=.read (.issue false) 1 ∨
-      ∃ long, n%7=2+phase long ∧ out=.read (.arm long) 1)
-  | .cycle s => (s=.split → 4<n) ∧
-      ((∃ j, advance s (n%7) d=some j ∧ out=resume j) ∨
-       (s=.split ∧ Timer n ∧ ((d= -1 ∧ out=.read .cut 1) ∨ (d=1 ∧ out=.gate .load))))
-  | .arm _ | .aim _ | .cut => False
+/-- The state exposing the blade is installed two positions before
+the physical read index. A rise reaches back one beat in logical time. -/
+def Delay (q : Mode) (n : Nat) :=
+  (q=.rise ∧ n=1) ∨ (q=.after ∧ n=2*beat+1) ∨
+  (q=.cycle .blade ∧ n=beat+1) ∨
+  (beat+1≤n ∧ Wait q (n-(beat+1)))
 
-/-- All ordinary edges: wait, choose a split, expose its port, or read a pulse. -/
+/-- All choices at the end of a burst. -/
+def Exit (k : Nat) (d : Int) (p : Place) :=
+  ((k:Int)%2=0 ∧ ∃ j, struck ((k:Int)%41) d=some j ∧ p=.read (.cycle j) 1) ∨
+  (k%41=12 ∧ ((d=1 ∧ p=front) ∨ (d= -1 ∧ p=.read .home 1))) ∨
+  (Timer k ∧ p=.read (.cycle .blade) 1)
+
+/-- Authorized transitions at a nonzero digit. -/
+def Signal (g : Scale) (q : Mode) (k : Nat) (d : Int) (out : Place) : Prop :=
+  4*beat<k ∧ match q with
+  | .entry => d= -1 ∧ g.Accept k ∧ out=.read .plus 1
+  | .plus => d=1 ∧ (out=.read .rise 1 ∨ out=.read .minus 1 ∨
+      k%82=12 ∧ out=.read (.arm true) 1)
+  | .minus => d= -1 ∧ (out=.gate .stop ∨ k%82=12 ∧ out=.read (.arm false) 1)
+  | .cycle s =>
+      (∃ j, plain s ((k:Int)%82) d=some j ∧ out=.read (.cycle j) 1) ∨
+      (s=.pay ∧ d=1 ∧ g.floor<k ∧ out=.read .invoice 1)
+  | .invoice => d= -1 ∧ out=.read .aim 1
+  | .after => Exit k d out
+  | .home => d=1 ∧ out=front
+  | .rise | .arm _ | .aim => False
+
+/-- At zero continue scanning or expose the one blade. -/
 def Feed (g : Scale) (q : Mode) (n : Nat) (d : Int) (out : Place) :=
-  (d=0 ∧ ((q≠.cut ∧ out=.read q (n+1)) ∨
-    (Delay q n ∧ out=.read .cut 1) ∨ (q=.cut ∧ out=.gate .split))) ∨
+  (d=0 ∧ (out=.read q (n+1) ∨ Delay q n ∧ out=.gate .blade)) ∨
   (d≠0 ∧ g.Signal q n d out)
 
-/-- At a gate, the last digit is known without any extra state. -/
+/-- At either gate the incoming digit is determined. -/
 def Gate.label : Gate → Int
-  | .split => 0
-  | .load => 1
+  | .blade => 0
   | .stop => -1
 
-variable {g : Scale} {q : Mode} {n : Nat} {j : Gate} {d : Int}
-
-theorem Feed.gate (edge : g.Feed q n d (.gate j)) : d=j.label := by
-  rcases edge with ⟨rfl,⟨_,h⟩|⟨_,h⟩|⟨_,h⟩⟩|⟨_,signal⟩
-  · contradiction
+theorem Feed.gate {g : Scale} {q : Mode} {n : Nat} {j : Gate} {d : Int}
+    (edge : g.Feed q n d (.gate j)) : d=j.label := by
+  rcases edge with ⟨rfl,h|⟨_,h⟩⟩|⟨_,_,signal⟩
   · contradiction
   · cases h; rfl
-  cases q with
-  | entry | issue => exact (Place.noConfusion signal.2.2)
-  | check =>
-    obtain ⟨rfl,h|h|⟨_,_,h⟩⟩ := signal
-    · cases h; rfl
-    · contradiction
-    · contradiction
-  | cycle s =>
-    obtain ⟨_,⟨k,_,h⟩|⟨_,_,⟨_,h⟩|⟨rfl,h⟩⟩⟩ := signal
-    · cases k <;> contradiction
-    · contradiction
-    · cases h; rfl
-  | arm | aim | cut => contradiction
+  cases q <;> simp [Exit,front] at signal
+  · obtain ⟨rfl,rfl⟩ := signal
+    rfl
 
 end Planar.Shuttle.Scale

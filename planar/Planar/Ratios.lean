@@ -23,8 +23,8 @@ def den : Ratio → Nat
 
 end Ratio
 
-/-- A paid contraction. Both ratios use the same output phase. -/
+/-- A paid contraction. Each unit of the division has even length. -/
 inductive Drop (u v : Nat) : Prop
-  | trade (r : Ratio) (bill : r.den*v=r.num*u) (mark : v%7=2)
+  | trade (r : Ratio) (bill : r.den*v=r.num*u) (mark : v%(2*r.num)=0)
 
 end Planar.Shuttle

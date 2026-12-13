@@ -3,79 +3,70 @@ import Planar.Trades
 /-! # Realizing every numerical walk and closing the simulation -/
 
 namespace Planar.Shuttle.Scale
-open Mortality Compiler Tape OneCounter Prism Sieve
+open Mortality Compiler Tape OneCounter Prism Sieve Calendar
 noncomputable section
-variable {g : Scale} {z a b m p : Nat} {long : Bool}
+variable {g : Scale} {z m p : Nat} {long : Bool}
 
-theorem Route.payGate (large : 2*g.charge<p) (mark : (p+g.charge)%7=2)
-    (win : g.Can z front (g.radix^p) (g.backing p)) :
-    g.Route z .pay (g.radix^(p+g.charge)) 1 := by
-  have high := g.fee_high
-  have pos : 0<p+g.charge := by omega
-  have check : g.Charge true (p+g.charge) :=
-    ⟨by have := g.affordable true; omega,fun _ => ⟨by omega,mark⟩⟩
-  exact ⟨_,(g.restored pos).symm,Can.reload check (by rw [fee]) win⟩
+theorem Path.open (legal : Legal m) (pos : 0<m)
+    (tail : g.Path z .plus (g.radix^g.addr m) (g.echo (g.addr m))) : g.Ready z m :=
+  read (g.addr m) ⟨g.deep m,rfl,⟨m,rfl,pos,legal⟩,rfl⟩ (.inr rfl) (by rw [echo]; ring) tail
 
-private theorem arm (cost : a+b=m+g.shift) (high : 4<b) (tint : a%7=2) (mark : b%7=phase long)
-    (ok : Admit m)
-    (tail : g.Route z .split (g.radix^a) (1+g.radix^(a+b)-g.radix^a)) :
-    g.Can z front (g.radix^m) (g.backing m) := by
-  have eq : g.radix^(m+g.shift)=g.radix^b*g.radix^a := by rw [← pow_add,← cost,Nat.add_comm b]
-  have ask : Delay (.arm long) b := ⟨high,mark⟩
-  have ready := Can.delay b (by simp) ask eq tail
-  have drop : g.radix^(m+g.shift)/g.radix=g.radix^(m+g.shift-1) := by
-    have pos := g.delay_pos m
-    rw [← g.restored (by omega : 0<m+g.shift),Int.mul_ediv_cancel_left _ g.radix_ne]
-  rw [drop,cost] at ready
-  have small : phase long≤3 := by cases long <;> decide
-  exact Can.opening ok ⟨rfl,.inr (.inr ⟨long,by omega,rfl⟩)⟩ ready
+theorem Path.minus (tail : g.Path z .minus (-(g.radix^g.addr m)) (g.echo (g.addr m))) :
+    g.Path z .plus (g.radix^g.addr m) (g.echo (g.addr m)) :=
+  read (g.addr m) ⟨g.deep m,rfl,.inr (.inl rfl)⟩ (.inl rfl) (by rw [echo]; ring) tail
 
-private theorem trade (ok : Admit m) (large : 2*g.charge<p)
-    (drop : Drop (m+g.shift) (p+g.charge)) (win : g.Can z front (g.radix^p) (g.backing p)) :
-    g.Can z front (g.radix^m) (g.backing m) := by
-  have := g.fee_high
-  cases drop with
-  | trade r bill mark =>
-    have start := Route.payGate large mark win
-    cases r with
-    | two =>
-      change 3*(p+g.charge)=2*(m+g.shift) at bill
-      let t := m+g.shift-(p+g.charge)
-      have length : p+g.charge=t*2 := by unfold t; omega
-      have color : t%7=1 := by omega
-      rw [length] at start mark
-      have route := Route.two (by omega) color start
-      rw [show t*3=t*2+t by omega] at route
-      exact arm (by unfold t; omega) (by omega) mark (long := false) color ok route
-    | three =>
-      change 4*(p+g.charge)=3*(m+g.shift) at bill
-      let t := m+g.shift-(p+g.charge)
-      have length : p+g.charge=t*3 := by unfold t; omega
-      have color : t%7=3 := by omega
-      rw [length] at start mark
-      have route := Route.three (by omega) color start
-      rw [show t*4=t*3+t by omega] at route
-      exact arm (by unfold t; omega) (by omega) mark (long := true) color ok route
+theorem Path.arm (test : g.addr m%82=12)
+    (tail : g.Path z (.arm long) (g.radix^g.addr m*sign long) (g.echo (g.addr m))) :
+    g.Path z .plus (g.radix^g.addr m) (g.echo (g.addr m)) := by
+  cases long with
+  | false =>
+    apply Path.minus
+    exact read (g.addr m) ⟨g.deep m,rfl,.inr ⟨test,rfl⟩⟩ (.inr rfl)
+      (by rw [echo,show sign false=1 by rfl]; ring) tail
+  | true =>
+    exact read (g.addr m) ⟨g.deep m,rfl,.inr (.inr ⟨test,rfl⟩)⟩ (.inl rfl)
+      (by rw [echo,show sign true= -1 by rfl]; ring) tail
 
-theorem transmit (pos : 0<z) (legal : Legal z) (path : Reaches g.Jump z m) :
-    g.Can z front (g.radix^m) (g.backing m) := by
+theorem Path.contract (space : 2*g.charge<p) (drop : Drop (m+g.shift) (p+g.charge))
+    (win : g.Ready z p) : g.Path z .plus (g.radix^g.addr m) (g.echo (g.addr m)) := by
+  obtain ⟨long,b,high,tally⟩ := trade_of_drop space drop
+  have endAt := Path.pay tally.paid tally.high win
+  refine arm (long := long) tally.phase_in (delayed b ⟨high,tally.mark⟩
+    (u := g.radix^(b*rate long)*sign long) ?_ ?_)
+  · rw [tally.enter,pow_add]; ring
+  · rw [tally.enter]
+    cases long
+    · exact LitBlade.two high tally.mark endAt
+    · exact LitBlade.three high tally.mark endAt
+
+theorem transmit (pos : 0<z) (legal : Legal z) (path : Reaches g.Jump z m) : g.Ready z m := by
   induction path with
-  | refl => exact Can.opening ⟨pos,legal⟩ ⟨rfl,.inl rfl⟩ (Can.done g z)
+  | refl =>
+    refine Path.open legal pos (Path.minus ?_)
+    exact Path.pulse (g.addr z) ⟨g.deep z,rfl,.inl rfl⟩ (.inr rfl)
+      (by rw [g.restored (g.addr_pos z),echo]; ring) (Can.done g z)
   | tail _ step ih =>
     obtain ⟨valid,high,move⟩ := step
+    apply Path.open valid high
     rcases move with rfl|⟨space,action⟩
-    · exact Can.opening ⟨high,valid⟩ ⟨rfl,.inr (.inl rfl)⟩ (Can.rise ih)
-    · exact trade ⟨high,valid⟩ space action ih
+    · rename_i current _
+      unfold Ready at ih
+      rw [show g.addr (current+stepSize)=g.addr current+beat by unfold addr beat; omega] at ih
+      have next := Can.translate (g.deep current) (g.addr_tag current) ih
+      exact Path.pulse (g.addr current) ⟨g.deep current,rfl,.inl rfl⟩ (.inl rfl)
+        (by rw [← mul_assoc g.radix,g.restored (g.addr_pos current),echo]; ring) next
+    · exact Path.contract space action ih
 
 /-- Initial vertex. -/
 def startAt (g : Scale) := g.face front reset
 
 /-- Origin of all queries. -/
-def source (g : Scale) := g.engine.point g.startAt (g.radix^stepSize) (g.backing stepSize)
+def source (g : Scale) := g.engine.point g.startAt
+  (g.radix^(g.addr stepSize-1)*(-1)) (g.echo (g.addr stepSize))
 
 /-- Input-dependent destination, after checking the input length. -/
 def destination (g : Scale) (z : Nat) :=
-  g.engine.point (.inl .stop) (g.radix^(z+g.shift-1)) (g.backing z)
+  g.engine.point (.inl .stop) (g.radix^(g.addr z-1)) (g.echo (g.addr z))
 
 theorem exact_run (g : Scale) (pos : 0<z) (legal : Legal z) :
     ProjectivelyReachable (g.motor.matrices.map IntMatrix2.cast) g.source (g.destination z) ↔
@@ -83,8 +74,13 @@ theorem exact_run (g : Scale) (pos : 0<z) (legal : Legal z) :
   refine (Machine.unrestricted (m := g.motor) (z := g.target z) (v := g.source)).trans ?_
   constructor
   · rintro ⟨n,h⟩
-    exact Run.inverse (g := g) (n := n) ⟨reset,h⟩
-  · exact fun path => transmit pos legal path reset
+    exact inverse (g := g) (n := n) ⟨reset,h⟩
+  · intro path
+    obtain ⟨r,eq,win⟩ := transmit pos legal path
+    have same : r=g.radix^(g.addr stepSize-1)*(-1) :=
+      g.unshift (g.addr_pos _) (by rw [← eq,mul_neg_one])
+    rw [same] at win
+    exact win reset
 
 theorem simulate (g : Scale) (n : Nat) :
     ProjectivelyReachable (g.motor.matrices.map IntMatrix2.cast) g.source (g.destination (g.input n)) ↔

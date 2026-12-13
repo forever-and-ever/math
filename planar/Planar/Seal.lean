@@ -8,7 +8,7 @@ import Mathlib.Data.Nat.Nth
 
 A slot t represents length K·y−B+t. Each slot gets a prime divisor
 which distinguishes it from every other possible landing. The stride K
-must also preserve the data modulo six and fix the arithmetic phase modulo seven.
+must also preserve the data modulo six.
 -/
 
 namespace Planar.Shuttle
@@ -34,22 +34,22 @@ theorem disjoint {i j : Nat} (ne : i ≠ j) : Nat.Coprime (pin i) (pin j) := by
   have eq := (Nat.nth_strictMono Nat.infinite_setOf_prime).injective h
   omega
 
-theorem fresh (i : Nat) : Nat.Coprime (pin i) (42*stepSize) :=
+theorem fresh (i : Nat) : Nat.Coprime (pin i) (6*stepSize) :=
   (prime i).coprime_iff_not_dvd.mpr fun h =>
-    (not_lt_of_ge (Nat.le_of_dvd (by decide : 0 < 42*stepSize) h))
-      ((by decide : 42*stepSize≤10000*stepSize).trans_lt (large i))
+    (not_lt_of_ge (Nat.le_of_dvd (by decide : 0 < 6*stepSize) h))
+      ((by decide : 6*stepSize≤10000*stepSize).trans_lt (large i))
 
 /-- Arbitrarily large solutions, with a separate small-prime condition. -/
 theorem realize (s : Finset Nat) (values : Nat → Nat) (initial lower : Nat) :
-    ∃ n > lower, n ≡ initial [MOD 42*stepSize] ∧ ∀ i ∈ s, n ≡ values i [MOD pin i] := by
+    ∃ n > lower, n ≡ initial [MOD 6*stepSize] ∧ ∀ i ∈ s, n ≡ values i [MOD pin i] := by
   let all := ∏ i ∈ s, pin i
   have pos : 0 < all := Finset.prod_pos fun i _ => (prime i).pos
-  have co : Nat.Coprime all (42*stepSize) := Nat.coprime_prod_left_iff.mpr fun i _ => fresh i
+  have co : Nat.Coprime all (6*stepSize) := Nat.coprime_prod_left_iff.mpr fun i _ => fresh i
   obtain ⟨x,hx⟩ := Nat.chineseRemainderOfFinset values pin s
     (fun i _ => (prime i).ne_zero) (fun _ _ _ _ h => disjoint h)
   obtain ⟨y,hy,hi⟩ := Nat.chineseRemainder co x initial
-  let m := all*(42*stepSize)
-  have big : 0 < m := Nat.mul_pos pos (by decide : 0<42*stepSize)
+  let m := all*(6*stepSize)
+  have big : 0 < m := Nat.mul_pos pos (by decide : 0<6*stepSize)
   have lift : m*(lower+1)+y ≡ y [MOD m] := Nat.ModEq.modulus_mul_add
   refine ⟨m*(lower+1)+y,?_,(lift.of_dvd (dvd_mul_left _ _)).trans hi,?_⟩
   · have h := Nat.le_mul_of_pos_left (lower+1) big
@@ -67,8 +67,6 @@ structure Scale where
   wide : 10000*stepSize < bias
   room : 4*bias+1000*stepSize < stride
   offset : 6*stepSize ∣ bias
-  tint : 7 ∣ bias
-  color : 7 ∣ stride
   high : stepSize ∣ stride
   low : stride%6=1
   stamp : ∀ t ≤ limit, bias ≡ t [MOD pin t]
@@ -77,15 +75,12 @@ structure Scale where
 theorem scale_exists : Nonempty Scale := by
   let s := Finset.range (limit+1)
   obtain ⟨B,wide,hB,mark⟩ := realize s id 0 (10000*stepSize)
-  obtain ⟨K,space,hK,unit⟩ := realize s (fun _ => 0) (7*stepSize) (4*B+1000*stepSize)
-  have bias := Nat.modEq_zero_iff_dvd.mp hB
-  have stride : 7*stepSize ∣ K :=
-    Nat.modEq_zero_iff_dvd.mp ((hK.of_dvd (by decide : 7*stepSize ∣ 42*stepSize)).trans
+  obtain ⟨K,space,hK,unit⟩ := realize s (fun _ => 0) stepSize (4*B+1000*stepSize)
+  have stride : stepSize ∣ K :=
+    Nat.modEq_zero_iff_dvd.mp ((hK.of_dvd (by decide : stepSize ∣ 6*stepSize)).trans
       (dvd_refl _).modEq_zero_nat)
-  exact ⟨⟨B,K,wide,space,(by decide : 6*stepSize ∣ 42*stepSize).trans bias,
-    (by decide : 7 ∣ 42*stepSize).trans bias,(dvd_mul_right _ _).trans stride,
-    (dvd_mul_left _ _).trans stride,
-    Eq.trans (hK.of_dvd (by decide : 6 ∣ 42*stepSize)) (by decide),
+  exact ⟨⟨B,K,wide,space,Nat.modEq_zero_iff_dvd.mp hB,stride,
+    Eq.trans (hK.of_dvd (by decide : 6 ∣ 6*stepSize)) (by decide),
     fun t ht => mark t (Finset.mem_range.mpr (by omega)),
     fun t ht => Nat.modEq_zero_iff_dvd.mp (unit t (Finset.mem_range.mpr (by omega)))⟩⟩
 

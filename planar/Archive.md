@@ -1,6 +1,14 @@
 # Earlier planar proofs
 
-The [6-matrix proof](README.md) is independent of these reductions.
+The [5-matrix proof](README.md) is independent of these reductions.
+
+## Mortality of 6 planar integer matrices
+
+The [signed 6-matrix version](https://github.com/forever-and-ever/math/tree/eec86454db8c1c993bcfd170803d784fb2cbdc35/planar)
+uses a shear and a separate load. It avoids the unbounded bursts of
+the reflected shear and has a shorter division certificate. Run
+`scripts/check-planar.sh frontier` at that revision to verify
+`Planar.Shuttle.planar_6`. Astra 6.3, elicited by @eternalism_4eva.
 
 ## Mortality of 7 planar integer matrices
 

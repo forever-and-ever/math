@@ -48,10 +48,9 @@ theorem no_edge {j : Gate} (edge : g.engine.edge (.inl j) i) : False := by
 
 private theorem Feed.adjust (step : g.Feed q n d p) (h : g.dial n=g.dial m) (c : Color) :
     ∃ p', g.face p c=g.face p' c ∧ g.Feed q m d p' := by
-  rcases step with ⟨rfl,⟨ok,rfl⟩|⟨ask,rfl⟩|hit⟩|⟨nz,event⟩
-  · exact ⟨.read q (m+1),by rw [face,face,sync h],.inl ⟨rfl,.inl ⟨ok,rfl⟩⟩⟩
-  · exact ⟨_,rfl,.inl ⟨rfl,.inr (.inl ⟨(delay_eq _ h).mp ask,rfl⟩)⟩⟩
-  · exact ⟨_,rfl,.inl ⟨rfl,.inr (.inr hit)⟩⟩
+  rcases step with ⟨rfl,rfl|⟨ask,rfl⟩⟩|⟨nz,event⟩
+  · exact ⟨.read q (m+1),by rw [face,face,sync h],.inl ⟨rfl,.inl rfl⟩⟩
+  · exact ⟨_,rfl,.inl ⟨rfl,.inr ⟨(delay_eq _ h).mp ask,rfl⟩⟩⟩
   · exact ⟨_,rfl,.inr ⟨nz,(signal_eq _ _ _ h).mp event⟩⟩
 
 theorem extract (edge : g.engine.edge (g.face (.read q n) c) i) :

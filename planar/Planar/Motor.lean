@@ -1,6 +1,6 @@
 import Planar.Faces
 
-/-! # The two operations and the two boundary streams -/
+/-! # The blade and the two boundary streams -/
 
 namespace Planar.Shuttle.Scale
 open Prism Mortality Compiler Tape Sieve
@@ -41,56 +41,31 @@ theorem Tone.plus (h : g.Tone a d) (x : Int) (pos : 0<k) :
 
 theorem first (g : Scale) : g.Tone 1 1 := by simp [Tone]
 
-/-- Denominator encoding a length and its delayed copy. -/
-def backing (g : Scale) (n : Nat) := 1+g.radix^(n+g.shift)
+/-- Denominator and magnitude at a pulse of the register. -/
+def echo (g : Scale) (y : Nat) := 1+g.radix^y
 
-theorem constant (g : Scale) (n : Nat) : g.Tone (g.backing n) 1 := by
-  have pos := g.delay_high
-  simpa only [backing,mul_one] using g.first.plus (k := n+g.shift) 1 (by omega)
+theorem echo_low (pos : 0<k) : g.Tone (g.echo k) 1 := by
+  simpa only [echo,mul_one] using g.first.plus 1 pos
 
-/-- Unique physical destination after the negative pulse. -/
+theorem restored (g : Scale) (pos : 0<k) : g.radix*g.radix^(k-1)=g.radix^k := by
+  rw [← pow_succ',Nat.sub_add_cancel pos]
+
+theorem addr_pos (g : Scale) (m : Nat) : 0<g.addr m := by have := g.deep m; omega
+
+/-- Unique physical destination after a negative pulse. -/
 def target (g : Scale) (n : Nat) : Goal (Vertex g) :=
-  ⟨.inl .stop,g.radix^(n+g.shift-1),g.backing n,(g.constant n).one⟩
+  ⟨.inl .stop,g.radix^(g.addr n-1),g.echo (g.addr n),(echo_low (g.addr_pos n)).one⟩
 
 /-- Color for states reached without writing a digit. -/
 def reset : Color := (0,false)
 
-/-- Additional blanks skipped at a gate. -/
-def skip (g : Scale) : Gate → Nat
-  | .split | .stop => 1
-  | .load => g.shift-stepSize-12
+/-- One reflected shear. It drains the blank after the gate. -/
+abbrev valve (g : Scale) : Tap (Vertex g) :=
+  ⟨.inl .blade,g.face (.read .after span) reset,1,by decide,-(g.radix^(beat+2))⟩
 
-theorem skip_pos (g : Scale) (j : Gate) : 0 < g.skip j := by
-  have := g.fee_high
-  have := g.delay_high
-  cases j <;> simp only [skip] <;> omega
-
-/-- The new clock starts partway through the compulsory blank run. -/
-def land : Gate → Place
-  | .split => .read (.cycle .split) 3
-  | .load | .stop => .read .entry 0
-
-/-- At the split subtract the numerator. At the load add its delayed copy. -/
-def weight (g : Scale) (j : Gate) :=
-  if j=.split then -(g.radix^2) else g.radix^(g.shift-1)
-
-/-- Gate data; no tap for stop is included among the matrices. -/
-abbrev valve (g : Scale) (j : Gate) : Tap (Vertex g) :=
-  ⟨.inl j,g.face (land j) reset,g.skip j,g.skip_pos j,g.weight j⟩
-
-/-- Three affine controls, a split and the common load. -/
+/-- Three affine controls and one blade. -/
 abbrev motor (g : Scale) : Machine (Vertex g) :=
-  ⟨g.engine,[g.valve .split,g.valve .load]⟩
-
-theorem listed {j : Gate} (ne : j ≠ .stop) : g.valve j ∈ g.motor.ports := by
-  cases j <;> first | contradiction | simp
-
-theorem named {p : Tap (Vertex g)} (h : p ∈ g.motor.ports) :
-    ∃ j, j≠.stop ∧ p=g.valve j := by
-  simp only [List.mem_cons,List.not_mem_nil,or_false] at h
-  rcases h with e|e
-  · exact ⟨.split,by decide,e⟩
-  · exact ⟨.load,by decide,e⟩
+  ⟨g.engine,[g.valve]⟩
 
 /-- The gain starts within one block, so a nonzero pulse cannot be
 hidden in any whole block deleted by a port. -/

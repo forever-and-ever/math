@@ -3,65 +3,94 @@ import Planar.Ratios
 import Mathlib.Tactic.DeriveFintype
 
 /-!
-# The pulse language
+# Pulse grammar with an unbounded burst
 
-A pulse is named by its sign and its distance from the preceding
-event modulo seven. An immediate split takes place at that pulse;
-a delayed split takes place strictly before the following one. The
-cash test needs only the phase of the first residual pulse. Phase
-four is reserved for a separate timer, not an arithmetic successor.
+A blade negates the numerator and subtracts its old value from the denominator.
+It can fire again after h positions. At the first subsequent pulse the entire
+burst has a closed form: multiply both coordinates by 1+Z^h to telescope the
+alternating geometric sum. The parity of the initial gap fixes the sign,
+because h is odd and the final arithmetic gap is even.
 -/
 
 namespace Planar.Sieve.Calendar
-open Planar.Shuttle
 
-/-- The six positions in the pulse grammar. -/
+/-- Positions at which a pulse is sought. -/
 inductive Band
-  | split | either | later | one | three | pay
+  | blade | waitFour | waitSix | waitThree
+  | twice | pair | due | notch | long | short | tail | last | pay
   deriving BEq, ReflBEq, LawfulBEq, DecidableEq, Fintype
 
-/-- Transition at a nonzero pulse. -/
-def advance : Band → Int → Int → Option Band
-  | .split,1,1 => some .split
-  | .split,2,1 => some .either
-  | .split,3,1 => some .later
-  | .split,6,1 => some .three
-  | .split,1,-1 | .split,3,-1 => some .pay
-  | .either,2,1 => some .one
-  | .one,1,-1 | .three,3,-1 => some .split
+/-- The even lift of a phase modulo 41. -/
+def tint (k : Int) := (42*k)%82
+
+/-- Sign after a burst ending at an even gap. -/
+def polarity (k : Int) : Int := if k%2=0 then -1 else 1
+
+/-- The first pulse after the blade fixes the next position. -/
+def struck : Int → Int → Option Band
+  | 8,-1 => some .twice
+  | 4,-1 => some .blade
+  | 8,1 => some .pair
+  | 4,1 => some .due
+  | 9,1 => some .waitSix
+  | 3,1 => some .notch
+  | 6,-1 => some .long
+  | 3,-1 => some .tail
+  | _,_ => none
+
+/-- Ordinary pulses, with distance taken modulo 82. -/
+def plain : Band → Int → Int → Option Band
+  | .twice,8,-1 => some .blade
+  | .pair,4,1 => some .waitFour
+  | .due,8,-1 => some .pay
+  | .notch,6,-1 => some .waitThree
+  | .long,12,1 => some .short
+  | .short,44,-1 => some .blade
+  | .tail,6,1 => some .last
+  | .last,50,-1 => some .pay
   | _,_,_ => none
 
-/-- Two positions allow a delayed split. -/
-def Band.wait (s : Band) := s==.either || s==.later
+/-- Three positions offer a delayed blade instead of an ordinary pulse. -/
+def waitFor : Band → Option Int
+  | .waitFour => some 4
+  | .waitSix => some 6
+  | .waitThree => some 44
+  | _ => none
 
-/-- Which transitions subtract the residual numerator from the denominator? -/
-def Band.shear (s : Band) := s==.split || s==.pay
+/-- The two invoice phases and the return to the length register. -/
+def reserved (i : Int) := i==12 || i==37 || i==38
 
-/-- Success from an arithmetic position, in unshifted coordinates. -/
+/-- Successful continuations in coordinates at the most recent pulse. -/
 abbrev Live := Band → Rat → Rat → Prop
 
-/-- A delayed split leaves f positions before the pulse. -/
-def tested (z : Int) (x : Live) (k : Int) (v b : Rat) : Prop :=
-  ∃ f : Int, 4<f ∧ 4<k-f ∧ f%7=(k-3)%7 ∧
-    let u := (z : Rat)^f*v
-    x .split u (b-u)
+/-- The pulse following a blade or burst. The final alternative includes
+every positive number of extra firings. -/
+def burst (z h : Int) (x : Live) (k d : Int) (v b : Rat) : Prop :=
+  reserved (k%41) ∨
+    ∃ j, struck (k%41) (polarity k*d)=some j ∧
+      ((k%2=0 ∧ let y := b-(z : Rat)^k*v
+        x j (-v+d*y) y) ∨
+       ∃ f : Int, 4*h<f ∧ f%82=tint k ∧ (if k%2=0 then 2 else 1)*h≤k-f ∧
+         let p := (z : Rat)^h
+         let c : Rat := polarity k
+         let y := (1+p)*b+(c*(z : Rat)^f-(z : Rat)^(k+h))*v
+         x j (c*(1+p)*v-c*d*y) y)
 
-/-- Necessary continuations of a pulse at distance k. -/
-def event (z : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop :=
-  (s=.split → 4<k) ∧
-    ((∃ j, advance s (k%7) d=some j ∧
-      let r := v-d*b
-      x j r (if j.shear then b-r else b)) ∨
-    (s.wait ∧ tested z x k v b) ∨ (s=.pay ∧ k%7=2) ∨
-    (s=.split ∧ k%7=4))
+/-- All possible successors of the first pulse. -/
+def event (z h : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop :=
+  4*h<k ∧
+    ((∃ j, plain s (k%82) d=some j ∧ x j (v-d*b) b) ∨
+     (∃ r, waitFor s=some r ∧ ∃ m : Int, 4*h<m ∧ 4*h<k-m ∧ m%82=(k-r)%82 ∧
+       x .blade ((z : Rat)^m*v) b) ∨
+     (s=.blade ∧ burst z h x k d v b) ∨ s=.pay)
 
-/-- No bound is assumed on the number of pulses. -/
-def Follows (z : Int) (x : Live) : Prop :=
+/-- Only the leading coefficient must be in the decoder's window. -/
+def Follows (z h : Int) (x : Live) : Prop :=
   ∀ lane k d v b, (0 : Int)<k → d≠0 → |d|<100 → Low z v d →
-    x lane ((z : Rat)^k*v) b → event z x lane k d v b
+    x lane ((z : Rat)^k*v) b → event z h x lane k d v b
 
-/-- Exact arithmetic outcome, retaining the successful continuation. -/
+/-- The output is the same fraction of the total as the first gap. -/
 def Landings (z : Int) (x : Live) (a b : Int) : Prop :=
-  ∃ k : Int, 0<k ∧ Drop (a+b).toNat k.toNat ∧ x .pay ((z : Rat)^k) 1
+  (a=2*b ∨ a=3*b) ∧ x .pay ((z : Rat)^a) (1+(z : Rat)^a)
 
 end Planar.Sieve.Calendar

@@ -4,8 +4,8 @@ import Planar.Mark
 # Choosing a representative of a slot
 
 From a high landing one can subtract the translation until the next
-inverse operation is integral on the slot and has the required
-phase modulo seven. Both constraints can be imposed modulo 42.
+inverse operation divides exactly and every unit of the quotient
+has even length. Both constraints can be imposed modulo twelve.
 -/
 
 namespace Planar.Shuttle.Scale
@@ -20,26 +20,31 @@ theorem start_bounds : 200*stepSize≤startSlot ∧ startSlot≤limit := by deci
 
 variable {t j m p a b y : Nat} {g : Scale}
 
-/-- Lifts 8 and 22 meet the two simultaneous tests. -/
-theorem select (r : Ratio) (t : Nat) :
-    ∃ s j, s<42*stepSize ∧ s ≡ t [MOD stepSize] ∧ r.den*s+cost r=r.num*j ∧
-      (s+boost)%7=2 ∧ 200*stepSize≤j ∧ j≤limit := by
+/-- Simultaneously prescribe the phase and the divisibility on the slot. -/
+theorem select (r : Ratio) (t y : Nat) (clear : r.num ∣ y) :
+    ∃ s j, s<12*stepSize ∧ s ≡ t [MOD stepSize] ∧ r.den*s+cost r=r.num*j ∧
+      (y+s+boost)%(2*r.num)=0 ∧ 200*stepSize≤j ∧ j≤limit := by
   let x := t%stepSize
-  let k := (42+8+14*(r.num-2)-x%42)%42
+  let k := (12-(y+x+boost)%12)%12
   let s := x+k*stepSize
   have small : x<stepSize := Nat.mod_lt _ stepSize_pos
-  have low : s<42*stepSize := by
-    have space := Nat.mul_le_mul_right stepSize (show k≤41 by unfold k; omega)
+  have low : s<12*stepSize := by
+    have space := Nat.mul_le_mul_right stepSize (show k≤11 by unfold k; omega)
     unfold s; omega
   have same : s ≡ t [MOD stepSize] := by
     have rem : x ≡ t [MOD stepSize] := Nat.mod_mod _ _
     simpa only [Nat.add_zero] using rem.add (dvd_mul_left stepSize k).modEq_zero_nat
-  have clock : s ≡ x+k [MOD 42] := by
-    simpa only [mul_one] using (show stepSize ≡ 1 [MOD 42] by decide).mul_left k |>.add_left x
-  have ready : r.num ∣ r.den*s+cost r ∧ (s+boost)%7=2 := by
-    have := boost_phase
-    unfold Nat.ModEq k at clock
-    cases r <;> simp only [Ratio.num,Ratio.den,cost] at clock ⊢ <;> omega
+  have clock : s ≡ x+k [MOD 12] := by
+    simpa only [mul_one] using (show stepSize ≡ 1 [MOD 12] by decide).mul_left k |>.add_left x
+  have ready : r.num ∣ r.den*s+cost r ∧ (y+s+boost)%(2*r.num)=0 := by
+    have line : (y+s+boost)%12=0 := by
+      have add := (clock.add_left y).add_right boost
+      have right : (y+(x+k)+boost)%12=0 := by
+        rw [show y+(x+k)+boost=y+x+boost+k by omega,Nat.add_mod]
+        unfold k
+        omega
+      exact Eq.trans add right
+    cases r <;> simp only [Ratio.num,Ratio.den,boost,cost] at clear line ⊢ <;> omega
   obtain ⟨j,eq⟩ := ready.1
   refine ⟨s,j,low,same,eq,ready.2,?_⟩
   obtain ⟨start,finish⟩ := cost_size r
@@ -60,11 +65,6 @@ theorem Code.big (h : g.Code p y t) (pos : 0<y) : stepSize<p := by
   have := g.wide
   unfold charge at paid
   omega
-
-theorem Code.phase (h : g.Code p y t) : (p+g.charge)%7=(t+boost)%7 := by
-  rw [charge,← Nat.add_assoc,h, Nat.add_assoc]
-  simpa only [zero_add,Nat.ModEq] using
-    ((dvd_mul_of_dvd_left g.color y).modEq_zero_nat.add_right (t+boost))
 
 /-- Descend to an equivalent smaller lift. -/
 theorem Code.descend (h : g.Code p (data a b) t)

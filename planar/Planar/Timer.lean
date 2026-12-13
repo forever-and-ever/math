@@ -1,55 +1,97 @@
-import Planar.Blade
+import Planar.LiftOff
 
 /-!
-# Trimming a repeating stream to a single pulse
+# The payment timer
 
-Write y=t+f. The negative numerator at distance f produces Z^f+Z^y
-on the first pulse. Split immediately: subtracting just that sum
-restores denominator one. The positive pulse at distance f now leaves
-Z^t. Both signs use the same split and the same reserved distance.
+A pulse at distance u is repeated with denominator 1+Z^u. Fire a blade
+with f still to go. A negative and a positive pulse, each immediately
+followed by a blade, erase the old denominator and load the new one.
 -/
 
 namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve Calendar
 noncomputable section
-variable {g : Scale} {z n t f : Nat}
+variable {g : Scale} {z n k f u t : Nat} {long : Bool}
 
-private theorem first_cut (g : Scale) (t f : Nat) :
-    g.echo (t+f)-g.radix^f*(-1)-g.radix^f*g.echo t=1 := by
-  unfold echo; rw [pow_add]; ring
+theorem timer (long : Bool) : Timer (fee long) := by
+  cases long with
+  | true => exact .inr rfl
+  | false => exact .inl rfl
 
-private theorem minus (g : Scale) (t : Nat) (pos : 0<f) :
-    -1= -1*(g.echo (t+f)-g.radix^f*(-1))+g.radix*(g.radix^(f-1)*g.echo t) := by
-  rw [← mul_assoc g.radix,g.restored pos]
-  linear_combination g.first_cut t f
+theorem addr_tag (g : Scale) (m : Nat) : g.addr m%41=12 := by unfold addr; omega
 
-private theorem plus (g : Scale) (f : Nat) (pos : 0<t) :
-    g.echo t=1*(g.echo (t+f)-g.radix^f*(-1)-g.radix^f*g.echo t)+g.radix*g.radix^(t-1) := by
-  rw [first_cut,g.restored pos,echo,one_mul]
+theorem Primed.strip (clock : Timer f) (high : 4*beat<f)
+    (tag : t%41=12) (run : g.Primed z n (g.radix^f*1) (g.echo (t+f))) :
+    ∃ l<n, g.Run z l front (g.radix^(t-1)*(-1)) (g.echo t) := by
+  obtain ⟨_,_,_,r,_,l,first⟩ :=
+    run.burst (echo_low (by omega : 0<t+f)) (Pulse.positive g)
+  obtain ⟨rfl,rfl⟩ := first.once clock
+  obtain ⟨rfl,rfl,line,_⟩ := first.single
+  have head : g.Pulse (-1+g.radix^t*1) (-1) :=
+    ⟨(Pulse.negative g).tone.plus 1 (by omega),by decide,by decide⟩
+  have amount : g.radix*r=g.radix^f*(-1+g.radix^t*1) := by
+    rw [echo,pow_add] at line
+    linear_combination -line
+  obtain ⟨i,lt,next⟩ := first.tail.cut (by omega : 0<f) first.low head amount
+  obtain ⟨_,_,_,s,_,_,second⟩ := next.burst first.low head
+  obtain ⟨rfl,rfl⟩ := second.once clock
+  obtain ⟨rfl,rfl,bill,_⟩ := second.single
+  have plain : g.echo (t+f)-g.radix^f*1-g.radix^f*(-1+g.radix^t*1)=1 := by
+    rw [echo,pow_add]; ring
+  rw [plain] at bill second
+  have pure : g.radix*s=g.radix^t*(-1) := by omega
+  obtain ⟨_,low,tail⟩ := second.tail.cut (by omega : 0<t) g.first (Pulse.negative g) pure
+  obtain ⟨_,less,out⟩ := tail.load tag
+  exact ⟨_,less.trans (low.trans (second.less.trans (lt.trans first.less))),out⟩
 
-theorem Run.stripEcho (pos : 0<t) (room : 0<f) (mark : f%7=4)
-    (run : g.Run z n (.read .cut 1) (g.radix^(f-1)*(-1)) (g.echo (t+f))) :
-    Timer f ∧ ∃ l<n, g.Run z l (.gate .load) (g.radix^(t-1)) 1 := by
-  have den := g.echo_low (by omega : 0<t+f)
-  obtain ⟨_,read,i,lt,next⟩ := run.blade room den (Pulse.negative g) (g.minus t room)
-  obtain ⟨clock,rfl⟩ := minus_rule mark read
-  have pulse : g.Pulse (g.echo t) 1 := ⟨g.echo_low pos,by decide,by decide⟩
-  obtain ⟨_,rule,l,less,out⟩ := next.blade room (den.minus _ room) pulse (g.plus f pos)
-  rw [plus_rule mark rule,first_cut] at out
-  exact ⟨clock,l,less.trans lt,out⟩
+theorem Primed.bill (far : 4*beat<t) (tag : t%41=12)
+    (phase : k%41=fee long%41)
+    (run : g.Primed z n (g.radix^k*1) (g.echo (t+k))) :
+    k=fee long ∧ ∃ l<n, g.Run z l front (g.radix^(t-1)*(-1)) (g.echo t) := by
+  obtain ⟨j,f,y,r,p,l,out⟩ := run.burst (echo_low (by omega : 0<t+k)) (Pulse.positive g)
+  obtain ⟨eq,rfl⟩ := out.timer phase
+  have quiet : g.radix^(f+beat+1) ∣ g.echo (t+k)-1 := by
+    rw [echo,add_sub_cancel_left]
+    have := out.distance
+    exact pow_dvd_pow _ (by omega)
+  obtain rfl := out.lone (.inl rfl) (.inr (.inr ⟨eq.symm ▸ timer long,rfl⟩)) quiet
+  have same : k=f := out.single.1
+  have high := out.high
+  exact ⟨same.trans eq,run.strip ((same.trans eq).symm ▸ timer long) (by omega) tag⟩
 
-theorem Can.stripEcho (pos : 0<t) (clock : Timer f)
-    (win : g.Can z (.gate .load) (g.radix^(t-1)) 1) :
-    g.Can z (.read .cut 1) (g.radix^(f-1)*(-1)) (g.echo (t+f)) := by
-  have high : 4<f := by rcases clock with h|h <;> rw [h] <;> exact trim_pos _
-  have read : g.Signal (.cycle .split) f (-1) (.read .cut 1) :=
-    ⟨fun _ => high,.inr ⟨rfl,clock,.inl ⟨rfl,rfl⟩⟩⟩
-  have write : g.Signal (.cycle .split) f 1 (.gate .load) :=
-    ⟨fun _ => high,.inr ⟨rfl,clock,.inr ⟨rfl,rfl⟩⟩⟩
-  refine blade high (.inr rfl) read (g.minus t (by omega)) ?_
-  refine blade high (.inl rfl) write (g.plus f pos) ?_
-  rw [first_cut]
-  exact win
+theorem Run.pay (pos : 0<u) (phase : u%41=(12+fee long)%41)
+    (run : g.Run z n (.read (.cycle .pay) 1) (g.radix^(u-1)) (g.echo u)) :
+    g.floor<u ∧ ∃ t, u=t+fee long ∧ t%41=12 ∧
+      ∃ l<n, g.Run z l front (g.radix^(t-1)*(-1)) (g.echo t) := by
+  have den := echo_low (g := g) pos
+  rcases run.scan pos den (Pulse.positive g) (g.echo_digit pos 1)
+      (by rw [g.restored pos,mul_one]) with ⟨w,sig,_,lt,tail⟩|⟨_,_,ask,_⟩
+  · have ok : g.floor<u ∧ w=.read .invoice 1 := by simpa [Signal,plain] using sig.2
+    obtain ⟨high,rfl⟩ := ok
+    rcases tail.scan pos den (Pulse.negative g) (g.echo_digit pos (-1))
+        (by rw [← mul_assoc,g.restored pos]) with ⟨_,⟨_,_,rfl⟩,_,lt',next⟩|⟨_,_,ask,_⟩
+    · rw [neg_neg,mul_one] at next
+      rcases next.scan pos den (Pulse.positive g) (g.echo_digit pos 1)
+          (by rw [g.restored pos,mul_one]) with ⟨_,bad,_⟩|⟨i,f,delay,dist,_,_,low,hit⟩
+      · exact False.elim bad.2
+      · rcases delay with ⟨bad,_⟩|⟨bad,_⟩|⟨bad,_⟩|⟨start,room,tint⟩
+        · cases bad
+        · cases bad
+        · cases bad
+        change (i-(beat+1))%41=12 at tint
+        unfold span at dist
+        have eq : u=i-(beat+1)+f := by omega
+        have mark : f%41=fee long%41 := by omega
+        rw [eq] at hit
+        obtain ⟨paid,l,less,finish⟩ := hit.bill room tint mark
+        exact ⟨high,_,by rw [← paid]; exact eq,tint,l,less.trans (low.trans (lt'.trans lt)),finish⟩
+    · simp [Delay,Wait] at ask
+  · rcases ask with ⟨bad,_⟩|⟨bad,_⟩|⟨bad,_⟩|⟨_,_,bad⟩
+    · contradiction
+    · contradiction
+    · contradiction
+    · have eq : (none : Option Int)=some _ := bad
+      cases eq
 
 end
 end Planar.Shuttle.Scale

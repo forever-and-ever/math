@@ -5,7 +5,7 @@ import Planar.Events
 
 A node stands for any split distances in a region. The coefficients
 of the two Laurent polynomials are integers. Each exponent is affine.
-A delayed split adds one variable. No bound is placed on its size.
+A delay or repeated blade adds one variable. Its size is unbounded.
 -/
 
 namespace Planar.Sieve.Calendar
@@ -20,6 +20,8 @@ structure Node where
   a : Form
   /-- Complementary length including the delay. -/
   b : Form
+  /-- Distance between blades in a burst. -/
+  beat : Form
   /-- Residual numerator as a Laurent sum. -/
   num : Series
   /-- Residual denominator as a Laurent sum. -/
@@ -28,14 +30,15 @@ structure Node where
 namespace Node
 
 /-- A realization retaining the original input lengths. -/
-structure Fits (t : Node) (z : Int) (x : Live) (a b : Int) (v : List Int) : Prop where
+structure Fits (t : Node) (z h : Int) (x : Live) (a b : Int) (v : List Int) : Prop where
   holds : t.bounds.Holds v
   left : t.a.atV v=a
   right : t.b.atV v=b
+  rhythm : t.beat.atV v=h
   hit : x t.lane (t.num.value z v) (t.den.value z v)
 
 /-- A feasible continuation at some point of this region. -/
-def occurs (t : Node) (z : Int) (x : Live) (a b : Int) := ∃ v, t.Fits z x a b v
+def occurs (t : Node) (z h : Int) (x : Live) (a b : Int) := ∃ v, t.Fits z h x a b v
 
 /-- Impose one more nonnegative form. -/
 def restrict (t : Node) (e : Form) := {t with bounds := e::t.bounds}
@@ -48,26 +51,51 @@ def rename (t : Node) (p q : Form) :=
 def toLane (t : Node) (lane : Band) (num den : Series) :=
   {t with lane,num,den}
 
-/-- Give a delayed split its own length variable. -/
-def second (t : Node) (k : Form) (u : Series) : Node :=
-  let f := k.fresh ((k.c-3)%7)
-  let v := u.push.delay f
-  ⟨f.move (-5)::(k.push.diff f).move (-5)::t.bounds.map Form.push,
-    .split,t.a.push,t.b.push,v,t.den.push.join v.neg⟩
+/-- Require a gap greater than four beats. -/
+def room (k h : Form) := (k.diff (h.scale 4)).move (-1)
 
-/-- Include the proposed successor only when its guard passes. -/
-def offer (ok : Bool) (t : Node) : List Node := if ok then [t] else []
+/-- A blade at an unspecified position before the next pulse. -/
+def pause (t : Node) (k : Form) (u : Series) (r : Int) : Node :=
+  let m := k.fresh ((k.c-r)%82)
+  ⟨room m t.beat.push::room (k.push.diff m) t.beat.push::t.bounds.map Form.push,
+    .blade,t.a.push,t.b.push,t.beat.push,u.push.delay m,t.den.push⟩
 
-/-- All the alternatives at the leading pulse. Neither the payment nor the timer test alone
-does not close a branch: the exact series still have to be checked. -/
+/-- Single blade, including the first pulse. -/
+def single (t : Node) (k : Form) (d : Int) (u : Series) (j : Band) : Node :=
+  let y := t.den.join (u.delay k).neg
+  t.toLane j (u.neg.join (y.scale d)) y
+
+/-- Clear the common factor in the geometric sum. -/
+def sweep (t : Node) (k : Form) (d : Int) (u : Series) (j : Band) : Node :=
+  let f := k.fresh (tint k.c)
+  let c := polarity k.c
+  let minGap := t.beat.push.scale (if k.c%2=0 then 2 else 1)
+  let y := (t.den.join (t.den.delay t.beat)).push.join
+    (((u.push.delay f).scale c).join (u.delay (k.plus t.beat)).push.neg)
+  let r := ((u.join (u.delay t.beat)).push.scale c).join (y.scale (-(c*d)))
+  ⟨room f t.beat.push::((k.push.diff f).diff minGap)::t.bounds.map Form.push,
+    j,t.a.push,t.b.push,t.beat.push,r,y⟩
+
+/-- A reserved phase cannot be dismissed by an arithmetic rule. -/
+def options (t : Node) (k : Form) (d : Int) (u : Series) : List Node :=
+  if reserved (k.c%41) then [t] else
+  match struck (k.c%41) (polarity k.c*d) with
+  | none => []
+  | some j =>
+    (if k.c%2=0 then [t.single k d u j] else []) ++ [t.sweep k d u j]
+
+/-- All possible successors. A payment must be closed by checking its exact signal. -/
 def children (t : Node) (k : Form) (d : Int) : List Node :=
   let u := t.num.align k
-  let r := u.join (t.den.scale (-d))
-  let s := if t.lane==.split then t.restrict (k.move (-5)) else t
-  let pass := match advance t.lane (k.c%7) d with
-    | some j => [s.toLane j r (if j.shear then t.den.join r.neg else t.den)]
+  let s := t.restrict (room k t.beat)
+  let pass := match plain t.lane (k.c%82) d with
+    | some j => [s.toLane j (u.join (t.den.scale (-d))) t.den]
     | none => []
-  pass ++ offer t.lane.wait (s.second k u) ++ offer ((t.lane==.pay && k.c%7==2) || (t.lane==.split && k.c%7==4)) t
+  let wait := match waitFor t.lane with
+    | some r => [s.pause k u r]
+    | none => []
+  pass ++ wait ++ (if t.lane=.blade then s.options k d u else []) ++
+    (if t.lane=.pay then [s] else [])
 
 end Node
 end Planar.Sieve.Calendar

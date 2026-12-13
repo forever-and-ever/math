@@ -36,8 +36,12 @@ theorem Dock.launch (base : g.Dock p a) (move : Raw a b) :
     ∃ m, g.Dock m b ∧ Reaches g.Jump p m := by
   obtain ⟨live,t,hi,top,src,showing⟩ := base
   obtain ⟨r,turn,event,valid⟩ := move
-  obtain ⟨s,j,low,modulo,dial,phase,big,bound⟩ := select r t
-  have less : s≤t := low.le.trans ((by decide : 42*stepSize≤200*stepSize).trans hi)
+  have divides : r.num ∣ data a.a a.b := by
+    have bill := event.bill
+    cases r <;> simp only [Ratio.num,Ratio.den] at bill ⊢ <;> omega
+  obtain ⟨s,j,low,modulo,dial,phase,big,bound⟩ :=
+    select r t _ (dvd_mul_of_dvd_right divides g.stride)
+  have less : s≤t := low.le.trans ((by decide : 12*stepSize≤200*stepSize).trans hi)
   obtain ⟨u,start,path⟩ := src.descend (by rw [showing]; exact live) top less modulo
   have target := g.encode (data_pos b.a b.b) j
   have read : angle j=b.z := by
@@ -47,7 +51,7 @@ theorem Dock.launch (base : g.Dock p a) (move : Raw a b) :
   refine ⟨_,⟨valid,j,big,bound,target,read⟩,.tail path ?_⟩
   exact ⟨legal,stepSize_pos.trans (target.big (data_pos _ _)),
     .inr ⟨start.clearance (data_pos _ _),
-      .trade r ((g.fire_iff r).mp (start.fire target dial event.bill)) (start.phase.trans phase)⟩⟩
+      .trade r ((g.fire_iff r).mp (start.fire target dial event.bill)) (by rw [charge,← Nat.add_assoc,start]; exact phase)⟩⟩
 
 theorem lift (base : g.Dock p a) (path : Reaches Raw a b) :
     ∃ m, g.Dock m b ∧ Reaches g.Jump p m := by

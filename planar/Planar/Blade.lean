@@ -1,52 +1,91 @@
-import Planar.Output
+import Planar.Knife
 
-/-! # Reading a pulse at a reserved distance after a split -/
+/-!
+# Physical bursts satisfy the symbolic pulse rule
+
+The extra factor 1+Z^beat does not change a projective continuation.
+Both coordinates remain integral and the denominator stays a unit.
+-/
 
 namespace Planar.Shuttle.Scale
 open Mortality Compiler Tape Sieve Calendar
 noncomputable section
 
-variable {g : Scale} {z n f : Nat} {b v d r : Int} {p : Place}
+/-- Coordinates just after a pulse or at a delayed blade, with a successful tail. -/
+def active (g : Scale) (z n : Nat) : Calendar.Live := fun s x y =>
+  ∃ a b : Int, x=↑a ∧ y=↑b ∧ g.Tone b 1 ∧
+    ((∃ r, a=g.radix*r ∧ g.Run z n (.read (.cycle s) 1) r b) ∨
+      s=.blade ∧ g.Primed z n a b)
 
-theorem Run.blade (pos : 0<f) (den : g.Tone b 1) (pulse : g.Pulse v d)
-    (eq : v=d*(b-g.radix^f*v)+g.radix*r)
-    (run : g.Run z n (.read .cut 1) (g.radix^(f-1)*v) b) :
-    ∃ p, g.Signal (.cycle .split) f d p ∧ ∃ l<n, g.Run z l p r (b-g.radix^f*v) := by
-  obtain ⟨k,len,i,lt,tail⟩ := run.split den pulse
-  rw [Nat.sub_add_cancel pos] at tail
-  rcases tail.seek (by decide) (den.minus v pos) pulse eq with ⟨p,event,l,less,out⟩|⟨_,_,ask,_⟩
-  · rw [show 3+k=f by omega] at event
-    exact ⟨p,event,l,less.trans lt,out⟩
-  · simp [Delay,Band.wait] at ask
+variable {g : Scale} {z n k j f l : Nat} {v d b y r : Int} {p : Place}
 
-theorem Can.blade (high : 4<f) (sign : d=1 ∨ d= -1)
-    (edge : g.Signal (.cycle .split) f d p) (eq : v=d*(b-g.radix^f*v)+g.radix*r)
-    (win : g.Can z p r (b-g.radix^f*v)) : g.Can z (.read .cut 1) (g.radix^(f-1)*v) b := by
-  refine split (by omega) ?_
-  rw [Nat.sub_add_cancel (by omega : 1≤f)]
-  exact seek (by decide) (by rw [show 3+(f-1-2)=f by omega]; exact edge) sign eq win
+theorem tone_echo (low : g.Tone y 1) : g.Tone (g.echo beat*y) 1 := by
+  rw [echo,add_mul,one_mul]
+  exact low.plus y (by have := beat_pos; omega)
 
-theorem Timer.mark (t : Timer f) : f%7=4 := by
-  rcases t with h|h <;> rw [h,timer_phase]
+theorem timing (out : g.ExitAt z n k v d b j f y r p l) :
+    (k:Int)%41=(f:Int)%41 := by
+  have eq : k%41=f%41 := by
+    rw [out.distance,Nat.add_mod,Nat.mul_mod,show beat%41=0 by decide]
+    simp
+  omega
 
-theorem timer (paid : Bool) : Timer (trim paid) := by
-  cases paid with
-  | false => exact .inl rfl
-  | true => exact .inr rfl
+private theorem spare (e : Exit f (flip j*d) p) (no : ¬reserved ((f:Int)%41)) :
+    (f:Int)%2=0 ∧ ∃ i, struck ((f:Int)%41) (flip j*d)=some i ∧ p=.read (.cycle i) 1 := by
+  rcases e with hit|⟨ret,_⟩|⟨clock,_⟩
+  · exact hit
+  · exact (no (by rw [show (f:Int)%41=12 by omega]; rfl)).elim
+  · rcases clock with rfl|rfl <;> exact (no (by decide)).elim
 
-theorem minus_rule (mark : f%7=4) (sig : g.Signal (.cycle .split) f (-1) p) :
-    Timer f ∧ p=.read .cut 1 := by
-  obtain ⟨_,⟨j,rule,_⟩|⟨_,clock,op⟩⟩ := sig
-  · rw [show (f:Int)%7=4 by omega] at rule
-    contradiction
-  · exact ⟨clock,by simpa using op⟩
-
-theorem plus_rule (mark : f%7=4) (sig : g.Signal (.cycle .split) f 1 p) :
-    p=.gate .load := by
-  obtain ⟨_,⟨j,rule,_⟩|⟨_,_,op⟩⟩ := sig
-  · rw [show (f:Int)%7=4 by omega] at rule
-    contradiction
-  · simpa using op
+theorem Primed.law (den : g.Tone b 1) (head : g.Pulse v d)
+    (run : g.Primed z n (g.radix^k*v) b) :
+    event g.radix beat (g.active z n) .blade k d v b := by
+  obtain ⟨j,f,y,r,p,l,out⟩ := run.burst den head
+  have high := out.high
+  have dist := out.distance
+  refine ⟨by omega,.inr (.inr (.inl ⟨rfl,?_⟩))⟩
+  by_cases other : reserved ((k:Int)%41)
+  · exact .inl other
+  have same := timing out
+  rw [same] at other
+  obtain ⟨even,i,rule,rfl⟩ := spare out.rule other
+  have par : (k:Int)%2=j%2 := by
+    have eq : k%2=j%2 := by
+      rw [dist,Nat.add_mod,Nat.mul_mod,show beat%2=1 by decide,show f%2=0 by omega]
+      simp
+    omega
+  have sign : polarity k=flip j := by
+    unfold polarity flip
+    rw [if_congr (show (k:Int)%2=0 ↔ j%2=0 by omega) rfl rfl]
+  refine .inr ⟨i,by rw [same,sign]; exact rule,?_⟩
+  by_cases none : j=0
+  · subst j
+    obtain ⟨rfl,rfl,pulse,_⟩ := out.single
+    refine .inl ⟨even,g.radix*r,b-g.radix^k*v,?_,?_,out.low,.inl ⟨r,rfl,out.tail.relax out.less.le⟩⟩
+    · rw [zpow_natCast]
+      push_cast
+      have a : -(v:Rat)= -d*(b-(g.radix:Rat)^k*v)+g.radix*r := by exact_mod_cast pulse
+      linear_combination a
+    · rw [zpow_natCast]; push_cast; rfl
+  · refine .inr ⟨f,by omega,by unfold tint; omega,?_,?_⟩
+    · split
+      · have := Nat.mul_le_mul_right beat (show 2≤j by omega)
+        omega
+      · have := Nat.mul_le_mul_right beat (show 1≤j by omega)
+        omega
+    · let u := g.echo beat
+      have power : (1+(g.radix:Rat)^beat)=(u:Rat) := by unfold u echo; push_cast; rfl
+      have amount :
+          (1+(g.radix:Rat)^(beat:Int))*b+
+            ((polarity k:Rat)*(g.radix:Rat)^(f:Int)-(g.radix:Rat)^((k:Int)+beat))*v=↑(u*y) := by
+        rw [sign,← Int.natCast_add,zpow_natCast,zpow_natCast,zpow_natCast,power]
+        exact_mod_cast out.sum.symm
+      refine ⟨g.radix*(u*r),u*y,?_,amount,tone_echo out.low,.inl
+        ⟨u*r,rfl,(out.tail.scale g.echo_ne).relax out.less.le⟩⟩
+      rw [amount,sign,zpow_natCast,power]
+      push_cast
+      have q : (flip j:Rat)*v=flip j*d*(y:Rat)+(g.radix:Rat)*r := by exact_mod_cast out.pulse
+      linear_combination (u:Rat)*q
 
 end
 end Planar.Shuttle.Scale

@@ -1,6 +1,6 @@
-# Mortality of 6 planar integer matrices
+# Mortality of 5 planar integer matrices
 
-**5 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
+**4 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
 decides mortality even on this restricted family.
 
@@ -10,8 +10,8 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 
 ## Reading the proof
 
-Three matrices read the digits under finite control. Two change the
-denominator. The sixth asks whether a product of these five carries
+Three matrices read the digits under finite control. One changes the
+denominator. The fifth asks whether a product of those four carries
 one specified line to another.
 
 1. [Sidon](Planar/Sidon.lean) separates ordered pairs by their distances.
@@ -20,13 +20,14 @@ one specified line to another.
    gives the block identity. [Corridor](Planar/Corridor.lean) forces
    synchronization. [Prism](Planar/Prism.lean) proves both directions of
    the finite-state compiler.
-2. [Tracks](Planar/Tracks.lean) gives the language of pulse gaps and
-   [Motor](Planar/Motor.lean) the two remaining controls. The
-   [two traces](Planar/Trades.lean) construct the contractions 2/3 and
-   3/4. [Reader](Planar/Reader.lean) and the [split certificate](Planar/Attack.lean)
-   cover every choice of waiting times. [Timer](Planar/Timer.lean)
-   extracts a single pulse at a chosen distance; [Reload](Planar/Reload.lean)
-   uses that distance to charge different amounts for the same matrix.
+2. [Tracks](Planar/Tracks.lean) gives the pulse rules. The only
+   non-affine matrix in [Motor](Planar/Motor.lean) reverses the sign
+   and shears the denominator. [Knife](Planar/Knife.lean) sums any
+   number of consecutive firings. [LiftOff](Planar/LiftOff.lean) gives
+   translation, [Timer](Planar/Timer.lean) removes a fixed cost, and
+   [Trades](Planar/Trades.lean) gives the two division traces.
+   [Reader](Planar/Reader.lean) and the [certificate](Planar/Splits.lean)
+   exclude all unintended division exits.
 
 The numerical graph computes **backwards**. Multiplying by 3/2 trades
 a factor of two for a three. Multiplying by 4/3 trades a three for
@@ -49,7 +50,7 @@ two twos. Their order changes the control but not the net trade.
    arbitrary products to the numerical graph in both directions.
    [ShuttleEnd](Planar/ShuttleEnd.lean) gives the primitive-recursive
    rank-one input, the nonempty-word reduction and
-   `Planar.Shuttle.planar_6`.
+   `Planar.Shuttle.planar_5`.
 
 The bound counts matrices, not bits. Even the set of slot primes alone
 has more than 10³² elements. [Earlier proofs](Archive.md) include
