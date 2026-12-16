@@ -12,7 +12,7 @@ variable {g : Scale} {target n k t a m : Nat} {c : Clock} {r : Reading} {long : 
   {d : Int} {v b : Rat}
 
 theorem Head.literal (pos : 0 < k) (unit : d = 1 ∨ d = -1)
-    (den : Low c.z b 1) (price : Price c b 800) : Head c k d d b := by
+    (den : Minor c b 1) (price : Price c b 800) : Head c k d d b := by
   have mag : |d| = 1 := by rcases unit with rfl | rfl <;> decide
   exact ⟨pos, by omega, by omega, low_literal c d, den,
     (Price.literal d).weaken (by omega), price⟩
@@ -66,9 +66,9 @@ private theorem Lens.strip (lens : Lens g target c r) (far : 0 < t) (tag : t%41 
   have hit := lens.tick (long := long) start (by rw [mul_one]; exact seen)
   let y := c.echo (t+f) - c.Z^f
   have high : Head c f (-1) (-1+c.Z^t) y := by
-    have small : Low c.z (c.Z^t) 0 := by
+    have small : Minor c (c.Z^t) 0 := by
       simpa only [mul_one] using Price.one.distant (c := c) far
-    have low : Low c.z (c.Z^f) 0 := by
+    have low : Minor c (c.Z^f) 0 := by
       simpa only [mul_one] using Price.one.distant (c := c) pos
     refine ⟨pos, by decide, by decide, low_more ?_ small,
       low_less start.back low, ?_, ((c.echo_price _).sub (Price.power c f)).weaken (by decide)⟩

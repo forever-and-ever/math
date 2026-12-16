@@ -318,6 +318,7 @@ file owns the mathematical stock.
 | [`R32-S39`](#r32-s39-reset-companion-and-bilateral-shadow) | structure theorem and obstruction | every first-hit terminal address has a canonical reset companion transmuting reverse content, but its bilateral shadow need not contract even once | formalized core; audited strengthening | active |
 | [`R32-S40`](#r32-s40-binary-affine-syracuse-collapse) | structure theorem and obstruction | parity-selected affine reachability is decidable outside one mixed-slope signed Syracuse family, where only nonhomomorphic carry dynamics remains | audited | active |
 | [`R32-S41`](#r32-s41-parabolic-rational-subset-normal-form) | reduction and obstruction | PI₂ is a parabolic rational-subset problem, already containing fixed-subset shortcut Collatz inside the rank-two affine cusp `ℤ[1/6]⋊ℤ²` | audited | active |
+| [`R32-S83`](#r32-s83-fixed-rational-subset) | obstruction | membership in a fixed rational subset of SL₂(ℤ[1/2]) is undecidable even on translation powers | formalized | graduated |
 | [`R32-S42`](#r32-s42-non-pure-cubic-endpoints-and-false-waits) | structure theorem and obstruction | actual singular endpoints support free selected dynamics, but a clean one-singular family has an exact zero made solely from unselected unit waits | formalized core; audited strengthening | active |
 | [`R32-S43`](#r32-s43-cubic-defect-norm-and-thue-throat) | structure theorem and decidable stratum | the normalized cubic flag defect has zeros exactly at waits `0,1,5,14`, via a conserved norm and the exceptional discriminant-`-23` Thue equation | formalized core; audited completion | graduated |
 | [`R32-O19`](#r32-o19-projective-queue-centralizer-obstruction) | obstruction | an injective homomorphic projective word store with finite controller cannot recurrently delete and append queue data | audited | graduated |
@@ -15615,8 +15616,8 @@ of coefficient and determinant primes,
 where `Bₛ` is the explicitly finitely generated upper-triangular subgroup of
 `GL₂(ℤ[S⁻¹])`. Thus arbitrary PI₂, and hence normalized GPI₂, is one effective
 identity-membership question for a rational subset of an `S`-arithmetic matrix group. Uniform
-decidability of that problem, here named SARSM₂, would decide the rank-(2,2) profile; no such
-theorem is imported or claimed.
+decidability of that problem, here named SARSM₂, would decide the rank-(2,2) profile.
+[R32-S83](#r32-s83-fixed-rational-subset) disproves SARSM₂.
 
 The fixed shortcut-Collatz projectivities already generate
 
@@ -15645,9 +15646,8 @@ translation sums.
 
 **Scope:** the parabolic reduction, cusp computation, fixed-subset equivalence, and freeness
 argument are independently audited. Claims about the current literature remain reported, not
-theorem evidence. Neither SARSM₂, Collatz decidability, nor an undecidability reduction is supplied.
-No broad rational-subset infrastructure was added to Lean; the existing formal predecessor and
-GPI₂ compilers are the kernel-checked consumers.
+theorem evidence. This normal form alone supplies neither a decision procedure nor
+an undecidability reduction for the cusp.
 
 **Artifact:**
 [`m32-parabolic-rational-subset-2026-08-11.md`](audits/m32-parabolic-rational-subset-2026-08-11.md).
@@ -15659,6 +15659,34 @@ undecidability theorem must cross the fixed two-branch Collatz boundary without 
 **Next:** decide rational-subset membership for `ℤ[1/6]⋊ℤ²` or the narrower fixed subset
 `R`, find a sound reduction into that fixed pair, or identify additional normalization structure
 that makes GPI₂ smaller than ambient SARSM₂.
+
+### R32-S83: Fixed rational subset
+
+**Kind:** obstruction
+**Evidence:** formalized
+**Disposition:** graduated
+
+For every integer p ≥ 2 take U = [[1,1],[0,1]] and J = [[0,−p],[1/p,0]].
+For one fixed regular language over U and J, both exact membership of Uᴺ
+and projective incidence from −N to 0 are undecidable. Appending a spelling
+of U⁻ᴺ gives the variable-automaton identity question of
+[R32-S41](#r32-s41-parabolic-rational-subset-normal-form). Thus SARSM₂ is
+false already at the single inverted prime 2.
+
+**Scope:** the automaton cannot be removed by simply taking all products:
+the word Uᴺ then solves both queries. The affine cusp and the narrower
+positive-monoid intersection are not decided by this result.
+
+**Artifact:** [Proof](binary_rational_subset.html) and
+[Lean reduction](planar/Planar/RelayEnd.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+**Use:** rule out decision arguments for arbitrary automata over rational
+planar matrices.
+
+**Next:** for unrestricted incidence, enforce the state transitions in the
+action of two matrices, or prove a decision theorem specific to products of
+two letters without external control.
 
 ### R32-S42: Non-pure cubic endpoints and false waits
 

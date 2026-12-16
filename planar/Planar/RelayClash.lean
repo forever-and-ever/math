@@ -24,7 +24,7 @@ private theorem Lens.early (lens : Lens g target c r)
   let b := 1+c.Z^f*c.echo i
   let u := c.echo i-c.Z^m
   have source := Head.double c pos (pos.trans wide)
-  have low : Low c.z (c.Z^m) 0 := by
+  have low : Minor c (c.Z^m) 0 := by
     simpa only [mul_one] using Price.one.distant (c := c) gap
   have head : Head c f 1 u b := Head.unit pos (low_less source.front low)
     ((c.echo_price _).sub (Price.power _ _)) (by decide) source.back source.den
@@ -36,8 +36,8 @@ private theorem Lens.early (lens : Lens g target c r)
   let a := (1-c.Z^f)+c.Z^(f-m)*c.echo i
   have charge : Price c a 4 :=
     (Price.one.sub (Price.power c f)).add ((c.echo_price _).shift _)
-  have quiet : Low c.z a 1 := by
-    have step : Low c.z (c.Z^f) 0 := by
+  have quiet : Minor c a 1 := by
+    have step : Minor c (c.Z^f) 0 := by
       simpa only [mul_one] using Price.one.distant (c := c) pos
     exact low_more (low_less (low_one c) step)
       ((c.echo_price i).distant (Nat.sub_pos_of_lt small))

@@ -19,7 +19,7 @@ variable {g : Scale} {c : Clock} {r : Reading} {target n k f j : Nat} {v b y : R
 theorem Clock.echo_ne (c : Clock) (i : Nat) : c.echo i ≠ 0 :=
   (add_pos (by decide : (0 : Rat) < 1) (pow_pos c.pos i)).ne'
 
-theorem Clock.echo_low (c : Clock) (pos : 0 < k) : Low c.z (c.echo k) 1 :=
+theorem Clock.echo_low (c : Clock) (pos : 0 < k) : Minor c (c.echo k) 1 :=
   low_more (low_one c) (by simpa only [mul_one] using Price.one.distant (c := c) pos)
 
 theorem Clock.echo_price (c : Clock) (k : Nat) : Price c (c.echo k) 2 :=
@@ -51,8 +51,8 @@ theorem Price.flip {m : Int} (h : Price c v m) (j : Nat) :
   · rw [e, Int.cast_one, one_mul]
     exact h
 
-theorem low_flip (h : Low c.z v d) (j : Nat) :
-    Low c.z ((flip j : Rat)*v) (flip j*d) := by
+theorem low_flip (h : Minor c v d) (j : Nat) :
+    Minor c ((flip j : Rat)*v) (flip j*d) := by
   rcases flip_sign j with e | e
   · rw [e, Int.cast_neg, Int.cast_one, neg_one_mul, neg_one_mul]
     exact low_neg h
@@ -65,7 +65,7 @@ structure Burst (c : Clock) (target : Nat) (r : Reading) (n k : Nat) (v b : Rat)
   distance : k = f + j*beat
   room : beat < f
   sum : c.echo beat*y = c.echo beat*b + ((flip j : Rat)*c.Z^f - c.Z^(k+beat))*v
-  low : Low c.z (c.echo beat*y) 1
+  low : Minor c (c.echo beat*y) 1
   exit : Expose target r n f (flip j*d)
     (((flip j : Rat)*v - ↑(flip j*d)*y)/y)
 
@@ -80,7 +80,7 @@ private theorem before (h : Head c k d v b) (j : Nat) (gap : 0 < f) :
       (b + c.Z^beat*b) - (c.Z^(f+beat)*((flip j : Rat)*v) + c.Z^(k+beat)*v) := by
     unfold prior Clock.echo
     ring
-  have u : Low c.z (c.echo beat*v) d := by
+  have u : Minor c (c.echo beat*v) d := by
     rw [Clock.echo, add_mul, one_mul]
     exact low_more h.front (h.num.distant pos)
   refine ⟨gap, ?_, ?_, low_neg (low_flip u j), ?_, ((h.num.echo beat).flip j).neg, ?_⟩
@@ -120,7 +120,7 @@ private theorem sweep (flash : Flash g target c r) (h : Head c k d v b)
       exact next
     · let y := u / c.echo beat
       have clear : c.echo beat*y = u := mul_div_cancel₀ _ (c.echo_ne beat)
-      have lo : Low c.z u 1 := low_less test.back (test.num.distant gap)
+      have lo : Minor c u 1 := low_less test.back (test.num.distant gap)
       refine ⟨j, f, y, dist, (seed_high g).trans_le room, clear.trans endAt,
         by rw [clear]; exact lo, ?_⟩
       change Expose target r n f (- -(flip j*d)) ((-a + ↑(-(flip j*d))*u)/u) at hit

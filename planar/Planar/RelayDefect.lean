@@ -54,8 +54,8 @@ theorem Lens.space (lens : Lens g target c r) (h : Head c k d v b)
   obtain ⟨_, _, _, out⟩ := Flash.burst lens.flash h run
   exact out.room.trans_le (by rw [out.distance]; exact Nat.le_add_right _ _)
 
-theorem Head.unit {m : Int} (pos : 0 < k) (low : Low c.z v 1) (light : Price c v m)
-    (small : m ≤ 800) (den : Low c.z b 1) (cost : Price c b 800) :
+theorem Head.unit {m : Int} (pos : 0 < k) (low : Minor c v 1) (light : Price c v m)
+    (small : m ≤ 800) (den : Minor c b 1) (cost : Price c b 800) :
     Head c k 1 v b :=
   ⟨pos, by decide, by decide, low, den, light.weaken small, cost⟩
 
@@ -80,7 +80,7 @@ theorem Late.price {m : Int} (h : Late c k x m) : Price c x m := by
   obtain ⟨_, rfl, cost⟩ := h
   exact cost.shift k
 
-theorem Late.low {m : Int} (h : Late c k x m) (pos : 0 < k) : Low c.z x 0 := by
+theorem Late.low {m : Int} (h : Late c k x m) (pos : 0 < k) : Minor c x 0 := by
   obtain ⟨_, rfl, cost⟩ := h
   exact cost.distant pos
 
@@ -91,9 +91,9 @@ structure Defect (c : Clock) (w b : Rat) : Prop where
 
 private theorem fault_head (front : Late c (beat+1) (w-1) 6)
     (back : Late c (beat+1) (b-c.echo beat) 27) (pos : 0 < f) : Head c f 1 w b := by
-  have hw : Low c.z w 1 := by
+  have hw : Minor c w 1 := by
     simpa only [add_sub_cancel] using low_more (low_one c) (front.low (by omega))
-  have hb : Low c.z b 1 := by
+  have hb : Minor c b 1 := by
     simpa only [add_sub_cancel] using
       low_more (c.echo_low (show 0 < beat by decide)) (back.low (by omega))
   have a := Price.one.add front.price

@@ -167,6 +167,7 @@
           <p><strong>Only <math><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo></math> remains open.</strong> The proof of <math><msub><mi>M</mi><mn>3</mn></msub><mo>(</mo><mn>2</mn><mo>)</mo></math> uses an invertible matrix and one of rank two. The following reduction involves a different rank profile. Given three planar integer matrices, one can compute two pairs of three-dimensional integer matrices. All four output matrices have rank two. The triple is mortal if and only if at least one pair is mortal. Neither pair depends on the answer for the other.</p>
           <p>Why two? In the hard case there is one rank-one matrix. Its image line must reach its kernel line under the other two matrices. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReverseEdge.lean">construction in two planes</a> converts this to a single pair unless the starting line is exceptional in both orders of the two generators. There are at most two such lines. If a move from one to the other is possible, then both moves from the first stay in that set. A shortest successful path cannot repeat a line. After checking hits inside the set, at most two exits need testing.</p>
           <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/m32-two-query-genericization-2026-08-09.md">Two-exit argument</a> and two-plane construction by GPT-5.6 Sol. Orbit bound, decision procedures and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Undecidability/PlanarReduction.lean">formal reduction on integer inputs</a> by Astra 6.3. Elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+          <p>With <a href="/math/matrix_mortality/binary_rational_subset/#result">one fixed finite automaton</a> restricting the order of two fixed planar maps, reaching zero from a given negative integer is undecidable. The same automaton gives a rational subset of the determinant-one dyadic matrices with undecidable membership. For mortality, however, every word between consecutive rank-one factors is allowed.</p>
           <p>The unresolved rank-(2, 2) case contains <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz reachability</a>. The <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a> gives a different orbit question in a restricted family of rank-(3, 2) pairs. Undecidability for the full rank-(3, 2) class does not decide either orbit question.</p>
         </section>
 
@@ -221,7 +222,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/shortcut_collatz_incidence/#result">Shortcut-Collatz incidence</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#mortality-compiler">Rank-two incidence compiler</a></dd>
+                    <dd><a href="/math/matrix_mortality/binary_rational_subset/#result">Undecidable membership in a fixed rational subset</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#result">Shortcut-Collatz incidence</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#mortality-compiler">Rank-two incidence compiler</a></dd>
                   </div>
                 </dl>
               </li>
@@ -712,6 +713,21 @@
               <h3 id="theorems">Other Theorems and Earlier Bounds<a class="fragment-link" href="#theorems" aria-label="Link to this section">#</a></h3>
               <p>The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.</p>
               <ol class="module-grid">
+              <li class="module-node" data-node-id="mm/binary-rational-subset">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/binary_rational_subset/#result"><b>Undecidable membership in a fixed rational subset</b></a>
+                </p>
+                <p class="module-summary">With one fixed finite automaton on two planar letters, even membership of a given power of the translation is undecidable.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">Two-generator projective incidence</a></dd>
+                  </div>
+                </dl>
+              </li>
               <li class="module-node" data-node-id="mm/m3-3">
                 <p class="module-kind">
                   <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem

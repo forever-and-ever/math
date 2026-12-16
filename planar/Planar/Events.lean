@@ -94,8 +94,9 @@ def offRegister (s : Band) (k : Int) : Bool :=
     | some r => (k-r)%41 != 12
 
 /-- The cost bounds control the real tails; the low coefficient tests divisibility. -/
-def pulseLaw (z : R) (h : Int) (x : Live) (lane : Band) (k : Int) : Prop :=
-  ∀ d v b, (0 : Int)<k → d≠0 → |d|<100 → Low z v d →
+def pulseLaw (z : R) (h : Int) (x : Live) (lane : Band) (k : Int)
+    (A : Subring Rat := localRing) : Prop :=
+  ∀ d v b, (0 : Int)<k → d≠0 → |d|<100 → Low z v d A →
     Funded z v 800 → Funded z b 800 →
     x lane ((z : Rat)^k*v) b → event z h x lane k d v b
 
@@ -104,8 +105,8 @@ def Follows (z : R) (h : Int) (x : Live) : Prop :=
   ∀ lane k, pulseLaw z h x lane k
 
 /-- The division proof needs only gaps that cannot return at the register phase. -/
-def OffRegisterLaw (z : R) (h : Int) (x : Live) : Prop :=
-  ∀ lane k, offRegister lane k → pulseLaw z h x lane k
+def OffRegisterLaw (z : R) (h : Int) (x : Live) (A : Subring Rat := localRing) : Prop :=
+  ∀ lane k, offRegister lane k → pulseLaw z h x lane k A
 
 /-- The output is the same fraction of the total as the first gap. -/
 def Landings (z : R) (x : Live) (a b : Int) : Prop :=

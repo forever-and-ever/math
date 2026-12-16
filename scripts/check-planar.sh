@@ -27,7 +27,9 @@ frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight 
   Motor Link Pulse Gap Margin GeometricSum ReflectionStep Reader Tail Jam Noise LiftOff
   Timer Invoice Opening Inverse Route Return Trades Lift Mesh ShuttleEnd
   RelayMass RelayLook RelayBlast RelayDivision RelayDefect RelaySpill RelayCharge
-  RelayClash RelayRise RelayRead RelayScore RelayMatch RelayFocus RelayPlay RelaySing)
+  RelayClash RelayRise RelayRead RelayScore RelayMatch RelayFocus RelayPlay RelaySing
+  RelayLanguage RelayWheel RelayRails RelayExpand RelayBinary RelayCover
+  RelayWord RelayStrike RelayTrim RelaySubset RelayEnd)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)

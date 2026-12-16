@@ -54,6 +54,31 @@ pulse paths via the slot layout, guards and effective emitter is
 [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
+## Two planar letters with regular control
+
+[RelayEnd](planar/Planar/RelayEnd.lean) proves `Planar.Relay.binary`:
+for each integer p ≥ 2 a single regular language over U and J has
+undecidable incidence at zero from −N and undecidable exact membership
+of Uᴺ. `script_hard` reduces halting on input zero to both predicates.
+These are [regularly constrained products](binary_rational_subset.html#result),
+not unrestricted mortality.
+
+- [RelayBinary](planar/Planar/RelayBinary.lean) instantiates the arithmetic
+  with integer remainders modulo p¹⁰. The generalized certificate
+  [classify_over](planar/Planar/ExactDivisions.lean) works with leading
+  coefficients in any rational subring containing the tick base.
+- [RelayExpand](planar/Planar/RelayExpand.lean) expands the pulse paths
+  to a finite graph. [RelayCover](planar/Planar/RelayCover.lean) absorbs
+  orientation changes in one bit, and [RelayWord](planar/Planar/RelayWord.lean)
+  proves regularity independently of the query.
+- [RelayStrike](planar/Planar/RelayStrike.lean) proves incidence, including
+  the exact scale on a successful column. [RelaySubset](planar/Planar/RelaySubset.lean)
+  converts this to equality on every rational column by a lower triangular prefix.
+
+The [axiom snapshot](planar/Frontier.txt) covers the reduction. Enumeration
+of accepted words for the upper bound is an ordinary mathematical argument.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Decidable border and two rank-two queries
 
 [`mortality_decidable`](MatrixMortality/Undecidability/MortalityDecision.lean)

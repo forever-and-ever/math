@@ -26,6 +26,11 @@ The case of two rank-two matrices in dimension three is unresolved.
 to a decider for that rank profile would decide M₂(3). The proof for
 ranks three and two does not answer those queries.
 
+A [fixed finite automaton](binary_rational_subset.html#result) on two planar
+maps makes projective incidence undecidable. Even exact membership of
+a translation in the resulting rational subset of SL₂(ℤ[1/2]) is undecidable.
+The restriction to accepted words is essential to this proof.
+
 Two fixed affine maps on the rational line can read bits and write a pattern.
 A third matrix changes the denominator. The same pair of affine maps checks
 every transition by testing the input both on the real line and modulo a prime.
@@ -62,6 +67,7 @@ Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 - [Mathematics index](math.html)
 - [Matrix mortality landing page](matrix_mortality.html)
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
+- [Undecidable membership in a fixed rational subset of SL₂(ℤ[1/2])](binary_rational_subset.html)
 - [M₂(4)](planar_mortality.html): 3 fixed matrices and one variable rank-one matrix
 - [M₃(2)](m3_2.html): a rank-two cut and an invertible clock
 - [M₃(3)](m3_3.html): `Z₃(2)` with fixed controls and row, and `M₃(3)`

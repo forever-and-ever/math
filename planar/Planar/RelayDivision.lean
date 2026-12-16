@@ -16,7 +16,7 @@ variable {g : Scale} {target n k j f : Nat} {c : Clock} {r : Reading} {d : Int} 
 /-- The certificate may rescale both coordinates, but it always
 asks for a denominator with constant term one. -/
 def active (c : Clock) (r : Reading) (n : Nat) : Live :=
-  fun s a b => Low c.z b 1 ∧ r (.band s) n (a/b)
+  fun s a b => Minor c b 1 ∧ r (.band s) n (a/b)
 
 theorem fee_far (long : Bool) : 180 * beat < fee long := by cases long <;> decide
 
@@ -131,7 +131,7 @@ private theorem Lens.test (lens : Lens g target c r) {s : Band}
     exact ⟨by omega, .inr (.inr (.inr pay))⟩
 
 theorem Lens.law (lens : Lens g target c r) (n : Nat) :
-    OffRegisterLaw c.z beat (active c r n) := by
+    OffRegisterLaw c.z beat (active c r n) c.ring := by
   intro s t off d v b pos nz small num fv fb seen
   obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le pos.le
   obtain ⟨den, hit⟩ := seen
@@ -152,7 +152,7 @@ theorem Lens.divide (lens : Lens g target c r) {a t : Nat}
       ((a : Int)%82 = 50 ∧ (t : Int)%82 = 44 ∧ d = -1) := by omega
   have high := beat_pos
   have tag := beat_phase
-  obtain ⟨rates, _, pay⟩ := classify_off_register c.nz (lens.law n) (by omega)
+  obtain ⟨rates, _, pay⟩ := classify_over c.nz c.mem (lens.law n) (by omega)
     (by omega) (by omega) (by omega) tags hit
   rw [zpow_natCast] at pay
   exact ⟨by omega, pay⟩

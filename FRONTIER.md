@@ -39,6 +39,15 @@ gives a Lean-checked implication: **undecidability of M₂(3) would imply
 undecidability of the two-rank-two profile of M₃(2)**. The mixed-rank
 proof does not run in reverse.
 
+The general rational-subset route in
+[R32-S41](SALVAGE.md#r32-s41-parabolic-rational-subset-normal-form)
+is ruled out by [R32-S83](SALVAGE.md#r32-s83-fixed-rational-subset).
+A single automaton on two planar letters suffices even for undecidable
+exact membership on the powers of a translation. For this pair every
+such query succeeds if we forget the automaton. A decision procedure
+must exploit the unrestricted positive monoid, while an undecidability
+proof needs a way to enforce the order without the automaton.
+
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
 operation in this coordinate. One possible route is to seek affine
@@ -3480,8 +3489,8 @@ source set. See
 The opposing GPI₂ decision route now has an exact ambient normal form. After an effective
 rational basis change and localization at finitely many primes, arbitrary projective incidence
 is identity membership in a rational subset of `GL₂(ℤ[S⁻¹])`, formed from the positive monoid
-and one explicit upper-triangular coset. A uniform rational-subset algorithm would settle this
-lane, but the supposedly elementary solvable side already contains the obstruction. The fixed
+and one explicit upper-triangular coset. The [fixed-language theorem](binary_rational_subset.html#result)
+rules out a uniform rational-subset algorithm. Even the solvable side contains an obstruction. The fixed
 Collatz projectivities generate the metabelian cusp `Γ₆=ℤ[1/6]⋊ℤ²`; pointwise shortcut
 Collatz is membership of a variable translation in one fixed rational subset `R=PK` of `Γ₆`.
 The positive monoid is free. What is hard is its ordered intersection with the parabolic coset,

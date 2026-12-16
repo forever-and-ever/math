@@ -1,4 +1,4 @@
-import Planar.RelaySing
+import Planar.RelayEnd
 import Verification.Audit
 
 verify_environment Planar
@@ -62,6 +62,7 @@ verify_environment Planar
 #print axioms Planar.Shuttle.positive_reachable
 #print axioms Planar.Shuttle.mortal_iff
 #print axioms Planar.Shuttle.planar_4
+#print axioms Planar.Sieve.Calendar.classify_over
 #print axioms Planar.Relay.Lens.law
 #print axioms Planar.Relay.Lens.divide
 #print axioms Planar.Relay.Lens.contract
@@ -70,3 +71,10 @@ verify_environment Planar
 #print axioms Planar.Relay.trace.lens
 #print axioms Planar.Relay.sing
 #print axioms Planar.Relay.score
+#print axioms Planar.Relay.controlled
+#print axioms Planar.Relay.script_regular
+#print axioms Planar.Relay.incidence
+#print axioms Planar.Relay.powers
+#print axioms Planar.Relay.query_effective
+#print axioms Planar.Relay.script_hard
+#print axioms Planar.Relay.binary

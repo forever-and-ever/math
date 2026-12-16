@@ -78,12 +78,12 @@ def trace (g : Scale) (c : Clock) (target : Nat) : Reading :=
 variable {g : Scale} {c : Clock} {s t : Cursor} {n k target : Nat} {d e : Int}
   {a b u v x y : Rat}
 
-theorem low_mul (h : Low c.z x d) (l : Low c.z y e) : Low c.z (x*y) (d*e) := by
+theorem low_mul (h : Minor c x d) (l : Minor c y e) : Minor c (x*y) (d*e) := by
   obtain ⟨i, rfl⟩ := h
   obtain ⟨j, rfl⟩ := l
-  exact ⟨(d : R)*j + i*e + c.z*i*j, by push_cast; ring⟩
+  exact ⟨(d : c.ring)*j + i*e + (⟨_, c.mem⟩ : c.ring)*i*j, by push_cast; ring⟩
 
-theorem low_delay (h : Low c.z x d) (pos : 0 < k) : Low c.z (c.Z^k*x) 0 := by
+theorem low_delay (h : Minor c x d) (pos : 0 < k) : Minor c (c.Z^k*x) 0 := by
   have step := Price.one.distant (c := c) pos
   rw [mul_one] at step
   simpa only [zero_mul] using low_mul step h
@@ -92,13 +92,13 @@ theorem face_direct (ne : s ≠ .band .reflection) (a b : Rat) : face s a b = (a
   cases s <;> try rfl
   case band lane => cases lane <;> first | rfl | contradiction
 
-theorem unface (eq : face s a b = (u, v)) (lo : Low c.z u 0) (hi : Low c.z v 1) :
-    Low c.z a 0 ∧ Low c.z b 1 := by
+theorem unface (eq : face s a b = (u, v)) (lo : Minor c u 0) (hi : Minor c v 1) :
+    Minor c a 0 ∧ Minor c b 1 := by
   by_cases mirror : s = .band .reflection
   · subst s
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj eq
-    have left : Low c.z a 0 := by simpa using low_neg lo
-    have right : Low c.z b 1 := by simpa using low_more hi left
+    have left : Minor c a 0 := by simpa using low_neg lo
+    have right : Minor c b 1 := by simpa using low_more hi left
     exact ⟨left, right⟩
   · have same : face s a b = (a,b) := by
       exact face_direct mirror a b
@@ -106,7 +106,7 @@ theorem unface (eq : face s a b = (u, v)) (lo : Low c.z u 0) (hi : Low c.z v 1) 
     exact ⟨lo, hi⟩
 
 theorem Track.low (path : Track g c target s n a b) (pos : 0 < target) :
-    Low c.z a 0 ∧ Low c.z b 1 := by
+    Minor c a 0 ∧ Minor c b 1 := by
   induction path with
   | stop =>
     have step := Price.one.distant (c := c) pos

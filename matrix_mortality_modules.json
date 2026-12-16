@@ -319,6 +319,21 @@
       "relations": []
     },
     {
+      "id": "mm/binary-rational-subset",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Undecidable membership in a fixed rational subset",
+      "summary": "With one fixed finite automaton on two planar letters, even membership of a given power of the translation is undecidable.",
+      "href": "/math/matrix_mortality/binary_rational_subset/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/shortcut-collatz-incidence",
       "kind": "reduction",
       "prominence": "load-bearing",
@@ -907,6 +922,7 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/binary-rational-subset",
         "mm/m3-3",
         "mm/m4-2",
         "mm/z3-2",

@@ -3,7 +3,7 @@ import Planar.ShuttleEnd
 /-!
 # Prices of pulse observations
 
-Use the auxiliary prime to clear Laurent shifts. The resulting integer
+Use a residue test on small integer digits to clear Laurent shifts. The resulting integer
 polynomials have bounded mass independently of the number of reflections.
 In particular they can also be read at a different, larger prime.
 -/
@@ -15,11 +15,33 @@ open Sieve Calendar
 structure Clock where
   /-- One tick in the auxiliary local ring. -/
   z : R
-  low : pole ∣ z
+  /-- The ring in which leading coefficients are compared. -/
+  ring : Subring Rat
+  mem : (z : Rat) ∈ ring
+  clear : ∀ {d : Int}, |d| ≤ 1000 → ∀ a ∈ ring, (d : Rat) = z*a → d = 0
   pos : 0 < (z : Rat)
 
 /-- A power of this rational records a gap in ticks. -/
 abbrev Clock.Z (c : Clock) : Rat := c.z
+
+/-- The actual congruence used to identify a digit. -/
+def Minor (c : Clock) (x : Rat) (d : Int) := Low c.z x d c.ring
+
+/-- The auxiliary prime supplies the small-digit test for a physical reader. -/
+def Clock.localBase (z : R) (low : pole ∣ z) (pos : 0 < (z : Rat)) : Clock where
+  z := z
+  ring := localRing
+  mem := z.property
+  pos := pos
+  clear := by
+    intro d small a mem eq
+    have line : pole^1 ∣ (d : R) := by
+      rw [pow_one]
+      exact low.trans ⟨⟨a, mem⟩, Subtype.ext (by push_cast; exact eq)⟩
+    obtain ⟨m, hit⟩ := integral_dvd line
+    have val : d = 51859*m := hit
+    have bounds := abs_le.mp small
+    omega
 
 /-- A polynomial, not a Laurent polynomial, of bounded mass. -/
 def Price (c : Clock) (v : Rat) (n : Int) : Prop :=
@@ -28,10 +50,6 @@ def Price (c : Clock) (v : Rat) (n : Int) : Prop :=
 variable {c : Clock} {x y : Rat} {d e n m : Int} {k : Nat}
 
 theorem Clock.nz (c : Clock) : c.Z ≠ 0 := c.pos.ne'
-
-theorem Clock.local_ne (c : Clock) : c.z ≠ 0 := by
-  intro h
-  exact c.nz (by change (c.z : Rat) = 0; rw [h, Subring.coe_zero])
 
 theorem Price.literal (d : Int) : Price c d |d| :=
   ⟨d, Subring.coe_intCast _ d, .literal d⟩
@@ -70,52 +88,74 @@ theorem Price.sub (h : Price c x n) (g : Price c y m) : Price c (x - y) (n + m) 
   rw [sub_eq_add_neg]
   exact h.add g.neg
 
-theorem Price.funded (h : Funded c.z x 800) (localAt : Low c.z x d) : Price c x 800 := by
+theorem Price.in_ring (h : Price c x n) : x ∈ c.ring := by
+  obtain ⟨a, rfl, cost⟩ := h
+  induction cost with
+  | literal d => rw [Subring.coe_intCast, ← Subring.coe_intCast c.ring]; exact Subtype.property _
+  | delay _ ih => rw [Subring.coe_mul]; exact c.ring.mul_mem c.mem ih
+  | add _ _ x y => rw [Subring.coe_add]; exact c.ring.add_mem x y
+  | relax _ _ ih => exact ih
+
+theorem Minor.in_ring (h : Minor c x d) : x ∈ c.ring := by
+  obtain ⟨i, rfl⟩ := h
+  exact c.ring.add_mem (by rw [← Subring.coe_intCast c.ring]; exact Subtype.property _) (c.ring.mul_mem c.mem i.property)
+
+theorem Price.funded (h : Funded c.z x 800) (localAt : Minor c x d) : Price c x 800 := by
   obtain ⟨k, a, eq, cost⟩ := h
-  obtain ⟨b, line⟩ := localAt
-  have val : ((d + c.z*b : R) : Rat) = x := by rw [line]; push_cast; rfl
-  have same : a = c.z^k * (d + c.z*b) := Subtype.ext <| by
-    rw [Subring.coe_mul, Subring.coe_pow, val, eq]
-  exact ⟨_, val, Cost.clear c.local_ne c.low (same ▸ cost) (by decide)⟩
+  have paid : Price c (c.Z^k*x) 800 := ⟨a, eq.symm, cost⟩
+  clear eq a cost
+  induction k with
+  | zero => simpa only [pow_zero, one_mul] using paid
+  | succ k ih =>
+    obtain ⟨v, line, mass⟩ := paid
+    obtain ⟨e, r, digit, bound, tail⟩ := mass.strip
+    have val : c.Z * (c.Z^k*x) = e + c.Z*r := by
+      rw [← mul_assoc, ← pow_succ', ← line, digit]
+      push_cast; rfl
+    have live : c.Z^k*x ∈ c.ring :=
+      c.ring.mul_mem (c.ring.pow_mem c.mem _) localAt.in_ring
+    have known := (show Price c r 800 from ⟨r, rfl, tail⟩).in_ring
+    have empty : e = 0 :=
+      c.clear (bound.trans (by decide)) _ (c.ring.sub_mem live known)
+        (by linear_combination -val)
+    have same : c.Z^k*x = r := mul_left_cancel₀ c.nz (by
+      rw [val, empty, Int.cast_zero, zero_add])
+    exact ih ⟨r, same.symm, tail⟩
 
-theorem Price.in_ring (h : Price c x n) : x ∈ localRing := by
-  obtain ⟨a, rfl, _⟩ := h
-  exact a.property
-
-theorem Price.distant (h : Price c x n) (pos : 0 < k) : Low c.z (c.Z^k * x) 0 := by
-  obtain ⟨u, rfl, _⟩ := h
+theorem Price.distant (h : Price c x n) (pos : 0 < k) : Minor c (c.Z^k * x) 0 := by
   obtain ⟨i, rfl⟩ := Nat.exists_eq_succ_of_ne_zero pos.ne'
-  exact ⟨c.z^i * u, by rw [pow_succ', mul_assoc, Int.cast_zero, zero_add]; push_cast; rfl⟩
+  exact ⟨⟨_, (h.shift i).in_ring⟩, by rw [pow_succ', mul_assoc, Int.cast_zero, zero_add]⟩
 
-theorem low_literal (c : Clock) (d : Int) : Low c.z d d :=
+theorem low_literal (c : Clock) (d : Int) : Minor c d d :=
   ⟨0, by simp⟩
 
-theorem low_one (c : Clock) : Low c.z 1 1 := by simpa using low_literal c 1
+theorem low_one (c : Clock) : Minor c 1 1 := by simpa using low_literal c 1
 
-theorem low_neg (h : Low c.z x d) : Low c.z (-x) (-d) := by
+theorem low_neg (h : Minor c x d) : Minor c (-x) (-d) := by
   obtain ⟨i, rfl⟩ := h
   exact ⟨-i, by push_cast; ring⟩
 
-theorem low_add (h : Low c.z x d) (l : Low c.z y e) : Low c.z (x + y) (d + e) := by
+theorem low_add (h : Minor c x d) (l : Minor c y e) : Minor c (x + y) (d + e) := by
   obtain ⟨i, rfl⟩ := h
   obtain ⟨j, rfl⟩ := l
   exact ⟨i + j, by push_cast; ring⟩
 
-theorem low_more (h : Low c.z x d) (l : Low c.z y 0) : Low c.z (x + y) d := by
+theorem low_more (h : Minor c x d) (l : Minor c y 0) : Minor c (x + y) d := by
   simpa only [add_zero] using low_add h l
 
-theorem low_less (h : Low c.z x d) (l : Low c.z y 0) : Low c.z (x - y) d := by
+theorem low_less (h : Minor c x d) (l : Minor c y 0) : Minor c (x - y) d := by
   rw [sub_eq_add_neg]
   exact low_more h (by simpa using low_neg l)
 
-theorem low_ne (h : Low c.z x 1) : x ≠ 0 := by
+theorem low_ne (h : Minor c x 1) : x ≠ 0 := by
   obtain ⟨b, eq⟩ := h
   intro hx
-  have e : (1 : R) = c.z * -b := Subtype.ext <| by
-    have line : (0 : Rat) = 1 + c.z * (b : Rat) := by simpa only [hx, Int.cast_one] using eq
-    push_cast
-    linear_combination -line
-  exact pole_one (c.low.trans ⟨_, e⟩)
+  have e : (1 : Int) = 0 :=
+    c.clear (by decide) _ (c.ring.neg_mem b.property) (by
+      have line : (0 : Rat) = 1 + c.z * (b : Rat) := by simpa only [hx, Int.cast_one] using eq
+      push_cast
+      linear_combination -line)
+  contradiction
 
 /-- A test at the next nonzero digit. Costs are measured on the two
 homogeneous coordinates before division. -/
@@ -124,8 +164,8 @@ structure Head (c : Clock) (k : Nat) (d : Int) (v b : Rat) (m : Int := 800)
   gap : 0 < k
   nonzero : d ≠ 0
   small : |d| < 100
-  front : Low c.z v d
-  back : Low c.z b 1
+  front : Minor c v d
+  back : Minor c b 1
   num : Price c v m
   den : Price c b n
 

@@ -64,6 +64,16 @@ The bound counts matrices, not bits. Even the set of slot primes alone
 has more than 10³² elements. [Earlier proofs](Archive.md) include
 constructions with much smaller control tables.
 
+## Two letters with a finite automaton
+
+A different use of the pulse arithmetic gives [a fixed rational subset
+with undecidable membership](../binary_rational_subset.html). The letters
+act by x ↦ x+1 and x ↦ −p²/x, with p any fixed integer at least two.
+The input is just the exponent of the translation.
+[RelayEnd](Planar/RelayEnd.lean) proves undecidability for exact matrices
+and for projective incidence with the same regular restriction.
+Dropping that restriction would make all these queries succeed.
+
 ## Verification
 
 Run `scripts/check-planar.sh frontier` from the repository root. This uses

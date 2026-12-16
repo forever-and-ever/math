@@ -34,6 +34,11 @@
     },
     {
       "kind": "result",
+      "source": "binary_rational_subset.html",
+      "route": "matrix_mortality/binary_rational_subset"
+    },
+    {
+      "kind": "result",
       "source": "shortcut_collatz_incidence.html",
       "route": "matrix_mortality/shortcut_collatz_incidence"
     },

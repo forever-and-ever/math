@@ -11,7 +11,7 @@ Only closing an exact symbolic expression can discharge a live node.
 namespace Planar.Sieve.Calendar.Node
 open Form Region Planar.Shuttle
 
-variable {z : R} {beat a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
+variable {A : Subring Rat} {z : R} {beat a b d : Int} {x : Live} {t : Node} {v : List Int} {k : Form}
 
 theorem identity_at (t : Node) (v : List Int) : t.identity.atV v=0 := by
   rw [identity,scale_at,zero_mul]
@@ -24,7 +24,8 @@ private theorem Fits.close (h : t.Fits z beat x a b v) {e : Ratio}
   · cases e <;> simp only [claim,Ratio.num,diff_at,scale_at,h.left,h.right] at eq <;> omega
   · simpa [side,line,den,Series.value,identity_at,h.left] using h.hit
 
-private theorem Fits.expose (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
+private theorem Fits.expose (hz : (z : Rat)≠0) (mem : (z : Rat) ∈ A)
+    (law : OffRegisterLaw z beat x A)
     (h : t.Fits z beat x a b v) {p w} (ok : t.front k d p w) :
     4*beat<k.atV v ∧ Pending z beat x a b (t.children k d) := by
   simp only [front,Bool.and_eq_true,bne_iff_ne,decide_eq_true_eq,beq_iff_eq] at ok
@@ -33,7 +34,7 @@ private theorem Fits.expose (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
   rw [move_at] at len
   have live := h.hit
   rw [Series.align_at z v t.num hz k] at live
-  obtain ⟨i,e⟩ := Series.isolate (z := z) h.holds rest
+  obtain ⟨i,e⟩ := Series.isolate mem h.holds rest
   rw [first] at e
   have safe : offRegister t.lane (k.atV v) := by
     have phase := k.phase v
@@ -47,7 +48,8 @@ private theorem Fits.expose (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
     (Series.budget hz v (by rw [Series.mass_align]; exact num)) (Series.budget hz v den) live
   exact ⟨pulse.1,h.next hz pulse⟩
 
-theorem Fits.advance (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
+theorem Fits.advance (hz : (z : Rat)≠0) (mem : (z : Rat) ∈ A)
+    (law : OffRegisterLaw z beat x A)
     (h : t.Fits z beat x a b v) {r : Ticket} {ts : List Node}
     (check : t.step r=some ts) : Landings z x a b ∨ Pending z beat x a b ts := by
   cases r with
@@ -82,7 +84,7 @@ theorem Fits.advance (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
     simp only [step.eq_def] at check
     split at check
     · rename_i ok
-      obtain ⟨room,next⟩ := h.expose hz law ok
+      obtain ⟨room,next⟩ := h.expose hz mem law ok
       cases shut with
       | none =>
         obtain rfl := Option.some.inj check
@@ -107,7 +109,8 @@ theorem Fits.advance (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
       exact .inl (h.close (e := e) ok.1.1 (by omega))
     · contradiction
 
-theorem discharge (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x) {ts : List Node}
+theorem discharge (hz : (z : Rat)≠0) (mem : (z : Rat) ∈ A)
+    (law : OffRegisterLaw z beat x A) {ts : List Node}
     (live : Pending z beat x a b ts) {script : List Ticket} (ok : replay script ts=some []) :
     Landings z x a b := by
   induction script generalizing ts with
@@ -124,9 +127,9 @@ theorem discharge (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x) {ts : Lis
       | none => simp [row] at ok
       | some ns =>
         rw [row] at ok
-        obtain ⟨y,mem,v,fit⟩ := live
-        rcases List.mem_cons.mp mem with rfl|old
-        · rcases fit.advance hz law row with hit|⟨i,inList,occurs⟩
+        obtain ⟨y,member,v,fit⟩ := live
+        rcases List.mem_cons.mp member with rfl|old
+        · rcases fit.advance hz mem law row with hit|⟨i,inList,occurs⟩
           · exact hit
           · exact ih ⟨i,List.mem_append_left _ inList,occurs⟩ ok
         · exact ih ⟨y,List.mem_append_right _ old,v,fit⟩ ok
