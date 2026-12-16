@@ -7,7 +7,8 @@ import MatrixMortality.ReturnGuardBoundary
 import MatrixMortality.ReturnGuardDynamics
 import MatrixMortality.ReturnGuardExamples
 import MatrixMortality.ReturnGuardSmith
-import MatrixMortality.ReturnHinge
+import MatrixMortality.ReturnMachine
+import MatrixMortality.ReturnPrime
 import MatrixMortality.ReturnSpelling
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel

@@ -9,6 +9,13 @@ mathematical proof. The following are the Lean-checked components.
   rank of the cut, first four waits and the scalar criterion
   `Hinge.mortal_iff`. [ReturnFamily](MatrixMortality/ReturnFamily.lean)
   allows any permutation selecting the rank-one return.
+- [ReturnMachine](MatrixMortality/ReturnMachine.lean) gives the all-word
+  criterion `Dial.Fit.mortal` for the rational device. Its paths retain the
+  actual matrix action at every long wait. [ReturnCone](MatrixMortality/ReturnCone.lean)
+  proves the uniform real bound; [ReturnTail](MatrixMortality/ReturnTail.lean)
+  and [ReturnFault](MatrixMortality/ReturnFault.lean) give the local error
+  and its visibility. [ReturnPrime](MatrixMortality/ReturnPrime.lean) realizes
+  the requisite local arithmetic at an odd prime.
 - [ReturnSpelling](MatrixMortality/ReturnSpelling.lean) checks the finite
   prefix census (`checked`) and three trapped preimages
   (`blocked_preimages`). These theorems evaluate Boolean predicates,
@@ -20,8 +27,8 @@ mathematical proof. The following are the Lean-checked components.
   141-instruction proof with a restricted pulse law. The source graph is
   [Scale.exact_input](planar/Planar/Carry.lean).
 
-The proof connecting the analytic estimates, cursor comparisons, slot
-layout, clock grammar and effective emitter to those components is
+The proof connecting the cursor comparisons, slot layout, clock grammar
+and effective emitter to those components is
 [not formalized](m3_2.html#verification). See
 [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
