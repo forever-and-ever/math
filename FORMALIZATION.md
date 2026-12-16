@@ -34,12 +34,22 @@ mathematical proof. The following are the Lean-checked components.
 - [HeptagonalRelay](MatrixMortality/HeptagonalRelay.lean) proves
   `Packet.route` for all six packets at every nonzero rational argument.
   `Packet.footprint` checks the support and residue bounds.
-- [classify_off_register](planar/Planar/ExactDivisions.lean) reuses the
-  141-instruction proof with a restricted pulse law. The source graph is
+- [RelayLook](planar/Planar/RelayLook.lean) specifies the observations
+  required of a cursor. [RelayDivision](planar/Planar/RelayDivision.lean)
+  derives the off-register event law and applies the 141-instruction
+  certificate. [RelaySpill](planar/Planar/RelaySpill.lean) excludes
+  extra reflections in loads and timers; [RelayRise](planar/Planar/RelayRise.lean)
+  forces exactly one extra in an increase, even on the initial progression.
+  [Lens.halts](planar/Planar/RelayRead.lean) proves that a successful
+  launch under these observation laws implies halting.
+- [RelayScore](planar/Planar/RelayScore.lean) specifies the exact signed
+  pulse paths with the input in the terminal column.
+  [RelaySing](planar/Planar/RelaySing.lean) gives exact-column completeness
+  and projective soundness (`sing`, `score`) against
   [Scale.exact_input](planar/Planar/Carry.lean).
 
-The proof connecting the cursor comparisons, slot layout, clock grammar
-and effective emitter to these results is
+The proof connecting the physical reader to the cursor observations and
+pulse paths via the slot layout, guards and effective emitter is
 [not formalized](m3_2.html#verification). See
 [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
