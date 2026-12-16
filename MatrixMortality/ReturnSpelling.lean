@@ -7,8 +7,8 @@ import Mathlib.Data.List.Basic
 Work in powers of q, with v = −1 + q⁸/(1−q⁷) to the precision used here.
 At each affine reset the running exponent is the number of toggles less
 the number of resets. An exceptional return is recorded by twice its
-normalized constant term. The rational-to-coefficient argument and the
-interpretation of the five exceptional prefixes are in the proof of M₃(2).
+normalized constant term. The connection between these calculations
+and unrestricted paths is made in the return reader.
 -/
 
 namespace MatrixMortality.ReturnSpelling
@@ -57,7 +57,8 @@ def extend (i : Nat) (p : Jet) (ds : List Int) : List (Jet × List Int) :=
       let d := (j : Int)-b
       if ds.headD 0 < 0 && d < -1 then none else some (digit p 8 d,d::ds)
 
-private def face (p : Jet) : Bool :=
+/-- Initial signs required for a gate, up to the leading orientation. -/
+def face (p : Jet) : Bool :=
   let s := p 0
   p 1 == s && p 2 == -s && p 3 == s && p 4 == -s && p 5 == s && p 6 == -s && p 7 == s
 
