@@ -80,7 +80,13 @@ Dropping that restriction would make all these queries succeed.
 three-dimensional pair **conditional on two layout certificates**.
 [Layout](Planar/RelaySites.lean) accounts for every possible choice
 up to the first pulse or gate. `Casting` supplies the reverse direction
-by balancing each allowed segment. The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
+by balancing each allowed segment. [RelaySplice](Planar/RelaySplice.lean)
+reduces these tasks to **two finite tables**. [RelayLocal](Planar/RelayLocal.lean)
+proves that the finite tables cost no extra hypothesis given one-tick
+checks with finitely many slopes, the prime-power numerator condition
+and balances for all phrases. [RelayLedger](Planar/RelayLedger.lean)
+derives the balance from signed field and activation sums.
+The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
 distinguishes these statements from the ordinary proof.
 
 ## Verification

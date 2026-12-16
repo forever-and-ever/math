@@ -70,7 +70,7 @@ theorem Walk.pair (w : Walk g s n (pack q [0,d,b,1] x)) (a : Guarded g s T D N C
 /-- A decision followed by twenty more zeros and the right guard. -/
 def socket : List ℤ := 0 :: (List.replicate 20 0 ++ [1])
 
-private theorem activated (ink : Brush g s C y) (x : ℚ) :
+theorem Brush.activated (ink : Brush g s C y) (x : ℚ) :
     pack q (List.replicate 20 0 ++ [1]) x + g.mask =
       pack q (List.replicate 20 1 ++ [1]) (x+y) := by
   have eq := pack_lift q (List.replicate 20 0) (pack q [1] x) (pack q [0] y)
@@ -88,7 +88,7 @@ theorem Walk.socket (w : Walk g s n (pack q socket x)) (a : Reader g s T D N)
       (by decide) le_rfl one (by simp)
       (by simp) back (by rw [List.length_replicate]; omega)).2.2
   · have path : Walk g s n (pack q (List.replicate 20 1 ++ [1]) (x+y)) := by
-      rw [← activated ink]
+      rw [← ink.activated]
       exact t.walk
     have lim : (1:ℤ).natAbs ≤ B+C := by omega
     exact .inr (path.wall (ds := List.replicate 20 1) (v := 1) (ink.guard a)
@@ -98,7 +98,7 @@ theorem Walk.socket (w : Walk g s n (pack q socket x)) (a : Reader g s T D N)
 theorem Brush.activate (ink : Brush g s C y) (f : g.Fit s)
     (path : Live g s (g.data (x+y))) : Live g s (g.data (pack q socket x)) := by
   have bits : Binary (List.replicate 20 1 ++ [1]) := by simp [Binary]
-  have run := (activated ink x).symm ▸ bits.live f path
+  have run := (ink.activated x).symm ▸ bits.live f path
   rw [socket,pack,Int.cast_zero]
   exact run.write f
 

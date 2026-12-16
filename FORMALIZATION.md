@@ -69,9 +69,26 @@ mathematical proof. The following are the Lean-checked components.
   choices up to the first pulse or earlier gate. [Casting](planar/Planar/RelayPhrases.lean)
   requires an [exact balance](MatrixMortality/ReturnScore.lean) for
   launch, finish and each legal segment.
+- [RelaySplice](planar/Planar/RelaySplice.lean) proves the same equivalence
+  from **two finite tables**: [Patrol](planar/Planar/RelayLeaves.lean)
+  examines a tick with one free affine parameter, and
+  [Funding](planar/Planar/RelayFare.lean) pays for each successor from a
+  set of possible predecessors. [RelayLocal](planar/Planar/RelayLocal.lean)
+  proves the converse for one-tick simulations with finitely many slopes
+  and a prime-power radix numerator. The [payment equivalence](planar/Planar/RelayFunding.lean)
+  needs only the two-sided [carry bound](planar/Planar/RelayCarry.lean),
+  not the prime-power condition.
+- [Drawing.build](planar/Planar/RelayDrawing.lean) supplies both scales
+  for integer tap and background lists. [Exhibition.panel](planar/Planar/RelaySocket.lean)
+  compiles the socket branches of a settled frame. The
+  [digit equality](planar/Planar/RelaySettled.lean) includes failed rows;
+  [Window.receipt](planar/Planar/RelayReceipt.lean) gives the strokes on
+  passing rows. [Ledger.payment](planar/Planar/RelayLedger.lean) combines
+  the train, packet, end and periodic identities: two signed sums over
+  the actual writes and displayed fields suffice for a balance.
 
 The [open formalization obligation](m3_2.html#verification) is to construct
-those certificates from the slot layout for every input and give the
+the finite tables from the slot layout for every input and give the
 computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 

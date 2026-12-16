@@ -1,4 +1,4 @@
-import Planar.RelayPhrases
+import Planar.RelayLocal
 import Verification.Audit
 
 verify_environment Planar MatrixMortality
@@ -86,3 +86,19 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Relay.Track.pending
 #print axioms Planar.Relay.Casting.dead
 #print axioms Planar.Relay.physical
+#print axioms Planar.Relay.Panel.splice
+#print axioms Planar.Relay.Patrol.layout
+#print axioms Planar.Relay.Funding.casting
+#print axioms Planar.Relay.splice
+#print axioms Planar.Relay.Exhibition.panel
+#print axioms Planar.Relay.Window.display_eq
+#print axioms Planar.Relay.Window.receipt
+#print axioms Planar.Relay.Convoy.clears
+#print axioms Planar.Relay.Ledger.payment
+#print axioms Planar.Relay.Drawing.build
+#print axioms Planar.Relay.Lattice.finite
+#print axioms Planar.Relay.Fare.reserve_finite
+#print axioms Planar.Relay.casting_iff
+#print axioms Planar.Relay.Panel.debit
+#print axioms Planar.Relay.Guards.patrol
+#print axioms Planar.Relay.local_iff

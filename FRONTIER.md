@@ -130,10 +130,13 @@ cyclic rotation.
 two affine maps, a rank-one separator at wait two and a reflection at
 wait three. All higher waits are excluded on the guarded digit windows. A regular language of
 pulse plans survives the loss of finite control at the reflection.
-[The conditional reduction](planar/Planar/RelayPhrases.lean) checks the
-physical pair against halting given exhaustive local covers and exact
-balances for legal segments. Constructing both from the slot layout
-and emitting the integer pair effectively are the remaining obligations in
+[The conditional reduction](planar/Planar/RelaySplice.lean) checks the
+physical pair against halting given [two finite tables](m3_2.html#finite-checks)
+of one-tick comparisons and payments. [Both finiteness arguments](planar/Planar/RelayLocal.lean)
+are checked: test-prime integrality for comparison prefixes with finitely
+many slopes, and a two-sided denominator bound for payments. Constructing
+the tables from the slot layout and emitting the integer pair effectively
+are the remaining obligations in
 [#12](https://github.com/forever-and-ever/math/issues/12).
 
 The [fully formalized staircase](MatrixMortality/Undecidability/MortalityFrontier.lean)
