@@ -35,10 +35,9 @@ correction is too close to the previous pulse. During division the
 [certificate](planar/Planar/Splits.lean) handles all possible burst lengths.
 
 [R32-S35](SALVAGE.md#r32-s35-positive-projective-incidence-genericization)
-gives a Lean-checked implication between the open cells: **undecidability
-of M₂(3) implies undecidability of M₃(2)**, already for two rank-two
-matrices. A decision procedure for M₂(3) would still leave the mixed
-rank profile in M₃(2).
+gives a Lean-checked implication: **undecidability of M₂(3) would imply
+undecidability of the two-rank-two profile of M₃(2)**. The mixed-rank
+proof does not run in reverse.
 
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
@@ -60,9 +59,17 @@ descriptions of the entire planar row as unresolved below predate the planar bou
 
 ## Nonplanar mortality
 
-The [nonplanar staircase](MatrixMortality/Undecidability/MortalityFrontier.lean) is
-**M₃(3), M₄(2)**. One Lean theorem covers every larger parameter pair.
-**M₃(2)** is the only open nonplanar case. The dated frontiers below are historical.
+**M₃(2)** is undecidable for ranks three and two by the
+[seven-place reader](m3_2.html#result). Its return sequence implements
+two affine maps, a rank-one separator at wait two and a reflection at
+wait three. All higher waits are excluded on the guarded digit windows. A regular language of
+pulse plans survives the loss of finite control at the reflection. The
+[formal components](FORMALIZATION.md#the-three-dimensional-pair) do not
+constitute an end-to-end Lean proof; that is the remaining obligation in
+[#12](https://github.com/forever-and-ever/math/issues/12).
+
+The [fully formalized staircase](MatrixMortality/Undecidability/MortalityFrontier.lean)
+is **M₃(3), M₄(2)** with its upward closure. The dated frontiers below are historical.
 
 Both bounds use the [signed queue](audits/signed-queue.md). Two fixed invertible
 upper triangular matrices with fixed row and varying column suffice for Z₃(2).
@@ -77,9 +84,9 @@ For the [upper-right corner](audits/triangular-corner.md), a different initial
 condition gives **R₃(2)** even with two nonsingular upper triangular integer
 matrices. A return to a zero entry does not give a zero product.
 
-M₃(2) needs a genuinely planar mechanism. With two rank-two letters the
+With two rank-two letters the
 remaining problem is projective incidence for two controls. With ranks three
-and two the plane maps are a whole sequence V Gⁿ U with one common invertible
+and two one can instead use a whole sequence V Gⁿ U with one common invertible
 three-dimensional clock G. In either case a singular plane map leaves at most
 a line. There is no longer a three-coordinate queue between successive cuts.
 

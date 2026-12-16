@@ -85,11 +85,27 @@ def event (z : R) (h : Int) (x : Live) (s : Band) (k d : Int) (v b : Rat) : Prop
        x .reflection ((z : Rat)^m*v) b) ∨
      (s=.reflection ∧ burst z h x k d v b) ∨ s=.pay)
 
+/-- A reflection now, or after a permitted wait, cannot return at phase 12.
+Any number of extra beats leaves the phase modulo 41 unchanged. -/
+def offRegister (s : Band) (k : Int) : Bool :=
+  (s != .reflection || k%41 != 12) &&
+    match waitFor s with
+    | none => true
+    | some r => (k-r)%41 != 12
+
 /-- The cost bounds control the real tails; the low coefficient tests divisibility. -/
-def Follows (z : R) (h : Int) (x : Live) : Prop :=
-  ∀ lane k d v b, (0 : Int)<k → d≠0 → |d|<100 → Low z v d →
+def pulseLaw (z : R) (h : Int) (x : Live) (lane : Band) (k : Int) : Prop :=
+  ∀ d v b, (0 : Int)<k → d≠0 → |d|<100 → Low z v d →
     Funded z v 800 → Funded z b 800 →
     x lane ((z : Rat)^k*v) b → event z h x lane k d v b
+
+/-- The planar reader checks every gap. -/
+def Follows (z : R) (h : Int) (x : Live) : Prop :=
+  ∀ lane k, pulseLaw z h x lane k
+
+/-- The division proof needs only gaps that cannot return at the register phase. -/
+def OffRegisterLaw (z : R) (h : Int) (x : Live) : Prop :=
+  ∀ lane k, offRegister lane k → pulseLaw z h x lane k
 
 /-- The output is the same fraction of the total as the first gap. -/
 def Landings (z : R) (x : Live) (a b : Int) : Prop :=

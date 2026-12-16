@@ -24,22 +24,30 @@ private theorem Fits.close (h : t.Fits z beat x a b v) {e : Ratio}
   · cases e <;> simp only [claim,Ratio.num,diff_at,scale_at,h.left,h.right] at eq <;> omega
   · simpa [side,line,den,Series.value,identity_at,h.left] using h.hit
 
-private theorem Fits.expose (hz : (z : Rat)≠0) (law : Follows z beat x)
+private theorem Fits.expose (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
     (h : t.Fits z beat x a b v) {p w} (ok : t.front k d p w) :
     4*beat<k.atV v ∧ Pending z beat x a b (t.children k d) := by
   simp only [front,Bool.and_eq_true,bne_iff_ne,decide_eq_true_eq,beq_iff_eq] at ok
-  obtain ⟨⟨⟨⟨⟨⟨pos,nz⟩,small⟩,first⟩,rest⟩,num⟩,den⟩ := ok
+  obtain ⟨⟨⟨⟨⟨⟨⟨pos,nz⟩,small⟩,first⟩,rest⟩,num⟩,den⟩,guard⟩ := ok
   have len := cert h.holds pos
   rw [move_at] at len
   have live := h.hit
   rw [Series.align_at z v t.num hz k] at live
   obtain ⟨i,e⟩ := Series.isolate (z := z) h.holds rest
   rw [first] at e
-  have pulse := law _ _ _ _ _ (by omega) nz small ⟨i,e⟩
+  have safe : offRegister t.lane (k.atV v) := by
+    have phase := k.phase v
+    have same (r : Int) : (k.atV v-r)%41=(k.c-r)%41 := by omega
+    have base : k.atV v%41=k.c%41 := by omega
+    unfold offRegister at guard ⊢
+    cases w : waitFor t.lane with
+    | none => simpa only [w,base] using guard
+    | some r => simpa only [w,base,same] using guard
+  have pulse := law _ _ safe _ _ _ (by omega) nz small ⟨i,e⟩
     (Series.budget hz v (by rw [Series.mass_align]; exact num)) (Series.budget hz v den) live
   exact ⟨pulse.1,h.next hz pulse⟩
 
-theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z beat x)
+theorem Fits.advance (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x)
     (h : t.Fits z beat x a b v) {r : Ticket} {ts : List Node}
     (check : t.step r=some ts) : Landings z x a b ∨ Pending z beat x a b ts := by
   cases r with
@@ -99,7 +107,7 @@ theorem Fits.advance (hz : (z : Rat)≠0) (law : Follows z beat x)
       exact .inl (h.close (e := e) ok.1.1 (by omega))
     · contradiction
 
-theorem discharge (hz : (z : Rat)≠0) (law : Follows z beat x) {ts : List Node}
+theorem discharge (hz : (z : Rat)≠0) (law : OffRegisterLaw z beat x) {ts : List Node}
     (live : Pending z beat x a b ts) {script : List Ticket} (ok : replay script ts=some []) :
     Landings z x a b := by
   induction script generalizing ts with

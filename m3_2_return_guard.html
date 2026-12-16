@@ -20,9 +20,9 @@
 
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
-      <strong>In the open cell M<sub>3</sub>(2), a four-parameter family of integer pairs is mortal exactly when a deterministic orbit of rational numbers, governed by a p-adic valuation, reaches 1.</strong>
+      <strong>In M<sub>3</sub>(2), a four-parameter family of integer pairs is mortal exactly when a deterministic orbit of rational numbers, governed by a p-adic valuation, reaches 1.</strong>
       <p>Each pair consists of an invertible transition and a rank-two cut. Their returns act on the projective line: the return after no transition is a rank-one separator that tests for the point 1 and resets to a fixed point, and every longer return is a Möbius map that admits exactly one wait, determined by the valuation of the current point, and sends every other wait into a trap from which 1 is unreachable. The equivalence covers every product of the two matrices. The return series has exact dimension three.</p>
-      <p>Parity, Smith-form, and valuation arguments prove large parameter regions immortal, and a two-step orbit shows that four natural measures of progress fail. None of this decides M<sub>3</sub>(2): no universal computation has been compiled into the orbit, and no decision procedure for the orbit is known.</p>
+      <p>Parity, Smith-form, and valuation arguments prove large parameter regions immortal, and a two-step orbit shows that four natural measures of progress fail. No decision procedure for this orbit is known. The <a href="/math/matrix_mortality/m3_2/#result">undecidability proof for the whole cell</a> uses a different family.</p>
     </section>
 
     <nav class="contents" aria-label="Contents">
@@ -117,8 +117,8 @@
 
           <section class="fragment-section">
           <h3 id="frontier-cell">The cell M<sub>3</sub>(2)<a class="fragment-link" href="#frontier-cell" aria-label="Link to this section">#</a></h3>
-          <p>M<sub>3</sub>(2) asks whether some nonempty product of two given 3 × 3 integer matrices is zero. Two 2 × 2 matrices are decidable <a href="#ref-bournez-branicky-2002">[Bournez–Branicky 2002]</a>, so M<sub>3</sub>(2) is the smallest open two-generator cell in the <a href="/math/matrix_mortality/#frontier">decidability table</a>.</p>
-          <p>The cell splits by the ranks of the two generators. A zero generator is mortal and two invertible generators are not. A pair with a rank-one generator reduces to zeros of scalar linear recurrences of order at most three, which are decidable; this reduction is audited in the repository but not formalized. The open part of the cell therefore consists of the <a class="glossary-term" href="/math/matrix_mortality/glossary/#rank-profile" title="The ranks of the generators of a family.">rank profiles</a> (3, 2) and (2, 2); the second contains <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. This page studies the profile (3, 2): an invertible generator <var>A</var> and a rank-two generator <var>C</var>.</p>
+          <p>M<sub>3</sub>(2) asks whether some nonempty product of two given 3 × 3 integer matrices is zero. Two 2 × 2 matrices are decidable <a href="#ref-bournez-branicky-2002">[Bournez–Branicky 2002]</a>, so M<sub>3</sub>(2) is the smallest undecidable two-generator cell in the <a href="/math/matrix_mortality/#frontier">decidability table</a>.</p>
+          <p>The cell splits by the ranks of the two generators. A zero generator is mortal and two invertible generators are not. A pair with a rank-one generator reduces to zeros of scalar linear recurrences of order at most three, which are decidable; this reduction is audited in the repository but not formalized. This leaves the <a class="glossary-term" href="/math/matrix_mortality/glossary/#rank-profile" title="The ranks of the generators of a family.">rank profiles</a> (3, 2) and (2, 2); the second contains <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz incidence</a>. This page studies a family of profile (3, 2): an invertible generator <var>A</var> and a rank-two generator <var>C</var>.</p>
 
           </section>
           <section class="fragment-section">

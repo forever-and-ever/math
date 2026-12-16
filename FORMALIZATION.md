@@ -1,6 +1,32 @@
 # Formal Verification
 
-## Decidable border and the two open cells
+## The three-dimensional pair
+
+[Mortality for two 3 × 3 matrices](m3_2.html#result) has an ordinary
+mathematical proof. The following are the Lean-checked components.
+
+- [ReturnHinge](MatrixMortality/ReturnHinge.lean) computes the determinant,
+  rank of the cut, first four waits and the scalar criterion
+  `Hinge.mortal_iff`. [ReturnFamily](MatrixMortality/ReturnFamily.lean)
+  allows any permutation selecting the rank-one return.
+- [ReturnSpelling](MatrixMortality/ReturnSpelling.lean) checks the finite
+  prefix census (`checked`) and three trapped preimages
+  (`blocked_preimages`). These theorems evaluate Boolean predicates,
+  not a specification of all rational words.
+- [HeptagonalRelay](MatrixMortality/HeptagonalRelay.lean) proves
+  `Packet.route` for all six packets at every nonzero rational argument.
+  `Packet.footprint` checks the support and residue bounds.
+- [classify_off_register](planar/Planar/ExactDivisions.lean) reuses the
+  141-instruction proof with a restricted pulse law. The source graph is
+  [Scale.exact_input](planar/Planar/Carry.lean).
+
+The proof connecting the analytic estimates, cursor comparisons, slot
+layout, clock grammar and effective emitter to those components is
+[not formalized](m3_2.html#verification). See
+[#12](https://github.com/forever-and-ever/math/issues/12).
+Astra 6.3, elicited by @eternalism_4eva.
+
+## Decidable border and two rank-two queries
 
 [`mortality_decidable`](MatrixMortality/Undecidability/MortalityDecision.lean)
 proves `PrimrecPred` for M₁(k), M_d(1) and M₂(2). It uses the same
@@ -24,17 +50,17 @@ one output is mortal. A second singular generator leaves at most four
 one-matrix orbit tests. Otherwise [first exit](MatrixMortality/ProjectiveIncidence.lean)
 selects at most two generic instances. The [integer compiler](MatrixMortality/Undecidability/PlanarLift.lean)
 also provides rank-two constant answers for the directly decided cases.
-`spatial_of_planar` gives the conditional noncomputability result; neither
-open cell is decided by this implication.
+`spatial_of_planar` gives the conditional noncomputability result; the rank-(2,2)
+case is not decided by this implication.
 
 Orbit bound, decision procedures, first-exit formalization and integer
 reduction: Astra 6.3, elicited by @eternalism_4eva. The [two-query
 argument](audits/m32-two-query-genericization-2026-08-09.md) and the
 generic reverse compiler are by GPT-5.6 Sol, elicited by @eternalism_4eva.
 
-## Nonplanar mortality frontier
+## Fully formalized nonplanar bounds
 
-[Verification.Frontier](Verification/Frontier.lean) checks the minimal cases and the
+[Verification.Frontier](Verification/Frontier.lean) checks M₃(3), M₄(2) and the
 [upward closure](MatrixMortality/Undecidability/MortalityFrontier.lean).
 `MortalityProblem.enlarge` is a primitive-recursive reduction in both parameters:
 pad by zero blocks and duplicate the first label. It requires a nonempty source

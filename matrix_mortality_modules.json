@@ -672,6 +672,32 @@
       ]
     },
     {
+      "id": "mm/m3-2",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "M₃(2) is undecidable",
+      "summary": "One invertible matrix and one rank-two cut. Four waits implement a reader and reflection; all other waits are excluded. Mathematical proof with Lean-checked components.",
+      "href": "/math/matrix_mortality/m3_2/#result",
+      "requires": [
+        "mm/singular-return-compression",
+        "mm/rank-one-separator",
+        "mm/denominator-clearing"
+      ],
+      "relations": [
+        {
+          "kind": "strengthens",
+          "target": "mm/m3-3"
+        },
+        {
+          "kind": "strengthens",
+          "target": "mm/m4-2"
+        }
+      ]
+    },
+    {
       "id": "mm/m2-4",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -870,11 +896,10 @@
     {
       "id": "support",
       "title": "Mortality Frontier",
-      "summary": "These three bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
+      "summary": "These two bounds imply every undecidable entry of the table by padding dimensions and repeating generators.",
       "nodes": [
         "mm/m2-4",
-        "mm/m3-3",
-        "mm/m4-2"
+        "mm/m3-2"
       ]
     },
     {
@@ -882,6 +907,8 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/m3-3",
+        "mm/m4-2",
         "mm/z3-2",
         "mm/r3-2",
         "mm/m3-4",
@@ -901,8 +928,8 @@
     },
     {
       "id": "m3-2",
-      "title": "The Cell M₃(2)",
-      "summary": "Exact equivalences between families of 3 × 3 pairs and arithmetic orbit questions; they do not settle the cell.",
+      "title": "Arithmetic in M₃(2)",
+      "summary": "Exact equivalences between restricted families of 3 × 3 pairs and arithmetic orbit questions.",
       "nodes": [
         "mm/valuation-guard",
         "mm/valuation-barriers",

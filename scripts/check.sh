@@ -3,6 +3,7 @@ set -euo pipefail
 
 readonly ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$ROOT"
+[[ -s semantics.md ]] || { printf '%s\n' 'Missing or empty semantics.md' >&2; exit 1; }
 export ELAN_HOME="${ELAN_HOME:-$HOME/.local/share/elan}"
 case "${XDG_CACHE_HOME:-}" in
   /*) cache_home="$XDG_CACHE_HOME" ;;

@@ -11,6 +11,7 @@
 'Planar.Prism.Machine.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Prism.Machine.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Sieve.Calendar.Funded.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.Sieve.Calendar.classify_off_register' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Sieve.Calendar.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Shuttle.drive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Planar.Shuttle.Current.next' depends on axioms: [propext, Classical.choice, Quot.sound]

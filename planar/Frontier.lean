@@ -15,6 +15,7 @@ verify_environment Planar
 #print axioms Planar.Prism.Machine.decode
 #print axioms Planar.Prism.Machine.encode
 #print axioms Planar.Sieve.Calendar.Funded.cap
+#print axioms Planar.Sieve.Calendar.classify_off_register
 #print axioms Planar.Sieve.Calendar.classify
 #print axioms Planar.Shuttle.drive
 #print axioms Planar.Shuttle.Current.next

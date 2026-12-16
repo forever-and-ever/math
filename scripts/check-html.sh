@@ -344,8 +344,8 @@ check_collection() {
   assert_xpath_count 1 \
     "$article/section[h2[@id='frontier']]//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]"
   local table_stars="$article//table[contains(concat(' ', normalize-space(@class), ' '), ' status-table ')]//strong[contains(concat(' ', normalize-space(@class), ' '), ' new-result ') and normalize-space()='U★']"
-  assert_xpath_count 16 "$table_stars"
-  assert_xpath_count 3 "$table_stars/parent::a"
+  assert_xpath_count 17 "$table_stars"
+  assert_xpath_count 2 "$table_stars/parent::a"
   local basis order column href
   basis="$article/section[h2[@id='frontier']]//table/tbody"
   while read -r order column href; do
@@ -353,8 +353,7 @@ check_collection() {
       "$basis/tr[th[normalize-space()='$order']]/td[$column]/a[@href='$href']/strong[normalize-space()='U★']"
   done <<'BASIS'
 2 4 /math/matrix_mortality/planar_mortality/#result
-3 3 /math/matrix_mortality/m3_3/#result
-4 2 /math/matrix_mortality/m4_2/#result
+3 2 /math/matrix_mortality/m3_2/#result
 BASIS
   while read -r order column; do
     assert_xpath_count 1 \
@@ -363,8 +362,10 @@ BASIS
 2 5
 2 6
 2 7
+3 3
 3 4
 3 5
+4 2
 4 3
 4 4
 4 5
@@ -437,6 +438,7 @@ check_publication binary_compilers.html 0
 check_publication m8_2.html 0
 check_publication rational_blocks.html 0
 check_publication planar_mortality.html 0
+check_publication m3_2.html 0
 check_publication m3_3.html 0
 check_publication r3_2.html 0
 check_publication m4_2.html 0

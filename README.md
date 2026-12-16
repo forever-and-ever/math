@@ -6,19 +6,25 @@ undecidable cases established here are:
 | Dimension | Matrices | Proof |
 | ---: | ---: | --- |
 | 2 | 4 | [Moving both counters in one exponent](planar/README.md) |
-| 3 | 3 | [A queue written by signed pulses](m3_3.html#scalar) |
-| 4 | 2 | [A rank drop followed by projective steering](m4_2.html) |
+| 3 | 2 | [Four waits and a seven-place reader](m3_2.html#result) |
 
 To pass to a larger dimension, append a zero block to every matrix. To increase the
-generator count, repeat one matrix. The [nonplanar frontier](Verification/Frontier.lean)
-checks the whole upward closure in Lean; the [planar proof](planar/Planar/ShuttleEnd.lean)
-uses the separately pinned Waterloo companion. The only open cases are **M₂(3)** and **M₃(2)**.
+generator count, repeat one matrix. The only open case is **M₂(3)**.
+
+The three-dimensional pair has ranks three and two. Between successive
+rank-two cuts, zero or one clock tick gives an affine map. Two ticks
+test for a halt and three change the denominator. A seven-place code
+excludes the other waits on every successful product.
+The [proof](m3_2.html) is mathematical, with [Lean-checked components](m3_2.html#verification).
+The [planar proof](planar/Planar/ShuttleEnd.lean) and the [earlier nonplanar
+bounds](Verification/Frontier.lean) M₃(3) and M₄(2) are formalized end to end.
 
 The [decidable border](MatrixMortality/Undecidability/MortalityDecision.lean) is
 primitive recursive: one dimension, one generator, or two planar matrices.
-The two open cells are linked. [Two calls](MatrixMortality/Undecidability/PlanarReduction.lean)
-to a decider for M₃(2) would decide M₂(3). Both inputs can be computed in advance,
-and every matrix sent to the decider has rank two.
+The case of two rank-two matrices in dimension three is unresolved.
+[Two nonadaptive queries](MatrixMortality/Undecidability/PlanarReduction.lean)
+to a decider for that rank profile would decide M₂(3). The proof for
+ranks three and two does not answer those queries.
 
 Two fixed affine maps on the rational line can read bits and write a pattern.
 A third matrix changes the denominator. The same pair of affine maps checks
@@ -47,7 +53,7 @@ Their other conclusions do not follow from padding: fixed-boundary correspondenc
 scalar reachability with a common first column and exact realizations of prescribed
 series. The [reading paths](matrix_mortality.html#reading) distinguish these questions.
 
-The three frontier proofs are by Astra 6.3; the rational blocks are by Astra.
+The two frontier proofs are by Astra 6.3; the rational blocks are by Astra.
 Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 [@eternalism_4eva](https://x.com/eternalism_4eva).
 
@@ -57,6 +63,7 @@ Individual articles credit the earlier work of GPT-5.6 Sol. Elicited by
 - [Matrix mortality landing page](matrix_mortality.html)
 - [Matrix mortality glossary](matrix_mortality_glossary.html): definitions and notation
 - [M₂(4)](planar_mortality.html): 3 fixed matrices and one variable rank-one matrix
+- [M₃(2)](m3_2.html): a rank-two cut and an invertible clock
 - [M₃(3)](m3_3.html): `Z₃(2)` with fixed controls and row, and `M₃(3)`
 - [R₃(2)](r3_2.html): a first return to the upper-right zero
 - [M₄(2)](m4_2.html): the signed queue with one temporary coordinate
@@ -93,7 +100,7 @@ The main project pins Lean and mathlib to `v4.33.1`; the planar compiler uses `v
 ./scripts/check.sh
 ```
 
-Use `./scripts/check.sh frontier planar` for the two proof roots covering the table, or
+Use `./scripts/check.sh proofs planar` for all the Lean components, or
 `./scripts/check.sh publication` for the release gate. Compiled artifacts and successful
 verification receipts are cached across worktrees. See [Verification Targets](BUILDING.md)
 for target names, cache placement, invalidation, and independent reproduction.

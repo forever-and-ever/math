@@ -336,6 +336,36 @@ theorem pairGenerator_isMortal_iff
           _ = 0 := Matrix.mul_zero _
       exact ⟨[0], List.cons_ne_nil _ _, by simpa [returnProduct] using return_zero⟩
 
+/-- Move any rank-one return to the separator position. All other waits are retained;
+no assumption on the ranks of the other returns is needed. -/
+theorem pairGenerator_isMortal_iff_permutedBridge
+    {K Big Interface : Type*} [Field K]
+    [Fintype Big] [DecidableEq Big] [Nonempty Big]
+    [Fintype Interface] [DecidableEq Interface] [Nonempty Interface]
+    (ambient : Square Big K) (input : Matrix Big Interface K)
+    (output : Matrix Interface Big K) (order : Equiv.Perm Nat)
+    (column row : Interface → K)
+    (ambient_unit : IsUnit ambient)
+    (mark : returnMatrix ambient input output (order 0) = Matrix.vecMulVec column row) :
+    IsMortal (pairGenerator ambient (input * output)) ↔
+      ∃ waits : List Nat,
+        bridgeScalar column row
+          (wordProduct (fun n => returnMatrix ambient input output (order (n+1))) waits) = 0 := by
+  rw [pairGenerator_isMortal_iff ambient input output ambient_unit]
+  change
+    (∃ waits, wordProduct (returnMatrix ambient input output) waits = 0) ↔ _
+  let returns := returnMatrix ambient input output
+  let rest := fun n => returns (order (n+1))
+  have separate : separatedGenerator (Matrix.vecMulVec column row) rest ∘ natEquivOption =
+      returns ∘ order := by
+    funext wait
+    cases wait with
+    | zero => exact mark.symm
+    | succ n => rfl
+  rw [← isMortal_iff_exists_wordProduct_eq_zero, ← isMortal_comp_equiv _ order,
+    ← separate, isMortal_comp_equiv]
+  exact mortal_adjoin_outer_iff rest column row
+
 /-- A physical return pair whose zero-wait return is an outer product is mortal exactly
 when one positive-return bridge vanishes. The positive returns may be singular or zero. -/
 theorem pairGenerator_isMortal_iff_positiveBridge
@@ -351,23 +381,9 @@ theorem pairGenerator_isMortal_iff_positiveBridge
     IsMortal (pairGenerator ambient (input * output)) ↔
       ∃ waits : List Nat,
         bridgeScalar column row
-          (wordProduct (fun wait => returnMatrix ambient input output (wait + 1)) waits) = 0 := by
-  rw [pairGenerator_isMortal_iff ambient input output ambient_unit]
-  change
-    (∃ waits, wordProduct (returnMatrix ambient input output) waits = 0) ↔ _
-  rw [← isMortal_iff_exists_wordProduct_eq_zero]
-  have separated_returns :
-      separatedGenerator (Matrix.vecMulVec column row)
-          (fun wait => returnMatrix ambient input output (wait + 1)) ∘
-        natEquivOption =
-          returnMatrix ambient input output := by
-    funext wait
-    cases wait with
-    | zero => simpa [separatedGenerator] using zero_return.symm
-    | succ wait => simp [separatedGenerator]
-  rw [← separated_returns, isMortal_comp_equiv]
-  exact mortal_adjoin_outer_iff
-    (fun wait => returnMatrix ambient input output (wait + 1)) column row
+          (wordProduct (fun wait => returnMatrix ambient input output (wait + 1)) waits) = 0 :=
+  pairGenerator_isMortal_iff_permutedBridge ambient input output (Equiv.refl Nat)
+    column row ambient_unit zero_return
 
 section RankOne
 

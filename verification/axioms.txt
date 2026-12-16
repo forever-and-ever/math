@@ -3691,6 +3691,20 @@
 'MatrixMortality.ReturnFamily.finiteReturnHankel_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ReturnFamily.returnHankel_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ReturnFamily.pairGenerator_isMortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnFamily.pairGenerator_isMortal_iff_permutedBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.cut_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnHinge.Hinge.mortal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReturnSpelling.checked' does not depend on any axioms
+'MatrixMortality.ReturnSpelling.blocked_preimages' depends on axioms: [propext]
+'MatrixMortality.HeptagonalRelay.Packet.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.HeptagonalRelay.Packet.footprint' depends on axioms: [propext]
 'MatrixMortality.ReturnFamily.pairGenerator_isMortal_iff_positiveBridge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

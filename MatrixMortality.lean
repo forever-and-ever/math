@@ -17,6 +17,9 @@ import MatrixMortality.FourModeArtery
 import MatrixMortality.AlternatingReaderPoison
 import MatrixMortality.InternalSandwich
 import MatrixMortality.ReturnFamily
+import MatrixMortality.ReturnHinge
+import MatrixMortality.ReturnSpelling
+import MatrixMortality.HeptagonalRelay
 import MatrixMortality.CubicReturn
 import MatrixMortality.CubicReturnNonPure
 import MatrixMortality.CubicContinuantRadix

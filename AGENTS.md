@@ -6,6 +6,7 @@ math: agentic contributions to mathematics as coherent bricks, verified to acade
 - After changing a listed publication source, manifest, or described artifact: `scripts/publish.sh` must succeed; plain push never updates live site
 
 ## invariants
+- Under formalization: `semantics.md` alone defines correctness within its scope; presume conflicting code or proofs wrong
 - Forbidden: `sorry`, `admit`, project `axiom`s, `unsafe`, `partial`, `native_decide`, `implemented_by`, `run_tac`, external declarations, equivalent apertures
 - Linter suppressions and local relaxations forbidden unless nearby comment states irreducible mathematical reason and audit permits it
 - Strictness exposes debt → repair declaration, proof, interface, docs; never weaken the check; skip opt-in linters that only compel ceremonial prose
