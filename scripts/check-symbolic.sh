@@ -22,6 +22,7 @@ readonly PYTHON_CHECKERS=(
   tools/audit_prefix_algebra.py
   tools/audit_six_state_sandwich.py
   tools/certify_cubic_source_decoder.py
+  tools/certify_positive_reciprocals.py
   tools/certify_mixed_prime_completion.py
   tools/certify_mixed_prime_context_cuts.py
   tools/certify_mixed_prime_pump_families.py
@@ -57,6 +58,7 @@ uv run --script tools/audit_mixed_prime_fork.py self-check
 uv run --script tools/audit_mixed_prime_fork.py thin 3 100
 uv run --script tools/audit_six_state_sandwich.py
 uv run --script tools/certify_cubic_source_decoder.py
+uv run --script tools/certify_positive_reciprocals.py
 uv run --script tools/certify_mixed_prime_completion.py
 uv run --script tools/certify_mixed_prime_context_cuts.py
 uv run --script tools/certify_mixed_prime_pump_families.py
