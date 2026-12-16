@@ -66,6 +66,33 @@ different test: a four-branch integer point orbit is represented by five matrice
 The reduction alone says nothing about decidability of that orbit class. The dated
 descriptions of the entire planar row as unresolved below predate the planar bound.
 
+### Recent sources, 16 December 2026
+
+[Cao and Xiao](references/cao-2026-three-pairs.md), Part II §2, give
+a two-move source for ordinary PCP(3). A short move appends bᵗW and
+advances one site. A long move appends cW and advances t+1 sites.
+The first move is short. For a walk of total distance K the output
+must have length dK and contain b at offset 1+(k−1)d for every
+landing k (offsets start at zero). This is not just a length test:
+the same walk must check its own output. A planar reduction needs to
+recover those checks from a single line incidence. The forced first
+tile also gives [fixed-boundary GPCP(3)](NOVELTY.md#subsequent-preprints-16-december-2026);
+the older assessments below predate this claim.
+
+The [minimum-rank preprint](references/cao-2026-minimum-rank.md),
+Lemma 3.1, puts a signal at both k and 2k using two fixed affine maps
+of a plane. Its homogeneous dimension is three. A single affine
+coordinate does not provide the two rates. Likewise, the two sparse
+quotient tests in [Gambhir](references/gambhir-2026-word-equations-length-constraints.md)
+require ordinary divisibility and shared variables. Independent tests
+on independently chosen words would lose that synchronization.
+
+[Wang IV](references/wang-2026-arithmeticity-two-parabolic.md) classifies
+dense rational determinant-one groups with a nontrivial unipotent.
+The issue for M₂(3) is which of those group elements are available by
+positive words. The [signed relations](references/wingsyuyi-satori-2026-short-relations.md)
+do not by themselves supply inverse letters.
+
 ## Nonplanar mortality
 
 **M₃(2)** is undecidable for ranks three and two by the

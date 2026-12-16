@@ -1,0 +1,32 @@
+# Matthew Jacques and Ian Short: Semigroups of Isometries of the Hyperbolic Plane
+
+**Citation.** Matthew Jacques and Ian Short, *Semigroups of Isometries of the Hyperbolic Plane*, International Mathematics Research Notices 2022 (9), 6403–6463; author version v5, 23 November 2020.
+
+- Work identity: DOI 10.1093/imrn/rnaa291; arXiv:1609.00576v5
+- Canonical source: <https://arxiv.org/abs/1609.00576v5>
+- Local artifact: none; no redistribution license located
+- Retrieved: 2026-12-16
+- SHA-256: not applicable
+- Access and retention: metadata only
+- Synopsis basis: record, theorem statements and selected passages; not a complete proof audit
+
+## Synopsis
+
+Semidiscreteness means the identity is not an accumulation point.
+Inverse freedom means it is absent. Together for finitely generated
+Möbius semigroups these correspond to pointwise convergence of every
+infinite sequence of partial products on the upper half-plane to an ideal
+boundary point.
+
+Theorem 1.4 classifies nonelementary pairs satisfying both conditions.
+For two parabolics their product must not be elliptic. For parabolic f
+and hyperbolic g, no fⁿg with n positive may be elliptic; a finite trace
+bound suffices. The two-hyperbolic branch uses a terminating pair update.
+Pairs passing the test preserve a proper interval strictly or lie in a
+rank-two Schottky group.
+
+## Assessment and use
+
+Geometric test for the positive monoid, not for one exact orbit.
+An infinite-order elliptic element may destroy semidiscreteness without
+witnessing an identity. No defect identified in the statement inspected.

@@ -59,6 +59,24 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Pierce11](pierce-2011-iterated-length-preserving-transducers.md) | unpublished CMU senior thesis; institutional copy | Reset and binary-toggle iterated transducers support RE-hard safety problems, but the two constructions spend respectively a large alphabet and unrestricted finite control |
 | [QSDL26](quartz-2026-planar-matrix-mortality.md) | arXiv v1; metadata only | Undecidability for exactly 5,799 planar integer matrices, with fixed full-rank family and fixed separator image |
 | [Peng26](peng-2026-identity-membership-rational-matrices.md) | Hexagon v1 preprint; CC BY 4.0 | Claims c.e.-complete identity and fixed-semigroup membership in SL₂(ℤ[1/p]) for every prime p; no bound of two generators |
+| [Halava26](halava-2026-pcp-five-verification-v2.md) | arXiv v2 preprint | Binary PCP(5) using a corrected doubling pass and the longer Rote closing guard |
+| [HS26](halava-salo-2026-pcp-four-pairs-v2.md) | arXiv v2 preprint | Four nonempty binary pairs; positional guards distinguish ordinary PCP from fixed-boundary GPCP |
+| [CX26a](cao-2026-three-pairs.md) | Zenodo 1.0 preprint | Claims ordinary PCP(3); the two-move walk samples its own output, with a forced first tile |
+| [CX26b](cao-2026-infinite-pcp.md) | Zenodo 1.0 preprint | Infinite PCP on triples without a finite solution; not a mortality witness |
+| [CX26c](cao-2026-minimum-rank.md) | Zenodo 1.0 preprint | Positive minimum ranks and a two-rate scalar test with two affine maps of a plane, not a projective line |
+| [CX26d](cao-2026-universal-slices.md) | Zenodo 1.0 preprint | Coding closed sets in parallel sections of a planar two-map attractor; not finite-word incidence |
+| [Cappallo26](cappallo-2026-universal-tag-fifteen-v2.md) | Hexagon v2 preprint | Fixed deletion-two tag source on fifteen symbols; separate local and global verification |
+| [Schroeder26](schroeder-2026-oloa144.md) | Zenodo 1.0 preprint | Residue-selected affine program modulo 144; slope exponents can have opposite signs |
+| [Gambhir26](gambhir-2026-word-equations-length-constraints.md) | arXiv v1 preprint | Two sparse quotient constraints suffice alongside existential addition, order and divisibility |
+| [Li26](li-2026-length-domains.md) | Zenodo preprint | Two reusable lengths in strict-regular equations; packs a tuple into two integer parameters |
+| [MMPS26](majumdar-2026-euclidean-reachability.md) | Zenodo preliminary draft | Contrasts subtractive-Euclid reachability on pairs with linked terminal tests on triples |
+| [Wang26I](wang-2026-freeness-rational-unipotent.md) | Hexagon v1 preprint | Trace tests for rational group freeness and discreteness with one parabolic |
+| [Wang26II](wang-2026-uniform-relations-parabolics.md) | Hexagon v1 preprint | Uniform relations on square-zero pairs and length bounds for signed words in two parabolics |
+| [WSS26III](wingsyuyi-satori-2026-short-relations.md) | GitHub v1.0.0 preprint | Signed continuants, syllable lengths and forced subwords near the Riley boundary |
+| [Wang26IV](wang-2026-arithmeticity-two-parabolic.md) | Hexagon v1 preprint | Claims congruence subgroup classification for dense rational groups with a unipotent; signed, not positive, generation |
+| [JS22](jacques-short-2022-hyperbolic-semigroups.md) | peer-reviewed IMRN; metadata only | Semidiscreteness and inverse freedom of pairs of orientation-preserving real Möbius maps |
+| [LR02](long-reid-2002-pseudomodular-surfaces.md) | peer-reviewed J. Reine Angew. Math.; metadata only | Denominator descent by cusp intervals; requires control of translations |
+| [Kravatskiy26](kravatskiy-2026-abcd-mortality.md) | online note; metadata only | Fixed-order four-power zero products over algebraic 2 × 2 matrices, not arbitrary words |
 | [HK66](ho-kalman-1966-minimal-realization.md) | peer-reviewed Regelungstechnik 1966; metadata-only local record | Minimal realization of a matrix sequence by the rank of its block Hankel matrix; context for the return realizations of `M₉(2)` and `M₈(2)` |
 | [BPS19](bell-potapov-semukhin-2019-mortality-problem.md) | MFCS 2019; journal 2021 | Independent post-correction statement of the six-generator `3 × 3` bound |
 | [Bacik25](bacik-2025-order-four-skolem.md) | peer-reviewed TheoretiCS 2025; CC-BY | Decidability of the algebraic Skolem problem through order four; definitive low-order boundary used by the `M₃(2)` rank census |

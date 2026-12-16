@@ -10,6 +10,30 @@
 Searches were run on 2026-07-21. Bibliographic nonexistence cannot be proved; this log records
 the search surface and the strongest safe language.
 
+## Subsequent preprints, 16 December 2026
+
+The July search below is historical. Three later sources concern ordinary
+binary PCP, not just the fixed-boundary variant:
+
+- [Halava](https://arxiv.org/abs/2611.29559v2), v1 on 22 November,
+  v2 on 3 December: five pairs with the longer closing guard and changes
+  to the cyclic-tag doubling pass.
+- [Halava and Salo](https://arxiv.org/abs/2612.09469v2), v1 on 6 December,
+  v2 on 10 December: four pairs, with a positional test for the start.
+- [Cao and Xiao](https://zenodo.org/records/25297734), 16 December:
+  three pairs. Part II §2 forces the first tile A. Its upper word begins
+  with a one followed by zeros, its lower word is longer, and the words
+  are unequal. Make the two words of A the left boundaries and leave all
+  three tiles selectable. The empty interior fails, and restoring A gives
+  exactly the ordinary matches. Equivalently one can remove the forced
+  last D and use right boundaries. Thus the claim implies binary GPCP(3)
+  even when the interior word may be empty and yields M₃(4) by the usual
+  separator. Their [infinite version](https://zenodo.org/records/25202792)
+  specifically excludes finite matches and cannot substitute for this step.
+
+These are preprint claims. Their formal developments have not been
+replayed here. None is needed for the July theorem.
+
 ## Channels Searched
 
 - arXiv title, abstract, and full-metadata queries for matrix mortality, generalized Post
