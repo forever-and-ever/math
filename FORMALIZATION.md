@@ -23,6 +23,14 @@ mathematical proof. The following are the Lean-checked components.
   stated bounds has an ordinary first word or one of the listed gate
   signatures. [ReturnTrap](MatrixMortality/ReturnTrap.lean) excludes
   both forms of the zero-constant preimage window.
+- [ReturnRealize](MatrixMortality/ReturnRealize.lean) proves the full
+  [parsing lemma](m3_2.html#parsing) as `Reader.read_iff`.
+  [ReturnParser](MatrixMortality/ReturnParser.lean) gives the strict
+  decrease in physical length for every continuation. This includes
+  the [preimage calculations](MatrixMortality/ReturnImages.lean) and
+  [all five exclusions](MatrixMortality/ReturnExclusions.lean).
+  [ReturnBudget](MatrixMortality/ReturnBudget.lean) sets the two scales
+  from bounds on the five digits, their quotient and the Taylor errors.
 - [HeptagonalRelay](MatrixMortality/HeptagonalRelay.lean) proves
   `Packet.route` for all six packets at every nonzero rational argument.
   `Packet.footprint` checks the support and residue bounds.
@@ -30,8 +38,8 @@ mathematical proof. The following are the Lean-checked components.
   141-instruction proof with a restricted pulse law. The source graph is
   [Scale.exact_input](planar/Planar/Carry.lean).
 
-The proof connecting the five gate exclusions, exact reading identities,
-cursor comparisons, slot layout, clock grammar and effective emitter is
+The proof connecting the cursor comparisons, slot layout, clock grammar
+and effective emitter to these results is
 [not formalized](m3_2.html#verification). See
 [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.

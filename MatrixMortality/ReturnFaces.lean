@@ -32,6 +32,27 @@ theorem Face.leading (a : Face s x h j) : Reads s 1 x (h/2) := by
     ring
   exact a.read.coarsen (by decide) ⟨half,_,fourth,by ring⟩
 
+theorem reflect_face (f : g.Fit s) {z : ℚ} (nz : z ≠ 0)
+    (tail : g.Trail s n (g.t+g.d*(1-1/z))) :
+    ∃ h j, h ≠ 4 ∧ Face s (1+(g.device.delta-z)) h j := by
+  have d := f.tuned.offset.lower (show 2 ≤ 8 by decide)
+  have near := f.mouth.near f.sign.ne (tail.inside f.window).2
+  have loc : Near s z := by
+    have eq : g.d/(g.t+g.d-(g.t+g.d*(1-1/z)))=z := by
+      rw [div_eq_iff (by
+        rw [show g.t+g.d-(g.t+g.d*(1-1/z))=g.d/z by ring]
+        exact div_ne_zero f.dpos.ne' nz)]
+      field_simp
+      ring
+    exact eq ▸ near
+  rcases loc with e|e|e|e|e|e
+  · exact ⟨2,0,by decide,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+  · exact ⟨2,4,by decide,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+  · exact ⟨0,0,by decide,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+  · exact ⟨0,4,by decide,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+  · exact ⟨1,0,by decide,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+  · exact ⟨1,1,by decide,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+
 theorem Gate.face (f : g.Fit s) (a : g.Gate s n x) : ∃ h j, Face s x h j := by
   cases a with
   | stop =>
@@ -41,24 +62,9 @@ theorem Gate.face (f : g.Fit s) (a : g.Gate s n x) : ∃ h j, Face s x h j := by
   | late _ _ fault _ =>
     have e := Reads.one.add (fault.hidden.lower (show 2 ≤ 6 by decide))
     exact ⟨2,0,by decide,by decide,e.alter (by norm_num)⟩
-  | @reflect k z nz tail =>
-    have d := f.tuned.offset.lower (show 2 ≤ 8 by decide)
-    have near := f.mouth.near f.sign.ne (tail.inside f.window).2
-    have loc : Near s z := by
-      have eq : g.d/(g.t+g.d-(g.t+g.d*(1-1/z)))=z := by
-        rw [div_eq_iff (by
-          rw [show g.t+g.d-(g.t+g.d*(1-1/z))=g.d/z by ring]
-          exact div_ne_zero f.dpos.ne' nz)]
-        field_simp
-        ring
-      exact eq ▸ near
-    rcases loc with e|e|e|e|e|e
-    · exact ⟨2,0,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
-    · exact ⟨2,4,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
-    · exact ⟨0,0,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
-    · exact ⟨0,4,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
-    · exact ⟨1,0,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
-    · exact ⟨1,1,by decide,by decide,(Reads.one.add (d.sub e)).alter (by push_cast; ring)⟩
+  | reflect nz tail =>
+    obtain ⟨h,j,_,face⟩ := reflect_face f nz tail
+    exact ⟨h,j,face⟩
 
 /-- Leading condition on the programmable perturbation. -/
 def Armed (g : Dial q) (s : Place q) := Reads s 2 g.mask 1
