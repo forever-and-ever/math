@@ -1,0 +1,394 @@
+\section{Four matrices in the plane}\label{sec:plane}
+
+We will give zero two spellings. Reading one spelling simply erases
+the zero. Reading the other also adds a fixed number to the unread
+tail. The choice of \emph{where} to use the second spelling will
+encode a transition of a finite automaton. Two projective maps
+suffice for this; the third implements~\eqref{eq:reflect}.
+
+\subsection{Two spellings of zero}
+
+Describe the first two maps by their inverses
+\[
+                L(z)=\alpha(1-z),\qquad R(z)=1-\beta z .
+\]
+Thus the actual matrices act by $L^{-1},R^{-1}$. To go from the
+source to the target we must express the source as a word in the
+\emph{inverse} maps applied to the target. We read this expression
+from the outside in. In this section write
+\[
+ q=-\frac{p_0}{5p_0-1},\quad \rho=q^{14},\quad
+ \Sigma=1+\rho T,\quad
+ \beta=\frac{1+q+\rho\Sigma}{1+q^2},\quad
+ \alpha=-\frac{q}{\beta^2}.
+\]
+The parameter $T$, integral at $p_0$ with $|T|\le3$, is still free.
+Both maps preserve $[0,1]$, since $0<\alpha,\beta<1$.
+Modulo $p_0$, $L$ resets to zero and $R$ interchanges zero and one.
+
+Use a decimal digit $n$ as shorthand for $R^n L$. Consider
+\[
+\begin{array}{c@{\quad}c@{\;}c@{\;}c}
+ 0&40222222&0233&22\\
+ 1&40222222&1133&22\\
+ \text{write}&40222222&2132&22 .
+\end{array}
+\]
+All three words have 14 letters $L$ and 28 letters $R$ and hence
+slope $\rho$. The common prefix has slope $q^8$.
+In the middle four digits, changing $0233$ to $1133$ interchanges
+the first two letters and adds $1-\alpha\beta$. Changing $0233$
+to $2132$ adds
+\[
+ (1-\alpha\beta)\bigl(1+q-\beta(1+q^2)\bigr)
+                  =-\rho\Sigma(1-\alpha\beta).
+\]
+Let $O$ be the fixed point of the first word and put
+$\lambda=q^8(1-\alpha\beta)$. In the coordinate $z=O+\lambda x$ the
+three words are therefore
+\begin{equation}\label{eq:spell}
+         \rho x,\qquad 1+\rho x,\qquad \rho(x-\Sigma).
+\end{equation}
+Reading from the outside in, the last word removes a zero \emph{and
+adds $\Sigma$ to what remains}. Its translation can carry a complete
+finite graph.
+
+\begin{lemma}[Bit test]\label{lem:bit}
+Suppose every suffix of the inverse word, applied to the target,
+has value in $[0,1]$, integral at $p_0$ with residue zero or one.
+Suppose also that the empty suffix and every suffix beginning with
+the third map have value within $10^{-12}$ of $O$. If the suffix
+in hand has value $O+\lambda x$ with
+\[
+     x=d+\rho t,\qquad d\in\Z,\quad |d|\le450,\quad
+       |t|\le2000,\quad t\in\Z_{(p_0)},
+\]
+then, unless already at the target or the third map, the next
+letters form a full word of~\eqref{eq:spell}. In particular they
+either remove the bit $d$ and leave $t$, or remove a zero and leave
+$t+\Sigma$.
+\end{lemma}
+\begin{proof}
+For an affine prefix $W$ with $k$ letters $L$, put $u=W(0),v=W(1)$.
+The candidate $O+\lambda x$ must lie between $u$ and $v$. Since
+$p_0^k$ divides the slope, it must also agree with $u$ or $v$ modulo
+$p_0^{k+1}$. The interval and the congruence do different jobs.
+The interval shortens the list of possible integers $d$, while a
+single residue can reject even a prefix with a large real image.
+
+Here are details of a finite check of the prefixes. They use only
+rational arithmetic. In this check alone evaluate $O,\lambda,L,R$
+at $T=0$ and set $\epsilon=10^{-11}$. This replacement does not
+affect any residue through modulus $p_0^{22}$: $T$ first enters
+$\beta$ at $\rho^2$ and $p_0^{22}\mid\lambda\rho$.
+In the real test $\rho<1.64\cdot10^{-10}$ and
+$0<\lambda<2\cdot10^{-6}$. The changes in $\alpha,\beta$ are below
+$10^{-18}$ each. On $[0,1]$ a word of length at most 42 thus changes
+by at most $42\cdot10^{-18}$; divide this by $1-\rho$ for the bound
+on $O$. Together with $|\lambda\rho t|<7\cdot10^{-13}$ and the
+possible $10^{-12}$ change at a stop these errors are less than
+$\epsilon$.
+
+Start with $W$ empty, $(u,v)=(0,1)$. At each prefix do the following,
+in order.
+\begin{enumerate}
+\item Accept a complete spelling in~\eqref{eq:spell} and go no deeper.
+Otherwise intersect $[-450,450]\cap\Z$ with the condition
+\[
+       \min(u,v)-\epsilon\le O+\lambda d\le\max(u,v)+\epsilon .
+\]
+Reject an empty list.
+\item For $k<8$ or a singleton list, take the least surviving $d$.
+Reject if $O+\lambda d$ differs from both $u$ and $v$ modulo
+$p_0^{\min(k+1,22)}$. For $k<8$ all candidates have the same residue.
+\item If $W$ is nonempty, check that no integer $|d|\le450$ has
+$|O+\lambda d-(u+(v-u)O)|\le\epsilon$. This excludes a target or
+a third map here. Visit both children using the pairs
+\[
+             (u+(v-u)\alpha,u),\qquad(v,v+(u-v)\beta).
+\]
+\end{enumerate}
+There are 587 prefixes: 148 interval rejections, 143 residue
+rejections, 293 branchings and the three spellings. All checks in
+step 3 pass; depth 42 suffices. The corresponding calculation with
+rounded intervals is in \planar{Net}{Net} and
+\planar{ParserSoundness}{ParserSoundness}.
+
+Finally, a complete spelling is affine with slope $\rho$ in the
+original coordinate. Subtract its value at $O$ and cancel $q^8$;
+the unread point is integral at $p_0$, so the difference between $d$
+and the indicated bit is divisible by $p_0$. It is at most 451 in
+absolute value, hence zero. Equation~\eqref{eq:spell} gives the tail.
+\end{proof}
+
+\subsection{One write checks an edge}\label{sec:fields}
+
+Consider a finite directed graph with a label $l_j\in\{-1,0,1\}$ on
+each vertex $j$. Moving from $i$ to $j$ must read the digit $l_j$.
+To put labels on destinations rather than edges, split each vertex
+by incoming label. We exclude self-loops, replacing a vertex with
+a loop by two alternating copies. Give the vertices distinct powers of two
+$v_j\le J$. Every nonzero difference $v_i-v_j$ determines the
+ordered pair: for a positive difference its largest power-of-two
+divisor is the smaller endpoint.
+
+One logical digit occupies a block of $L_0$ digits of radix $\rho$.
+We list digits in order of increasing exponent, starting at zero.
+Let $w=3J+1$, $C=4w+3$. The block has the form
+\begin{equation}\label{eq:block}
+ \underbrace{0\ \dots\ 0}_{C+J}\quad 1\quad
+ \boxed{\text{edge}}\quad \boxed{\text{choice}}\quad
+ \boxed{\text{digit}}\quad \boxed{\text{digit}+1}\quad 1 .
+\end{equation}
+Each boxed field has positions $-J,\ldots,2J$. Thus
+$L_0=C+J+4w+2$. Set $Z=\rho^{L_0}$.
+Choose the write of~\eqref{eq:spell} to be
+\[
+            \Sigma=1+\rho+\cdots+\rho^{C-2}+\rho^{C-1}I_0 .
+\]
+Writing on the zero at position $k$, $0\le k\le J$, changes the next
+$C-1$ zeros into ones. These can only be read. The remaining effect
+of the write, in coordinates at the start of the block, is
+$\rho^{C+k}I_0$. We specify the mask $\rho^C I_0$ in the table.
+An entry at $r$ in a field moves to $r+k$. The choice $k=v_j$ will
+mean that we go to vertex $j$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Field & Before writing & Mask before displacement\\
+\midrule
+Edge & $1$ at $v_i$ & $1$ at each forbidden $v_a-v_b$\\
+Choice & $-1$ at $0$ & $1$ at each $-v_b$\\
+Digit & $e$ at $0$ & $-l_b$ at each $-v_b$\\
+Digit $+1$ & $e+1$ at $0$ & $-l_b$ at each $-v_b$\\
+Next edge & empty & $1$ at $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $e$ is the logical input digit. There is one further background
+term in each digit field: put a one at each nonzero $v_a-v_b$ with
+$l_b=1$. All unspecified entries are zero. Coincident entries in
+the forbidden set are marked just once; in particular zero is
+forbidden. Every mask term has block index at least $C$, and the
+displacement keeps it in its own field. Its coefficients have
+magnitude at most one, so $|I_0|\le2$ and $|T|\le3$ as promised.
+
+For all resulting digits to be bits, the central $-1$ must be
+cancelled. Thus a write is compulsory and $k=v_j$ for some $j$.
+The old mark is doubled precisely if $i\to j$ is forbidden.
+The central input digits $e-l_j$ and $e-l_j+1$ are both bits
+precisely if $e=l_j$. Away from the centre the background cancels
+every stray subtraction and leaves room for every stray addition,
+by uniqueness of nonzero differences. Finally the next block
+inherits a single mark at $v_j$.
+
+\paragraph{A rational number carrying the blocks.}
+Let $W_0$ be one block of the repeating background, with no state
+mark and with $e=0$. Let $M_i$ be the single power of $\rho$ for
+the mark at $v_i$. The centre of the first digit field has index
+$f=C+2J+2w+1$, so $G=\rho^f(1+\rho^w)$ is the sum of the two
+central powers. The point representing
+vertex $i$ and signal $A/B$ is
+\begin{equation}\label{eq:planarchart}
+ \Phi_i(A/B)=O+\lambda\left(\frac{W_0}{1-Z}+M_i+G\frac AB\right).
+\end{equation}
+Take $A,B$ integral at $p_0$ and $B$ a unit there. If $A=eB+ZA'$
+with $A'$ integral, the block operation just described leaves exactly
+$\Phi_j(A'/B)$: deleting the block divides the unread part by $Z$,
+and the new mark was written into the next block.
+
+\paragraph{The third map.}
+Choose a source vertex $i_0$ and a destination $i_1$ for the
+reflection. Set $s=\Phi_{i_0}(0)$, $t=\Phi_{i_1}(0)$, $H=\lambda G$
+and $K=h+3$. The third inverse map is
+\begin{equation}\label{eq:planeinverse}
+              z\longmapsto s+Z\frac{t-z}{1+(Z^K/H)(t-z)} .
+\end{equation}
+Substitution shows that the forward map takes
+\[
+            \Phi_{i_0}(ZU/B)\quad\text{to}\quad
+            \Phi_{i_1}\left(\frac{-U}{B-Z^K U}\right).
+\]
+Thus it removes a blank block and applies a reflected shear.
+The extra factor $Z^K$ compensates for the position at which we will
+allow this operation.
+
+\paragraph{Why the reader cannot lose its place.}
+We justify the hypotheses of Lemma~\ref{lem:bit} and exclude
+unintended uses of~\eqref{eq:planeinverse}. The final point will be
+$\Phi_j(x)$ with $x$ integral at $p_0$ and $|x|\le1$.
+Since $f<L_0$, the number $Z^K/H$ is divisible by $p_0$ and has
+absolute value below $1/4$. Thus the denominator of
+\eqref{eq:planeinverse} is a unit on integral arguments and is
+bounded away from zero on $[0,1]$. Both the final point and the
+image of this interval lie within $10^{-12}$ of $O$ and reduce to
+zero modulo $p_0$. Indeed the first $C+J$ digits of each state
+are zero; the zero spelling starts with $R^4L$, so $O$ itself has
+residue zero. Also $0.46<O<0.47$. Starting with the final point and
+applying the inverse letters proves the suffix invariant, including
+finiteness of every intermediate coordinate.
+
+A stop or a use of the third map requires a fresh block. For the
+third map the point must agree with $s$ modulo $Z$ at $p_0$. Cancelling
+$\lambda$ in~\eqref{eq:planarchart} loses only eight powers of $p_0$
+out of $14L_0$. This comparison still sees the initial zeros, the
+first guard 1, the state mark and both central digits. In particular
+the vertex must be $i_0$ and the logical digit must be zero. At a stop
+the same comparison identifies the vertex; equality then tests the
+entire signal.
+
+Suppose the block starts at $\Phi_i(e+ZA'/B)$ with
+$|e|\le100$ and $|A'/B|\le10^8$, where $e$ is an integer and $A'/B$
+is integral at $p_0$. We verify these bounds below. We show by
+induction along a possible reading that the bit test applies up to
+the end of the block or to a contradiction.
+
+At most one write is possible at positions $0,\ldots,J$: it
+fills the next $C-1$ places with ones. Call any later write
+\emph{late}. With no late writes, all coefficients of the block
+have magnitude at most 200, by the mask table. Beyond the block
+the tail, in coordinates at the next block, has magnitude at most
+50: it consists of $W_0/(1-Z)$, at most one mark and $GA'/B$,
+with $|G|10^8<1$.
+
+Follow the first late write only as far as the next guard. In the
+leading zeros it is fewer than $C$ places from the first guard;
+in the fields it is fewer than $C$ places from the final guard.
+Every late write up to that guard therefore adds one at each
+following place through the guard. No mask from such a write has
+yet arrived.
+
+Suppose $c\le201$ late writes have been made. At the next position
+the digit is $d=D+c$, $|D|\le200$. Its tail is integral at $p_0$
+and has magnitude at most
+\[
+       \frac{200}{1-\rho}+50+2c<2000 ,
+\]
+since every suffix of a write has magnitude at most two. Thus
+$|d|\le401$ and Lemma~\ref{lem:bit} applies. Another write requires
+$D+c=0$, so $c\le200$ before that write. This closes the induction,
+starting at $c=0$. At the guard the digit would be $1+c\ge2$.
+
+Nor can a reading stop or use the third map before the contradiction.
+At every interior position the next guard is less than $C+J$ places
+away and has value between 1 and 202. A fresh block starts with
+$C+J$ zeros. The comparison modulo $Z$ distinguishes the two at
+the first nonzero coefficient: all coefficients up to the guard
+are smaller than $p_0$ in magnitude. This proves the block rule for
+arbitrary words. Conversely every legal transition is realized
+by~\eqref{eq:spell}, and a legal shear by~\eqref{eq:planeinverse}.
+
+\subsection{Placing the reflection on the clock}
+
+We now specify the finite graph. Its ordinary edges read one
+logical digit at a time, counting blanks up to a pulse or a reflection.
+A pulse leaves the numerator in~\eqref{eq:pulse} at the pulse time;
+the next digit to inspect is one tick later. Consequently the stored
+numerator in~\eqref{eq:planarchart} is then the logical numerator
+divided by $Z$.
+
+To reflect at logical time $t$ relative to the last origin, enter
+$i_0$ by reading the blank at $t+K-2$. Give $i_0$ no ordinary
+outgoing edges. The third map consumes the blank at $t+K-1$.
+If the original numerator was $A$, the result is
+\[
+       \left(-\frac{A}{Z^{t+K}},\, B-\frac{A}{Z^t}\right).
+\]
+This is precisely~\eqref{eq:reflect} at time $t$, with the new
+scan starting at index $K$ on the reset clock. Even $t=-h$ is
+possible: $t+K-2=1$, the first blank after the preceding pulse.
+No physical digit is read backwards.
+
+Use the following transitions; require all pulse gaps and all
+positive delays other than repeats of the reflection to exceed $4h$.
+\begin{itemize}
+\item At the register $-Q_y$ read a negative pulse, checking that
+its gap is an address. Read a positive pulse. We are back at $-Q_y$.
+For an increase reflect at time $-h$. For a long division require
+the positive gap to be $12\bmod82$ and wait $44\bmod82$ to reflect.
+\item Alternatively read a third, negative pulse. Either enter the
+stop vertex, or require its gap to be $12\bmod82$ and wait
+$4\bmod82$ to reflect for a short division.
+\item After a reflection either repeat it one beat later, or use
+the first pulse to choose a row of Table~\ref{tab:division} or one
+of the reserved exits of Section~\ref{sec:fees}. At phase 12 a
+negative pulse requires the following positive pulse; there is no
+stop at this point. Use the payment test of Section~\ref{sec:fees}.
+\end{itemize}
+All unspecified digits must be zero. Use a finite counter: store
+the count modulo 82 and modulo $41$ times the period of $\mathcal L$;
+also store the count itself up to the largest fixed cutoff. The stop
+vertex has no ordinary outgoing edge. It and $i_0$ each have a single
+incoming label ($-1$ and $0$, respectively), so neither needs copies.
+Neither the graph nor its masks depend on the target.
+The choice between a stop and a short division is made on the third
+pulse, not by testing a variable gap against the input.
+
+\paragraph{Reading a successful word.}
+We specify the success predicate for Lemma~\ref{lem:division}.
+Fix a bound on the number of remaining matrix letters. In coordinates
+$(A,B)$ with $B\equiv1\bmod Z$ at $p_0$, success means that the target
+can be reached within this bound from the indicated position, with
+physical signal integral at $p_0$. There are two starting positions:
+\begin{itemize}
+\item Just after a pulse the scan begins at index 1 with signal
+$A/(ZB)$. This includes a dot: the graph must still read the blanks
+leading to the reflection.
+\item At a reflection we also allow the scan to be already at $i_1$,
+with index $K$ and signal $-A/(Z^K(B-A))$, provided $A$ is divisible
+by $Z^K$ at $p_0$. Here $(A,B)$ are the coordinates \emph{before}
+reflection. A delayed reflection will give this second kind of success.
+\end{itemize}
+
+By~\eqref{eq:prices}, the bound $10^8$ on the physical tail
+holds up to and including the first pulse. Indeed, after a blank the
+signal is $v/B$ times a nonnegative power of $Z$; after the pulse
+it is $(v-eB)/(ZB)$. Thus the block rule forces blanks up to the
+pulse at $k$ and the correct digit there, unless a reflection comes
+earlier. The explicit register and timer calculations of
+Section~\ref{sec:fees} use smaller bounds.
+
+The blanks needed to reach $i_0$ and to use the shear cannot pass
+the leading term. Thus, to reflect at $t$, we need $k-t\ge K$;
+the signal after the shear is exactly the second one above, with
+$A$ replaced by $Z^{k-t}v$. In a burst this argument repeats only
+finitely often, since each shear consumes a letter. The first pulse
+must then satisfy the rule at the reset state. In particular the
+gap left by a delayed reflection exceeds $4h$ even after any extra
+reflections. Reading a pulse or exposing a reflection leaves a
+continuation within the same word bound. This proves the observation
+rule, also on the cleared pair since $1+P\equiv1\bmod Z$.
+
+An increase starts its burst on $(-Z^{y+h},1+Z^y)$, so
+Section~\ref{sec:fees} gives precisely the translation. The two division
+choices start on~\eqref{eq:entry}. Apply Lemma~\ref{lem:division}
+and then the timer calculation. For induction on word length take
+the word bound \emph{after} the opening register pulses: the payment
+continuation obtained from the lemma need not be the same word, but
+it fits this strictly smaller bound. Thus every success reaches the
+stop vertex by a finite sequence of legal length moves. Conversely
+the runs of Section~\ref{sec:distance} realize each such move.
+In these runs the required blanks for $i_0$ are available: the
+first gap after the last reflection exceeds $4h>K$, and each earlier
+reflection in its burst has still more room.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:plane}]
+Fix the source line at the initial register for $y_\sigma$. The
+destination is the stop vertex with physical signal
+\[
+                          \frac{Z^{y_{m_*}-1}}{1+Z^{y_{m_*}}}.
+\]
+Indeed, after the third pulse the logical value is $Q_y$. The
+displayed signal is injective as a function of the positive gap,
+so a hit tests exactly $y=y_{m_*}$. The two lines are distinct
+because the state marks differ. They have integral representatives
+computable from the input: for $Z=u/v$, clear the power of $v$ in
+the displayed fraction and use the fixed affine chart.
+Choose a nonzero column on the source line and a row annihilating the
+destination. Their outer product has fixed image. By
+Lemma~\ref{lem:cut}, adjoining it to the three cleared forward matrices
+gives mortality precisely for the targets in Lemma~\ref{lem:length}
+that can be reached.
+\end{proof}

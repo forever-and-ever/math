@@ -1,0 +1,255 @@
+\subsection{The first wrong digit}\label{ctl:guards}
+
+A misplaced write raises the next twenty digits by one. Its
+other effects begin more than two hundred places away. We will
+catch the mistake before any of those effects can help.
+
+Complete the background $E_0$ by putting ones at all spare
+positions. Here are the patterns before any writes, with $v$ the
+background of the field from Table~\ref{ctl:tab-bg}. An underline
+marks the decision to write or take a gate.
+\[
+\begin{array}{rl}
+\text{end and start of adjacent frames}&
+  1,\;1,\;1,\;\underline{0}\mid 0,\;1,\;
+       \underbrace{0,\ldots,0}_{18},\;1\\[5pt]
+\text{optional site }\sigma&
+  \underline{0},\;\underbrace{0,\ldots,0}_{20},\;1\\[5pt]
+\text{field without a marker}&0,\;v,\;1\\
+\text{field with a marker}&0,\;0,\;v,\;1
+\end{array}
+\]
+The first underlined zero is the marker at the end of a frame.
+The second is at $\sigma-1$. The last two rows apply away from
+the frame boundary. All patterns are disjoint by
+Lemma~\ref{ctl:lem-offsets}.
+Call the zero before a field or a marker a \emph{guard}. A write
+decided on this zero might repair a negative field, but it will also
+turn the one just after the field into a two.
+
+\paragraph{Reading up to a boundary.}
+Start with the given witness word. At position $n$ we have a
+remaining suffix witnessing that $F^m\mathcal H(\vartheta_n)$ is
+live, with $m=6$ at $n=0$ and $m=0$ thereafter. We will check the
+hypotheses of Lemma~\ref{lem:parse} at each step before using it
+to pass to a shorter suffix.
+
+Choose a plan $P$ as reference. At a frame boundary $t\le E$, pause
+just before reading digit $\max(0,t-4)$, the first whose five-digit
+window sees the boundary. Suppose that below $t$ the writes already
+made are exactly those of $S(P)$. Assume the data hypothesis of
+Lemma~\ref{lem:control}(b) at $t$, and write $z=\widehat z+r^{t+L}u$, $u\in\mathfrak B$, where
+\[
+ \widehat z=
+ \begin{cases}
+   \Pi_t+r^t(e+e'r^\iota), & t<E,\\
+   \Pi+r^E e, & t=E .
+ \end{cases}
+\]
+This formula specifies a series, not just a rational value. With $S$
+the writes already made, form
+\[
+                    D_S=Y+\sum_{s\in S}r^s\Sigma-K\widehat z .
+\]
+Suppose the bits already read agree with its coefficients in those
+positions. This is vacuous at the start. We will check it again
+when changing reference plans. At position $n$ the
+tail identity~\eqref{ctl:eq-tail} then gives
+\[
+ \vartheta_n=\sum_{i\ge n}\bigl([r^i]D_S\bigr)r^{i-n}-r^{t+L-n}Ku .
+\]
+As each bit is read we increase $n$, and at a write we update $S$.
+The write does not change coefficients already read.
+
+\paragraph{Five digits suffice.}
+For $\max(0,t-4)\le n\le t+L-5$, the last term affects none of
+the five digits. There are uniform bounds $D_{\max},Y_{\max}$ for
+them and the tail in~\eqref{par:eq-five}. Here is why the length
+of the run so far does not enter these bounds. Apply the segment
+identity~\eqref{ctl:eq-exact} with datum $\Pi$:
+\[
+ D_S=B_P+r^E(Y-K\delta)+K(\Pi-\widehat z)
+                 +\sum_{s\ge t-4}\epsilon_s r^s\Sigma ,
+ \qquad \epsilon_s=[s\in S]-[s\in S(P)] .
+\]
+The arbitrarily long past has disappeared into the bits of $B_P$.
+In $\Pi-\widehat z$ there are at most two terms for the discrepancy
+at $t$, later pulses at distinct positions and possibly the finish
+adjustment. Apart from $B_P$, every term on the right starts no
+earlier than $t-4$. Before $n+5$ there are at most $L+4$ indices
+with $\epsilon_s\ne0$, and we need only the first $L+4$
+coefficients of fixed rational functions and their remainders. These are bounded for $|r|$ sufficiently small,
+and integral at $p$, since the denominators have constant term one.
+After division by $r^{n+5}$ the later terms are bounded by geometric
+sums for $|r|\le1/2$. The same bounds work for any choices of writes
+in the current frame, including mistakes.
+
+\paragraph{The boundary.}
+We check the sign conditions in Lemma~\ref{lem:parse} as we go.
+Only a bit can be read. On a zero one may write; on a one one may
+take a gate only if the next digit is $-1$ or $-3$. Otherwise
+only a plain read is possible.
+
+For $t>0$ there are three ones before the marker $\mu$ at $t-1$.
+The writes below $t$ agree with $S(P)$, so by
+Proposition~\ref{ctl:prop-exact} the marker is one just when
+$t=E$. Before the write at $t$, the
+pattern from $t$ on is
+\[
+        -1-e,\quad 0,\quad
+        \underbrace{-1,\ldots,-1}_{18},\quad 1 .
+\]
+Indeed the reference plan includes the write at $t$, so at present
+we must subtract its twenty ones. The discrepancy contributes $-e$
+at $t$, since $K$ starts with $1+r^\eta$.
+At the end $t=E$ the same pattern follows directly from
+$Y-K(\delta+e)-\Sigma$. The window bound still applies if the
+reader goes past $E$; we use only the digits through $E+24$.
+In particular every negative is followed by a digit at least $-1$,
+and $1,-2$ can occur only at the marker, followed by zero.
+
+If the reader passes $\mu$ without a write or gate, $-1-e$ must be
+a bit. The next zero and the following $-1$ then force a write at
+$t+1$ or $t+2$. Either raises the one at $t+20$ to two, leaving no
+negative before it and hence no possible gate. Further writes in
+this interval can only raise digits locally. This is impossible.
+Thus a zero marker forces the write at $t$ and a one marker forces
+the gate. In the latter case the actual tail after the gate is
+$Y-K(\delta+z_*)$ by~\eqref{ctl:eq-exact}. The parsing lemma gives
+either $z_*=1-a$ or a reflection with $v_p(z_*)\ge1$ and a strictly
+shorter witness for $\varphi(z_*)$. In the reflection case $e=0$ by
+reduction modulo $p$. This proves (b2).
+
+\paragraph{Inside a frame.}
+Let $t<E$. After the compulsory write, or initially if $t=0$, the
+first pattern is
+$-e,1,\underbrace{0,\ldots,0}_{18},1$. No write is possible there:
+each would turn the next one into a two, with no intervening
+negative digit at which to take a gate. Thus $-e$ is a bit.
+
+To see the rest of the frame before any optional writes, remove
+from $B_P$ the optional writes of the reference plan in this frame.
+Each removes twenty ones at its site, restoring the twenty-one
+zeros of the second pattern. Its other effects within the frame
+are taps of delay below $L$. By Lemmas~\ref{ctl:lem-generic}
+and~\ref{ctl:lem-timing} these land only on fields, never on
+signal tracks, markers or fields with markers.
+
+All omitted pulses in $\Pi-\Pi_t$ lie at or after $t+L$.
+Since $K=1+r^\eta+O(r^J)$ with $J>L$, the two signal tracks in
+columns zero and one read
+\[
+  \begin{array}{c|cc}
+    \text{track}\backslash\text{column} &0&1\\ \hline
+   0      &-e&-e'\\
+   \eta   &1-e&1-e'
+  \end{array}
+\]
+before any optional writes of this frame. Those writes cannot change
+the four entries: the delays to the signal tracks exceed $3L$.
+The same is true for every other marker and the field immediately
+following it, so those pairs already hold the bits of the reference
+plan. Neither $\iota$ nor $\iota+\eta$ carries a marker, since $1$ is
+not a pin. Other fields may receive signed contributions from the
+current frame. These fall at the isolated fields themselves, never
+on their guards. In particular, until the first misplaced write, all
+negative digits away from the boundary occur singly between a zero
+and a one. This verifies both sign conditions.
+
+At an optional site the reader may write on the first zero, in
+which case the next twenty entries become ones. A write on any
+later zero would raise the following one to two. At a field the
+reader cannot write on the guard, a zero marker, or a zero field:
+it would again raise the next one to two. In either argument follow
+a supposed first misplaced write only up to this two. No delayed
+term of that write can reach even the four digits beyond it; the
+patterns are more than 150 places apart. The increments cannot
+create a gate. For instance, writing on the guard of an unmarked
+field of value $v$ leaves $0,v+1,2$. A negative $v+1$ is still
+preceded by zero and followed by a positive digit. The sign
+conditions thus continue to hold, and the reading fails at the
+first non-bit, at latest at the two.
+
+It follows that each field must hold a bit when reached. The four
+entries of the table force $e=e'=0$, proving (b1). There has
+been no gate. We can pause again at $t+L-4$, with all writes in the
+frame made at allowed sites.
+
+\subsection{Recovering one plan}\label{ctl:induction}
+
+\begin{proof}[Proof of Lemma~\ref{lem:control}(b)]
+The reference plan might not be the plan the reader is following.
+We show how to change it after seeing the writes in a frame, without
+ever revising an earlier conclusion.
+
+At each pause $t$ the retained plans have $E\ge t$. At $t=0$
+retain all plans. Later we retain either
+the short plan alone, or all long plans extending a path from $v_0$
+in $\mathcal G$. That path has $t/L$ edges unless it has reached a
+final vertex. A completed path specifies just one plan. For an
+incomplete path, the records through $t-L$ determine all events up
+to $t$ and indeed up to $t-L+300H$. Thus at every positive pause
+the retained plans agree about all writes below $t$, about
+$\Pi_t$ if $t<E$, and about whether $t=E$. In the last case they
+also agree on $\Pi$.
+
+If no retained plan meets the hypotheses at $t$, choose any of them
+and stop. No later boundary can require a test: its hypotheses
+would include $\rho_t\in r^L\mathfrak B$ at this one. Otherwise
+use a plan meeting them as reference. Section~\ref{ctl:guards} gives
+(b2) and ends the proof if $t=E$. For $t<E$ it proves (b1) for
+every retained plan subject to this test. Indeed, even at $t=0$ the
+two possible values of $\rho_0$ differ only by $1+a$, of order
+$J>L$ in $r$. Hence both give the same integers $e,e'$: reduce
+modulo $p$, subtract the constant, divide by $r^\iota$ and reduce
+again, using $p>400$ and $0<\iota<L$. We must still check which
+plans the writes allow us to keep.
+
+\emph{Trains.} All private fields held bits at the time of reading.
+They received only their intended tests, by
+Lemma~\ref{ctl:lem-generic}. Test (Q1) pairs the two slots member by
+member. Test (Q2) identifies each member of positive index with its
+predecessor $J$ digits earlier, or forces its absence if that
+predecessor would precede the start. Thus all members except the
+first are settled by earlier frames.
+
+\emph{Edges.} By (Q3) there is at most one edge at $t$. If the
+previous edge entered a nonfinal vertex, (Q4) forces an edge leaving
+that vertex. Otherwise the only possible edge leaves $v_0$. Its
+presence is the bit $\mathsf p_t$.
+
+\emph{Start and end.} In column zero of the challenge and of (Q7)
+the start contribution is $\mathsf p_t$: it comes from the first
+members prescribed by (Q5). The end forecast $\mathsf e_t$ comes
+from earlier frames and agrees with the reference plan. In
+particular it vanishes at $t=0$ and throughout a short plan.
+No correction meets this column. Thus~\eqref{ctl:eq-challenge}
+and (Q7) give
+\[
+   \mathsf w_t+\mathsf p_t-\mathsf e_t=[t=0],\qquad
+   \mathsf p_t+\mathsf e_t\le1 .
+\]
+At $t=0$ exactly one of $\mathsf w_0,\mathsf p_0$ is one. The first
+choice selects the short plan, the second a first edge. At $t>0$
+a fresh start would give $\mathsf e_t=0$ and $\mathsf w_t=-1$.
+Thus there is no restart and pin zero is used exactly as forecast.
+
+\emph{Other writes.} By (Q5) every first train member is determined by
+the edge, or absent if there is no edge. By (Q6) each nonzero pin is
+used exactly as forecast by earlier frames. There are no such pins in
+frame zero.
+
+Keep the short plan if selected. Otherwise extend the path by the
+edge found, leaving a completed path alone. Every path in the
+trimmed graph from $v_0$ extends to an accepting one. Hence at least
+one plan remains, and all remaining plans agree with the actual
+writes below $t+L$. The new series $\widehat z$, when needed at
+$t+L$, agrees with the old one below degree $t+L$: the discrepancy
+at $t$ vanished, the events through $t$ were fixed and the only
+possible change at the first pause was the launch term of order
+$J$. The coefficients already read therefore stay unchanged.
+
+This justifies the next pause. Each frame crossed consumes a
+nonempty part of the given finite witness. We must stop, and the
+single plan chosen on stopping has the asserted properties.
+\end{proof}

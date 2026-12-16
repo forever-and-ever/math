@@ -1,0 +1,74 @@
+% Run pdfLaTeX on main.tex until the cross-references settle.
+% The statements, table and credits are in classification.tex.
+% The open case is isolated in triples.tex; keep its label sec:triples.
+\documentclass[11pt,twoside]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=412pt,textheight=660pt,centering,
+            headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,microtype,enumitem,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{31,62,93}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\hypersetup{pdftitle={Integer matrix mortality in dimensions two and three},
+  pdfauthor={Astra 6.3; elicited by @eternalism\_4eva},
+  pdfsubject={Undecidability of matrix mortality},
+  pdfkeywords={matrix semigroups, undecidability, mortality, reachability}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.35em}
+\setlist{topsep=.45\baselineskip,itemsep=.25\baselineskip,
+  parsep=0pt,leftmargin=1.95em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape Integer matrix mortality in dimensions two and three}
+\fancyhead[LO]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Mort}{\mathsf M}
+\newcommand{\proj}{\mathbf P^1(\Q)}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\proofbase}{https://github.com/forever-and-ever/math/blob/c19d50e861d1edb638070f77beffab5ca4d7888e}
+\newcommand{\lean}[2]{\href{\proofbase/#1.lean}{\code{#2}}}
+\newcommand{\planar}[2]{\lean{planar/Planar/#1}{#2}}
+
+\begin{document}
+\input{classification}
+\input{lines}
+\input{distance}
+\input{plane}
+\input{parsing}
+\input{control}
+\input{guards}
+\input{pulses}
+\input{triples}
+\appendix
+\input{lengths}
+\input{verification}
+\input{references}
+\end{document}

@@ -1,0 +1,423 @@
+\section{Computing with a distance}\label{sec:distance}
+
+Both constructions use the same graph. Its starting point is fixed;
+the target encodes the input.
+
+\begin{lemma}[Length graph]\label{lem:length}
+There are positive integers $\sigma,\xi,\chi$, a periodic set
+$\mathcal L$ of positive integers containing $\sigma$, and a computable
+map $i\mapsto m_*\in\mathcal L$ with $m_*>\sigma$ for which the
+following reachability problem is undecidable. Start at $\sigma$, stay
+in $\mathcal L$, and try to reach $m_*$. A move $m\to n$ is either
+\begin{equation}\label{eq:translation}
+                      n=m+\sigma
+\end{equation}
+or, for $j=2$ or $3$,
+\begin{equation}\label{eq:drop}
+       (j+1)(n+\chi)=j(m+\xi),\qquad 2j\mid n+\chi,\qquad n>2\chi .
+\end{equation}
+More precisely, reachability is equivalent to halting of a fixed
+universal two-counter machine on input $i$.
+
+The constants can be chosen with $\sigma>10^4$ and $\chi$ even,
+$\chi>10^4\sigma$. Put
+\[
+ h=41\sigma,\qquad y_m=41(m+\xi)+504,\qquad
+ \ell=h+(y_\sigma\bmod h).
+\]
+Then $h\equiv41\pmod{82}$, $y_0>9700h$,
+$1.862h<\ell<1.863h$, and
+\[
+         200h<41(\chi-\xi)-168<41(\chi-\xi)-126<201h.
+\]
+\end{lemma}
+
+The proof is in Appendix~\ref{sec:source}. The reason for the
+fractions in~\eqref{eq:drop} is easiest to see on reversing a path. The multipliers become
+$3/2$ and $4/3$. On data of the form $2^a3^b$ they transfer units
+between the exponents. Doing one of each in either order doubles
+the data, but the choice of order can record a bit of finite control.
+
+\subsection{Pulses and reflections}
+
+Let $Z$ be a positive rational less than $10^{-6}$, divisible by
+$p_0=51859$ in $\Z_{(p_0)}$. Here $\Z_{(p)}$ is the ring of
+rationals \emph{integral at} $p$: their reduced denominators are
+prime to $p$. A unit has numerator prime to $p$ as well.
+For example, if
+\[
+            z=d+Zu,\qquad |d|\le100,\quad d\in\Z,
+\]
+and $u$ is integral at $p_0$, reduction modulo $p_0$ determines $d$.
+A real bound on $u$ will also be useful. We check such bounds as
+digits are needed, not for an infinite expansion of $z$.
+
+Encode $m$ by $-Q_{y_m}$, where
+\[
+                 Q_y=\frac{Z^y}{1+Z^y}.
+\]
+The expansion of $-Q_y$ starts with $-Z^y+Z^{2y}-Z^{3y}+\cdots$.
+We call each nonzero digit a \emph{pulse} and measure its gap from
+the previous pulse or the current origin. Store $z=A/B$ as a pair.
+Reading a pulse of sign $e$ at gap $k$ removes $eZ^k$ and moves
+the origin forward by $k$:
+\begin{equation}\label{eq:pulse}
+           (A,B)\longmapsto (A/Z^k-eB,B).
+\end{equation}
+Thus reading $-1$ at gap $y$ takes $-Q_y$ to $Q_y$; reading $+1$
+at the same gap takes it back. We may measure $y$ modulo any fixed
+integer as often as we like without changing the register. In particular
+a finite automaton can check whether $y=y_m$ for some $m\in\mathcal L$.
+We call these gaps \emph{addresses}. All have residue 12 modulo 41.
+
+What should happen to an address in one move? Translation
+adds $h$. For a move~\eqref{eq:drop}, substitution gives
+\begin{equation}\label{eq:addressmove}
+       y_n=\frac{j}{j+1}\,y_m-f_j,\qquad
+       f_j=41(\chi-\xi)-\frac{504}{j+1}.
+\end{equation}
+The delay $f_j$ is fixed. The fraction is harder.
+We can guess a split $y_m=a+b$, keep $a$ and throw away $b$.
+But how can we insist that $a=jb$? We have to keep some trace of
+$b$ long enough to compare the two parts.
+
+The operation that changes a gap is the involution
+\begin{equation}\label{eq:reflect}
+       \varphi(z)=\frac{z}{z-1},\qquad
+       (A,B)\longmapsto(-A,B-A),
+\end{equation}
+called a \emph{reflection}. Waiting $b$ blank ticks before reflecting
+first divides $A$ by $Z^b$. Consider the input $(Z^{a+b},1+Z^{a+b})$.
+After the wait and reflection it is $(-Z^a,1-Z^a+Z^{a+b})$.
+The next pulse is negative at gap $a$. Remove it: the numerator is
+$-Z^a+Z^{a+b}$. Remove a second negative pulse at the same gap.
+The numerator is now
+\[
+                    Z^b-Z^a+Z^{a+b}.
+\]
+The denominator has kept both pieces.
+
+Suppose $b<a$. Reflect immediately, read a negative pulse at $b$,
+and inspect the numerator:
+\[
+ \begin{aligned}
+ (Z^b-Z^a+Z^{a+b},1-Z^a+Z^{a+b})
+    &\longmapsto(-Z^b+Z^a-Z^{a+b},1-Z^b)\\
+    &\longmapsto(Z^{a-b}-Z^a-Z^b,1-Z^b).
+ \end{aligned}
+\]
+Two terms cancel precisely when $a=2b$. In that case only $-Z^a$
+remains; one more reflection makes it $+Z^a$, ready for row 3 of
+Table~\ref{tab:division}. We will force this cancellation or its
+analogue for $a=3b$. Neither the matrices nor the control can test
+$a=2b$ directly.
+
+\subsection{The choices after a reflection}\label{sec:division}
+
+A reflection erases the control state in both constructions. The next
+instruction must be recoverable from the first pulse, even if the
+reflection is repeated before that pulse. Write $P=Z^h$;
+call $h$ ticks a \emph{beat}. A reflection followed by $l\ge0$
+further reflections one beat apart is a \emph{burst}. If its input
+is $(Z^k v,B)$ and $f=k-lh>0$, its output is $(sZ^fv,B')$, where
+\begin{equation}\label{eq:burst}
+ s=(-1)^{l+1},\qquad
+ (1+P)B'=(1+P)B+(sZ^f-Z^{k+h})v .
+\end{equation}
+This is the alternating geometric sum of the changes to the
+denominator. Whatever the number of reflections, the gap still has
+the same residue modulo 41.
+
+The address $y_m$ and the timers $f_2,f_3$ have residues $12,37,38$
+modulo 41. Reserve these three phases for the first pulse after
+a burst. At any other phase the first pulse must start a row of
+Table~\ref{tab:division}. The choice of 504 in $y_m$ gives
+$504/3\equiv4$ and $504/4\equiv44\pmod{82}$, the two waits that
+will split an address of residue 12 into $8+4$ or $50+44$ modulo
+82. Doubling the modulus keeps track of the sign: the first gap $f$
+in every row is even, so the parity of $k$ determines $s$ since
+$h$ is odd.
+
+A signed entry gives the sign and the gap \emph{modulo 82},
+independently at each pulse.
+For example $+8,+4$ asks for a positive pulse at a gap congruent to 8,
+then a positive pulse at a gap congruent to 4.
+A dot reflects immediately. A wait takes the stated residue modulo 82
+and ends in a reflection. Payment leaves the table. Every pulse gap
+and every delayed wait here exceeds $4h$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rlcll@{}}
+\toprule
+ &\multicolumn{2}{c}{Instructions}&
+ \multicolumn{2}{c}{An exact run, in units of $b$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ &Pulses&Action&Pulses&Action\\
+\midrule
+1 & $-8,-8$       & dot    & $-2,-2$      & dot\\
+2 & $-4$          & dot    & $-1$         & dot\\
+3 & $+8,+4$       & wait 4 & $+2,+1$      & wait 1\\
+4 & $+4,-8$       & pay    & $+1,-2$      & pay\\
+\addlinespace
+5 & $+50$         & wait 6 & $+3$         & wait 2\\
+6 & $+44,-6$      & wait 44& $+1,-2$      & wait 1\\
+7 & $-6,+12,-44$  & dot    & $-2,+4,-1$   & dot\\
+8 & $-44,+6,-50$  & pay    & $-1,+2,-3$   & pay\\
+\bottomrule
+\end{tabular}
+\caption{The first signed residue chooses a row. After a reflection
+any row, or a reserved exit, is again possible. Only the two example
+runs on the right follow consecutive rows.}\label{tab:division}
+\end{table}
+
+Here is the exact sense in which this table forces division.
+The same finite calculation serves both constructions. Its hypothesis
+is local so that it can be applied before we know the next gap.
+
+\begin{lemma}[Division]\label{lem:division}
+Let $a,b>4h$. Enter at a reflection on
+\begin{equation}\label{eq:entry}
+       (dZ^a,1+Z^{a+b}),\qquad
+       (a,b,d)\equiv(8,4,+1)\ \text{or}\ (50,44,-1),
+\end{equation}
+with congruences modulo 82 on the first two entries and equality on
+the last. If this position has a successful continuation obeying the
+observation rule below, then $a=2b$ in the first case and $a=3b$ in
+the second. In either case there is a successful continuation at
+payment on $(Z^a,1+Z^a)$. Conversely each indicated ratio admits a
+run to this payment.
+\end{lemma}
+
+\paragraph{Observation rule.}
+Success is any predicate on a position in Table~\ref{tab:division}
+and a pair of rational coordinates. Positions include the moment just
+before a reflection, the instructions within a row, and payment.
+The \emph{mass} of a Laurent polynomial is the sum of the absolute
+values of its coefficients. Test the rule only on successful positions
+of the form
+\[
+      (Z^k v,B),\quad k>0,\quad v=e+Zu,\quad
+      u\text{ integral at }p_0,\quad 0<|e|<100,\quad e\in\Z ,
+\]
+where $v,B$ are values of integer Laurent polynomials in $Z$ of
+mass at most 800 each. Before a reflection omit the test when
+$k\equiv12\bmod41$; before a wait of residue $r$ omit it when
+$k-r\equiv12\bmod41$. These omissions allow a return to the register
+at a short gap in the second construction.
+
+The rule requires $k>4h$ and the appropriate one of the following.
+\begin{itemize}
+\item At a pulse inside a row, $(e,k)$ must match the instruction
+and there must be success at the next position on $(v-eB,B)$.
+\item At a wait there must be an allowed delay $t>4h$ with
+$k-t>4h$, and success just before reflection on $(Z^{k-t}v,B)$.
+\item At a reflection, a reserved phase of $k$ suffices. Otherwise
+the burst must give a first pulse $se$ at an even gap $f>4h$,
+starting an allowed row. There must be success after this pulse
+on $(sv-seB',B')$ from~\eqref{eq:burst}, with both entries multiplied
+by $1+P$ if there were extra reflections.
+\item At payment there is no further requirement.
+\end{itemize}
+The common factor in the third clause clears the denominator in
+\eqref{eq:burst}. It does not alter the represented point.
+
+\begin{proof}[Proof of Lemma~\ref{lem:division}]
+We describe the finite case calculation, including what is checked
+by computer. Its variables are exponents, not matrix entries. Start
+with the two cases of~\eqref{eq:entry}. At each position keep the
+numerator and denominator as sums of terms $cZ^L$ with $L$ an affine
+integer form in $a,b,h$ and the gaps introduced so far. A case
+consists of these sums and linear inequalities on the variables,
+each of which has a fixed residue modulo 82.
+
+Compare exponents by splitting on $L_1-L_2\ge0$ or
+$L_2-L_1\ge1$. Combine terms with equal exponents. A pulse step
+certifies a positive least exponent $k$, the total coefficient $e$
+there, strict inequalities for the later terms, both mass bounds,
+and the phase restriction. These checks justify application
+of the observation rule. A case with $k\le4h$ then closes by
+contradiction. Otherwise take \emph{all} successors in the rule,
+introducing a fresh variable for a wait. For example the two powers
+$Z^{a-b}$ and $Z^b$ in the calculation above separate the regions
+$a<2b$, $a=2b$, $a>2b$. Only in the middle region can they be removed
+before seeking the next pulse.
+
+There is no iteration over burst length. Since $h$ is odd and $f$
+even, $s=-1$ for even $k$ and $s=1$ for odd $k$. For a single
+reflection use $f=k$. For longer bursts allow \emph{every} even
+$f>4h$ congruent to $k$ modulo 41 with $k-f\ge2h$ for even $k$,
+$k-f\ge h$ for odd $k$. This enlarges the search, dispensing with
+the condition $h\mid k-f$. Use the cleared formula~\eqref{eq:burst}.
+A possible reserved exit could not be discarded by this calculation.
+At payment require the two sums to be exactly $Z^a$ and $1+Z^a$,
+and certify both inequalities of $a=2b$ or $a=3b$.
+
+The certificate \planar{Splits}{Splits} in~\cite{Lean} consists of
+35 splits, 15 identifications of equal exponents, 89 pulse steps and
+two payment checks. Its checker \planar{Tickets}{Tickets} proves
+inequalities by adding earlier bounds and rounding in the known
+residue classes. It replaces each case by its list of successors;
+starting with both initial cases the final list is empty. The
+implication for an arbitrary success predicate is
+\planar{ExactDivisions}{classify\_off\_register}. The residues in
+\eqref{eq:entry} distinguish the two ratios.
+
+For the converse put $X=Z^b$ and use one reflection at a time. In
+rows 1--4 the first two dots give, successively,
+\[
+     (-X+X^2-X^3,1-X),\qquad (X^2,1-X+X^2).
+\]
+The wait and reflection give $(X,1+X^2)$, and row 4 gives
+$(X^2,1+X^2)$. For rows 5--8, starting at $(-X^3,1+X^4)$, the
+two waits and the dot give
+\[
+\begin{split}
+ &(X+X^2,1+X+X^2+X^3+X^4),\\
+ &(-X^2-X^3,1+X+X^4),\qquad (-X+X^3-X^4,1+X^3).
+\end{split}
+\]
+Row 8 gives $(X^3,1+X^3)$. Each equality follows by
+\eqref{eq:pulse} and~\eqref{eq:reflect}, with the gaps on the
+right of Table~\ref{tab:division}.
+\end{proof}
+
+\paragraph{Bounds for reading a pulse.}\label{sec:bounds}
+In both applications success will require $B\equiv1\bmod Z$ at
+$p_0$. Then the Laurent polynomials $v,B$ in the observation rule
+have no negative powers after terms are collected. Otherwise divide
+by the lowest power and reduce modulo $p_0$: a nonzero coefficient
+of magnitude at most 800 would be divisible by $p_0$. The same
+argument gives constant terms $e,1$.
+
+This control persists however long a burst lasts. As long as the
+remaining gap $f$ is positive, the numerator in~\eqref{eq:burst},
+divided by $Z^f$ and multiplied by $1+P$, has mass at most 1600.
+The cleared denominator has mass at most 3200 and constant term one.
+Thus, writing the two resulting polynomials again as $v,B$ and the
+current leading digit as $e$, we have
+\begin{equation}\label{eq:prices}
+   \left|\frac vB\right|<2000,\qquad
+   \left|\frac{v-eB}{ZB}\right|
+      \le\frac{1600+99\cdot3200}{1-3200Z}<10^6 .
+\end{equation}
+Both fractions are integral at every prime dividing $Z$.
+These estimates cover a blank and the first digit after a pulse,
+respectively. They make no assertion about the rest of the expansion.
+
+\subsection{Which bursts can succeed?}\label{sec:fees}
+
+We still have to add $\sigma$ and to account for the shifts in
+\eqref{eq:drop}. Both tasks require controlling the number of
+reflections. We give the calculation here so that the two matrix
+constructions need only justify the following reading conventions.
+
+\begin{enumerate}
+\item A prescribed pulse matches the first nonzero digit, in both
+gap and sign. A delayed reflection may intervene strictly earlier,
+not at a pulse it has not predicted. Consecutive reflections are
+one beat apart. No first pulse after a burst has gap less than $\ell$.
+\item At residue 12 modulo 41 after a burst, a positive pulse starts
+a register test. A negative pulse must first be followed by a positive
+one, except that a construction may allow a finish if the remainder
+is \emph{exactly} zero. A register test requires at least one
+negative-positive pair. All these gaps are at least $\ell$.
+\item At residues 37 and 38 the gaps must be exactly the respective
+delays $f_2,f_3$ from~\eqref{eq:addressmove}. Call these \emph{timer
+gaps}. Consume the pulse of either sign and reflect immediately.
+\end{enumerate}
+
+\paragraph{Detecting an extra beat.}
+Suppose a burst starts on $(dZ^k,B)$ with $d=\pm1$. With the notation
+of~\eqref{eq:burst}, suppose $l\ge1$, $f\ge\ell$ and
+$B-1=O(Z^{f+h+1})$. Here and in the calculations below $O(Z^i)$
+denotes a multiple of $Z^i$ with bounded quotient integral at the
+prime being used. Then after the first pulse the numerator is
+\begin{equation}\label{eq:extra}
+            sd(1-B')=-Z^f+Z^{f+h}+O(Z^{f+h+1}).
+\end{equation}
+Indeed $k+h\ge f+2h$, so the first two terms come from expanding
+$1/(1+P)$ in~\eqref{eq:burst}. The denominator $B'$ is $1+O(Z^f)$.
+If the phase is 12, a negative first pulse cannot have zero remainder
+or be followed by the required positive pulse. A positive first pulse
+is followed by a negative at gap $f$; removing it exposes a positive
+pulse only $h$ ticks away, since $f>h$. This also fails.
+In particular no extra reflection is possible when loading a single
+term $-Z^k$ of phase 12. With one reflection this term becomes $Q_k$,
+whose positive pulse leaves $-Q_k$.
+
+\paragraph{Increasing the register.}
+Let $y\ge\ell$ have phase 12 and write $X=Z^y$. Start a burst on
+$(-PX,1+X)$. With exactly one extra reflection the transformations are
+\[
+       (-PX,1+X)\longmapsto(PX,1+X+PX)
+                   \longmapsto(-X,1+PX).
+\]
+Reading a negative at $y$ leaves $Q_{y+h}$, then a positive at
+$y+h$ gives $-Q_{y+h}$. This implements~\eqref{eq:translation}.
+
+For three or more extras~\eqref{eq:extra} applies. With none, the
+first pulse is positive and leaves $-X(1+P)/(1+X(1+P))$. Remove
+the next negative pulse at $y$: the numerator is $X(1+P)-P$,
+with gap only $h$. With two extras the first pulse is positive at
+$f=y-h$. If $f\ge\ell$, it leaves
+\[
+                -\frac{Z^f(1+P^2)}{1+Z^f(1+P^2)} .
+\]
+After the negative pulse the numerator is $Z^f(1+P^2)-P^2$.
+For $f>2h$ the sign is wrong; equality is excluded by phase.
+For $f<2h$ a positive pulse at $f$ exposes the term $-Z^{2h-f}$:
+its gap is less than $0.14h$, since $f\ge\ell>1.86h$.
+This last case can occur only in the initial progression of
+Section~\ref{sec:pulses}, where further pairs are compulsory.
+
+\paragraph{Paying the fixed delay.}
+For a division from $y_m\equiv12\bmod82$, start with $Q_{y_m}$
+for $j=2$ and $-Q_{y_m}$ for $j=3$. Choose a blank wait $b>4h$
+of residue $4$ or $44$ modulo 82, respectively. The gap
+$a=y_m-b$ gives~\eqref{eq:entry}. It must exceed $4h$: the phase
+is neither a register nor a timer phase and a burst can only shorten
+the gap. Lemma~\ref{lem:division} gives $a=jb$ and $Q_a$ at payment.
+
+Require a positive pulse at a gap above $123\chi+378$ and a negative
+pulse at a gap above $4h$. Both gaps must be $a$, so we are back at
+$Q_a$. Choose a blank wait $t>4h$ congruent to 12 modulo 41.
+The next burst starts on $(Z^{a-t},1+Z^a)$. Its phase is 37 or 38;
+it must end at gap $f=f_j$.
+
+If there were any extra reflections, \eqref{eq:extra} would apply
+since $t>4h$. The compulsory reflection after this timer pulse has
+initial gap $f$ and cannot repeat, since only the exact timer gap
+is allowed. After the next positive pulse at $f$ the leading term
+is $-Z^h$ by~\eqref{eq:extra}: the denominator is $1+O(Z^f)$ and
+$f>200h$. Reflecting on this as required leaves
+a gap of $h$, too short. Thus $t=a-f$.
+
+For the valid timing put $X=Z^f$ and $T_0=Z^t$. The calculation
+from the first reflection to the next register is
+\[
+\begin{aligned}
+ (X,1+T_0X)&\xrightarrow{\varphi}(-X,1+T_0X-X)
+       \xrightarrow{-\text{ at } f,\ \varphi}(X-T_0X,1)\\
+ &\xrightarrow{+\text{ at } f}(-T_0,1)
+       \xrightarrow{\varphi}(T_0,1+T_0).
+\end{aligned}
+\]
+The second timer gap cannot be shortened, and the load at phase 12
+cannot have extra reflections. The positive pulse at $t$ gives
+$-Q_t$.
+
+\paragraph{Decoding the output.}
+Put $c_j=504/(j+1)$. Then $c_2=168\equiv4$ and
+$c_3=126\equiv44\pmod{82}$, so $c_j\equiv b\bmod82$. The integer
+$n=j(b-c_j)/41-\chi$ satisfies
+\[
+    a+b=y_m,\qquad a=jb=41(n+\chi)+jc_j,\qquad t=y_n .
+\]
+These equations give exactly the equality in~\eqref{eq:drop}.
+The congruence on $b$ says $2j\mid n+\chi$. The threshold on $a$
+gives $n>2\chi$. Conversely, for a move~\eqref{eq:drop} take
+$b=41(n+\chi)/j+c_j$. The threshold follows as well: when $j=2$
+the value $n=2\chi+1$ is excluded by parity. The input has the
+required residue modulo 82. All gaps and delayed waits in the exact
+division and payment exceed even $180h$, by Lemma~\ref{lem:length}.
+Testing the next address checks legality of the landing.

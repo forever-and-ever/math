@@ -1,0 +1,111 @@
+\section{When does a product vanish?}\label{sec:lines}
+
+Suppose one of the letters is $S=cr$, a nonzero column times a nonzero
+row. Then
+\[
+                       SWS=(rWc)S.
+\]
+In particular, a product containing two copies of $S$ can test whether
+the intervening word carries $c$ into the kernel of $r$.
+
+\begin{lemma}\label{lem:cut}
+Adjoin $S=cr$ to any family of square matrices of the same size over
+$\Q$. The enlarged family is mortal if and only if $rWc=0$ for a
+possibly empty word $W$ in the original family.
+\end{lemma}
+\begin{proof}
+Given a zero product, put one more $S$ at each end. Splitting at every
+$S$ writes the result as a product of scalars times $S$, so one scalar
+vanishes. The displayed identity proves the converse.
+\end{proof}
+
+Here and below a word also denotes its product. A matrix acts on columns,
+so the rightmost letter acts first. If the original matrices are
+nonsingular and planar, the lemma asks whether the line $\Q c$ can
+reach $\ker r$ in $\proj$. An empty word tests equality of the two lines.
+
+\subsection{One moving letter}
+For a family in the plane, first check for the zero matrix. If
+one occurs, we are done. If all letters are invertible, mortality
+is impossible. Otherwise write the singular letters as $c_i r_i$.
+A zero product of least length
+begins and ends with singular letters: an invertible end could be
+cancelled. Between successive singular letters the scalar factors are
+$r_i W c_j$, where $W$ uses only invertible letters. Thus some such
+factor must vanish, and conversely $c_i r_i W c_j r_j$ then vanishes.
+If there is at most one invertible letter $A$, it suffices to test
+\[
+                        r_i A^n c_j=0,\qquad n\ge0 ,
+\]
+using just $n=0$ if there is no $A$. This is the two-matrix case
+of Bournez and Branicky~\cite{BB} and its extension to any number of
+singular letters by Heckman~\cite{Heckman}. Here is an elementary
+bound for the search.
+
+\begin{lemma}\label{lem:height}
+Let $f_0=a,f_1=b$ be integers and $f_{n+2}=x f_{n+1}-f_n$ with
+$x\in\Q$. If the sequence has a zero, it has one at an index at most
+$|a|+|b|$.
+\end{lemma}
+\begin{proof}
+Assume $ab\ne0$. Write $x=p/q$ in lowest terms with $q>0$.
+Starting with $(u_0,v_0)=(1,0)$, iterate
+\[
+              (u,v)\longmapsto(pu-qv,qu).
+\]
+Then $q^n f_{n+1}=u_n b-v_n a$. Also $u_n$ is coprime to $q$ and
+to $v_n$: the new first entry is $pu$ modulo $q$ and $-qv$ modulo
+$u$, hence coprime to $qu$, the new second entry. A zero at $n+1$
+therefore makes $(a,b)$ an integral multiple of $(u_n,v_n)$.
+
+If $|p|\ge2q$, induction gives $|u_n|\ge |v_n|+1$ and $|u_n|\ge n+1$:
+indeed $|pu-qv|\ge q(2|u|-|v|)$. If $|p|<2q$ and $q\ge2$, use
+\[
+       u_n^2-xu_n v_n+v_n^2=q^{2n}.
+\]
+Each iteration multiplies the form on the left by $q^2$. Hence
+$|u_n|+|v_n|\ge q^n\ge n+1$. This proves the bound in both cases.
+For the three remaining values $x=-1,0,1$ the sequence repeats up to
+sign after three, two or three steps, respectively.
+\end{proof}
+
+For each parity $\epsilon=0,1$, set $B=A^2/\det A$. The sequence
+$r_i B^n A^\epsilon c_j$ has the same zeros as that parity of the
+original sequence. Since $\det B=1$, Cayley--Hamilton gives the
+recurrence of Lemma~\ref{lem:height} with $x=\operatorname{tr}B$.
+Scale the first two terms by a common denominator and apply the lemma.
+All these tests are primitive recursive. The other decidable cases
+in Theorem~\ref{thm:table} are immediate: look for a zero scalar when
+$d=1$, and test $A^d=0$ when $k=1$.
+
+\subsection{A wait between two singular letters}
+The same cancellation gives a different way to obtain a planar
+problem. Let $T$ be invertible of size three, and factor a rank-two
+letter as $IO$, where $I:\Q^2\to\Q^3$ is injective and
+$O:\Q^3\to\Q^2$ is onto. Write
+\[
+                        R_n=OT^n I\qquad(n\ge0).
+\]
+We call $n$ a \emph{wait} and $R_n$ its \emph{return}.
+
+\begin{lemma}\label{lem:returns}
+The pair $T,IO$ is mortal if and only if a nonempty product of returns
+is zero. In particular, if $R_2=cr$ has rank one, this is equivalent
+to $rWc=0$ for a possibly empty product of returns with waits other
+than two.
+\end{lemma}
+\begin{proof}
+After cancellation of powers of $T$ at the ends, a zero product must
+have at least two copies of $IO$, since $IO$ alone has rank two.
+It has the form
+\[
+       IO\,T^{n_1} IO\cdots T^{n_s}IO=I(R_{n_1}\cdots R_{n_s})O .
+\]
+The outside maps can be cancelled. Conversely any such product of
+returns can be enclosed by $I$ and $O$. Apply Lemma~\ref{lem:cut}.
+\end{proof}
+
+The waits give an infinite alphabet from two matrices. Its letters
+cannot be chosen independently: every entry of $R_n$ satisfies the
+same recurrence of order three. We will prescribe the first four
+returns and have to account for every later one.

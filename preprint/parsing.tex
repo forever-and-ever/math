@@ -1,0 +1,672 @@
+\section{Four useful waits}\label{sec:spatial}
+
+For the pair $T,IO$ of Lemma~\ref{lem:returns}, here is the intended
+division of labour among the returns $R_n=OT^nI$. At waits zero and
+one we want two affine maps $F,G$. At wait two we want a rank-one
+map with image $c$ and kernel $k$. At wait three we want a change
+of denominator. The computation will read a word \emph{backwards}
+from $k$ to $c$: at each step it will ask which return could have
+produced the point in hand.
+
+Two things could go wrong. A product of returns might annihilate
+$c$ before we can read it. And every wait $n\ge4$ gives another
+letter that could be used anywhere in the word.
+We must choose all the returns at once, subject to the same
+third-order recurrence, and guard against both possibilities.
+
+\subsection{Why four waits?}\label{par:hinge}
+
+Choose a large integer $N_0$, then a sufficiently large prime $p$
+distinct from $p_0=51859$. Set
+\[
+  q = \frac{-p p_0}{N_0 p p_0 + 1}, \qquad
+  r = q^7, \qquad
+  v = -1 + q^8 \Sigma, \qquad
+  u = \frac{q}{v}.
+\]
+Thus $q$ is small and negative over $\R$ ($|q|<1/N_0$) and has
+valuation~$1$ at $p$ and $p_0$. In this section and the next,
+$O_p(q^j)$ denotes a multiple of $q^j$ in $\Z_{(p)}$, $O_\R(q^j)$
+denotes a real bound $C|q|^j$ with $C$ fixed before $N_0$ and $p$, and
+$O(q^j)$ asserts both. Section~\ref{sec:choices} records the order of
+choices.
+
+Let $\Sigma, Y, K, a$ be fixed rational functions of $r$, regular at
+$0$ with integer Taylor coefficients, satisfying
+\begin{equation}\label{par:eq-taylor}
+  \Sigma = 1 + r + \dots + r^{19} + O(r^{20}), \quad
+  Y = r + O(r^2), \quad
+  K = 1 + O(r^6), \quad
+  a = -1 + O(r^6).
+\end{equation}
+Define two affine maps on $\Q$:
+\[
+  F(z) = vz, \qquad G(z) = 1 + uz,
+\]
+composed right to left to match column action. Over $\Z_{(p)}$, $F$
+flips signs modulo $q^8$ while $G$ shifts digits by one place.
+Specify a word in $F,G$ by the cumulative numbers $(n_0,\dots,n_{k-1})$
+of $F$'s to the left of successive $G$'s, padded on the right to $N$
+copies of $F$ in total; it acts as
+$z \mapsto \sum_{i=0}^{k-1} u^i v^{n_i} + u^k v^N z$.
+For $k=N=7$ the slope is $u^7 v^7 = q^7 = r$. Put
+\[
+  \mathcal{H}(x)
+    = \frac{1 + u + \dots + u^5 + u^6 v^2}{1 - r} + \gamma x,
+  \qquad
+  \gamma = u^6 v(1 - v) = q^6(v^{-5} - v^{-4}).
+\]
+Since $v+1 = q^8\Sigma = uv r\Sigma$, we have
+$u^5(v^2 - 1) = -u^5(1-v)(v+1) = -\gamma r\Sigma$. Three
+seven-$G$ words therefore act on $\mathcal{H}$ as follows:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Instruction & Counts $(n_0,\dots,n_6)$ & Word & Action on $\mathcal{H}(x')$ \\
+\midrule
+read $0$        & $(0,0,0,0,0,0,2)$ & $G^6 F^2 G F^5$   & $\mathcal{H}(r x')$ \\
+read $1$        & $(0,0,0,0,0,0,1)$ & $G^6 F G F^6$     & $\mathcal{H}(1 + r x')$ \\
+read $0$, write & $(0,0,0,0,0,2,2)$ & $G^5 F^2 G^2 F^5$ & $\mathcal{H}(r(x'-\Sigma))$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Reading from the outside in, the third word removes a zero from
+$r(x'-\Sigma)$ and leaves $x'$, adding $\Sigma$ to the remaining
+stream.
+
+To combine a read of~$1$ with a write we would like to end the list
+of counts with $2,1$. But cumulative counts cannot decrease. The
+missing pair of letters would have to act like $B=G F^{-1}G$, that
+is, $B(z)=1+q/v^2+q^2z/v^3$. We have no generator $F^{-1}$.
+Comparing constant terms with $G^6 F^2 G F^5$ gives, for every $y\in\Q$,
+\begin{equation}\label{par:eq-gateid}
+  G^5 F^2 B F^6 \mathcal{H}(y) = \mathcal{H}\bigl(1 + r(y - \Sigma)\bigr).
+\end{equation}
+This prescribes the next two returns. Set
+\[
+  t = F^6\mathcal{H}(Y), \qquad
+  d = -v^6 \gamma K = q^6(v^2 - v)K, \qquad
+  \delta = a - \frac{1}{a},
+\]
+so that $F^6\mathcal{H}(Y - Kw) = t + dw$ for all $w\in\Q$. We arrange
+for $R_2$ and $R_3$ to land on $B(t + dz_n)$: then $G^5 F^2 R_3$
+supplies the missing instruction together with a reflection in $w$,
+while $R_2$ sets the initial $w=1+a$ and the terminal $z_2=1-1/a$.
+
+Introduce the auxiliary constants
+\[
+  \lambda = \frac{u}{v} = \frac{q}{v^2}, \qquad
+  b = \frac{1}{1-\lambda}, \qquad
+  \tau = vt - b, \qquad
+  d' = vd,
+\]
+\[
+  \kappa = \tau + d'(1+a), \qquad
+  \chi_0 = \tau + d'\Bigl(1 - \frac{1}{a}\Bigr), \qquad
+  \beta = \frac{\kappa - \lambda\chi_0}{\kappa - \chi_0}, \qquad
+  \theta = (1+a^2)\beta,
+\]
+and define
+\begin{equation}\label{par:eq-TIO}
+  T = \begin{pmatrix}
+    \lambda & 0 & -\lambda^2 \kappa \\
+    0 & 1 & -1 \\
+    \dfrac{1}{\kappa - \chi_0} & \dfrac{-\chi_0}{\kappa - \chi_0}
+      & \theta - 1 - \lambda
+  \end{pmatrix},
+  \qquad
+  I = \begin{pmatrix} v & -b \\ 0 & 1 \\ 0 & 0 \end{pmatrix},
+  \qquad
+  O = \begin{pmatrix} 1 & b & 0 \\ 0 & 1 & 0 \end{pmatrix}.
+\end{equation}
+Identify an affine coordinate $z\in\Q$ with the line through
+$(z,1)^\top$, and write $R_n(t+dw) = B(t+dz_n)$ whenever the second
+entry of $R_n(t+dw,1)^\top$ is nonzero.
+
+\begin{proposition}\label{par:prop-hinge}
+For $N_0$ sufficiently large, $T$ and $IO$ in \eqref{par:eq-TIO} are
+well defined with $\det T = \lambda a^2\beta \ne 0$ and
+$\operatorname{rank}(IO) = 2$. Their first four returns satisfy:
+\begin{enumerate}
+  \item $R_0 = F$ and $R_1 = G$;
+  \item $R_2$ has rank one, with kernel coordinate $k = t + d(1+a)$
+    and image coordinate $c = B(t + d(1 - 1/a))$;
+  \item for $w\ne 1$, $R_3(t+dw) = B(t+dz_3)$ with
+    $z_3 = \delta + w/(w-1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+From \eqref{par:eq-taylor} we have $v = -1 + O(q^8)$,
+$\lambda = q + O(q^9)$, $b = 1 + O(q)$, $t = 1 + O(q)$, and
+$d = 2q^6 + O(q^{14})$, so $\tau = -2 + O(q)$,
+$d' = -2q^6 + O(q^{14})$, $\kappa - \chi_0 = 4q^6 + O(q^{14})$, and
+$\theta = (1+a^2)\beta = -q^{-6}(1+O(q))$. Thus $T$ is well defined
+and cofactor expansion along its first row gives
+$\det T = \lambda a^2\beta \ne 0$. Direct multiplication gives
+$R_0 = OI = F$ (invertible, hence $\operatorname{rank}(IO) = 2$) and
+$R_1 = OTI = G$ via $(1-\lambda)b = 1$.
+
+For $R_2$ and $R_3$, put $p(s) = (\lambda^2 s + b, 1)^\top$ and
+$\ell(s) = (\chi_0 - \kappa)^{-1}(v, -b-s)$. Since
+$\lambda^2(vz-b)+b = B(z)$, we have $p(\tau + d's) = (B(t+ds),1)^\top$,
+so $p(\chi_0) = (c,1)^\top$. Direct multiplication gives
+\[
+  R_2 = p(\chi_0)\,\ell(\kappa), \qquad
+  R_3 = \beta\bigl(p(\chi_0)\,\ell(\kappa)
+                   + a^2 p(\kappa)\,\ell(\chi_0)\bigr).
+\]
+Evaluating $\ell(\kappa)$ and $\ell(\chi_0)$ on $(t+dw,1)^\top$ via
+$\chi_0 - \kappa = -d'(1+a^2)/a$ gives $a(1+a-w)/(1+a^2)$ and
+$a(1-1/a-w)/(1+a^2)$ respectively. The first yields~(2); summing the
+two terms in $R_3$ gives second entry $\theta a(1-w)/(1+a^2)$ and
+weighted average $z_3 = \delta + w/(w-1)$, proving~(3).
+\end{proof}
+
+\subsection{Every later wait}\label{par:allwaits}
+
+To rule out arbitrary waits $n\ge 4$, we do not need the exact value
+of $R_n$, only two things: its image must stay away from the pole
+$w=1$ of $R_3$, and its first eight digits modulo $q^8$ must remain
+controlled. Both follow from a single invariant set
+$\mathcal{I}\subset\Q$, combining a real interval with eight sign
+conditions at $p$:
+\[
+  \mathcal{I} = \left\{ z\in\Q :
+    \frac{v}{1-u} \le z \le \frac{1}{1-u} \text{ in }\R, \text{ and }
+    z = \sum_{m=0}^7 \varepsilon_m q^m + O_p(q^8),\ \varepsilon_m\in\{\pm 1\}
+  \right\}.
+\]
+Since $-1<v<0$ and $0<u<1$, both $F(z)=vz$ and $G(z)=1+uz$ map
+$[v/(1-u), 1/(1-u)]$ into itself. At $p$, $F(z) = -z + O_p(q^8)$
+flips all eight signs and $G(z) = 1 - qz + O_p(q^9)$ shifts them by
+one place with constant term~$1$. Hence $F(\mathcal{I}),
+G(\mathcal{I}) \subset \mathcal{I}$.
+
+For $z = t + dw \in \mathcal{I}$, expanding $t = v^6\mathcal{H}(Y)$
+with $Y = q^7 + O(q^{14})$ gives
+\[
+  t = 1 - q + q^2 - q^3 + q^4 - q^5 + q^6 + q^7 + O(q^8),
+\]
+whereas $(1-u)^{-1}$ has $-q^7$ in degree~$7$, exceeding $t$ by
+$-2q^7 + O(q^8) > 0$. Since $d = 2q^6 + O(q^{14})>0$, every
+$z\in\mathcal{I}$ satisfies $w \le -q + O_\R(q^2)$, so $1-w \ge 1/2$
+for large $N_0$. Put $U = 1/(1-w)$. Then $0 < U \le 2$ and
+$|w/(1-w)| = |U-1| \le 1$ over $\R$. At $p$, compare
+$z = \sum_{m=0}^7 \varepsilon_m q^m + O_p(q^8)$ with $t$:
+\begin{itemize}
+  \item if $\varepsilon_m \ne t_m$ for some $m\le 5$, take the
+    \emph{least} such $m$; then $v_p(z-t) = m$ (for $p>2$), so
+    $v_p(w) = m - 6 \in \{-6,\dots,-1\}$ and $U \in q\Z_{(p)}$;
+  \item if $\varepsilon_m = t_m$ for all $m\le 5$, then
+    $z - t = (\varepsilon_6 - 1)q^6 + O_p(q^7)$ with
+    $\varepsilon_6 - 1 \in \{0,-2\}$, so $w\in\Z_{(p)}$ with
+    $w\equiv 0$ or $-1\pmod q$, making $1-w$ a unit in $\Z_{(p)}$ and
+    hence $U\in\Z_{(p)}$.
+\end{itemize}
+Thus $U = 1/(1-w)$ is uniformly bounded over $\R$ and integral at $p$
+on $\mathcal{I}$, even though $w$ itself can have order $-6$.
+
+\paragraph{The normalized recurrence.}
+For $n\ge 1$, let $(X_n, L_n)$ be the first two entries of
+$\theta^{-(n-2)} T^n I (z,1)^\top$, and set
+$J_n = (X_n - \lambda^2(\tau + d')L_n)/(\lambda^2 d')$.
+Since $R_n(z,1)^\top = \theta^{n-2}(X_n + b L_n, L_n)^\top$ and
+$B(t+dz_n) = \lambda^2(\tau + d' z_n) + b$, whenever $L_n\ne 0$ we
+have $z_n = 1 + J_n/L_n$. The characteristic polynomial of $T$ is
+$\mu^3 - \theta\mu^2 + a^2\beta(1+\lambda)\mu - \lambda a^2\beta$, so
+both $L_n$ and $J_n$ satisfy
+\begin{equation}\label{par:eq-rec}
+  D_n = D_{n-1} - i D_{n-2} + j D_{n-3},
+  \qquad
+  i = \frac{a^2\beta(1+\lambda)}{\theta^2},
+  \quad
+  j = \frac{\lambda a^2\beta}{\theta^3},
+\end{equation}
+with $i = -\frac{1}{2}q^6 + O(q^7)$ and $j = \frac{1}{2}q^{13} + O(q^{14})$.
+Direct evaluation gives $L_1=\theta$, $L_2 = a(1+a-w)/(1+a^2)$,
+$L_3 = a(1-w)/(1+a^2)$,
+$J_1 = \theta(\tau + d'w - \lambda(\tau+d'))/(\lambda d')$,
+$J_2 = -L_2/a$, and $J_3 = a(\delta(1-w)-1)/(1+a^2)$.
+
+Divide through by $L_3$ before expanding: set $\tilde L_n = L_n/L_3$
+and $\tilde J_n = J_n/L_3$. Eliminating $\tau$ via
+$(1-\lambda)\tau = \theta d'/a - d'(1+a-\lambda(1-1/a))$ cancels
+the factors $\lambda$ and $d'$ in the denominators at the next step
+of~\eqref{par:eq-rec}:
+\begin{align*}
+  \tilde L_4 &= \frac{\theta(1+a^2) - a^2(1+\lambda) - a(a^2-\lambda)U}
+                    {\theta(1+a^2)},\\
+  \tilde J_4 &= \frac{\theta(a^4-1) - a^2(a^2-\lambda) - a(a^4+\lambda)U}
+                    {a\theta(1+a^2)}.
+\end{align*}
+Since $a = -1 + O(q^{42})$, $a$ and $1+a^2$ are units,
+$\theta^{-1} = -q^6 - q^7 + O(q^8)$, and $\tilde J_2 = -(1+aU)/a$ is
+bounded, setting $a=-1$ perturbs $\tilde L_4$, $\tilde J_4$, and
+$\tilde J_5 = \tilde J_4 - i\tilde J_3 + j\tilde J_2$ by $O(q^{42})$
+uniformly on $\mathcal{I}$:
+\begin{equation}\label{par:eq-step45}
+\begin{aligned}
+  \tilde L_4 &= 1 + \frac{(1-\lambda)U - (1+\lambda)}{2\theta} + O(q^{42})
+              = 1 + O(q^6), \\
+  \tilde J_4 &= \frac{(1-\lambda) - (1+\lambda)U}{2\theta} + O(q^{42})
+              = O(q^6), \\
+  \tilde J_5 &= \frac{(1-\lambda)\theta + \lambda(1-U)}{2\theta^2} + O(q^{42})
+              = -\frac{q^6}{2} + O(q^7).
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{par:prop-waits}
+For $N_0$ and $p$ sufficiently large, every $z=t+dw\in\mathcal{I}$ and
+every wait $n\ge 3$ satisfy:
+\begin{enumerate}
+  \item $L_n/L_3 > 0$ over $\R$ (so $L_n\ne 0$) and $|J_n/L_n| < 16$;
+    moreover $L_n/L_{n-1} = 1 + O_p(q^6)$ for $n\ge 4$ and
+    $z_n \in \Z_{(p)}$.
+  \item For every $n\ge 5$, $z_n - 1 = -\frac{1}{2}q^6 + O_p(q^7)$.
+  \item At $n=4$, $z_4 - 1 = \frac{U-1}{2}q^6 + U q^7 + O_p(q^8)$.
+    Its $q^6$-coefficient is $-\frac{1}{2}$ if $v_p(w)<0$,
+    $-\frac{1}{4}$ if $w\equiv -1\pmod q$, and $0$ if
+    $w\equiv 0\pmod q$. In the last case, writing $w=w_1 q+O_p(q^2)$,
+    we have $w_1\equiv 0$ or $-1\pmod p$, and
+    $z_4 - 1 = \frac{2+w_1}{2}q^7 + O_p(q^8)$ has nonzero
+    $q^7$-coefficient.
+  \item $\mathcal{I}$ contains $c$ and is closed under every
+    $R_n$ ($n\ne 2$), with no application producing the zero vector or
+    $\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the real bound in~(1), set $E_n = 16\tilde L_n \pm \tilde J_n$
+with either sign. At $n=3$, $\tilde L_3 = 1$ and
+$|\tilde J_3| = |\delta - U| \le 2 + O_\R(q^{42})$, so
+$E_3 \in (13,19)$; by \eqref{par:eq-step45}, $E_4, E_5 = 16 + O_\R(q^6)$.
+Thus $E_3, E_4, E_5 \in [12,20]$ for large $N_0$, whence
+$E_3,E_4,E_5>0$ and $E_4 > E_3/2$, $E_5 > E_4/2$. From
+\eqref{par:eq-rec},
+\[
+  E_{n+3} - \frac{1}{2}E_{n+2}
+  = \frac{1}{2}\Bigl(E_{n+2} - \frac{1}{2}E_{n+1}\Bigr)
+    + \Bigl(\frac{1}{4} - i\Bigr)\Bigl(E_{n+1} - \frac{1}{2}E_n\Bigr)
+    + \Bigl(\frac{1}{8} - \frac{i}{2} + j\Bigr) E_n.
+\]
+All three multipliers are positive for small $|q|$, so induction gives
+$E_n > 0$ for all $n\ge 3$ and both signs. Adding the two inequalities
+gives $\tilde L_n > 0$; comparing them gives
+$|J_n/L_n| = |\tilde J_n/\tilde L_n| < 16$.
+
+For the $p$-adic bounds, $\tilde L_4 = 1 + O_p(q^6)$, and
+$\tilde L_5 = \tilde L_4 - i\tilde L_3 + j\tilde L_2 = 1 + O_p(q^6)$
+since $\tilde L_2 = 1 + aU \in \Z_{(p)}$. Dividing \eqref{par:eq-rec}
+by $L_{n-1}$ then gives $L_n/L_{n-1} = 1 + O_p(q^6)$ inductively for
+all $n\ge 4$. Putting $D_n = J_n/L_n = z_n - 1$, subtracting
+$D_{n-1} L_n$ from $J_n$ yields
+\[
+  D_n - D_{n-1}
+  = -i\frac{L_{n-2}}{L_n}(D_{n-2}-D_{n-1})
+    + j\frac{L_{n-3}}{L_n}(D_{n-3}-D_{n-1}).
+\]
+Since $D_3\in\Z_{(p)}$ and $D_4, D_5 \in q^6\Z_{(p)}$, induction from
+$n=6$ gives $D_n - D_{n-1} = O_p(q^{12})$ for all $n\ge 6$. Thus
+$z_n\in\Z_{(p)}$ and
+$z_n - 1 = D_5 + O_p(q^{12}) = -\frac{1}{2}q^6 + O_p(q^7)$ for all
+$n\ge 5$, proving~(1) and~(2).
+
+For~(3), dividing $\tilde J_4$ by $\tilde L_4 = 1 + O_p(q^6)$ in
+\eqref{par:eq-step45} with $\lambda = q + O_p(q^9)$ and
+$\theta^{-1} = -q^6 - q^7 + O_p(q^8)$ gives
+\[
+  z_4 - 1 = \frac{(1-U) - q(1+U)}{2}(-q^6 - q^7) + O_p(q^8)
+          = \frac{U-1}{2}q^6 + U q^7 + O_p(q^8).
+\]
+Checking the three $p$-adic cases of $w$ gives the stated
+$q^6$-coefficients via $U-1 = w/(1-w)$. When $w = w_1 q + O_p(q^2)$,
+the degree-$7$ coefficient of $z = t + dw$ is
+$1 + 2w_1 \equiv \pm 1\pmod p$, forcing $w_1 \equiv 0$ or $-1\pmod p$;
+then $U = 1 + w_1 q + O_p(q^2)$ gives
+$z_4 - 1 = \frac{2+w_1}{2}q^7 + O_p(q^8)$ with nonzero
+$q^7$-coefficient.
+
+For~(4), $w\ne 1$ on $\mathcal{I}$ (since $1-w\ge 1/2$), so $R_3$ is defined on $\mathcal{I}$; moreover $z_2 = 1-1/a = 2 + O(q^{42})$ and every $z_n$ ($n\ge 3$) are
+uniformly bounded over $\R$ and integral at $p$. Expanding
+$B(t+dz_n) = 1 + q/v^2 + q^2(t+dz_n)/v^3$ with
+$z_n = z_{n,0} + q z_{n,1} + O_p(q^2)$ gives
+\begin{equation}\label{par:eq-Bexp}
+  B(t+dz_n) = 1 + q - q^2 + q^3 - q^4 + q^5 - q^6 + q^7
+              + (-1 - 2z_{n,0})q^8 + (1 - 2z_{n,1})q^9 + O_p(q^{10}).
+\end{equation}
+Over $\R$, $B(t+dz_n) = 1 + q + O_\R(q^2)$ lies strictly inside
+$[v/(1-u), 1/(1-u)] = [-1+O_\R(q), 1-q+O_\R(q^2)]$ since $q<0$; at
+$p$, the first eight coefficients are $\pm 1$. Hence
+$c = B(t+dz_2)\in\mathcal{I}$ and $R_n(\mathcal{I})\subset\mathcal{I}$
+for all $n\ge 3$.
+\end{proof}
+
+Because every $R_n$ ($n\ne 2$) preserves $\mathcal{I}$ with nonzero
+second entry, no product $W$ in $\{R_n : n\ne 2\}$ can annihilate the
+column $(c,1)^\top$. Mortality of $\{T,IO\}$ is therefore equivalent
+to $W(c) = k$ in affine coordinates. Moreover, peeling $W$ from left
+to right keeps every suffix evaluation in $\mathcal{I}$; a terminal
+occurrence of $c$ counts as an exceptional letter with parameter
+$z_2 = 1 - 1/a$.
+
+\section{Recognizing a digit}\label{sec:parsing}
+
+Call $z\in\Q$ \emph{live} if $z = W(c)$ for some (possibly empty) word
+$W$ in $\{R_n : n\ne 2\}$. By Lemma~\ref{lem:returns} and
+Propositions~\ref{par:prop-hinge}--\ref{par:prop-waits}, $\{T,IO\}$ is
+mortal if and only if $k = F^6\mathcal{H}(Y - K(1+a))$ is live.
+
+At a reading position the point has the form $F^m\mathcal{H}(x)$ with
+$0\le m\le 6$ (Section~\ref{sec:control} uses $m=0$, and $m=6$ at $k$
+or immediately after $R_3$). For the soundness direction assume a
+five-digit window
+\begin{equation}\label{par:eq-five}
+  x = d_0 + r d_1 + r^2 d_2 + r^3 d_3 + r^4 d_4 + r^5 y,
+\end{equation}
+with $d_0,\dots,d_4\in\Z$, $|d_l|\le D_{\max}$, $|y|\le Y_{\max}$ in
+$\R$, and $y\in\Z_{(p)}$, where $D_{\max}, Y_{\max}$ are fixed before
+$N_0$ and $p$, subject to two local rules before any further writes:
+\begin{enumerate}
+  \item[(i)] if $d_l < 0$ then $d_{l+1} \ge -1$ ($0\le l\le 3$);
+  \item[(ii)] if $(d_0,d_1) = (1,-2)$ then $d_2 = 0$.
+\end{enumerate}
+
+\begin{lemma}[Parsing lemma]\label{lem:parse}
+Let $0\le m\le 6$ and $x = d_0 + r x'$.
+\begin{enumerate}
+  \item[\emph{(a)}] For every $x'\in\Q$ and $d_0\in\{0,1\}$, with no
+    five-digit hypothesis, $F^m\mathcal{H}(x)$ is live whenever one of
+    the following holds:
+    \begin{enumerate}
+      \item[\emph{(1)}] $\mathcal{H}(x')$ is live;
+      \item[\emph{(2)}] $d_0 = 0$ and $\mathcal{H}(x' + \Sigma)$ is live;
+      \item[\emph{(3)}] $d_0 = 1$, $x' + \Sigma = Y - K(\delta + z)$
+        for some $z\in\Q\setminus\{1\}$ (in particular if $v_p(z)\ge 1$),
+        and $F^6\mathcal{H}(Y - K\varphi(z))$ is live, where
+        $\varphi(z) = z/(z-1)$;
+      \item[\emph{(4)}] $d_0 = 1$ and
+        $x' + \Sigma = Y - K(\delta + 1 - a)$.
+    \end{enumerate}
+  \item[\emph{(b)}] Assume $x$ satisfies \eqref{par:eq-five} together
+    with~(i) and~(ii). For $N_0$ and then $p$ sufficiently large
+    (depending only on $D_{\max}, Y_{\max}$ and the fixed rational
+    functions $\Sigma,Y,K,a$), if $F^m\mathcal{H}(x)$ is live with
+    witness $W$, then $d_0\in\{0,1\}$ and one of~(1)--(4) holds, with
+    $v_p(z)\ge 1$ and $d_1=-1$ in~(3), and $d_1=-3$ in~(4). In~(1)--(3)
+    the continuation is witnessed by a strictly shorter suffix of $W$
+    (using $R_3$ in~(3) and ending on $c$ in~(4)).
+\end{enumerate}
+\end{lemma}
+
+Part~(a) follows immediately from the three-word table and
+\eqref{par:eq-gateid}: in~(3), $z\ne 1$ makes $w=\varphi(z)$ finite
+with $w\ne 1$ and $\varphi(w)=z$, so Proposition~\ref{par:prop-hinge}(3)
+gives $R_3(F^6\mathcal{H}(Y-Kw)) = B F^6\mathcal{H}(x'+\Sigma)$, and
+applying $F^m G^5 F^2$ yields $F^m\mathcal{H}(x)$; in~(4),
+$z_2 = 1-1/a = \delta + 1 - a$ gives $F^m G^5 F^2(c) = F^m\mathcal{H}(x)$.
+The rest of this section proves part~(b).
+
+\subsection{Counting runs of \texorpdfstring{$F$}{F}}\label{par:peeling}
+
+Suppose $W(c) = F^m\mathcal{H}(x)$. Group $W$ from left to right by
+pairing each run of $F$'s with the following non-$F$ letter---either
+$G$, an exceptional return $R_n$ ($n\ge 3$), or the terminal point
+$c$. Let $0\le f_0\le f_1\le\dots$ be the cumulative numbers of $F$'s
+strictly to the left of the $0$-th, $1$-st, \dots\ non-$F$ letters.
+Set the adjusted counts $n_j = f_j - m \ge -6$ and running exponents
+$e_j = n_j - j$; thus $e_j \ge -6 - j$ and $e_{j+1} \ge e_j - 1$.
+
+Define remainders by $P^{(0)} = \mathcal{H}(x)$ and, while letter $i$
+is $G$, $P^{(i+1)} = (P^{(i)} - v^{e_i})/q$. If the first $i$
+non-$F$ letters are $G$ and the suffix from letter $i$ evaluates to
+$y_i\in\mathcal{I}$, then
+\[
+  F^m\mathcal{H}(x) = \sum_{j=0}^{i-1} u^j v^{f_j} + u^i v^{f_i} y_i,
+\]
+so dividing by $v^m$ and peeling off $i$ terms gives
+$P^{(i)} = v^{e_i} y_i$.
+
+Suppose by induction that $e_0,\dots,e_{i-1}$ are bounded
+independently of $N_0$ and $p$, and $i\le 28$. In $v = -1 + q^8\Sigma$,
+we may replace $\Sigma$ by $(1-q^7)^{-1}$: even truncating at
+$r^4$ changes $v$ only by $O(q^{43})$. The unknown tail $r^5 y$
+enters $\mathcal{H}(x)$ only at degree $6+35=41$. Thus $P^{(i)}$ has an exact finite jet
+\[
+  P^{(i)} = \sum_{k=0}^{36-i} P^{(i)}_k q^k + O_p(q^{37-i})
+\]
+whose integer coefficients $P^{(i)}_k$ depend only on
+$(e_0,\dots,e_{i-1})$ and the exposed digits among $d_0,\dots,d_4$,
+hence are bounded independently of $N_0$ and $p$. Over $\R$,
+$P^{(i)} = P^{(i)}_0 + O_\R(q)$. We use coefficients through degree
+9 at $i=27$ and through degree 8 at $i=28$.
+
+To compare two finite jets at $p$, we lift one coefficient at a time:
+once degrees $0,\dots,k-1$ agree as integers, we cancel them, divide
+by $q^k$, and reduce modulo $p$ to lift degree $k$ to $\Z$ (for $p$
+larger than the coefficient difference bound). Put $s=P^{(i)}_0$.
+At index $i$ there are two cases:
+\begin{itemize}
+  \item \emph{Letter $i$ is $G$:} $P^{(i)} = v^{e_i} + q v^{e_i-1} y'_i$
+    with $y'_i\in\mathcal{I}$. Expanding modulo $q^9$ at $p$ via
+    $v^e = (-1)^e(1 - eq^8 + O_p(q^{15}))$ gives
+    $P^{(i)}_k \equiv \pm 1\pmod p$ sequentially for $k=0,\dots,7$,
+    with $s=(-1)^{e_i}$, and then in degree~$8$
+    \[
+      e_i \equiv \pm 1 - s P^{(i)}_8 \pmod p.
+    \]
+  \item \emph{Letter $i$ is an exception ($R_n$, $n\ge 3$, or $c$):}
+    $P^{(i)} = v^{e_i} B(t + dz_n)$ with
+    $z_n = z_{n,0} + q z_{n,1} + O_p(q^2)$. By \eqref{par:eq-Bexp},
+    lifting sequentially through degree~$7$ forces
+    $(P^{(i)}_0,\dots,P^{(i)}_7) = s(1,1,-1,1,-1,1,-1,1)$, and then
+    degrees~$8$ and~$9$ give, in that order,
+    \begin{equation}\label{par:eq-exc89}
+      e_i \equiv -1 - 2z_{n,0} - s P^{(i)}_8 \pmod p,
+      \qquad
+      s P^{(i)}_9 \equiv 1 - e_i - 2z_{n,1} \pmod p.
+    \end{equation}
+\end{itemize}
+At $i=0$, $P^{(0)}_6 = 1 - 2d_0$, so lifting degree~$6$ forces
+$d_0\in\{0,1\}$.
+
+What pairs $(z_{n,0}, z_{n,1})$ can appear in \eqref{par:eq-exc89}?
+At $n=2$, $z_2 = 2 + O_p(q^{42})$ gives $(2,0)$; at $n\ge 4$,
+Proposition~\ref{par:prop-waits} gives $(1,0)$. At $n=3$,
+$z_3 = w/(w-1) + O_p(q^{42})$. For $w$ integral at $p$, the two
+signs of $t+dw$ in degrees 6 and 7 let us write
+$w=w_0+w_1q+O_p(q^2)$ with $w_0,w_1\in\{0,-1\}$. This gives the
+pairs $(0,0)$, $(0,1)$, $(\frac12,0)$ and $(\frac12,\frac14)$.
+If $v_p(w)=-k<0$, then
+$w/(w-1) = 1 + w^{-1} + O_p(q^{2k})$ gives $z_{3,0}=1$, and a nonzero
+$z_{3,1}$ requires $k=1$, where the degree-$5$ sign of $t+dw$ forces
+$w = q^{-1} + O_p(1)$ and hence $z_{3,1} = 1$.
+
+\paragraph{Lifting congruences to $\Z$.}
+Lifting degrees $0,\dots,7$ in order gives $P^{(i)}_k\in\{\pm 1\}$ in
+$\Z$ for large $p$. In particular $|P^{(i)}_0| = 1$, so
+$|P^{(i)}| \ge 1/2$ over $\R$ for large $N_0$. Since
+$y_i\in\mathcal{I}\subset(-2,2)$, any $e_i \ge 0$ satisfies
+$|v|^{e_i} > 1/4$. As $|v| \le 1 - \frac{1}{2}q^8$ for large $N_0$,
+Bernoulli's inequality $(1 - \frac{1}{2}q^8)^{e_i} \le
+(1 + \frac{1}{2}e_i q^8)^{-1}$ gives $e_i < 6/q^8 < 6(N_0+1)^8$.
+Together with $e_i\ge -6-i$, this gives $|e_i|<6(N_0+1)^8$.
+Choosing $p$ larger than the resulting comparison bounds (after
+clearing the denominators $2$ and $4$ in \eqref{par:eq-exc89}) turns
+the degree-$8$ congruence into an exact equality in $\Z$, collapsing
+$|e_i|$ back to a bound independent of $N_0$ and $p$. For an
+exception, cancelling degree~$8$ and dividing by $q^9$ then lifts the
+degree-$9$ congruence to $\Z$ as well, ruling out
+$(z_{3,0},z_{3,1}) = (\frac{1}{2},\frac{1}{4})$ (where
+$2z_{3,1}=\frac{1}{2}\notin\Z$). Hence $2z_{n,0}\in\{0,1,2,4\}$ and
+$2z_{n,1}\in\{0,2\}$, with $2z_{n,1}=2$ possible only when
+$2z_{n,0}\in\{0,2\}$.
+
+\subsection{The finite prefix calculation}\label{par:census}
+
+We exhaust all valid prefixes in exact integer arithmetic, matching
+\code{checked} in \lean{MatrixMortality/ReturnSpelling}{ReturnSpelling}.
+Expand $v^e = (-1)^e(1 - q^8/(1-q^7))^e$ through degree~$36$. The
+base series $\mathcal{H}(0)$ sums $q^j v^{-b_j}$ with $b_j$ repeating
+$0,1,2,3,4,5,4$, and digit $d_l$ adds $d_l q^{7l+6}(v^{-5}-v^{-4})$.
+
+Start at $i=0$, floor $\mathrm{lo}=-6$, and jet
+$P^{(0)} = \mathcal{H}(d_0)$ for $d_0\in\{0,1\}$. At each step $i$
+(depth budget $28$, failing if any branch reaches $i=28$):
+\begin{enumerate}
+  \item Prune unless $P^{(i)}_0,\dots,P^{(i)}_7\in\{\pm 1\}$.
+  \item At $i\equiv 5\pmod 7$, let $\tilde P^{(i)}$ be the provisional
+    jet before introducing $d_l$ ($l=(i+2)/7$). Adding
+    $d_l q^8(v^{-5}-v^{-4})$ changes $\tilde P^{(i)}_8$ by $-2d_l$,
+    leaves $\tilde P^{(i)}_9$ unchanged, and updates all higher
+    coefficients through degree $36-i$. Every valid $G$ or exception
+    satisfies $|\tilde P^{(i)}_8 - 2d_l| \le |e_i|+5$ and
+    $|e_i| \le \max(6+i, |\tilde P^{(i)}_9|+3)$, so branch over all
+    integers $d_l$ with
+    \[
+      2|d_l| \le |\tilde P^{(i)}_8|
+                 + \max\bigl(6+i, |\tilde P^{(i)}_9|+3\bigr) + 5,
+    \]
+    discarding $d_l < -1$ when $d_{l-1}<0$ by rule~(i).
+  \item Allow an exponent $e$ when $e\ge\mathrm{lo}$ and
+    $(-1)^e = s = P^{(i)}_0$. Specifically at $i=7$, if the seven
+    counts $(n_0,\dots,n_6)$ match one of the three words in
+    Section~\ref{par:hinge} and $e\ge 0$, stop the branch as a
+    completed ordinary instruction.
+  \item For $G$ ($e = \pm 1 - s P^{(i)}_8$), unless
+    $i\equiv 4\pmod 7$ (where a fresh digit enters $P^{(i)}_9$),
+    require $e \le |P^{(i)}_9| + 2$: since $v^e$ has zero
+    $q^9$-coefficient, $P^{(i+1)}_8 = P^{(i)}_9$, so
+    $e_{i+1}\le |P^{(i)}_9|+1$ whether step $i+1$ is $G$ or an
+    exception, and $e_i \le e_{i+1}+1$. Recurse with $i+1$, floor
+    $e-1$, and $P^{(i+1)} = (P^{(i)}-v^e)/q$.
+  \item For an exception ($e = -1 - \nu - s P^{(i)}_8$ with
+    $\nu = 2z_{n,0}\in\{0,1,2,4\}$) having the sign pattern
+    $s(1,1,-1,1,-1,1,-1,1)$: accept if the counts are $(0,0,0,0,0,2)$
+    (the intended gate); fail if $i\equiv 4\pmod 7$; otherwise require
+    $1 - e - s P^{(i)}_9$ to be $0$, or $2$ when $\nu\in\{0,2\}$.
+\end{enumerate}
+
+At an ordinary stop, $n_7\ge7$ supplies the trailing $F$'s.
+Thus $W=F^m U_0 W'$, with $U_0$ the indicated seven-$G$ word and
+$W'$ a proper suffix. Let $b_0$ be the bit and $\sigma'$ the addition
+($0$ or $\Sigma$) in its row. Cancelling $F^m$ and comparing
+$\mathcal H(d_0+rx')=U_0(W'(c))$ with that row gives
+\[
+        W'(c)-\mathcal H(x'+\sigma')=\frac{\gamma}{r}(d_0-b_0).
+\]
+The left side is integral at $p$, whereas $v_p(\gamma/r)=-1$.
+Hence $d_0=b_0$ and $W'$ witnesses~(1) or~(2).
+
+The calculation visits $2{,}301$ prefixes, counting both roots and
+every call to step~1, including rejections. The proof of \code{checked} in
+\lean{MatrixMortality/ReturnSpelling}{ReturnSpelling} confirms that no
+uncompleted branch survives depth~$28$, no exception reaches
+$i\equiv 4\pmod 7$, and the only surviving exceptions outside
+$(0,0,0,0,0,2)$ are the five candidates in Table~\ref{par:tab-exc}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Adjusted counts $(n_0,\dots,n_i)$ & Digits $(d_0,\dots,d_l)$ & $z_{n,0}$ \\
+\midrule
+$(0,0,0,0,0,0)$ & $(1,0)$ & $0$ \\
+$(0,0,0,0,0,0)$ & $(1,-1)$ & $1$ \\
+$(2,2,2,2,2,2,3,7,10,10,10,10,10)$ & $(1,-1,D')$, $D'\in\{0,1,2\}$ & $D'$ \\
+\bottomrule
+\end{tabular}
+\caption{All surviving exceptions outside $(0,0,0,0,0,2)$ in the
+depth-$28$ search (counts include the exception itself).}\label{par:tab-exc}
+\end{table}
+
+\subsection{The five exceptions and the intended gate}\label{par:exceptions}
+
+For each candidate in Table~\ref{par:tab-exc}, invert the prefix:
+\[
+  z_n = \frac{1}{d}\left(
+    B^{-1}\!\left(\frac{\mathcal{H}(x) - \sum_{j<i} q^j v^{n_j-j}}
+                       {q^i v^{n_i-i}}\right) - t
+  \right).
+\]
+Using $Y = r + O(r^2)$, $K = 1 + O(r^6)$, and
+$v = -1 + q^8/(1-r) + O(q^{43})$, exact division gives the first three
+coefficients of $z_n$ in the three rows: $(0,1,-1)$, $(1,1,-1)$, and
+$(D',0,5)$.
+\begin{itemize}
+  \item \emph{Row~2} ($z_n = 1 + q - q^2 + O(q^3)$):
+    $v_p(z_n-1)=1<6$ forces $n=3$ by Proposition~\ref{par:prop-waits},
+    and $t + d\varphi(z_3-\delta)$ has coefficient~$5$ in degree~$6$,
+    violating membership in $\mathcal{I}$.
+  \item \emph{Row~3, $D'=1$} ($z_n = 1 + 5q^2 + O(q^3)$):
+    $v_p(z_n-1)=2<6$ again forces $n=3$, and $t + d\varphi(z_3-\delta)$
+    has coefficient $1 + \frac{2}{5} = \frac{7}{5}$ in degree~$4$.
+  \item \emph{Row~3, $D'=2$} ($z_n = 2 + 5q^2 + O(q^3)$):
+    constant term~$2$ forces the endpoint $n=2$, but
+    $z_2 = 2 + O(q^{42})$ has zero quadratic term.
+\end{itemize}
+
+In the two remaining cases (Row~1, and Row~3 with $D'=0$), $z_{n,0}=0$
+forces $n=3$. Write $D = d_2$ in Row~1; the next digit $d_3$ enters
+$\mathcal{H}(x)$ at degree~$27$, past the degree~$25$ needed here, and
+$D$ enters $z_3$ at degree~$7$, so $t + d\varphi(z_3-\delta)$ through
+degree~$18$ is affine in $D$. Direct division yields the preimage
+coefficients:
+\begin{align*}
+  \text{Row~1 (deg.\ $0\dots 18$):}\quad
+    &(1,-1,1,-1,1,-1,1,-1,-7,6,-5,4,-3,\\
+    &\phantom{(}2D-2,\; 4D-7,\; 2D-10,\; 20,\; -31,\; 13), \\
+  \text{Row~3, $D'=0$ (deg.\ $0\dots 9$):}\quad
+    &(1,-1,1,-1,1,-1,1,1,-17,4).
+\end{align*}
+Since this preimage must be a live point of $\mathcal{I}$, we test it
+with a shorter recursion from floor $\mathrm{lo}=0$ (no assumed word
+boundary, no ninth-coefficient test, and no lookahead bound): given a
+jet of length $M$, fail if $M-8$ steps of $G$ survive; prune unless
+the first eight entries are $\pm 1$; fail immediately if the exception
+sign pattern holds and any $\nu\in\{0,1,2,4\}$ gives an allowed
+$e = -1-\nu-s P_8$ (matching floor and parity); otherwise recurse on
+every allowed $G$-step $e = \pm 1 - s P_8$ with floor $e-1$. The same
+real-to-integer lifting applies, since these inversions divide by
+units after removing the explicit powers of $q$, using
+$|D|\le D_{\max}$ before narrowing $D$.
+
+In Row~1, the alternating signs $(1,-1,\dots,1,-1)$ keep
+$P^{(i)}_1 = -P^{(i)}_0$ through $i=5$ (the $q^8$-term of $v^{e_j}$
+first reaches degree~$1$ at index $j+7$), excluding exceptions for
+$i\le 5$ and keeping $q^{15}$-terms out of $P^{(i)}_8$ through $i=6$.
+At $i=0$, $P^{(0)}_8 = -7$ gives $e_0 = 7\pm 1 \ge 6$, so
+$e_5 \ge e_0 - 5 \ge 1$. Meanwhile $P^{(5)}_8 = 2D-2$ and $s_5=-1$
+give $e_5 = 2D-2\pm 1$, forcing $D\ge 1$. At $i=6$, $P^{(6)}_8 = 4D-7$
+and $s_6=1$ give $e_6 \le 8 - 4D$ (whether $G$ or an exception),
+contradicting $e_6 \ge e_5 - 1 \ge 2D - 4$ if $D\ge 3$. For the three
+remaining jets---Row~1 with $D\in\{1,2\}$ (depth $11$) and Row~3 with
+$D'=0$ (depth $2$)---the floor-$0$ recursion rules out every path,
+verified as \code{blocked\_preimages} in
+\lean{MatrixMortality/ReturnSpelling}{ReturnSpelling}.
+
+\paragraph{The intended gate.}
+At $(0,0,0,0,0,2)$, substituting $y = Y - K z_n$ into
+\eqref{par:eq-gateid} gives
+$\mathcal{H}(d_0 + rx') = \mathcal{H}(1 + r(Y - Kz_n - \Sigma))$.
+Injectivity of $\mathcal{H}$ forces $d_0 = 1$ (since $d_0\in\{0,1\}$
+and $d_0 - 1 \equiv 0\pmod{q^7}$) and $z_n = (Y - \Sigma - x')/K$,
+whence $z_{n,0} \equiv -1 - d_1\pmod p$. Multiply by two.
+Since $|d_1|\le D_{\max}$ and $p>2D_{\max}+6$, this is an
+equality of rational numbers. In particular $z_{n,0}\ne\frac12$.
+\begin{itemize}
+  \item $z_{n,0} = 1$ forces $d_1 = -2$, hence $d_2 = 0$ by rule~(ii).
+    The linear $r$-terms of $Y = r + O(r^2)$ and $\Sigma = 1 + r + O(r^2)$
+    then cancel, giving $z_n - 1 = O_p(q^{14})$. This contradicts
+    Proposition~\ref{par:prop-waits}(2)--(3) for all $n\ge 4$ (where
+    $v_p(z_n-1)\le 7$), rules out $n=2$ ($z_2\equiv 2$), and rules out
+    $n=3$ since $z_3 - 1 = \delta + (w-1)^{-1}$ has $v_p(\delta)\ge 42$
+    and $v_p(w-1)\ge -6$, so $v_p(z_3-1)\le 6$.
+  \item $z_{n,0} = 2$ forces $n=2$ ($c$), giving
+    $x' + \Sigma = Y - K(\delta + 1 - a)$, case~(4), with $d_1=-3$.
+  \item $z_{n,0} = 0$ forces $n=3$. Put $z = z_3 - \delta$; then
+    $v_p(z)\ge 1$, $x' + \Sigma = Y - K(\delta + z)$, and
+    $d_1=-1$. The preimage is
+    $t + d\varphi(z) = F^6\mathcal{H}(Y - K\varphi(z))$, giving
+    case~(3) with a strictly shorter witness word.
+\end{itemize}
+This proves Lemma~\ref{lem:parse}.

@@ -1,0 +1,75 @@
+\section{Proofs in Lean}\label{sec:verification}
+
+The two main results differ in the extent of their formalization.
+The proof of Theorem~\ref{thm:plane} is complete in Lean.
+For Theorem~\ref{thm:spatial}, the formal proofs stop on either side
+of the finite control in Section~\ref{sec:control}. Links to our
+sources refer to revision
+\href{https://github.com/forever-and-ever/math/tree/c19d50e861d1edb638070f77beffab5ca4d7888e}{\texttt{c19d50e}}
+of~\cite{Lean}.
+
+\paragraph{Source of undecidability.}
+We use the
+\href{https://github.com/j49liu/matrix_mortality_lean/blob/aada88d44685f75d360fd2ca273563d97ab354d2/Mortality/SourceMachine/U2Table.lean}{table of $U_2$}
+in the Lean development of~\cite{Q}. To see exactly which hardness
+statement is used, take the computable many-one reduction from
+halting on input zero to their family, in
+\href{https://github.com/j49liu/matrix_mortality_lean/blob/aada88d44685f75d360fd2ca273563d97ab354d2/Mortality/SourceMachine/LeanWangMortality.lean}{\code{LeanWangMortality}}.
+Their \href{https://github.com/j49liu/matrix_mortality_lean/blob/aada88d44685f75d360fd2ca273563d97ab354d2/Mortality/Main.lean}{\code{mortalityFamily\_iff\_u2Halts}}
+identifies this predicate on the input number with halting of $U_2$.
+Finally \planar{Carry}{Scale.exact\_input} identifies the latter with
+a path \emph{from} the input length to $\sigma$ in a graph of the
+form given in Appendix~\ref{sec:source}. Both endpoints are legal.
+Reversing the path gives Lemma~\ref{lem:length}.
+
+\paragraph{The planar reduction.}
+\planar{ShuttleEnd}{ShuttleEnd} proves the fixed-family theorem
+end to end. In particular \code{mortal\_iff} allows all products,
+\code{effective} proves primitive recursiveness of the rank-one input,
+and \code{planar\_4} excludes a computable decider even with the other
+three matrices fixed. The more specific fixed-image property follows
+from the definition of \code{query} there. The arithmetic certificate
+in Lemma~\ref{lem:division} is part of this proof. The formal phase
+test uses three residue tables containing the set $F$ of
+Appendix~\ref{sec:source}; it checks that even this larger set of
+permitted phases forces the six words.
+
+\paragraph{The three-dimensional pair.}
+\lean{MatrixMortality/ReturnHinge}{ReturnHinge} gives the rank and
+return identities. The uniform estimates are used in
+\lean{MatrixMortality/ReturnMachine}{ReturnMachine}.
+\lean{MatrixMortality/ReturnRealize}{Reader.read\_iff} proves the
+five-digit criterion in both directions, with a positive-valuation
+parameter for a reflection. The finite prefix and preimage tests
+are in \lean{MatrixMortality/ReturnSpelling}{ReturnSpelling};
+\lean{MatrixMortality/ReturnParser}{Reader.parse} gives strict
+decrease of path length. For the reverse implication in the paper
+we use the word identities directly, without a window assumption.
+\lean{MatrixMortality/HeptagonalRelay}{HeptagonalRelay} verifies the
+six polynomial identities for the pulse predictions and their
+coefficient bounds. For the arithmetic,
+\planar{RelayRead}{Lens.halts} proves soundness assuming the local
+observations in \planar{RelayLook}{RelayLook};
+\planar{RelaySing}{score} proves the equivalence with halting for
+the exact pulse rules. The formal argument charges each negative
+pulse in a register test against a finite budget. In
+Section~\ref{sec:pulses} we instead charge the reflection between
+successive tests. The layout of the finite control, its connection
+with the observations, and the effective assembly of the two matrices
+are proved here on paper.
+
+\paragraph{Decidability.}
+The power bound and decision procedures of Section~\ref{sec:lines}
+are formalized in
+\lean{MatrixMortality/PlanarOrbit}{PlanarOrbit.short} and
+\lean{MatrixMortality/Undecidability/MortalityDecision}{mortality\_decidable}.
+
+\paragraph{Reproduction.}
+In the indicated revision, run \code{scripts/check.sh proofs planar}
+from the repository root. The main development pins Lean 4.33.1;
+the planar development uses Lean 4.31.0 and the revision of the
+companion project in~\cite{Q}. For the planar reduction and pulse
+arithmetic alone use \code{scripts/check-planar.sh frontier}.
+The checks include a comparison of transitive axiom dependencies with
+the recorded lists. The only axioms used are propositional
+extensionality, classical choice and soundness of quotient types.

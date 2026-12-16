@@ -1,0 +1,1111 @@
+\section{A reader that forgets its state}\label{sec:control}
+
+Lemma~\ref{lem:parse} leaves a machine with very little freedom. It
+reads a rational number one digit at a time in radix $r$, it may add
+one fixed number $\Sigma$ after reading a zero, and at a one it may
+apply the reflection $\varphi$ or stop. The reflection keeps no memory
+of what was read before it. We now choose $Y$, $K$, $\Sigma$ and $a$
+so that between two reflections this machine must check its input
+against a \emph{plan}, a schedule of signed pulses taken from a
+regular language. The result is Lemma~\ref{lem:control}. The
+difficulty is that the control has to be written with the same single
+write: a copy of $\Sigma$ placed to record one bit also adds every
+other term of $\Sigma$, and the reader, not the designer, decides
+where the copies go.
+
+From Sections~\ref{sec:spatial} and~\ref{sec:parsing} we keep
+$\Sigma,Y,K,a$, $\delta=a-1/a$, $\varphi$, $\mathcal H$, $F$, the
+radix $r$, the prime $p$ and the notion of a live point; all other
+letters are used afresh. Write $v_p$ for the valuation at $p$, so
+$v_p(r)=7$. Of the constants $h,\ell$ of Lemma~\ref{lem:length} we
+use only
+\begin{equation}\label{ctl:eq-h}
+       2h\ge 10^5,\qquad 1.862\,h<\ell<1.863\,h .
+\end{equation}
+
+\subsection{The reader}\label{ctl:reader}
+
+Call a rational $z$ a \emph{live datum} if $F^6\mathcal H(Y-Kz)$ is
+live. The pair $T,IO$ is mortal exactly if $1+a$ is a live datum, and
+a reflection with parameter $z$ leads to the datum $\varphi(z)$.
+
+A \emph{run} on $z$ records a product of returns as follows. It starts
+with the tail $\vartheta_0=Y-Kz$. At position $n\ge0$ it reads a bit
+$b_n$ and passes from $\vartheta_n$ to
+\begin{align*}
+ \vartheta_{n+1}&=(\vartheta_n-b_n)/r
+        &&\text{(read)},\\
+ \vartheta_{n+1}&=\vartheta_n/r+\Sigma
+        &&\text{(write at $n+1$, only after $b_n=0$)},\\
+ \vartheta_{n+1}&=(\vartheta_n-1)/r+\Sigma
+        &&\text{(gate at $n+1$, only after $b_n=1$)}.
+\end{align*}
+A gate ends the run. Its \emph{parameter} is the rational $z'$ with
+$\vartheta_{n+1}=Y-K(\delta+z')$. It is a \emph{finish} if $z'=1-a$
+and a \emph{reflection} if $v_p(z')\ge1$. If $S$ is the set of
+positions of the writes made so far, the gate included, then by
+induction
+\begin{equation}\label{ctl:eq-tail}
+   r^n\vartheta_n=Y-Kz+\sum_{s\in S,\ s\le n}r^s\Sigma
+        -\sum_{i<n}b_ir^i .
+\end{equation}
+Thus a write at $s$ adds $r^s\Sigma$: its lowest term changes the
+digit at $s$, and the decision was made on the digit at $s-1$.
+
+By Lemma~\ref{lem:parse}(a), $z$ is a live datum if some run on $z$
+ends in a finish, or in a reflection whose parameter $z'$ has
+$\varphi(z')$ a live datum. Part~(b) of that lemma is the converse,
+one digit at a time and only for a tail with a five-digit window: the
+first digit must be a bit, and the witness continues with a read, a
+write or a gate. A gate needs a one followed by $-1$ for a
+reflection, or by $-3$ for a finish. Indeed the tail after the one is
+$Y-\Sigma-K(\delta+z')$, which is $-1-z'$ modulo $p$.
+
+\subsection{Plans and the control lemma}\label{ctl:interface}
+
+Time is measured in digits of $r$. A \emph{frame} has $L$ digits,
+with $L$ chosen in Lemma~\ref{ctl:lem-offsets}; a \emph{frame
+boundary} is a multiple of $L$. Arithmetic uses a \emph{tick} of two
+frames:
+\[
+            Z=r^{2L},\qquad H=2hL,\qquad \Lambda=2\ell L .
+\]
+A \emph{segment} is a run from position zero to its gate at a frame
+boundary $E>0$.
+
+\begin{definition}[Plans]\label{ctl:def-plan}
+A \emph{plan} $P$ consists of an \emph{end} $E$, a finite set of
+\emph{pulses} $(s,e)$ with $s$ a frame boundary and $e=\pm1$, and one
+of four types. The \emph{short plan} has $E=H$ and no pulses. Every
+other plan is \emph{long} and satisfies:
+\begin{enumerate}
+\item $E\ge180H$. Pulses lie at ticks $s\ge\Lambda$, and two pulses
+  differ by at least $\Lambda$. All pulses satisfy $s\le E$, with the
+  exceptions stated next.
+\item An \emph{ordinary} plan ends at a tick. It may contain one
+  additional pulse $(E+H,+1)$, the \emph{anticipated} pulse.
+\item A \emph{launch} plan ends at a tick and has the single pulse
+  $(E+\Lambda,+1)$.
+\item A \emph{finish} plan has at least one pulse, and $E=s+L$ for
+  its last pulse $s$.
+\end{enumerate}
+The long plans are moreover required to belong to a fixed nonempty
+regular language $\mathcal P$: a plan is presented one frame at a
+time, the label of a frame stating the type and which of these events
+occur at its boundary. At $E$ the label also specifies the pulse
+beyond $E$, if any. A finite automaton reads these labels.
+Section~\ref{sec:pulses} specifies $\mathcal P$.
+\end{definition}
+
+For a frame boundary $t$ let $\Pi_t=\Pi_t(P)$ be the sum of $er^s$
+over the pulses with $s\le t$, plus $1+a$ if $P$ is a launch plan. Let
+$\Pi=\Pi(P)$ be the sum over all pulses, plus $1+a$ for a launch plan
+and $-r^E(1-a)$ for a finish plan. For a datum $z$ put
+\[
+    \rho_t=\frac{z-\Pi_t}{r^t}\quad(t<E),\qquad
+    z_*=\frac{z-\Pi}{r^E},\qquad
+    \mathfrak B=\{u\in\Z_{(p)}:\ |u|\le10^6\}.
+\]
+So $\rho_t$ is what remains of the data, in coordinates at $t$, after
+the predictions of the plan up to and including $t$ have been
+subtracted.
+
+\begin{lemma}[Control]\label{lem:control}
+Let $\mathcal P$ be a nonempty regular language of long plans. There
+are integers $L>10^5$, $0<\iota<10^{-5}L$ and $J_0$ with
+$|J_0-1.9h|\le\frac12$, and rational functions $\Sigma$, $Y$, $K$,
+$a$ of $r$ satisfying \eqref{par:eq-taylor}, all independent of $N_0$
+and $p$, with the following properties for all sufficiently large
+$N_0$ and then $p$.
+\begin{enumerate}
+\item[(a)] \emph{Completeness.} Let $z$ be any rational and $P$ the
+ short plan or a plan in $\mathcal P$. If $z_*=1-a$, then $z$ is a live
+ datum. If $v_p(z_*)\ge1$ and $\varphi(z_*)$ is a live datum, then $z$
+ is a live datum.
+\item[(b)] \emph{Soundness.} Let $\omega$ be a witness for a live
+ datum $z$. There is a plan $P=P(z,\omega)$, short or in $\mathcal P$,
+ such that the following hold at every frame boundary $t\le E$ for
+ which $\rho_s\in r^L\mathfrak B$ at all frame boundaries $s<t$.
+ \begin{enumerate}
+ \item[(b1)] If $t<E$ and $\rho_t=e+e'r^{\iota}+r^Lu$ with integers
+   $|e|,|e'|\le200$ and $u\in\mathfrak B$, then $e=e'=0$.
+ \item[(b2)] If $t=E$ and $z_*=e+r^Lu$ with an integer $|e|\le200$ and
+   $u\in\mathfrak B$, then either $e=0$ and $\varphi(z_*)$ is a live
+   datum with a witness that is a proper suffix of $\omega$, or
+   $z_*=1-a$.
+ \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+Part (b) fixes one plan for the whole segment, but says nothing about
+a frame boundary until the data there are known to be a small integer
+followed by a controlled tail. Section~\ref{sec:pulses} supplies that
+knowledge one pulse at a time; we never expand an arbitrary rational
+into infinitely many bounded digits. In (b1) the integer $e$
+is a discrepancy between the data and the plan at $t$: an unpredicted
+pulse, a predicted pulse that is absent, or a wrong sign. The
+coefficient $e'$ tests the launch term at the one place where it does
+not lie on a frame boundary. In (b2) the alternative $z_*=1-a$ has
+$e=2$. Section~\ref{sec:pulses} will exclude this alternative for
+all but finish plans.
+
+\begin{corollary}[Launch]\label{ctl:cor-launch}
+In Lemma~\ref{lem:control}(b), if $z=1+a$ then $P$ is a launch plan.
+Conversely $P$ is not a launch plan if $z\in r^{H}\mathfrak B$, or if
+$z=r^s(d+r^Lu)$ for a positive frame boundary $s$, an integer
+$0<|d|<200$ and $u\in\mathfrak B$ with $|u|\le10^5$.
+\end{corollary}
+\begin{proof}
+The construction below has $1+a=-x/(1+x^2)$ with $x=r^J$ and
+$J=J_0L+\iota$. Hence $(1+a)/r^{t}\in r^L\mathfrak B$ for every frame
+boundary $t<J_0L$, and
+\[
+   \frac{1+a}{r^{J_0L}}=-r^{\iota}+r^L\cdot\frac{r^{\iota+2J-L}}{1+x^2}.
+\]
+Also $J_0L<H\le E$ for every plan, and no plan has a pulse at or
+before $J_0L$, because $J_0L<\Lambda$. Let $z=1+a$. If $P$ is not a
+launch plan then $\rho_t=(1+a)/r^t$ for $t\le J_0L$, and (b1) at
+$t=J_0L$ gives the contradiction $e'=-1$. Now let $P$ be a launch
+plan, so $\rho_t=(z-1-a)/r^t$ for $t\le J_0L$. If $z\in r^H\mathfrak B$,
+then (b1) at $J_0L$ applies with $e'=1$. If $z=r^s(d+r^Lu)$ with
+$s<J_0L$, it applies at $t=s$ with $e=d$; if $s=J_0L$, with $e=d$ and
+$e'=1$; if $s>J_0L$, at $J_0L$ with $e'=1$. The hypotheses at earlier
+boundaries hold by the first remark, and the bound on $u$ absorbs the
+launch term.
+\end{proof}
+
+Section~\ref{sec:pulses} uses from this section only
+Definition~\ref{ctl:def-plan}, Lemma~\ref{lem:control},
+Corollary~\ref{ctl:cor-launch} and the formula $1-a=2+x/(1+x^2)$,
+where $x=r^J$ and $J$ is not a multiple of $L$. One can go there directly on a
+first reading.
+
+\paragraph{The aim.}
+For each plan $P$ we shall define a finite set $S(P)$ of positions at
+which the reader is to write, the largest being the gate at $E$. The
+whole construction serves one identity, valid for every rational $z$:
+\begin{equation}\label{ctl:eq-exact}
+   Y-Kz+\sum_{s\in S(P)}r^s\Sigma
+        =B_P+r^E\bigl(Y-K(\delta+z_*)\bigr),
+\end{equation}
+where $B_P$ is a polynomial in $r$ of degree less than $E$ with
+coefficients in $\{0,1\}$ that does not depend on $z$. By
+\eqref{ctl:eq-exact}, reading the bits of $B_P$ and writing at
+$S(P)$ gives the gate parameter $z_*$ in
+\eqref{ctl:eq-tail}; this is completeness. It may look as if there
+were two tasks, to add the predicted signal $K\Pi$ and to run an
+automaton for $\mathcal P$. Every write does both. For soundness we must recover
+one plan consistent with the writes for as long as the data satisfy
+the hypotheses of part (b). Subsections
+\ref{ctl:write}--\ref{ctl:layout} construct $\Sigma$, $Y$ and $S(P)$;
+\S\ref{ctl:exact} proves \eqref{ctl:eq-exact};
+\S\S\ref{ctl:guards}--\ref{ctl:induction} prove soundness.
+
+\subsection{The write and the two kinds of activation}\label{ctl:write}
+
+The data enter the tail as $-Kz$, and a pulse $er^s$ of $z$ should be
+visible as the digit $-e$ at $s$. So $K$ must begin with $1$. To
+remove a matched pulse the reader has to add $eKr^s$ using only
+copies of $\Sigma$. We give $K$ and the slow part of $\Sigma$ the
+common denominator $D=1+x+\dots+x^6$ in a variable $x=r^J$. A single
+copy then has a response that never dies out, so a write can act at a
+great distance; seven copies at spacing $J$ multiply by $D$ and leave
+a polynomial. Bits of control are sent as such \emph{trains} of
+seven. Isolated writes, the \emph{pins}, are used only in groups
+whose sum is a multiple of $K$ plus a polynomial.
+
+\paragraph{Parameters.}
+Let $J_0$ be an integer with $|J_0-1.9h|\le\frac12$, and
+\[
+  J=J_0L+\iota,\qquad 0<\iota<10^{-5}L,\qquad x=r^J .
+\]
+By \eqref{ctl:eq-h}, $0.94999\,H<J<0.95001\,H$. The displacement $\iota$
+separates different multiples of $J$ within a frame; a second
+displacement $\eta$ separates two copies of every signal. With
+\begin{gather*}
+  V=1+r^{\eta},\quad f=1+x+x^2,\quad g=1+x^2,\quad
+  D=1+x+\dots+x^6,\\
+  U=fg,\qquad M=f^2-g^2=2x+x^2+2x^3,\qquad N=M-x^{-1}D,
+\end{gather*}
+define
+\begin{equation}\label{ctl:eq-aK}
+            a=-\frac fg,\qquad K=\frac{VU}{D}.
+\end{equation}
+Then $\delta=-M/U$ and $f-g=x$, so
+\begin{equation}\label{ctl:eq-K}
+  K\delta=-\frac{VM}{D},\qquad K(1+a)=-\frac{Vxf}{D},\qquad
+  K(1-a)=\frac{Vf(f+g)}{D}.
+\end{equation}
+The Laurent polynomial $N$ has coefficients $-1,-1,1,0,1,-1,-1$ at
+the exponents $-1,\dots,5$. Since $U(1-x)=1+x^2-x^3-x^5$ and
+$1/D=(1-x)/(1-x^7)$, the series of $K$ in $r$ has bounded integer
+coefficients, and
+\begin{equation}\label{ctl:eq-Klead}
+        K=1+r^{\eta}+O(r^J).
+\end{equation}
+
+A \emph{phase} is an offset within a frame. Choose the offsets in
+the open intervals shown in Figure~\ref{ctl:fig-frame}: one pair of
+\emph{slots} $s_i^\pm$ for each wire $i$ and one or two private
+phases $b$ for each test, from the finite lists of
+\S\ref{ctl:controller}. Lemma~\ref{ctl:lem-offsets} fixes the values.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(404,67)
+  \small
+  \put(18,33){\line(1,0){368}}
+  \put(18,29){\line(0,1){8}}
+  \put(386,29){\line(0,1){8}}
+  \put(14,33){\makebox(0,0)[r]{$0$}}
+  \put(390,33){\makebox(0,0)[l]{$1$}}
+  \put(25.4,33){\line(0,1){9}}
+  \put(25.4,33){\circle*{3}}
+  \put(25.4,50){\makebox(0,0){$\eta$}}
+  \put(25.4,62){\makebox(0,0){\scriptsize$(.019,.021)$}}
+  \put(35.5,24){\line(0,1){9}}
+  \put(35.5,33){\circle*{3}}
+  \put(35.5,16){\makebox(0,0){$s_i^-$}}
+  \put(35.5,3){\makebox(0,0){\scriptsize$(.045,.050)$}}
+  \put(73.2,33){\line(0,1){9}}
+  \put(73.2,33){\circle*{3}}
+  \put(73.2,50){\makebox(0,0){$k_0$}}
+  \put(73.2,62){\makebox(0,0){\scriptsize$(.149,.151)$}}
+  \put(110,24){\line(0,1){9}}
+  \put(110,33){\circle*{3}}
+  \put(110,16){\makebox(0,0){$\alpha_0,\alpha_1$}}
+  \put(110,3){\makebox(0,0){\scriptsize$(.245,.255)$}}
+  \put(193.72,33){\line(0,1){9}}
+  \put(193.72,33){\circle*{3}}
+  \put(193.72,50){\makebox(0,0){$s_i^+$}}
+  \put(193.72,62){\makebox(0,0){\scriptsize$(.475,.480)$}}
+  \put(294,31.5){\rule{36.8pt}{3pt}}
+  \put(312.4,24){\line(0,1){9}}
+  \put(312.4,16){\makebox(0,0){$b$}}
+  \put(312.4,3){\makebox(0,0){\scriptsize$(.75,.85)$}}
+\end{picture}
+\caption{One frame, in units of $L$. The two copies of the signal
+are compared at $0$ and $\eta$. The first slot $s_i^-$ of each wire
+and the pins near $k_0$ precede the challenge positions
+$\alpha_0<\alpha_1$. The second slots $s_i^+$ precede all private
+tests at $b$. Dots mark the midpoints of the narrow intervals.}
+\label{ctl:fig-frame}
+\end{figure}
+
+\noindent Put
+\[
+   R=H-k_0,\qquad C=-r^{\alpha_0}-r^{\alpha_1},\qquad
+   \Delta_i=s_i^+-s_i^- .
+\]
+
+\paragraph{The write and the origin.}
+The write is
+\begin{equation}\label{ctl:eq-Sigma}
+   \Sigma=A+r^{R}\Bigl(r^{-1}+C+\frac{VN}{D}\Bigr),
+\end{equation}
+where $A$ is a polynomial of degree less than $R$, equal to
+$1+r+\dots+r^{19}$ plus finitely many terms $\pm r^{\beta}$ with
+distinct exponents $\beta>200$, the \emph{taps} of delay $\beta$;
+they are listed in Table~\ref{ctl:tab-taps}. Thus a write at $s$, also
+called an \emph{activation} at $s$,
+\begin{enumerate}
+\item adds one to each of the twenty digits $s,\dots,s+19$;
+\item adds the sign of each tap at $s+\beta$;
+\item adds one at $s+R-1$, the \emph{marker};
+\item subtracts one at $s+R+\alpha_0$ and at $s+R+\alpha_1$;
+\item adds the \emph{sustained response} $r^{s+R}VN/D$, which begins
+  at $s+R-J$ and continues for ever, with bounded integer coefficients
+  on the multiples of $J$ and their shifts by $\eta$.
+\end{enumerate}
+Effects (1) and (2) are complete before $s+R$.
+
+Let $E_0$ be a polynomial of degree less than $L$ with coefficients in
+$\{0,1\}$, the \emph{background} of a frame; it begins $0,1,0,\dots$
+and is specified in \S\S\ref{ctl:exact}--\ref{ctl:guards}. The origin
+is
+\begin{equation}\label{ctl:eq-Y}
+     Y=\frac{E_0-r^L\Sigma}{1-r^L}+C ,
+\end{equation}
+so that \eqref{par:eq-taylor} holds. The origin owes one copy of
+$\Sigma$ at every positive frame boundary, and the reader has to pay
+it: for $n\ge0$,
+\begin{equation}\label{ctl:eq-periodic}
+  Y+\sum_{k=1}^{n}r^{kL}\Sigma
+     =E_0\,(1+r^L+\dots+r^{(n-1)L})+C+r^{nL}(Y-C),
+\end{equation}
+because $(1-r^L)\sum_{k=1}^nr^{kL}\Sigma=(r^L-r^{(n+1)L})\Sigma$. We
+call the writes at positive frame boundaries \emph{compulsory}. Every
+term of a compulsory write cancels a term of the origin, so these
+writes do not appear in the accounting below. After $n$ of them the
+tail is again the periodic background, except that the two units of
+$C$ were present only in the first frame.
+
+\paragraph{Trains and pins.}
+Each wire $i$ carries one bit per frame. If the bit is true at the
+frame boundary $t$, both slots are activated seven times, at
+$t+s_i^{\pm}+jJ$ for $0\le j\le6$. The seven writes from one slot
+are a \emph{train} and the write with index $j$ is its $j$th
+\emph{member}; members lie in frames $J_0$ apart, at the phases
+$s_i^\pm+j\iota$. A train started at $s$ adds $D(x)\,r^s\Sigma$, that
+is
+\begin{equation}\label{ctl:eq-train}
+   r^sD\bigl(A+r^{R-1}+r^RC\bigr)+r^{s+R}VN .
+\end{equation}
+The sustained responses have combined into six units at the positions
+$s+R+mJ$, $-1\le m\le5$, $m\ne2$, with the signs of $N$, and six more
+at distance $\eta$. The fast effects, the marker and the two units of
+$C$ occur seven times each.
+
+The other optional writes are at the phases $k_0+c\iota$ for $c$ in
+\[
+ \mathcal C=\{-14,-13,-12,-9,-8,-4,-3,\,0,\,2,5,6,8,14,16,17,18,19,20,
+    22,30,33\}.
+\]
+No two elements of $\mathcal C$ differ by seven. The \emph{pin $c$
+for a frame boundary $\tau$} is the write at
+$\tau-R+cJ=(\tau-H+cJ_0L)+k_0+c\iota$. It puts a marker at
+$\tau+cJ-1$, the two units of $C$ at $\tau+cJ+\alpha_i$, and the
+sustained response $r^{\tau}Vx^cN/D$. The position $\tau+mJ$ is the
+\emph{column} $m$ of $\tau$; its phase is $m\iota$. Pin zero is used
+once in a segment, for $\tau=E$. Since $N/D=M/D-x^{-1}$, its sustained
+response is
+\begin{equation}\label{ctl:eq-pinzero}
+      r^E\,\frac{VN}{D}=-r^EK\delta-r^{E-J}V
+\end{equation}
+by \eqref{ctl:eq-K}. So pin zero sets the marker at $E-1$, restores
+$C$ for the next segment, supplies the term $-K\delta$ of
+\eqref{ctl:eq-exact}, and subtracts one at $E-J$ and at $E-J+\eta$,
+where the background will be one.
+
+\subsection{Routing the predictions}\label{ctl:routing}
+
+A plan has \emph{events}: the launch removal at $\tau=0$ in a launch
+plan, each pulse $(\tau,e)$, and the finish adjustment at $\tau=E$ in
+a finish plan. A pulse is \emph{early} if $\tau<72H$ and \emph{late}
+otherwise. For \eqref{ctl:eq-exact} each event should contribute
+$r^{\tau}VT_0/D$, where by \eqref{ctl:eq-K} the numerator $T_0$ is
+$-xf$ for the launch (giving $K(1+a)$), $\pm U$ for a pulse (giving
+$\pm K$), and $-f(f+g)$ for the finish (giving $-K(1-a)$). The pins
+used are in Table~\ref{ctl:tab-route}. Early events are served by pins
+after $\tau$, since near the start of a segment there is no room
+before it; late events by pins before $\tau$, so that nothing is left
+to do near the end.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}\toprule
+Event & Pins $c$ & $T_0$ & Support of $Q$\\\midrule
+Launch removal & $2,16,30,5,19,33,8,22,6,20,17,18$ & $-xf$ & $[1,32]$\\
+Early positive & $5,6,8,2$ & $U$ & $[0,17]$\\
+Early negative & $17,18,14$ & $-U$ & $[0,17]$\\
+Late positive & $-8,-9,-12,-13$ & $U$ & $[-15,-2]$\\
+Late negative & $-14,-3,-4$ & $-U$ & $[-15,-2]$\\
+Finish adjustment & $-9,-12,-3,-4$ & $-f(f+g)$ & $[-15,-2]$\\
+\bottomrule\end{tabular}
+\caption{Pins for each kind of event.}\label{ctl:tab-route}
+\end{table}
+
+\begin{lemma}[Routing]\label{ctl:lem-route}
+For each row of Table~\ref{ctl:tab-route} let $W=\sum_cx^c$ over its
+pins. There is a Laurent polynomial $Q$ with integer coefficients,
+supported in the stated interval, such that
+\begin{equation}\label{ctl:eq-route}
+              NW=T_0+DQ .
+\end{equation}
+Group the exponents of a Laurent polynomial by their residues modulo
+seven and add the coefficients in each class. For $Q$ the largest and
+smallest of the seven totals differ by at most $10$ in the first three
+rows and at most $7$ in the others; for $W$ they differ by at most $3$.
+\end{lemma}
+\begin{proof}
+Divide $NW-T_0$ by $D$ from the lowest power upwards, which is
+possible since $D$ has constant coefficient one; the division
+terminates. For example the second row gives
+$Q=-1-x-x^2+3x^3-2x^4+x^5-x^7$. The six computations are
+\lean{MatrixMortality/HeptagonalRelay}{Packet.route} and
+\lean{MatrixMortality/HeptagonalRelay}{Packet.footprint}. The
+statement about $W$ is read off from the residues of the pins.
+\end{proof}
+
+By \eqref{ctl:eq-route} the pins of an event at $\tau$ have total
+sustained response
+\begin{equation}\label{ctl:eq-group}
+    r^{\tau}\,\frac{VNW}{D}=r^{\tau}\frac{VT_0}{D}+r^{\tau}VQ .
+\end{equation}
+The first term is the desired one. The second is an error: bounded
+integers in the columns of $\tau$ in the support of $Q$, in duplicate
+at distance $\eta$. We cannot leave integers other than bits in the
+tail, and we cannot cancel them with further pins. But trains add
+translates of $D$, and that is enough to move the error to a place
+where it consists of bits.
+
+\begin{lemma}[Storage]\label{ctl:lem-store}
+Let $G$ be a Laurent polynomial with integer coefficients whose seven
+class totals differ by at most $\nu$, and let $I$ be an interval of
+$7\nu$ consecutive integers. There is a Laurent polynomial $B$ with
+coefficients in $\{0,1\}$ supported in $I$ such that $B-G=DQ'$ with
+$Q'$ a Laurent polynomial with integer coefficients. If $G$ and $B$
+are supported in $[c_0,c_1]$ then $Q'$ is supported in $[c_0,c_1-6]$.
+\end{lemma}
+\begin{proof}
+Let $\sigma_k$ be the class totals of $G$ and $\sigma$ their minimum.
+The interval $I$ has $\nu$ exponents in each class; give $B$ exactly
+$\sigma_k-\sigma$ ones in class $k$. All class totals of $B-G$ equal
+$-\sigma$, so $B-G\equiv-\sigma D$ modulo $x^7-1$. As $D$ divides
+$x^7-1$, it divides $B-G$. The support of the quotient follows from
+its lowest and highest terms.
+\end{proof}
+
+Fix the \emph{storage columns} $34,\dots,103$ for the first three rows
+of Table~\ref{ctl:tab-route} and $-64,\dots,-16$ for the others, $70$
+and $49$ columns. For each row apply Lemma~\ref{ctl:lem-store} to
+$G=Q$ and to $G=\pm W$ with $I$ an initial part of the storage
+columns. This gives Laurent polynomials of bits $B_0,B_+,B_-$ on
+storage columns and quotients with
+\begin{equation}\label{ctl:eq-store}
+   Q+DQ'=B_0,\qquad W+DQ_+=B_+,\qquad -W+DQ_-=B_- .
+\end{equation}
+The quotients are supported in $[0,97]$ for the first three rows and
+in $[-64,-8]$ for the others. In the first three rows $Q_\pm$
+have no exponent below the least pin index; for the launch $Q'$
+has no constant term. Each monomial $\pm x^m$ of a quotient, counted with multiplicity,
+will be supplied as one translate $\pm x^mD$ by a tap from a train
+dedicated to it. By \eqref{ctl:eq-group} and \eqref{ctl:eq-store}, the
+pins of the event and the translates for $Q'$ on both signal tracks
+contribute together
+\begin{equation}\label{ctl:eq-event}
+        r^{\tau}\frac{VT_0}{D}+r^{\tau}VB_0 .
+\end{equation}
+
+\subsection{Starting and ending}\label{ctl:challenge}
+
+Two things must happen exactly once in a segment and cannot be left to
+a controller that does not yet exist or no longer runs: the choice at
+position zero between the short plan and a long one, and the
+activation of pin zero. Both are governed by the two units of $C$.
+The \emph{challenge positions} of a frame are the phases $\alpha_0$
+and $\alpha_1$, with background zero at $\alpha_0$ and one at
+$\alpha_1$. The term $C$ of the origin puts $-1$ on both in the first
+frame, so that frame cannot be read unless something adds exactly one
+to each.
+
+Include in $A$ the two positive taps $r^{\alpha_i-k_0}$. A pin $c$ for
+$\tau$ then adds one at each challenge offset in column $c$ of
+$\tau-H$, and by effect~(4) of the write it subtracts one at each
+challenge offset in column $c$ of $\tau$. Let $\mathsf w_t\in\{0,1\}$
+record the activation of pin zero at $t+k_0$. Pin zero contributes
+$\mathsf w_t$ to the challenge positions of frame $t$ and
+$-\mathsf w_t$ to those of frame $t+H$, which lie beyond the gate at
+$t+H$ and are the term $C$ of the next segment.
+
+Let $\mathsf p_t$ be the bit ``a long plan starts at $t$'' and
+$\mathsf e_t$ the bit ``a long plan ends at $t+H$''; the controller of
+\S\ref{ctl:controller} produces both. A single unit at a prescribed
+place can be made from two trains, because
+\begin{equation}\label{ctl:eq-impulse}
+    (1-x)D=1-x^7,\qquad (x^{-6}-x^{-7})D=1-x^{-7}.
+\end{equation}
+With the first formula all work is done at or after the place of the
+unit, with the second before it. On each challenge track we add
+$\mathsf p_t(1-x^7)$ and $-\mathsf e_t(1-x^{-7})$ in the columns of
+$t$. The unwanted units fall in the columns $7$ and $-7$, where the
+background is one and zero. Until a gate occurs, the two challenge
+positions of frame $t$ then hold
+$\mathsf w_t+\mathsf p_t-\mathsf e_t-[t=0]$ and one more. Both are
+bits only if
+\begin{equation}\label{ctl:eq-challenge}
+           \mathsf w_t+\mathsf p_t-\mathsf e_t=[t=0].
+\end{equation}
+A separate test will enforce $\mathsf p_t+\mathsf e_t\le1$. Then at
+$t=0$, where no forecast can have been issued, exactly one of
+$\mathsf w_0$ and $\mathsf p_0$ holds: the short plan or the start of
+a long one. At later frames $\mathsf p_t=0$ and
+$\mathsf w_t=\mathsf e_t$: a plan cannot be started twice, and pin
+zero fires exactly when the plan in force forecasts its end.
+
+A nonzero pin also fires the two challenge taps and has the two units
+of effect~(4). For an event at $\tau$ with pin polynomial $W$ these
+put $+W$ on each challenge track in the columns of $\tau-H$ and $-W$
+in the columns of $\tau$. The translates for $Q_+$ and $Q_-$ of
+\eqref{ctl:eq-store} move both to storage, leaving the bits $B_+$ and
+$B_-$.
+
+An ordinary train would disturb the challenge positions in the same
+way, with a positive unit from the tap and a negative unit one
+interval $H$ later at the same phase; no background absorbs both.
+Here the pair of slots of a wire is used. Add to $A$, for each wire
+$i$ and each challenge offset $\alpha$, the two taps
+\begin{equation}\label{ctl:eq-pair}
+     -r^{\alpha-k_0+\Delta_i},\qquad +r^{R+\alpha-\Delta_i}.
+\end{equation}
+The first, fired by a member at $s_i^-$, cancels the positive unit of
+the corresponding member at $s_i^+$; the second, fired at $s_i^+$,
+cancels the negative unit of the member at $s_i^-$. Both delays are
+positive and less than $R$, since $\alpha<\Delta_i$. For each pair of
+corresponding members the challenge taps, effect~(4) and
+\eqref{ctl:eq-pair} add up to
+\begin{equation}\label{ctl:eq-pairsum}
+  r^{\alpha-k_0}\bigl(r^{s_i^-}-r^{s_i^++H}
+     -r^{2s_i^+-s_i^-}+r^{2s_i^--s_i^++H}\bigr),
+\end{equation}
+four units at four different phases, each of a fixed sign.
+
+\subsection{The controller}\label{ctl:controller}
+
+\paragraph{Records.}
+Let $P$ be a long plan and $t_c=L\lfloor(E-6.72H)/L\rfloor$ its
+\emph{cutoff}. For a frame boundary $0\le t\le t_c$ the \emph{record}
+of $t$ consists of: the type of $P$; the time $t$ since the start, if
+it is at most $110H$; every event of $P$ at a time $\tau$ with
+$-110H\le\tau-t\le300H$, with its displacement $\tau-t$, its sign and
+its kind, early or late; and the value $E-t$ if it is at most $300H$.
+There are finitely many records. The last record of a plan is
+recognizable, since $E-t_c<300H$. A record depends on a bounded window
+of labels and on the time since the start counted up to $400H$, so
+the record sequences of the plans in $\mathcal P$ form a nonempty
+regular language. Let $\mathcal G$ be the graph of a deterministic
+automaton for it, with a start vertex $v_0$ that has no incoming edge
+and with every vertex deleted that does not lie on a path from $v_0$
+to a final vertex. Its edges are labelled by records. Each plan in
+$\mathcal P$ has exactly one \emph{path}, from $v_0$ to a final
+vertex, with one edge for each frame from $0$ to $t_c$; final
+vertices have no outgoing edge, since no record sequence continues
+past a last record. The deletion of useless vertices is what allows a
+plan to be fixed in advance in Lemma~\ref{lem:control}(b):
+\emph{every path from $v_0$ is an initial part of the path of some
+plan in $\mathcal P$.} A path from $v_0$ with $n\ge1$ edges determines
+the type and the events of all its plans up to time $(n-1)L+300H$, and
+a complete path determines the plan.
+
+\paragraph{Deliveries.}
+A \emph{delivery} supplies one translate $\pm x^mD$ on a
+\emph{track}, in the columns of an \emph{anchor} $\tau$, a frame
+boundary defined by the plan. A track is one of the offsets
+$0,\eta$ (the \emph{signal tracks}), $\alpha_0,\alpha_1$ (the
+challenge tracks) or a private phase. The translate occupies the
+positions $\tau+\varepsilon+(m+j)J$, $0\le j\le6$, where $\varepsilon$
+is the track. Each delivery has its own wire $i$ and one tap
+\begin{equation}\label{ctl:eq-deliv}
+       \pm r^{\,nL+\varepsilon+m\iota-s_i^-},
+\end{equation}
+where the \emph{class} $n$ is $0$, or an integer $n_{\mathrm e}$ with
+$|n_{\mathrm e}-0.4h|\le\frac12$, or an integer $n_{\mathrm l}$ with
+$|n_{\mathrm l}-1.98h|\le\frac12$; the last two give delays within
+$2L$ of $0.2H$ and $0.99H$. The wire is true at $t$ exactly when
+$\tau=t+nL-mJ_0L$ is an anchor. Its train from $s_i^-$ then fires the
+tap at $t+s_i^-+jJ$, which lands on
+$t+nL+\varepsilon+m\iota+jJ=\tau+\varepsilon+(m+j)J$. The deliveries
+are listed in Table~\ref{ctl:tab-deliv}; a quotient such as $Q'$
+stands for one delivery for each of its monomials, counted with
+multiplicity.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}\toprule
+Purpose & Tracks & Anchor & Translates & Class\\\midrule
+Signal correction & $0$, $\eta$ & event $\tau$ & $Q'$ &
+   $n_{\mathrm e}$ or $n_{\mathrm l}$\\
+Challenge correction & $\alpha_0$, $\alpha_1$ & $\tau-H$; $\tau$ &
+   $Q_+$; $Q_-$ & $n_{\mathrm e}$ or $n_{\mathrm l}$\\
+Start impulse & $\alpha_0$, $\alpha_1$ & start of the plan &
+   $+D$, $-xD$ & $0$\\
+End impulse & $\alpha_0$, $\alpha_1$ & $E-H$ &
+   $-x^{-6}D$, $+x^{-7}D$ & $n_{\mathrm l}$\\
+Forecast of a pin $c>0$ & $b_c$, $b_c'$ & frame of the pin &
+   $-D$, $+xD$ & $n_{\mathrm e}$\\
+Forecast of a pin $c<0$ & $b_c$, $b_c'$ & frame of the pin &
+   $-x^{-6}D$, $+x^{-7}D$ & $n_{\mathrm l}$\\
+Exclusion & $b_*$ & start; $E-H$ &
+   $D-xD$; $x^{-6}D-x^{-7}D$ & $0$; $n_{\mathrm l}$\\
+\bottomrule\end{tabular}
+\caption{Deliveries. Corrections of the launch and of early pulses
+have class $n_{\mathrm e}$; those of late pulses and of the finish
+have class $n_{\mathrm l}$.}\label{ctl:tab-deliv}
+\end{table}
+
+A delivery to a challenge track $\alpha$ has one side effect that
+cannot be absorbed: its tap also fires on the partner slot $s_i^+$, at
+a phase shared with a pair tap \eqref{ctl:eq-pair} firing on a pin
+(case (F4) of Lemma~\ref{ctl:lem-generic}). We cancel it. Such a
+delivery gets an \emph{auxiliary} wire $i'$ carrying the same bit,
+with the tap
+\begin{equation}\label{ctl:eq-aux}
+   \mp r^{\,nL+\alpha+m\iota+\Delta_i-s_{i'}^+}
+\end{equation}
+of the opposite sign. Fired at $s_{i'}^+$ it lands exactly where
+\eqref{ctl:eq-deliv} lands when fired at $s_i^+$.
+
+\paragraph{Wires and the writes of a plan.}
+The wires are: one for each edge of $\mathcal G$; one for each
+delivery and each auxiliary; and finitely many \emph{copies}, so that
+no test below draws two of its terms from the same slot. Each wire has
+a \emph{rule}, a set of edges of $\mathcal G$ read off from the
+records: an edge wire has the rule consisting of its edge, a delivery
+wire the edges whose record shows an anchor at displacement
+$nL-mJ_0L$, an auxiliary the rule of its delivery, and a copy the rule
+of its original. For the start of the plan as anchor, the rule of the
+delivery $+D$ is the set of edges leaving $v_0$. All displacements
+needed are in the range of a record (Lemma~\ref{ctl:lem-timing}).
+
+\begin{definition}\label{ctl:def-control}
+For a long plan $P$, the set $S(P)$ consists of the following
+positions.
+\begin{enumerate}
+\item The frame boundaries $L,2L,\dots,E$.
+\item For each wire $i$ and each frame boundary $t\le t_c$ such that
+  the edge of the path of $P$ at $t$ lies in the rule of $i$: the
+  fourteen positions $t+s_i^{\pm}+jJ$, $0\le j\le6$.
+\item For each event of $P$ at $\tau$ and each pin $c$ in its row of
+  Table~\ref{ctl:tab-route}: the position $\tau-R+cJ$.
+\item The position $E-R$ of pin zero.
+\end{enumerate}
+For the short plan, $S(P)=\{k_0,L,2L,\dots,H\}$.
+\end{definition}
+
+\paragraph{Tests.}
+A \emph{zero test} has two private phases $b,b'$, with background zero
+at $b$ and one at $b'$, and a list of signed terms from distinct
+sources. A term is a slot $s$ with a lag of $0$ or $L$, realized by
+the taps $\pm r^{b-s+\mathrm{lag}}$ and $\pm r^{b'-s+\mathrm{lag}}$;
+or a pin $c$, realized by $+r^{b-k_0-c\iota}$ and its analogue for
+$b'$; or a delivery to $b$ and to $b'$. In frame $t$ the two phases
+hold the signed sum of the terms, evaluated at $t$ or at $t-L$ for a
+lagged term, and that sum plus one. Both are bits only if the sum
+vanishes. An \emph{at-most-one test} has one private phase with
+background zero and positive terms. The tests are the following; the
+first two for every wire, and (Q3)--(Q5) with the first slots of the
+wires as sources.
+\begin{enumerate}
+\item[(Q1)] \emph{Pair.} The zero test with taps $r^{b-s_i^-}$ and
+  $-r^{b-s_i^+}$.
+\item[(Q2)] \emph{Train.} The zero test with taps $r^{b-s_i^--\iota}$
+  and $-r^{b-s_i^++J_0L}$.
+\item[(Q3)] \emph{One edge.} The sum of all edge wires is at most one.
+\item[(Q4)] \emph{Flow.} For each vertex $v$ other than $v_0$ and the
+  final vertices: the edges leaving $v$, minus the edges entering $v$
+  with lag $L$, sum to zero. An edge from $v$ to itself is represented
+  by a copy in one of its two roles.
+\item[(Q5)] \emph{Rules.} Each wire other than an edge wire, minus
+  the edge wires of its rule, sums to zero.
+\item[(Q6)] \emph{Pins.} For each $c\ne0$ in $\mathcal C$: the pin
+  $c$ minus its forecast, delivered as in Table~\ref{ctl:tab-deliv},
+  is zero.
+\item[(Q7)] \emph{Exclusion.} The at-most-one test
+  $\mathsf p_t+\mathsf e_t\le1$ at $b_*$, delivered as in
+  Table~\ref{ctl:tab-deliv}.
+\end{enumerate}
+In terms of wires, $\mathsf p_t$ is the sum of the edges leaving
+$v_0$, and $\mathsf e_t$ is the bit of the wires of the end impulse
+that reaches column zero of $t$.
+
+A tap fires on every member of a train. Thus (Q1), (Q3)--(Q5)
+repeat at offsets $m\iota$, $0\le m\le6$, with unchanged
+backgrounds. Only (Q2) compares different members.
+For a wire $i$ let $u_j^\pm(t)$ be the bit recording a write at
+$t+s_i^\pm+j\iota$, zero before frame zero. The following sums land
+at $b+m\iota$ and $b'+m\iota$ in frame $t$:
+\[
+\begin{array}{cccl}
+ &m&\text{sum}&\text{backgrounds}\\ \hline
+ \text{(Q1)}&0,\ldots,6&u_m^-(t)-u_m^+(t)&0,1\\
+ \text{(Q2)}&0,\ldots,5&u_{m+1}^-(t)-u_m^+(t-J_0L)&0,1\\
+            &-1&u_0^-(t)&0,0\\
+            &6&-u_6^+(t-J_0L)&1,1
+\end{array}
+\]
+The first two sums must vanish. Hence the two slots agree member
+by member, and each later member repeats its predecessor after
+exactly $J$ digits. The last two rows allow either bit.
+
+The tests (Q6) and (Q7) are not repeated. Their private phases are
+tracks, and the value tested is column zero of an impulse
+\eqref{ctl:eq-impulse}. On the tracks $b_c$, $b_c'$ of (Q6) the other
+columns hold the cancelling middle of the impulse, its stray unit
+$+1$ in column $7$ or $-7$, and, in column $c'-c$, the unit of the pin
+tap fired at another pin $c'$. No two pins differ by seven, so the
+last two never meet, and every column other than zero has background
+zero on both tracks. On the track $b_*$ of (Q7) the stray units are
+negative, in the columns $\pm7$, which have background one.
+
+\subsection{The layout}\label{ctl:layout}
+
+Every term of $\Sigma$ acts at every write. We must show that, apart
+from the superpositions already designed, no two of them ever meet,
+and that the terms land in time. The proofs here can be skipped
+on a first reading.
+
+The sustained response cannot be followed one write at a time, since
+each has infinitely many terms. In $S(P)$ it occurs only in whole
+trains, in the pin groups of events or at pin zero. By \eqref{ctl:eq-train},
+\eqref{ctl:eq-event} and \eqref{ctl:eq-pinzero}, after corrections we have
+twelve units $r^{s+R}VN$ for each train; bits on the signal tracks for
+each event; and two units and a multiple of $K$ for pin zero.
+Accordingly a \emph{response} is one of the following, fired at an
+optional write, that is, at a slot $z$ of a wire (at one of its seven
+members) or at a pin: a tap of $A$; a marker; a unit of $C$; and, for
+a train, a unit of its reduced sustained response, attributed to the
+slot. Count each marker at the position immediately after it.
+
+Add the delay to the phase of the write. For example, a delivery
+tap~\eqref{ctl:eq-deliv} fired at $z+j\iota$ lands at
+\[
+           (\varepsilon+z-s_i^-)+(m+j)\iota \pmod L .
+\]
+The first parenthesis is the \emph{formal phase}; the integer $m+j$
+is its \emph{column}. In general we discard multiples of $L$, set
+aside the coefficient of $\iota$ and keep the remaining linear
+combination of $\eta,k_0,\alpha_0,\alpha_1$, the slots $s_i^\pm$
+and the private phases $b$. We compare these expressions before
+assigning numerical values to the offsets. All columns lie between
+$-150$ and $150$. Table~\ref{ctl:tab-taps} lists the formal phases.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}llll@{}}\toprule
+Term & (Sign, delay) & At a slot $z$ & At a pin\\\midrule
+Challenge & $(+,\alpha-k_0)$ & $\alpha+z-k_0$ & $\alpha$\\
+Pair, wire $i$ & $(-,\alpha-k_0+\Delta_i)$, $(+,R+\alpha-\Delta_i)$
+   & $\alpha-k_0\pm\Delta_i+z$ & $\alpha\pm\Delta_i$\\
+Test from $s$ & $(\pm,b-s)$, $(-,b-s+L)$ & $b+z-s$ & $b+k_0-s$\\
+Train test & $(+,b-s_i^--\iota)$, $(-,b-s_i^++J_0L)$ &
+   $b+z-s_i^{\mp}$ & $b+k_0-s_i^{\mp}$\\
+Pin test & $(+,b_c-k_0-c\iota)$ & $b_c+z-k_0$ & $b_c$\\
+Delivery & $(\pm,nL+\varepsilon+m\iota-s_i^-)$ &
+   $\varepsilon+z-s_i^-$ & $\varepsilon+k_0-s_i^-$\\
+Auxiliary & $(\mp,nL+\alpha+m\iota+\Delta_i-s_{i'}^+)$ &
+   $\alpha+z+\Delta_i-s_{i'}^+$ & same, $z=k_0$\\\midrule
+Marker & $(+,R-1)$ & $z-k_0$ & $0$\\
+Unit of $C$ & $(-,R+\alpha)$ & $\alpha+z-k_0$ & $\alpha$\\
+Sustained & $R+mJ$,\ \ $R+mJ+\eta$ & $z-k_0$,\ \ $z-k_0+\eta$ &
+   $0$,\ \ $\eta$\\
+\bottomrule\end{tabular}
+\caption{Terms of $\Sigma$ after $1+r+\dots+r^{19}$, with
+$\alpha\in\{\alpha_0,\alpha_1\}$. The first seven rows are the taps
+of $A$. A marker lies one digit before the stated phase. The last
+row gives delays only; the coefficients come from $N/D$, or from
+$N$ for a whole train.}
+\label{ctl:tab-taps}
+\end{table}
+
+\begin{lemma}[Formal phases]\label{ctl:lem-generic}
+Two responses with the same formal phase come from the same term of
+$\Sigma$ and are fired at the same slot, or both at pins, except in
+the following cases.
+\begin{enumerate}
+\item[(F1)] Both lie on a track or on a test phase:
+ the formal phase is $0$, $\eta$, $\alpha_0$, $\alpha_1$ or a private
+ phase $b$.
+\item[(F2)] The markers and reduced sustained units of trains of
+ one slot $z$ at phase $z-k_0$, or the shifted units at
+ $z-k_0+\eta$.
+\item[(F3)] At $\alpha-k_0+z$: the challenge tap and the unit of $C$
+ fired at $z$, and the pair tap of the wire of $z$ fired at the other
+ slot of that wire.
+\item[(F4)] At $\alpha+\Delta_i$, for a delivery from wire $i$ to the
+ challenge track $\alpha$: the pair tap $-r^{\alpha-k_0+\Delta_i}$
+ fired at a pin, the delivery tap fired at $s_i^+$, and its auxiliary
+ tap fired at $s_{i'}^+$.
+\end{enumerate}
+No response has the formal phase of a slot or of $k_0$. Every
+response with formal phase $0$, $\eta$, $z-k_0$ or $z-k_0+\eta$ is a
+marker, a sustained unit, or a delivery of class $n_{\mathrm e}$ or
+$n_{\mathrm l}$.
+\end{lemma}
+\begin{proof}
+The last two columns of Table~\ref{ctl:tab-taps} give the formal
+phases after cancelling the symbol of the write against the term. A
+formal phase determines its private symbol if any, its challenge or
+$\eta$ symbol if any, the coefficient of $k_0$, and the slot symbols
+with their signs. We compare phases with equal data.
+
+\emph{With a private symbol $b$.} The terms with this symbol are the
+terms of one test, from distinct slots, or the deliveries of an
+impulse to $b$, from distinct wires. If $b+z-s=b+z'-s'$ then either
+$z=s$ and $z'=s'$, which is~(F1), or $(z,s)=(z',s')$. The phases with
+$\pm k_0$ determine their term and slot in the same way.
+
+\emph{No private symbol, coefficient $-1$ of $k_0$.} These are the
+challenge, pair, marker, unit of $C$ and sustained rows at a slot. The
+negative pair tap of wire $i$ at $z=s_i^-$ gives $\alpha-k_0+s_i^+$,
+and the positive one at $z=s_i^+$ gives $\alpha-k_0+s_i^-$; this
+is~(F3). Otherwise a pair tap has slot symbols $s_i^+-s_i^-+z$ or
+$s_i^--s_i^++z$ without cancellation; the negative symbol tells the
+sign of the tap and the wire, and then $z$. Such a phase differs from
+$\alpha+z-k_0$, which has no negative slot symbol. The rows without
+a challenge symbol give~(F2).
+
+\emph{No private symbol, coefficient $0$ of $k_0$.} At a pin the
+challenge, marker, unit of $C$ and sustained rows are on tracks, and a
+pair tap gives $\alpha\pm\Delta_i$. A delivery at $z\ne s_i^-$ gives
+$\varepsilon+z-s_i^-$, whose negative symbol is the first slot of a
+delivery wire and so determines the tap; at $z=s_i^-$ it is on its
+track. An equality $\varepsilon+z-s_i^-=\alpha\pm\Delta_j$ forces
+$\varepsilon=\alpha$, the upper sign, $j=i$ and $z=s_i^+$: the first
+two members of~(F4). An auxiliary tap at $z=s_{i'}^+$ gives
+$\alpha+\Delta_i$, completing~(F4). At $z=s_i^-$ it gives
+$\alpha+s_i^+-s_{i'}^+$, with a negative second slot of a wire that
+makes no delivery; this is not $\alpha\pm\Delta_j$, where the two
+slots belong to one wire, nor a delivery phase, whose negative symbol
+is a first slot. At any other $z$ it has the two negative symbols
+$s_i^-$ and $s_{i'}^+$, which occur together in no other term.
+
+\emph{Coefficient $+1$ of $k_0$.} The delivery and auxiliary rows at a
+pin are determined by their negative symbols.
+
+Finally, every formal phase outside~(F1) contains a challenge or
+private symbol, or $-k_0$, or a negative slot symbol; so it is not a
+slot or $k_0$. The last assertion is read off from the table:
+Table~\ref{ctl:tab-deliv} has no delivery of class~$0$ to a signal
+track.
+\end{proof}
+
+A \emph{field} is a pair of a formal phase of some response and a
+column $m$ between $-150$ and $150$; its phase is the value of the
+formal phase plus $m\iota$ modulo $L$. There are
+finitely many fields, and the list does not depend on the values of
+the offsets. We choose the offsets below to separate these fields.
+Then two responses landing on the same position have the same field.
+Outside (F1)--(F4) they come from the same term, fired at
+the same slot or at pins, in the same column and at the same
+position. For a tap, a marker or a unit of $C$ this means the same
+member of the same train, or the same pin: they are one response.
+So outside the tracks, the test phases and the exceptions
+(F2)--(F4), a position receives at most one unit, and its sign is
+known in advance. Call such a field \emph{simple}; the units that
+survive in (F3) and (F4) are simple in the same sense. In (F2) a column specifies a unique
+coefficient of $N$. In columns $2$ and $6$ of $z-k_0$ a marker of a
+train is followed by no unit.
+
+\begin{lemma}[Choice of offsets]\label{ctl:lem-offsets}
+There are an integer $L>10^5$ and integer values of all offsets in
+the intervals of Figure~\ref{ctl:fig-frame}, with
+$0<\iota<10^{-5}L$, such that the following phases are pairwise more
+than $200$ digits apart modulo $L$: the frame boundary; the sites
+$s_i^{\pm}+j\iota$ and $k_0+c\iota$ of the optional writes; and the
+fields other than the frame boundary itself, which is the field with
+formal phase and column zero. A marker is not counted separately: it
+is the digit before a field, or before the frame boundary.
+\end{lemma}
+\begin{proof}
+Consider the offsets divided by $L$ as real unknowns in the product of
+the open intervals. Distinct fields are distinct integer combinations
+of the unknowns, and by Lemma~\ref{ctl:lem-generic} none is a site. So
+each coincidence to be avoided is an equation, modulo one, between two
+different integer combinations, and defines finitely many proper
+affine hyperplanes. Choose a rational point off all of them. The
+finitely many differences are then nonzero rationals modulo one. Let
+$L$ be a multiple of a common denominator so large that every
+difference exceeds $200/L$.
+\end{proof}
+
+The point and the integer $L$ can be found by enumeration, so the
+construction is effective. It depends on $\mathcal P$ and $h$, not on
+$N_0$ or $p$. In particular every tap has delay greater than $200$:
+the least delays are near $0.09L$.
+
+\begin{lemma}[Timing]\label{ctl:lem-timing}
+Let $P$ be a long plan with cutoff $t_c$.
+\begin{enumerate}
+\item For every delivery, of class $n$ and column $m$ at an anchor
+ $\tau$, the frame $\tau-nL+mJ_0L$ of its wire lies in $[0,t_c]$, and
+ the event defining the anchor lies between $110H$ before and $300H$
+ after that frame.
+\item All taps have positive delay less than $R$. Those of delay less
+ than $L$ are the challenge taps, the negative pair taps, the test
+ terms without lag, the first tap of each train test, the pin tests,
+ and the deliveries and auxiliaries of class $0$.
+\item Every position of $S(P)$ is nonnegative. All fast effects,
+ markers and units of $C$ of the optional writes of $S(P)$, and the
+ reduced sustained responses of all trains, lie before $E$; the only
+ exception is the pair of units of pin zero at $E+\alpha_i$. For
+ each event, the interval spanned by its pin, correction and storage
+ columns on each signal or challenge track lies in $[0,E)$.
+\item A marker, a sustained unit, and a delivery to a signal track
+ have delay at least $3L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use $L\le10^{-5}H$, $0.94998H<J_0L$, $J<0.95001H$ and
+$1.862H<\Lambda<1.863H$.
+
+(1) In class $n_{\mathrm e}$ the anchor is $\tau$ or $\tau-H$ for
+the launch or an early pulse, or the frame $\tau-H+cJ_0L$ of a
+positive pin. Either $\tau\ge\Lambda$ and $m\ge0$, or the anchor is
+at least $-H$ and $m\ge2$ or $c\ge2$, or we have the launch correction
+on the signal tracks with $m\ge1$. So the frame of the wire is at
+least $\min(\Lambda,\,2J_0L-H,\,J_0L)-n_{\mathrm e}L>0$. It is at
+most $72H+97J_0L<165H\le t_c$, as $E\ge180H$. In class $0$ the frames
+are $0$ and $J_0L$. In class $n_{\mathrm l}$ corrections have
+$72H\le\tau\le E+\Lambda$ and $-64\le m\le-8$, so the frame lies
+between $72H-H-64J-0.9901H>9H$ and
+\[
+   E+1.863H-8\cdot0.94998H-0.9899H<E-6.726H<t_c .
+\]
+The end impulse, the forecasts of negative pins and the exclusion
+have anchors between $72H-H-14J$ and $E-H$ and columns $-6,-7$, which
+is inside the same range. In all cases the event is at most
+$n_{\mathrm l}L+64J+H+15J<82H$ later and at most $98J+H<95H$ earlier
+than the frame of the wire.
+
+(2) The challenge tap has delay near $0.1L$, the negative pair tap
+near $0.53L$, and the positive pair tap $R+\alpha-\Delta_i<R$. Test
+terms have delay less than $L$, or less than $2L$ with a lag; the
+second tap of (Q2) less than $J_0L+L$. A delivery has delay between
+$nL-0.06L$ and $nL+L$, hence less than $0.9901H+2L<R$, and at least
+$0.19L$ in class $0$, where the track is a challenge offset or $b_*$.
+An auxiliary differs from its delivery by less than $0.005L$.
+
+(3) The last member of a train is written before $t_c+0.48L+6J$. Its
+latest effects are the unit of $C$ and the positive pair tap, at most
+$R+0.26L$ later, hence before
+$E-6.72H+6\cdot0.95001H+H+L<E-0.019H$; the polynomial $r^{s+R}VN$
+ends earlier. A pin $c$ for $\tau$ is written at $\tau-R+cJ$; its fast
+effects end before $\tau+cJ$ by~(2), and its marker and units of $C$
+lie at or before $\tau+cJ+\alpha_1$. For the launch and early pulses
+$2\le c\le33$ and $\tau<72H$: the pin is written after $2J-R>0$, and
+it and the columns up to $103$ are over before $72H+103J+L<E$; the
+columns begin at $\tau$, or at column $2$ of $\tau-H$. For late
+pulses and the finish $-14\le c\le-3$ and $72H\le\tau\le E+\Lambda$:
+pins and columns lie between $72H-H-64J>0$ and
+$E+\Lambda-2J+L<E$, the term $L$ allowing for the offset of the
+track. For pin zero, $A$ has degree less than $R$.
+
+(4) The marker has delay $R-1$, the sustained response at least
+$R-J>0.049H>3L$, and a delivery to a signal track at least
+$n_{\mathrm e}L-L>0.19H$.
+\end{proof}
+
+Part (3) is the reason for the cutoff: nothing written by the
+controller survives the gate.
+
+\subsection{Completeness}\label{ctl:exact}
+
+It remains to fix the background. The value of $E_0$ at each field is
+chosen so that every coefficient of $B_P$ is a bit; see
+Table~\ref{ctl:tab-bg}. The patterns around these values, and the
+value one of $E_0$ at all other phases, are given in
+\S\ref{ctl:guards}. Here we need only the values at the fields, that
+$E_0$ begins with $0,1$, and that it is zero at the phase $L-1$ and at
+the phase preceding each site of an optional write.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}\toprule
+Field & Background\\\midrule
+Signal tracks: columns $0$ and $1$ & $0$ on track $0$,\ \ $1$ on track $\eta$\\
+\phantom{Signal tracks:} column $-1$ & $1$\\
+\phantom{Signal tracks:} other columns & $0$\\
+Challenge tracks: column $0$ & $0$ on $\alpha_0$,\ \ $1$ on $\alpha_1$\\
+\phantom{Challenge tracks:} column $7$ & $1$\\
+\phantom{Challenge tracks:} other columns & $0$\\
+Phases of (Q1)--(Q5), with their shifts & as stated in \S\ref{ctl:controller}\\
+Tracks $b_c$, $b_c'$: column $0$ & $0$ on $b_c$,\ \ $1$ on $b_c'$\\
+\phantom{Tracks $b_c$, $b_c'$:} other columns & $0$\\
+Track $b_*$: columns $\pm7$ & $1$\\
+\phantom{Track $b_*$:} other columns & $0$\\
+Markers & $0$\\
+Columns $2$ and $6$ after a train marker & $1$\\
+Simple field & $0$ for a positive unit, $1$ for a negative one\\
+\bottomrule\end{tabular}
+\caption{The background at the fields. The frame boundary is column
+$0$ of track $0$. The simple fields include those of the trains: the
+reduced sustained response with the signs of $N$, the four units of
+\eqref{ctl:eq-pairsum}, and the pair tap that remains in
+\textup{(F4)}.}\label{ctl:tab-bg}
+\end{table}
+
+\begin{proposition}[Segment identity]\label{ctl:prop-exact}
+Let $P$ be the short plan or a plan in $\mathcal P$, and $z$ a
+rational. Then \eqref{ctl:eq-exact} holds, where $B_P$ is a polynomial
+in $r$ of degree less than $E$ with coefficients in $\{0,1\}$,
+independent of $z$. Its coefficient at $E-1$ is one, and its
+coefficient at $s-1$ is zero for every other $s\in S(P)$.
+\end{proposition}
+\begin{proof}
+We add up the left side in groups.
+
+\emph{Origin and compulsory writes.} By \eqref{ctl:eq-periodic} with
+$n=E/L$ they give $E_0(1+r^L+\dots+r^{E-L})+C+r^E(Y-C)$: the
+background in each of the $E/L$ frames, the initial $C$, and a fresh
+origin at $E$ without its $C$.
+
+\emph{Pin zero.} By \eqref{ctl:eq-Sigma} and \eqref{ctl:eq-pinzero},
+$r^{E-R}\Sigma=r^{E-R}A+r^{E-1}+r^EC-r^EK\delta-r^{E-J}V$.
+
+\emph{Events.} For an event at $\tau$ with pin polynomial $W$, the
+pins give
+$r^{\tau-R}W\!A+r^{\tau}W(r^{-1}+C)+r^{\tau}VNW/D$, and the signal
+corrections give $r^{\tau}VDQ'$. By \eqref{ctl:eq-event} the last two
+terms are $r^{\tau}VT_0/D+r^{\tau}VB_0$. Summed over the events, the
+terms $r^{\tau}VT_0/D$ are $K\Pi$, by \eqref{ctl:eq-K} and the
+definition of $\Pi$.
+
+Hence the left side of \eqref{ctl:eq-exact} equals
+$r^E(Y-K\delta)-K(z-\Pi)$, the last term of \eqref{ctl:eq-exact},
+plus the sum $B_P$ of $E_0(1+\dots+r^{E-L})$ and of the following
+terms: the initial $C$; from pin zero,
+$r^{E-R}A+r^{E-1}-r^{E-J}V$; from each event,
+$r^{\tau-R}W\!A+r^{\tau}W(r^{-1}+C)+r^{\tau}VB_0$; and all terms of
+all trains \eqref{ctl:eq-train} other than the signal corrections
+counted already. By Lemma~\ref{ctl:lem-timing}(3) all these terms have
+exponents in $[0,E)$. We check that the resulting coefficients
+are bits. By Lemma~\ref{ctl:lem-generic} only (F1)--(F4) need
+checking, since the background handles simple fields.
+
+\emph{Signal tracks.} Distinct events have distinct anchors, so
+the storage bits $r^\tau VB_0$ do not overlap. Their background is
+zero. The term $-r^{E-J}V$ falls in column $-1$ of $E$ on background
+one. Columns $0$ and $1$ are unchanged. Each pin marks the digit
+before its column, pin zero marking $E-1$.
+
+\emph{Challenge tracks.} These receive: the initial $C$; from pin
+zero the unit $+r^{E-H+\alpha}$; from each event $r^{\tau-H+\alpha}W$
+and $-r^{\tau+\alpha}W$ with the challenge corrections, which is
+$r^{\tau-H+\alpha}B_++r^{\tau+\alpha}B_-$ by \eqref{ctl:eq-store}; the
+start impulse $r^{\alpha}(1-x^7)$ of a long plan; and the end impulse
+$-r^{E-H+\alpha}(1-x^{-7})$. The anchors $\tau-H$ and $\tau$ of all
+events are distinct frame boundaries: pulses are at least
+$\Lambda>H$ apart, the launch has no pulse before $E+\Lambda$, and
+the finish adjustment is one frame after the last pulse. So the
+storage bits do not collide. In column zero of frame $0$ the total is
+$-1+1=0$, from the start impulse of a long plan or from pin zero of
+the short plan, for which $E-H=0$. In column zero of frame $E-H$ of a
+long plan it is $1-1=0$. The stray units are $-1$ in column $7$ of
+frame $0$ and $+1$ in column $-7$ of $E-H$, on backgrounds one and
+zero; storage columns are different from $0$ and $\pm7$.
+
+\emph{Private tracks.} In $S(P)$ the two trains of a wire agree
+and their members are $J$ apart, giving (Q1) and (Q2). The path
+uses one edge per frame through $t_c$ and none afterwards, giving
+(Q3) and (Q4). The rules (Q5) hold by definition. Each pin is
+written when forecast, giving (Q6). A start requires $t=0$ and
+$E>H$, giving (Q7). The same tests hold at the shifts where they
+are repeated. Both trains of an impulse are present or both absent,
+so its only stray unit is seven columns away. In (Q6) column
+$c'-c$ for $c'\ne c$ holds just the bit of pin $c'$.
+
+\emph{The cases \textup{(F2)--(F4)}.} In (F2) the markers of a train
+are one digit before the columns $0,\dots,6$ of its reduced sustained
+response, which is a single unit of fixed sign in each of the columns
+$-1,\dots,5$ except $2$. Its translate by $\eta$ has the same coefficients
+and no markers. Trains of one slot started in different frames
+occupy different positions. In (F3) the three responses come
+from members with equal indices of the two trains of a wire, written
+in the same frame; by \eqref{ctl:eq-pairsum} one response remains, of
+fixed sign. In (F4) the auxiliary wire carries the bit of the
+delivery wire, so its tap cancels the response of the delivery tap at
+$s_i^+$ member by member; what remains is the pair tap fired at a pin.
+
+Finally, the positions $s-1$ for optional writes $s$ receive nothing
+by Lemma~\ref{ctl:lem-offsets} and have background zero. The phase
+$L-1$ receives only the marker of pin zero, at $E-1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:control}(a)]
+Read $B_P$, writing at $S(P)$ and taking the gate at $E$. By
+Proposition~\ref{ctl:prop-exact} each write follows a zero and the
+gate follows a one. By \eqref{ctl:eq-tail} and \eqref{ctl:eq-exact}
+the gate parameter is $z_*$. Apply Lemma~\ref{lem:parse}(a)
+backwards along this run.
+\end{proof}

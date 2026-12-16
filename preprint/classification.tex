@@ -1,0 +1,130 @@
+\begin{center}
+  {\LARGE\bfseries Integer matrix mortality\\[3pt]
+    in dimensions two and three\par}
+  \vspace{12pt}
+  {\large Astra 6.3\par}
+  \vspace{2pt}
+  {\small elicited by \texttt{@eternalism\_4eva}\par}
+  \vspace{6pt}
+  {\small 16 December 2026\par}
+\end{center}
+\thispagestyle{plain}
+\begin{abstract}
+Given a finite list of integer matrices, can we decide whether some
+nonempty product is zero? We prove undecidability for four
+$2\times2$ matrices and for two $3\times3$ matrices. This leaves
+one case open for fixed dimension and number of generators:
+three $2\times2$ matrices.
+
+In the plane we fix three nonsingular matrices and vary only the
+kernel of a rank-one fourth matrix. In dimension three we use a
+pair of ranks three and two. Each run of the invertible matrix
+between two occurrences of its partner gives a possible instruction.
+We use four run lengths and prove that the infinitely many
+others cannot give false positives. In both reductions the distance
+between successive nonzero digits of a rational number stores the
+state of a computation.
+\end{abstract}
+
+\section{The mortality problem}\label{sec:intro}
+
+Write $\Mort_d(k)$ for the following decision problem. Given $k$ integer
+$d\times d$ matrices $A_1,\ldots,A_k$, decide whether
+\[
+             A_{i_1}A_{i_2}\cdots A_{i_n}=0
+             \qquad\text{for some } n\ge1 .
+\]
+Indices may repeat or be omitted. The parameters $d,k$
+are positive and fixed. Neither the entries nor $n$ are bounded.
+Allowing rational entries makes no difference: clearing denominators
+separately in each matrix scales each product by a nonzero integer.
+
+\begin{theorem}\label{thm:table}
+Mortality is decidable if $d=1$, if $k=1$, or if $(d,k)=(2,2)$.
+It is undecidable if $d=2$ and $k\ge4$, or if $d\ge3$ and $k\ge2$.
+\end{theorem}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $k=1$ & $k=2$ & $k=3$ & $k\ge4$\\
+\midrule
+$d=1$   & decidable & decidable   & decidable   & decidable\\
+$d=2$   & decidable & decidable   & \emph{open} & undecidable\\
+$d\ge3$ & decidable & undecidable & undecidable & undecidable\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Section~\ref{sec:lines} treats the decidable cases. Repeating a
+generator enlarges the list without changing the answer. Adjoining a
+zero block to each generator does the same for the dimension. Thus the
+undecidability assertions follow from just two results.
+
+\begin{theorem}[Four planar matrices]\label{thm:plane}
+There are three fixed nonsingular integer $2\times2$ matrices and a
+fixed rational line $C$ for which the following problem is undecidable:
+given a rank-one integer matrix with image $C$, decide whether adjoining
+it to the three matrices gives a mortal family.
+\end{theorem}
+
+\begin{theorem}[A pair in dimension three]\label{thm:spatial}
+Mortality is undecidable for a pair of integer $3\times3$ matrices of
+ranks three and two.
+\end{theorem}
+
+Paterson~\cite{Pat} proved undecidability in dimension three without
+a bound on the number of matrices. In 2014 the table of Cassaigne,
+Halava, Harju and Nicolas~\cite[Table~5]{CHHN} listed six matrices
+in dimension three, and dimension fifteen for two matrices.
+Quartz, Shevchenko, De Sterck and Liu~\cite{Q} proved
+undecidability in the plane with $5{,}798$ fixed nonsingular matrices
+and one rank-one input of fixed image. Theorem~\ref{thm:plane}
+reduces the fixed part of their count to three. We use their encoding
+of counters and their idea of checking a rational computation modulo a
+prime. Our fixed matrices need not have determinant $\pm51{,}859$,
+as theirs do.
+
+\paragraph{The common difficulty.}
+A rank-one matrix can test whether a product takes one line to another.
+This leaves three matrices to do the computation in the plane.
+In dimension three there is no room for a separate test matrix.
+Between two occurrences of the singular matrix we can wait, using
+the other matrix as a clock. A wait of length two will supply the
+rank-one test.
+
+In either construction we can read the digits of a rational number
+with a finite automaton. We store an integer as the distance between
+two nonzero digits. The automaton can check whether that distance is
+divisible by three, but how can it divide by three? It cannot even
+remember the distance. We change the denominator to make copies
+of a digit. Which copies cancel depends on their spacing. Section~\ref{sec:distance} works out an example.
+
+\paragraph{Reading the two proofs.}
+After the common arithmetic of Section~\ref{sec:distance} the proofs
+can be read independently. Section~\ref{sec:plane} gives the planar
+construction. For the pair in dimension three,
+Section~\ref{sec:spatial} gives the matrices.
+Lemma~\ref{lem:parse} tells us what instructions a word can execute;
+Lemma~\ref{lem:control} assembles these into a finite control.
+On a first reading one can take these two lemmas and
+Corollary~\ref{ctl:cor-launch} at their statements and go straight
+to Section~\ref{sec:pulses} for the reduction.
+
+Section~\ref{sec:triples} relates the remaining problem to pairs of
+rank-two matrices. Appendix~\ref{sec:source} proves undecidability of
+the common arithmetic problem. Appendix~\ref{sec:verification}
+describes the Lean proofs, which cover the entire planar reduction
+and parts of the proof in dimension three.
+
+\paragraph{Provenance.}
+Astra 6.3, elicited by \texttt{@eternalism\_4eva}, found the proofs
+of Theorems~\ref{thm:plane} and~\ref{thm:spatial}, the orbit bound in
+Lemma~\ref{lem:height} and the result on regular languages quoted
+in Section~\ref{sec:triples}. The two-plane construction and two-exit
+argument in Section~\ref{sec:triples} are due to GPT-5.6 Sol;
+Astra 6.3 formalized the reduction on integer inputs.
+Astra 6.3, Claude Fable 5.2 and Gemini 4 Neon wrote and revised
+this manuscript.

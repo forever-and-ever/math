@@ -1,0 +1,297 @@
+\section{Recovering the computation}\label{sec:pulses}
+
+Our starting point is fixed: it is the kernel of the return of
+length two. We must get from there to the initial register. There
+is a second difference from the planar construction. To increase the
+register we will ask the reader to predict a pulse \emph{beyond} the
+end of its segment. We must check the prediction even though the
+reflection at the end erases the plan.
+
+\subsection{Which plans are allowed?}
+
+Count gaps in ticks of two frames, so $Z=r^{2L}$. Since $r=q^7$,
+this is a positive rational divisible at both $p$ and $p_0$, and we
+take it smaller than $10^{-6}$. Call a gap
+\emph{eligible} if it is an address $y_m$ with $m\in\mathcal L$ or
+belongs to the progression
+\begin{equation}\label{eq:progression}
+                    \ell,\ \ell+h,\ \ldots,\ y_\sigma.
+\end{equation}
+The definition of $\ell$ makes the last equality exact. The
+penultimate term is $y_0$, so only the last term is an address.
+Write $y_*=y_{m_*}$. Every eligible gap has phase 12 modulo 41.
+
+Keep the short plan (one beat, no pulse) and the launch plan, for
+which we take $E=200H$. All other plans begin with a pulse.
+Use the exits in Section~\ref{sec:fees} and the rows of
+Table~\ref{tab:division}, with these specifications:
+\begin{itemize}
+\item A first positive pulse of phase 12 leads to a register test.
+A first negative of phase 12 must be followed by a positive before
+the test. At gap exactly $y_*$ that first negative may instead
+request the finish adjustment one frame later.
+\item Each timer pulse ends the segment in a reflection. A dot in
+the table does the same; a wait ends it after the specified delay.
+Payment continues within the segment: a positive pulse at a gap above
+$123\chi+378$, a negative pulse, and a blank wait congruent to 12
+modulo 41 ending in a reflection.
+\item In the table and at payment require every pulse gap and
+delayed wait to exceed $180h$. Everywhere retain the separation
+and duration conditions of Section~\ref{sec:control}.
+\end{itemize}
+
+A register test reads 100 negative-positive pairs at eligible gaps,
+then a further negative pulse, also at an eligible gap $y$.
+We use 100 pairs merely to give the control enough time to make its
+predictions. Even the smallest such sequence takes more than $360h$
+ticks. The choices after that negative pulse are:
+\begin{description}[font=\normalfont\itshape,leftmargin=1.2em]
+\item[Increase.] Predict the next positive pulse at an eligible gap
+and end the segment one beat before it.
+\item[Stop.] If $y=y_*$, reflect at the negative pulse.
+\item[Short division.] If $y$ is an address congruent to 12 modulo
+82, wait $b>180h$ with $b\equiv4\bmod82$ and reflect.
+\item[Long division.] Read a positive pulse at an address congruent
+to 12 modulo 82. Wait $b>180h$ with $b\equiv44\bmod82$ and reflect.
+\end{description}
+These tests form a regular language. For each gap the finite state
+remembers its residues and its value up to a fixed cutoff, including
+the single input-dependent cutoff $y_*$. A prediction one beat ahead
+costs fixed lookahead. We never ask the control to compare two
+unbounded gaps.
+
+\subsection{Walking up to a pulse}
+
+Fix a live datum $z$, a witness $\omega$ and the plan $P$ given by
+Lemma~\ref{lem:control}(b). The lemma tests a boundary only if we
+can account for the data at \emph{every} earlier frame, including
+the odd frames between ticks. We must also distinguish a reflection
+from a finish:
+either is possible in (b2), whatever the plan requests.
+
+\paragraph{The launch.}
+At the kernel point the datum is $1+a$. By
+Corollary~\ref{ctl:cor-launch} the plan is a launch. All $\rho_s$
+before $E$ vanish, and $z_*=-Z^\ell$. This has positive valuation
+at $p$, whereas $1-a\equiv 2\pmod p$. Hence (b2) gives a reflection
+and a strictly shorter witness.
+
+\paragraph{The next comparison.}
+Start with a fresh datum after a reflection, or at a pulse already
+matched at time $t<E$. In the first case put $t=0$ and take the
+datum itself as the remaining data. Call $(z,\omega,P,t)$ a
+\emph{cursor}. Assume $\rho_s\in r^L\mathfrak B$ at all boundaries
+$s<t$. Suppose the remaining data have the form
+\begin{equation}\label{eq:head}
+     \frac{Z^k v}{B},\quad k>0,\qquad
+     v=e+Zu,\quad B=1+Zw,\qquad 0<|e|<100 .
+\end{equation}
+Here $k$ counts ticks, $e\in\Z$, and $v,B$ are integer polynomials
+in $Z$ with constants $e,1$ and masses at most 1600 and 3200,
+respectively. At a fresh start these data exclude a launch:
+\eqref{eq:prices} gives
+\[
+       \left|\frac{v-eB}{ZB}\right|<4\cdot10^5 ,
+\]
+so $v/B=e+r^L u_1$ with $u_1$ integral at $p$ and $|u_1|<10^5$
+since $|r|^L<1/4$.
+This is the second test in Corollary~\ref{ctl:cor-launch}.
+Thus in both cases the remaining data equal $\rho_t$.
+
+The pulse is due at $T=t+2kL$. At a frame boundary $s$ from $t$
+up to but not including $T$, before any new prediction, the data
+are
+\[
+               r^{T-s}v/B\in r^L\mathfrak B
+\]
+since $T-s\ge L$ and $|v/B|<2000$. If the plan predicts a pulse
+before $T$ at an internal boundary, subtracting it gives constant
+$\pm1$, contrary to (b1). At $T$ itself, if $T<E$, let $d$ be the
+prediction, zero if absent. Then
+\[
+           \rho_T=e-d+r^{2L}\frac{v-eB}{ZB}.
+\]
+Part (b1) forces $d=e$. This advances the cursor without changing
+the plan or the witness.
+
+\paragraph{A gate at or before the pulse.}
+For a short or ordinary plan the same comparison at $E\le T$ gives
+$z_*$, except that anticipation subtracts a further $Z^h$. This
+does not change the constant or spoil the tail bound. Part (b2)
+applies. We claim that $z_*\ne1-a$. Indeed $z_*=A/B$ where
+\[
+       A=Z^{(T-E)/(2L)}v-dB-\epsilon Z^hB,
+       \qquad \epsilon\in\{0,1\},
+\]
+and $d$ is the prediction at $E$. Both $A$ and $B$ are polynomials
+in $Z$. In contrast,
+\[
+       1-a=2+\frac{x}{1+x^2},\qquad x=r^J,\qquad J=J_0L+\iota .
+\]
+Since $2L\nmid J$, the polynomial
+$(A-2B)(1+x^2)-xB$ in $r$ has coefficient $-1$ at degree $J$.
+It cannot vanish: take $p$ larger than its mass, divide by the
+lowest occurring power of $r$ and reduce modulo $p$. The bounds in
+\eqref{eq:head} make $10^5$ an upper bound for this mass. Thus the
+constant must match and the gate must reflect. In particular a
+delayed reflection without a pulse at $E$ must precede $T$ strictly.
+
+A finish plan ends one frame after its last negative pulse. Once
+that pulse matches, its remainder is $(v-eB)/B$.
+Dividing by $r^L$ still leaves an element of $r^L\mathfrak B$.
+The adjustment adds $1-a$ and the resulting constant is two.
+Part (b2) now permits only a finish, and only if the remainder
+was exactly zero.
+
+\paragraph{After a reflection.}
+The datum zero is not live. Otherwise choose a shortest witness.
+A launch is excluded by Corollary~\ref{ctl:cor-launch}. A short plan
+returns $\varphi(0)=0$ with a shorter witness. Every other plan
+predicts a first pulse at or before $E$. All earlier remainders
+vanish. At an internal boundary the prediction gives constant
+$\pm1$, contrary to (b1). At $E$ it gives $z_*\equiv\pm1\pmod p$,
+neither $0$ nor $1-a$ modulo $p$, contrary to (b2).
+
+On data~\eqref{eq:head} a short plan can remove one beat only when
+$k>h$. Each such plan shortens the witness, so a burst must end.
+It gives the first pulse at a gap $f\ge\ell$, in the original phase
+modulo 41 and with coefficient $se$ as in~\eqref{eq:burst}. The
+bounds here are uniform in the number of short plans: starting
+with masses at most 800, the cleared formula~\eqref{eq:burst} gives
+\eqref{eq:head} at each intermediate reflection. The register and
+timer calculations of Section~\ref{sec:fees} have only the displayed
+few terms; in a division we apply the bounds afresh each time we
+use the observation rule.
+
+This also rules out a zero remainder at an internal pulse of an
+ordinary plan. Any further prediction up to and including $E$
+would give the same contradiction as for the datum zero. Without
+one the gate would reflect either $0$ or, in case of anticipation,
+$-Z^h$. The latter gives $Q_h$, whose gap $h$ is too short.
+
+\subsection{From pulses to a path}
+
+By the extra-beat test of Section~\ref{sec:fees}, the positive
+pulse after the launch leaves $-Q_\ell$ at the
+first register test. At $-Q_y$ all tested gaps must equal $y$.
+After the final negative pulse the data are $Q_y$.
+
+\paragraph{Increase.}
+Let $b$ be the time from that negative pulse to the proposed end
+of the segment. The actual next pulse has gap $y$. If $b\ge y$
+there is a discrepancy by the end. Otherwise the argument of the
+reflection is
+\[
+                       \frac{Z^{y-b}}{1+Z^y}-Z^h .
+\]
+Unless $y-b=h$, a leading term at distance at most $h$ survives
+reflection, which we just saw was impossible. For $y-b=h$ the pair
+is $(-Z^{y+h},1+Z^y)$, exactly the input to the increase calculation
+of Section~\ref{sec:fees}. Only one extra reflection succeeds. The
+first negative pulse of that burst has nonzero remainder $Q_{y+h}$
+and cannot finish early. The result is a new register test on
+$-Q_{y+h}$. On the initial progression there is no division or stop
+before $y_\sigma$. Beyond it an increase adds $\sigma$ to $m$.
+
+\paragraph{Division.}
+The short and long choices leave $Q_y$ and $-Q_y$, respectively,
+before the delayed reflection. The wait $b$ must be less than $y$.
+The remaining gap $a_0=y-b$ has residue 8 or 50 modulo 82 as in
+\eqref{eq:entry}. Neither phase is reserved, so success demands
+$a_0>180h$.
+
+We must justify use of Lemma~\ref{lem:division} even though the
+reader can return to the register at a gap smaller than $4h$.
+Fix a bound on witness length. At a position inside a row, including
+payment, let success on $(A,B)$ mean that $B\ne0$,
+$B\equiv1\bmod Z$ at $p_0$, and there is a cursor with data $A/B$
+whose word fits the bound. At a reflection, instead of a cursor,
+require a live datum $\varphi(A/B)$ with a witness within the bound.
+
+The observation rule tests $v,B$ of Laurent mass at most 800,
+with $v\equiv e\bmod Z$ and $B\equiv1\bmod Z$ at $p_0$.
+By the argument preceding~\eqref{eq:prices} these are polynomials with
+constants $e,1$. This is why the \emph{fixed} prime suffices for the
+division calculation, even though the reader tests digits at the
+larger prime $p$. Formula~\eqref{eq:head} now forces the next
+ordinary pulse. A delayed reflection must precede it strictly.
+Whenever the rule tests a wait or reflection, the gap left for
+the burst is not 12 modulo 41. It can only give a timer or table
+pulse, so its final gap exceeds $180h$ (both timers exceed $200h$).
+This proves the required lower bounds on both sides of a wait. At payment the
+first gap exceeds $123\chi+378$. In every case the denominator still has
+constant one after the indicated operation, including the common
+scaling by $1+Z^h$ in~\eqref{eq:burst}. This verifies the observation rule
+without imposing a false lower bound at a register exit.
+
+Lemma~\ref{lem:division} gives a payment cursor on $Q_{a_0}$ with
+$a_0=jb$. By Section~\ref{sec:fees} the timer forces
+$t=a_0-f_j=y_n$ with $n>2\chi$, hence beyond the initial progression.
+The next register test forces $n\in\mathcal L$. This is
+precisely~\eqref{eq:drop}.
+
+\paragraph{Stop.}
+We can request a stop only at $y_*$. The reflection sends $Q_{y_*}$
+to $-Z^{y_*}$. The negative pulse at this gap leaves zero and the
+finish adjustment gives the exact terminal value. Conversely the
+only other opportunities to finish would be at a first negative
+pulse of phase 12. The initial and timer loads give positive first
+pulses; the increase was checked above. The division lemma includes
+all possible reserved exits, even ones allowing an immediate stop.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:spatial}]
+Induct at a register test on the length of its witness word.
+A stop request proves that the target has been reached. An increase
+or division produces a new test on a legal successor. In a division
+use the bound on the suffix \emph{after} the first reflection for the
+success predicate. The payment witness may have changed, but its length
+is at most this strictly smaller bound. Starting from the forced launch
+therefore gives a finite path from $\sigma$ to $m_*$.
+
+Conversely, from a path take the launch, the increases along
+\eqref{eq:progression}, then the runs of Section~\ref{sec:distance}
+for its moves. Every delayed wait and pulse gap in a division has
+the strengthened lower bound. Use one short plan for the extra
+reflection of each increase. At the target request the stop and use
+the finish plan. The 100 pairs ensure the length condition for every
+long segment involving a register test; the other non-launch long
+segments have a timer or table gap, or the gap $y_*$ at the finish.
+Each intended reflection has argument of positive valuation, and
+the last gate is a finish. Working backwards, part~(a) of
+Lemma~\ref{lem:control} makes the kernel datum $1+a$ live.
+Thus a product carries the image of $R_2$ to its kernel.
+Lemma~\ref{lem:returns} gives a nonempty zero product. The
+construction is effective, as we detail next.
+\end{proof}
+
+\subsection{Order of choices}\label{sec:choices}
+
+We spell out why the two matrices can be computed without a bound
+on the halting time. Form the graph of Lemma~\ref{lem:length}
+and the target, then the finite automaton for the plans. The frame
+counts, the control graph, the slots and their offsets are determined
+before choosing the radix. Scaling the offsets gives integer positions
+and fixes the rational functions $\Sigma,Y,K,a$ of $r$. All digit
+bounds used in Lemma~\ref{lem:parse} are now fixed.
+
+For a real Taylor estimate factor out the leading power and
+normalize the denominator to have constant one. On the unit disk
+the numerator is bounded by its coefficient mass. The reciprocal of
+the denominator has magnitude at most two once the absolute sum
+of its nonconstant terms is below $1/2$. This gives effective
+bounds also for the unknown tail in a five-digit comparison.
+
+In Section~\ref{sec:parsing} first allow the full digit bound
+$D_{\max}$ and list the possible coefficients through degree 36.
+At each step bound the next exponent by the absolute eighth
+coefficient plus five, using the equality to be lifted. Include
+the ninth-coefficient test and the two preimage calculations.
+This gives finite lists without using the eventual value of $p$.
+Choose $N_0$ large enough for the resulting real inequalities,
+including the initial inequalities of the recurrence,
+$|r|\le1/2$ and $|r|^L<1/4$. Choose a prime $p\ne p_0$ exceeding $10^5$,
+$2D_{\max}+6$, all denominators and all cleared coefficient
+differences in the comparisons. At a step where the exponent has
+not yet been lifted, use the larger bound $6(N_0+1)^8$ for it.
+Finally clear denominators in $T$ and $IO$. None of these choices
+requires knowing the length of a path.

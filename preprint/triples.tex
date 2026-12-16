@@ -1,0 +1,99 @@
+\section{Ongoing work: three planar matrices}\label{sec:triples}
+
+With three planar matrices there is only one rank pattern left to
+consider. Two singular letters leave at most one invertible letter,
+which Section~\ref{sec:lines} handles. One singular letter of rank
+one leaves the following question:
+\begin{quote}
+Given $G,H\in\mathrm{GL}_2(\Q)$ and $C,D\in\proj$, does some word
+in $G,H$ carry $C$ to $D$?
+\end{quote}
+We include the empty word but do not supply inverses. Conversely,
+take a column $c$ spanning $C$ and a row $r$ with kernel $D$.
+By Lemma~\ref{lem:cut} this question is exactly mortality of $G,H,cr$
+after clearing denominators.
+
+\paragraph{What two letters can do with a restriction.}
+The distinction between all words and words accepted by a given
+automaton matters even for the fixed pair
+\[
+         U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+         J=\begin{pmatrix}0&-2\\1/2&0\end{pmatrix}.
+\]
+These act by $z\mapsto z+1$ and $z\mapsto-4/z$. There is a fixed
+regular language over the two letters for which it is undecidable,
+given $N\in\N$, whether an accepted word takes $-N$ to zero. This is the incidence assertion of
+\planar{RelayEnd}{Planar.Relay.binary} in~\cite{Lean}. Removing the
+restriction gives a solution for every $N$: the word $U^N$.
+To prove undecidability of $\Mort_2(3)$ by this route, one would have
+to make the two projective maps themselves enforce the restriction.
+
+\paragraph{A different rank pattern.}
+Theorem~\ref{thm:spatial} uses a pair of ranks three and two.
+The case of two rank-two matrices bears more directly on the
+planar question.
+
+\begin{proposition}\label{prop:twocuts}
+Two nonadaptive queries about mortality of pairs of rank-two
+$3\times3$ integer matrices suffice to decide $\Mort_2(3)$.
+\end{proposition}
+\begin{proof}
+Put $u=H^{-1}c$ and $v=H^{-1}Gu$. Suppose first that $rv\ne0$
+and $ru\ne0$. Think of two planes $V_0,V_1$, each a copy of $\Q^2$.
+We want four maps between the planes, with the source indexing the
+column:
+\[
+\begin{array}{c|cc}
+  & V_0 & V_1\\ \hline
+ V_0 & S & 1\\
+ V_1 & H & G
+\end{array}
+\qquad
+ S=\frac{ur}{rv}.
+\]
+Since $Sv=u$ and $Hv=Gu$,
+the two maps into either target agree if we identify $v$ in $V_0$
+with $u$ in $V_1$. Make exactly this identification: put
+\[
+                 V=(V_0\oplus V_1)/\Q(v,-u).
+\]
+Each plane injects into the three-dimensional space $V$. Each row
+of the table induces a surjection from $V$ onto its target plane,
+since that row contains an invertible map. Composing it with the
+inclusion of that plane gives one of the required rank-two matrices.
+
+A product first surjects onto a plane, then follows a path in the
+table, then includes the last plane. It vanishes just when the path
+map vanishes. All edges except the loop $S$ are invertible. Between
+two successive uses of $S$ a path from $V_0$ back to $V_0$ either is
+empty, or acts by $WH$ for an arbitrary word $W$ in $G,H$: depart
+by $H$, use $G$ as a loop and $H$ as the excursion through $V_0$,
+and return by the identity. The empty path gives the nonzero scalar
+$ru$. Every other path gives $rWHu=rWc$. Splitting at successive
+loops $S$ now proves equivalence with the desired incidence.
+
+The two nonvanishing conditions fail precisely on the source lines
+\[
+              E(G,H)=\{HD,\ HG^{-1}HD\}.
+\]
+Swapping the letters leaves the orbit unchanged, so we have a
+one-query construction off $N=E(G,H)\cap E(H,G)$. For $C\in N$,
+start at $C$ and follow $X\mapsto GX,HX$ as long as the images stay
+in $N$. If this finite search visits $D$, the answer is yes.
+Otherwise record as an \emph{exit} each image outside $N$ of a
+vertex reached in the search. Every successful path has a first
+exit, and a path from any exit to $D$ suffices. We can therefore
+prepare one query per exit before receiving any answers.
+
+If $N$ has one point there are at most two exits. If it has two,
+then $N=E(G,H)=E(H,G)$ and $GH^{-1}$ permutes $N$: it takes $HD$
+to $GD$, and $HG^{-1}HD$ to $HD$. Since $GX=(GH^{-1})(HX)$,
+the two images of each line $X$ are either both in $N$ or both
+outside. If $C$ has exits the search goes no further. Otherwise
+only the other vertex can have exits. Again there are at most two.
+\end{proof}
+
+The proposition runs in one direction. In particular, undecidability
+for a pair of ranks three and two gives no answer to the two queries.
+The construction on integer inputs is formalized in
+\lean{MatrixMortality/Undecidability/PlanarReduction}{triple\_queries}.

@@ -1,0 +1,319 @@
+\section{A computation in one length}\label{sec:source}
+
+We prove Lemma~\ref{lem:length}. Apart from the notation of that
+lemma, all symbols in this appendix are local. Follow the
+computation \emph{backwards} along the edges of the lemma. We start
+with the length representing the input, and aim for $\sigma$.
+Translation now subtracts $\sigma$. The two fractions will multiply
+part of the length by $3/2$ and $4/3$. If that part is $2^a3^b$,
+we have the following two operations:
+\[
+\begin{array}{c|cc}
+ &a&b\\ \hline
+ U& a-1&b+1\\
+ V& a+2&b-1
+\end{array}
+\qquad (a,b\ge0\text{ before and after}).
+\]
+We will use these transfers to simulate a universal machine.
+The difficulty is to prescribe their order when the only available
+test is on the current length modulo a fixed integer.
+
+\subsection{Two balances}
+
+Use the fixed two-counter machine $U_2$ of Ivanov~\cite{Ivanov} in
+the form of~\cite{Q}. It starts at label 1 with counters $(i,0)$
+and halts at label 278. Its instructions increment a counter or branch
+on zero, decrementing in the nonzero branch. We use the halting
+reduction specified in Appendix~\ref{sec:verification}.
+
+First give a finite control two nonnegative balances $x,w$, with
+permission to test a balance for zero. Its two strokes are
+\[
+ L:(x,w)\mapsto(x-1,w+3),\qquad
+ R:(x,w)\mapsto(x+5,w-1).
+\]
+A negative balance is forbidden. At a machine label represent the
+counters $u,v$ after $s$ steps by
+\[
+               (x,w)=(14C,0),\qquad C=2^u3^v55^s .
+\]
+Why 14? The detour $RL^5$ restores the left balance and adds
+$5\cdot3-1=14$ to the right. Here and in this appendix strings
+give the order of execution. In the group
+\[
+                    L(RL^5)^e L^{14q-1}
+\]
+the initial $L$ supplies enough on the right for the first detour.
+The group consumes $14q$ on the left and puts $14(3q+e)$ on the
+right. It can be completed exactly when the left balance covers the
+cost.
+
+Repeat whole groups until the left balance is zero. Then apply $R$
+until the right balance is zero. A complete pass is possible exactly
+when $q\mid C$ and replaces $C$ by $5(3q+e)C/q$.
+\[
+\begin{array}{c|ccccc}
+\text{operation}& u{+}{+}&v{+}{+}&u{-}{-}&v{-}{-}&\text{zero branch}\\
+\hline
+(q,e)&(1,19)&(1,30)&(2,5)&(3,2)&(1,8)\\
+\text{multiplier}&55\cdot2&55\cdot3&55/2&55/3&55
+\end{array}
+\]
+In a zero branch count the groups modulo 2 or 3, as appropriate, and
+permit the turn only for a nonzero remainder. This works because 55
+has neither prime factor. For example, at $u=0$ the number $C$ is
+odd. A decrement would have to consume it in twos; the zero branch
+consumes it in ones and verifies the odd count.
+
+We obtain a finite directed graph whose vertices prescribe strokes.
+An edge can require an empty balance \emph{after} the stroke.
+We need no test for a positive balance: a further stroke that
+spends from an empty balance is itself impossible. A label vertex
+executes the first $L$, common to all its branches. Inside a group
+store the destination label, branch, required remainder and position;
+a turn vertex executes $R$ and either loops or enters the destination.
+The halt vertex executes a final $L$, affordable since $x=14C\ge14$.
+Number the vertices by positive integers below $326975$, giving
+label $s$ the number $s+1$. Indeed, use codes $300+s$ for turns and
+$600+s+280(b+6l)$ for the other vertices, where $b=0,\ldots,5$
+indexes the branches (distinguishing the two zero tests), and $l$
+packs the remainder and position. The product of the remainder
+modulus and the number $14q+6e$ of strokes in a group is at most 194.
+
+\subsection{Writing a control word without changing the transfer}
+
+Give $U,V$ a second action, on a residue $z$ modulo $\sigma$:
+\[
+                U(z)=\tfrac32 z,\qquad V(z)=\tfrac43 z+1 .
+\]
+Here $\sigma$ is coprime to six. In either order, one $U$ and one $V$
+change $(a,b)$ by $(1,0)$. But $UV$ sends $z$ to $2z+1$ and
+$VU$ sends it to $2z+3/2$. Interchanging the letters writes a bit.
+With $m$ such pairs their total contribution, relative to using
+only $UV$, is half the binary integer whose bits choose $VU$,
+most significant bit first.
+
+Put $J=120$. With each $P$ independently chosen to be $UV$ or $VU$,
+consider two words of length 840:
+\begin{equation}\label{eq:twoforms}
+ \begin{array}{c|l|c}
+     &\text{word}&(\Delta a,\Delta b)\\\hline
+  L & U P^{2J-1}V U^{3J} & J(-1,3)\\
+  R & V P^{3J-1}U V^J    & J(5,-1)
+ \end{array}
+\end{equation}
+The first can run from $(J,0)$: after $U$ both coordinates are
+positive, the pairs make $2J-1$ twos and the next $V$ brings the
+number of twos to $3J$. The second runs from $(0,J)$ by the same
+count: after $V$ and the pairs there are $3J+1$ twos and $J-1$
+threes, and the next $U$ supplies the last three. Increasing either
+initial coordinate preserves feasibility. The net changes give the
+converse lower bounds on the coordinate spent.
+
+Take $\sigma=MTIK$ with pairwise coprime factors
+\[
+       M=8796093022193,\quad T=724687,\quad
+       I=326975,\quad K=333853 .
+\]
+Call the residue modulo $M$ the phase. The other three residues are
+a clock and two vertex numbers. Each word starts and ends at phase
+$R_0=87654321$. We need three versions of each word. All advance
+the clock by one; the versions respectively increment neither vertex
+number, the first, or the second. The slopes modulo $TIK$ are one,
+since $27^J\equiv2^J$ and $32^J\equiv3^J$ there. The binary choice
+above can prescribe any translation modulo $\sigma$: the half unit
+and the suffix multiplier are units, and even $2^{2J-1}>\sigma$.
+We must also ensure that words cannot be spliced halfway through.
+
+\paragraph{The finite phase check.}
+Here are reproducible choices. An entry gives the switches of a
+word in~\eqref{eq:twoforms} as a hexadecimal integer. Read its bits
+from the high end, padding on the left to $239$ or $359$ bits.
+A zero means $UV$. Join the two lines of each entry before conversion.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccrl@{}}
+\toprule
+Stroke&Increment&Fourth phase&Switches\\
+\midrule
+$L$&--&394444446&\texttt{3447a9465f121f7f16dbf4208135}\\
+&&&\texttt{3add103a09642045eb59b4e657029}\\
+\addlinespace[3pt]
+$L$&first&2932381624684&\texttt{290a223b0f7f93b9236c7cd40db933}\\
+&&&\texttt{1874801dbecde3fe46da65ff116721}\\
+\addlinespace[3pt]
+$L$&second&350617287&\texttt{78db9653c6ac107449d26bd2a39311}\\
+&&&\texttt{d0c92047140b5a76b0f1f6cd2d788e}\\
+\addlinespace[3pt]
+$R$&--&311659813&\texttt{2685f4d408d284406b0bcda642da67b44f85f8988da42}\\
+&&&\texttt{5e0eb97216076b4ef0e60d23393ac92daa7c33f19b981}\\
+\addlinespace[3pt]
+$R$&first&5864373674609&\texttt{73f0e78772b4694d3b823b66d8a441fa4401a0d85fd6c}\\
+&&&\texttt{9fe64dad6414af1faf59451ed5fcf7e501d0b59e15863}\\
+\addlinespace[3pt]
+$R$&second&6597420383934&\texttt{5d56532b3d1003441dfc6808f7edbc97211dabc8dc310}\\
+&&&\texttt{7c674e535b94c779dc3f3876c364d520b09915538c430}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $F$ be the set of phases visited along the six words from
+$R_0$, including the endpoints. Iteration of the two displayed
+affine maps gives $|F|=4055$ and the following checks.
+\begin{enumerate}
+\item Each word returns to $R_0$ only at the end. The six phases in
+the table occur only at the indicated fourth letters. The other
+residues have the stated increments (test the two inputs 0 and 1).
+\item Of the 16 four-letter words, exactly the six listed beginnings
+stay in $F$. No nonempty shorter prefix staying in $F$ returns to
+$R_0$.
+\item At each prefix of length $4,\ldots,839$ of each listed word,
+the alternative next letter goes outside $F$.
+\end{enumerate}
+Thus any path confined to $F$ from $R_0$ back to $R_0$ is a
+concatenation of the six words. At the fourth letter one can test
+which word was chosen and what the residues were at its start:
+both letter actions are invertible modulo $\sigma$.
+
+\subsection{One stroke per clock revolution}
+
+When the phase is $R_0$ and the clock is zero, require the two
+vertex numbers to be consecutive vertices of the graph, with the
+first just executed and the second about to execute. Impose the edge's
+balance test here. Allow also the pairs $(0,2)$ at the start and
+$(279,0)$ at the finish. The zero is not a vertex.
+
+Up to clock reading $360000$ use the second vertex to prescribe the
+stroke and allow increments only on the first. At that reading require
+equality. From there to the end of the revolution use the first vertex
+and allow increments only on the second. The checks on a word's choice
+are made at its fourth letter as above, with the new rule applying
+from $360000$ inclusive. Each interval is longer than both $I$ and
+$K$, so we can set the changing number arbitrarily. Thus we copy the current vertex,
+then choose its successor. No change of stroke is possible during
+these $T$ words.
+
+At clock zero let $(a,b)=JT(x,w)$. By~\eqref{eq:twoforms} one
+revolution carries out exactly one stroke. The empty-balance checks
+are $a=0$ or $b=0$. At a genuine check of $b=0$ we also know $a$ is
+even. In what follows we can impose this extra condition.
+There is one useful detail at the finish: \emph{the very last
+fraction need not be checked on the data}. For the first vertex
+to read 279 at the finish, it had to read 279 at the handover, when
+it agreed with the unchanged second vertex. Thus we were already
+at the halt vertex at the start of this revolution.
+
+\subsection{Packing the residue and the exponents}
+
+Write $H_0$ for the residue with phase $R_0$, clock zero and vertex
+numbers $(279,0)$. Encode $Y=2^a3^b$ in a length $n$ by
+\begin{equation}\label{eq:packing}
+     n+B=SY+t,\qquad 0\le t\le300\sigma,\qquad
+     z=H_0+2t\pmod{\sigma}.
+\end{equation}
+The slot $t$ can descend by $\sigma$ without affecting $z$. For
+$j=2,3$ respectively take
+\[
+\begin{aligned}
+ C_2&=282067983912595243979024493873802,\\
+ C_3&=421584136979875058803620274305266.
+\end{aligned}
+\]
+They satisfy $200j\sigma\le C_j\le210j\sigma$ and
+$2C_2\equiv H_0$, $2C_3\equiv H_0+3\pmod{\sigma}$.
+Set
+\[
+           \xi=B+4C_2-3C_3,\qquad \chi=B+3C_2-2C_3 .
+\]
+In the direction we are travelling a fraction goes from $n$ to $m$,
+and the length equation becomes
+\[
+        j(m+B)=(j+1)(n+B)+C_j.
+\]
+If the new slot is $t'$, we want
+\begin{equation}\label{eq:trade}
+         jt'=(j+1)t+C_j,\qquad jY'=(j+1)Y .
+\end{equation}
+The first equality gives exactly the action of $U$ or $V$ on $z$
+by the two congruences. The second gives its action on the data.
+
+\paragraph{Marking slots.}
+Choose distinct primes $q_t>10000\sigma$, one per slot. By the
+Chinese remainder theorem choose $B>10000\sigma$ and then
+$S>4B+1000\sigma$ with
+\[
+\begin{array}{lll}
+ 6\sigma\mid B, & B\equiv t\pmod{q_t}&\text{for every }t,\\
+ \sigma\mid S, & S\equiv0\pmod{q_t}&\text{for every }t,\qquad
+ S\equiv1\pmod6 .
+\end{array}
+\]
+Thus $q_t\mid n$ in~\eqref{eq:packing}, and $Y\ge1$ gives $n>2\chi$.
+To check the constants in Lemma~\ref{lem:length}, use $6\sigma\mid B$,
+$2(\chi-\xi)=401\sigma+3$ and
+$-196.138<(\xi-B)/\sigma<-196.137$.
+
+\paragraph{The legal lengths $\mathcal L$.}
+Include every positive multiple of $\sigma$. Include any other
+positive integer $n$ if and only if some slot $0\le t\le300\sigma$
+passes all the following tests:
+\begin{enumerate}
+\item $q_t\mid n$.
+\item The phase of $z=H_0+2t\bmod\sigma$ belongs to $F$. The clock
+and vertex numbers are checked at $R_0$ and at the six fourth
+phases as in the preceding subsection. At all other phases they
+are unrestricted.
+\item At an inspection slot, that is,
+$100\sigma\le t\le110\sigma$ and $t\equiv-1\bmod6$, impose also
+the empty-balance test if one is due. For $a=0$ require $2\mid n$;
+for $b=0$ require $3\mid n$.
+\end{enumerate}
+These are tests on $n$ alone, of period $6S$. At an inspection
+slot, \eqref{eq:packing} gives $n\equiv Y-1\pmod6$. The first
+balance test says $Y$ is odd; the second says $Y\equiv1\bmod3$,
+equivalent to $b=0$ and $a$ even.
+
+\paragraph{The input length.}
+Choose $t$ in $[200\sigma,201\sigma)$ with phase $R_0$, clock
+zero and vertex numbers $(0,2)$. There is one such slot since
+$\sigma$ is odd. Take $a=JT\cdot14\cdot2^i$ and $b=0$. The
+length given by \eqref{eq:packing} is $m_*$. It is computable,
+belongs to $\mathcal L$ and is not a multiple of $\sigma$.
+
+\paragraph{Why the tests suffice.}
+Reverse a path from $\sigma$ to $m_*$. Starting at $m_*$, we keep
+the form~\eqref{eq:packing} until the first multiple of $\sigma$.
+Indeed, a legal landing off the multiples must use a slot prime
+$q_{t'}$. Reduce the equation for the move
+modulo this prime. For a descent it gives $t=t'+\sigma$; for a
+fraction it gives the first equality in~\eqref{eq:trade}. These are
+equalities because both sides are smaller than $q_{t'}$. In
+particular all choices of a witnessing slot give the same $t'$.
+Substitution and $(j,S)=1$ then force the second equality, including
+exact divisibility. Every fraction lands at or above $200\sigma$,
+and to land at or below $300\sigma$ it must leave at or below
+$100\sigma$. The intervening descents cannot miss an inspection,
+since $\sigma\equiv1\pmod{12}$.
+
+A descent cannot be the first move onto a multiple of $\sigma$.
+For a fraction landing there we may compute the residue directly as
+$H_0+2(m+B)\equiv H_0\bmod\sigma$, without a slot prime.
+Indeed $\sigma\mid S,B$, and the length equation still gives the
+prescribed affine action on this residue. The preceding phase
+cannot be $R_0$, since neither single letter returns to $R_0$.
+Thus no balance test is due at that last step. The argument at the
+end of the previous subsection certifies halting without using the
+last division on $Y$.
+
+\paragraph{Realizing a computation.}
+Start at $m_*$. From a high slot descend until $t<12\sigma$ and
+$12\mid n+\chi$. This is possible because $\sigma\equiv1\bmod12$.
+For the prescribed fraction $j\mid Y$; also
+$C_j\equiv(j+1)(\chi-B)\pmod j$, so the new slot in~\eqref{eq:trade}
+is integral. It lies between $200\sigma$ and $300\sigma$.
+The construction satisfies both the balance tests and the required
+$2j\mid n+\chi$. On reaching $H_0$ the length is a multiple of
+$\sigma$ and can descend to $\sigma$. Reversing the path proves
+Lemma~\ref{lem:length}.
