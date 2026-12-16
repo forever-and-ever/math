@@ -1,7 +1,7 @@
-import Planar.RelayEnd
+import Planar.RelayPhrases
 import Verification.Audit
 
-verify_environment Planar
+verify_environment Planar MatrixMortality
 #print axioms Planar.Sieve.Cell.Reader.unique
 #print axioms Planar.Sieve.Lens.peel
 #print axioms Planar.Prism.ruler_exists
@@ -78,3 +78,11 @@ verify_environment Planar
 #print axioms Planar.Relay.query_effective
 #print axioms Planar.Relay.script_hard
 #print axioms Planar.Relay.binary
+#print axioms Planar.Relay.assemble
+#print axioms Planar.Relay.Tick.terminal
+#print axioms Planar.Relay.Tick.observe
+#print axioms Planar.Relay.Layout.resolve
+#print axioms Planar.Relay.Layout.halts
+#print axioms Planar.Relay.Track.pending
+#print axioms Planar.Relay.Casting.dead
+#print axioms Planar.Relay.physical

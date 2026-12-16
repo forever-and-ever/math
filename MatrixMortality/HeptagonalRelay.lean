@@ -162,6 +162,60 @@ theorem footprint (p : Packet) :
       (List.range 7).all fun j => decide (p.mass i - p.mass j ≤ p.room)) = true := by
   cases p <;> decide +kernel
 
+/-- Corrections on the signal and the two delayed challenge groups. -/
+inductive Track
+  | signal | before | after
+
+/-- Polynomial to be moved off the tested columns. -/
+def spill (p : Packet) : Track → Terms
+  | .signal => p.remainder
+  | .before => ones p.pins
+  | .after => p.pins.map fun i => (i,-1)
+
+/-- First storage column. -/
+def store : Packet → ℤ
+  | start | earlyPlus | earlyMinus => 34
+  | latePlus | lateMinus | finish => -64
+
+/-- All correction trains must fit between these endpoints,
+including the last six places of the last train. -/
+def reach : Packet → Track → ℤ × ℤ
+  | start, .signal => (1,103)
+  | start, _ => (2,103)
+  | earlyPlus, _ | earlyMinus, _ => (0,103)
+  | latePlus, _ | lateMinus, _ | finish, _ => (-64,-2)
+
+/-- Reserve one column per surplus unit over the least full residue. -/
+def bits (p : Packet) (t : Track) : List ℤ :=
+  let counts := (List.range 7).map fun j : ℕ =>
+    (((p.spill t).filter fun e => e.1%7 == (j:ℤ)).map Prod.snd).sum
+  let floor := counts.foldl min (counts.headD 0)
+  let window := (List.range (7*p.room.toNat)).map fun j : ℕ => p.store+j
+  window.filter fun i => (i-p.store)/7 < counts[(i%7).toNat]?.getD 0 - floor
+
+/-- Signed launches of complete trains, in units of the column spacing. -/
+def correction (p : Packet) (t : Track) : Terms :=
+  let neg := (p.spill t).map fun (i,a) => (i,-a)
+  peel ((p.reach t).2-(p.reach t).1-5).toNat (p.reach t).1 (add (ones (p.bits t)) neg)
+
+private theorem moved (p : Packet) (t : Track) :
+    add (add (p.spill t) (mul (p.correction t) D))
+      (mul [(0,-1)] (ones (p.bits t))) = [] := by
+  cases p <;> cases t <;> decide +kernel
+
+/-- Each unshifted response is replaced exactly by the storage bits. -/
+theorem transfer (p : Packet) (t : Track) {x : ℚ} (hx : x ≠ 0) :
+    value x (p.spill t) + value x (p.correction t) * value x D = value x (ones (p.bits t)) := by
+  have balance := congrArg (value x) (moved p t)
+  rw [add_value,add_value,mul_value hx,mul_value hx] at balance
+  simpa [value,sub_eq_add_neg,← sub_eq_zero] using balance
+
+theorem placement (p : Packet) (t : Track) :
+    (p.bits t).Nodup ∧
+    ((p.bits t).all fun i => p.store ≤ i && i < p.store+7*p.room) = true ∧
+    ((p.correction t).all fun e => (p.reach t).1 ≤ e.1 && e.1+6 ≤ (p.reach t).2) = true := by
+  cases p <;> cases t <;> decide +kernel
+
 end Packet
 
 end MatrixMortality.HeptagonalRelay

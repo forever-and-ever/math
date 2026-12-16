@@ -72,9 +72,11 @@ descriptions of the entire planar row as unresolved below predate the planar bou
 [seven-place reader](m3_2.html#result). Its return sequence implements
 two affine maps, a rank-one separator at wait two and a reflection at
 wait three. All higher waits are excluded on the guarded digit windows. A regular language of
-pulse plans survives the loss of finite control at the reflection. The
-[formal components](FORMALIZATION.md#the-three-dimensional-pair) do not
-constitute an end-to-end Lean proof; that is the remaining obligation in
+pulse plans survives the loss of finite control at the reflection.
+[The conditional reduction](planar/Planar/RelayPhrases.lean) checks the
+physical pair against halting given exhaustive local covers and exact
+balances for legal segments. Constructing both from the slot layout
+and emitting the integer pair effectively are the remaining obligations in
 [#12](https://github.com/forever-and-ever/math/issues/12).
 
 The [fully formalized staircase](MatrixMortality/Undecidability/MortalityFrontier.lean)

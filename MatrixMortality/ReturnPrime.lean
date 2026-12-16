@@ -46,7 +46,9 @@ def integers (p : ℕ) [Fact p.Prime] : Subring ℚ where
   one_mem' := by simp
   neg_mem' := by
     intro x h
-    simpa only [Set.mem_ofPred_eq,padicValRat.neg] using h
+    change 0 ≤ padicValRat p (-x)
+    rw [padicValRat.neg]
+    exact h
   add_mem' := by
     intro x y h k
     by_cases z : x+y=0

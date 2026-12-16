@@ -73,12 +73,12 @@ private theorem advance (h : Minor c v d) (l : Minor c x 0)
 
 /-- At a face we have either a matching pulse, an earlier silent end,
 an earlier anticipation or the exact final column. -/
-def Sight (g : Scale) (c : Clock) (target : Nat) (s : Cursor)
+def Sight (r : Reading) (g : Scale) (c : Clock) (target : Nat) (s : Cursor)
     (n k : Nat) (d : Int) (v b : Rat) :=
-  (∃ t, Strike g s k d t ∧ ∃ l < n, trace g c target t l ((v-d*b)/b)) ∨
-  (∃ j < k, Rest s j ∧ trace g c target (.band .reflection) n (c.Z^(k-j)*v/b)) ∨
+  (∃ t, Strike g s k d t ∧ ∃ l < n, r t l ((v-d*b)/b)) ∨
+  (∃ j < k, Rest s j ∧ r (.band .reflection) n (c.Z^(k-j)*v/b)) ∨
   (s = .rise ∧ ∃ j < k, Eligible g (j+beat) ∧
-    trace g c target (.band .reflection) n ((c.Z^(k-j)*v-c.Z^beat*b)/b)) ∨
+    r (.band .reflection) n ((c.Z^(k-j)*v-c.Z^beat*b)/b)) ∨
   (s = .negative 0 ∧ k = target ∧ d = -1 ∧ 0 < n)
 
 private theorem unpay (den : Minor c b 1) (endAt : Minor c y 1)
@@ -91,7 +91,7 @@ private theorem unpay (den : Minor c b 1) (endAt : Minor c y 1)
 theorem Track.sight (path : Track g c target s i a y) (pos : 0 < target)
     (le : i ≤ n) (h : Minor c v d) (den : Minor c b 1) (nz : d ≠ 0) (small : |d| < 100)
     (eq : c.Z^k*v/b = (face s a y).1/(face s a y).2) :
-    Sight g c target s n k d v b := by
+    Sight (trace g c target) g c target s n k d v b := by
   cases path with
   | stop =>
     have left : Minor c (-1) (-1) := low_neg (low_one c)

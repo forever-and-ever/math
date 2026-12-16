@@ -31,9 +31,22 @@ mathematical proof. The following are the Lean-checked components.
   [all five exclusions](MatrixMortality/ReturnExclusions.lean).
   [ReturnBudget](MatrixMortality/ReturnBudget.lean) sets the two scales
   from bounds on the five digits, their quotient and the Taylor errors.
+- [ReturnWall](MatrixMortality/ReturnWall.lean) excludes stray writes before
+  a guard. [ReturnStation](MatrixMortality/ReturnStation.lean) checks
+  isolated fields, marker pairs and optional activations.
+  [ReturnBoundary](MatrixMortality/ReturnBoundary.lean) forces the
+  compulsory write or the gate. [Cover.follow](MatrixMortality/ReturnCover.lean)
+  rules out every other exit from a certified region. The certificate
+  branches on **both** outcomes of each optional activation.
 - [HeptagonalRelay](MatrixMortality/HeptagonalRelay.lean) proves
-  `Packet.route` for all six packets at every nonzero rational argument.
-  `Packet.footprint` checks the support and residue bounds.
+  `Packet.route` for all six packets and computes the storage bits and
+  complete correction trains on all three tracks. `Packet.transfer` and
+  `Packet.placement` check their values, positions and uniqueness of bits.
+  [RelayRoutes](MatrixMortality/RelayRoutes.lean) derives the rational
+  responses, including the end pin and periodic origin.
+  [RelayPlate](MatrixMortality/RelayPlate.lean) and
+  [RelayReader](MatrixMortality/RelayReader.lean) derive the parser
+  bounds from tap and background bounds.
 - [RelayLook](planar/Planar/RelayLook.lean) specifies the observations
   required of a cursor. [RelayDivision](planar/Planar/RelayDivision.lean)
   derives the off-register event law and applies the 141-instruction
@@ -47,11 +60,19 @@ mathematical proof. The following are the Lean-checked components.
   [RelaySing](planar/Planar/RelaySing.lean) gives exact-column completeness
   and projective soundness (`sing`, `score`) against
   [Scale.exact_input](planar/Planar/Carry.lean).
+- [RelayTick](planar/Planar/RelayTick.lean) synchronizes the two clocks.
+  [RelayTerminal](planar/Planar/RelayTerminal.lean) rules out a false finish:
+  the pole has a nonzero term between ticks. The
+  [conditional reduction](planar/Planar/RelayPhrases.lean) `Planar.Relay.physical`
+  equates mortality of the rational pair to `U2Halts` given two layout
+  certificates. [Layout](planar/Planar/RelaySites.lean) covers all
+  choices up to the first pulse or earlier gate. [Casting](planar/Planar/RelayPhrases.lean)
+  requires an [exact balance](MatrixMortality/ReturnScore.lean) for
+  launch, finish and each legal segment.
 
-The proof connecting the physical reader to the cursor observations and
-pulse paths via the slot layout, guards and effective emitter is
-[not formalized](m3_2.html#verification). See
-[#12](https://github.com/forever-and-ever/math/issues/12).
+The [open formalization obligation](m3_2.html#verification) is to construct
+those certificates from the slot layout for every input and give the
+computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ## Two planar letters with regular control

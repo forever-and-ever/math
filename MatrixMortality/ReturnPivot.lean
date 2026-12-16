@@ -35,7 +35,7 @@ theorem width (a : Glass g s T D) :
   have v := (a.power 1 (by decide)).lower small (show 13 ≤ 37 by decide)
   have v2 := (a.power 2 (by decide)).lower small (show 13 ≤ 37 by decide)
   rw [zpow_one] at v
-  rw [show g.v^(2:ℤ)=g.v^2 by norm_num] at v2
+  rw [zpow_ofNat] at v2
   have product := (v2.sub v).mul (a.gain.lower small (show 13 ≤ 14 by decide))
     small (by decide)
   exact (product.next (k := 3) (by decide)).change (by decide +kernel)
@@ -44,7 +44,7 @@ private theorem center_scaled (a : Glass g s T D) :
     Pane s (stock T D) 2 19 (g.v^6*g.zero)
       (blend (ReturnSpelling.power 6) origin) := by
   have v := (a.power 6 (by decide)).lower a.fit.small (show 19 ≤ 37 by decide)
-  rw [show g.v^(6:ℤ) = g.v^6 by norm_num] at v
+  rw [zpow_ofNat] at v
   exact (v.mul (a.zero.lower a.fit.small (by decide)) a.fit.small (by decide)).next
     (by decide)
 
@@ -54,7 +54,7 @@ theorem pole (a : Glass g s T D) :
   have v := (a.power 1 (by decide)).lower small (show 13 ≤ 37 by decide)
   have v2 := (a.power 2 (by decide)).lower small (show 13 ≤ 37 by decide)
   rw [zpow_one] at v
-  rw [show g.v^(2:ℤ)=g.v^2 by norm_num] at v2
+  rw [zpow_ofNat] at v2
   have line := (v2.sub v).mul ((a.gain.sub a.base).lower small (show 13 ≤ 14 by decide))
     small (by decide)
   have result := a.center_scaled.add (line.shift small 6 (show 19 ≤ 6+13 by decide))

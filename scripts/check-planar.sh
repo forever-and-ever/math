@@ -17,6 +17,22 @@ fi
   echo 'Expected an unmodified, pinned planar compiler' >&2; exit 1;
 }
 shared=(Base)
+reader=()
+if [[ ${1:-all} != archive ]]; then
+  # Lake reports the transitive imports in dependency order. Re-elaborate
+  # only project modules; mathlib belongs to the pinned companion.
+  imports=$(cd -- "$root" && lake -q query +MatrixMortality.RelayReader:transImports)
+  while read -r mod; do
+    [[ $mod == MatrixMortality.* ]] && reader+=("$mod")
+  done <<< "$imports"
+  reader+=(MatrixMortality.RelayReader)
+  paths=()
+  for mod in "${reader[@]}"; do
+    [[ $mod =~ ^MatrixMortality\.[A-Za-z0-9_]+$ ]] || exit 1
+    paths+=("$root/MatrixMortality/${mod#*.}.lean")
+  done
+  bash "$root/scripts/check-proof-sources.sh" "${paths[@]}"
+fi
 frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight Image
   Exclusion ParserSoundness Spelling Wire Sidon Pad Masks Fields Etch Shade Paint
   FrameCode Aperture Taps Words Footage Stripe Straight Passage Corridor Engrave
@@ -29,7 +45,8 @@ frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight 
   RelayMass RelayLook RelayBlast RelayDivision RelayDefect RelaySpill RelayCharge
   RelayClash RelayRise RelayRead RelayScore RelayMatch RelayFocus RelayPlay RelaySing
   RelayLanguage RelayWheel RelayRails RelayExpand RelayBinary RelayCover
-  RelayWord RelayStrike RelayTrim RelaySubset RelayEnd)
+  RelayWord RelayStrike RelayTrim RelaySubset RelayEnd
+  "${reader[@]}" RelayTick RelayTerminal RelayRig RelaySites RelayOrders RelayPhysical RelayPhrases)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)
@@ -43,7 +60,7 @@ esac
 bash "$root/scripts/check-proof-sources.sh" "$root"/planar/{Planar/,}*.lean
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
-mkdir -p "$out/Planar" "$out/Verification" "$out/PortParser"
+mkdir -p "$out/MatrixMortality" "$out/Planar" "$out/Verification" "$out/PortParser"
 cd "$upstream"
 # Dispatch through elan, not the parent Lake process's sysroot.
 unset LEAN_SYSROOT LEAN_PATH LEAN_SRC_PATH ELAN_TOOLCHAIN
@@ -60,6 +77,10 @@ fi
   lean "${opts[@]}" --root="$root" -o "$out/Verification/Audit.olean" "$root/Verification/Audit.lean"
   for mod; do
     case $mod in
+      MatrixMortality.*)
+        src=MatrixMortality/${mod#*.}
+        lean "${opts[@]}" --root="$root" -o "$out/$src.olean" "$root/$src.lean"
+        ;;
       parsers)
         for parser in GlobalOddHalving GlobalTernaryDivision GlobalContractions; do
           # Re-elaborate exactly the pinned parser proof in a sibling namespace.

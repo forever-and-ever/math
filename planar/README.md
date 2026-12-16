@@ -74,6 +74,15 @@ The input is just the exponent of the translation.
 and for projective incidence with the same regular restriction.
 Dropping that restriction would make all these queries succeed.
 
+## Two three-dimensional matrices
+
+[RelayPhrases](Planar/RelayPhrases.lean) proves the reduction to the
+three-dimensional pair **conditional on two layout certificates**.
+[Layout](Planar/RelaySites.lean) accounts for every possible choice
+up to the first pulse or gate. `Casting` supplies the reverse direction
+by balancing each allowed segment. The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
+distinguishes these statements from the ordinary proof.
+
 ## Verification
 
 Run `scripts/check-planar.sh frontier` from the repository root. This uses
@@ -81,7 +90,9 @@ the [pinned Lean 4.31 companion](https://github.com/j49liu/matrix_mortality_lean
 without exposing private parser lemmas. Set `PLANAR_COMPANION` to a clean checkout
 of that revision for offline replay. The [frontier](Frontier.lean) and
 [archive](Archive.lean) have separate axiom and environment checks.
-`scripts/check.sh planar` runs both.
+The frontier also replays the [physical reader](../MatrixMortality/RelayReader.lean)
+and its imports from source in the companion environment. No compiled Lean
+artifact crosses toolchain versions. `scripts/check.sh planar` runs both.
 
 ## A different question: what can five matrices express?
 

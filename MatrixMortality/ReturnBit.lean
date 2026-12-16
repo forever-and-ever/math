@@ -22,7 +22,7 @@ theorem Dial.Fit.step_mem (f : g.Fit s) : g.step ∈ s.ring := by
 theorem Dial.Fit.contrast_read (f : g.Fit s) : Reads s 1 (contrast g) (-2) := by
   have inv := (f.localV.inv (by decide) (by norm_num) (by norm_num)).lower
     (show 1 ≤ 8 by decide)
-  norm_num [contrast,zpow_neg,← inv_pow]
+  simp only [contrast,zpow_neg,zpow_ofNat,← inv_pow]
   exact ((inv.pow 5).sub (inv.pow 4)).alter (by norm_num)
 
 theorem Dial.Fit.data_eq (f : g.Fit s) (h : g.data x = g.data y) : x = y :=

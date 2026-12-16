@@ -209,7 +209,12 @@ target ledger pkg : FilePath :=
 /-- The planar companion has a separately pinned Lean and mathlib. -/
 target planar pkg : FilePath := do
   let sources ← Gate.files pkg #["planar"] #["lean", "txt"]
-  Gate.action pkg "planar" (sources ++ #[pkg.dir / "Verification/Audit.lean",
+  -- The companion replays this entire source closure against its own mathlib.
+  let root ← Gate.module `MatrixMortality.RelayReader
+  let imports ← (← root.transImports.fetch).await
+  let reader := (imports.push root).filterMap fun m =>
+    if m.pkg.keyName == pkg.keyName then some m.leanFile else none
+  Gate.action pkg "planar" (sources ++ reader ++ #[pkg.dir / "Verification/Audit.lean",
     pkg.dir / "scripts/check-proof-sources.sh"]) #[]
 
 target publication : Unit := do

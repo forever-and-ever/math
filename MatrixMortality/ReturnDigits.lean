@@ -59,8 +59,8 @@ private theorem imprint (f : g.Fit s) (a : Tape g s T) (b : Bounded s D ds y)
   induction ds generalizing B k p x with
   | nil =>
     have mul : Cap (contrast g) 48 := by
-      norm_num [contrast,zpow_neg,← inv_pow]
-      exact ((f.inverse.pow 5).sub (f.inverse.pow 4)).relax (by norm_num)
+      simp only [contrast,zpow_neg,zpow_ofNat,← inv_pow]
+      exact ((f.inverse.pow 5).sub (f.inverse.pow 4)).relax (show (2:ℚ)^5+2^4 ≤ 48 by norm_num)
     have high := Film.error (k := k) (B := 48*D)
       (s.ring.mul_mem (a.contrast f).integral b.integral)
       (by push_cast; exact mul.mul b.size) f.small (show 37 ≤ k by simpa using len)
