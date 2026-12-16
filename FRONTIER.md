@@ -48,6 +48,17 @@ such query succeeds if we forget the automaton. A decision procedure
 must exploit the unrestricted positive monoid, while an undecidability
 proof needs a way to enforce the order without the automaton.
 
+[D2-S27](SALVAGE.md#d2-s27-two-reciprocals) needs just **two** non-affine
+moves. The horizontal computation and the proposed local neighbourhoods
+are independent regular digit languages. The square of a sparse four-tap
+polynomial reads a whole array of neighbourhoods. The first quadratic
+error rules out checking a prefix too long for this linear equation.
+A single reciprocal among additions and halvings is decidable. Two
+suffice with a fixed automaton even on positive dyadics, but removing the
+digit restrictions makes every launch point a yes instance. For an
+unrestricted realization it is enough to enforce the two languages, not
+to operate a separate counter program between successive reciprocals.
+
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
 operation in this coordinate. One possible route is to seek affine

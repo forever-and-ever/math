@@ -334,6 +334,34 @@
       "relations": []
     },
     {
+      "id": "mm/mersenne-factors",
+      "kind": "theorem",
+      "prominence": "load-bearing",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Mersenne factors in automatic sets",
+      "summary": "Two fixed binary languages of factors of one Mersenne number give an undecidable test. The input prescribes the number of trailing zeros of the first factor minus one.",
+      "href": "/math/matrix_mortality/two_reciprocals/#factors",
+      "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/two-reciprocals",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two reciprocals suffice",
+      "summary": "With a finite automaton controlling addition of one, halving and reciprocation, one reciprocal is decidable but two suffice for undecidable reachability on positive rationals.",
+      "href": "/math/matrix_mortality/two_reciprocals/#result",
+      "requires": [
+        "mm/mersenne-factors"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/shortcut-collatz-incidence",
       "kind": "reduction",
       "prominence": "load-bearing",
@@ -923,6 +951,8 @@
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
         "mm/binary-rational-subset",
+        "mm/mersenne-factors",
+        "mm/two-reciprocals",
         "mm/m3-3",
         "mm/m4-2",
         "mm/z3-2",

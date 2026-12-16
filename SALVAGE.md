@@ -526,6 +526,7 @@ file owns the mathematical stock.
 | [`D2-D10`](#d2-d10-real-trap-exterior) | decidable stratum | the mixed-prime shell has invariant real trap `[1/5,1/2]`; every exterior target imposes a computable translated-letter bound | formalized reduction; audited decision corollary | stock |
 | [`D2-D11`](#d2-d11-positive-congruence-orbits) | decidable stratum | a principal congruence subgroup in the positive monoid makes one finite residue test exact | formalized core | active |
 | [`D2-D12`](#d2-d12-positive-reciprocals) | decidable stratum | exact directed sign classes for translation and N/x when N has a divisor from 5 through 100 other than 6 | audited | active |
+| [`D2-S27`](#d2-s27-two-reciprocals) | controlled incidence | automatic Mersenne factors give undecidable positive incidence using only two reciprocal moves | audited | active |
 | [`D2-O06`](#d2-o06-bounded-inverse-recurrence-forces-a-stabilizer) | structural obstruction | every infinite injective-prefix rational inverse orbit with bounded primitive height contains a nontrivial target-stabilizer segment | formalized | graduated |
 | [`D2-O10`](#d2-o10-finite-bounded-prefix-horizon) | quantitative structural reduction | `(2H+1)²+1` distinct prefixes bounded by primitive height `H` already expose a nontrivial target stabilizer | formalized | graduated |
 | [`D2-O11`](#d2-o11-bounded-branch-nonreachability-certificate) | finite nonreachability certificate | under trivial source stabilizer, a bounded prefix window exposes a target stabilizer and certifies that no transporter exists | formalized | graduated |
@@ -24525,6 +24526,37 @@ obtain all-target criteria at 3, 4 and 6.
 
 **Artifacts:** [proof](audits/positive-reciprocals.md) and
 [checker](tools/certify_positive_reciprocals.py).
+
+### D2-S27: Two reciprocals
+
+**Kind:** controlled incidence
+
+**Evidence:** audited; generic transfer formalized
+
+**Disposition:** active
+
+Addition of one and halving with at most one reciprocal have decidable
+incidence under any given regular restriction. With exactly two reciprocal
+moves one fixed regular language has undecidable incidence at 1 from
+inputs (1+2ʲ)/2ʲ⁺¹. Equivalently for the constructed language, two fixed
+automatic sets contain factors A,Z with AZ+1 a power of two and A−1 of
+exact two-adic order j. The low digits of the reciprocal check simultaneous
+predecessors one row and one input displacement back. The first square
+term limits the checked prefix without any length comparison in the automaton.
+
+**Scope:** nonnegative matrices, positive points, regular control. Without
+the control, every displayed query succeeds even with two reciprocals.
+
+**Use:** replace a long controlled sequence of denominator changes by
+one check of two independently chosen words. The last block reads the
+complement of A−1; the order condition is supplied by the starting point.
+
+**Next:** enforce the digit alphabets by unrestricted words, or identify
+a structural reason that a pair cannot carry this test.
+
+**Artifacts:** [proof](two_reciprocals.html) and
+[Lean transfer](MatrixMortality/ReciprocalTransfer.lean).
+Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O06: Bounded inverse recurrence forces a stabilizer
 

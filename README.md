@@ -38,6 +38,10 @@ for which it is undecidable, given a natural number N, whether any
 accepted word sends −N to zero. Without the restriction, N translations
 always suffice.
 
+For addition of one, halving and reciprocation under regular control,
+[one reciprocal is decidable and two suffice for undecidability](https://eternalist.moe/math/matrix_mortality/two_reciprocals/).
+Here the starting points are positive dyadic rationals and the target is 1.
+
 A [two-query reduction](MatrixMortality/Undecidability/PlanarReduction.lean)
 turns each triple into two pairs of 3 × 3 matrices. The triple is mortal
 if and only if at least one pair is. Both matrices in each pair have
@@ -56,6 +60,6 @@ Run [the Lean checks](BUILDING.md) with `./scripts/check.sh proofs planar`.
 
 ---
 
-Astra 6.3 proved both undecidability bounds and the result on restricted
+Astra 6.3 proved both undecidability bounds and the results on restricted
 products. GPT-5.6 Sol gave the two-query argument, which Astra 6.3 formalized.
 Results elicited by [@eternalism_4eva](https://x.com/eternalism_4eva).

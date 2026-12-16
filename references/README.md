@@ -57,6 +57,9 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [FS23](fazekas-seki-2023-freezing-one-tag-states.md) | peer-reviewed AFL 2023 / EPTCS; CC-BY | Definition of one-tag systems with states and the exact source-model seam; no binary two-state universality bound |
 | [Moss08](moss-2008-confusion-memory.md) | peer-reviewed IPL 2008; author-posted manuscript | Binary single-queue halting is Σ₁-complete with unrestricted program control; the construction does not bound states or dequeue on every step |
 | [Pierce11](pierce-2011-iterated-length-preserving-transducers.md) | unpublished CMU senior thesis; institutional copy | Reset and binary-toggle iterated transducers support RE-hard safety problems, but the two constructions spend respectively a large alphabet and unrestricted finite control |
+| [RS15](rowland-shallit-2015-automatic-rationals.md) | peer-reviewed IJFCS; metadata only | Synchronous quotient representation and integer-existence question |
+| [ESS17](endrullis-shallit-smith-2017-finite-automata.md) | arXiv v2; metadata only | Undecidable power-of-the-base quotient test; distinguishes arbitrary integer quotients |
+| [Div26](davis-2026-regular-divisors.md) | online notes; metadata only | Decision procedure for a class of regular divisor languages, not general divisibility |
 | [QSDL26](quartz-2026-planar-matrix-mortality.md) | arXiv v1; metadata only | Undecidability for exactly 5,799 planar integer matrices, with fixed full-rank family and fixed separator image |
 | [Peng26](peng-2026-identity-membership-rational-matrices.md) | Hexagon v1 preprint; CC BY 4.0 | Claims c.e.-complete identity and fixed-semigroup membership in SL₂(ℤ[1/p]) for every prime p; no bound of two generators |
 | [Halava26](halava-2026-pcp-five-verification-v2.md) | arXiv v2 preprint | Binary PCP(5) using a corrected doubling pass and the longer Rote closing guard |

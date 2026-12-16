@@ -109,6 +109,7 @@ import MatrixMortality.SymmetricSquareLeakage
 import MatrixMortality.SymmetricSquareLeakageTaxonomy
 import MatrixMortality.CongruenceBlindOrbit
 import MatrixMortality.UnrestrictedQuarter
+import MatrixMortality.ReciprocalTransfer
 import MatrixMortality.TransverseDilationOrbit
 import MatrixMortality.InverseOrbitRecurrence
 import MatrixMortality.AffineGroupOrbit

@@ -75,6 +75,24 @@ those certificates from the slot layout for every input and give the
 computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
+## Two reciprocal moves
+
+[Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates
+existence of an accepted word taking the dyadic launch point to 1 with
+existence of a tiled string. The intermediate `Layout.mersenne` uses
+only a product of two automatic-language candidates and one valuation.
+The proof checks the [length cutoff](MatrixMortality/ReciprocalGate.lean),
+[clock](MatrixMortality/ReciprocalClock.lean),
+[nine-slot decoding](MatrixMortality/ReciprocalWindow.lean),
+[window alignment](MatrixMortality/ReciprocalReader.lean) and
+[actual column actions](MatrixMortality/ReciprocalFactors.lean).
+
+This is a generic equivalence for [bounded alphabets and edge conditions](MatrixMortality/ReciprocalLayout.lean).
+The [U2 instance, regularity and the one-reciprocal decision theorem](two_reciprocals.html)
+are ordinary mathematical proofs. The Lean transfer does not assert that
+arbitrary predicates supplied as a layout are regular or undecidable.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two planar letters with regular control
 
 [RelayEnd](planar/Planar/RelayEnd.lean) proves `Planar.Relay.binary`:

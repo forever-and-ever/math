@@ -168,6 +168,7 @@
           <p>Why two? In the hard case there is one rank-one matrix. Its image line must reach its kernel line under the other two matrices. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReverseEdge.lean">construction in two planes</a> converts this to a single pair unless the starting line is exceptional in both orders of the two generators. There are at most two such lines. If a move from one to the other is possible, then both moves from the first stay in that set. A shortest successful path cannot repeat a line. After checking hits inside the set, at most two exits need testing.</p>
           <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/m32-two-query-genericization-2026-08-09.md">Two-exit argument</a> and two-plane construction by GPT-5.6 Sol. Orbit bound, decision procedures and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Undecidability/PlanarReduction.lean">formal reduction on integer inputs</a> by Astra 6.3. Elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
           <p>With <a href="/math/matrix_mortality/binary_rational_subset/#result">one fixed finite automaton</a> restricting the order of two fixed planar maps, reaching zero from a given negative integer is undecidable. The same automaton gives a rational subset of the determinant-one dyadic matrices with undecidable membership. For mortality, however, every word between consecutive rank-one factors is allowed. With no restriction, this pair connects every two rational lines.</p>
+          <p>With a finite automaton controlling addition of one, halving and reciprocation, <a href="/math/matrix_mortality/two_reciprocals/#result">one reciprocal is decidable and two suffice for undecidability</a>. All three matrices are nonnegative. The second reciprocal forces two independently chosen digit strings to be factors of the same Mersenne number.</p>
           <p>A <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-congruence-orbits.md">finite test on primitive columns</a> decides incidence if the available words realize, up to scale, all determinant-one integer matrices congruent to the identity modulo some positive integer. Rejection at any modulus is sound even without this hypothesis. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ResidueOrbit.lean">Lean proof</a> handles primes dividing the determinants. This test and the <a href="/math/matrix_mortality/binary_rational_subset/#consequences">sign comparison</a> are by Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
           <p>For <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mi>N</mi><mo>/</mo><mi>x</mi></math>, suppose the positive integer <math><mi>N</mi></math> has a divisor from 5 through 100 other than 6. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-reciprocals.md">descent proof</a> gives an exact test. Put negative rationals first, zero and infinity together in the middle, and positive rationals last. A word exists exactly when the target is in the same class as the source or a later one. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_positive_reciprocals.py">finite certificates</a> use integer arithmetic, not Lean.</p>
           <p>The unresolved rank-(2, 2) case contains <a href="/math/matrix_mortality/shortcut_collatz_incidence/">shortcut-Collatz reachability</a>. The <a href="/math/matrix_mortality/m3_2_return_guard/">valuation guard</a> gives a different orbit question in a restricted family of rank-(3, 2) pairs. Undecidability for the full rank-(3, 2) class does not decide either orbit question.</p>
@@ -727,6 +728,36 @@
                   <div>
                     <dt>Requires</dt>
                     <dd><a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">Two-generator projective incidence</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/mersenne-factors">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/two_reciprocals/#factors"><b>Mersenne factors in automatic sets</b></a>
+                </p>
+                <p class="module-summary">Two fixed binary languages of factors of one Mersenne number give an undecidable test. The input prescribes the number of trailing zeros of the first factor minus one.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/two_reciprocals/#result">Two reciprocals suffice</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/two-reciprocals">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/two_reciprocals/#result"><b>Two reciprocals suffice</b></a>
+                </p>
+                <p class="module-summary">With a finite automaton controlling addition of one, halving and reciprocation, one reciprocal is decidable but two suffice for undecidable reachability on positive rationals.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/two_reciprocals/#factors">Mersenne factors in automatic sets</a></dd>
                   </div>
                 </dl>
               </li>
