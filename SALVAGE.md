@@ -524,6 +524,7 @@ file owns the mathematical stock.
 | [`D2-D09`](#d2-d09-step-three-shear-height-decision) | decidable stratum | target height bounds every reduced syllable and exponent in the fixed step-three shear orbit of `[1:1]` | audited; formalized core | graduated |
 | [`D2-O05`](#d2-o05-promised-empty-free-orbit-inverse-cycle) | obstruction | a positive target stabilizer in a free dilation--parabolic orbit forces chamber-directed inverse stripping through the primitive-height cycle `5→3→5` | audited; formalized core | graduated |
 | [`D2-D10`](#d2-d10-real-trap-exterior) | decidable stratum | the mixed-prime shell has invariant real trap `[1/5,1/2]`; every exterior target imposes a computable translated-letter bound | formalized reduction; audited decision corollary | stock |
+| [`D2-D11`](#d2-d11-positive-congruence-orbits) | decidable stratum | a principal congruence subgroup in the positive monoid makes one finite residue test exact | formalized core | active |
 | [`D2-O06`](#d2-o06-bounded-inverse-recurrence-forces-a-stabilizer) | structural obstruction | every infinite injective-prefix rational inverse orbit with bounded primitive height contains a nontrivial target-stabilizer segment | formalized | graduated |
 | [`D2-O10`](#d2-o10-finite-bounded-prefix-horizon) | quantitative structural reduction | `(2H+1)²+1` distinct prefixes bounded by primitive height `H` already expose a nontrivial target stabilizer | formalized | graduated |
 | [`D2-O11`](#d2-o11-bounded-branch-nonreachability-certificate) | finite nonreachability certificate | under trivial source stabilizer, a bounded prefix window exposes a target stabilizer and certifies that no transporter exists | formalized | graduated |
@@ -24464,6 +24465,36 @@ shell. Real contraction and monotonicity leave exactly the recurrent target inte
 **Next:** intersect the fixed-source pre-exit relation with targets in `[1/5,1/2]` using the
 three-adic carrier recurrence and `5`-adic address constraints. Do not seek another global real
 height drift inside the invariant trap.
+
+### D2-D11: Positive congruence orbits
+
+**Kind:** decidable stratum and obstruction
+**Evidence:** formalized core; conditional group application
+**Disposition:** active
+
+For a nonsingular integral letter A, lift a primitive input modulo
+m·|det A| before removing the common factor of the image and reducing
+modulo m. This finite graph cannot miss a positive word. It is exact
+if the monoid projectively contains Γ(m): a spelling joins the current
+primitive vector to whichever lift realizes the next edge. No level
+need be supplied under the promise that one exists.
+
+**Scope:** translation by one with −N/z, N a positive integer, covers
+level one and acts transitively on rational lines. With N/z every pair
+of rational lines still passes every finite test, even though a positive
+point cannot reach a negative point. The implication from two reversible
+parabolics of small trace displacement uses Wang IV and is not part of
+the Lean result.
+
+**Use:** exclude endpoint-only repairs of the two-letter regular reduction.
+Check for positive inverses before using an arithmetic group theorem.
+
+**Next:** find a positive order constraint or an invariant other than
+these residue tests for pairs outside the covering hypothesis.
+
+**Artifacts:** [proof and scope](audits/positive-congruence-orbits.md),
+[finite test](MatrixMortality/ResidueOrbit.lean) and
+[sign comparison](MatrixMortality/UnrestrictedQuarter.lean).
 
 ### D2-O06: Bounded inverse recurrence forces a stabilizer
 

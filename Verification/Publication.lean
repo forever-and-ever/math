@@ -9,6 +9,7 @@ import MatrixMortality.ReturnGuardSmith
 import MatrixMortality.RelayReader
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
+import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.Undecidability.MortalityDecision
 import MatrixMortality.Undecidability.UniversalCorner32
 import Verification.Archive

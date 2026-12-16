@@ -100,6 +100,29 @@ The [axiom snapshot](planar/Frontier.txt) covers the reduction. Enumeration
 of accepted words for the upper bound is an ordinary mathematical argument.
 Astra 6.3, elicited by @eternalism_4eva.
 
+## Positive incidence modulo a level
+
+[PrimitiveResidue](MatrixMortality/PrimitiveResidue.lean) proves that a
+primitive residue has a canonical primitive lift and that equal residues
+can be joined by a determinant-one matrix in the principal subgroup.
+For a letter A and a positive level m, its normalized image modulo m
+depends only on the primitive input modulo m·|det A|.
+
+[ResidueOrbit](MatrixMortality/ResidueOrbit.lean) defines a Boolean test
+over finite sets of colors. `test_of_mortal` makes every rejection sound.
+`mortal_iff_test` gives exactness when the monoid spells every determinant-one
+integer matrix congruent to the identity modulo m up to nonzero scale.
+The alphabet and ordered primitive source and target are arbitrary.
+[UnrestrictedQuarter](MatrixMortality/UnrestrictedQuarter.lean) proves
+`quarter_transitive` for translation and negative integral reciprocal,
+including the two letters of the regular reduction after rescaling.
+For the opposite sign, `mirror_passes` and `mirror_immortal` show that
+all levels together can still miss a negative instance.
+
+The [argument for an unspecified level and the conditional group
+application](audits/positive-congruence-orbits.md) are outside Lean.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Decidable border and two rank-two queries
 
 [`mortality_decidable`](MatrixMortality/Undecidability/MortalityDecision.lean)

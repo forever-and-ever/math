@@ -87,11 +87,21 @@ quotient tests in [Gambhir](references/gambhir-2026-word-equations-length-constr
 require ordinary divisibility and shared variables. Independent tests
 on independently chosen words would lose that synchronization.
 
-[Wang IV](references/wang-2026-arithmeticity-two-parabolic.md) classifies
-dense rational determinant-one groups with a nontrivial unipotent.
-The issue for M₂(3) is which of those group elements are available by
-positive words. The [signed relations](references/wingsyuyi-satori-2026-short-relations.md)
-do not by themselves supply inverse letters.
+[D2-D11](SALVAGE.md#d2-d11-positive-congruence-orbits) gives a finite
+test. Rejection at any level proves nonreachability, and one covered level
+suffices for exactness. The two letters of the controlled proof reach
+**every** rational line from every other without control. Changing just
+the sign of the reciprocal preserves all finite answers, but positive
+points can then never reach negative ones.
+
+Conditional on [Wang IV](references/wang-2026-arithmeticity-two-parabolic.md),
+Theorem 1.1, the test decides every case where the projective units are
+nondiscrete, have no common fixed point and contain a nonidentity
+parabolic. The [signed relations](references/wingsyuyi-satori-2026-short-relations.md)
+do not by themselves supply inverse letters. For two nonsingular controls
+a noncommutative group of units requires both letters to be units: every
+factor of a word admitting a positive inverse has a positive inverse by
+cyclic rotation.
 
 ## Nonplanar mortality
 
