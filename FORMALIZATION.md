@@ -199,6 +199,18 @@ each allowed path bounds the degree of its product entry from below.
 The grid extraction, Laurent argument and splicing theorem are ordinary
 mathematics. Astra 6.3, elicited by @eternalism_4eva.
 
+[ClockMesh.Step](MatrixMortality/ClockMesh.lean) checks the degree
+and row-spacing implications used in the [semilinearity theorem](audits/clock-programs.md).
+This includes rigidity at spacing zero. [ClockTariff](MatrixMortality/ClockTariff.lean)
+deduces the two forced exponent ratios from the polynomial identities
+in the [independent-delay tables](audits/clock-ratios.md).
+[ClockLatch.incidence](MatrixMortality/ClockLatch.lean) checks the
+actual two-matrix products and both directions of the
+[exponent reading](audits/clock-latch.md) for every finite list of
+steps. The semilinearity argument, reduction to the polynomial
+identities and the two computation reductions are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates

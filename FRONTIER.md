@@ -76,6 +76,28 @@ apply to a single encoded load or to a number of changes of block
 growing with that load. A real interval alone is not enough for the
 hypothesis: the two endpoints must both go strictly inside it.
 
+For a **single** register the critical geometric event is a fork.
+A fixed product carries the attracting line of one powered block to
+that of another without carrying the corresponding repelling line.
+[D2-O18](SALVAGE.md#d2-o18-clock-programs) proves semilinear
+reachability without such a fork in a graph of register moves.
+Each vertex holds a rational function of qⁿ and each edge applies a
+bounded list of powered blocks. The repetitions and the number of
+edges traversed are unbounded. This applies at any one place with
+a compact invariant set excluding the repellers. In particular
+disjoint digit images can enforce so much control that they prevent
+a fixed universal program of this kind.
+
+[D2-S30](SALVAGE.md#d2-s30-independent-delays) forces 3/2 and 4/3
+with six and seven independent delays, respectively, on one clock.
+This gives an undecidable program with strictly positive matrices,
+but each move must end at another register point.
+[D2-S31](SALVAGE.md#d2-s31-binary-exponent-reader) enforces all such
+intermediate readings with just two strictly positive matrices when
+two delays per move can be synchronized and the target is a fixed
+orbit of a single word. The two problems for an unrestricted
+realization are to enforce the timing and to use a single target.
+
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
 operation in this coordinate. One possible route is to seek affine

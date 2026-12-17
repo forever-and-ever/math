@@ -532,6 +532,9 @@ file owns the mathematical stock.
 | [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
 | [`D2-D17`](#d2-d17-a-single-translation-tail) | decidable stratum | a full translation tail and unbounded negative images of infinity force level coverage; a parabolic letter needs just one affine return of slope other than ±1 | audited; matched rows formalized | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
+| [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
+| [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
+| [`D2-S31`](#d2-s31-binary-exponent-reader) | controlled incidence | one-counter control of two strictly positive matrices makes hitting a fixed unary orbit undecidable | audited; formalized core | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24711,6 +24714,93 @@ obstruction for generators reversing orientation.
 
 **Artifacts:** [proof](audits/translation-tail.md) and
 [matched rows](MatrixMortality/ShearLock.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O18: Clock programs
+
+**Kind:** obstruction
+
+**Evidence:** audited; coefficient implications formalized
+
+**Disposition:** active
+
+In a finite graph let state i at index n hold Pᵢ(qⁿ) for a
+nonconstant rational function Pᵢ. Each edge must land on a register
+point and uses a bounded list of powered blocks, with even semilinear
+couplings allowed. If the clocks attract on a common compact set
+and every bridge between attracting lines also carries the
+corresponding repelling lines, the reachability relation is
+semilinear. The number of graph steps is unbounded.
+
+**Scope:** algebraic data at one place, all repellers outside the
+invariant set. No uniform decision procedure from the data is proved.
+
+**Use:** seek a fork at rational fixed points. A separated reading
+at even one place precludes a fixed universal program of this form.
+
+**Next:** determine which forks can force the transitions of D2-S30
+without external register checks.
+
+**Artifacts:** [proof](audits/clock-programs.md) and
+[coefficient bounds](MatrixMortality/ClockMesh.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S30: Independent delays
+
+**Kind:** controlled incidence
+
+**Evidence:** audited; exponent implications formalized
+
+**Disposition:** active
+
+A fixed graph program on the lines qⁿ has undecidable reachability
+between configurations with a variable initial index and a fixed
+final configuration. A single powered block, independently repeated
+at most seven times per move, suffices. Six and seven delays force
+the multipliers 3/2 and 4/3. The fixed letters admit simultaneous
+strictly positive integer representatives.
+
+**Scope:** a register test is made at each vertex visited. Dropping
+it, or allowing arbitrary words rather than the templates, is not
+justified.
+
+**Use:** short independently powered products suffice on the far
+side of D2-O18. The last two column identities force the timing by
+coefficient comparisons and first moments.
+
+**Next:** eliminate the vertex tests while retaining the independent
+delays in a binary alphabet.
+
+**Artifacts:** [tables and reduction](audits/clock-ratios.md) and
+[exponent comparisons](MatrixMortality/ClockTariff.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S31: Binary exponent reader
+
+**Kind:** controlled incidence
+
+**Evidence:** audited; arbitrary lists of steps formalized
+
+**Disposition:** active
+
+For a fixed pair of strictly positive integer matrices and a fixed
+one-counter language it is undecidable whether an accepted word
+takes an input point to any member of a fixed orbit of one word.
+Every successful list of steps has the correct proposed exponent
+at every position, with no intermediate tests.
+
+**Scope:** synchronized powers, final orbit rather than final point.
+Without the language restriction all queries succeed.
+
+**Use:** two clocks have different repellers. After the reciprocal
+word the first delay tests the old exponent and the second sets
+the increment. Real separation of powers recovers the history.
+
+**Next:** replace synchronization by internal constraints on the
+products and require one terminal point.
+
+**Artifacts:** [reduction](audits/clock-latch.md) and
+[incidence](MatrixMortality/ClockLatch.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

@@ -114,7 +114,10 @@ import MatrixMortality.ReturnPair
 import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.ReciprocalTransfer
 import MatrixMortality.RunBarrier
+import MatrixMortality.ClockLatch
+import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath
+import MatrixMortality.ClockTariff
 import MatrixMortality.TransverseDilationOrbit
 import MatrixMortality.InverseOrbitRecurrence
 import MatrixMortality.AffineGroupOrbit

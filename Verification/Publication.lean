@@ -4,7 +4,10 @@ import MatrixMortality.PairedRank
 import MatrixMortality.ProjectiveCollatz
 import MatrixMortality.ReciprocalTransfer
 import MatrixMortality.RunBarrier
+import MatrixMortality.ClockLatch
+import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath
+import MatrixMortality.ClockTariff
 import MatrixMortality.ReturnGuardBoundary
 import MatrixMortality.ReturnGuardDynamics
 import MatrixMortality.ReturnGuardExamples
