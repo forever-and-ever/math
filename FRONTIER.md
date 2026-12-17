@@ -67,6 +67,15 @@ This still holds with arbitrary powers of ABBAB and BBABA in a
 fixed list of blocks, with A(x)=8/(x+2) and B(x)=1+8/x.
 The obstruction is specific to the stated register and block hypotheses.
 
+[D2-O17](SALVAGE.md#d2-o17-two-counter-splicing) rules out bounded
+lists of powered words for **two independent increments** in a
+strictly positive alphabet with a rational encoding in powers of a
+common base. An increment without false moves has to be a fixed
+projectivity, and both cannot be fixed. The obstruction does not
+apply to a single encoded load or to a number of changes of block
+growing with that load. A real interval alone is not enough for the
+hypothesis: the two endpoints must both go strictly inside it.
+
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
 operation in this coordinate. One possible route is to seek affine

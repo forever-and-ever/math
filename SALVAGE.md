@@ -531,6 +531,7 @@ file owns the mathematical stock.
 | [`D2-D15`](#d2-d15-exceptional-reciprocals) | decidable stratum | every positive rational reaches 5/3 under translation and n/x at n=4,6; all exceptional targets have finite positive predecessor sets | audited | active |
 | [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
+| [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
 | [`D2-S27`](#d2-s27-two-reciprocals) | controlled incidence | automatic Mersenne factors give undecidable positive incidence using only two reciprocal moves | audited | active |
@@ -24670,6 +24671,37 @@ finite rotation. The order-six family admits simultaneous real and
 
 **Artifacts:** [families and credits](audits/rotation-fold.md) and
 [Lean verification](MatrixMortality/TorsionFold.lean).
+
+### D2-O17: Two-counter splicing
+
+**Kind:** obstruction
+
+**Evidence:** audited; degree estimate formalized
+
+**Disposition:** active
+
+For a rational encoding of a pair of counters by powers of a common
+base, suppose a finite union of products of independently powered
+blocks realizes an increment in the first counter on the full grid
+above a threshold. Either a single fixed word does so or one source
+can reach arbitrarily many lower values of the second counter, in
+the sense of [the theorem](audits/two-counter-clocks.md). The two
+increments cannot both have fixed words.
+
+**Scope:** algebraic data, injective encoding, strictly positive
+nonsingular planar matrices, no bound on individual powers. This does
+not cover powers tied together by a further arithmetic restriction.
+
+**Use:** a degree bound forces all changes between the two eigenlines
+to occur at positions differing by multiples of a single monomial
+direction. Between two such positions one can change the powers on
+one side of a cut without changing the projective point at the cut.
+
+**Next:** allow a powered block whose attracting line is carried to
+the next repelling line, or require unboundedly many changes of block.
+
+**Artifact:** [polynomial path bound](MatrixMortality/ClockPath.lean).
+Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O16: One-place closure of the order-six fold
 

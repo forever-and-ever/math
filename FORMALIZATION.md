@@ -191,6 +191,14 @@ The passage to independently varying runs via the unit equation theorem
 is an ordinary mathematical proof.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[ClockPath.Path.bound](MatrixMortality/ClockPath.lean) proves the
+no-cancellation estimate for [two independent counters](audits/two-counter-clocks.md).
+In two-row polynomial matrices with uniform column degrees and both
+diagonal entries present, no tie over a nonempty interval implies that
+each allowed path bounds the degree of its product entry from below.
+The grid extraction, Laurent argument and splicing theorem are ordinary
+mathematics. Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates
