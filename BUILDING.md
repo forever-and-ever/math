@@ -5,8 +5,8 @@ parallel scheduling, and the content-addressed artifact cache. Named gates also 
 source-policy scans, environment lint, and transitive-axioms verification.
 
 ```sh
-scripts/check.sh frontier     # Nonplanar staircase and its entire upward closure
-scripts/check.sh planar       # Dimension two (separate compiler and Lean toolchain)
+scripts/check.sh frontier     # Independent M₃(3) and M₄(2) bounds and upward closure
+scripts/check.sh planar       # Settled table, including M₂(4) and M₃(2), and planar archive
 scripts/check.sh archive      # Earlier nonplanar bounds and structured reductions
 scripts/check.sh rationalBlock # M₃(4), M₄(3), M₆(2): unary block certificates
 scripts/check.sh m82          # Only the M₈(2) proof closure and its verification
@@ -18,10 +18,11 @@ scripts/check.sh all          # Full corpus, auxiliary certificates, references,
 `frontier` imports the reductions for M₃(3) and M₄(2) and a single theorem for all
 larger parameters. `archive` checks earlier constructions without importing either frontier
 proof. Both are included in `publication`; neither proof is compiled through the other.
-`planar` uses the [pinned companion](planar/README.md) independently of these imports.
-Run `scripts/check-planar.sh frontier` for the 4-matrix proof without the historical
-parsers, or `scripts/check-planar.sh archive` for the five earlier bounds. The full
-planar and publication gates check both.
+The [table theorem](planar/Planar/RelayTable.lean) belongs to `planar`, which uses
+the [pinned companion](planar/README.md). Run `scripts/check-planar.sh frontier`
+to replay both minimal undecidability proofs, their upward closure and the decidable
+border, or `scripts/check-planar.sh archive` for the five earlier planar bounds.
+The full planar and publication gates check both.
 
 `m35`, `m44`, `m82`, and `m92` pin the types of their primitive-recursive reductions, many-one
 reductions, and noncomputability endpoints. `source`, `binary`, `packing`, `foundations`,

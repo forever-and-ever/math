@@ -210,7 +210,7 @@ target ledger pkg : FilePath :=
 target planar pkg : FilePath := do
   let sources ← Gate.files pkg #["planar"] #["lean", "txt"]
   -- The companion replays this entire source closure against its own mathlib.
-  let root ← Gate.module `MatrixMortality.RelayReader
+  let root ← Gate.module `Verification.Table
   let imports ← (← root.transImports.fetch).await
   let reader := (imports.push root).filterMap fun m =>
     if m.pkg.keyName == pkg.keyName then some m.leanFile else none

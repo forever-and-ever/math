@@ -100,15 +100,32 @@ structure Built (a : Drawing) (B : ℕ) (m : Rig) : Prop where
   localAt : ∃ p N : ℕ, ∃ _ : Fact p.Prime, m.q = radix N p ∧
     m.place.ring = Place.integers p
 
-theorem build (a : Drawing) (B : ℕ) : ∃ m, Built a B m := by
+/-- Total radius including the allowance for provisional rows. -/
+def radius (a : Drawing) (B : ℕ) := B+2*Plate.fee a.budget+4
+
+/-- Real denominator scale. -/
+def scale (a : Drawing) (B : ℕ) :=
+  let T := Plate.fee a.budget
+  51859*separation T (2*(a.radius B+21*(T+1)))
+
+/-- Lower bound on the independently chosen prime. -/
+def primeFloor (a : Drawing) (B : ℕ) :=
+  let T := Plate.fee a.budget
+  let D := 2*(a.radius B+21*(T+1))
+  50000+4*(reserve (a.scale B)+allowance (2*T+1) D+10)
+
+/-- Expose all numerical data needed by a verifier. -/
+theorem issue (a : Drawing) (B : ℕ) {p : ℕ} (prime : p.Prime) (large : a.primeFloor B ≤ p) :
+    letI : Fact p.Prime := ⟨prime⟩
+    ∃ m : Rig, Built a B m ∧ m.radius = a.radius B ∧ m.q = radix (a.scale B) p ∧
+      m.place.ring = Place.integers p := by
   let T := Plate.fee a.budget
   let b := B+2*T+4
   let D := 2*(b+21*(T+1))
   let R := separation T D
   let N := 51859*R
   have big : separation T D ≤ N := Nat.le_mul_of_pos_left _ (by decide : 0 < 51859)
-  obtain ⟨p,large,prime⟩ := Nat.exists_infinite_primes
-    (50000+4*(reserve N+allowance (2*T+1) D+10))
+  change 50000+4*(reserve N+allowance (2*T+1) D+10) ≤ p at large
   letI : Fact p.Prime := ⟨prime⟩
   have residue := Place.small_radix (N := N) prime.pos (dvd_refl p)
   have tower : 2 < p := by omega
@@ -118,9 +135,15 @@ theorem build (a : Drawing) (B : ℕ) : ∃ m, Built a B m := by
   obtain ⟨c,y,tick,account⟩ := assemble _ _ form (show 1 ≤ b by unfold b; omega)
     (le_refl D) big prime.pos ((Place.clear tower residue).lower large)
   let m : Rig := ⟨radix N p,a.plate _,s,c,b,y,tick,a.offGrid,account⟩
-  refine ⟨m,rfl,show B ≤ b by unfold b; omega,form,quiet,?_,p,N,‹Fact p.Prime›,rfl,rfl⟩
+  refine ⟨m,⟨rfl,show B ≤ b by unfold b; omega,form,quiet,?_,p,N,‹Fact p.Prime›,rfl,rfl⟩,
+    rfl,rfl,rfl⟩
   exact Room.of_program (form.program quiet) (show 4 ≤ b by unfold b; omega)
     (show 2*T ≤ b by unfold b; omega)
+
+theorem build (a : Drawing) (B : ℕ) : ∃ m, Built a B m := by
+  obtain ⟨_,large,prime⟩ := Nat.exists_infinite_primes (a.primeFloor B)
+  obtain ⟨m,h,_⟩ := a.issue B prime large
+  exact ⟨m,h⟩
 
 end Drawing
 end Planar.Relay

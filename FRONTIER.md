@@ -160,19 +160,18 @@ cyclic rotation.
 two affine maps, a rank-one separator at wait two and a reflection at
 wait three. All higher waits are excluded on the guarded digit windows. A regular language of
 pulse plans survives the loss of finite control at the reflection.
-[The conditional reduction](planar/Planar/RelaySplice.lean) checks the
-physical pair against halting given [two finite tables](m3_2.html#finite-checks)
-of one-tick comparisons and payments. [Both finiteness arguments](planar/Planar/RelayLocal.lean)
-are checked: test-prime integrality for comparison prefixes with finitely
-many slopes, and a two-sided denominator bound for payments. Constructing
-the tables from the slot layout and emitting the integer pair effectively
-are the remaining obligations in
-[#12](https://github.com/forever-and-ever/math/issues/12).
+[RelayAccord](planar/Planar/RelayAccord.lean) verifies both
+[finite tables](m3_2.html#finite-checks) for every input. [RelayMortality](planar/Planar/RelayMortality.lean)
+gives the computable reduction from program halting to the integer pair.
+The search terminates on both halting and nonhalting inputs.
 
-The [fully formalized staircase](MatrixMortality/Undecidability/MortalityFrontier.lean)
-is **M₃(3), M₄(2)** with its upward closure. The dated frontiers below are historical.
+The [Lean classification](planar/Planar/RelayTable.lean) excludes only
+**M₂(3)**. The two minimal undecidable cells **M₂(4), M₃(2)** and their
+[upward closure](planar/Planar/RelayFrontier.lean) are recursively enumerable
+complete. The dated frontiers below are historical.
 
-Both bounds use the [signed queue](audits/signed-queue.md). Two fixed invertible
+The independent [M₃(3), M₄(2) proofs](MatrixMortality/Undecidability/MortalityFrontier.lean)
+use the [signed queue](audits/signed-queue.md). Two fixed invertible
 upper triangular matrices with fixed row and varying column suffice for Z₃(2).
 The three-dimensional proof adds a rank-one separator. The
 [four-dimensional pair](audits/four-state-mortality.md) instead uses a transient

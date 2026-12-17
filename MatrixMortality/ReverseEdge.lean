@@ -469,17 +469,11 @@ theorem wordProduct_unitEdgeMatrix
   induction block with
   | nil => rfl
   | cons edge block induction =>
-      cases edge
-      · simpa only [wordProduct_cons, unitEdgeMatrix, eraseSkips, List.filterMap_cons,
-          eraseUnitEdge, one_mul] using induction
-      · simp only [wordProduct_cons, unitEdgeMatrix, eraseSkips, List.filterMap_cons,
-          eraseUnitEdge, incidenceGenerator]
-        rw [induction]
-        simp [eraseSkips]
-      · simp only [wordProduct_cons, unitEdgeMatrix, eraseSkips, List.filterMap_cons,
-          eraseUnitEdge, incidenceGenerator]
-        rw [induction]
-        simp [eraseSkips]
+      rw [wordProduct_cons, induction]
+      cases edge with
+      | skip => exact one_mul _
+      | g => exact (wordProduct_cons (incidenceGenerator G H) false (eraseSkips block)).symm
+      | h => exact (wordProduct_cons (incidenceGenerator G H) true (eraseSkips block)).symm
 
 theorem eraseSkips_endsH {block : List UnitEdge} (ends_h : EndsH block) :
     ∃ word, eraseSkips block = word ++ [true] := by

@@ -1,4 +1,5 @@
 import MatrixMortality.MatrixSemigroup
+import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic
 
 /-!
@@ -10,6 +11,15 @@ independently by this positive integer preserves its zero-product language.
 
 namespace MatrixMortality
 namespace RationalMatrixClearing
+
+/-- Scaling to integer entries by a nonzero rational factor preserves rank. -/
+theorem rank_scale {ι : Type*} [Fintype ι] [DecidableEq ι] {q : ℚ}
+    (matrix : Square ι ℚ) (nz : q ≠ 0) : (q • matrix).rank = matrix.rank := by
+  have bound (a : ℚ) (M : Square ι ℚ) : (a • M).rank ≤ M.rank := by
+    simpa only [Matrix.smul_mul, Matrix.one_mul] using
+      Matrix.rank_mul_le_right (a • (1 : Square ι ℚ)) M
+  refine le_antisymm (bound _ _) ?_
+  simpa only [inv_smul_smul₀ nz] using bound q⁻¹ (q • matrix)
 
 /-- Product of every entry denominator in a finite rational matrix. -/
 def matrixDenominator {m n : Type*} [Fintype m] [Fintype n]

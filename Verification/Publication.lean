@@ -8,16 +8,15 @@ import MatrixMortality.ReturnGuardBoundary
 import MatrixMortality.ReturnGuardDynamics
 import MatrixMortality.ReturnGuardExamples
 import MatrixMortality.ReturnGuardSmith
-import MatrixMortality.RelayReader
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
 import MatrixMortality.ShearTurn
 import MatrixMortality.FourPeriod
 import MatrixMortality.UnrestrictedQuarter
-import MatrixMortality.Undecidability.MortalityDecision
 import MatrixMortality.Undecidability.UniversalCorner32
 import Verification.Archive
 import Verification.Frontier
+import Verification.Table
 
 /-!
 # Published mathematics

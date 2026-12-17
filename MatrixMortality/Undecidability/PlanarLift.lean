@@ -1,5 +1,6 @@
 import MatrixMortality.EffectiveMatrix
 import MatrixMortality.ProjectiveIncidence
+import MatrixMortality.RationalMatrixClearing
 import MatrixMortality.Undecidability.Problems
 
 /-!
@@ -189,8 +190,7 @@ private theorem compile (mg : Plane G) (mh : Plane H) (vr : Vector r) (vc : Vect
       exact_mod_cast (EffectiveMatrix.clearing a (finTwoEquiv i)).denominator_ne_zero x
     calc
       _ = _ := congrArg Matrix.rank (EffectiveMatrix.cast_integral a x (finTwoEquiv i))
-      _ = _ := Matrix.rank_smul_of_mem_nonZeroDivisors _
-        (mem_nonZeroDivisors_iff_ne_zero.mpr nz)
+      _ = _ := RationalMatrixClearing.rank_scale _ nz
       _ = 2 := by rw [eq]; exact adaptedGenerator_rank _ _ _ _ unit good.1 good.2 _
   · exact (isMortal_comp_equiv _ finTwoEquiv).trans
       ((EffectiveMatrix.integral_mortal_iff a x).trans (by rw [eq]))

@@ -49,12 +49,18 @@ rank two, a case that remains open.
 
 ## Verification
 
-Lean verifies the [decidable cases](MatrixMortality/Undecidability/MortalityDecision.lean)
-and the [four-matrix proof](planar/Planar/ShuttleEnd.lean) end to end.
-For M₃(2), the [Lean reduction](planar/Planar/RelayPhrases.lean) assumes
-two layout certificates. The [remaining formalization](FORMALIZATION.md#the-three-dimensional-pair)
-is to construct both certificates for every input and compute the integer
-matrices as in the paper.
+[One Lean theorem](planar/Planar/RelayTable.lean) verifies the table for all
+positive dimensions and generator counts except M₂(3). The [decidable
+cases](MatrixMortality/Undecidability/MortalityDecision.lean) have primitive-recursive
+tests. All the undecidable cases are [recursively enumerable complete](planar/Planar/RelayFrontier.lean):
+a search can find a zero product if one exists, and any halting problem
+can be translated into a mortality question of the given size.
+
+The [planar proof](planar/Planar/ShuttleEnd.lean) and the
+[three-dimensional proof](planar/Planar/RelayMortality.lean) both start
+from program halting. For the latter, Lean verifies that the search for
+a reader always terminates, emits two integer matrices of ranks three
+and two, and preserves both answers for unrestricted products.
 
 Run [the Lean checks](BUILDING.md) with `./scripts/check.sh proofs planar`.
 

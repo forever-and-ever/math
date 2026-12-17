@@ -1,4 +1,12 @@
-# Mortality of 4 planar integer matrices
+# Integer matrix mortality
+
+[The table theorem](Planar/RelayTable.lean) covers every positive
+dimension and generator count except three matrices in dimension two.
+The [two minimal lower bounds](Planar/RelayCorners.lean) give
+[recursively enumerable completeness](Planar/RelayFrontier.lean) at
+every undecidable entry.
+
+## Four planar matrices
 
 **3 fixed nonsingular integer 2 × 2 matrices and one variable rank-one
 matrix suffice.** Only the kernel of the last matrix varies. No algorithm
@@ -8,7 +16,7 @@ Astra 6.3, elicited by @eternalism_4eva. [Exposition](https://eternalist.moe/mat
 · [Lean theorem](Planar/ShuttleEnd.lean) · [Axiom snapshot](Frontier.txt)
 · [Earlier proofs](Archive.md)
 
-## Reading the proof
+### Reading the proof
 
 A rank-one separator asks whether a word in three fixed matrices takes
 one line to another. Read the word backwards from the target.
@@ -97,9 +105,17 @@ the reduction: its reader has a finite funding table for every input
 above the threshold. [RelayScrutiny](Planar/RelayScrutiny.lean)
 handles an attempted reading of a frame, including failed tests.
 [RelayHarbor](Planar/RelayHarbor.lean) supplies the panels at gates.
-The converse still requires assembling a patrol on that reader.
-The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
-distinguishes these statements from the ordinary proof.
+[RelaySentinel](Planar/RelaySentinel.lean) builds the unrestricted
+watch. [RelayAccord](Planar/RelayAccord.lean) constructs both finite
+tables for the same reader and equates its mortality to halting.
+[RelayQuotation](Planar/RelayQuotation.lean) puts that reader in a
+family with primitive-recursive numerical data.
+[RelaySearch](Planar/RelaySearch.lean) checks the finite evidence and
+[RelaySelector](Planar/RelaySelector.lean) proves totality of the search.
+[RelayEmit](Planar/RelayEmit.lean) gives the integer entries, and
+[RelayMortality](Planar/RelayMortality.lean) reduces program halting to
+mortality of a pair of ranks three and two. See the
+[proof map](../FORMALIZATION.md#the-three-dimensional-pair).
 
 ## Verification
 
@@ -108,8 +124,9 @@ the [pinned Lean 4.31 companion](https://github.com/j49liu/matrix_mortality_lean
 without exposing private parser lemmas. Set `PLANAR_COMPANION` to a clean checkout
 of that revision for offline replay. The [frontier](Frontier.lean) and
 [archive](Archive.lean) have separate axiom and environment checks.
-The frontier also replays the [physical reader](../MatrixMortality/RelayReader.lean)
-and its imports from source in the companion environment. No compiled Lean
+The frontier replays the [shared modules](../Verification/Table.lean),
+including the physical reader and the decision algorithms, from source
+in the companion environment. No compiled Lean
 artifact crosses toolchain versions. `scripts/check.sh planar` runs both.
 
 ## A different question: what can five matrices express?

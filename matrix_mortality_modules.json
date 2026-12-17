@@ -719,10 +719,10 @@
       "kind": "theorem",
       "prominence": "endpoint",
       "origin": "project",
-      "assurance": "audited",
+      "assurance": "formalized",
       "status": "established",
       "title": "M₃(2) is undecidable",
-      "summary": "One invertible matrix and one rank-two cut. Four waits implement a reader and reflection; all other waits are excluded. Mathematical proof with Lean-checked components.",
+      "summary": "One invertible matrix and one rank-two cut. Four waits implement a reader and a reflection. Lean verifies the computable reduction for unrestricted products.",
       "href": "/math/matrix_mortality/m3_2/#result",
       "requires": [
         "mm/singular-return-compression",

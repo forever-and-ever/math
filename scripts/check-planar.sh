@@ -21,15 +21,14 @@ reader=()
 if [[ ${1:-all} != archive ]]; then
   # Lake reports the transitive imports in dependency order. Re-elaborate
   # only project modules; mathlib belongs to the pinned companion.
-  imports=$(cd -- "$root" && lake -q query +MatrixMortality.RelayReader:transImports)
+  imports=$(cd -- "$root" && lake -q query +Verification.Table:transImports)
   while read -r mod; do
     [[ $mod == MatrixMortality.* ]] && reader+=("$mod")
   done <<< "$imports"
-  reader+=(MatrixMortality.RelayReader)
   paths=()
   for mod in "${reader[@]}"; do
-    [[ $mod =~ ^MatrixMortality\.[A-Za-z0-9_]+$ ]] || exit 1
-    paths+=("$root/MatrixMortality/${mod#*.}.lean")
+    [[ $mod =~ ^MatrixMortality(\.[A-Za-z0-9_]+)+$ ]] || exit 1
+    paths+=("$root/${mod//./\/}.lean")
   done
   bash "$root/scripts/check-proof-sources.sh" "${paths[@]}"
 fi
@@ -73,7 +72,19 @@ frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight 
   RelayShear RelayTails RelayVault RelayDefray RelayBounty RelayDepth RelayLintel
   RelaySoffit RelayParapet RelaySolvency RelayDrawdown RelayCrossing RelayHarbor
   RelayCrosshair RelayMirror RelayParallax RelayAcquittal RelayAttenuation RelayLatency
-  RelayScrutiny)
+  RelayScrutiny
+  RelayTimebase RelayTally RelayBeforehand RelayToll RelayLaunchpad RelayTimecard
+  RelayTranscribe RelaySuccession RelayBalanceDue RelayMidway RelaySentry RelayIncline
+  RelayCadenceGate RelayOddExit RelayRequiem RelayMistaken RelayStride RelaySentinel
+  RelayAccord RelayDivisors RelayFraction RelayCalculus RelayEvidence RelayBundle
+  RelayChoice RelayTariffs RelayInventory RelayTerms RelayLocalTest RelayModel
+  RelayPinion RelayQuotation
+  RelayAffines RelayTripwire RelayBackstop RelayClue RelayRanks RelayTree RelayTestimony
+  RelayInspectors RelayValidation RelayPrune RelaySeats RelayProgression RelayOrdersTest
+  RelaySuccessor RelayGateTest RelayEntrances RelayPatrolTest RelayStrokes RelayPayments
+  RelayReceivable RelayDues RelaySearch RelaySelector RelayDials RelayEntries RelayScales
+  RelayEmit RelayMortality RelayDictionary RelayCorners RelayProducts RelayFrontier
+  RelayTable)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)
@@ -105,7 +116,8 @@ fi
   for mod; do
     case $mod in
       MatrixMortality.*)
-        src=MatrixMortality/${mod#*.}
+        src=${mod//./\/}
+        mkdir -p "$out/${src%/*}"
         lean "${opts[@]}" --root="$root" -o "$out/$src.olean" "$root/$src.lean"
         ;;
       parsers)

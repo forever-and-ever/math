@@ -1,4 +1,4 @@
-import Planar.RelayScrutiny
+import Planar.RelayTable
 import Verification.Audit
 
 verify_environment Planar MatrixMortality
@@ -173,3 +173,53 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Relay.Drawing.Built.covered
 #print axioms Planar.Relay.Drawing.Built.scrutiny
 #print axioms Planar.Relay.Drawing.Built.traverse
+#print axioms Planar.Relay.Booked.remainder
+#print axioms Planar.Relay.Drawing.Built.launch_panel
+#print axioms Planar.Relay.Standing.renew
+#print axioms Planar.Relay.Mounted.slopes
+#print axioms Planar.Relay.Drawing.Built.even_boundary
+#print axioms Planar.Relay.Drawing.Built.stride
+#print axioms Planar.Relay.Drawing.Built.guards
+#print axioms Planar.Relay.Drawing.Built.tables
+#print axioms Planar.Relay.Drawing.Built.exact_run
+#print axioms Planar.Relay.both_tables
+#print axioms Planar.Relay.physical_pair
+#print axioms Planar.Relay.Drawing.issue
+#print axioms Planar.Relay.Search.Attested.select
+#print axioms Planar.Relay.Search.model
+#print axioms Planar.Relay.Search.supplied
+#print axioms Planar.Relay.Search.panel_iff
+#print axioms Planar.Relay.Search.Model.panel
+#print axioms Planar.Relay.Search.Clip.patrol
+#print axioms Planar.Relay.Search.Clip.funding
+#print axioms Planar.Relay.Search.Model.patrol
+#print axioms Planar.Relay.Search.Model.funding
+#print axioms Planar.Relay.Search.Model.valid
+#print axioms Planar.Relay.Search.Valid.halting
+#print axioms Planar.Relay.Search.supply
+#print axioms Planar.Relay.Search.selection
+#print axioms Planar.Relay.Search.rational_effective
+#print axioms Planar.Relay.Search.Model.clock_entries
+#print axioms Planar.Relay.Search.Model.cut_entries
+#print axioms Planar.Relay.Search.Entries.clear
+#print axioms Planar.Relay.Search.clear_rank
+#print axioms Planar.Relay.Search.emit_primrec
+#print axioms Planar.Relay.Search.emit_mortal
+#print axioms Planar.Relay.Search.emit_mixed
+#print axioms Planar.Relay.Search.integer_effective
+#print axioms Planar.Relay.Search.reduction
+#print axioms Planar.Relay.Search.mixed_undecidable
+#print axioms Planar.Relay.Search.mortality_hard
+#print axioms Planar.Relay.Search.mortality_undecidable
+#print axioms Planar.Relay.Search.planar_iff
+#print axioms Planar.Relay.Search.four_primrec
+#print axioms Planar.Relay.Search.four_iff
+#print axioms Planar.Relay.Search.planar_hard
+#print axioms Planar.Relay.Search.frontier_hard
+#print axioms Planar.Relay.Search.frontier_undecidable
+#print axioms Planar.Relay.Search.check_word
+#print axioms Planar.Relay.Search.Attested.re
+#print axioms Planar.Relay.Search.universal
+#print axioms Planar.Relay.Search.mortality_re
+#print axioms Planar.Relay.Search.frontier_complete
+#print axioms Planar.Relay.Search.mortality_table

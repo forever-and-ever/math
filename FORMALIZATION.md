@@ -2,8 +2,13 @@
 
 ## The three-dimensional pair
 
-[Mortality for two 3 × 3 matrices](m3_2.html#result) has an ordinary
-mathematical proof. The following are the Lean-checked components.
+[RelayMortality](planar/Planar/RelayMortality.lean) proves
+[undecidability for two integer 3 × 3 matrices](m3_2.html#result).
+`Planar.Relay.Search.reduction` maps a program to a pair of ranks three
+and two by one total computable function. Halting at zero is equivalent
+to a nonempty zero product, without any restriction on the word.
+`mixed_undecidable` excludes even predicates required to be correct
+only under that rank promise.
 
 - [ReturnHinge](MatrixMortality/ReturnHinge.lean) computes the determinant,
   rank of the cut, first four waits and the scalar criterion
@@ -135,10 +140,42 @@ mathematical proof. The following are the Lean-checked components.
   gives a panel for one frame: its continuation need only handle
   retained legal plans at the next cut. [RelayHarbor](planar/Planar/RelayHarbor.lean)
   handles a final marker with the specified affine residual.
+- [RelaySentinel](planar/Planar/RelaySentinel.lean) checks every tick of
+  the unrestricted watch. [RelayAccord](planar/Planar/RelayAccord.lean)
+  constructs **both tables on the same reader**. For each input the
+  rational pair is mortal exactly when the source machine halts
+  (`Drawing.Built.exact_run`). The [candidate family](planar/Planar/RelayQuotation.lean)
+  has primitive-recursive numerical data, including the localization
+  test. [RelayChoice](planar/Planar/RelayChoice.lean) supplies computable
+  selection for a total relation with checkable evidence.
+- [RelayTree](planar/Planar/RelayTree.lean) and
+  [RelayValidation](planar/Planar/RelayValidation.lean) replace each
+  inductive panel with a finite proof list. References in a list must
+  strictly decrease the recorded height. [RelayPrune](planar/Planar/RelayPrune.lean)
+  restricts both tables to a finite control set. The verifier checks
+  every digit, branch and supplied payment word.
+- [RelaySearch](planar/Planar/RelaySearch.lean) proves that the conjunction
+  of the table tests has primitive-recursively checkable evidence.
+  [RelaySelector](planar/Planar/RelaySelector.lean) searches the parameters
+  and the evidence together. [RelayEmit](planar/Planar/RelayEmit.lean)
+  computes the entries of the resulting pair, clearing the denominators
+  independently without changing either rank or the zero-product test.
 
-The [open formalization obligation](m3_2.html#verification) is to assemble
-these local panels into a patrol on the funded reader and give the
-computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
+## The classification
+
+[RelayDictionary](planar/Planar/RelayDictionary.lean) translates the planar
+compiler's application-order words by reversing the labels.
+[RelayCorners](planar/Planar/RelayCorners.lean) combines both lower bounds
+in the same `MortalityProblem d k` encoding and pads both parameters.
+[RelayProducts](planar/Planar/RelayProducts.lean) checks a proposed nonempty
+word by a primitive-recursive fold. [RelayFrontier](planar/Planar/RelayFrontier.lean)
+proves recursive enumerability for every size and many-one completeness for
+all sizes above either lower bound. [RelayTable](planar/Planar/RelayTable.lean)
+proves `mortality_table`: for positive parameters except (2,3), computability
+is equivalent to dimension one, a single generator or the planar pair.
+The [reviewed dependencies](planar/Frontier.txt) use only propositional
+extensionality, classical choice and quotient soundness.
+
 Astra 6.3, elicited by @eternalism_4eva.
 
 ## Planar register and runs
