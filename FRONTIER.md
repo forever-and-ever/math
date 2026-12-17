@@ -113,20 +113,23 @@ suffices for exactness. The two letters of the controlled proof reach
 the sign of the reciprocal preserves all finite answers, but positive
 points can then never reach negative ones.
 
-For U and the positive reciprocal N/x, [D2-D12](SALVAGE.md#d2-d12-positive-reciprocals)
-gives the exact missing test for **every positive integer N except
-1, 2, 3, 4 and 6**. The directed classes are negative rationals, the
-two axes together, and positive rationals, in that order. A positive
-Euclidean word lets us choose two ordered inverses modulo a prime.
-Weil’s bound gives enough such choices to force descent at every large
-prime. Two finite checks handle the rest. At each exception only finitely
-many positive rationals can reach 1. Backward search decides all targets
-at N=1,2. For N=4,6, [D2-D15](SALVAGE.md#d2-d15-exceptional-reciprocals)
-replaces 1 by 5/3. Different words fixing 1 control the sign or the
-prime factors of each successive column difference. Every positive
-rational reaches 5/3, and from there every positive target except
-integers and N divided by an integer. Only N=3 still lacks an
-all-target test in this family.
+For U and N/x, **every nonzero integer N has an all-target test**.
+The same holds for U and the lower shear with parameter 1/N. For
+positive N other than 1, 2, 3, 4 and 6, [D2-D12](SALVAGE.md#d2-d12-positive-reciprocals)
+gives transitivity on positive points. A positive Euclidean word lets
+us choose two ordered inverses modulo a prime; Weil’s bound supplies
+enough choices to force descent. At N=1,2 use finite backward search
+inside the positive cone.
+
+At N=4,6, [D2-D15](SALVAGE.md#d2-d15-exceptional-reciprocals) replaces
+1 by 5/3 as the common destination. At N=3,
+[D2-D16](SALVAGE.md#d2-d16-ternary-reciprocal) reaches the same point
+by a different argument. Words fixing 1 and 5/4 consume one and nine
+ternary digits respectively. A finite test at each of the remainders
+handles arbitrarily deep congruences. The
+[trace criteria](audits/exceptional-reciprocals.md#reading-the-parameter-from-two-matrices)
+apply before choosing coordinates. They leave nonintegral parameters
+and general nonsingular pairs open.
 
 [D2-D13](SALVAGE.md#d2-d13-positive-shear-tails) gives an unconditional
 test for a rational dilation and a rotation of order three, four or six

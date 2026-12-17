@@ -1,15 +1,16 @@
-# Reachability for translation and a reciprocal of numerator 4 or 6
+# Reachability for translation and a reciprocal of numerator 3, 4 or 6
 
-**Astra 6.3, elicited by @eternalism_4eva · 17 December 2026 · D2-D15**
+**Astra 6.3, elicited by @eternalism_4eva · 17 December 2026 · D2-D15, D2-D16**
 
-Let n=4 or 6. Put U(x)=x+1, I(x)=n/x and L(x)=x/(1+x/n).
+Let n=3, 4 or 6. Put U(x)=x+1, I(x)=n/x and L(x)=x/(1+x/n).
 Take arbitrary finite words, including the empty word, on the rational
 projective line. Strings below act **left to right**.
 
 **Theorem.** For either pair U,I or U,L every positive rational reaches
 every positive target outside
 
-    E = {i, n/i : i a positive integer}.
+    E = {i/s, ns/i : i a positive integer},
+    s = 2 for n=3,     s = 1 for n=4 or 6.
 
 Each target in E has a finite, effectively computable set of positive
 predecessors. Thus the positive rationals outside E form one strongly
@@ -42,7 +43,12 @@ described below, including 1. Choose 0≤k<n so that n divides u=a+kb.
 If k=n−1 and u/n is a unit, apply Uᵏ I to obtain (b,u/n). The new height
 is the same, but the gap falls by a factor n unless we started at 1.
 
-Otherwise write u=nʰ t with n not dividing t. Fix the constants
+At n=3 the equal-height step covers a/b ≡ 1 modulo 9. The remaining
+classes are handled by [two families of returns](third-reciprocal.md).
+They use the same prices and elementary column moves as the other
+cases. The induction ends with a path to 5/3 in all three cases.
+
+For n=4,6 write u=nʰ t with n not dividing t. Fix the constants
 
 | n | cutoff e | depth D | level M=nᴰ |
 |---|---|---|---|
@@ -95,7 +101,7 @@ guarantee below, we finish with unit denominator and height less than
 
 ## Certificate of descent
 
-At level m=nʲ, j≥1, consider the columns primitive at each prime
+For all three n, at level m=nʲ, j≥1, consider the columns primitive at each prime
 dividing n, up to multiplication by a unit modulo m. Two such columns
 represent the same class exactly when their cross determinant vanishes
 modulo m. Indeed at a prime power l exactly dividing m, with prime p,
@@ -131,6 +137,9 @@ passes prepending moves at the same level. It discards some prices to
 save space. No assertion of optimality or completeness is used. Every
 stored price was initialized at a unit denominator or obtained by
 the rule above.
+
+The [ternary check](third-reciprocal.md) uses this table for n=3.
+Here are the checks for n=4 and 6.
 
 * **Shallow.** At M, `shallow` takes each (z,1) not excluded by the
   equal-height step or h≥e. For each price it intersects the possible
@@ -169,28 +178,32 @@ to residue classes, not a height cutoff on inputs.
 
 ## Leaving 5/3
 
-For a target i or n/i in E the backward search stays inside E with
-indices at most max(i,n(n−1)). Indeed, subtraction from n/j is possible
-only for j=1,…,n−1. For n=4 it gives 3,1,1/3; for n=6 it gives
-5,2,1,1/2,1/5. This proves the finite test.
+For a target i/s or ns/i, backward search by I and subtraction of
+1 while positive stays in E with indices at most max(i,ns(ns−1)).
+Indeed I preserves the index, and subtraction from j/s lowers it by s.
+Subtraction from ns/j is possible only for j=1,…,ns−1. For ns=4 it
+gives 3,1,1/3; for ns=6 it gives 5,2,1,1/2,1/5. This proves the finite
+test.
 
-For any target y outside E, neither y nor n/y is an integer. By I we
-may assume y>1. Write y=a/b in lowest terms and induct on b. For
-2≤b≤n(2n−1) the checker explores forward from 5/3. In every coprime
-residue class modulo b it verifies the **least** a>b not dividing n.
-Translations give the rest.
+A positive target y is outside E exactly when y and n/y both have
+reduced denominator greater than s. By I we may assume y>1. Write
+y=a/b in lowest terms and induct on b. For s<b≤sn(2n−1) the checker
+explores forward from 5/3. In every coprime residue class modulo b it
+verifies the **least** a>b with a/gcd(a,n)>s. All larger representatives
+are obtained by translations.
 
-For larger b, put r=a mod b. If r does not divide n, subtract to r/b
-and invert to nb/r. This is a smaller-denominator target greater than
-1 outside E: r is coprime to b and r/b is not an integer. Otherwise
-r≤n. Work backwards as follows:
+For larger b, put r=a mod b. If r/gcd(r,n)>s, subtract to r/b and
+invert to nb/r. This is a smaller-denominator target greater than 1
+outside E: r is coprime to b, and the two denominators are r/gcd(r,n)
+and b. Otherwise r≤sn. Work backwards as follows:
 
     a/b → 1+r/b → nb/(b+r) → (b−(n−1)r)/(b+r) → n(b+r)/(b−(n−1)r).
 
 The third arrow subtracts n−1. The last denominator before reduction
-is strictly between n² and b. The common divisor divides n²r and is
-coprime to r, so the reduced denominator exceeds 1. The reciprocal
-under I lies strictly between 0 and 1. Again induction applies.
+is strictly between sn² and b. The common divisor divides n²r and is
+coprime to r, so the reduced denominator exceeds s. The reciprocal
+under I lies strictly between 1/2 and 1 since b>(2n−1)r, hence also
+has denominator greater than s. Again induction applies.
 Reversing these backward steps spells the required forward path.
 
 ## Parity and signs
@@ -199,7 +212,7 @@ Words in U,L are exactly the actions obtainable by U,I words with even
 I count: pair off the reciprocals, since I Uᵏ I acts by Lᵏ. For targets
 outside E, insert an odd loop at 5/3 if necessary. The forward check
 in `small` keeps the parity of the I count and verifies such a loop
-for both n. For targets in E, keep the same bit during the finite
+for every n. For targets in E, keep the same bit during the finite
 backward search.
 
 Negation conjugates each letter to its inverse. Thus x→y on negative
@@ -210,3 +223,32 @@ additions reach all positive rationals by reversed Euclid. Hence all
 negative points reach both axes. With I the axes communicate; with
 U,L they are incomparable since a word leaving either axis enters the
 positive cone. This decides all remaining cases.
+
+## Reading the parameter from two matrices
+
+For every nonzero integer n, words in U and n/x, or in U and
+x/(1+x/n), have decidable incidence on the rational projective line.
+For positive n this follows from the [general classification](positive-reciprocals.md)
+and the exceptional cases above. For negative n the lower shear to the
+power |n| is x/(1−x). Together with U this generates the full modular
+group projectively: their product has order three, giving both inverses,
+and the two integral shears of either sign perform Euclid. The pair with
+the reciprocal also contains the lower shear.
+
+Here are coordinate-free sufficient conditions. Suppose A,B are invertible
+rational 2 × 2 matrices, and A is not scalar and has repeated eigenvalue
+α=tr(A)/2. Assume B moves the unique projective fixed point of A.
+
+* If tr(B)=0, take n=−det(A)det(B)/tr(AB)².
+* If B has repeated eigenvalue β=tr(B)/2, take
+  n=αβ/(tr(AB)−2αβ).
+
+In either case, **if n is integral**, the test applies to A,B. Indeed
+normalize A by α and choose a rational Jordan basis to put it in the
+form U. In the first case B has the form [[a,b],[c,−a]], c≠0.
+Translate the origin to a/c, keeping U fixed. Then B acts as
+−det(B)/(c²x), with c=tr(AB)/α. In the second case normalize B by β
+as well and translate its fixed point to zero. It becomes the lower
+unitriangular matrix with bottom-left entry tr(AB)/(αβ)−2, as
+claimed. In both trace formulas A,B denote the original matrices.
+The same changes of coordinate are applied to the two endpoints.

@@ -334,6 +334,5 @@ a final reciprocal.
 The grouped map takes (a,b) to (n b−k a,a) before reduction. Its height
 changes by (n−k−1)a ≤ 0. Thus the grouped search has finite height,
 and one accounts separately for the possible last reciprocal.
-For n=4,6, [a descent to 5/3](exceptional-reciprocals.md) decides all
-targets. The predecessor calculation at 1 does not decide all targets
-for n=3.
+For n=3,4,6, [a descent to 5/3](exceptional-reciprocals.md) decides
+all targets, including [the ternary case](third-reciprocal.md).

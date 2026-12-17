@@ -42,6 +42,11 @@ For addition of one, halving and reciprocation under regular control,
 [one reciprocal is decidable and two suffice for undecidability](https://eternalist.moe/math/matrix_mortality/two_reciprocals/).
 Here the starting points are positive dyadic rationals and the target is 1.
 
+Without regular control, addition of one and x ↦ N/x admit an
+[all-endpoint decision for every nonzero integer N](audits/exceptional-reciprocals.md#reading-the-parameter-from-two-matrices).
+The proof uses [positive descent](audits/positive-reciprocals.md)
+and [two returns in the ternary case](audits/third-reciprocal.md).
+
 A [two-query reduction](MatrixMortality/Undecidability/PlanarReduction.lean)
 turns each triple into two pairs of 3 × 3 matrices. The triple is mortal
 if and only if at least one pair is. Both matrices in each pair have

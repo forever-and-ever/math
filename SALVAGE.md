@@ -529,6 +529,7 @@ file owns the mathematical stock.
 | [`D2-D13`](#d2-d13-positive-shear-tails) | decidable stratum | positive shear tails with a product below four generate both signs; dilation and an adjacent finite rotation admit a finite test | audited; formalized core | active |
 | [`D2-D14`](#d2-d14-order-four-decision) | decidable stratum | the order-four fold produces a dilation with one fixed point in the rotation orbit of the other | audited; positive dilation formalized | active |
 | [`D2-D15`](#d2-d15-exceptional-reciprocals) | decidable stratum | every positive rational reaches 5/3 under translation and n/x at n=4,6; all exceptional targets have finite positive predecessor sets | audited | active |
+| [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24528,7 +24529,7 @@ A backward height bound decides all positive targets for N≤2.
 **Use:** no choice of endpoints can enforce a program inside the
 positive cone for any nonexceptional positive integer parameter.
 
-**Next:** extend the all-target criterion of D2-D15 to 3.
+**Next:** see D2-D15 and D2-D16 for all remaining integral cases.
 
 **Artifacts:** [proof](audits/positive-reciprocals.md) and
 [checker](tools/certify_positive_reciprocals.py).
@@ -24611,10 +24612,39 @@ words fixing 1 let us select the sign of the next difference at 4
 or divide it by 4, 6 or 9 at 6. A fixed number of choices and a
 finite residue table force descent.
 
-**Next:** seek a comparable family of returns for 3/x.
+**Next:** compare the two distinct centers needed by D2-D16.
 
 **Artifacts:** [proof](audits/exceptional-reciprocals.md) and
 [checker](tools/certify_exceptional_reciprocals.rs).
+
+### D2-D16: Ternary reciprocal
+
+**Kind:** decidable stratum
+
+**Evidence:** audited; finite integer certificate
+
+**Disposition:** active
+
+For U(x)=x+1 and I(x)=3/x, every positive rational reaches 5/3.
+From 5/3 one reaches exactly the positive rationals other than i/2
+and 6/i for positive integers i. Each excluded target has a finite
+positive predecessor set. This also holds with x/(1+x/3) instead of I.
+
+**Scope:** D2-D11, D2-D12 and D2-D15 together with this case decide
+incidence for U and n/x or U and x/(1+x/n) for every nonzero integer n.
+
+**Use:** a return fixing (1,1) strips one ternary digit. Another
+fixing (5,4) strips nine. For each return a finite price test gives
+a uniform height bound on a punctured congruence class, independently
+of the real direction. Short prefixes transport these bounds to
+classes with centers of either sign.
+
+**Next:** determine when rational nonintegral parameters permit a
+similar decision.
+
+**Artifacts:** [proof](audits/third-reciprocal.md),
+[all-target test and trace criteria](audits/exceptional-reciprocals.md),
+[ternary check](tools/third_reciprocal.rs).
 
 ### D2-S28: Rotation fold
 

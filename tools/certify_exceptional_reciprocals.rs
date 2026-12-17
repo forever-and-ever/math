@@ -1,7 +1,9 @@
-//! Descent for x ↦ x + 1 and x ↦ n/x at n = 4 and 6.
+//! Descent for x ↦ x + 1 and x ↦ n/x at n = 3, 4 and 6.
 //! See audits/exceptional-reciprocals.md. Compile with -C overflow-checks=yes.
 
 use std::collections::{BTreeSet, VecDeque};
+
+mod third_reciprocal;
 
 fn gcd(mut a: usize, mut b: usize) -> usize {
     while b != 0 {
@@ -263,12 +265,20 @@ impl Ratio {
 }
 
 // Keep the closed interval on which all words so far cost at least the initial height.
+#[derive(Clone, Copy)]
 struct Gap {
     lo: Ratio,
     hi: Ratio,
 }
 
 impl Gap {
+    fn open() -> Self {
+        Self {
+            lo: Ratio(0, 1),
+            hi: Ratio(1, 0),
+        }
+    }
+
     fn record(&mut self, Price(u, v): Price, Price(scale, bound): Price) {
         if u < scale {
             let high = Ratio(v.saturating_sub(bound), scale - u);
@@ -287,7 +297,7 @@ impl Gap {
         self.hi.0 == 0 || self.lo.1 == 0 || self.hi.less(self.lo)
     }
 
-    fn done(&self, z: usize, m: usize, bases: &BTreeSet<Ray>) -> bool {
+    fn done(&self, z: i128, m: i128, bases: &BTreeSet<Ray>) -> bool {
         if self.covered() {
             return true;
         }
@@ -295,7 +305,9 @@ impl Gap {
             return false;
         }
         let Ray(a, b) = Ray(self.lo.0, self.lo.1).primitive();
-        a % m != z * (b % m) % m || bases.contains(&Ray(a, b))
+        bases.contains(&Ray(a, b))
+            || z.checked_mul(b as i128)
+                .is_some_and(|w| w % m != a as i128 % m)
     }
 }
 
@@ -354,13 +366,10 @@ fn shallow(n: usize, atlas: &Atlas, cut: usize, bases: &BTreeSet<Ray>) {
                 n,
                 atlas,
                 path: vec![],
-                gap: Gap {
-                    lo: Ratio(0, 1),
-                    hi: Ratio(1, 0),
-                },
+                gap: Gap::open(),
             };
             probe.visit(Ray(z, 1), fuel, spare);
-            if !probe.gap.done(z, m, bases) {
+            if !probe.gap.done(z as i128, m as i128, bases) {
                 failed.push(z);
             }
         }
@@ -470,12 +479,13 @@ fn small(n: usize) -> BTreeSet<Ray> {
         open.push_back((r.apply(Move::reciprocal(n, r)), !odd));
     }
     assert!(seen.contains(&(pivot, true)));
-    for b in 2..=n * (2 * n - 1) {
+    let threshold = if n == 3 { 2 } else { 1 };
+    for b in threshold + 1..=threshold * n * (2 * n - 1) {
         for mut a in b + 1..2 * b {
             if gcd(a, b) > 1 {
                 continue;
             }
-            while n % a == 0 {
+            while a / gcd(n, a) <= threshold {
                 a += b;
             }
             assert!(seen.contains(&(Ray(a, b), false)));
@@ -485,6 +495,7 @@ fn small(n: usize) -> BTreeSet<Ray> {
 }
 
 fn main() {
+    third_reciprocal::verify(&small(3));
     for (n, depth, h) in [(4_usize, 9, 6), (6, 7, 4)] {
         let atlas = Atlas::build(n, depth);
         let bases = small(n);
