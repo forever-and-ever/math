@@ -535,6 +535,7 @@ file owns the mathematical stock.
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
 | [`D2-S31`](#d2-s31-binary-exponent-reader) | controlled incidence | one-counter control of two strictly positive matrices makes hitting a fixed unary orbit undecidable | audited; formalized core | active |
+| [`D2-S32`](#d2-s32-two-positive-matrices) | controlled incidence | a fixed regular language on two strictly positive matrices makes reaching a fixed positive line undecidable | audited; formalized core | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24796,11 +24797,40 @@ Without the language restriction all queries succeed.
 word the first delay tests the old exponent and the second sets
 the increment. Real separation of powers recovers the history.
 
-**Next:** replace synchronization by internal constraints on the
-products and require one terminal point.
+**Next:** D2-S32 removes synchronization and uses one terminal
+point. Prevent paths bypassing the computation.
 
 **Artifacts:** [reduction](audits/clock-latch.md) and
 [incidence](MatrixMortality/ClockLatch.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S32: Two positive matrices
+
+**Kind:** controlled incidence
+
+**Evidence:** audited; scalar timing formalized
+
+**Disposition:** active
+
+A fixed regular language on two fixed strictly positive integer
+matrices has undecidable projective reachability from a positive
+rational input line to a fixed positive rational target line.
+
+**Scope:** no intermediate tests or comparisons of lengths. The
+automaton orders the moves and enforces unary restrictions. Every
+input of the reduction admits an unrestricted shortcut.
+
+**Use:** a single pattern with nine powers forces trades of one
+factor of two for a three, or one three for two twos. A separate
+cycle counts the exponent down to a constant. A hit at the end
+certifies every earlier reading, including the trade timings.
+
+**Next:** force the program without regular control, in particular
+exclude premature access to a final countdown and free shifts on
+the data encoding.
+
+**Artifacts:** [construction](audits/clock-trades.md) and
+[scalar verification](MatrixMortality/ClockTrade.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

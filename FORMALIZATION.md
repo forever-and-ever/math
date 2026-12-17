@@ -211,6 +211,14 @@ steps. The semilinearity argument, reduction to the polynomial
 identities and the two computation reductions are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[ClockTrade.Passage.force](MatrixMortality/ClockTrade.lean) recovers
+all nine independent delays and the input from a single output
+mark in the [regular binary reduction](audits/clock-trades.md).
+The bounds, realizations of both schedules in the scalar equations
+and the exact reading on countdown rows are also checked. The word
+multiplications, graph simulation and reduction are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates

@@ -118,6 +118,7 @@ import MatrixMortality.ClockLatch
 import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath
 import MatrixMortality.ClockTariff
+import MatrixMortality.ClockTrade
 import MatrixMortality.TransverseDilationOrbit
 import MatrixMortality.InverseOrbitRecurrence
 import MatrixMortality.AffineGroupOrbit

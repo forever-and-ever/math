@@ -95,8 +95,17 @@ but each move must end at another register point.
 [D2-S31](SALVAGE.md#d2-s31-binary-exponent-reader) enforces all such
 intermediate readings with just two strictly positive matrices when
 two delays per move can be synchronized and the target is a fixed
-orbit of a single word. The two problems for an unrestricted
-realization are to enforce the timing and to use a single target.
+orbit of a single word.
+
+[D2-S32](SALVAGE.md#d2-s32-two-positive-matrices) achieves both
+independent delays and a **single target** on this same pair. A
+nine-delay word forces one of the two trades, and a five-row cycle
+decrements the exponent. No intermediate test, stack or comparison
+of lengths is required. A fixed finite automaton suffices.
+The countdown works directly on every starting line in the
+reduction, so an unrestricted construction must also prevent
+premature entry to the countdown. A clock word alone can shift
+the register index by arbitrary positive multiples of a constant.
 
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine

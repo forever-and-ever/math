@@ -8,6 +8,7 @@ import MatrixMortality.ClockLatch
 import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath
 import MatrixMortality.ClockTariff
+import MatrixMortality.ClockTrade
 import MatrixMortality.ReturnGuardBoundary
 import MatrixMortality.ReturnGuardDynamics
 import MatrixMortality.ReturnGuardExamples

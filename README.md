@@ -38,6 +38,11 @@ for which it is undecidable, given a natural number N, whether any
 accepted word sends −N to zero. Without the restriction, N translations
 always suffice.
 
+A [fixed finite automaton on two strictly positive integer matrices](audits/clock-trades.md)
+also gives undecidability. The target line and matrices are fixed;
+only the positive rational starting line varies. Removing the
+automaton allows an immediate shortcut to the target.
+
 For addition of one, halving and reciprocation under regular control,
 [one reciprocal is decidable and two suffice for undecidability](https://eternalist.moe/math/matrix_mortality/two_reciprocals/).
 Here the starting points are positive dyadic rationals and the target is 1.
