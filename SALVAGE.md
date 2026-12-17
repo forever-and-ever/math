@@ -24751,6 +24751,68 @@ Separate density tests on reset primes cannot supply the decoder.
 [escape and cancellation](MatrixMortality/ReturnClosure.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-O20: A necessary drop
+
+**Kind:** obstruction
+
+**Evidence:** audited; degree and spacing implications formalized
+
+**Disposition:** active
+
+The clock programs of D2-O18 have semilinear reachability also
+if no bridge carries one repelling line to another clock's attracting
+line. A first degree increase would put the highest coefficient
+on the repelling line. It then stays on successive repelling lines
+after every growing power, around the entire cycle. This supplies
+a second position for the spacing proof.
+
+**Scope:** same compact invariant set and program hypotheses as
+D2-O18, replacing the no-fork assumption. The two clocks in the
+condition may be the same.
+
+**Use:** seek both a fork and a drop on a common cycle. In the
+rational case the clocks at either event must split over ℚ. A
+modulo-eleven test excludes a drop for three natural clocks on the
+reflected pair at a = 1/6, b = 1/2, despite a fork.
+
+**Next:** examine changes between split clocks whose repelling
+lines do meet an attracting line after a positive product.
+
+**Artifacts:** [proof](audits/clock-programs.md) and
+[coefficient bounds](MatrixMortality/ClockMesh.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O21: One clock and all finite primes
+
+**Kind:** obstruction and counterexample
+
+**Evidence:** audited; exact nonincidence formalized
+
+**Disposition:** active
+
+A single split rational clock with a fork and a drop on a binary
+alphabet forces a product in the unrestricted orbit closure.
+The denominator primes of its real contraction give full independent
+projective lines, even jointly with the unit-prime group orbit
+and the simultaneous real and numerator-prime orbit of its
+attracting line.
+
+**Scope:** finite sets of primes, rational starts in the common
+compact real set avoiding the repeller. This is an inclusion of
+closures, not a simultaneous inverse theorem.
+
+**Use:** for the two matrices of D2-S32 there are no numerator
+primes. Every rational start in the interval has the full interval
+and all projective lines as simultaneous limits. Yet no positive
+word carries [3:5] to [1:3].
+
+**Next:** separate exact hits from approximation without relying
+on an open condition in these places.
+
+**Artifacts:** [proof](audits/clock-closure.md) and
+[exact exclusion](MatrixMortality/ClockLatch.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O18: Clock programs
 
 **Kind:** obstruction

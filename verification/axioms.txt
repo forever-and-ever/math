@@ -8122,6 +8122,8 @@
 'MatrixMortality.ClockLatch.Step.action' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockLatch.Step.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockLatch.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockLatch.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockMesh.Step.crown' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockMesh.Step.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockMesh.Step.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockMesh.Step.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]

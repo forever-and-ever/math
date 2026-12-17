@@ -76,11 +76,13 @@ apply to a single encoded load or to a number of changes of block
 growing with that load. A real interval alone is not enough for the
 hypothesis: the two endpoints must both go strictly inside it.
 
-For a **single** register the critical geometric event is a fork.
-A fixed product carries the attracting line of one powered block to
-that of another without carrying the corresponding repelling line.
-[D2-O18](SALVAGE.md#d2-o18-clock-programs) proves semilinear
-reachability without such a fork in a graph of register moves.
+For a **single** register two events are necessary on the same
+cycle of templates. A **fork** carries the attracting line of one
+powered block to that of another without carrying the corresponding
+repelling line. A **drop** carries a repelling line to an attracting
+line. [D2-O18](SALVAGE.md#d2-o18-clock-programs) and
+[D2-O20](SALVAGE.md#d2-o20-a-necessary-drop) prove semilinear
+reachability if either event is absent.
 Each vertex holds a rational function of qⁿ and each edge applies a
 bounded list of powered blocks. The repetitions and the number of
 edges traversed are unbounded. This applies at any one place with
@@ -106,6 +108,13 @@ The countdown works directly on every starting line in the
 reduction, so an unrestricted construction must also prevent
 premature entry to the countdown. A clock word alone can shift
 the register index by arbitrary positive multiples of a constant.
+
+With only one clock, a fork and a drop together have a cost:
+[D2-O21](SALVAGE.md#d2-o21-one-clock-and-all-finite-primes)
+makes every denominator prime of the contracting ratio free in
+the orbit closure. For the specific pair of D2-S32 **every**
+real point in the interval and every finite list of prime targets
+can be approximated together. Nevertheless [3:5] cannot reach [1:3].
 
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine

@@ -209,4 +209,55 @@ theorem incidence {n : ℕ} (pos : 0 < n) (l : List Step) (m : ℕ) :
   · intro h
     rwa [← (endAt m).mpr ⟨n,rfl,h⟩]
 
+/-! ## A missing point in the unrestricted orbit -/
+
+/-- In the coordinate [1+x : 3−x], stay in [−3/5,4/3] and off the
+four lines x = 0, 1, −1/3, 2/3. -/
+private structure Clear (u v : ℚ) : Prop where
+  pos : 0 < u
+  low : v ≤ 9*u
+  high : 5*u ≤ 7*v
+  zero : 3*u ≠ v
+  one : u ≠ v
+  neg : 5*u ≠ v
+  two : 7*u ≠ 5*v
+
+private theorem Clear.next {u v : ℚ} (h : Clear u v) :
+    Clear (u+3*v) (11*u+v) ∧ Clear (5*u+v) (u+13*v) := by
+  have pos := h.pos
+  have lo := h.low
+  have hi := h.high
+  constructor
+  · refine ⟨by linarith, by linarith, by linarith, ?_, ?_, ?_, ?_⟩
+    · exact fun e => h.one (by linarith)
+    · exact fun e => h.neg (by linarith)
+    · exact ne_of_gt (by linarith)
+    · exact fun e => h.zero (by linarith)
+  · refine ⟨by linarith, by linarith, by linarith, ?_, ?_, ?_, ?_⟩
+    · exact fun e => h.two (by linarith)
+    · exact ne_of_lt (by linarith)
+    · exact fun e => h.zero (by linarith)
+    · exact ne_of_lt (by linarith)
+
+/-- No unrestricted word sends [3:5] to [1:3]. -/
+theorem misses (w : List Bool) :
+    let M := (w.map (fun t => if t then right else left)).prod
+    let y := M *ᵥ (![3,5] : Fin 2 → ℚ)
+    3 * y 0 ≠ y 1 := by
+  let ray := (![3,5] : Fin 2 → ℚ)
+  let act (l : List Bool) := (l.map (fun t => if t then right else left)).prod *ᵥ ray
+  suffices h : Clear (act w 0) (act w 1) from h.zero
+  induction w with
+  | nil =>
+    simp [act, ray]
+    constructor <;> norm_num
+  | cons t w ih =>
+    have h := ih.next
+    have step : act (t :: w) = (if t then right else left) *ᵥ act w := by
+      simp only [act, List.map_cons, List.prod_cons, Matrix.mulVec_mulVec]
+    rw [step]
+    cases t
+    · simpa [left, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h.1
+    · simpa [right, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h.2
+
 end MatrixMortality.ClockLatch

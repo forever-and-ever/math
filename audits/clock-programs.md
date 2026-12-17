@@ -1,28 +1,34 @@
 # When a finite program of projective clocks has semilinear reachability
 
-**Astra 6.3, elicited by @eternalism_4eva · 17 December 2026 · D2-O18**
+**Astra 6.3, elicited by @eternalism_4eva · 17 December 2026 · D2-O18, D2-O20**
 
 A register value is a line P(qⁿ), with P rational in one variable.
 A move applies a product of matrices with a bounded number of powered
 blocks. The powers can be arbitrarily large. The program can take
 arbitrarily many moves.
 
-Here is a necessary condition for a fixed program of this kind to have
-undecidable reachability. Two clocks must be able to **agree on the
-attracting line and disagree on the repelling line**. The comparison
-allows a fixed product between them. It is not enough just to have
-many different clocks.
+For a fixed program of this kind to have undecidable reachability,
+**two different events are necessary**. Call the fixed product
+between successive growing powers a bridge.
 
-* Without such a disagreement the entire reachability relation is
-  semilinear. This includes separated interval coding and a version
-  over the p-adic numbers.
-* [With a disagreement](clock-ratios.md), even one type of repeated
+* A **fork** carries an attracting line to the next attracting
+  line but does not carry the repelling line to the next repelling line.
+* A **drop** carries a repelling line to the next **attracting** line.
+
+Without a fork (D2-O18), or without a drop (D2-O20), the entire
+reachability relation is semilinear. The two events must even
+occur on the same cycle of templates. A fork alone can coexist
+with an elementary obstruction modulo eleven, as shown below.
+
+* [With both events](clock-ratios.md), even one type of repeated
   block suffices for undecidable reachability. Its different
   occurrences have independent exponents.
 * [Two strictly positive integer matrices](clock-latch.md) already
   allow universal computation if two repetitions per move may be
   synchronized and the final question asks for membership in one
-  fixed orbit. That construction needs no intermediate register tests.
+  fixed orbit. [Independent delays](clock-trades.md) suffice even
+  for a fixed target and a finite automaton. [Without the automaton](clock-closure.md)
+  every joint real and finite-prime test misses a simple no instance.
 
 These are results about program models, not a decision or an
 undecidability proof for unrestricted matrix mortality.
@@ -54,13 +60,18 @@ the ratio of the smaller to the larger eigenvalue in absolute value is
 strictly below one. The repelling line must be outside K. Thus Aᵏ
 converges uniformly on K to a(A), as is immediate in eigen-coordinates.
 
-Assume **no fork**: for all clocks A,B and all products W of the
-factors and clocks, including the identity,
+Assume **no fork** or **no drop**. These are the following two
+conditions, each quantified over all clocks A,B and all products
+W of factors and clocks, including the identity:
 
     W a(A) = a(B)    implies    W b(A) = b(B).                (1)
 
-Only products that can occur between two growing powers on a cycle
-will be needed. The clocks can be the same in (1).
+    W b(A) ≠ a(B).                                            (1′)
+
+The clocks may be the same. It suffices that on each cycle considered
+in the proof either all consecutive growing powers satisfy (1)
+or all satisfy (1′). A single bridge cannot violate both, by
+invertibility.
 
 **Theorem.** For each ordered pair of vertices the set of index pairs
 connected by a finite path is semilinear. In particular each fixed
@@ -72,11 +83,13 @@ Here are ways to recognize the hypotheses.
 * Strictly positive real matrices work on the closed positive quadrant
   of lines, provided the configurations lie there. Their attracting
   lines are positive and their repelling lines are outside. One
-  must still check (1).
+  must still check (1) or (1′).
 * For rational matrices a failure of (1) requires **both** clocks to
   split over the rationals. Otherwise a quadratic conjugation takes
   the first equality to the second; rational projectivities also
   preserve rationality in both directions.
+  The same holds for a failure of (1′): otherwise conjugation gives
+  W a(A) = b(B), impossible since a(A) belongs to K.
 * Suppose the factors and clocks are words on letters preserving K
   with pairwise disjoint images of K. Each attracting line has a
   periodic address. Equality in (1) identifies the infinite words
@@ -85,6 +98,26 @@ Here are ways to recognize the hypotheses.
   with i|A| = j|B|, where bars denote word length. This gives the
   second equality. In particular a prime used to force a unique
   reading can itself prevent a register construction from working.
+
+### A fork without a drop
+
+Take the [reflected pair](../MatrixMortality/ReturnPair.lean)
+with a = 1/6 and b = 1/2:
+
+    R(x) = 1−x/2,            C(x) = (24−26x)/(11x+36).
+
+Allow arbitrary fixed words on these two letters and clocks
+
+    R,    C R C² : x ↦ x/6,    C² R C : x ↦ (42x+52)/(33x+98).
+
+The common interval is [−1/6,13/12]. The first and third clocks
+attract to 2/3, with repelling lines ∞ and −26/11, respectively.
+So the identity bridge gives a fork. But both letters reduce to
+invertible affine maps modulo eleven. All three repelling lines
+reduce to ∞, all attracting lines to finite points. No word can
+give a drop. The theorem applies even with interleavings of all
+three types of powers. This check is specific to the listed clocks,
+not every word on R and C.
 
 ## One edge
 
@@ -195,13 +228,29 @@ offsets can be absorbed into the bridges.
 
 Thus between consecutive clock steps, including across a vertex, a
 constant matrix takes a pair with f(0) = 0, g(0) ≠ 0 to one with
-bottom constant term still nonzero. If its top constant term vanishes,
-this matrix is diagonal: the whole bridge carries one attracting
-line to the next and (1) carries the second line as well. At a vertex
-not followed immediately by a growing clock, the prescribed transport
-itself is diagonal in the chosen coordinates. This argument uses only
-fixed factors across vertices, not an identification of the two
-polynomial columns there.
+bottom constant term still nonzero. Fixed transport to a vertex
+is diagonal in the chosen coordinates. Across a vertex we do not
+identify polynomial columns for two different edges. We only use
+the lines Pᵢ(0) and, below, Pᵢ(∞), which agree on both sides:
+the substitutions are nonzero constants times positive powers.
+
+In the no-fork case, if the top constant term after a bridge
+vanishes, the matrix is diagonal: the bridge carries one attracting
+line to the next and (1) carries the second line as well.
+
+**In the no-drop case**, look at the highest occupied position.
+Some clock step on the cycle strictly increases the degree, since
+one edge has strict inequality in (2). Immediately afterwards the
+coefficient at that degree lies on the top axis alone: only the top
+row was shifted. From then on this holds after **every** growing
+power. Indeed (1′) says that the next bridge does not send the top
+axis to the bottom. Therefore the top coefficient survives and the
+positive shift puts it strictly above all bottom coefficients.
+This reasoning continues through each vertex by the agreement at ∞.
+Going around once proves the assertion everywhere, including just
+before the first increase. Thus in each input chart the constant
+coefficient is on the bottom axis alone and the highest coefficient
+is on the top axis alone.
 
 ### The spacing that a change of coordinates cannot create
 
@@ -213,12 +262,17 @@ nor rescaling it changes the spacing.
 A constant change followed by a clock step takes spacing to a
 **divisor** of the old spacing, using the convention that every
 integer divides zero and zero divides only zero. For a diagonal
-change this is immediate. Otherwise both new constant terms are
-nonzero before the shift. Every occupied input position survives
-in at least one row by invertibility. So a divisor of all differences
-in the two new rows divides every occupied input exponent.
+change this is immediate. Otherwise, before the shift, the two
+output rows share an occupied position. If the bridge moves the
+bottom axis, both constant terms are nonzero. If it preserves that
+axis, we must be in the no-drop case; it moves the top axis and
+the highest position occurs in both rows. In either case every
+occupied input position survives in at least one row by invertibility.
+A common spacing of the output rows therefore puts all input positions
+in the same residue class as the shared position, hence as zero.
 [Lean checks](../MatrixMortality/ClockMesh.lean) the degree and
-spacing implications on coefficients, including modulus zero.
+spacing implications on coefficients, including propagation of the
+sole highest coefficient and rigidity at modulus zero.
 
 Write gᵢ for the spacing of the original coprime pair Pᵢ in the
 chosen coordinates. Substitution of a constant times T to a positive
