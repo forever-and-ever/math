@@ -532,6 +532,7 @@ file owns the mathematical stock.
 | [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
 | [`D2-D17`](#d2-d17-a-single-translation-tail) | decidable stratum | a full translation tail and unbounded negative images of infinity force level coverage; a parabolic letter needs just one affine return of slope other than ±1 | audited; matched rows formalized | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
+| [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
 | [`D2-S31`](#d2-s31-binary-exponent-reader) | controlled incidence | one-counter control of two strictly positive matrices makes hitting a fixed unary orbit undecidable | audited; formalized core | active |
@@ -24717,6 +24718,39 @@ obstruction for generators reversing orientation.
 [matched rows](MatrixMortality/ShearLock.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-O19: Simultaneous prime tests
+
+**Kind:** obstruction
+
+**Evidence:** audited; escape and trace lemmas formalized
+
+**Disposition:** active
+
+Take F(x) = vx+b of infinite order and Y(x) = c+d/(x−r), d ≠ 0.
+Over any finite set of primes at which v is a unit, the simultaneous
+closure of the positive monoid is a group if and only if for each
+p some n ≥ 0 satisfies |Fⁿ(c)−r|ₚ² ≤ |d|ₚ. The n need not agree.
+A positive affine return involving Y implies all these tests pass.
+
+**Scope:** topological closure, not exact reachability. At the
+primes where some n also fails the inequality, the orbit is dense
+in the product of the projective lines. For contracting F these
+coordinates remain free over the real orbit closure of its fixed
+point. This includes the reset primes of D2-S29.
+
+**Use:** failure separates infinity from the pole. For sufficiency
+take a common contracting word, follow its large powers by one
+bridge per prime and tune one affine power per place. A simultaneous
+trace zero makes both letters invertible in the closure.
+
+**Next:** use primes where neither affine actuator is a unit,
+an exact height obstruction or a different source of control.
+Separate density tests on reset primes cannot supply the decoder.
+
+**Artifacts:** [criterion](audits/affine-prime-closure.md) and
+[escape and cancellation](MatrixMortality/ReturnClosure.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O18: Clock programs
 
 **Kind:** obstruction
@@ -24943,8 +24977,8 @@ prefix decoder cannot treat C as an unconditional reset.
 return family. A proof for the three displayed controls transfers
 without a second start.
 
-**Next:** bound or decode arbitrary words visiting the common residue
-of image and kernel, including the return itself.
+**Next:** D2-O19 excludes real windows and simultaneous reset-prime
+residues as a prefix filter. Test a prime at which both slopes contract.
 
 **Artifact:** [ReturnPair](MatrixMortality/ReturnPair.lean).
 Claude Fable 5.2, return and interval proposal; Astra 6.3, explicit

@@ -202,8 +202,15 @@ rules out a one-way invariant set at any single place, and at the real
 place together with 3 for the positive slopes in this contraction range.
 [D2-S29](SALVAGE.md#d2-s29-reflected-affine-return) dispenses with
 torsion. Its two letters do have a common real interval that loses
-points. The difficulty is that the fractional letter maps every other
-residue into its own kernel modulo the reset prime.
+points. But [D2-O19](SALVAGE.md#d2-o19-simultaneous-prime-tests)
+rules out the proposed residue test on this interval. Every open
+window inside [0,1] is compatible with arbitrary open targets at
+**all** the reset primes together. More generally for one infinite
+order affine letter and one fractional letter, a positive affine
+return involving the latter forces simultaneous group closure at
+any finite set of primes where the affine letter is a unit.
+At such primes the elementary one-place tests are even necessary
+and sufficient without the return hypothesis.
 
 Conditional on [Wang IV](references/wang-2026-arithmeticity-two-parabolic.md),
 Theorem 1.1, the test decides every case where the projective units are

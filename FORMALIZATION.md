@@ -191,6 +191,13 @@ The passage to independently varying runs via the unit equation theorem
 is an ordinary mathematical proof.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[ReturnClosure](MatrixMortality/ReturnClosure.lean) checks the
+pole separation along arbitrary words at a failing prime, the
+rank-one cyclic trace calculation and the perturbation of a simple
+trace zero. The [simultaneous closure theorem](audits/affine-prime-closure.md)
+and its real interval consequence are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 [ClockPath.Path.bound](MatrixMortality/ClockPath.lean) proves the
 no-cancellation estimate for [two independent counters](audits/two-counter-clocks.md).
 In two-row polynomial matrices with uniform column degrees and both

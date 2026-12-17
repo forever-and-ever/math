@@ -111,6 +111,7 @@ import MatrixMortality.CongruenceBlindOrbit
 import MatrixMortality.ShearLock
 import MatrixMortality.FourPeriod
 import MatrixMortality.ReturnPair
+import MatrixMortality.ReturnClosure
 import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.ReciprocalTransfer
 import MatrixMortality.RunBarrier
