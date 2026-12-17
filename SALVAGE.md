@@ -529,6 +529,8 @@ file owns the mathematical stock.
 | [`D2-D13`](#d2-d13-positive-shear-tails) | decidable stratum | positive shear tails with a product below four generate both signs; dilation and an adjacent finite rotation admit a finite test | audited; formalized core | active |
 | [`D2-D14`](#d2-d14-order-four-decision) | decidable stratum | the order-four fold produces a dilation with one fixed point in the rotation orbit of the other | audited; positive dilation formalized | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
+| [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
+| [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
 | [`D2-S27`](#d2-s27-two-reciprocals) | controlled incidence | automatic Mersenne factors give undecidable positive incidence using only two reciprocal moves | audited | active |
 | [`D2-O15`](#d2-o15-unbounded-runs) | obstruction | every register line reaches every other, but bounded runs allow only finitely many displacements | audited; formalized core | active |
 | [`D2-O06`](#d2-o06-bounded-inverse-recurrence-forces-a-stabilizer) | structural obstruction | every infinite injective-prefix rational inverse orbit with bounded primitive height contains a nontrivial target-stabilizer segment | formalized | graduated |
@@ -24611,6 +24613,92 @@ finite rotation. The order-six family admits simultaneous real and
 
 **Artifacts:** [families and credits](audits/rotation-fold.md) and
 [Lean verification](MatrixMortality/TorsionFold.lean).
+
+### D2-O16: One-place closure of the order-six fold
+
+**Kind:** obstruction
+
+**Evidence:** audited
+
+**Disposition:** active
+
+Take S(x)=(2x+1)/(1−x) and A(x)=v x+v−1/2 from D2-S28, with
+v nonzero rational. At every single place, real or finite, the closure
+of their positive monoid equals the closure of the group they generate.
+
+Indeed put τ(g)=tr(g)²/det(g). At the real place a positive-determinant
+word with τ<4 has relatively compact powers. At p it suffices that
+τ be integral at p: the determinant-one representative g²/det(g) has
+trace τ−2, so Cayley–Hamilton puts all its powers in the compact set
+of p-integral combinations of this matrix and the identity. In either
+case the inverse is in the closure of the positive powers, by taking
+differences of exponents along a convergent subsequence. For a word
+U A V this gives A⁻¹ = V (U A V)⁻¹ U in the closure. S already has
+finite order.
+
+The following identities are direct matrix products:
+
+    τ(S³ A)  = v/3,             τ(S² A)  = 1/(4v),
+    τ(S⁴ A)  = (2v+1)²/(4v),
+    τ(S³ A²) = (v+1)²/3,        τ(S² A²) = (v−1)²/(4v²).
+
+For v>0 the first two real tests cover the line. For v<0 use the
+last test when v<−1/3 and the penultimate one otherwise. At every
+odd prime at least one of the first two values is integral, including
+at 3. At 2 use the first if v is integral, the second if its valuation
+is at most −2 and the third at valuation −1. For 1/16<v<12 the
+real and 3-adic tests can even use the same word from the first row.
+
+**Scope:** any closed invariant set at a tested place must also be
+invariant under the inverses. Separate compactness need not imply
+simultaneous compactness, or an inverse in the monoid itself.
+
+**Use:** an invariant real interval that loses points under a
+generator cannot provide this fold with a one-way reader.
+
+**Next:** seek a simultaneous obstruction across the remaining places
+or a positive identity.
+
+**Credit:** Claude Fable 5.2, closure argument and positive-slope real
+test. Astra 6.3, uniform negative-slope and finite-place witnesses.
+Elicited by @eternalism_4eva.
+
+### D2-S29: Reflected affine return
+
+**Kind:** binary realization
+
+**Evidence:** formalized algebra and interval
+
+**Disposition:** active
+
+For rational 0<a≤1/5 and 0<b<1 use the two letters
+
+    R(x) = 1−b x,
+    C(x) = a(1−(1+ab)x) / (a(1+b)+(b−a−3ab−a²b²)x).
+
+The determinant of the displayed C is −ab(1−a)². In matrix order
+C R C C is a b²(1−a)³ times diag(a,1). Thus the monoid contains a
+second affine control, x ↦ a x. Both raw letters carry [−a,1+ab]
+into proper subintervals. The denominator stays positive, and C has
+image strictly between −a and 1. Hence there is no nonempty identity
+word even projectively.
+
+**Scope:** this is the return with pattern C R C², not a free third
+map. At a prime dividing a where b is a unit, C has the same image
+and kernel modulo the prime. In particular C(a x) reduces to
+1/(1+b+b x) where its denominator is a unit. A putative affine
+prefix decoder cannot treat C as an unconditional reset.
+
+**Use:** the real direction lost in D2-O16 survives in this exact
+return family. A proof for the three displayed controls transfers
+without a second start.
+
+**Next:** bound or decode arbitrary words visiting the common residue
+of image and kernel, including the return itself.
+
+**Artifact:** [ReturnPair](MatrixMortality/ReturnPair.lean).
+Claude Fable 5.2, return and interval proposal; Astra 6.3, explicit
+interval bounds and Lean verification. Elicited by @eternalism_4eva.
 
 ### D2-S27: Two reciprocals
 

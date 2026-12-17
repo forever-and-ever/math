@@ -136,8 +136,13 @@ letters double about different centers. Between them lies a point in
 the rotation orbit of infinity with a purely periodic binary address.
 The order-six fold lets
 the affine maps contract over the reals while one is a unit at 3 and the
-other contracts there. What is missing is a test for all intervening
-rotations.
+other contracts there. But [D2-O16](SALVAGE.md#d2-o16-one-place-closure-of-the-order-six-fold)
+rules out a one-way invariant set at any single place, and at the real
+place together with 3 for the positive slopes in this contraction range.
+[D2-S29](SALVAGE.md#d2-s29-reflected-affine-return) dispenses with
+torsion. Its two letters do have a common real interval that loses
+points. The difficulty is that the fractional letter maps every other
+residue into its own kernel modulo the reset prime.
 
 Conditional on [Wang IV](references/wang-2026-arithmeticity-two-parabolic.md),
 Theorem 1.1, the test decides every case where the projective units are

@@ -188,6 +188,13 @@ times about the selected rotation image of infinity. The deduction of
 an algorithm for the order-four family is outside Lean. This decision
 is by Astra 6.3. Elicited by @eternalism_4eva.
 
+[ReturnPair](MatrixMortality/ReturnPair.lean) verifies the exact
+four-letter affine return in D2-S29, the determinant of the fractional
+reflection and a real interval mapped strictly inside itself at the
+indicated endpoints. Return and interval proposal by Claude Fable 5.2;
+explicit interval bounds and Lean verification by Astra 6.3. Elicited
+by @eternalism_4eva.
+
 ## Decidable border and two rank-two queries
 
 [`mortality_decidable`](MatrixMortality/Undecidability/MortalityDecision.lean)
