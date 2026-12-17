@@ -23,10 +23,14 @@ For two parabolics their product must not be elliptic. For parabolic f
 and hyperbolic g, no fⁿg with n positive may be elliptic; a finite trace
 bound suffices. The two-hyperbolic branch uses a terminating pair update.
 Pairs passing the test preserve a proper interval strictly or lie in a
-rank-two Schottky group.
+rank-two Schottky group. Theorem 1.8 places a general semigroup
+in at least one of four classes: elementary, semidiscrete, preserving
+a nontrivial proper closed interval, or dense.
 
 ## Assessment and use
 
 Geometric test for the positive monoid, not for one exact orbit.
 An infinite-order elliptic element may destroy semidiscreteness without
 witnessing an identity. No defect identified in the statement inspected.
+The statements of Theorems 1.4 and 1.8 were rechecked against v5 on
+17 December 2026 for the positive-determinant case of D2-D17.

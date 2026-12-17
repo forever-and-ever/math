@@ -108,7 +108,7 @@ import MatrixMortality.SymmetricSquareCollision
 import MatrixMortality.SymmetricSquareLeakage
 import MatrixMortality.SymmetricSquareLeakageTaxonomy
 import MatrixMortality.CongruenceBlindOrbit
-import MatrixMortality.ShearTurn
+import MatrixMortality.ShearLock
 import MatrixMortality.FourPeriod
 import MatrixMortality.ReturnPair
 import MatrixMortality.UnrestrictedQuarter

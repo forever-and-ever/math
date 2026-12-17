@@ -530,6 +530,7 @@ file owns the mathematical stock.
 | [`D2-D14`](#d2-d14-order-four-decision) | decidable stratum | the order-four fold produces a dilation with one fixed point in the rotation orbit of the other | audited; positive dilation formalized | active |
 | [`D2-D15`](#d2-d15-exceptional-reciprocals) | decidable stratum | every positive rational reaches 5/3 under translation and n/x at n=4,6; all exceptional targets have finite positive predecessor sets | audited | active |
 | [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
+| [`D2-D17`](#d2-d17-a-single-translation-tail) | decidable stratum | a full translation tail and unbounded negative images of infinity force level coverage; a parabolic letter needs just one affine return of slope other than ±1 | audited; matched rows formalized | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
@@ -24671,6 +24672,46 @@ finite rotation. The order-six family admits simultaneous real and
 
 **Artifacts:** [families and credits](audits/rotation-fold.md) and
 [Lean verification](MatrixMortality/TorsionFold.lean).
+
+### D2-D17: A single translation tail
+
+**Kind:** decidable stratum
+
+**Evidence:** audited; matched-row identity and transfer formalized
+
+**Disposition:** active
+
+Let two rational projectivities, not both affine, spell every translation
+with sufficiently large parameter in ℤ[1/n], n>1. They generate a group
+if and only if the finite images of infinity are unbounded below. This
+is also equivalent to containing an infinite-order elliptic or covering
+a principal congruence subgroup. Two independent positive words are
+directed to a common bottom right entry nᵇ. Their other entries allow
+a prescribed upper shear of either sign between two lower shears,
+at a bounded cost even when no lower shear was given as a letter.
+
+**Scope:** subject to no common rational fixed point, each condition
+below gives level coverage, hence a finite test for all endpoints.
+
+* XY and YX are affine words about distinct finite centers with
+  reciprocal slopes of absolute values different from one.
+* The letters are z ↦ z+1 and a nonaffine map; some word is affine
+  of slope other than ±1.
+* Both letters have infinite order and positive determinant, and two
+  affine words have the slopes and centers in the first condition.
+  Here the words need not be related. This case uses Jacques–Short.
+
+**Use:** in a search for undecidability by affine returns, check both
+orders and their centers. A parabolic letter and a return with genuine
+dilation already suffice for decidability, irrespective of the sign
+of the shift.
+
+**Next:** understand returns with no reciprocal slope, and the sign
+obstruction for generators reversing orientation.
+
+**Artifacts:** [proof](audits/translation-tail.md) and
+[matched rows](MatrixMortality/ShearLock.lean).
+Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing
 

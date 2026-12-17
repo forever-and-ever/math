@@ -140,6 +140,19 @@ handles arbitrarily deep congruences. The
 apply before choosing coordinates. They leave nonintegral parameters
 and general nonsingular pairs open.
 
+[D2-D17](SALVAGE.md#d2-d17-a-single-translation-tail) gives a
+stronger exclusion for the affine-return strategy. With a parabolic
+letter z ↦ z+1 and a nonaffine second letter, **one** positive affine
+word of slope other than ±1 guarantees a finite test for all endpoints.
+No parabolic letter is needed when XY and YX are affine with reciprocal
+slopes of absolute values different from one and distinct finite fixed
+points. This covers a/(z−1) and 1+b/z for any nonzero rationals a,b
+with |a| ≠ |b|. For infinite-order letters of positive determinant
+with no common rational fixed point, the two affine words need not
+even be cyclic permutations. Thus these configurations cannot hide
+a finite controller. The tests do not find all affine words or decide
+pairs with only co-directed contractions.
+
 [D2-D13](SALVAGE.md#d2-d13-positive-shear-tails) gives an unconditional
 test for a rational dilation and a rotation of order three, four or six
 taking one of its rational fixed points to the other. The positive words

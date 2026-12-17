@@ -11,7 +11,7 @@ import MatrixMortality.ReturnGuardExamples
 import MatrixMortality.ReturnGuardSmith
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
-import MatrixMortality.ShearTurn
+import MatrixMortality.ShearLock
 import MatrixMortality.FourPeriod
 import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.Undecidability.UniversalCorner32

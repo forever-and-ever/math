@@ -272,6 +272,15 @@ The [positive row construction](audits/positive-shear-tails.md) producing
 that path and the application to dilation and rotation are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[ShearLock](MatrixMortality/ShearLock.lean) uses two possibly
+different matrices with the same nonzero bottom right entry.
+Given the matches of the [translation criterion](audits/translation-tail.md),
+`Match.tail` gives pure lower shears, `enclose` gives a translation of
+either sign with two end costs, and `transfer` removes the costs for
+any matrix whose padded form belongs to the auxiliary monoid. The
+simultaneous prime-power construction and the decision tests are
+ordinary proofs. Astra 6.3, elicited by @eternalism_4eva.
+
 [TorsionFold](MatrixMortality/TorsionFold.lean) proves the two equalities
 of word sets in the [rotation fold](audits/rotation-fold.md), up to nonzero
 scale. Claude Fable 5.2 supplied the argument and order-four example;
