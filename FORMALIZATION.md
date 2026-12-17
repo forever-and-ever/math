@@ -86,9 +86,27 @@ mathematical proof. The following are the Lean-checked components.
   passing rows. [Ledger.payment](planar/Planar/RelayLedger.lean) combines
   the train, packet, end and periodic identities: two signed sums over
   the actual writes and displayed fields suffice for a balance.
+- [Reel.arrange](planar/Planar/RelayArrange.lean) gives a labelled reel
+  for each legal phrase. [Plan.sum](planar/Planar/RelayPredictions.lean)
+  recovers the exact forecast, including launch and finish.
+  [Plan.unite](planar/Planar/RelayUnite.lean) joins legal plans at
+  matching clock labels. [Plan.Flow.advance](planar/Planar/RelayFlow.lean)
+  allows a change of plan without changing earlier records or the
+  bounded view in either direction. [RelayColumns](planar/Planar/RelayColumns.lean)
+  and [RelayImpulse](planar/Planar/RelayImpulse.lean) prove that every
+  requested source frame lies in the active part of the finite graph.
+- [Trial.circuit](planar/Planar/RelayCircuit.lean) characterizes the
+  prefixes of the resulting grids of Boolean choices by the private
+  field sums and the two challenge tests. It quantifies over every
+  setting of the switches. The [shifted checks](planar/Planar/RelayShifted.lean)
+  leave bits in legal grids, and [RelaySources](planar/Planar/RelaySources.lean)
+  checks that each private test has distinct sources. These sums
+  describe their intended inputs, before adding the responses of
+  the same taps to other sites.
 
 The [open formalization obligation](m3_2.html#verification) is to construct
-the finite tables from the slot layout for every input and give the
+the physical slot layout for these tests, including all unintended
+responses, derive the finite tables for every input, and give the
 computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 

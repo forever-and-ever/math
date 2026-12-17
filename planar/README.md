@@ -86,6 +86,9 @@ proves that the finite tables cost no extra hypothesis given one-tick
 checks with finitely many slopes, the prime-power numerator condition
 and balances for all phrases. [RelayLedger](Planar/RelayLedger.lean)
 derives the balance from signed field and activation sums.
+[RelayCircuit](Planar/RelayCircuit.lean) proves that the local control
+tests accept exactly the prefixes of legal plans, before the physical
+placement of the taps.
 The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
 distinguishes these statements from the ordinary proof.
 
