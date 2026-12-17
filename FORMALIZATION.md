@@ -103,11 +103,22 @@ mathematical proof. The following are the Lean-checked components.
   checks that each private test has distinct sources. These sums
   describe their intended inputs, before adding the responses of
   the same taps to other sites.
+- [Angles.injective](planar/Planar/RelayAngles.lean) separates the
+  offsets modulo a frame, using integer cells.
+  [Angles.landing](planar/Planar/RelayRoute.lean) and
+  [Angles.fast_eq](planar/Planar/RelayDrench.lean) give the contribution of
+  every fast tap firing on every site, including off-target deliveries.
+  [Plan.legible](planar/Planar/RelayContrast.lean) proves that after
+  adding the prescribed slow terms all fields of a legal plan are bits.
+  [Angles.interlock](planar/Planar/RelayInterlock.lean) extends the
+  certified prefix after an arbitrary change of switches in the current
+  row passes the private and challenge tests. The fields tested are
+  those of a reference plan adjusted by the difference of the two
+  physical fast responses.
 
-The [open formalization obligation](m3_2.html#verification) is to construct
-the physical slot layout for these tests, including all unintended
-responses, derive the finite tables for every input, and give the
-computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
+The [open formalization obligation](m3_2.html#verification) is to recover
+these cell values from the exact rational reader, derive the finite tables
+for every input, and give the computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ## Planar register and runs

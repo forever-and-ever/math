@@ -55,7 +55,12 @@ frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight 
   RelayPredictions RelaySeam RelayStripe RelayLabel RelayUnite RelayCard RelayRecord RelayFlow
   RelayDriver RelayPace RelayColumns RelayPosts RelayImpulse RelayChallenge RelayTap RelayBulb
   RelayWire RelayVote RelayVotes RelayCoupling RelayIsolate RelayRow RelayExtend RelayTrial
-  RelayShifted RelaySpur RelaySources RelayCircuit)
+  RelayShifted RelaySpur RelaySources RelayCircuit
+  RelayCompass RelayDrift RelayDebts RelayAisle RelayAngles RelayCompassRose
+  RelayClearance RelayTaps RelayRoute RelaySpray RelayLateral RelayDeflect
+  RelayTrajectory RelaySalvo RelayPacking RelayLevy RelayWave RelayAccount RelayScatter
+  RelayWake RelayTall RelayHue RelayContrast RelayAtlas RelayFlood RelayDrench
+  RelayInterlock)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)

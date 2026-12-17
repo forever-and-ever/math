@@ -88,7 +88,10 @@ and balances for all phrases. [RelayLedger](Planar/RelayLedger.lean)
 derives the balance from signed field and activation sums.
 [RelayCircuit](Planar/RelayCircuit.lean) proves that the local control
 tests accept exactly the prefixes of legal plans, before the physical
-placement of the taps.
+placement of the taps. [RelayDrench](Planar/RelayDrench.lean) gives the
+response of the shared mask of fast taps in integer cells, including
+unintended deliveries. [RelayInterlock](Planar/RelayInterlock.lean)
+proves that the actual changes to those cells enforce the tests.
 The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
 distinguishes these statements from the ordinary proof.
 

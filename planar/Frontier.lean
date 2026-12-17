@@ -1,4 +1,4 @@
-import Planar.RelayCircuit
+import Planar.RelayInterlock
 import Verification.Audit
 
 verify_environment Planar MatrixMortality
@@ -122,3 +122,18 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Relay.Trial.unique
 #print axioms Planar.Relay.Trial.inputs_fit
 #print axioms Planar.Relay.Trial.circuit
+#print axioms Planar.Relay.Angles.injective
+#print axioms Planar.Relay.Angles.bounds
+#print axioms Planar.Relay.Angles.landing
+#print axioms Planar.Relay.Plan.cancel
+#print axioms Planar.Relay.Grid.challenge_delta
+#print axioms Planar.Relay.Plan.tax_signal
+#print axioms Planar.Relay.Plan.tax_challenge
+#print axioms Planar.Relay.Plan.legible
+#print axioms Planar.Relay.Plan.compare
+#print axioms Planar.Relay.Plan.gate
+#print axioms Planar.Relay.Angles.fast_eq
+#print axioms Planar.Relay.Angles.tests
+#print axioms Planar.Relay.Angles.interlock
+#print axioms Planar.Relay.Angles.query_inside
+#print axioms Planar.Relay.Angles.test_inside
