@@ -92,6 +92,9 @@ placement of the taps. [RelayDrench](Planar/RelayDrench.lean) gives the
 response of the shared mask of fast taps in integer cells, including
 unintended deliveries. [RelayInterlock](Planar/RelayInterlock.lean)
 proves that the actual changes to those cells enforce the tests.
+[RelayCasting](Planar/RelayCasting.lean) constructs the spelling side of
+the reduction: its reader has a finite funding table for every input
+above the threshold. The converse still requires a patrol on that reader.
 The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
 distinguishes these statements from the ordinary proof.
 

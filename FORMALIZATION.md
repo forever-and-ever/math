@@ -115,10 +115,20 @@ mathematical proof. The following are the Lean-checked components.
   row passes the private and challenge tests. The fields tested are
   those of a reference plan adjusted by the difference of the two
   physical fast responses.
+- [RelayEtching](planar/Planar/RelayEtching.lean) specifies an integer
+  drawing for each input. [RelayHammer](planar/Planar/RelayHammer.lean)
+  evaluates its signed tap list. [Mounted.activations](planar/Planar/RelayRemit.lean)
+  and [Mounted.printed](planar/Planar/RelayTender.lean) establish the
+  two ledger equalities for the actual protected windows, including
+  the end write and the last marker. The
+  [spelling direction](planar/Planar/RelayCasting.lean) is unconditional:
+  above the stated input threshold, for every requested numerical
+  allowance there is a physical reader with a finite funding table.
+  Every legal phrase has an exact spelling on that same reader.
 
-The [open formalization obligation](m3_2.html#verification) is to recover
-these cell values from the exact rational reader, derive the finite tables
-for every input, and give the computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
+The [open formalization obligation](m3_2.html#verification) is to check
+the converse on arbitrary attempted readings, yielding a patrol on
+the funded reader, and give the computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ## Planar register and runs

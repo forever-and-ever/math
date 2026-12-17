@@ -1,4 +1,4 @@
-import Planar.RelayInterlock
+import Planar.RelayCasting
 import Verification.Audit
 
 verify_environment Planar MatrixMortality
@@ -137,3 +137,21 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Relay.Angles.interlock
 #print axioms Planar.Relay.Angles.query_inside
 #print axioms Planar.Relay.Angles.test_inside
+#print axioms Planar.Relay.Angles.layer_price
+#print axioms Planar.Relay.Angles.forecast
+#print axioms Planar.Relay.Mounted.extra
+#print axioms Planar.Relay.Mounted.markers
+#print axioms Planar.Relay.Mounted.ink
+#print axioms Planar.Relay.Ledger.combine
+#print axioms Planar.Relay.Gird.balance
+#print axioms Planar.Relay.Angles.ink_stop
+#print axioms Planar.Relay.Angles.mark_site
+#print axioms Planar.Relay.Mounted.activations
+#print axioms Planar.Relay.Mounted.printed
+#print axioms Planar.Relay.Drawing.Built.mounted
+#print axioms Planar.Relay.Drawing.Built.quick
+#print axioms Planar.Relay.Drawing.Built.settled
+#print axioms Planar.Relay.Drawing.Built.paid
+#print axioms Planar.Relay.Drawing.Built.casting
+#print axioms Planar.Relay.Drawing.Built.funded
+#print axioms Planar.Relay.funded
