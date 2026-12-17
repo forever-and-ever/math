@@ -525,7 +525,7 @@ file owns the mathematical stock.
 | [`D2-O05`](#d2-o05-promised-empty-free-orbit-inverse-cycle) | obstruction | a positive target stabilizer in a free dilation--parabolic orbit forces chamber-directed inverse stripping through the primitive-height cycle `5→3→5` | audited; formalized core | graduated |
 | [`D2-D10`](#d2-d10-real-trap-exterior) | decidable stratum | the mixed-prime shell has invariant real trap `[1/5,1/2]`; every exterior target imposes a computable translated-letter bound | formalized reduction; audited decision corollary | stock |
 | [`D2-D11`](#d2-d11-positive-congruence-orbits) | decidable stratum | a principal congruence subgroup in the positive monoid makes one finite residue test exact | formalized core | active |
-| [`D2-D12`](#d2-d12-positive-reciprocals) | decidable stratum | exact directed sign classes for translation and N/x when N has a divisor from 5 through 100 other than 6 | audited | active |
+| [`D2-D12`](#d2-d12-positive-reciprocals) | decidable stratum | exact directed sign classes for translation and N/x for every positive integer N except 1, 2, 3, 4 and 6 | audited | active |
 | [`D2-S27`](#d2-s27-two-reciprocals) | controlled incidence | automatic Mersenne factors give undecidable positive incidence using only two reciprocal moves | audited | active |
 | [`D2-O15`](#d2-o15-unbounded-runs) | obstruction | every register line reaches every other, but bounded runs allow only finitely many displacements | audited; formalized core | active |
 | [`D2-O06`](#d2-o06-bounded-inverse-recurrence-forces-a-stabilizer) | structural obstruction | every infinite injective-prefix rational inverse orbit with bounded primitive height contains a nontrivial target-stabilizer segment | formalized | graduated |
@@ -24503,27 +24503,26 @@ these residue tests for pairs outside the covering hypothesis.
 
 **Kind:** decidable stratum
 
-**Evidence:** audited; finite integer certificates
+**Evidence:** audited; Weil’s bound and finite integer certificates
 
 **Disposition:** active
 
-For translation by one and N/x, suppose N is a positive integer divisible by
-some integer from 5 through 100 other than 6. The ordered classes on rational
-lines are negative, the two axes together, positive. A path exists exactly
-in nondecreasing order. For translation and the lower shear of parameter
-1/N the axes are instead incomparable. A descent on positive columns proves
-the nontrivial direction. Two finite covers apply after an explicit reduction
-of arbitrarily high powers of the base.
+For translation by one and N/x, take any positive integer N other than
+1, 2, 3, 4 and 6. The ordered classes on rational lines are negative,
+the two axes together, positive. A path exists exactly in nondecreasing
+order. For translation and the lower shear of parameter 1/N the axes
+are instead incomparable. A choice of nonnegative unimodular matrices
+reduces descent at large primes to directed differences of inverses
+in the first quarter of a prime field.
 
-**Scope:** the positive predecessors of 1 for N=1,2,3,4,6 are finite. A
-backward height bound decides all positive targets for N≤2. No failure
-of transitivity at larger uncovered N is inferred.
+**Scope:** the positive predecessors of 1 for N=1,2,3,4,6 are finite,
+so transitivity on the positive rationals is completely classified.
+A backward height bound decides all positive targets for N≤2.
 
-**Use:** the positive reciprocal cannot enforce a word restriction even
-within the positive cone at the covered parameters.
+**Use:** no choice of endpoints can enforce a program inside the
+positive cone for any nonexceptional positive integer parameter.
 
-**Next:** decide whether the descent extends to every prime above 97;
-obtain all-target criteria at 3, 4 and 6.
+**Next:** obtain all-target criteria at 3, 4 and 6.
 
 **Artifacts:** [proof](audits/positive-reciprocals.md) and
 [checker](tools/certify_positive_reciprocals.py).

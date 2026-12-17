@@ -114,13 +114,14 @@ the sign of the reciprocal preserves all finite answers, but positive
 points can then never reach negative ones.
 
 For U and the positive reciprocal N/x, [D2-D12](SALVAGE.md#d2-d12-positive-reciprocals)
-gives the exact missing test whenever N has a divisor from 5 through 100
-other than 6. The directed classes are negative rationals, the two axes
-together, and positive rationals, in that order. Thus **no power-of-two
-numerator from 8 up** can enforce a program by restricting the endpoints,
-even inside the positive cone. The proof uses a finite descent cover and
-a separate argument for unbounded divisibility. For N=3,4,6 the positive
-predecessors of 1 form finite sets; this is not a decision for all targets.
+gives the exact missing test for **every positive integer N except
+1, 2, 3, 4 and 6**. The directed classes are negative rationals, the
+two axes together, and positive rationals, in that order. A positive
+Euclidean word lets us choose two ordered inverses modulo a prime.
+Weil’s bound gives enough such choices to force descent at every large
+prime. Two finite checks handle the rest. At each exception only finitely
+many positive rationals can reach 1; for N=3,4,6 this is not a decision
+for all targets.
 
 Conditional on [Wang IV](references/wang-2026-arithmeticity-two-parabolic.md),
 Theorem 1.1, the test decides every case where the projective units are

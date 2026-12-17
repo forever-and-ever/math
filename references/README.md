@@ -46,6 +46,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 
 | Key | Status | Role in the matrix-mortality investigation |
 | --- | --- | --- |
+| [Weil48](weil-1948-exponential-sums.md) | peer-reviewed PNAS; metadata only | Complete prime-field Kloosterman bound via the Riemann hypothesis for curves |
 | [CHHN14](cassaigne-halava-harju-nicolas-2014-matrix-mortality.md) | arXiv v3; established paper | Previous antichains, ternary encoding, rank-one scalar-to-mortality reduction, and the neighboring `Z₅(3)` and `M₅(4)` bounds |
 | [HHH07](halava-harju-hirvensalo-2007-claus-instances.md) | peer-reviewed IJFCS 2007 | Closest prior art: forced-endpoint absorption into a rank-one idempotent |
 | [Neary13](neary-2013-four-pair-pcp-superseded-claim.md) | one-version technical report; claim not retained | Historical five-matrix claim based on a claimed four-pair PCP construction |

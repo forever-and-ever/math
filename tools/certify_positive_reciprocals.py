@@ -85,18 +85,50 @@ def certify(n: int, deep: bool, s: int, modulus: int) -> tuple[int, int]:
     return size, depth
 
 
-def main() -> None:
-    for n in range(5, 101):
-        if n not in (8, 9, 12) and any(n % p == 0 for p in range(2, isqrt(n) + 1)):
+def differences(p: int) -> None:
+    """Prove the directed inverse differences cover every nonzero residue."""
+    end = p // 4
+    inverses = [0, 1]
+    bits = bytearray((p + 7) // 8)
+    for j in range(2, end + 1):
+        # j * ⌊p/j⌋ ≡ −(p mod j) mod p.
+        value = (-(p // j) * inverses[p % j]) % p
+        inverses.append(value)
+        if j >= 3:
+            bits[value // 8] |= 1 << (value % 8)
+
+    suffix = int.from_bytes(bits, "little")
+    ring = (1 << p) - 1
+    covered = 1
+    for i in range(3, end):
+        pivot = inverses[i]
+        suffix ^= 1 << pivot
+        if (8 * i * i) % p in (1, p - 1):
             continue
-        ordinary = [certify(n, False, r, n) for r in range(n) if gcd(r, n) > 1]
-        deep = certify(n, True, 0, n)
-        print(
-            n,
-            sum(k for k, _ in ordinary),
-            deep[0],
-            1 + max(h for _, h in (*ordinary, deep)),
-        )
+        # Rotate the remaining inverses to get 1/j − 1/i. Negation is a permutation.
+        covered |= ((suffix | (suffix << p)) >> pivot) & ring
+        if covered == ring:
+            return
+    raise ValueError(f"incomplete inverse differences at {p}")
+
+
+def main() -> None:
+    primes = 0
+    for n in range(5, 160_000):
+        if n in (8, 9, 12) or all(n % p for p in range(2, isqrt(n) + 1)):
+            if n >= 200:
+                differences(n)
+                primes += 1
+                continue
+            ordinary = [certify(n, False, r, n) for r in range(n) if gcd(r, n) > 1]
+            deep = certify(n, True, 0, n)
+            print(
+                n,
+                sum(k for k, _ in ordinary),
+                deep[0],
+                1 + max(h for _, h in (*ordinary, deep)),
+            )
+    print(f"Directed inverse differences verified at {primes} primes.")
 
 
 if __name__ == "__main__":
