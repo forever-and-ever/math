@@ -527,6 +527,7 @@ file owns the mathematical stock.
 | [`D2-D11`](#d2-d11-positive-congruence-orbits) | decidable stratum | a principal congruence subgroup in the positive monoid makes one finite residue test exact | formalized core | active |
 | [`D2-D12`](#d2-d12-positive-reciprocals) | decidable stratum | exact directed sign classes for translation and N/x when N has a divisor from 5 through 100 other than 6 | audited | active |
 | [`D2-S27`](#d2-s27-two-reciprocals) | controlled incidence | automatic Mersenne factors give undecidable positive incidence using only two reciprocal moves | audited | active |
+| [`D2-O15`](#d2-o15-unbounded-runs) | obstruction | every register line reaches every other, but bounded runs allow only finitely many displacements | audited; formalized core | active |
 | [`D2-O06`](#d2-o06-bounded-inverse-recurrence-forces-a-stabilizer) | structural obstruction | every infinite injective-prefix rational inverse orbit with bounded primitive height contains a nontrivial target-stabilizer segment | formalized | graduated |
 | [`D2-O10`](#d2-o10-finite-bounded-prefix-horizon) | quantitative structural reduction | `(2H+1)²+1` distinct prefixes bounded by primitive height `H` already expose a nontrivial target stabilizer | formalized | graduated |
 | [`D2-O11`](#d2-o11-bounded-branch-nonreachability-certificate) | finite nonreachability certificate | under trivial source stabilizer, a bounded prefix window exposes a target stabilizer and certifies that no transporter exists | formalized | graduated |
@@ -24556,6 +24557,35 @@ a structural reason that a pair cannot carry this test.
 
 **Artifacts:** [proof](two_reciprocals.html) and
 [Lean transfer](MatrixMortality/ReciprocalTransfer.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O15: Unbounded runs
+
+**Kind:** obstruction
+
+**Evidence:** audited; common-exponent core and unrestricted witnesses formalized
+
+**Disposition:** active
+
+For A(x)=8/(x+2), B(x)=1+8/x, use the lines represented by
+(2z−26,z+14) with z=64(−8)ⁿ. Every index reaches every other. With a
+bounded number of runs only finitely many index differences occur.
+The conclusion allows certain longer powered blocks as well. The
+polynomial proof tracks the first column even when multiplication
+makes every entry divisible by three.
+
+**Scope:** one fixed pair on the displayed register. The reduction from
+independent exponents uses the noneffective unit equation theorem.
+
+**Use:** a bounded number of switches cannot witness even doubling
+on infinitely many inputs, although all doubling queries succeed.
+
+**Next:** a different register or a spelling with unboundedly many
+changes of letter is necessary to evade this obstruction. Neither
+alone would rule out unwanted hits.
+
+**Artifacts:** [proof](audits/planar-run-barrier.md) and
+[Lean](MatrixMortality/RunBarrier.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O06: Bounded inverse recurrence forces a stabilizer

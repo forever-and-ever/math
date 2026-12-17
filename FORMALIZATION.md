@@ -92,6 +92,19 @@ the finite tables from the slot layout for every input and give the
 computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
+## Planar register and runs
+
+[Pair.free](MatrixMortality/RunBarrier.lean) proves that the two nonnegative
+matrices in [the run obstruction](audits/planar-run-barrier.md) join every
+pair of specified register lines. [Pair.obstruction](MatrixMortality/RunBarrier.lean)
+proves equal speeds for an infinite family of incidences with a common
+exponent. It uses [kernel propagation](MatrixMortality/RunKernel.lean),
+[polynomial width](MatrixMortality/RunSpeed.lean) and the
+[actual block powers](MatrixMortality/RunDrum.lean).
+The passage to independently varying runs via the unit equation theorem
+is an ordinary mathematical proof.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates

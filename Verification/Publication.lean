@@ -3,6 +3,7 @@ import MatrixMortality.InterfaceCompression
 import MatrixMortality.PairedRank
 import MatrixMortality.ProjectiveCollatz
 import MatrixMortality.ReciprocalTransfer
+import MatrixMortality.RunBarrier
 import MatrixMortality.ReturnGuardBoundary
 import MatrixMortality.ReturnGuardDynamics
 import MatrixMortality.ReturnGuardExamples

@@ -59,6 +59,14 @@ digit restrictions makes every launch point a yes instance. For an
 unrestricted realization it is enough to enforce the two languages, not
 to operate a separate counter program between successive reciprocals.
 
+[D2-O15](SALVAGE.md#d2-o15-unbounded-runs) separates the search for
+short register programs from the converse for unrestricted words.
+For one fixed nonnegative pair every register value reaches every
+other, yet any bound on the number of runs bounds the change of index.
+This still holds with arbitrary powers of ABBAB and BBABA in a
+fixed list of blocks, with A(x)=8/(x+2) and B(x)=1+8/x.
+The obstruction is specific to the stated register and block hypotheses.
+
 For M₂(3), the remaining two nonsingular maps must do both jobs.
 A pair with a common fixed point cannot directly supply the non-affine
 operation in this coordinate. One possible route is to seek affine
