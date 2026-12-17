@@ -12,7 +12,7 @@ import MatrixMortality.RelayReader
 import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
 import MatrixMortality.ShearTurn
-import MatrixMortality.TorsionFold
+import MatrixMortality.FourPeriod
 import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.Undecidability.MortalityDecision
 import MatrixMortality.Undecidability.UniversalCorner32

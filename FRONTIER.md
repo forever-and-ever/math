@@ -129,7 +129,12 @@ taking one of its rational fixed points to the other. The positive words
 already give a group. In contrast, the [rotation fold](audits/rotation-fold.md)
 uses a more general placement of the affine fixed point. Three controls
 cost two letters if the two affine maps satisfy the displayed relations
-and both possible starting points are handled. The order-six fold lets
+and both possible starting points are handled.
+[D2-D14](SALVAGE.md#d2-d14-order-four-decision) rules out the order-four
+family for every rational parameter. The two orders of the affine
+letters double about different centers. Between them lies a point in
+the rotation orbit of infinity with a purely periodic binary address.
+The order-six fold lets
 the affine maps contract over the reals while one is a unit at 3 and the
 other contracts there. What is missing is a test for all intervening
 rotations.

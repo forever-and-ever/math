@@ -8093,6 +8093,8 @@
 'MatrixMortality.TorsionFold.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TorsionFold.four_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TorsionFold.six_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TorsionFold.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TorsionFold.four_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Reciprocal.Mask.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Reciprocal.Mask.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Reciprocal.Mask.clock' depends on axioms: [propext, Classical.choice, Quot.sound]

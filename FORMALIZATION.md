@@ -181,8 +181,12 @@ Astra 6.3, elicited by @eternalism_4eva.
 [TorsionFold](MatrixMortality/TorsionFold.lean) proves the two equalities
 of word sets in the [rotation fold](audits/rotation-fold.md), up to nonzero
 scale. Claude Fable 5.2 supplied the argument and order-four example;
-Astra 6.3 supplied the order-six example and Lean verification. Elicited
-by @eternalism_4eva.
+Astra 6.3 supplied the order-six example and Lean verification.
+[FourPeriod](MatrixMortality/FourPeriod.lean) proves `four_dilation`:
+for every nonzero rational slope, a positive word doubles one or more
+times about the selected rotation image of infinity. The deduction of
+an algorithm for the order-four family is outside Lean. This decision
+is by Astra 6.3. Elicited by @eternalism_4eva.
 
 ## Decidable border and two rank-two queries
 

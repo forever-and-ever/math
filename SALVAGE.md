@@ -527,6 +527,7 @@ file owns the mathematical stock.
 | [`D2-D11`](#d2-d11-positive-congruence-orbits) | decidable stratum | a principal congruence subgroup in the positive monoid makes one finite residue test exact | formalized core | active |
 | [`D2-D12`](#d2-d12-positive-reciprocals) | decidable stratum | exact directed sign classes for translation and N/x for every positive integer N except 1, 2, 3, 4 and 6 | audited | active |
 | [`D2-D13`](#d2-d13-positive-shear-tails) | decidable stratum | positive shear tails with a product below four generate both signs; dilation and an adjacent finite rotation admit a finite test | audited; formalized core | active |
+| [`D2-D14`](#d2-d14-order-four-decision) | decidable stratum | the order-four fold produces a dilation with one fixed point in the rotation orbit of the other | audited; positive dilation formalized | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-S27`](#d2-s27-two-reciprocals) | controlled incidence | automatic Mersenne factors give undecidable positive incidence using only two reciprocal moves | audited | active |
 | [`D2-O15`](#d2-o15-unbounded-runs) | obstruction | every register line reaches every other, but bounded runs allow only finitely many displacements | audited; formalized core | active |
@@ -24558,6 +24559,33 @@ hypothesis on the two sets of parameters.
 
 **Artifacts:** [proof](audits/positive-shear-tails.md) and
 [Lean core](MatrixMortality/ShearTurn.lean).
+
+### D2-D14: Order-four decision
+
+**Kind:** decidable stratum
+
+**Evidence:** audited; positive dilation formalized
+
+**Disposition:** active
+
+For S(x)=(1+x)/(1−x) and A(x)=v x+1 with any nonzero rational
+v, every positive-word incidence query is decidable. The two affine
+blocks from D2-S28 double about different centers. A suitable image
+of infinity in their interval has odd denominator in the chart from
+one center to the other. Thus a binary period gives a dilation there.
+
+**Scope:** use D2-D13 when one step of the rotation joins the fixed
+points; otherwise the half-turn inverts the dilation and one obtains
+all dyadic multiples of a nonzero translation.
+
+**Use:** exclude the whole order-four family, not just its torsion
+parameters, from a hardness search.
+
+**Next:** decide whether the order-six fold also forces a unit.
+Its two affine blocks have slope 3/4 rather than 2.
+
+**Artifacts:** [proof](audits/rotation-fold.md#decision-for-the-order-four-family)
+and [Lean dilation](MatrixMortality/FourPeriod.lean).
 
 ### D2-S28: Rotation fold
 
