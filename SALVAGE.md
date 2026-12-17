@@ -528,6 +528,7 @@ file owns the mathematical stock.
 | [`D2-D12`](#d2-d12-positive-reciprocals) | decidable stratum | exact directed sign classes for translation and N/x for every positive integer N except 1, 2, 3, 4 and 6 | audited | active |
 | [`D2-D13`](#d2-d13-positive-shear-tails) | decidable stratum | positive shear tails with a product below four generate both signs; dilation and an adjacent finite rotation admit a finite test | audited; formalized core | active |
 | [`D2-D14`](#d2-d14-order-four-decision) | decidable stratum | the order-four fold produces a dilation with one fixed point in the rotation orbit of the other | audited; positive dilation formalized | active |
+| [`D2-D15`](#d2-d15-exceptional-reciprocals) | decidable stratum | every positive rational reaches 5/3 under translation and n/x at n=4,6; all exceptional targets have finite positive predecessor sets | audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24527,7 +24528,7 @@ A backward height bound decides all positive targets for N≤2.
 **Use:** no choice of endpoints can enforce a program inside the
 positive cone for any nonexceptional positive integer parameter.
 
-**Next:** obtain all-target criteria at 3, 4 and 6.
+**Next:** extend the all-target criterion of D2-D15 to 3.
 
 **Artifacts:** [proof](audits/positive-reciprocals.md) and
 [checker](tools/certify_positive_reciprocals.py).
@@ -24588,6 +24589,32 @@ Its two affine blocks have slope 3/4 rather than 2.
 
 **Artifacts:** [proof](audits/rotation-fold.md#decision-for-the-order-four-family)
 and [Lean dilation](MatrixMortality/FourPeriod.lean).
+
+### D2-D15: Exceptional reciprocals
+
+**Kind:** decidable stratum
+
+**Evidence:** audited; finite integer certificate
+
+**Disposition:** active
+
+For n=4,6, U(x)=x+1 and I(x)=n/x, every positive rational reaches
+5/3, and from there every positive target other than i or n/i for
+positive integers i. Each excluded target has a finite positive
+predecessor set. The same holds for second letter x/(1+x/n).
+
+**Scope:** exact decision on the rational projective line, including
+the positive-sign version of the controlled reciprocal pair at p=2.
+
+**Use:** when divisibility by n persists for arbitrarily many steps,
+words fixing 1 let us select the sign of the next difference at 4
+or divide it by 4, 6 or 9 at 6. A fixed number of choices and a
+finite residue table force descent.
+
+**Next:** seek a comparable family of returns for 3/x.
+
+**Artifacts:** [proof](audits/exceptional-reciprocals.md) and
+[checker](tools/certify_exceptional_reciprocals.rs).
 
 ### D2-S28: Rotation fold
 

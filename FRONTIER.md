@@ -120,8 +120,13 @@ two axes together, and positive rationals, in that order. A positive
 Euclidean word lets us choose two ordered inverses modulo a prime.
 Weil’s bound gives enough such choices to force descent at every large
 prime. Two finite checks handle the rest. At each exception only finitely
-many positive rationals can reach 1; for N=3,4,6 this is not a decision
-for all targets.
+many positive rationals can reach 1. Backward search decides all targets
+at N=1,2. For N=4,6, [D2-D15](SALVAGE.md#d2-d15-exceptional-reciprocals)
+replaces 1 by 5/3. Different words fixing 1 control the sign or the
+prime factors of each successive column difference. Every positive
+rational reaches 5/3, and from there every positive target except
+integers and N divided by an integer. Only N=3 still lacks an
+all-target test in this family.
 
 [D2-D13](SALVAGE.md#d2-d13-positive-shear-tails) gives an unconditional
 test for a rational dilation and a rotation of order three, four or six
