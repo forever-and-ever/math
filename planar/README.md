@@ -94,7 +94,10 @@ unintended deliveries. [RelayInterlock](Planar/RelayInterlock.lean)
 proves that the actual changes to those cells enforce the tests.
 [RelayCasting](Planar/RelayCasting.lean) constructs the spelling side of
 the reduction: its reader has a finite funding table for every input
-above the threshold. The converse still requires a patrol on that reader.
+above the threshold. [RelayScrutiny](Planar/RelayScrutiny.lean)
+handles an attempted reading of a frame, including failed tests.
+[RelayHarbor](Planar/RelayHarbor.lean) supplies the panels at gates.
+The converse still requires assembling a patrol on that reader.
 The [scope](../FORMALIZATION.md#the-three-dimensional-pair)
 distinguishes these statements from the ordinary proof.
 

@@ -66,7 +66,14 @@ frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight 
   RelayAfterglow RelayEpitome RelayTile RelayLacquer RelayGird RelaySlice RelayCoffer
   RelayInlay RelayFrameLine RelayCarpet RelayRepeat RelayRestrict RelayImpacts
   RelayOverhang RelayDry RelayStencil RelayRemit RelayTender RelayEtching RelayHammer
-  RelayCasting)
+  RelayCasting
+  RelayRetention RelayForetell RelayPerdure RelayBackwash RelayUnderwrite RelayBank
+  RelaySwitchyard RelayJolt RelayProposal RelayCeiling RelayRatchet RelayOverrun
+  RelayFuse RelayBooth RelayEscutcheon RelayFinance RelayClosing RelayNest RelayArrears
+  RelayShear RelayTails RelayVault RelayDefray RelayBounty RelayDepth RelayLintel
+  RelaySoffit RelayParapet RelaySolvency RelayDrawdown RelayCrossing RelayHarbor
+  RelayCrosshair RelayMirror RelayParallax RelayAcquittal RelayAttenuation RelayLatency
+  RelayScrutiny)
 archive=(Seed Blocks Tape Live Boundary Address ROM Filter Store StoreSound StoreComplete Frame Prune Book Cycles Endpoint
   Network Layout Arithmetic Trace Routine Decode Encode Undecidable Small ReadMask EmitMask
   SmallArithmetic FastDispatch SmallMachine SmallBridge SmallEnd WordPath Splice SpliceRun SpliceEnd)

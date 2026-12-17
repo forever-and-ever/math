@@ -1,4 +1,4 @@
-import Planar.RelayCasting
+import Planar.RelayScrutiny
 import Verification.Audit
 
 verify_environment Planar MatrixMortality
@@ -155,3 +155,21 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Relay.Drawing.Built.casting
 #print axioms Planar.Relay.Drawing.Built.funded
 #print axioms Planar.Relay.funded
+#print axioms Planar.Relay.Angles.amendment
+#print axioms Planar.Relay.Angles.revision
+#print axioms Planar.Relay.Angles.Section.shield
+#print axioms Planar.Relay.Gird.exchange
+#print axioms Planar.Relay.AtCut.measured
+#print axioms Planar.Relay.Drawing.Built.nested
+#print axioms Planar.Relay.Drawing.Built.provisional
+#print axioms Planar.Relay.Drawing.Built.residue_bound
+#print axioms Planar.Relay.Drawing.Built.emerge
+#print axioms Planar.Relay.Drawing.Built.solvent
+#print axioms Planar.Relay.Drawing.Built.payable
+#print axioms Planar.Relay.Drawing.Built.crossing
+#print axioms Planar.Relay.Drawing.Built.harbor
+#print axioms Planar.Relay.Angles.inspected
+#print axioms Planar.Relay.Mounted.difference
+#print axioms Planar.Relay.Drawing.Built.covered
+#print axioms Planar.Relay.Drawing.Built.scrutiny
+#print axioms Planar.Relay.Drawing.Built.traverse

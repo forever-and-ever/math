@@ -125,10 +125,20 @@ mathematical proof. The following are the Lean-checked components.
   above the stated input threshold, for every requested numerical
   allowance there is a physical reader with a finite funding table.
   Every legal phrase has an exact spelling on that same reader.
+- [RelayDefray](planar/Planar/RelayDefray.lean) evaluates the net change
+  in a proposed row. The remaining part of every write is delayed past
+  the cut, even when tests fail. [RelayDrawdown](planar/Planar/RelayDrawdown.lean)
+  pays for the exact affine remainder on every such branch. At the
+  [two comparisons](planar/Planar/RelayMirror.lean) the two tracks force
+  both signed discrepancies to vanish. With the stated bounds on
+  untested data, [RelayScrutiny](planar/Planar/RelayScrutiny.lean) thus
+  gives a panel for one frame: its continuation need only handle
+  retained legal plans at the next cut. [RelayHarbor](planar/Planar/RelayHarbor.lean)
+  handles a final marker with the specified affine residual.
 
-The [open formalization obligation](m3_2.html#verification) is to check
-the converse on arbitrary attempted readings, yielding a patrol on
-the funded reader, and give the computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
+The [open formalization obligation](m3_2.html#verification) is to assemble
+these local panels into a patrol on the funded reader and give the
+computable integer emitter. See [#12](https://github.com/forever-and-ever/math/issues/12).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ## Planar register and runs
