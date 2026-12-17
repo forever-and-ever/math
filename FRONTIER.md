@@ -123,6 +123,17 @@ prime. Two finite checks handle the rest. At each exception only finitely
 many positive rationals can reach 1; for N=3,4,6 this is not a decision
 for all targets.
 
+[D2-D13](SALVAGE.md#d2-d13-positive-shear-tails) gives an unconditional
+test for a rational dilation and a rotation of order three, four or six
+taking one of its rational fixed points to the other. The positive words
+already give a group. In contrast, the [rotation fold](audits/rotation-fold.md)
+uses a more general placement of the affine fixed point. Three controls
+cost two letters if the two affine maps satisfy the displayed relations
+and both possible starting points are handled. The order-six fold lets
+the affine maps contract over the reals while one is a unit at 3 and the
+other contracts there. What is missing is a test for all intervening
+rotations.
+
 Conditional on [Wang IV](references/wang-2026-arithmeticity-two-parabolic.md),
 Theorem 1.1, the test decides every case where the projective units are
 nondiscrete, have no common fixed point and contain a nonidentity

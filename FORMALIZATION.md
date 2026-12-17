@@ -171,6 +171,19 @@ The [argument for an unspecified level and the conditional group
 application](audits/positive-congruence-orbits.md) are outside Lean.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[ShearTurn](MatrixMortality/ShearTurn.lean) proves that a change of sign
+at every turn decreases the image of zero. `sweep` derives an entire
+signed lower shear group from two tails and an appropriate path.
+The [positive row construction](audits/positive-shear-tails.md) producing
+that path and the application to dilation and rotation are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
+[TorsionFold](MatrixMortality/TorsionFold.lean) proves the two equalities
+of word sets in the [rotation fold](audits/rotation-fold.md), up to nonzero
+scale. Claude Fable 5.2 supplied the argument and order-four example;
+Astra 6.3 supplied the order-six example and Lean verification. Elicited
+by @eternalism_4eva.
+
 ## Decidable border and two rank-two queries
 
 [`mortality_decidable`](MatrixMortality/Undecidability/MortalityDecision.lean)
