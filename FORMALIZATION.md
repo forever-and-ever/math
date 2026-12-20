@@ -222,6 +222,17 @@ semilinearity argument, reduction to the polynomial identities
 and computation reductions are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[ClockLoss](MatrixMortality/ClockLoss.lean) checks preservation
+of the coefficient maximum and the change of relative constant
+term in the [finite-place test](audits/clock-reduction.md).
+[ClockTame.reverse](MatrixMortality/ClockTame.lean) proves the
+opposite collision from the commutator order.
+[ClockToll](MatrixMortality/ClockToll.lean) checks the pole cost,
+the two-sided local product bound and the finite residue exclusions
+for [reciprocal transfers](audits/clock-gaps.md). The cycle argument,
+product formula and address rigidity are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 [ClockTrade.Passage.force](MatrixMortality/ClockTrade.lean) recovers
 all nine independent delays and the input from a single output
 mark in the [regular binary reduction](audits/clock-trades.md).

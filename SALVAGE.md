@@ -542,6 +542,8 @@ file owns the mathematical stock.
 | [`D2-O20`](#d2-o20-a-necessary-drop) | obstruction | without a repeller-to-attractor transition on a cycle, clock programs have semilinear reachability | audited; formalized core | active |
 | [`D2-O22`](#d2-o22-prime-dichotomy) | obstruction | a finite test detects mixed returns; without one, two hyperbolic letters force linear multiplicity and semilinear clock programs | audited; formalized core | active |
 | [`D2-O23`](#d2-o23-symbolic-affine-maps) | obstruction | decidable binary affine incidence over rational functions whenever one multiplier varies | audited; formalized core | active |
+| [`D2-O24`](#d2-o24-tame-reduction) | obstruction | a drop cannot lose a constant coefficient on a growing cycle | audited; formalized core | active |
+| [`D2-O25`](#d2-o25-reciprocal-gaps) | obstruction | a two-row reciprocal trade on the two-count matrices cannot alternate different mixed ratios with pure or alternating tails | audited; formalized core | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
@@ -24887,6 +24889,44 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/symbolic-affine.md),
   [pole estimate](MatrixMortality/PoleJet.lean),
   [two samples](MatrixMortality/SlopeProbe.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O24: Tame reduction
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: semilinear reachability in the D2-O18 model with
+  commensurate register bases, or commensurate ratios around
+  aligned cycles, when a good prime with distinct reduced axes
+  turns every drop into an opposite collision. A tame projective
+  image and nonscalar clocks suffice.
+- Use: D2-S33 has both a fork and a drop. Nevertheless clocks of
+  unequal counts modulo five and their powers, even with arbitrary
+  binary separators, yield only semilinear reachability.
+- Next: use scalar reductions with genuinely different axes, or
+  vary the number of powered blocks per move.
+- Artifacts: [proof](audits/clock-reduction.md),
+  [coefficient loss](MatrixMortality/ClockLoss.lean),
+  [commutator](MatrixMortality/ClockTame.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O25: Reciprocal gaps
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: D2-S37 transfer identities on D2-S33, with eventually
+  pure or eventually alternating seeds and any periodic centers.
+  On three consecutive rows returning to the first seed and gap,
+  two eventually pure seeds are impossible. Otherwise every mixed
+  period has equal block counts.
+- Use: independent of word and period length, including clocks
+  scalar modulo 181.
+- Next: change the gaps on successive visits or construct binary
+  letters with other local heights.
+- Artifacts: [proof](audits/clock-gaps.md),
+  [pole and gap bounds](MatrixMortality/ClockToll.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O18: Clock programs

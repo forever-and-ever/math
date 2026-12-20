@@ -143,6 +143,15 @@ for each sign, with no bound on total length. The open step is to
 control the other differences in the two surviving classes, or use
 the continuations to enforce a computation.
 
+[D2-O24](SALVAGE.md#d2-o24-tame-reduction) turns that same
+prime into an obstruction to computation. Both a fork and a drop
+exist, but the drop would lose a coefficient modulo 181 on a
+cycle with increasing register weight. This gives semilinearity
+for clocks with unequal block counts modulo five and their powers,
+even with different register bases. To escape the test the program
+needs a clock with equal counts modulo five that is not just a
+power of a tested clock.
+
 [D2-S36](SALVAGE.md#d2-s36-grid-and-stack) gives a different pair
 with **exactly the product order on ℕ²**, even for unrestricted
 words. One letter and one palindrome commute and scale by
@@ -161,6 +170,14 @@ allowing a transfer from one register to another with no external
 tests. In an unrestricted binary realization the extra words must
 not give false transfers. Clearing denominators preserves the
 chosen digits but changes which other gaps are available.
+
+[D2-O25](SALVAGE.md#d2-o25-reciprocal-gaps) blocks the direct
+two-row transfer on D2-S33 even for periods invisible modulo 181.
+With eventually pure seeds three successive transfers cannot
+return to the first gap. Allowing eventually alternating seeds
+still forces every mixed period to have equal counts. A longer
+cycle with different gaps, or a different binary pair, could
+escape this restriction.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups
