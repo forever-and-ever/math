@@ -541,6 +541,7 @@ file owns the mathematical stock.
 | [`D2-O20`](#d2-o20-a-necessary-drop) | obstruction | without a repeller-to-attractor transition on a cycle, clock programs have semilinear reachability | audited; formalized core | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
+| [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24987,6 +24988,33 @@ addresses, without external control.
 
 **Artifacts:** [proof](audits/clock-poles.md) and
 [Lean](MatrixMortality/ClockCut.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S35: Five phases
+
+**Kind:** unrestricted incidence
+
+**Evidence:** formalized
+
+**Disposition:** active
+
+At either reciprocal of D2-S33 a finite code must have excess of
+first over second blocks congruent to zero or one modulo five. At
+bias zero, with positive total count, the minus target in the band
+−2 ≤ i−j ≤ 5 is reached exactly for i−j in {1,2}. The plus target
+in −4 ≤ i−j ≤ 3 is reached exactly for i−j in {−1,0}.
+
+**Scope:** unbounded binary words at the indicated targets.
+The congruence applies to all count differences and written biases.
+
+**Use:** reject entire families of continuations in D2-S34, including
+ones with cycles. The third prime sees only twelve projective points.
+
+**Next:** separate the successful differences from their other lifts
+modulo five, or exhibit a hit in a different lift.
+
+**Artifacts:** [proof](audits/clock-phase.md) and
+[Lean](MatrixMortality/ClockPhase.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

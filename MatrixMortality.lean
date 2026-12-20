@@ -115,7 +115,7 @@ import MatrixMortality.ReturnClosure
 import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.ReciprocalTransfer
 import MatrixMortality.RunBarrier
-import MatrixMortality.ClockCut
+import MatrixMortality.ClockPhase
 import MatrixMortality.ClockLatch
 import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath

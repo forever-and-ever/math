@@ -4,7 +4,7 @@ import MatrixMortality.PairedRank
 import MatrixMortality.ProjectiveCollatz
 import MatrixMortality.ReciprocalTransfer
 import MatrixMortality.RunBarrier
-import MatrixMortality.ClockCut
+import MatrixMortality.ClockPhase
 import MatrixMortality.ClockLatch
 import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath

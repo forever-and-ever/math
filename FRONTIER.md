@@ -125,9 +125,12 @@ the change of bit takes its reciprocal up to affine terms.
 [D2-S34](SALVAGE.md#d2-s34-exact-pole-tests) reads the final
 block on finite codes. One orientation requires an exact pole:
 every nonzero error restarts the clocks and forces a contradiction.
-The other forces 010 or 101. The open step is to control those
-continuations well enough to enforce a computation or decide the
-resulting language.
+The other forces 010 or 101. [D2-S35](SALVAGE.md#d2-s35-five-phases)
+excludes three of the five possible differences of the block counts
+modulo five. With bias zero this settles eight consecutive differences
+for each sign, with no bound on total length. The open step is to
+control the other differences in the two surviving classes, or use
+the continuations to enforce a computation.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

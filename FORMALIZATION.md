@@ -244,6 +244,14 @@ codes. `Crossed.minus_third` and `Crossed.plus_third` identify the
 third bit and residual language in the other orientation.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[Crossed.Phase.gate](MatrixMortality/ClockPhase.lean) checks the
+[twelve-point orbit](audits/clock-phase.md) modulo 181 and excludes
+three of the five phases at either reciprocal. `Crossed.register_phase`
+applies this to both signed targets with any written bias.
+`Crossed.near_diagonal` decides incidence on eight diagonals per sign
+at bias zero.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates
