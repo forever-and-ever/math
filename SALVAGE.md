@@ -537,6 +537,9 @@ file owns the mathematical stock.
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
 | [`D2-S31`](#d2-s31-binary-exponent-reader) | controlled incidence | one-counter control of two strictly positive matrices makes hitting a fixed unary orbit undecidable | audited; formalized core | active |
 | [`D2-S32`](#d2-s32-two-positive-matrices) | controlled incidence | a fixed regular language on two strictly positive matrices makes reaching a fixed positive line undecidable | audited; formalized core | active |
+| [`D2-S33`](#d2-s33-two-prescribed-counts) | unrestricted incidence | a rational target forces both block counts before a reciprocal on two fixed nonnegative matrices | formalized | active |
+| [`D2-O20`](#d2-o20-a-necessary-drop) | obstruction | without a repeller-to-attractor transition on a cycle, clock programs have semilinear reachability | audited; formalized core | active |
+| [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24927,6 +24930,35 @@ the data encoding.
 
 **Artifacts:** [construction](audits/clock-trades.md) and
 [scalar verification](MatrixMortality/ClockTrade.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S33: Two prescribed counts
+
+**Kind:** unrestricted incidence
+
+**Evidence:** formalized
+
+**Disposition:** active
+
+The return words to a fixed rational line are precisely the products
+of 001 and 110. For a family of finite addresses, every successful
+word must use prescribed counts of both blocks and then a specified
+pair 01 or 10. In peeling order the blocks write an affine code and
+the pair takes a reciprocal up to affine terms.
+
+**Scope:** two fixed nonnegative rational projectivities, positive
+source, arbitrary binary words. The residual address need not be
+another member of the family.
+
+**Use:** two primes measure the counts at rates (2,1) and (1,2).
+The real coordinate rules out longer runs and forces enough
+alternation to refute premature exits at the other prime.
+
+**Next:** characterize the unrestricted continuations at the
+reciprocal of each affine code.
+
+**Artifacts:** [proof](audits/crossed-clocks.md) and
+[Lean](MatrixMortality/ClockLanguage.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

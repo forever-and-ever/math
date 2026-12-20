@@ -116,11 +116,15 @@ the orbit closure. For the specific pair of D2-S32 **every**
 real point in the interval and every finite list of prime targets
 can be approximated together. Nevertheless [3:5] cannot reach [1:3].
 
-For M₂(3), the remaining two nonsingular maps must do both jobs.
-A pair with a common fixed point cannot directly supply the non-affine
-operation in this coordinate. One possible route is to seek affine
-*return words*: products that bring a distinguished point back, while
-other products of the same two maps change the denominator.
+[D2-S33](SALVAGE.md#d2-s33-two-prescribed-counts) forces two
+independent counts on **unrestricted** words. Two nonnegative
+matrices have a line whose return language is exactly (001|110)*.
+Off that line a rational target prescribes the counts of 001
+and 110 before the first 01 or 10. The order writes a number;
+the change of bit takes its reciprocal up to affine terms.
+The open step is to read that number with the suffix while
+preventing shortcuts. The two counts alone do not enforce a
+language of computations.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

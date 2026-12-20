@@ -230,6 +230,14 @@ and the exact reading on countdown rows are also checked. The word
 multiplications, graph simulation and reduction are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[Crossed.two_counts](MatrixMortality/ClockLanguage.lean) proves the
+[exact language identity](audits/crossed-clocks.md) for every binary
+word on the two rational projectivities. The theorem includes signed
+counts with nonnegative sum and both poles of the reciprocal;
+`Crossed.source_language` characterizes all returns to the source.
+The proof checks both prime observers and the real inequalities.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates
