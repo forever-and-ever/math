@@ -540,6 +540,7 @@ file owns the mathematical stock.
 | [`D2-S33`](#d2-s33-two-prescribed-counts) | unrestricted incidence | a rational target forces both block counts before a reciprocal on two fixed nonnegative matrices | formalized | active |
 | [`D2-O20`](#d2-o20-a-necessary-drop) | obstruction | without a repeller-to-attractor transition on a cycle, clock programs have semilinear reachability | audited; formalized core | active |
 | [`D2-O22`](#d2-o22-prime-dichotomy) | obstruction | a finite test detects mixed returns; without one, two hyperbolic letters force linear multiplicity and semilinear clock programs | audited; formalized core | active |
+| [`D2-O23`](#d2-o23-symbolic-affine-maps) | obstruction | decidable binary affine incidence over rational functions whenever one multiplier varies | audited; formalized core | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
@@ -24845,6 +24846,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   [escape](MatrixMortality/PrimeEscape.lean),
   [blocks](MatrixMortality/PrimeReturn.lean),
   [independence](MatrixMortality/PrimeCylinder.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O23: Symbolic affine maps
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: two invertible affine maps over a rational function field
+  over ℚ with at least one nonconstant multiplier. Unrestricted
+  incidence is decidable. With multiplicatively independent
+  multipliers one can compute a finite automaton for all witnesses.
+- Use: rules out a binary affine simulation based on identities in a
+  free radix, even with nonmonomial multipliers and rational endpoints
+  in the parameters. The proof bounds intermediate Laurent degrees
+  by logarithmic coefficient size and coefficient size by polynomial
+  degree in the independent one-variable case.
+- Next: for an affine construction exploit equality only after
+  specialization, or leave this class via a change of denominator.
+- Artifacts: [proof](audits/symbolic-affine.md),
+  [pole estimate](MatrixMortality/PoleJet.lean),
+  [two samples](MatrixMortality/SlopeProbe.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O18: Clock programs

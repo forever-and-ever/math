@@ -240,6 +240,15 @@ real interval tests. The graph simulation, specialization of the
 parameters and assembly into an undecidability proof are ordinary
 arguments. Astra 6.3, elicited by @eternalism_4eva.
 
+[PoleJet.growth](MatrixMortality/PoleJet.lean) checks the finite
+difference estimate on power series in the
+[symbolic affine theorem](audits/symbolic-affine.md).
+[SlopeProbe.separation](MatrixMortality/SlopeProbe.lean) bounds
+the difference between two logarithmic slopes along a common word
+in either time direction. The coefficient and sampling arguments
+and decision procedure are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 The [prime dichotomy](audits/prime-dichotomy.md) uses
 [PrimeDescent](MatrixMortality/PrimeDescent.lean) for termination
 and the mixed spelling and [PrimeAxes](MatrixMortality/PrimeAxes.lean)

@@ -169,6 +169,16 @@ growth. Swapping two consecutive transfers writes control information
 without changing the net transfer. The two orders both double the control
 residue, so the switches of a word write a binary number.
 
+[D2-O23](SALVAGE.md#d2-o23-symbolic-affine-maps) excludes a symbolic
+binary affine construction. Over rational functions in any number of
+indeterminates, point reachability for two invertible affine maps is
+decidable as soon as one multiplier varies. With multiplicatively
+independent multipliers the successful words even form a computable
+regular language. This rules out using an indeterminate radix and
+verifying all positive instances by identities before specializing it.
+A fixed numerical radix can still introduce carries absent from every
+formal reading.
+
 At low counts, [coprime residue maps](MatrixMortality/CoprimeBranches.lean) give a
 different test: a four-branch integer point orbit is represented by five matrices.
 The reduction alone says nothing about decidability of that orbit class. The dated

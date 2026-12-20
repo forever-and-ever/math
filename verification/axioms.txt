@@ -8194,3 +8194,5 @@
 'MatrixMortality.Digit.Window.withdraw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Digit.Window.deposit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Digit.Window.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PoleJet.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.SlopeProbe.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

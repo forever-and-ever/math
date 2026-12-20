@@ -125,6 +125,8 @@ import MatrixMortality.ClockTrade
 import MatrixMortality.DigitAlarm
 import MatrixMortality.DigitParse
 import MatrixMortality.DigitTrade
+import MatrixMortality.PoleJet
+import MatrixMortality.SlopeProbe
 import MatrixMortality.PrimeAxes
 import MatrixMortality.PrimeDescent
 import MatrixMortality.PrimeEscape
