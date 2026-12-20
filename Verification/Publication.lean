@@ -11,6 +11,9 @@ import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath
 import MatrixMortality.ClockTariff
 import MatrixMortality.ClockTrade
+import MatrixMortality.DigitAlarm
+import MatrixMortality.DigitParse
+import MatrixMortality.DigitTrade
 import MatrixMortality.PrimeAxes
 import MatrixMortality.PrimeDescent
 import MatrixMortality.PrimeEscape

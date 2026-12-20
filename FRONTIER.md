@@ -152,6 +152,16 @@ the top pair and push new pairs. It cannot delete a pair or alter
 buried data. This gives repeated independent comparisons but no
 way yet to transfer the stored values to a later comparison.
 
+[D2-S37](SALVAGE.md#d2-s37-fixed-numerator) needs only **one
+fixed set of allowed gaps**. A fixed integer C and finitely many
+positive digits d give undecidable point reachability under
+z ↦ C/(d+z), with a fixed target. Every digit can follow every
+digit. A prime and the real interval together force both counts,
+allowing a transfer from one register to another with no external
+tests. In an unrestricted binary realization the extra words must
+not give false transfers. Clearing denominators preserves the
+chosen digits but changes which other gaps are available.
+
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups
 and back again, multiplying by 55 per instruction to pay for the unwanted

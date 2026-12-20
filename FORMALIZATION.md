@@ -230,6 +230,16 @@ and the exact reading on countdown rows are also checked. The word
 multiplications, graph simulation and reduction are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+The [fixed-numerator reduction](audits/continued-fraction-digits.md)
+uses [Digit.alarm](MatrixMortality/DigitAlarm.lean) and
+[Digit.Atlas.parse](MatrixMortality/DigitParse.lean) to extract
+a prefix of the prescribed length from an arbitrary digit word
+under local residue conditions. [Digit.Window](MatrixMortality/DigitTrade.lean)
+checks both trades and the pulse output under the length and
+real interval tests. The graph simulation, specialization of the
+parameters and assembly into an undecidability proof are ordinary
+arguments. Astra 6.3, elicited by @eternalism_4eva.
+
 The [prime dichotomy](audits/prime-dichotomy.md) uses
 [PrimeDescent](MatrixMortality/PrimeDescent.lean) for termination
 and the mixed spelling and [PrimeAxes](MatrixMortality/PrimeAxes.lean)

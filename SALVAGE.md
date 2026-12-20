@@ -544,6 +544,7 @@ file owns the mathematical stock.
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
 | [`D2-S36`](#d2-s36-grid-and-stack) | unrestricted incidence | two positive matrices induce the product order on ℕ² and the exact push order on stacks of pairs | formalized | active |
+| [`D2-S37`](#d2-s37-fixed-numerator) | undecidability | one integer numerator and freely concatenated digits from a fixed finite set | audited; parser and transfer core formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25076,6 +25077,36 @@ In this encoding reachability between two explicit stacks is decidable.
 [reading](MatrixMortality/SpindleRack.lean),
 [stack](MatrixMortality/SpindleOrder.lean) and
 [integer matrices](MatrixMortality/SpindleMatrices.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S37: Fixed numerator
+
+**Kind:** undecidability
+
+**Evidence:** audited; parser and transfer core formalized
+
+**Disposition:** active
+
+For some fixed positive integer C and finite set of positive
+integer digits D, the maps z ↦ C/(d+z) with d in D give undecidable
+reachability of a single fixed positive rational from a given
+positive rational. Any digit may follow any digit.
+
+**Scope:** in the binary alphabet of addition by one and z ↦ C/z,
+each reciprocal must follow a run of additions of length in D and
+the word must end at a block boundary.
+
+**Use:** a prime forces the number of ordinary links, changing
+the next residue at timeout. The real interval forces the split
+between two scales. A pulse takes the reciprocal of the remaining
+error and repeats the test with the new index.
+
+**Next:** implement the finite choices with two unrestricted
+projectivities, excluding every unintended gap and partial block.
+
+**Artifacts:** [reduction](audits/continued-fraction-digits.md),
+[parser](MatrixMortality/DigitParse.lean) and
+[trade](MatrixMortality/DigitTrade.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing
