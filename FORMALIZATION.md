@@ -230,6 +230,20 @@ and the exact reading on countdown rows are also checked. The word
 multiplications, graph simulation and reduction are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+The [prime dichotomy](audits/prime-dichotomy.md) uses
+[PrimeDescent](MatrixMortality/PrimeDescent.lean) for termination
+and the mixed spelling and [PrimeAxes](MatrixMortality/PrimeAxes.lean)
+for trace and domain inequalities. [PrimeWidth](MatrixMortality/PrimeWidth.lean)
+counts words under a delayed separation hypothesis, verified on
+the normalized projective line in [PrimeEscape](MatrixMortality/PrimeEscape.lean).
+[PrimeReturn](MatrixMortality/PrimeReturn.lean) excludes compact
+products of the normalized blocks. [PrimeCylinder](MatrixMortality/PrimeCylinder.lean)
+proves dense avoidance and independence of a returning projection
+in a compact minimal system. The local normal forms, free group
+argument, semilinearity consequence, finite test and identification
+of the group closures are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 [Crossed.two_counts](MatrixMortality/ClockLanguage.lean) proves the
 [exact language identity](audits/crossed-clocks.md) for every binary
 word on the two rational projectivities. The theorem includes signed

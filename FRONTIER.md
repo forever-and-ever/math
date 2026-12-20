@@ -116,6 +116,17 @@ the orbit closure. For the specific pair of D2-S32 **every**
 real point in the interval and every finite list of prime targets
 can be approximated together. Nevertheless [3:5] cannot reach [1:3].
 
+[D2-O22](SALVAGE.md#d2-o22-prime-dichotomy) gives a finite
+test at every prime for two letters without a common eigenline.
+If both have noncompact powers, either a mixed product restores
+local inverses, or there are only linearly many words of each
+length to any given target and the clock program is semilinear.
+For strictly positive letters each unbounded prime with a mixed
+return contributes a full independent projective line in every
+joint minimal set. This leaves one case for one-way prime tests
+in a nonsemilinear program: **one compact letter**, no power of
+it followed by the other having compact powers.
+
 [D2-S33](SALVAGE.md#d2-s33-two-prescribed-counts) forces two
 independent counts on **unrestricted** words. Two nonnegative
 matrices have a line whose return language is exactly (001|110)*.

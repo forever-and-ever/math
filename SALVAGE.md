@@ -539,6 +539,7 @@ file owns the mathematical stock.
 | [`D2-S32`](#d2-s32-two-positive-matrices) | controlled incidence | a fixed regular language on two strictly positive matrices makes reaching a fixed positive line undecidable | audited; formalized core | active |
 | [`D2-S33`](#d2-s33-two-prescribed-counts) | unrestricted incidence | a rational target forces both block counts before a reciprocal on two fixed nonnegative matrices | formalized | active |
 | [`D2-O20`](#d2-o20-a-necessary-drop) | obstruction | without a repeller-to-attractor transition on a cycle, clock programs have semilinear reachability | audited; formalized core | active |
+| [`D2-O22`](#d2-o22-prime-dichotomy) | obstruction | a finite test detects mixed returns; without one, two hyperbolic letters force linear multiplicity and semilinear clock programs | audited; formalized core | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
@@ -24818,6 +24819,32 @@ on an open condition in these places.
 **Artifacts:** [proof](audits/clock-closure.md) and
 [exact exclusion](MatrixMortality/ClockLatch.lean).
 Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O22: Prime dichotomy
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: two projectivities over the rationals with no common
+  eigenline over the algebraic closure. A finite test detects a
+  mixed word of compact powers at a prime. In its absence two
+  hyperbolic letters bound the number of length-n witnesses by
+  a linear function, and force semilinearity in D2-O18. For
+  strictly positive letters, every unbounded prime with a mixed
+  return splits off a full projective line in every joint minimal
+  set, simultaneously for any finite list of places.
+- Use: a nonsemilinear clock program needing directed prime
+  constraints must use exactly one compact letter there.
+- Next: analyze the separated products of blocks consisting of a
+  variable compact power and one hyperbolic letter.
+- Artifacts: [proof](audits/prime-dichotomy.md),
+  [descent](MatrixMortality/PrimeDescent.lean),
+  [domains](MatrixMortality/PrimeAxes.lean),
+  [count](MatrixMortality/PrimeWidth.lean),
+  [escape](MatrixMortality/PrimeEscape.lean),
+  [blocks](MatrixMortality/PrimeReturn.lean),
+  [independence](MatrixMortality/PrimeCylinder.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O18: Clock programs
 

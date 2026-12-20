@@ -11,6 +11,11 @@ import MatrixMortality.ClockMesh
 import MatrixMortality.ClockPath
 import MatrixMortality.ClockTariff
 import MatrixMortality.ClockTrade
+import MatrixMortality.PrimeAxes
+import MatrixMortality.PrimeDescent
+import MatrixMortality.PrimeEscape
+import MatrixMortality.PrimeReturn
+import MatrixMortality.PrimeCylinder
 import MatrixMortality.ReturnClosure
 import MatrixMortality.ReturnGuardBoundary
 import MatrixMortality.ReturnGuardDynamics
