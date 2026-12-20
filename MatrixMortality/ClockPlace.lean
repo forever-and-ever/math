@@ -104,25 +104,35 @@ theorem fits_zero : f.Fits 0 := ⟨0,rfl,.inl (dvd_zero _)⟩
 theorem fits_one : f.Fits 1 :=
   ⟨1,rfl,.inr (by rw [sub_self]; exact dvd_zero _)⟩
 
-theorem Fits.left {f : Place} {y : ℚ} (h : f.Fits y) :
-    f.Fits (1-f.r^2/span f.r*y) := by
-  obtain ⟨t,rfl,_⟩ := h
+theorem whole_left {f : Place} (x : f.ring) :
+    ∃ y : f.ring, (y : ℚ) = 1-f.r^2/span f.r*x ∧ f.key^2 ∣ y-1 := by
   let z : f.ring := ⟨1/span f.r, f.unit⟩
-  refine ⟨1+f.key^2*(-z*t),?_,.inr ⟨-z*t,by ring⟩⟩
+  refine ⟨1-f.key^2*z*x,?_,⟨-z*x,by ring⟩⟩
   push_cast
   unfold key z
   simp only
   ring
 
-theorem Fits.right {f : Place} {y : ℚ} (h : f.Fits y) :
-    f.Fits (-(f.r/span f.r)*(y-1)) := by
-  obtain ⟨t,rfl,_⟩ := h
+theorem whole_right {f : Place} (x : f.ring) :
+    ∃ y : f.ring, (y : ℚ) = -(f.r/span f.r)*((x : ℚ)-1) ∧ f.key ∣ y := by
   let z : f.ring := ⟨1/span f.r, f.unit⟩
-  refine ⟨f.key*(-z*(t-1)),?_,.inl ⟨-z*(t-1),rfl⟩⟩
+  refine ⟨f.key*(z*(1-x)),?_,dvd_mul_right _ _⟩
   push_cast
   unfold key z
   simp only
   ring
+
+theorem Fits.left {f : Place} {y : ℚ} (h : f.Fits y) :
+    f.Fits (1-f.r^2/span f.r*y) := by
+  obtain ⟨t,rfl,_⟩ := h
+  obtain ⟨z,hz,d⟩ := whole_left t
+  exact ⟨z,hz,.inr d⟩
+
+theorem Fits.right {f : Place} {y : ℚ} (h : f.Fits y) :
+    f.Fits (-(f.r/span f.r)*(y-1)) := by
+  obtain ⟨t,rfl,_⟩ := h
+  obtain ⟨z,hz,d⟩ := whole_right t
+  exact ⟨z,hz,.inl d⟩
 
 theorem lift (w : List Bool) :
     orbit f.r w * ↑(Jet.scan f.key w).d =

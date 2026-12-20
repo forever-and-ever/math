@@ -122,9 +122,12 @@ matrices have a line whose return language is exactly (001|110)*.
 Off that line a rational target prescribes the counts of 001
 and 110 before the first 01 or 10. The order writes a number;
 the change of bit takes its reciprocal up to affine terms.
-The open step is to read that number with the suffix while
-preventing shortcuts. The two counts alone do not enforce a
-language of computations.
+[D2-S34](SALVAGE.md#d2-s34-exact-pole-tests) reads the final
+block on finite codes. One orientation requires an exact pole:
+every nonzero error restarts the clocks and forces a contradiction.
+The other forces 010 or 101. The open step is to control those
+continuations well enough to enforce a computation or decide the
+resulting language.
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

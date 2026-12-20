@@ -238,6 +238,12 @@ counts with nonnegative sum and both poles of the reciprocal;
 The proof checks both prime observers and the real inequalities.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[Crossed.minus_cut and plus_cut](MatrixMortality/ClockCut.lean)
+prove the [exact pole tests](audits/clock-poles.md) on finite block
+codes. `Crossed.minus_third` and `Crossed.plus_third` identify the
+third bit and residual language in the other orientation.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates

@@ -71,7 +71,7 @@ private theorem growth (n k : ℕ) :
   exact le_trans (le_of_eq (by ring)) (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left inc (pow_nonneg hs.le n)) (pow_nonneg hr.le k))
 
-private theorem above (m k : ℕ) (h : m ≤ n) (hu : u ≤ k+3*(n-m)) :
+theorem above (m k : ℕ) (h : m ≤ n) (hu : u ≤ k+3*(n-m)) :
     span rate ^ m / rate ^ k ≤ span rate ^ n / rate ^ u := by
   have hr := rate_pos
   have hs : 0 < span rate := by norm_num [span, tri, rate]
@@ -86,7 +86,7 @@ private theorem above (m k : ℕ) (h : m ≤ n) (hu : u ≤ k+3*(n-m)) :
     rw [Nat.mul_succ, ← Nat.add_assoc]
     exact le_trans ih (growth (m+j) (k+3*j))
 
-private theorem nearby (h : Reads rate w t) (ht : 46 < t ∨ t < -46) :
+theorem nearby (h : Reads rate w t) (ht : 32 < t ∨ t < -32) :
     4/5 < orbit rate w ∧ orbit rate w < 6/5 := by
   have eq := h
   unfold Reads at eq
@@ -118,19 +118,12 @@ theorem Reads.close (h : Reads rate w (t+polarity b*span rate^n/rate^u))
     simp only [polarity, ↓reduceIte, neg_one_mul, neg_div]
     linarith
 
-theorem Reads.left_change
-    (h : Reads rate (false :: true :: w) (t+polarity false*span rate^n/rate^u))
-    (ht : 0 ≤ t) (hn : 2 ≤ n) (hu : u+1 = 3*n) : False := by
-  have h₀ := above 2 5 hn (show u ≤ 5+3*(n-2) by omega)
-  have h₁ : 8 < span rate^n/rate^u := lt_of_lt_of_le (by norm_num [span, tri, rate]) h₀
-  have addr := h
-  simp only [polarity, Bool.false_eq_true, ↓reduceIte, one_mul] at addr
+theorem Reads.low_gate (h : Reads rate (false :: true :: w) t) (ht : 8 < t) : False := by
   have lower : 1/2 < orbit rate (false :: true :: w) := by
-    have eq := addr
+    have eq := h
     unfold Reads at eq
     generalize orbit rate (false :: true :: w) = x at eq ⊢
-    generalize span rate^n/rate^u = a at h₁ eq
-    refine lt_of_mul_lt_mul_left (a := t+a+rate^2) ?_ ?_
+    refine lt_of_mul_lt_mul_left (a := t+rate^2) ?_ ?_
     · norm_num [rate] at eq ⊢
       linarith
     · norm_num [rate]
@@ -144,7 +137,16 @@ theorem Reads.left_change
     linarith
   exact lt_asymm lower upper
 
-private theorem force_pair (h : 7 < 1/orbit rate w) :
+theorem Reads.left_change
+    (h : Reads rate (false :: true :: w) (t+polarity false*span rate^n/rate^u))
+    (ht : 0 ≤ t) (hn : 2 ≤ n) (hu : u+1 = 3*n) : False := by
+  have h₀ := above 2 5 hn (show u ≤ 5+3*(n-2) by omega)
+  have h₁ : 8 < span rate^n/rate^u := lt_of_lt_of_le (by norm_num [span, tri, rate]) h₀
+  refine h.low_gate ?_
+  simp only [polarity, Bool.false_eq_true, ↓reduceIte, one_mul]
+  linarith
+
+private theorem force_pair (h : 13/2 < 1/orbit rate w) :
     ∃ v, w = false :: true :: v := by
   have small := (lt_div_iff₀ (orbit_pos rate_pos w)).mp h
   match w with
@@ -158,7 +160,7 @@ private theorem force_pair (h : 7 < 1/orbit rate w) :
     have big := fall_order (orbit_pos rate_pos (false :: v)).le
       (fall_order (y := 0) le_rfl (orbit_pos rate_pos v))
     change lead rate (lead rate 0) < orbit rate (false :: false :: v) at big
-    have bound : 1/7 < lead rate (lead rate 0) := by norm_num [lead, rate]
+    have bound : 2/13 < lead rate (lead rate 0) := by norm_num [lead, rate]
     linarith
   | false :: true :: v => exact ⟨v,rfl⟩
 
@@ -171,7 +173,7 @@ private theorem peeling (w : List Bool) :
   field_simp
   ring
 
-private theorem force_volley (h : 11*rate^n-4 < 1/orbit rate w) :
+theorem force_volley (h : 39/4*rate^n-13/4 < 1/orbit rate w) :
     ∃ v, w = Jet.volley false (n+1) v := by
   induction n generalizing w with
   | zero =>
@@ -182,20 +184,19 @@ private theorem force_volley (h : 11*rate^n-4 < 1/orbit rate w) :
     obtain ⟨w,rfl⟩ := force_pair (w := w) (by linarith)
     have step := h
     rw [peeling, pow_succ] at step
-    have tail : 11*rate^n-4 < 1/orbit rate w := by
+    have tail : 39/4*rate^n-13/4 < 1/orbit rate w := by
       unfold rate at step ⊢
       linarith
     obtain ⟨v,hv⟩ := ih tail
     exact ⟨v,by rw [hv]; rfl⟩
 
-private theorem recoil
-    (h : Reads rate (true :: false :: w) (t+polarity true*span rate^n/rate^1)) :
-    1/orbit rate w = (span rate^n-rate*(t+rate^2))/tri rate := by
+theorem Reads.recoil {a : ℚ}
+    (h : Reads rate (true :: false :: w) (t+polarity true*a/rate)) :
+    1/orbit rate w = (a-rate*(t+rate^2))/tri rate := by
   have px := orbit_pos rate_pos w
   have eq := h
-  simp only [polarity, ↓reduceIte, pow_one, Reads, orbit, turn, lead] at eq
+  simp only [polarity, ↓reduceIte, Reads, orbit, turn, lead] at eq
   generalize orbit rate w = x at px eq ⊢
-  generalize span rate^n = a at eq ⊢
   norm_num [rate, tri] at eq ⊢
   field_simp at eq ⊢
   linarith
@@ -204,7 +205,7 @@ theorem Reads.two_pairs
     (h : Reads rate (true :: false :: w) (t+polarity true*span rate^2/rate^1))
     (ht : t ≤ 1) : ∃ v, w = false :: true :: false :: true :: v := by
   refine force_volley (n := 1) ?_
-  rw [recoil h]
+  rw [recoil (a := span rate^2) (w := w) (t := t) (by simpa using h)]
   norm_num [rate, span, tri]
   linarith
 
@@ -230,9 +231,11 @@ theorem Reads.many_pairs
     (ht : 0 ≤ t ∧ t ≤ 1) (hn : 3 ≤ n) :
     ∃ v, w = Jet.volley false (3*n+2) v := by
   refine force_volley (n := 3*n+1) ?_
-  rw [recoil h]
+  rw [recoil (a := span rate^(n+1)) (w := w) (t := t) (by simpa using h)]
   obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [Nat.add_comm 3 j]
-  exact reach j ht
+  have step := reach j ht
+  have large : 1 ≤ rate^(3*(j+3)+1) := one_le_pow₀ (by norm_num [rate])
+  linarith
 
 end MatrixMortality.Crossed

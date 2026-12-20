@@ -540,6 +540,7 @@ file owns the mathematical stock.
 | [`D2-S33`](#d2-s33-two-prescribed-counts) | unrestricted incidence | a rational target forces both block counts before a reciprocal on two fixed nonnegative matrices | formalized | active |
 | [`D2-O20`](#d2-o20-a-necessary-drop) | obstruction | without a repeller-to-attractor transition on a cycle, clock programs have semilinear reachability | audited; formalized core | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
+| [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24959,6 +24960,33 @@ reciprocal of each affine code.
 
 **Artifacts:** [proof](audits/crossed-clocks.md) and
 [Lean](MatrixMortality/ClockLanguage.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S34: Exact pole tests
+
+**Kind:** unrestricted incidence
+
+**Evidence:** formalized
+
+**Disposition:** active
+
+With a finite block code as bias in D2-S33 the final block
+constrains the reciprocal. For the minus target, 001 requires an
+exact pole, while 110 forces the exit to continue to 010. Exchange
+the blocks and complement the bits for the plus target.
+
+**Scope:** all binary words at the indicated targets. The finite
+addresses after 010 and 101 still have unrestricted suffixes.
+
+**Use:** a nonzero gap from the required pole factors into block
+scales and a unit. This initiates a second pass whose last column
+requires incompatible digits at the two primes.
+
+**Next:** decide or simulate further passes from the two remaining
+addresses, without external control.
+
+**Artifacts:** [proof](audits/clock-poles.md) and
+[Lean](MatrixMortality/ClockCut.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

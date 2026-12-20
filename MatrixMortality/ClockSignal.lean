@@ -35,7 +35,7 @@ private theorem crest (r : R) (w : List Bool) :
   obtain ⟨z,hz⟩ := Jet.den r w
   exact ⟨1+r+(1+r+r^2)*z, by rw [hz]; ring⟩
 
-private theorem ridge (r : R) (n : ℕ) : ∃ c, summit r^n = 1+r*c := by
+theorem ridge (r : R) (n : ℕ) : ∃ c, summit r^n = 1+r*c := by
   induction n with
   | zero => exact ⟨0,by simp⟩
   | succ n ih =>
@@ -59,6 +59,42 @@ theorem Signal.shift [IsDomain R] (h : Signal r w b n (u+1) t) (f : Sharp r) :
   rw [pow_succ]
   linear_combination eq
 
+theorem Sharp.leading [IsDomain R] (f : Sharp r) {k : ℕ} {a z x : R}
+    (h : r^k*(1+r*a)+(polarity b+r*z)*x = 0) :
+    Initial r x k (-polarity b) := by
+  let s := polarity (R := R) b
+  have hs : s*s = 1 := by cases b <;> simp [s, polarity]
+  have eq : r^k*(1+r*a)+(s+r*z)*x = 0 := h
+  have cop : IsCoprime r (s+r*z) :=
+    ⟨-s*z, s, by linear_combination hs⟩
+  have dvd : r^k ∣ x := cop.pow_left.dvd_of_dvd_mul_left
+    ⟨-(1+r*a), by linear_combination eq⟩
+  obtain ⟨y,hx⟩ := dvd
+  have key : 1+r*a+(s+r*z)*y = 0 := by
+    refine mul_left_cancel₀ (pow_ne_zero k f.nz) ?_
+    rw [hx] at eq
+    linear_combination eq
+  refine ⟨-s*(a+z*y), ?_⟩
+  rw [hx]
+  change r^k*y = r^k*(-s+r*(-s*(a+z*y)))
+  linear_combination r^k*s*key - r^k*y*hs
+
+theorem Initial.high [IsDomain R] {x : R} (h : Initial r x u (-polarity b)) (f : Sharp r)
+    (d : Initial r x 0 1) : u = 0 ∧ b = true := by
+  obtain ⟨hu,hs⟩ := h.unique f d (f.sign _) f.one
+  refine ⟨hu, ?_⟩
+  cases b
+  · exact False.elim (f.two (by convert dvd_neg.mpr hs using 1; unfold polarity; simp; ring))
+  · rfl
+
+theorem Initial.low [IsDomain R] {x : R} (h : Initial r x u (-polarity b)) (f : Sharp r)
+    (d : Initial r x 2 (-1)) : u = 2 ∧ b = false := by
+  obtain ⟨hu,hs⟩ := h.unique f d (f.sign _) f.negOne
+  refine ⟨hu, ?_⟩
+  cases b
+  · rfl
+  · exact False.elim (f.two (by convert hs using 1; unfold polarity; simp; ring))
+
 theorem Signal.first [IsDomain R] (h : Signal r w b n u t) (f : Sharp r) :
     Initial r (Jet.scan r w).e (u-1) (-polarity b) := by
   obtain _ | k := u
@@ -66,49 +102,30 @@ theorem Signal.first [IsDomain R] (h : Signal r w b n u t) (f : Sharp r) :
   obtain ⟨a,ha⟩ := crest r w
   obtain ⟨c,hc⟩ := ridge r n
   let s := polarity (R := R) b
-  have hs : s*s = 1 := by cases b <;> simp [s, polarity]
   let z := s*c+r^k*(t+r^2)
   have eq : r^k*(1+r*a)+(s+r*z)*(Jet.scan r w).e = 0 := by
     have e := h.shift f
     rw [ha, hc, pow_succ] at e
     unfold z s
     linear_combination e
-  have cop : IsCoprime r (s+r*z) :=
-    ⟨-s*z, s, by linear_combination hs⟩
-  have dvd : r^k ∣ (Jet.scan r w).e := cop.pow_left.dvd_of_dvd_mul_left
-    ⟨-(1+r*a), by linear_combination eq⟩
-  obtain ⟨x,hx⟩ := dvd
-  have key : 1+r*a+(s+r*z)*x = 0 := by
-    refine mul_left_cancel₀ (pow_ne_zero k f.nz) ?_
-    rw [hx] at eq
-    linear_combination eq
-  refine ⟨-s*(a+z*x), ?_⟩
-  rw [hx, Nat.add_sub_cancel]
-  change r^k*x = r^k*(-s+r*(-s*(a+z*x)))
-  linear_combination r^k*s*key - r^k*x*hs
+  simpa using f.leading (b := b) (z := z) eq
 
 theorem Signal.high [IsDomain R] (h : Signal r w b n u t) (f : Sharp r)
     (d : Initial r (Jet.scan r w).e 0 1) : u = 1 ∧ b = true := by
-  obtain ⟨hu,hs⟩ := (h.first f).unique f d (f.sign _) f.one
-  have pos := h.pos f
-  refine ⟨by omega, ?_⟩
-  cases b
-  · exact False.elim (f.two (by convert dvd_neg.mpr hs using 1; unfold polarity; simp; ring))
-  · rfl
+  obtain ⟨hu,hb⟩ := (h.first f).high f d
+  have hp := h.pos f
+  exact ⟨by omega,hb⟩
 
 theorem Signal.low [IsDomain R] (h : Signal r w b n u t) (f : Sharp r)
     (d : Initial r (Jet.scan r w).e 2 (-1)) : u = 3 ∧ b = false := by
-  obtain ⟨hu,hs⟩ := (h.first f).unique f d (f.sign _) f.negOne
-  refine ⟨by omega, ?_⟩
-  cases b
-  · rfl
-  · exact False.elim (f.two (by convert hs using 1; unfold polarity; simp; ring))
+  obtain ⟨hu,hb⟩ := (h.first f).low f d
+  exact ⟨by omega,hb⟩
 
 variable [IsDomain R]
 
 open scoped Jet
 
-private theorem reject {p : R} (f : Sharp r) (k : ℕ) (a : R) (b₀ : ¬ r ∣ a)
+theorem Sharp.reject {p : R} (f : Sharp r) (k : ℕ) (a : R) (b₀ : ¬ r ∣ a)
     (eq : p = 0) (d : r^(k+1) ∣ p-r^k*a) : False := by
   have init := initial_iff.mpr d
   rw [eq] at init
@@ -120,7 +137,7 @@ theorem Signal.bounce (h : Signal r (false :: false :: w) false 2 3 t)
   obtain ⟨d,hd⟩ := Jet.den r (false :: false :: w)
   obtain ⟨a,ha⟩ := Jet.rebound g
   have he := eq_add_of_sub_eq ha
-  refine reject f 3 1 f.one (h.shift f) ?_
+  refine f.reject 3 1 f.one (h.shift f) ?_
   simp only [he, hd, summit, polarity, Bool.false_eq_true, ↓reduceIte]
   stripTerms
 
@@ -144,7 +161,7 @@ private theorem kick_test (f : Sharp r) (h : Signal r (true :: false :: w) true 
   obtain ⟨d,hd⟩ := Jet.den r (true :: false :: w)
   obtain ⟨a,ha⟩ := hc
   have he := eq_add_of_sub_eq ha
-  refine reject f 1 _ no (h.shift f) ?_
+  refine f.reject 1 _ no (h.shift f) ?_
   obtain ⟨z,hz⟩ := incline r n
   simp only [polarity, ↓reduceIte, he, hd, hz]
   stripTerms
@@ -183,7 +200,7 @@ theorem Signal.second
   obtain ⟨a,ha⟩ := Jet.recoil r w
   have he := eq_add_of_sub_eq ha
   have ht := eq_add_of_sub_eq hu
-  refine reject f 2 (-1) f.negOne (h.shift f) ?_
+  refine f.reject 2 (-1) f.negOne (h.shift f) ?_
   simp only [he, hd, ht, summit, polarity, ↓reduceIte]
   stripTerms
 

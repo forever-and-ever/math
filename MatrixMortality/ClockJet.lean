@@ -165,7 +165,7 @@ theorem pair (r : R) : Initial r (scan r [false, false]).e 2 (-1) := by
 
 variable {w : List Bool}
 
-private theorem cold (r : R) (w : List Bool) :
+theorem cold (r : R) (w : List Bool) :
     r^2 ∣ (scan r w).e ∨ r^2 ∣ (scan r w).e+r ∨ r ∣ (scan r w).e-1 := by
   induction w using List.twoStepInduction with
   | nil => exact .inl (dvd_zero _)
@@ -325,7 +325,7 @@ private theorem retreat (h : Initial r (scan r (true :: true :: w)).e 2 s) :
     rw [hd] at eq
     linear_combination eq - (r+r^3)*hk⟩
 
-private theorem twice (f : Sharp r) (hs : ¬ r ∣ s) (ht : ¬ r ∣ s+1)
+theorem twice (f : Sharp r) (hs : ¬ r ∣ s) (ht : ¬ r ∣ s+1)
     (h : Initial r (scan r w).e 2 s) :
     ∃ v, w = true :: true :: v ∧ Initial r (scan r v).e 2 (s-1) := by
   match w with

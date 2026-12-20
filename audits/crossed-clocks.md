@@ -223,5 +223,5 @@ concatenation, independently of the intermediate values.
 
 [Lean](../MatrixMortality/ClockLanguage.lean) proves both language
 identities for the displayed rational maps, including the pole cases.
-The theorem controls the prefix, not the orbit of every residual
-argument.
+For finite block codes a [second pass](clock-poles.md) gives exact
+pole tests on the residual arguments.
