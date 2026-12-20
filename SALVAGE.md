@@ -531,6 +531,7 @@ file owns the mathematical stock.
 | [`D2-D15`](#d2-d15-exceptional-reciprocals) | decidable stratum | every positive rational reaches 5/3 under translation and n/x at n=4,6; all exceptional targets have finite positive predecessor sets | audited | active |
 | [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
 | [`D2-D17`](#d2-d17-a-single-translation-tail) | decidable stratum | a full translation tail and unbounded negative images of infinity force level coverage; a parabolic letter needs just one affine return of slope other than ±1 | audited; matched rows formalized | active |
+| [`D2-D18`](#d2-d18-dependent-affine-multipliers) | decidable stratum | every unrestricted pair of rational affine maps with dependent multipliers | audited; formalized core | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -24726,6 +24727,25 @@ obstruction for generators reversing orientation.
 **Artifacts:** [proof](audits/translation-tail.md) and
 [matched rows](MatrixMortality/ShearLock.lean).
 Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D18: Dependent affine multipliers
+
+- Kind: decidable stratum.
+- Evidence: audited; short cycles and word shortening formalized.
+- Disposition: active.
+- Scope: two invertible rational affine maps with multiplicatively
+  dependent slopes, unrestricted words and arbitrary rational endpoints.
+  Includes bases whose numerator and denominator both exceed one.
+- Use: reduces the affine branch of M₂(3) to independent multipliers.
+  For opposite positive powers, a shortest witness visits each height
+  a bounded number of times. The rearrangement uses free choice of
+  word, not a regular constraint.
+- Next: bound repeated excursions when only one valuation returns
+  to the same level and the full multiplier need not return.
+- Artifacts: [proof](audits/rational-height.md),
+  [cycle length](MatrixMortality/HeightLoop.lean),
+  [exchange](MatrixMortality/HeightLift.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
 

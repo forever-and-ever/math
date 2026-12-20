@@ -169,6 +169,15 @@ growth. Swapping two consecutive transfers writes control information
 without changing the net transfer. The two orders both double the control
 residue, so the switches of a word write a binary number.
 
+[D2-D18](SALVAGE.md#d2-d18-dependent-affine-multipliers) decides
+the unrestricted rational affine case for **all dependent
+multipliers**, including opposite powers of a nonintegral rational.
+For opposite positive powers the exponent walk has short simple
+cycles. Gathering their detours allows a batch of cycles to move
+to a higher visit in fewer copies. A shortest witness therefore
+has bounded visits per height.
+The remaining affine case needs two independent multipliers.
+
 [D2-O23](SALVAGE.md#d2-o23-symbolic-affine-maps) excludes a symbolic
 binary affine construction. Over rational functions in any number of
 indeterminates, point reachability for two invertible affine maps is
@@ -4933,6 +4942,8 @@ reachability. The project-derived extensions are indexed with their exact eviden
   [`D2-D01`](SALVAGE.md#d2-d01-projectively-unimodular-stratum);
 - groups preserving an unordered projective pair:
   [`D2-D02`](SALVAGE.md#d2-d02-invariant-pair-stratum);
+- two affine maps with dependent multipliers, unrestricted:
+  [`D2-D18`](SALVAGE.md#d2-d18-dependent-affine-multipliers);
 - affine maps with a common rational multiplier:
   [`D2-D03`](SALVAGE.md#d2-d03-common-multiplier-stratum);
 - rational subsets of one single-base affine group:
@@ -4944,20 +4955,11 @@ reachability. The project-derived extensions are indexed with their exact eviden
 - bounded affine families with cooriented valuation vectors:
   [`D2-D07`](SALVAGE.md#d2-d07-bounded-valuation-orthants).
 
-`D2-D01` and `D2-D05`–`D2-D07` have passed independent project audits. The invariant-pair,
-common-multiplier, and single-base records remain reported research stock, not publication
-theorems.
-
-Simultaneous triangularization alone is not a solved stratum. It yields rational affine
-reachability
-
-```text
-z ↦ a_i z+b_i,
-```
-
-whose general two-map case remains part of the wall. The provisional common-multiplier and
-single-base theorems and the audited valuation strata cover substantial subfamilies but do not
-settle every mixed multiplicative direction.
+D2-D01 and D2-D05–D2-D07 have passed independent project audits.
+The invariant-pair record is a group theorem. The broader regular-control
+claims in D2-D03 and D2-D04 remain provisional. D2-D18 needs neither of them.
+Simultaneous triangularization over ℚ alone is not a solved stratum: it
+permits multiplicatively independent slopes.
 
 ### Exact unresolved residue
 
@@ -4966,7 +4968,7 @@ Two qualitatively different classes remain after the preceding tests.
 #### Mixed-prime affine systems
 
 These have a common rational fixed point but genuinely independent multiplier valuations.
-After affine normalization, every non-elementary pair has the form
+After affine normalization, every such pair without a second common fixed point has the form
 
 ```text
 F(z)=az,      G(z)=bz+1.

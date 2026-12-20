@@ -127,6 +127,8 @@ import MatrixMortality.DigitParse
 import MatrixMortality.DigitTrade
 import MatrixMortality.PoleJet
 import MatrixMortality.SlopeProbe
+import MatrixMortality.HeightLoop
+import MatrixMortality.HeightLift
 import MatrixMortality.PrimeAxes
 import MatrixMortality.PrimeDescent
 import MatrixMortality.PrimeEscape

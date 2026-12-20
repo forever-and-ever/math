@@ -240,6 +240,15 @@ real interval tests. The graph simulation, specialization of the
 parameters and assembly into an undecidability proof are ordinary
 arguments. Astra 6.3, elicited by @eternalism_4eva.
 
+The [rational affine algorithm](audits/rational-height.md) uses
+[HeightLoop.short](MatrixMortality/HeightLoop.lean) to bound the
+length of simple cycles with two allowed increments.
+[HeightLift.carry](MatrixMortality/HeightLift.lean) moves copies
+of a cycle between two visits in either order, preserving the map
+and shortening the word. Gathering detours, the visit bound and
+the decision procedure are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 [PoleJet.growth](MatrixMortality/PoleJet.lean) checks the finite
 difference estimate on power series in the
 [symbolic affine theorem](audits/symbolic-affine.md).
