@@ -252,6 +252,14 @@ applies this to both signed targets with any written bias.
 at bias zero.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[Spindle.decode_from](MatrixMortality/SpindleRack.lean) removes
+two prescribed depths or stops at the actual source.
+[Spindle.stack_iff](MatrixMortality/SpindleStack.lean) tests every
+pair in a stack from zero. [Spindle.stack_order and grid_order](MatrixMortality/SpindleMatrices.lean)
+give the [exact order](audits/spindle.md) between arbitrary stacks
+and on the grid ℕ² for two strictly positive integer matrices.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates

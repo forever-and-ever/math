@@ -132,6 +132,15 @@ for each sign, with no bound on total length. The open step is to
 control the other differences in the two surviving classes, or use
 the continuations to enforce a computation.
 
+[D2-S36](SALVAGE.md#d2-s36-grid-and-stack) gives a different pair
+with **exactly the product order on ℕ²**, even for unrestricted
+words. One letter and one palindrome commute and scale by
+multiplicatively independent rationals. Their valuations at 2 and
+3 recover the two counts. On stacks of pairs, a word can increase
+the top pair and push new pairs. It cannot delete a pair or alter
+buried data. This gives repeated independent comparisons but no
+way yet to transfer the stored values to a later comparison.
+
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups
 and back again, multiplying by 55 per instruction to pay for the unwanted

@@ -542,6 +542,7 @@ file owns the mathematical stock.
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
+| [`D2-S36`](#d2-s36-grid-and-stack) | unrestricted incidence | two positive matrices induce the product order on ℕ² and the exact push order on stacks of pairs | formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25015,6 +25016,39 @@ modulo five, or exhibit a hit in a different lift.
 
 **Artifacts:** [proof](audits/clock-phase.md) and
 [Lean](MatrixMortality/ClockPhase.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S36: Grid and stack
+
+**Kind:** unrestricted incidence
+
+**Evidence:** formalized
+
+**Disposition:** active
+
+Two fixed strictly positive integer matrices induce exactly the
+product order on ℕ² on the lines of coordinates v^(5i+4) q^(5j+2).
+Here v = −6/751 and q = −108/43428077. The commuting words F and
+YYFYFYY scale by v and q. Their depth vectors (1,1) and (2,3) at
+2 and 3 form an integral basis.
+
+**Scope:** every finite binary word. On stacks of pairs the order
+is increase of the top pair followed by any number of pushes.
+In depth coordinates, even between stacks containing pairs with
+negative clock counts, the added depths (i,j) must satisfy i ≤ j
+and 2j ≤ 3i.
+
+**Use:** the scales are multiplicatively independent, outside D2-O17.
+A turn separates successive tests. The crossing case can consume
+part of the next test, but gives the same incidence answer.
+
+**Next:** find a way to transfer a stored value into another comparison.
+In this encoding reachability between two explicit stacks is decidable.
+
+**Artifacts:** [proof](audits/spindle.md),
+[reading](MatrixMortality/SpindleRack.lean),
+[stack](MatrixMortality/SpindleOrder.lean) and
+[integer matrices](MatrixMortality/SpindleMatrices.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing
