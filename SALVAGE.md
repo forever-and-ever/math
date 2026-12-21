@@ -552,6 +552,7 @@ file owns the mathematical stock.
 | [`D2-S36`](#d2-s36-grid-and-stack) | unrestricted incidence | two positive matrices induce the product order on ℕ² and the exact push order on stacks of pairs | formalized | active |
 | [`D2-S37`](#d2-s37-fixed-numerator) | undecidability | one integer numerator and freely concatenated digits from a fixed finite set | audited; parser and transfer core formalized | active |
 | [`D2-S38`](#d2-s38-two-position-switch) | unrestricted incidence | one of two designated positions fires and the other sets the scale of the next reading | audited; matrix identities formalized | active |
+| [`D2-S39`](#d2-s39-count-mask) | unrestricted incidence | a compulsory exponential gap tests a count and retains the affine bias | formalized; periodic extension audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25259,6 +25260,36 @@ the switch, or obtain a variable ratio on the fast clock.
 **Artifacts:** [proof](audits/clock-switch.md),
 [finite checks](tools/certify_clock_switch.py),
 [matrix identities](MatrixMortality/ClockSwitch.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S39: Count mask
+
+**Kind:** unrestricted incidence
+
+**Evidence:** formalized; periodic extension audited
+
+**Disposition:** active
+
+At two fixed integer matrices a target forces a tiling of n by
+singles and pairs, testing the number k of pairs against any
+ultimately periodic set before handing off the affine bias.
+The compulsory gap grows as 16641ᵏ. For a single allowed count
+a source can select the exact bias, even forcing one prescribed
+physical word and no others at any duration.
+
+**Scope:** the mask controls entry to a residual orbit test;
+it need not make every permitted count reach the source.
+
+**Use:** simultaneous duration, multiplicity and order tests
+with no external word constraint.
+
+**Next:** turn the residual bias into a growing clock input
+without a separately supplied list of future readings.
+
+**Artifacts:** [argument](audits/count-mask.md),
+[language](MatrixMortality/FuseLanguage.lean),
+[compiler](MatrixMortality/FuseMask.lean),
+[exact readout](MatrixMortality/FuseWord.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

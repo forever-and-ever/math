@@ -12,6 +12,7 @@ import MatrixMortality.ClockLoss
 import MatrixMortality.ClockTame
 import MatrixMortality.ClockToll
 import MatrixMortality.ClockSwitch
+import MatrixMortality.FuseWord
 import MatrixMortality.ClockPath
 import MatrixMortality.ClockTariff
 import MatrixMortality.ClockTrade

@@ -207,6 +207,15 @@ its budget before the prime does. To combine the two moves
 one needs control of that case or a way to grow on the fast
 clock alone.
 
+[D2-S39](SALVAGE.md#d2-s39-count-mask) pays the size mismatch
+as a compulsory run of additions. At a fixed pair of integer
+matrices, an arbitrary ultimately periodic set of pair counts can
+pass the run. The order of the singles and pairs survives as an
+affine bias. One endpoint can even force a prescribed order, with
+no other word or duration hitting. The unresolved step is to feed
+the remaining point back as a reading of unbounded duration: a
+mask tests an existing count but does not create a larger one.
+
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups
 and back again, multiplying by 55 per instruction to pay for the unwanted

@@ -249,6 +249,15 @@ prefix and exclusion arguments use an ordinary proof and the
 [exact finite cover](tools/certify_clock_switch.py).
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [count mask](audits/count-mask.md),
+[Fuse.language](MatrixMortality/FuseLanguage.lean) checks both
+directions on arbitrary binary words, including the early exit.
+[Fuse.compile](MatrixMortality/FuseMask.lean) covers every finite
+support at all durations. [Fuse.compare and Fuse.force](MatrixMortality/FuseWord.lean)
+check exact bias readout and singleton word forcing. The extension
+to ultimately periodic masks is an ordinary proof.
+Astra 6.3, elicited by @eternalism_4eva.
+
 The [fixed-numerator reduction](audits/continued-fraction-digits.md)
 uses [Digit.alarm](MatrixMortality/DigitAlarm.lean) and
 [Digit.Atlas.parse](MatrixMortality/DigitParse.lean) to extract
