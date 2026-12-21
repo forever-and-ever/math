@@ -127,6 +127,23 @@ joint minimal set. This leaves one case for one-way prime tests
 in a nonsemilinear program: **one compact letter**, no power of
 it followed by the other having compact powers.
 
+[D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
+period of the compact letter in the residue test. For a letter
+of finite projective order this separates **every reduced gap**.
+For a letter of infinite order, simultaneous approximation at any
+fixed finite set of primes where that letter is compact reduces to
+a finite graph. Two uses of the other letter already suffice for a
+uniform bound on the necessary precision at both endpoints.
+
+[D2-O27](SALVAGE.md#d2-o27-real-separation) combines the period
+with a real interval. If X raised to its period misses the image
+of Y, clocks containing Y give only semilinear reachability in
+the single-register model. With a second prime interchanging
+the roles and the corresponding real separation this holds for
+all clocks. Thus a construction on that model needs a genuine
+overlap after a full turn. The two-count matrices have just such
+an overlap: 001 and 110 have the same attracting line.
+
 [D2-S33](SALVAGE.md#d2-s33-two-prescribed-counts) forces two
 independent counts on **unrestricted** words. Two nonnegative
 matrices have a line whose return language is exactly (001|110)*.

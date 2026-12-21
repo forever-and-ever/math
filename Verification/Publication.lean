@@ -26,6 +26,9 @@ import MatrixMortality.PrimeAxes
 import MatrixMortality.PrimeDescent
 import MatrixMortality.PrimeEscape
 import MatrixMortality.PrimeReturn
+import MatrixMortality.PrimeGap
+import MatrixMortality.PrimePatch
+import MatrixMortality.ClockCompass
 import MatrixMortality.PrimeCylinder
 import MatrixMortality.ReturnClosure
 import MatrixMortality.ReturnGuardBoundary

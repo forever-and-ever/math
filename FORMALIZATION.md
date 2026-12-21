@@ -291,6 +291,18 @@ argument, semilinearity consequence, finite test and identification
 of the group closures are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one compact letter](audits/compact-letter.md),
+[PrimeGap](MatrixMortality/PrimeGap.lean) checks the ball image
+and exact collision criterion. [PrimePatch](MatrixMortality/PrimePatch.lean)
+checks the three-slot alternative and the passage from two-copy
+saturation to the graph at every length. The recurrence, local
+normal forms and uniform saturation are ordinary proofs.
+[ClockCompass](MatrixMortality/ClockCompass.lean) verifies the
+lower bound under a second grading and the top-only coefficient
+after a negative shift in the [real separation test](audits/clock-compass.md).
+The orientation and semilinearity arguments are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 [Crossed.two_counts](MatrixMortality/ClockLanguage.lean) proves the
 [exact language identity](audits/crossed-clocks.md) for every binary
 word on the two rational projectivities. The theorem includes signed

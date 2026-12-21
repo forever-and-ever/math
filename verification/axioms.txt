@@ -8179,6 +8179,14 @@
 'MatrixMortality.PrimeReturn.block' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeReturn.Strong.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeReturn.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PrimeGap.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PrimeGap.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PrimePatch.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.PrimePatch.Cover.lift' does not depend on any axioms
+'MatrixMortality.PrimePatch.Cover.exact_walk' does not depend on any axioms
+'MatrixMortality.ClockCompass.Above.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockCompass.Slide.bound' depends on axioms: [propext, Quot.sound]
+'MatrixMortality.ClockCompass.Slide.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeCylinder.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeCylinder.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Digit.Sees.advertise' depends on axioms: [propext, Classical.choice, Quot.sound]

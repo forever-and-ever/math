@@ -544,6 +544,8 @@ file owns the mathematical stock.
 | [`D2-O23`](#d2-o23-symbolic-affine-maps) | obstruction | decidable binary affine incidence over rational functions whenever one multiplier varies | audited; formalized core | active |
 | [`D2-O24`](#d2-o24-tame-reduction) | obstruction | a drop cannot lose a constant coefficient on a growing cycle | audited; formalized core | active |
 | [`D2-O25`](#d2-o25-reciprocal-gaps) | obstruction | a two-row reciprocal trade on the two-count matrices cannot alternate different mixed ratios with pure or alternating tails | audited; formalized core | active |
+| [`D2-O26`](#d2-o26-one-compact-letter) | obstruction | exact period of the compact letter; joint approximation at primes with the same infinite compact letter has a finite graph | audited; formalized core | active |
+| [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
@@ -24928,6 +24930,43 @@ Astra 6.3, elicited by @eternalism_4eva.
   letters with other local heights.
 - Artifacts: [proof](audits/clock-gaps.md),
   [pole and gap bounds](MatrixMortality/ClockToll.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O26: One compact letter
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: irreducible rational binary pairs. A directed prime with
+  X compact has an exact period on disjoint balls. Finite order
+  separates every reduced gap. For infinite order and Y not
+  permuting the fixed pair, any finite set of primes with X compact
+  has a common finite graph for the closure relations at every
+  prescribed count of Y from two onwards.
+- Use: distinguish synchronized real and prime checks from testing
+  simultaneous approximation at the primes alone.
+- Next: combine primes with opposite compact letters beyond the
+  real separation test in D2-O27.
+- Artifacts: [proof](audits/compact-letter.md),
+  [ball calculation](MatrixMortality/PrimeGap.lean),
+  [graph reduction](MatrixMortality/PrimePatch.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O27: Real separation
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: D2-O18 programs over a strictly positive rational pair
+  without a common eigenline. At a directed prime with X compact,
+  separation of X to its period from Y on the real interval gives
+  semilinearity if every clock contains Y. With both tests at
+  opposite primes this holds for arbitrary clocks.
+- Use: reversed eigenlines at finite primes supply the missing
+  coefficient for the spacing argument.
+- Next: analyze overlaps after a full turn, in particular D2-S33.
+- Artifacts: [proof](audits/clock-compass.md),
+  [second grading](MatrixMortality/ClockCompass.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O18: Clock programs
