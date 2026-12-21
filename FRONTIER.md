@@ -179,6 +179,17 @@ still forces every mixed period to have equal counts. A longer
 cycle with different gaps, or a different binary pair, could
 escape this restriction.
 
+[D2-S38](SALVAGE.md#d2-s38-two-position-switch) forces a
+choice of two positions **and transfers the unused position**
+to the next reading on another unrestricted binary pair.
+The target can encode any finite chain of such switches.
+The pair also admits an exact increment on a mixed clock.
+The prefix theorem uses a run of the faster clock with only
+one slower step. For a mixed run, the real size may spend
+its budget before the prime does. To combine the two moves
+one needs control of that case or a way to grow on the fast
+clock alone.
+
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups
 and back again, multiplying by 55 per instruction to pay for the unwanted

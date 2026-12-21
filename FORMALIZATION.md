@@ -241,6 +241,14 @@ and the exact reading on countdown rows are also checked. The word
 multiplications, graph simulation and reduction are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [two-position switch](audits/clock-switch.md),
+[ClockSwitch](MatrixMortality/ClockSwitch.lean) verifies the raw
+products for reading, either order of a switch, the scale change
+between switches and the register increment. The unrestricted
+prefix and exclusion arguments use an ordinary proof and the
+[exact finite cover](tools/certify_clock_switch.py).
+Astra 6.3, elicited by @eternalism_4eva.
+
 The [fixed-numerator reduction](audits/continued-fraction-digits.md)
 uses [Digit.alarm](MatrixMortality/DigitAlarm.lean) and
 [Digit.Atlas.parse](MatrixMortality/DigitParse.lean) to extract

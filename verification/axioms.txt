@@ -8209,3 +8209,8 @@
 'MatrixMortality.ClockToll.exclusion' depends on axioms: [propext]
 'MatrixMortality.ClockToll.first' depends on axioms: [propext]
 'MatrixMortality.ClockToll.second' depends on axioms: [propext]
+'MatrixMortality.ClockSwitch.nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockSwitch.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockSwitch.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockSwitch.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockSwitch.increment' depends on axioms: [propext, Classical.choice, Quot.sound]

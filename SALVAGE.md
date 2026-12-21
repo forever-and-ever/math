@@ -549,6 +549,7 @@ file owns the mathematical stock.
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
 | [`D2-S36`](#d2-s36-grid-and-stack) | unrestricted incidence | two positive matrices induce the product order on ℕ² and the exact push order on stacks of pairs | formalized | active |
 | [`D2-S37`](#d2-s37-fixed-numerator) | undecidability | one integer numerator and freely concatenated digits from a fixed finite set | audited; parser and transfer core formalized | active |
+| [`D2-S38`](#d2-s38-two-position-switch) | unrestricted incidence | one of two designated positions fires and the other sets the scale of the next reading | audited; matrix identities formalized | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25189,6 +25190,36 @@ projectivities, excluding every unintended gap and partial block.
 **Artifacts:** [reduction](audits/continued-fraction-digits.md),
 [parser](MatrixMortality/DigitParse.lean) and
 [trade](MatrixMortality/DigitTrade.lean).
+Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S38: Two-position switch
+
+**Kind:** unrestricted incidence
+
+**Evidence:** audited with exact finite covers; matrix identities formalized
+
+**Disposition:** active
+
+For two fixed rational matrices a target forces one firing among
+n clock ticks, then a reciprocal. A pair of marks in the target
+restricts the firing to their two positions. The position not
+taken scales the tail. There is an exact language identity on
+arbitrary words, including empty tails.
+
+**Scope:** separated positions and tails small at the real
+place and 10009. Any finite chain can be supplied in one rational
+target. The register increment on this pair is a product identity
+only.
+
+**Use:** conditional transfer of an index with no external
+automaton or intermediate membership test.
+
+**Next:** enforce the mixed-clock increment and connect it to
+the switch, or obtain a variable ratio on the fast clock.
+
+**Artifacts:** [proof](audits/clock-switch.md),
+[finite checks](tools/certify_clock_switch.py),
+[matrix identities](MatrixMortality/ClockSwitch.lean).
 Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing
