@@ -34,3 +34,6 @@ An infinite-order elliptic element may destroy semidiscreteness without
 witnessing an identity. No defect identified in the statement inspected.
 The statements of Theorems 1.4 and 1.8 were rechecked against v5 on
 17 December 2026 for the positive-determinant case of D2-D17.
+The positive-determinant application in D2-O28 also uses Theorem 1.6
+and the discrete-group alternative in the proof of Theorem 12.11,
+checked against v5 on 22 December 2026.

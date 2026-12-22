@@ -300,6 +300,34 @@ argument, semilinearity consequence, finite test and identification
 of the group closures are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [directed product membership](audits/directed-products.md),
+[PrimeReturn](MatrixMortality/PrimeReturn.lean) proves exact trace
+growth in a dominant chart, dominance for the three chart changes
+and a uniform bridge bound. [PowerGaps](MatrixMortality/PowerGaps.lean)
+proves the close-exponent and small-translation alternatives.
+For [binary marked walks](audits/binary-walks.md),
+[MarkRows](MatrixMortality/MarkRows.lean) reduces cancellation of
+ordered lists to a first-site equation and matching displacements.
+The Presburger algorithms, sign ordering, application to arbitrary
+finite sets of primes and control obstruction are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
+For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
+proves coprimality of cancellations when the two-block product is
+primitive and the one-cut height bound from the divisor test.
+[PeakWord](MatrixMortality/PeakWord.lean) proves inverse primitivity
+and uniqueness of unrestricted hits for two determinant-seven letters.
+[PeakForced](MatrixMortality/PeakForced.lean) constructs positive
+endpoints forcing any word. `Peak.excursion` forces the fast letter
+n times followed by the slow letter n times, with the primitive sum
+height in the middle at least (9/7)ⁿ times the larger endpoint height.
+[PeakRepeat](MatrixMortality/PeakRepeat.lean) proves separation by
+area and the bound on an overlapping repeated block for full forward
+readings of that pair. The spectral characterization for strictly
+positive pairs without a common algebraic eigenline and the
+[two-path algorithm](audits/two-rays.md) are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one compact letter](audits/compact-letter.md),
 [PrimeGap](MatrixMortality/PrimeGap.lean) checks the ball image
 and exact collision criterion. [PrimePatch](MatrixMortality/PrimePatch.lean)
@@ -358,6 +386,32 @@ This is a generic equivalence for [bounded alphabets and edge conditions](Matrix
 The [U2 instance, regularity and the one-reciprocal decision theorem](two_reciprocals.html)
 are ordinary mathematical proofs. The Lean transfer does not assert that
 arbitrary predicates supplied as a layout are regular or undecidable.
+Astra 6.3, elicited by @eternalism_4eva.
+
+## Rational subsets of the Collatz group
+
+[Planar.Cusp.undecidable](planar/Planar/CuspEnd.lean) gives one fixed
+regular language on x ↦ 2x, x ↦ (2x−1)/3 and x ↦ (3x+2)/4 for which
+two predicates on natural N are undecidable. One asks for a word
+sending −N to zero. The other asks for a word acting as translation
+by N on **every** rational. `hard` reduces program halting to each.
+
+- [Tagged](planar/Planar/Tagged.lean) proves that the sums of two
+  finite sets of tagged marks determine the same set under the
+  chain and track hypotheses. The weights use just 2 and 3.
+- [CuspKeys](planar/Planar/CuspKeys.lean) spells the operations and
+  inverse slopes. [CuspWash](planar/Planar/CuspWash.lean) proves
+  both directions for the two erasing sweeps, including empty sweeps.
+- [CuspTurn](planar/Planar/CuspTurn.lean) orders the recording walk
+  even on wrong guesses. [CuspLoad](planar/Planar/CuspLoad.lean)
+  identifies incidence at N = 324^(2ⁿ)+6 with U2 halting, using
+  [the shared load transfer](planar/Planar/LoadPath.lean).
+- [CuspLanguage](planar/Planar/CuspLanguage.lean) gives ordinary
+  DFA regularity on the three physical letters. The group
+  [identification](collatz_group.html#group) and [independent-slope
+  extension](audits/two-prime-walk.md) are ordinary proofs.
+
+This is not membership in the fixed positive Collatz slice PK.
 Astra 6.3, elicited by @eternalism_4eva.
 
 ## Two planar letters with regular control

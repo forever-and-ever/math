@@ -45,6 +45,7 @@ frontier=(LocalRing Radix Optics Shadows Blend Alphabet Gains Net Windows Sight 
   RelayClash RelayRise RelayRead RelayScore RelayMatch RelayFocus RelayPlay RelaySing
   RelayLanguage RelayWheel RelayRails RelayExpand RelayBinary RelayCover
   RelayWord RelayStrike RelayTrim RelaySubset RelayEnd
+  Tagged CuspKeys CuspWash CuspTurn CuspLoad CuspLanguage CuspEnd
   "${reader[@]}" RelayTick RelayTerminal RelayRig RelaySites RelayOrders RelayPhysical RelayPhrases
   RelayBeam RelayPanel RelayDocket RelayLeaves RelayPatrol RelayFare RelaySplice RelayShade
   RelayHood RelayAtom RelayChase RelaySocket RelaySettled RelayReceipt RelayBill RelayConvoy

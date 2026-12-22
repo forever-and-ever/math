@@ -1,4 +1,5 @@
 import Planar.RelayTable
+import Planar.CuspEnd
 import Verification.Audit
 
 verify_environment Planar MatrixMortality
@@ -223,3 +224,10 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Relay.Search.mortality_re
 #print axioms Planar.Relay.Search.frontier_complete
 #print axioms Planar.Relay.Search.mortality_table
+#print axioms Planar.Cusp.cancel
+#print axioms Planar.Cusp.incidence
+#print axioms Planar.Cusp.regular
+#print axioms Planar.Cusp.translations
+#print axioms Planar.Cusp.effective
+#print axioms Planar.Cusp.hard
+#print axioms Planar.Cusp.undecidable

@@ -334,6 +334,21 @@
       "relations": []
     },
     {
+      "id": "mm/collatz-group",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "An undecidable rational subset in the group of Collatz predecessors",
+      "summary": "One fixed automaton on the predecessor maps and their inverses makes membership of integer translations undecidable.",
+      "href": "/math/matrix_mortality/collatz_group/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -951,6 +966,7 @@
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
         "mm/binary-rational-subset",
+        "mm/collatz-group",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

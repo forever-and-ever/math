@@ -39,6 +39,11 @@
     },
     {
       "kind": "result",
+      "source": "collatz_group.html",
+      "route": "matrix_mortality/collatz_group"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

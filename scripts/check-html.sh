@@ -432,21 +432,12 @@ check_reference() {
 
 check_collection matrix_mortality.html matrix_mortality
 check_reference matrix_mortality_glossary.html
-check_publication m3_5.html 3
-check_publication m4_4.html 0
-check_publication binary_compilers.html 0
-check_publication m8_2.html 0
-check_publication rational_blocks.html 0
-check_publication planar_mortality.html 0
-check_publication m3_2.html 0
-check_publication m3_3.html 0
-check_publication r3_2.html 0
-check_publication m4_2.html 0
-check_publication m5_2.html 0
-check_publication m3_2_return_guard.html 0
-check_publication paired_scalar_series.html 0
-check_publication interface_compression.html 0
-check_publication shortcut_collatz_incidence.html 0
+while IFS= read -r source; do
+  case "$source" in
+    m3_5.html) check_publication "$source" 3 ;;
+    *) check_publication "$source" 0 ;;
+  esac
+done < <(jq -r '.publications[] | select(.kind == "result" or .kind == "module") | .source' "$MANIFEST")
 
 PUBLICATION=math.html
 assert_xpath_count 1 '//h1[normalize-space()="Mathematics"]'

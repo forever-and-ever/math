@@ -62,6 +62,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [ESS17](endrullis-shallit-smith-2017-finite-automata.md) | arXiv v2; metadata only | Undecidable power-of-the-base quotient test; distinguishes arbitrary integer quotients |
 | [Div26](davis-2026-regular-divisors.md) | online notes; metadata only | Decision procedure for a class of regular divisor languages, not general divisibility |
 | [QSDL26](quartz-2026-planar-matrix-mortality.md) | arXiv v1; metadata only | Undecidability for exactly 5,799 planar integer matrices, with fixed full-rank family and fixed separator image |
+| [Claude26](claude-2026-matrix-mortality-undecidable.md) | Anthropic note 000191; CC0 | Planar mortality via a four-prime walk; fixed-subsemigroup membership in GL₂(ℚ) and SL₃(ℤ) |
 | [Peng26](peng-2026-identity-membership-rational-matrices.md) | Hexagon v1 preprint; CC BY 4.0 | Claims c.e.-complete identity and fixed-semigroup membership in SL₂(ℤ[1/p]) for every prime p; no bound of two generators |
 | [Halava26](halava-2026-pcp-five-verification-v2.md) | arXiv v2 preprint | Binary PCP(5) using a corrected doubling pass and the longer Rote closing guard |
 | [HS26](halava-salo-2026-pcp-four-pairs-v2.md) | arXiv v2 preprint | Four nonempty binary pairs; positional guards distinguish ordinary PCP from fixed-boundary GPCP |

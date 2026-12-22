@@ -82,6 +82,18 @@ The input is just the exponent of the translation.
 and for projective incidence with the same regular restriction.
 Dropping that restriction would make all these queries succeed.
 
+## The group of Collatz predecessors
+
+[One fixed rational subset](../collatz_group.html) has undecidable
+membership even on integer translations. The letters are the two
+shortcut Collatz predecessors and the inverse of their composition.
+[Tagged](Planar/Tagged.lean) proves exact cancellation using just two
+primes. [CuspLoad](Planar/CuspLoad.lean) checks U2 simulation,
+[CuspLanguage](Planar/CuspLanguage.lean) proves regularity and
+[CuspEnd](Planar/CuspEnd.lean) gives both reductions from halting.
+The theorem requires inverses and regular control.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two three-dimensional matrices
 
 [RelayPhrases](Planar/RelayPhrases.lean) proves the reduction to the

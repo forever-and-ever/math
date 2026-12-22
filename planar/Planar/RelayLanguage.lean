@@ -12,18 +12,18 @@ states remember only a destination and a suffix of one label.
 
 namespace Planar.Relay
 
-variable {σ ι : Type}
+variable {α σ ι : Type}
 
-private theorem derivatives [Finite σ] (L : σ → Language Bool)
+private theorem derivatives [Finite σ] (L : σ → Language α)
     (step : ∀ s a, ∃ T : Set σ, ∀ w, a :: w ∈ L s ↔ ∃ t ∈ T, w ∈ L t)
     (start : σ) : (L start).IsRegular := by
   classical
   choose move rule using step
-  let m : DFA Bool (Set σ) := {
+  let m : DFA α (Set σ) := {
     start := {start}
     step := fun S a => {t | ∃ s ∈ S, t ∈ move s a}
     accept := {S | ∃ s ∈ S, [] ∈ L s} }
-  have agree (S : Set σ) (w : List Bool) :
+  have agree (S : Set σ) (w : List α) :
       m.evalFrom S w ∈ m.accept ↔ ∃ s ∈ S, w ∈ L s := by
     induction w generalizing S with
     | nil => rfl
@@ -40,14 +40,14 @@ private theorem derivatives [Finite σ] (L : σ → Language Bool)
   rw [DFA.mem_accepts]
   exact (agree {start} w).trans (by simp)
 
-private abbrev Remainder (spell : ι → List Bool) :=
+private abbrev Remainder (spell : ι → List α) :=
   Option ((i : ι) × Fin ((spell i).length+1))
 
-private def rest (spell : ι → List Bool) : Remainder spell → List Bool
+private def rest (spell : ι → List α) : Remainder spell → List α
   | none => []
   | some ⟨i, n⟩ => (spell i).drop n.val
 
-private theorem drop (spell : ι → List Bool) (i : ι) {n : Nat} {a : Bool} {v : List Bool}
+private theorem drop (spell : ι → List α) (i : ι) {n : Nat} {a : α} {v : List α}
     (eq : (spell i).drop n = a :: v) : ∃ r, rest spell r = v := by
   have ne : (spell i).drop n ≠ [] := by rw [eq]; simp
   have high := Nat.lt_of_not_ge (fun h => ne (List.drop_eq_nil_of_le h))
@@ -59,13 +59,13 @@ private theorem drop (spell : ι → List Bool) (i : ι) {n : Nat} {a : Bool} {v
 
 /-- A finite system of right-linear language equations with nonempty
 transition labels accepts a regular language at every start state. -/
-theorem regular [Finite σ] [Finite ι] (L : σ → Language Bool)
-    (spell : ι → List Bool) (ne : ∀ i, spell i ≠ [])
+theorem regular [Finite σ] [Finite ι] (L : σ → Language α)
+    (spell : ι → List α) (ne : ∀ i, spell i ≠ [])
     (edge : σ → ι → σ → Prop)
     (rule : ∀ s a w, a :: w ∈ L s ↔
       ∃ i t u, edge s i t ∧ a :: w = spell i ++ u ∧ u ∈ L t)
     (start : σ) : (L start).IsRegular := by
-  let read : σ × Remainder spell → Language Bool :=
+  let read : σ × Remainder spell → Language α :=
     fun p => {w | ∃ u, w = rest spell p.2 ++ u ∧ u ∈ L p.1}
   have equiv (s : σ) : read (s, none) = L s := by
     ext w

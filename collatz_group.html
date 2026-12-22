@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="An Undecidable Rational Subset in the Group of Collatz Predecessors">
+  <meta property="og:type" content="article">
+  <title>An Undecidable Rational Subset in the Group of Collatz Predecessors | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>An Undecidable Rational Subset in the Group of Collatz Predecessors</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>One fixed finite automaton on the two Collatz predecessor maps and their inverses has an undecidable product set.</strong>
+      <p>Given only a positive integer <math><mi>N</mi></math>, no algorithm decides whether an accepted word gives the translation <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mi>N</mi></math>, or even whether one takes <math><mo>−</mo><mi>N</mi></math> to zero. This gives a fixed rational subset with undecidable membership in the metabelian affine group <math><msub><mi>Γ</mi><mrow><mn>6</mn></mrow></msub><mo>=</mo><mi>ℤ</mi><mo>[</mo><mn>1</mn><mo>/</mo><mn>6</mn><mo>]</mo><mo>⋊</mo><msup><mi>ℤ</mi><mrow><mn>2</mn></mrow></msup></math>.</p>
+      <p>Two primes suffice to check a whole computation. Their exponents encode its turns and their parities tell horizontal turns from vertical ones. The automaton remains essential: without it every queried translation occurs.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#group">The two predecessors</a></li>
+        <li><a href="#source">A counter machine in one integer</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One fixed automaton</a></li>
+        <li><a href="#walk">Writing the two turns</a></li>
+        <li><a href="#cancellation">Why two primes detect every error</a></li>
+        <li><a href="#arithmetic">Doing the walk with affine maps</a></li>
+        <li><a href="#scope">Which affine groups admit the construction?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#verification">Lean proof</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/planar_mortality/#streets">two transfers of a counter load</a>. <b>Compare</b> <a href="/math/matrix_mortality/binary_rational_subset/#result">a translation and a scaled quarter turn</a> and <a href="/math/matrix_mortality/#open-cells">the planar triple</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="group">The two predecessors<a class="fragment-link" href="#group" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="/math/matrix_mortality/shortcut_collatz_incidence/#shortcut-map">shortcut Collatz map</a> divides an even input by two and sends an odd input <math><mi>x</mi></math> to <math><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></math>. Undoing its two branches gives</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>3</mn><mo>.</mo></math></div>
+          <p>We use these as affine maps on all rationals. Allowing inverses gives precisely the group</p>
+          <div class="formula"><math display="block"><msub><mi>Γ</mi><mrow><mn>6</mn></mrow></msub><mo>=</mo><mo>{</mo><mi>x</mi><mo>↦</mo><msup><mn>2</mn><mrow><mi>i</mi></mrow></msup><msup><mn>3</mn><mrow><mi>j</mi></mrow></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo>:</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi>ℤ</mi><mo>[</mo><mn>1</mn><mo>/</mo><mn>6</mn><mo>]</mo><mo>}</mo><mo>.</mo></math></div>
+          <p>The subscript records the allowed denominator primes: two and three. To see that all these maps occur, write products as compositions, rightmost first. Put <math><mi>E</mi><mo>=</mo><mi>A</mi><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>, so <math><mi>E</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>. Then</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>=</mo><mi>A</mi><mi>E</mi><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>E</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="1em"></mspace><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><msup><mi>T</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>E</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>.</mo></math></div>
+          <p>Conjugating the translation by powers of the two pure dilations gives all the needed denominators. Conversely both predecessors and their inverses have the displayed form.</p>
+          <p>A <em>rational subset</em> of a group is the set of products read along accepting paths of a finite automaton. We read labels in time order: on a path the next map acts on the current value. Reversing a regular language gives the equivalent convention for written products.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="source">A counter machine in one integer<a class="fragment-link" href="#source" aria-label="Link to this section">#</a></h3>
+          <p>Use <a href="/math/matrix_mortality/planar_mortality/#source">Ivanov’s universal two-counter machine U2</a>, with input <math><mi>n</mi></math> in the first counter and zero in the second. The finite control starts at label 1 and halts at 278. The <a href="/math/matrix_mortality/planar_mortality/#streets">load encoding</a> stores counters <math><mi>u</mi><mo>,</mo><mi>v</mi></math> after <math><mi>k</mi></math> instructions as</p>
+          <div class="formula"><math display="block"><mi>L</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>u</mi></mrow></msup><msup><mn>3</mn><mrow><mi>v</mi></mrow></msup><msup><mn>55</mn><mrow><mi>k</mi></mrow></msup><mo>.</mo></math></div>
+          <p>Each branch chooses a positive batch count <math><mi>i</mi></math>. For the listed pair <math><mo>(</mo><mi>q</mi><mo>,</mo><mi>g</mi><mo>)</mo></math>, require <math><mi>L</mi><mo>=</mo><mi>q</mi><mi>i</mi></math> and replace the load by <math><mn>5</mn><mi>g</mi><mi>i</mi></math>.</p>
+          <ul><li>Increment the first or second counter: <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>22</mn><mo>)</mo></math> or <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>33</mn><mo>)</mo></math>.</li><li>Decrement a positive counter: <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>11</mn><mo>)</mo></math> or <math><mo>(</mo><mn>3</mn><mo>,</mo><mn>11</mn><mo>)</mo></math>.</li><li>Take its zero branch: <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>11</mn><mo>)</mo></math>, requiring that <math><mi>i</mi></math> is not divisible by two or three, respectively.</li></ul>
+          <p>These are exactly the two prime-exponent updates, since 55 is coprime to six. The control can check the residue of a guessed count. The difficulty is checking the unbounded equality <math><mi>L</mi><mo>=</mo><mi>q</mi><mi>i</mi></math>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One fixed automaton<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> Add the third letter <math><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo><mo>/</mo><mn>4</mn></math>. There is a single regular language over <math><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math> for which both questions below are undecidable, given only a positive integer <math><mi>N</mi></math>.</p>
+          <ol><li>Does an accepted word take <math><mo>−</mo><mi>N</mi></math> to zero?</li><li>Does an accepted word act as <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mi>N</mi></math> on every rational?</li></ol>
+          <p>The third letter supplies inverses: <math><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>1</mn></math>, so each inverse is a product of the other two letters in cyclic order. We can therefore use any fixed finite list of maps from <math><msub><mi>Γ</mi><mrow><mn>6</mn></mrow></msub></math>. With no restriction on words the translation <math><msup><mi>T</mi><mrow><mi>N</mi></mrow></msup></math> always answers both questions.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="walk">Writing the two turns<a class="fragment-link" href="#walk" aria-label="Link to this section">#</a></h3>
+          <p>As in <a href="https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000191-matrix-mortality-undecidable">Claude’s marked walk</a>, an accepting path guesses a lattice walk, then erases its marks. We distinguish horizontal and vertical marks by their charges, <strong>one and six</strong>. The graph never reads a coordinate. Its only numerical test is at the very end.</p>
+          <p>Put <math><mi>m</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi></mrow></msup></math>. Start at <math><mo>(</mo><mn>0</mn><mo>,</mo><mi>m</mi><mo>)</mo></math> with a horizontal mark at the origin and a vertical mark at the starting point. At each nonhalting label choose a branch of the machine, subject only to its finite control. Then:</p>
+          <ol><li>Take any positive number <math><mi>l</mi></math> of steps <math><mo>(</mo><mn>5</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>)</mo></math>. Place one horizontal mark at the end.</li><li>Take any positive number <math><mi>i</mi></math> of steps <math><mo>(</mo><mo>−</mo><mn>5</mn><mi>q</mi><mo>,</mo><mn>5</mn><mi>g</mi><mo>)</mo></math>, observing the branch’s residue test. Place one vertical mark at the end and enter the destination label.</li></ol>
+          <p>On halting, go down by unit steps for any duration, then right by unit steps for any duration. On each downward departure optionally erase a vertical mark; on each rightward departure optionally erase a horizontal one. An erasure is a negative charge, allowed even if there is nothing there.</p>
+          <p>If the erasures match the marks site by site and by type, the starting vertical mark forces the downward column to be column zero. The mark at the origin forces the rightward row to be row zero. From <math><mo>(</mo><mn>0</mn><mo>,</mo><mi>L</mi><mo>)</mo></math>, a horizontal mark on row zero requires <math><mi>l</mi><mo>=</mo><mi>L</mi></math>; a vertical mark on column zero then requires <math><mn>5</mn><mi>l</mi><mo>=</mo><mn>5</mn><mi>q</mi><mi>i</mi></math>. The new position is <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mi>g</mi><mi>i</mi><mo>)</mo></math>. Thus every branch was valid.</p>
+          <p>Conversely a legal halting run gives such a walk. Each load strictly increases. Descend from the last load to the origin, erasing the vertical marks, then go right far enough to erase every horizontal mark, starting with the origin.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cancellation">Why two primes detect every error<a class="fragment-link" href="#cancellation" aria-label="Link to this section">#</a></h3>
+          <p>Give a mark of charge <math><mi>c</mi></math> at site <math><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math> weight <math><mi>c</mi><mo>/</mo><mi>μ</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math>, where</p>
+          <div class="formula"><math display="block"><mi>μ</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><msup><mn>36</mn><mrow><mi>x</mi></mrow></msup><msup><mn>324</mn><mrow><mi>y</mi></mrow></msup><mo>.</mo></math></div>
+          <p>Compare the positive sums for marks and erasures. For charge one put <math><mi>t</mi><mo>=</mo><mn>0</mn></math>; for charge six put <math><mi>t</mi><mo>=</mo><mn>1</mn></math>. The exponents of two and three in the weight are respectively</p>
+          <div class="formula"><math display="block"><mi>t</mi><mo>−</mo><mn>2</mn><mo>(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>t</mi><mo>−</mo><mn>2</mn><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo><mo>.</mo></math></div>
+          <p><strong>Cancellation lemma.</strong> Equal sums force identical sets of tagged sites. First remove matching sites of the same type. If just one side is empty, its sum is strictly smaller. Suppose both sides remain nonempty.</p>
+          <p>On the recording walk both <math><mi>x</mi><mo>+</mo><mi>y</mi></math> and <math><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></math> increase strictly at every step, including on wrong guesses. The two initial marks have this order too. Thus the last surviving mark uniquely minimizes <em>both</em> prime exponents. A unit difference in height outweighs any difference in tag.</p>
+          <p>On the erasing walk each type lies on one row or one column. Within a type the two heights order the sites identically. Between types neither exponent can tie, because their parities differ. So each prime has a unique minimizer on this side as well.</p>
+          <p>A sum with a unique least prime exponent has that same exponent: divide by the corresponding power of the prime and reduce modulo the prime. Equality of sums now forces both erasing minimizers to have the tag of the last surviving mark. Within that type they must be the same erasure. Its two heights agree with those of the mark, so the sites coincide. This contradicts removal of every matching pair.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="arithmetic">Doing the walk with affine maps<a class="fragment-link" href="#arithmetic" aria-label="Link to this section">#</a></h3>
+          <p>At position <math><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math> maintain a single rational <math><mi>z</mi></math>: minus <math><mi>μ</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math> times the sum of weights already written less the weights erased. The two initial marks therefore require exactly</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>=</mo><mo>−</mo><mi>N</mi><mo>,</mo><mspace width="1em"></mspace><mi>N</mi><mo>=</mo><msup><mn>324</mn><mrow><mi>m</mi></mrow></msup><mo>+</mo><mn>6</mn><mo>,</mo><mspace width="1em"></mspace><mi>m</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>n</mi></mrow></msup><mo>.</mo></math></div>
+          <p>A recording step <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> with arrival charge <math><mi>c</mi></math> acts by <math><mi>z</mi><mo>↦</mo><mi>μ</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mi>z</mi><mo>−</mo><mi>c</mi></math>. Use charge zero except on the last step of each leg. A downward step acts by <math><mi>z</mi><mo>↦</mo><mo>(</mo><mi>z</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>/</mo><mn>324</mn></math> with <math><mi>c</mi><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>}</mo></math>; a rightward step by <math><mi>z</mi><mo>↦</mo><mn>36</mn><mo>(</mo><mi>z</mi><mo>+</mo><mi>c</mi><mo>)</mo></math> with <math><mi>c</mi><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math>. Here the charge is erased before moving. The invariant follows by multiplication of scales.</p>
+          <p>These are finitely many maps in <math><msub><mi>Γ</mi><mrow><mn>6</mn></mrow></msub></math>. The graph remembers only the instruction, the chosen branch, the current leg and a residue modulo at most three. It guesses the end of each leg. Replacing the fixed maps by words over the three letters is a finite expansion of the graph. Neither a state nor an edge label depends on the input.</p>
+          <p>By the cancellation lemma, reaching zero is equivalent to halting. To obtain exact translations with the same language, allow final loops multiplying by the reciprocal of any letter’s slope. They preserve and reflect zero. Any hit has form <math><mi>z</mi><mo>↦</mo><mi>λ</mi><mo>(</mo><mi>z</mi><mo>+</mo><mi>N</mi><mo>)</mo></math>; one loop per letter of that word cancels <math><mi>λ</mi></math>. Conversely a translation by <math><mi>N</mi></math> gives a hit.</p>
+          <p>The query is primitive recursive. Both problems are computably enumerable by testing words, hence complete by the reduction from halting.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scope">Which affine groups admit the construction?<a class="fragment-link" href="#scope" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/two-prime-walk.md">same argument</a> gives an undecidable fixed rational subset in every nonabelian rational affine group with two multiplicatively independent slopes. Two independent rows of prime exponents replace two and three. Queries are still translations, though they need not have integer length.</p>
+          <p>This does not give an algorithm or an undecidability proof for <a href="/math/matrix_mortality/shortcut_collatz_incidence/#result">shortcut Collatz reachability</a>. That question uses just the two forward letters, with no automaton and no inverses.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="verification">Lean proof<a class="fragment-link" href="#verification" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/CuspEnd.lean">Planar.Cusp.undecidable</a> proves both undecidability statements for the same regular language. <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/CuspKeys.lean">The letter actions</a> are functions on the rationals. Exact membership quantifies over all rational arguments.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Tagged.lean">Cancellation</a> and <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/CuspWash.lean">the erasing sweeps</a> apply before any guess is known to be correct. <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/CuspTurn.lean">The two turns</a> and <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/CuspLoad.lean">the load transfer</a> prove equivalence with U2. <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/CuspLanguage.lean">The finite graph</a> proves regularity on the physical letters. The identification of the ambient group, enumeration upper bound and extension to other affine groups are ordinary mathematical arguments.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sources">Sources<a class="fragment-link" href="#sources" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>. The halting reduction uses the <a href="https://github.com/j49liu/matrix_mortality_lean/tree/aada88d44685f75d360fd2ca273563d97ab354d2">Lean development of Quartz, Shevchenko, De Sterck and Liu</a>.</p>
+          <p>The lattice walk and the use of prime exponents to detect surviving marks come from <a href="https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000191-matrix-mortality-undecidable">Claude’s marked walk</a>, §5. That proof uses four prime directions and checks arbitrary products. Here tags allow two primes in a fixed group, with the order of moves still constrained by a finite automaton.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

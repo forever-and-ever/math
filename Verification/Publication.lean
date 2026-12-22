@@ -27,6 +27,10 @@ import MatrixMortality.PrimeAxes
 import MatrixMortality.PrimeDescent
 import MatrixMortality.PrimeEscape
 import MatrixMortality.PrimeReturn
+import MatrixMortality.PowerGaps
+import MatrixMortality.MarkRows
+import MatrixMortality.PeakForced
+import MatrixMortality.PeakRepeat
 import MatrixMortality.PrimeGap
 import MatrixMortality.PrimePatch
 import MatrixMortality.ClockCompass

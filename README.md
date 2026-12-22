@@ -38,6 +38,11 @@ for which it is undecidable, given a natural number N, whether any
 accepted word sends −N to zero. Without the restriction, N translations
 always suffice.
 
+The shortcut Collatz predecessors x ↦ 2x and x ↦ (2x−1)/3,
+**with inverses**, also admit [one fixed automaton](https://eternalist.moe/math/matrix_mortality/collatz_group/)
+making both the test from −N to zero and exact membership of
+translation by N undecidable. This leaves the forward pair open.
+
 A [fixed finite automaton on two strictly positive integer matrices](audits/clock-trades.md)
 also gives undecidability. The target line and matrices are fixed;
 only the positive rational starting line varies. Removing the
@@ -51,6 +56,11 @@ Without regular control, addition of one and x ↦ N/x admit an
 [all-endpoint decision for every nonzero integer N](audits/exceptional-reciprocals.md#reading-the-parameter-from-two-matrices).
 The proof uses [positive descent](audits/positive-reciprocals.md)
 and [two returns in the ternary case](audits/third-reciprocal.md).
+
+For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
+a spectral criterion characterizes a uniform height bound for
+all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)
+can force a unique word with an exponential rise and fall in height.
 
 A [two-query reduction](MatrixMortality/Undecidability/PlanarReduction.lean)
 turns each triple into two pairs of 3 × 3 matrices. The triple is mortal

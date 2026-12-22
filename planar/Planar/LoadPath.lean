@@ -6,11 +6,17 @@ import Planar.Sweep
 namespace Planar.Shuttle
 open Mortality SourceMachine
 
-private def liftLoad (q : Configuration) (k : Nat) :=
-  entry q.state (load q.counterZero q.counterOne k)
+private def liftLoad (P : Nat → Nat → Prop) (q : Configuration) (k : Nat) :=
+  P q.state (load q.counterZero q.counterOne k)
 
-private theorem instruction {q p : Configuration} (fire : u2Step q=some p) (k : Nat) :
-    OneCounter.Reaches Edge (liftLoad q k) (liftLoad p (k+1)) := by
+/-- One positive batch of a permitted branch. -/
+def Advances (P : Nat → Nat → Prop) :=
+  ∀ {s t i : Nat} {r : Task}, Order s r t → t ≤ 278 → 0 < i → r.accepts i →
+    P s (r.quota * i) → P t (5 * (r.gain * i))
+
+private theorem instruction {P : Nat → Nat → Prop} (step : Advances P)
+    {q p : Configuration} (fire : u2Step q = some p) (k : Nat) :
+    liftLoad P q k → liftLoad P p (k+1) := by
   have high := (u2Step_state_bounds fire).2
   obtain ⟨s,u,v⟩ := q
   unfold u2Step at fire
@@ -24,11 +30,11 @@ private theorem instruction {q p : Configuration} (fire : u2Step q=some p) (k : 
       cases side with
       | zero =>
         obtain rfl : p=⟨t,u+1,v⟩ := (Option.some.inj result).symm
-        have path := travel (Order.raiseTwo op) high (load_pos u v k) (.inl rfl)
+        have path := step (Order.raiseTwo op) high (load_pos u v k) (.inl rfl)
         simpa [liftLoad,Task.quota,Task.gain,tick,load_left,← Nat.mul_assoc] using path
       | one =>
         obtain rfl : p=⟨t,u,v+1⟩ := (Option.some.inj result).symm
-        have path := travel (Order.raiseThree op) high (load_pos u v k) (.inl rfl)
+        have path := step (Order.raiseThree op) high (load_pos u v k) (.inl rfl)
         simpa [liftLoad,Task.quota,Task.gain,tick,load_right,← Nat.mul_assoc] using path
     | dec side t z =>
       cases side with
@@ -36,37 +42,44 @@ private theorem instruction {q p : Configuration} (fire : u2Step q=some p) (k : 
         cases u with
         | zero =>
           obtain rfl : p=⟨z,0,v⟩ := (Option.some.inj result).symm
-          have path := travel (Order.testTwo op) high (load_pos 0 v k) (.inr (free_left v k))
+          have path := step (Order.testTwo op) high (load_pos 0 v k) (.inr (free_left v k))
           simpa [liftLoad,Task.quota,Task.gain,tick,← Nat.mul_assoc] using path
         | succ u =>
           obtain rfl : p=⟨t,u,v⟩ := (Option.some.inj result).symm
-          have path := travel (Order.takeTwo op) high (load_pos u v k) (.inl rfl)
+          have path := step (Order.takeTwo op) high (load_pos u v k) (.inl rfl)
           simpa [liftLoad,Task.quota,Task.gain,tick,load_left,← Nat.mul_assoc] using path
       | one =>
         cases v with
         | zero =>
           obtain rfl : p=⟨z,u,0⟩ := (Option.some.inj result).symm
-          have path := travel (Order.testThree op) high (load_pos u 0 k) (.inr (free_right u k))
+          have path := step (Order.testThree op) high (load_pos u 0 k) (.inr (free_right u k))
           simpa [liftLoad,Task.quota,Task.gain,tick,← Nat.mul_assoc] using path
         | succ v =>
           obtain rfl : p=⟨t,u,v⟩ := (Option.some.inj result).symm
-          have path := travel (Order.takeThree op) high (load_pos u v k) (.inl rfl)
+          have path := step (Order.takeThree op) high (load_pos u v k) (.inl rfl)
           simpa [liftLoad,Task.quota,Task.gain,tick,load_right,← Nat.mul_assoc] using path
 
-theorem encode {n : Nat} (halt : U2Halts n) :
-    ∃ x>0, OneCounter.Reaches Edge (entry 1 (2^n)) (entry 278 x) := by
+/-- Every faithful implementation of a load transfer can follow a halting run. -/
+theorem followLoad {n : Nat} (P : Nat → Nat → Prop) (init : P 1 (2^n))
+    (step : Advances P) (halt : U2Halts n) :
+    ∃ x > 0, P 278 x := by
   have path {q : Configuration} (run : Reaches u2Step (initialConfiguration n) q) :
-      ∃ k, OneCounter.Reaches Edge (entry 1 (2^n)) (liftLoad q k) := by
+      ∃ k, liftLoad P q k := by
     induction run with
     | refl =>
       refine ⟨0,?_⟩
       simp only [liftLoad,initialConfiguration,load,pow_zero,mul_one]
-      exact .refl _
+      exact init
     | tail _ h ih =>
       obtain ⟨k,walk⟩ := ih
-      exact ⟨k+1,walk.trans (instruction h k)⟩
+      exact ⟨k+1,instruction step h k walk⟩
   obtain ⟨u,v,reach⟩ := halt
   obtain ⟨k,journey⟩ := path reach
   exact ⟨_,load_pos u v k,journey⟩
+
+theorem encode {n : Nat} (halt : U2Halts n) :
+    ∃ x>0, OneCounter.Reaches Edge (entry 1 (2^n)) (entry 278 x) :=
+  followLoad (fun s x => OneCounter.Reaches Edge (entry 1 (2^n)) (entry s x))
+    (.refl _) (fun order high pos ok path => path.trans (travel order high pos ok)) halt
 
 end Planar.Shuttle

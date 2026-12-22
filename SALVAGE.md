@@ -319,6 +319,7 @@ file owns the mathematical stock.
 | [`R32-S40`](#r32-s40-binary-affine-syracuse-collapse) | structure theorem and obstruction | parity-selected affine reachability is decidable outside one mixed-slope signed Syracuse family, where only nonhomomorphic carry dynamics remains | audited | active |
 | [`R32-S41`](#r32-s41-parabolic-rational-subset-normal-form) | reduction and obstruction | PI₂ is a parabolic rational-subset problem, already containing fixed-subset shortcut Collatz inside the rank-two affine cusp `ℤ[1/6]⋊ℤ²` | audited | active |
 | [`R32-S83`](#r32-s83-fixed-rational-subset) | obstruction | membership in a fixed rational subset of SL₂(ℤ[1/2]) is undecidable even on translation powers | formalized | graduated |
+| [`R32-S84`](#r32-s84-two-prime-walk) | obstruction | one fixed rational subset of the group of Collatz predecessors has undecidable membership even on integer translations | formalized | graduated |
 | [`R32-S42`](#r32-s42-non-pure-cubic-endpoints-and-false-waits) | structure theorem and obstruction | actual singular endpoints support free selected dynamics, but a clean one-singular family has an exact zero made solely from unselected unit waits | formalized core; audited strengthening | active |
 | [`R32-S43`](#r32-s43-cubic-defect-norm-and-thue-throat) | structure theorem and decidable stratum | the normalized cubic flag defect has zeros exactly at waits `0,1,5,14`, via a conserved norm and the exceptional discriminant-`-23` Thue equation | formalized core; audited completion | graduated |
 | [`R32-O19`](#r32-o19-projective-queue-centralizer-obstruction) | obstruction | an injective homomorphic projective word store with finite controller cannot recurrently delete and append queue data | audited | graduated |
@@ -532,6 +533,9 @@ file owns the mathematical stock.
 | [`D2-D16`](#d2-d16-ternary-reciprocal) | decidable stratum | returns at 1 and 5/4 decide every endpoint for translation and 3/x, completing all nonzero integer numerators | audited | active |
 | [`D2-D17`](#d2-d17-a-single-translation-tail) | decidable stratum | a full translation tail and unbounded negative images of infinity force level coverage; a parabolic letter needs just one affine return of slope other than ±1 | audited; matched rows formalized | active |
 | [`D2-D18`](#d2-d18-dependent-affine-multipliers) | decidable stratum | every unrestricted pair of rational affine maps with dependent multipliers | audited; formalized core | active |
+| [`D2-D19`](#d2-d19-directed-products) | decidable stratum | at a directed prime exact binary product membership is decidable even with regular control | audited; formalized core | active |
+| [`D2-D20`](#d2-d20-spectral-height) | decidable stratum | spectral consistency characterizes uniform height control on positive binary walks without a common eigenline | audited; formalized core | active |
+| [`D2-D21`](#d2-d21-two-readings) | decidable stratum | four distinct lines modulo a prime give a polynomial-time decision off sparse endpoint sets | audited; formalized core | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -546,6 +550,8 @@ file owns the mathematical stock.
 | [`D2-O25`](#d2-o25-reciprocal-gaps) | obstruction | a two-row reciprocal trade on the two-count matrices cannot alternate different mixed ratios with pure or alternating tails | audited; formalized core | active |
 | [`D2-O26`](#d2-o26-one-compact-letter) | obstruction | exact period of the compact letter; joint approximation at primes with the same infinite compact letter has a finite graph | audited; formalized core | active |
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
+| [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
+| [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
@@ -15686,13 +15692,13 @@ an undecidability reduction for the cusp.
 **Artifact:**
 [`m32-parabolic-rational-subset-2026-08-11.md`](audits/m32-parabolic-rational-subset-2026-08-11.md).
 
-**Use:** abandon a Tits-alternative split that treats the solvable branch as routine. Any GPI₂
-decision theorem must control automaton membership in the rank-two affine cusp; any
-undecidability theorem must cross the fixed two-branch Collatz boundary without assuming it.
+**Use:** abandon a Tits-alternative split that treats the solvable branch as routine.
+[R32-S84](#r32-s84-two-prime-walk) rules out general rational-subset decision even
+in this cusp. A decision procedure must exploit the form of the positive words.
 
-**Next:** decide rational-subset membership for `ℤ[1/6]⋊ℤ²` or the narrower fixed subset
-`R`, find a sound reduction into that fixed pair, or identify additional normalization structure
-that makes GPI₂ smaller than ambient SARSM₂.
+**Next:** decide the narrower fixed subset R, find a sound reduction into
+the positive pair, or control the numerical carries of other independent
+rational multipliers.
 
 ### R32-S83: Fixed rational subset
 
@@ -15708,8 +15714,8 @@ of U⁻ᴺ gives the variable-automaton identity question of
 false already at the single inverted prime 2.
 
 **Scope:** the automaton cannot be removed by simply taking all products:
-the word Uᴺ then solves both queries. The affine cusp and the narrower
-positive-monoid intersection are not decided by this result.
+the word Uᴺ then solves both queries. For the affine cusp see
+[R32-S84](#r32-s84-two-prime-walk).
 
 **Artifact:** [Proof](binary_rational_subset.html) and
 [Lean reduction](planar/Planar/RelayEnd.lean).
@@ -15721,6 +15727,27 @@ planar matrices.
 **Next:** for unrestricted incidence, enforce the state transitions in the
 action of two matrices, or prove a decision theorem specific to products of
 two letters without external control.
+
+### R32-S84: Two-prime walk
+
+- Kind: obstruction.
+- Evidence: formalized; extension to other affine groups audited.
+- Disposition: graduated.
+- Scope: in Γ₆ = ℤ[1/6]⋊ℤ², one fixed regular language over the two
+  shortcut Collatz predecessors and the inverse of their composition
+  makes both incidence from −N to zero and exact membership of
+  translation by N undecidable. Only N varies. The fixed rational
+  subset need not be PK.
+- Use: two prime exponents locate each surviving mark; their parities
+  distinguish vertical and horizontal turns. This transports the
+  construction to any nonabelian rational affine group with two
+  independent multipliers, there with rational translation queries.
+- Next: remove inverses and regular control. D2-O28 excludes forcing
+  this type of graph by local rejection of forbidden endings.
+- Artifacts: [proof](collatz_group.html), [Lean](planar/Planar/CuspEnd.lean),
+  [transport](audits/two-prime-walk.md). The marked walk is adapted
+  from [Claude, §5](references/claude-2026-matrix-mortality-undecidable.md).
+  Astra 6.3, elicited by @eternalism_4eva.
 
 ### R32-S42: Non-pure cubic endpoints and false waits
 
@@ -24753,6 +24780,64 @@ Astra 6.3, elicited by @eternalism_4eva.
   [exchange](MatrixMortality/HeightLift.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D19: Directed products
+
+- Kind: decidable stratum.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: two rational planar letters without a common algebraic
+  eigenline, with a prime where no mixed word has compact powers.
+  Both projective and exact matrix product membership are decidable
+  under arbitrary regular control. A computable bound on one witness’s
+  p-adic length also suffices for incidence.
+- Use: exclude reductions preserving an exact target product at
+  these primes. Separately, a bounded number of one letter gives
+  effective Presburger gap sets for any rational pair.
+- Next: force a length bound from a single endpoint, or identify
+  the arithmetic that permits unbounded lengths.
+- Artifacts: [proof](audits/directed-products.md),
+  [trace](MatrixMortality/PrimeReturn.lean),
+  [gaps](MatrixMortality/PowerGaps.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D20: Spectral height
+
+- Kind: decidable stratum.
+- Evidence: audited; primitive cut and determinant-divisor bound formalized.
+- Disposition: active.
+- Scope: two strictly positive rational matrices with no common
+  algebraic eigenline. Compare the real eigenvalue ratio in modulus
+  with the prime ratios for each partition of determinant support.
+  A uniform height bound on every walk holds exactly when no
+  partition yields opposite strict comparisons on two products.
+- Use: under that promise the constant is computable and finite
+  search decides even regularly constrained incidence. The theorem
+  does not decide the consistency promise.
+- Next: bound one successful walk in the inconsistent case,
+  allowing for the exponential factors in D2-O29.
+- Artifacts: [proof](audits/height-peaks.md),
+  [divisor test](MatrixMortality/Peak.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D21: Two readings
+
+- Kind: decidable stratum.
+- Evidence: audited; area separation and repetition bound for the
+  determinant-seven example formalized.
+- Disposition: active.
+- Scope: a fixed pair, each rank one modulo p, with four distinct
+  kernel and image lines. The forward and reverse full-division
+  readings are deterministic. The test decides incidence except
+  for a set of O(H^(2 logₚ 2)) possible exceptional lines at
+  each end among endpoints of primitive sum height at most H.
+- Use: on D2-O29 a sufficiently long shortest hit has over 2k
+  distinct length-k factors at an effective k of order log H.
+- Next: control the surviving long deterministic readings without
+  assuming early repetitions.
+- Artifacts: [proof](audits/two-rays.md),
+  [area bound](MatrixMortality/PeakRepeat.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -24968,6 +25053,47 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Next: analyze overlaps after a full turn, in particular D2-S33.
 - Artifacts: [proof](audits/clock-compass.md),
   [second grading](MatrixMortality/ClockCompass.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O28: Binary walks
+
+- Kind: obstruction.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: legal paths act in vertex charts by positive affine maps
+  with multiplicative lattice scales. Every successful legal path
+  cancels its marks site by site. Every forbidden raw ending must
+  miss the target in some finite-prime neighbourhood, also allowing
+  the real place for positive determinants.
+- Use: a directed prime orders the cycles, so two sorted lists
+  and a bounded-letter middle decide legal hits. In the opposite
+  case every ending survives local tests on a yes instance for a
+  nonelementary pair. This prevents a direct binary compression of
+  the marked walk, not arbitrary binary computations.
+- Next: exploit numerical carries in a legal walk, or replace local
+  rejection by a global exact test.
+- Artifacts: [proof and hypotheses](audits/binary-walks.md),
+  [bridge](MatrixMortality/PrimeReturn.lean),
+  [ordered displacement test](MatrixMortality/MarkRows.lean),
+  [minimal sets](MatrixMortality/PrimeCylinder.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O29: Forced peak
+
+- Kind: obstruction.
+- Evidence: formalized.
+- Disposition: active.
+- Scope: one fixed strictly positive pair of determinant seven,
+  both endpoint lines allowed to vary. For each n a unique
+  unrestricted hit has length 2n and primitive sum height in the
+  middle at least (9/7)ⁿ times the larger endpoint height.
+- Use: no choice of a cheaper witness restores a constant-factor
+  height bound. The same pair can force any prescribed word.
+- Next: analyze paths with many alternations of the fast and
+  slow products; two powered blocks do not obstruct computable bounds.
+- Artifacts: [proof](audits/height-peaks.md#two-explicit-pairs),
+  [unique hit](MatrixMortality/PeakWord.lean),
+  [height excursion](MatrixMortality/PeakForced.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O18: Clock programs
