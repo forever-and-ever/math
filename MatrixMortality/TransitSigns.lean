@@ -55,11 +55,11 @@ private theorem paired {u v : ℕ} (ro : Odd r) (so : Odd s) (uo : Odd u) (vo : 
   · rfl
 
 private theorem exchange [hA : Fact A.Prime] [Fact P.Prime]
-    (a2 : A ≠ 2) (p3 : P % 4 = 3) (pin : -(D : ℤ)*P ≡ r [ZMOD (A : ℤ)])
+    (a2 : A ≠ 2) (p3 : P % 4 = 3) (pin : J(-(D : ℤ)*P | A) = J(r | A))
     (da : IsCoprime (D : ℤ) (A : ℤ)) :
     legendreSym P A = J(r | A) * J(D | A) := by
   have square := signSquare da
-  rw [chiFlip p3 a2, jacobiSym.legendreSym.to_jacobiSym, ← symbol pin, neg_mul, ← mul_neg,
+  rw [chiFlip p3 a2, jacobiSym.legendreSym.to_jacobiSym, ← pin, neg_mul, ← mul_neg,
     jacobiSym.mul_left]
   linear_combination -J(-(P : ℤ) | A) * square
 
@@ -69,10 +69,10 @@ theorem middleSquare [Fact A.Prime] [Fact C.Prime] [Fact P.Prime]
     (ds : (D : ℤ) ≡ -(s : ℤ) [ZMOD 4])
     (da : IsCoprime (D : ℤ) (A : ℤ)) (dc : IsCoprime (D : ℤ) (C : ℤ))
     (xr : IsCoprime x (r : ℤ))
-    (ar : (A : ℤ) ≡ x [ZMOD (r : ℤ)]) (cs : (C : ℤ) ≡ -y [ZMOD (s : ℤ)])
-    (cd : (C : ℤ) ≡ -(A : ℤ) [ZMOD (D : ℤ)]) (same : J(x | r) = J(y | s))
-    (p3 : P % 4 = 3) (pa : -(D : ℤ)*P ≡ r [ZMOD (A : ℤ)])
-    (pc : -(D : ℤ)*P ≡ s [ZMOD (C : ℤ)]) :
+    (ar : (A : ℤ) ≡ x [ZMOD (r : ℤ)]) (cs : J(C | s) = J(-y | s))
+    (cd : J(C | D) = J(-(A : ℤ) | D)) (same : J(x | r) = J(y | s))
+    (p3 : P % 4 = 3) (pa : J(-(D : ℤ)*P | A) = J(r | A))
+    (pc : J(-(D : ℤ)*P | C) = J(s | C)) :
     legendreSym P (-(A : ℤ)*C) = 1 := by
   have a2 : A ≠ 2 := by
     have := Nat.odd_iff.mp ao
@@ -88,28 +88,28 @@ theorem middleSquare [Fact A.Prime] [Fact C.Prime] [Fact P.Prime]
     _ = -(J(r | A)*J(s | C)) * (J(D | A)*J(D | C)) := by ring
     _ = -(J(x | r) * (J(-1 | s)*J(x | r))) * (J(A | D)*(J(-1 | D)*J(A | D))) := by
       rw [paired ro so ao co rs ac, paired do' do' ao co rfl ac,
-        symbol ar, symbol cs, symbol cd, minus y s, minus A D, ← same]
+        symbol ar, cs, cd, minus y s, minus A D, ← same]
     _ = -(J(x | r)^2 * J(A | D)^2 * (J(-1 | s) * J(-1 | D))) := by ring
     _ = 1 := by norm_num [signSquare xr, signSquare da.symm, opposite so ds]
 
 /-- Turn a square numerator times denominator into a square quotient. -/
-theorem ratio [Fact P.Prime] (unit : IsCoprime (A : ℤ) (P : ℤ))
-    (square : legendreSym P (-(A : ℤ)*C) = 1) :
+theorem ratio [Fact P.Prime] (unit : IsCoprime x (P : ℤ))
+    (square : legendreSym P (-x*y) = 1) :
     ∃ z : ℤ, legendreSym P z = 1 ∧ ∀ Q : ℤ, z ≡ Q [ZMOD (P : ℤ)] →
-      (A : ℤ) * Q ≡ -(C : ℤ) [ZMOD (P : ℤ)] := by
+      x * Q ≡ -y [ZMOD (P : ℤ)] := by
   obtain ⟨u, v, h⟩ := unit
-  let z := u * -(C : ℤ)
-  have lift : (A : ℤ)*z ≡ -(C : ℤ) [ZMOD (P : ℤ)] := by
-    refine Int.modEq_iff_add_fac.mpr ⟨-v*C, ?_⟩
+  let z := u * -y
+  have lift : x*z ≡ -y [ZMOD (P : ℤ)] := by
+    refine Int.modEq_iff_add_fac.mpr ⟨-v*y, ?_⟩
     unfold z
-    linear_combination C * h
+    linear_combination y * h
   refine ⟨z, ?_, fun Q eq => (eq.symm.mul_left _).trans lift⟩
-  have mul : (A : ℤ) * ((A : ℤ)*z) ≡ -(A : ℤ)*C [ZMOD (P : ℤ)] := by
-    simpa only [mul_neg, neg_mul] using lift.mul_left (A : ℤ)
-  have sq := sq_eq_one_iff.mpr (chiSign ⟨u, v, h⟩ : legendreSym P A = 1 ∨ legendreSym P A = -1)
+  have mul : x * (x*z) ≡ -x*y [ZMOD (P : ℤ)] := by
+    simpa only [mul_neg, neg_mul] using lift.mul_left x
+  have sq := sq_eq_one_iff.mpr (chiSign ⟨u, v, h⟩ : legendreSym P x = 1 ∨ legendreSym P x = -1)
   have hit := (chiMod mul).trans square
   calc
-    legendreSym P z = legendreSym P A ^ 2 * legendreSym P z := by rw [sq, one_mul]
+    legendreSym P z = legendreSym P x ^ 2 * legendreSym P z := by rw [sq, one_mul]
     _ = 1 := by
       rw [pow_two, mul_assoc, ← legendreSym.mul, ← legendreSym.mul]
       exact hit

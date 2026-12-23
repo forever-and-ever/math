@@ -376,6 +376,20 @@ return criterion, the alternate pair, prime classification, graph
 algorithm and fixed-matrix complexity are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one-cycle transfer](audits/one-cycle.md),
+[TransitWeights](MatrixMortality/TransitWeights.lean) and
+[TransitSieve](MatrixMortality/TransitSieve.lean) allow rational
+square weights under `SquareSieve`. [VolleyChain](MatrixMortality/VolleyChain.lean)
+and [VolleyBridge](MatrixMortality/VolleyBridge.lean) turn a
+[spelled matrix family](MatrixMortality/VolleyRow.lean) into
+paths under that hypothesis. For −1/(x+a/b) with positive a,
+b ≥ 2 and a(a+bt) = b²+1 for t ≥ 0, [VolleyPell](MatrixMortality/VolleyPell.lean)
+constructs the family. [VolleyOrbit](MatrixMortality/VolleyOrbit.lean)
+proves the exact orbit test for reduced denominators prime to b
+modulo the sieve. The general cycle criterion, all other profiles,
+the algorithm and complexity are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For the [moving edge](audits/loosened-collatz.md),
 [Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
 integral paths with prescribed counts and weighted diagrams for two

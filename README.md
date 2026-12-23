@@ -76,6 +76,12 @@ problem is decidable. A mixed word with integral tr²/det makes
 the action transitive. This includes a [test for rational slopes](audits/cusp-transfer.md#1-recognizing-examples)
 such as 3x/(2−3x).
 
+[One cycle decides all endpoints](https://eternalist.moe/math/matrix_mortality/one_cycle/):
+for addition of one and −1/(x+a/b) with nonintegral a/b < 2,
+one cycle using the reciprocal reachable from zero suffices.
+For [5/12](audits/one-cycle.md) every reduced fraction with
+denominator prime to 12 reaches every other such fraction.
+
 [Sparse generation of congruence subgroups](https://eternalist.moe/math/matrix_mortality/power_slices/)
 gives Γ₁(N) from matrices with just two lower-left entries, N and
 a higher power. The upper-left theorem gives a [sparse case of

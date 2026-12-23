@@ -541,6 +541,7 @@ file owns the mathematical stock.
 | [`D2-D24`](#d2-d24-ternary-transit) | decidable stratum | addition of one and 3x/(1−cx) for every integer c; independent ×4 and ×9 reductions at c = 6 | audited with finite check | active |
 | [`D2-D25`](#d2-d25-integer-slope-transit) | decidable stratum | addition of one and nx/(1−cx) for all integers n ≥ 2 and n/c ≥ 1 integral; 26 runs for integral c, exponential alternation at c = n/2 | formalized core modulo sieve; audited extension | active |
 | [`D2-D26`](#d2-d26-two-word-transfer) | decidable stratum | two words acting as x+1 and −1/(1+nx) or nx/(1−nx) decide the whole binary action | formalized bridge; audited transfer | active |
+| [`D2-D27`](#d2-d27-one-cycle) | decidable stratum | an expanding integral cycle from infinity and an elliptic word of infinite order suffice | formalized bridge; audited transfer | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -24937,6 +24938,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   divisibility test for rational slopes.
 - Artifacts: [Proof](audits/cusp-transfer.md),
   [Lean](MatrixMortality/CuspMixed.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D27: One cycle
+
+- Kind: decidable stratum.
+- Evidence: formalized bridge; audited transfer.
+- Disposition: active.
+- Scope: For T = x+1 and a nonaffine rational projectivity, a cycle
+  with integral multiplier of absolute value above one reached
+  from infinity and a one-sided real inequality imply a polynomial
+  endpoint test at fixed matrices. For −1/(x+a/b), nonintegral
+  a/b < 2, one repetition from zero using the reciprocal implies
+  the exact stationary classes. Lean checks the weighted bridge
+  and the incoming classification for a(a+bt) = b²+1 with positive
+  a and nonnegative t under `SquareSieve`.
+- Use: Decide the full binary action even at shifts such as 5/12
+  that exclude both D2-D26 pairs.
+- Next: Characterize the shifts with a repetition, or replace it
+  by two independent paths with a common endpoint.
+- Artifacts: [Proof](audits/one-cycle.md),
+  [Lean](MatrixMortality/VolleyOrbit.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

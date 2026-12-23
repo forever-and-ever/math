@@ -409,6 +409,22 @@
       "relations": []
     },
     {
+      "id": "mm/one-cycle",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One cycle decides all endpoints",
+      "summary": "A forward cycle of integral expanding multiplier reached from infinity and an elliptic word of infinite order suffice. For shifted reciprocals below two, one repetition from zero suffices.",
+      "href": "/math/matrix_mortality/one_cycle/#result",
+      "requires": [
+        "mm/cusp-transfer",
+        "mm/prime-transit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/loosened-collatz",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1046,6 +1062,7 @@
         "mm/power-slices",
         "mm/prime-transit",
         "mm/cusp-transfer",
+        "mm/one-cycle",
         "mm/loosened-collatz",
         "mm/mersenne-factors",
         "mm/two-reciprocals",

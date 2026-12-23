@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Cycle Decides All Endpoints">
+  <meta property="og:type" content="article">
+  <title>One Cycle Decides All Endpoints | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Cycle Decides All Endpoints</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Start at zero. Add one or apply <math><mi>x</mi><mo>↦</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></mfrac></math>, with <math><mi>a</mi><mo>/</mo><mi>b</mi><mo>&lt;</mo><mn>2</mn></math> nonintegral. If one path ever repeats, reachability is decidable for every pair of rational endpoints.</strong>
+      <p>For <math><mi>a</mi><mo>/</mo><mi>b</mi><mo>=</mo><mn>5</mn><mo>/</mo><mn>12</mn></math>, two reciprocal steps suffice to close a loop. Every reduced fraction whose denominator is coprime to twelve can reach every other such fraction. For <math><mn>10</mn><mo>/</mo><mn>33</mn></math> there are five classes instead.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#question">Forward paths</a></li>
+        <li><a href="#units">Watching the denominator</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One repetition suffices</a></li>
+        <li><a href="#examples">Two steps, many classes</a></li>
+        <li><a href="#general">The multiplier behind the loop</a></li>
+        <li><a href="#reversal">Why reversal helps</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proofs and attribution</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/cusp_transfer/#directed">directed primes</a> and the <a href="/math/matrix_mortality/prime_transit/#profiles">stationary bridge</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="question">Forward paths<a class="fragment-link" href="#question" aria-label="Link to this section">#</a></h3>
+          <p>The rational projective line consists of the rational numbers and infinity. A nonsingular rational matrix of size two acts on it by a fractional linear map. Given two maps, can a word in them take one specified point to another? Only forward moves are allowed, including the empty word.</p>
+          <p>For addition of one and the shifted reciprocal, the first reciprocal from infinity gives zero. Between successive reciprocal moves we choose a nonnegative integer <math><mi>i</mi></math>. The resulting step</p>
+          <div class="formula"><math display="block"><msub><mi>F</mi><mi>i</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>+</mo><mi>i</mi></mrow></mfrac></math></div>
+          <p>appends a layer of a negative continued fraction.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="units">Watching the denominator<a class="fragment-link" href="#units" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>a</mi><mo>/</mo><mi>b</mi></math> in lowest terms with <math><mi>b</mi><mo>≥</mo><mn>2</mn></math>. Restrict first to fractions <math><mi>p</mi><mo>/</mo><mi>r</mi></math> in lowest terms with <math><mi>r</mi></math> coprime to <math><mi>b</mi></math>. The reciprocal acts on the column by</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>p</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mo>−</mo><mi>b</mi><mi>r</mi><mo>,</mo><mi>b</mi><mi>p</mi><mo>+</mo><mi>a</mi><mi>r</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>There is no common factor to remove: it would divide <math><msup><mi>b</mi><mn>2</mn></msup></math>, whereas the new denominator is a unit modulo <math><mi>b</mi></math>. Thus addition fixes the signed denominator and the reciprocal multiplies it by <math><mi>a</mi></math> modulo <math><mi>b</mi></math>. This gives a necessary test for a path, but says nothing about how to hit the numerator exactly.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One repetition suffices<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Assume <math><mi>a</mi><mo>/</mo><mi>b</mi><mo>&lt;</mo><mn>2</mn></math> and nonintegral. The following are equivalent:</p>
+          <ul>
+          <li>A path starting at zero visits a point twice.</li>
+          <li>Zero lies on a cycle using the reciprocal.</li>
+          <li>Every fraction with denominator coprime to <math><mi>b</mi></math> lies on such a cycle.</li>
+          <li>Between any two such fractions with positive denominators <math><mi>r</mi><mo>,</mo><mi>s</mi></math> a path exists exactly when <math><mi>s</mi><mo>≡</mo><mo>±</mo><msup><mi>a</mi><mi>i</mi></msup><mi>r</mi></math> modulo <math><mi>b</mi></math> for some <math><mi>i</mi><mo>≥</mo><mn>0</mn></math>.</li>
+          </ul>
+          <p>In that case reachability is decidable on the <em>entire</em> rational projective line. At fixed maps the decision takes polynomial time in the endpoint bit lengths. The theorem does not assert that every shift admits a repetition.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="examples">Two steps, many classes<a class="fragment-link" href="#examples" aria-label="Link to this section">#</a></h3>
+          <p>For positive <math><mi>a</mi></math>, a nonnegative integer <math><mi>t</mi></math> satisfying <math><mi>a</mi><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>t</mi><mo>)</mo><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> gives the loop</p>
+          <div class="formula"><math display="block"><mn>0</mn><mo>→</mo><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>→</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>→</mo><mo>−</mo><mi>a</mi><mi>b</mi><mo>→</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>The middle arrow adds <math><mi>t</mi></math>, and the final one adds <math><mi>a</mi><mi>b</mi></math>. Take <math><mi>a</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></math> and <math><mi>b</mi><mo>=</mo><mi>t</mi><mo>(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></math> for any positive <math><mi>t</mi></math>.</p>
+          <p>At <math><mi>t</mi><mo>=</mo><mn>2</mn></math> the shift is <math><mn>5</mn><mo>/</mo><mn>12</mn></math>. The four units modulo twelve are <math><mo>±</mo><mn>1</mn><mo>,</mo><mo>±</mo><mn>5</mn></math>. At <math><mi>t</mi><mo>=</mo><mn>3</mn></math> the shift is <math><mn>10</mn><mo>/</mo><mn>33</mn></math>, and <math><mo>±</mo><mn>1</mn><mo>,</mo><mo>±</mo><mn>10</mn></math> form a subgroup of order four among twenty units. In particular, zero cannot reach <math><mn>1</mn><mo>/</mo><mn>2</mn></math> in the second example, although both points are recurrent.</p>
+          <p>From <math><mi>t</mi><mo>=</mo><mn>2</mn></math> onwards these pairs <a href="https://github.com/forever-and-ever/math/blob/main/audits/one-cycle.md#infinite-examples">exclude both patterns</a> of the <a href="/math/matrix_mortality/cusp_transfer/#result">two-word theorem</a>, even after rational change of coordinate.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="general">The multiplier behind the loop<a class="fragment-link" href="#general" aria-label="Link to this section">#</a></h3>
+          <p><b>General criterion.</b> Take <math><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and any nonaffine rational projectivity <math><mi>G</mi></math>. Suppose a word <math><mi>V</mi></math> sends infinity to a point fixed by a word <math><mi>W</mi></math> whose derivative there is an integer of absolute value greater than one. If some forward word is elliptic of infinite order over the reals, all endpoints are decidable, again in polynomial time for fixed maps.</p>
+          <p>The derivative is taken in a local coordinate. For the shifted reciprocal, a return with <math><mi>h</mi></math> reciprocal letters acts on its primitive column by <math><mo>±</mo><mn>1</mn></math>, so the derivative is its determinant <math><msup><mi>b</mi><mrow><mn>2</mn><mi>h</mi></mrow></msup></math>. The elliptic word comes from translating the shift into the interval between zero and two.</p>
+          <p>For another application take <math><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>12</mn><mi>x</mi></mrow><mrow><mn>7</mn><mo>−</mo><mn>12</mn><mi>x</mi></mrow></mfrac></math>. The word <math><mi>G</mi><mi>T</mi><mi>G</mi></math> is the reciprocal with shift <math><mn>5</mn><mo>/</mo><mn>12</mn></math>. The criterion decides <em>all</em> words in <math><mi>T</mi><mo>,</mo><mi>G</mi></math>, not just concatenations of these blocks.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reversal">Why reversal helps<a class="fragment-link" href="#reversal" aria-label="Link to this section">#</a></h3>
+          <p>A single rational reflection conjugates both generators to their inverses. Reversing a word therefore has the effect of inverting it between two reflections. Write a star for reversal and square the loop if necessary to make its multiplier <math><mi>N</mi></math> positive.</p>
+          <p>After translating the coordinate, with <math><mi>P</mi><mo>=</mo><msup><mi>V</mi><mo>∗</mo></msup></math>, we have</p>
+          <div class="formula"><math display="block"><mi>P</mi><mo>(</mo><msup><mi>W</mi><mo>∗</mo></msup><msup><mo>)</mo><mi>j</mi></msup><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>N</mi><mi>j</mi></msup><mspace width="1em"></mspace><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>The left side is a forward word. The dilation alone need not be one. The bottom row is fixed while the top row grows. A fixed suffix arranges the sign and the local congruences. The adjustable power then supplies numerator residues, and addition of one reaches every representative from sufficiently far to the left.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/one-cycle.md#4-a-bridge-with-a-rational-square">arithmetic step</a> allows a rational square in each residue condition because different primes can cancel different parts of the determinant. At the one-way primes there is a bounded number of visits outside the stationary regions. A finite graph joins the remaining pieces.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proofs and attribution<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/one-cycle.md">Full proof</a> by Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/VolleyBridge.lean">fixed-row bridge</a> and, under the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/VolleyPell.lean">two-step equation</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/VolleyOrbit.lean">exact test for denominators coprime to the shift denominator</a>, conditional on the <a href="https://github.com/forever-and-ever/math/blob/main/audits/power-slices.md#squares-at-an-auxiliary-prime">prime sieve</a>. The sieve, reduction from general cycles, remaining endpoints and complexity bounds have ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

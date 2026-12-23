@@ -214,6 +214,16 @@ including 3x/(2−3x). Can one produce the two words without
 a divisibility assumption, or supply the same bridge with
 no translation word at all?
 
+[D2-D27](SALVAGE.md#d2-d27-one-cycle) replaces the two special
+words by one expanding cycle reachable from infinity and a
+one-sided real condition. Reversing the cycle exposes an
+integral power behind a fixed row. For the shifted reciprocal
+−1/(x+a/b), nonintegral a/b < 2, even a single repetition
+using that letter from zero gives the full decision and the
+exact stationary classes. The example 5/12 excludes both
+two-word patterns. Which shifts admit such a repetition?
+Can we use two paths that meet without one extending the other?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.
