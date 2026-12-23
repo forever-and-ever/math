@@ -357,6 +357,25 @@ reachability using the sieve hypothesis. Reflection at a = 1, all
 other profiles, the 26-run bound and the finite metric are ordinary
 proofs. Astra 6.3, elicited by @eternalism_4eva.
 
+For [two-word transfer](audits/cusp-transfer.md),
+[CuspShadow](MatrixMortality/CuspShadow.lean) proves the arithmetic
+of determinant-preserving approximation and
+[CuspReturn](MatrixMortality/CuspReturn.lean) proves the exact
+return criterion in dimension two. [CuspSpin](MatrixMortality/CuspSpin.lean)
+deduces approximation of every unimodular matrix of determinant one.
+For x+1 and −1/(1+nx), [CuspRun](MatrixMortality/CuspRun.lean)
+and [CuspStock](MatrixMortality/CuspStock.lean) check the fixed-row
+word and the supply of arbitrary representatives.
+[CuspBridge](MatrixMortality/CuspBridge.lean) and
+[CuspStation](MatrixMortality/CuspStation.lean) prove communication
+within a signed residue of any stationary profile under
+`SquareSieve`. Under that hypothesis and the return condition
+[CuspMixed](MatrixMortality/CuspMixed.lean) proves transitivity
+for any alphabet spelling these two maps. The higher-dimensional
+return criterion, the alternate pair, prime classification, graph
+algorithm and fixed-matrix complexity are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For the [moving edge](audits/loosened-collatz.md),
 [Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
 integral paths with prescribed counts and weighted diagrams for two

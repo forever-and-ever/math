@@ -69,6 +69,13 @@ whenever n/c is a positive integer. At integral c, 26 runs of
 the second letter suffice. At c = n/2, [exponential alternation
 can be necessary](audits/prime-transit.md#9-half-a-step-forces-exponential-alternation).
 
+[Two words decide the whole pair](https://eternalist.moe/math/matrix_mortality/cusp_transfer/):
+if two positive words act in the same rational chart as x+1 and
+−1/(1+nx) or nx/(1−nx), n an integer ≥ 2, the entire binary orbit
+problem is decidable. A mixed word with integral tr²/det makes
+the action transitive. This includes a [test for rational slopes](audits/cusp-transfer.md#1-recognizing-examples)
+such as 3x/(2−3x).
+
 [Sparse generation of congruence subgroups](https://eternalist.moe/math/matrix_mortality/power_slices/)
 gives Γ₁(N) from matrices with just two lower-left entries, N and
 a higher power. The upper-left theorem gives a [sparse case of

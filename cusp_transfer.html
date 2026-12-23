@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Words Decide the Whole Pair">
+  <meta property="og:type" content="article">
+  <title>Two Words Decide the Whole Pair | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Words Decide the Whole Pair</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Suppose two forward words in a pair of rational matrices act, in the same coordinate, as <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mi>n</mi><mi>x</mi></mrow></mfrac></math> for an integer <math><mi>n</mi><mo>≥</mo><mn>2</mn></math>. Then reachability is decidable for the whole pair.</strong>
+      <p>The test includes words that cannot be cut into those two blocks. If a word using both letters has integral squared trace divided by determinant, every rational line reaches every other. Otherwise a prime forces a one-way change.</p>
+      <p>The theorem also works with <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mi>n</mi><mi>x</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>n</mi><mi>x</mi></mrow></mfrac></math> as the second word. For fixed matrices, testing arbitrary endpoints takes polynomial time.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#words">Why two words might not suffice</a></li>
+        <li><a href="#input">Signed denominators</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The transfer theorem</a></li>
+        <li><a href="#recognition">Reading a certificate from a matrix</a></li>
+        <li><a href="#bridge">A word with a fixed bottom row</a></li>
+        <li><a href="#returns">When an inverse can be imitated</a></li>
+        <li><a href="#directed">Where the graph comes from</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proofs and attribution</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/prime_transit/#result">integer-slope bridge</a> and the <a href="/math/matrix_mortality/power_slices/#sieve">three-prime sieve</a>. <b>Applies to</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="words">Why two words might not suffice<a class="fragment-link" href="#words" aria-label="Link to this section">#</a></h3>
+          <p>Two nonsingular rational matrices of size two act on rational lines, the rational numbers with infinity adjoined. A word uses only forward letters, possibly none. After adjoining a rank-one matrix, mortality asks whether a word takes its image to its kernel.</p>
+          <p>Suppose we can decide reachability using two particular words as blocks. A hit is genuine. But if the procedure says no, a different arrangement of the letters could still work. The question is how to control all those other arrangements.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="input">Signed denominators<a class="fragment-link" href="#input" aria-label="Link to this section">#</a></h3>
+          <p>Use a primitive integer column for each line. In the <a href="/math/matrix_mortality/prime_transit/#profiles">integer-slope case</a>, addition of one and <math><mi>y</mi><mo>↦</mo><mfrac><mrow><mi>n</mi><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>n</mi><mi>y</mi></mrow></mfrac></math> can join stationary points with matching primitive residues modulo <math><msup><mi>n</mi><mn>2</mn></msup></math>, up to sign.</p>
+          <p>We need a second such result, for a map with no real fixed point. Its arithmetic input is the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TransitSieve.lean">four-crossing lemma</a>. This arranges three intermediate denominators with one adjustable power residue. A quadratic sign is the only extra compatibility test.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The transfer theorem<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>X</mi><mo>,</mo><mi>Y</mi></math> be nonsingular rational two by two matrices. Suppose two words in them act in one rational projective coordinate as</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mi>J</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mi>n</mi><mi>y</mi></mrow></mfrac><mo>,</mo></math></div>
+          <p>where <math><mi>n</mi><mo>≥</mo><mn>2</mn></math> is integral. The same theorem holds with <math><mi>J</mi></math> replaced by <math><mi>B</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>n</mi><mi>y</mi></mrow></mfrac></math>.</p>
+          <ol><li>If some word using both letters has integral squared trace divided by determinant, every rational line reaches every other.</li>
+          <li>Otherwise there is a directed prime. A finite graph and a bounded number of translations of variable length decide reachability. Some lines cannot communicate.</li></ol>
+          <p>The words and coordinate need not be supplied. They can be found by enumeration under the promise. For fixed matrices, only a bounded number of arithmetic operations, including division with remainder, are needed on integers of linear bit length in the primitive endpoint columns.</p>
+          <p>For example take <math><mi>J</mi></math> and <math><mi>T</mi><mo>∘</mo><msup><mi>J</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> as the letters. Their product in one order is <math><mi>T</mi></math>, so the action is transitive. Yet with <math><mi>T</mi></math> and <math><mi>J</mi></math> themselves, a denominator prime to <math><mi>n</mi></math> can never acquire a prime of <math><mi>n</mi></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="recognition">Reading a certificate from a matrix<a class="fragment-link" href="#recognition" aria-label="Link to this section">#</a></h3>
+          <p>With addition of one available, take a word <math><mi>R</mi></math> with lower-left entry <math><mi>c</mi></math>, trace <math><mi>τ</mi></math> and determinant <math><mi>Δ</mi></math>. Check</p>
+          <div class="formula"><math display="block"><mi>n</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi></mrow><mrow><msup><mi>τ</mi><mn>2</mn></msup></mrow></mfrac><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mspace width="1em"></mspace><mi>n</mi><mo>≥</mo><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mi>m</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi></mrow><mrow><mi>c</mi><mi>τ</mi></mrow></mfrac><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mspace width="1em"></mspace><mi>m</mi><mo>≥</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>In the coordinate <math><mi>x</mi><mo>=</mo><mi>R</mi><mo>(</mo><mo>∞</mo><mo>)</mo><mo>+</mo><mi>m</mi><mi>y</mi></math> the word <math><mi>R</mi></math> becomes <math><mi>J</mi></math> and a translation by <math><mi>m</mi></math> becomes <math><mi>T</mi></math>.</p>
+          <p>For example, translate by one before and after <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mn>3</mn><mi>x</mi></mrow><mrow><mn>2</mn><mo>−</mo><mn>3</mn><mi>x</mi></mrow></mfrac></math>. The result is <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mo>−</mo><mn>2</mn></mrow><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi></mrow></mfrac></math>. With <math><mi>x</mi><mo>=</mo><mn>2</mn><mi>y</mi></math> this gives the theorem at <math><mi>n</mi><mo>=</mo><mn>6</mn></math>. More generally, for addition of one and <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mi>p</mi><mi>x</mi></mrow><mrow><mi>q</mi><mo>−</mo><mi>p</mi><mi>x</mi></mrow></mfrac></math> with positive integers <math><mi>p</mi><mo>,</mo><mi>q</mi></math>, it suffices to find a positive integer <math><mi>a</mi></math> with</p>
+          <div class="formula"><math display="block"><mi>p</mi><mo>∣</mo><mi>q</mi><mo>+</mo><mi>a</mi><mo>,</mo><mspace width="1em"></mspace><msup><mi>a</mi><mn>2</mn></msup><mo>∣</mo><mi>q</mi><mo>,</mo><mspace width="1em"></mspace><mfrac><mrow><mi>p</mi><mi>q</mi></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>≥</mo><mn>2</mn><mo>.</mo></math></div>
+          <p>Add <math><mn>1</mn><mo>+</mo><mfrac><mrow><mi>q</mi><mo>+</mo><mi>a</mi></mrow><mrow><mi>p</mi></mrow></mfrac></math> after the second map and apply the test. Taking <math><mi>a</mi><mo>=</mo><mn>2</mn></math> covers <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mrow><mn>8</mn><mo>−</mo><mn>5</mn><mi>x</mi></mrow></mfrac></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="bridge">A word with a fixed bottom row<a class="fragment-link" href="#bridge" aria-label="Link to this section">#</a></h3>
+          <p>Work with <math><mi>T</mi><mo>,</mo><mi>J</mi></math> in ordinary matrix order. Write <math><mi>n</mi><mo>=</mo><mi>a</mi><mi>b</mi></math> with coprime factors. The stationary columns have the form <math><mo>(</mo><mi>p</mi><mo>,</mo><mi>b</mi><mi>r</mi><mo>)</mo></math> with <math><mi>r</mi></math> positive and prime to <math><mi>n</mi></math> and <math><mi>a</mi><mi>p</mi><mo>≡</mo><mo>−</mo><mi>r</mi></math> modulo <math><mi>b</mi></math>. We must join two of them when their parameters agree up to sign modulo <math><mi>n</mi></math>.</p>
+          <p>Put <math><mi>U</mi><mo>=</mo><mi>T</mi><mi>J</mi></math>. For <math><mi>h</mi><mo>≥</mo><mn>2</mn></math>, the word <math><msup><mi>J</mi><mn>2</mn></msup><msup><mi>U</mi><mrow><mi>h</mi><mo>−</mo><mn>2</mn></mrow></msup></math> always has bottom row <math><mo>(</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo>)</mo></math>. Let <math><mi>H</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>n</mi><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mi>n</mi><mrow><mi>h</mi><mo>−</mo><mn>2</mn></mrow></msup></math>. To go from <math><mo>(</mo><mi>u</mi><mo>,</mo><mi>b</mi><mi>r</mi><mo>)</mo></math> to <math><mi>ε</mi><msup><mi>b</mi><mi>h</mi></msup><mo>(</mo><mi>z</mi><mo>,</mo><mi>b</mi><mi>s</mi><mo>)</mo></math> for a sign <math><mi>ε</mi></math> the exact equations are</p>
+          <div class="formula"><math display="block"><msup><mi>b</mi><mi>h</mi></msup><mi>ε</mi><mi>s</mi><mo>=</mo><mi>a</mi><mi>u</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>n</mi><mo>)</mo><mi>r</mi><mo>,</mo></math></div>
+          <div class="formula"><math display="block"><mi>a</mi><mi>z</mi><mo>=</mo><mo>−</mo><mi>n</mi><mi>H</mi><mi>s</mi><mo>−</mo><mi>ε</mi><msup><mi>a</mi><mi>h</mi></msup><mi>r</mi><mo>.</mo></math></div>
+          <p>For a positive sign, or for <math><mi>s</mi><mo>&gt;</mo><mi>n</mi><mi>r</mi></math> with a negative one, the second equation makes <math><mi>z</mi></math> arbitrarily negative as the power grows. A whole residue class of representatives becomes available by forward translations. The first equation chooses the representative to spend next.</p>
+          <p>For odd parameters the relevant sign is the Jacobi symbol of <math><mi>a</mi><mi>u</mi></math> modulo <math><mi>r</mi></math>. Two negative crossings can change it while restoring the parameter modulo <math><mn>4</mn><mi>n</mi></math>. The four-crossing lemma now joins the two ends. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/cusp-transfer.md#2-a-positive-bridge">bridge proof</a> includes the initial translation and both even and odd parameters.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="returns">When an inverse can be imitated<a class="fragment-link" href="#returns" aria-label="Link to this section">#</a></h3>
+          <p>Here is a criterion in any dimension. Say an integral matrix is imitated if every modulus admits a congruent integral matrix of exactly the same determinant, projectively spelled by a forward word.</p>
+          <p><strong>The adjugate of a generator can be imitated if and only if the generator occurs in a word projectively in the integral special linear group.</strong> In one direction, imitate the adjugate modulo the determinant. Multiplying by the generator and dividing by its determinant gives an integral determinant-one matrix. In the other, imitate the inverse of a determinant-one return by finite periodicity. Cutting the word at the generator exposes its adjugate up to scale. To divide a scalar out of a congruence, start with that much extra precision.</p>
+          <p>In two dimensions the equivalent test is occurrence in a word of integral squared-trace ratio. If each generator passes, the special words give an imitation of every integral determinant-one matrix. Thus we can move the source forwards and the target backwards into primitive columns with lower entries congruent to one modulo <math><mi>n</mi></math>. The bridge makes the match exact.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="directed">Where the graph comes from<a class="fragment-link" href="#directed" aria-label="Link to this section">#</a></h3>
+          <p>If the translation word uses both letters it gives a return. Otherwise one generator is a translation. Normalize it to addition of one and write <math><mi>τ</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>Δ</mi></math> for the trace, lower-left entry and determinant of the other generator. A prime <math><mi>p</mi></math> is directed exactly when</p>
+          <div class="formula"><math display="block"><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>τ</mi><mo>)</mo><mo>&lt;</mo><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>c</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mn>2</mn><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>τ</mi><mo>)</mo><mo>&lt;</mo><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>Δ</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Without such a prime one translation after the other letter gives an integral return by the Chinese remainder theorem. At a directed prime two disjoint balls surround the attracting and repelling fixed points. Translations preserve the balls. In between, each use of the other letter advances a valuation by the same positive amount. Only a bounded number of such visits is possible.</p>
+          <p>At points in one of the two balls at every directed prime we can splice paths by their primitive residues. The key is to take the same number of steps on both sides. Removing common factors at one prime changes units at the others, but the ratio of the two factors is now a fixed power. A sufficiently divisible common length cancels it at every required precision.</p>
+          <p>The graph keeps these residues. Its edges cross the bounded gaps, allowing arbitrary translations. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/cusp-transfer.md#6-the-whole-orbit-algorithm">short path test</a> works even for a fixed product of arbitrary rational parabolic powers.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proofs and attribution<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/cusp-transfer.md">Full proof</a> by Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CuspReturn.lean">planar return criterion</a> unconditionally. For <math><mi>J</mi></math>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CuspStation.lean">stationary bridge</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CuspMixed.lean">transitivity with returns</a> are checked with the <a href="https://github.com/forever-and-ever/math/blob/main/audits/power-slices.md#squares-at-an-auxiliary-prime">sieve</a> as an explicit hypothesis. The sieve, higher-dimensional extension, variant with <math><mi>B</mi></math>, directed-prime case and complexity bounds have ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

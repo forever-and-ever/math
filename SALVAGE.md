@@ -540,6 +540,7 @@ file owns the mathematical stock.
 | [`D2-D23`](#d2-d23-binary-transit) | decidable stratum | addition of one and 2x/(1−cx) for every integer c; binary expansion buys arbitrary translations on a component | audited; formalized core | active |
 | [`D2-D24`](#d2-d24-ternary-transit) | decidable stratum | addition of one and 3x/(1−cx) for every integer c; independent ×4 and ×9 reductions at c = 6 | audited with finite check | active |
 | [`D2-D25`](#d2-d25-integer-slope-transit) | decidable stratum | addition of one and nx/(1−cx) for all integers n ≥ 2 and n/c ≥ 1 integral; 26 runs for integral c, exponential alternation at c = n/2 | formalized core modulo sieve; audited extension | active |
+| [`D2-D26`](#d2-d26-two-word-transfer) | decidable stratum | two words acting as x+1 and −1/(1+nx) or nx/(1−nx) decide the whole binary action | formalized bridge; audited transfer | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -566,6 +567,7 @@ file owns the mathematical stock.
 | [`D2-S39`](#d2-s39-count-mask) | unrestricted incidence | a compulsory exponential gap tests a count and retains the affine bias | formalized; periodic extension audited | active |
 | [`D2-S40`](#d2-s40-a-moving-edge) | unrestricted incidence | two affine letters measure weighted Young diagrams; a family of holes and a sufficient patch for loosened Collatz | formalized core; audited consequences | active |
 | [`D2-S41`](#d2-s41-power-slices) | structure theorem | Γ₁(N) from W and one lower-left slice N bʲ; exact upper slices along linear recurrences | formalized reduction; audited inputs | active |
+| [`D2-S42`](#d2-s42-integral-returns) | structure theorem | positive approximation of adjugates at fixed determinant iff letters occur in projectively unimodular words | formalized in dimension two; audited extension | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24917,6 +24919,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   [half-step lower bound](MatrixMortality/TransitHalf.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D26: Two word transfer
+
+- Kind: decidable stratum.
+- Evidence: formalized bridge; audited transfer.
+- Disposition: active.
+- Scope: A pair of rational projectivities spelling either pattern
+  in one rational chart, n an integer ≥ 2, has decidable incidence
+  on arbitrary endpoints, in polynomial time for fixed matrices.
+  A mixed word satisfying D2-S42 makes the action transitive.
+  Otherwise a bounded number of unstable visits separates the
+  classes covered by the positive bridge. Lean checks the bridge
+  and return-case transitivity for −1/(1+nx) modulo the sieve.
+- Use: Decide the ambient alphabet, not just the block language.
+  Examples include x+1 with 3x/(2−3x) and with 5x/(8−5x).
+- Next: Find a bridge with no translation word, or replace the
+  divisibility test for rational slopes.
+- Artifacts: [Proof](audits/cusp-transfer.md),
+  [Lean](MatrixMortality/CuspMixed.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -25548,6 +25570,24 @@ Astra 6.3, elicited by @eternalism_4eva.
   a fixed base coprime to the level.
 - Artifacts: [Proof](audits/power-slices.md),
   [Lean](MatrixMortality/PowerSlice.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S42: Integral returns
+
+- Kind: structure theorem.
+- Evidence: formalized in dimension two; audited extension.
+- Disposition: active.
+- Scope: A generator admits positive approximations of its adjugate
+  modulo every level at the exact determinant iff it occurs in a
+  projectively special-linear integral word. In dimension two the
+  equivalent test is occurrence in a word with integral tr²/det;
+  Lean proves the criterion without a sieve.
+- Use: Replace inverse words in a transitive group by positive
+  congruence matches, then splice using an open orbit class.
+- Next: Separate simultaneous integral returns from returns at
+  each prime individually for non-elementary pairs.
+- Artifacts: [Proof](audits/cusp-transfer.md#3-when-positive-words-imitate-inverses),
+  [Lean](MatrixMortality/CuspReturn.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

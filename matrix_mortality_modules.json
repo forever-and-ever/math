@@ -393,6 +393,22 @@
       "relations": []
     },
     {
+      "id": "mm/cusp-transfer",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two words decide the whole pair",
+      "summary": "If two words act as x+1 and −1/(1+nx), or x+1 and nx/(1−nx), n an integer ≥ 2, the entire binary orbit problem is decidable. A mixed word of integral tr²/det makes the action transitive.",
+      "href": "/math/matrix_mortality/cusp_transfer/#result",
+      "requires": [
+        "mm/prime-transit",
+        "mm/power-slices"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/loosened-collatz",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1029,6 +1045,7 @@
         "mm/binary-transit",
         "mm/power-slices",
         "mm/prime-transit",
+        "mm/cusp-transfer",
         "mm/loosened-collatz",
         "mm/mersenne-factors",
         "mm/two-reciprocals",

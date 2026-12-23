@@ -201,6 +201,19 @@ group estimates it to within an additive constant. The fixed
 denominator row of a word with an adjustable exponent is the
 key. Can other pairs supply such a row without fixing infinity?
 
+[D2-D26](SALVAGE.md#d2-d26-two-word-transfer) gives such a row
+for x+1 and −1/(1+nx). More importantly, **finding these maps as
+two positive words** in a binary pair suffices for a decision on
+the full alphabet. The same holds for the normalized pair of
+D2-D25. If both letters occur in a word with integral tr²/det,
+[D2-S42](SALVAGE.md#d2-s42-integral-returns) turns the bridge
+into transitivity. Otherwise the parabolic letter has one-way
+primes, and congruent primitive columns can be matched off a
+bounded number of visits. The result covers rational slopes
+including 3x/(2−3x). Can one produce the two words without
+a divisibility assumption, or supply the same bridge with
+no translation word at all?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.
