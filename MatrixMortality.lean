@@ -150,6 +150,10 @@ import MatrixMortality.FerrersLift
 import MatrixMortality.FerrersCover
 import MatrixMortality.PowerRatios
 import MatrixMortality.Loosened
+import MatrixMortality.PositiveBasis
+import MatrixMortality.DigitWindow
+import MatrixMortality.DigitReset
+import MatrixMortality.DigitShot
 import MatrixMortality.AffineLadder
 import MatrixMortality.AffineSwitch
 import MatrixMortality.LoopReturn

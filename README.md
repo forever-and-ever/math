@@ -80,6 +80,11 @@ by any fixed positive number of inverse tripling steps, a separate
 [all-endpoint test](https://eternalist.moe/math/matrix_mortality/negative_half/#endpoints)
 applies.
 
+For independent slopes a and 1/b with integers |a|,|b| > 1,
+[a mixed word of slope ±1/2](https://eternalist.moe/math/matrix_mortality/mixed_slopes/)
+suffices to decide reachability on all rational endpoints.
+A residue criterion covers larger bases.
+
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)
 whenever n/c is a positive integer. At integral c, 26 runs of

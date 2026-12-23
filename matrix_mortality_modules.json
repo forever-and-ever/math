@@ -502,6 +502,21 @@
       "relations": []
     },
     {
+      "id": "mm/mixed-slopes",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Mixed Slopes and Complete Digits",
+      "summary": "A mixed word of slope ±1/2 decides the full affine pair for independent integer and reciprocal-integer slopes. Complete residues extend the test to other bases.",
+      "href": "/math/matrix_mortality/mixed_slopes/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1130,6 +1145,7 @@
         "mm/collatz-cover",
         "mm/affine-words",
         "mm/negative-half",
+        "mm/mixed-slopes",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

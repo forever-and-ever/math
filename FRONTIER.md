@@ -377,6 +377,12 @@ k ≥ 1, two negative binary digits and a finite interval cover
 [decide all endpoints](audits/negative-half.md#5-all-endpoints-for-the-stretched-pair).
 Can all integer sources reach zero for k = 0, where the second
 digit is missing?
+[D2-D32](SALVAGE.md#d2-d32-mixed-slopes) makes the interval
+calculation unnecessary. For independent slopes a and 1/b with
+integer a,b, a mixed word of slope ±1/2 suffices, with no restriction
+to primes two and three. In other bases even digits with large gaps
+suffice if they cover the residues. Can bounded changes of order
+across adjacent digits compensate for a missing residue?
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family
 only finitely many integer vertices occur. This is not an implication

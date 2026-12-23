@@ -469,6 +469,20 @@ denominators supported on two and three. The binary group implication
 is a paper deduction.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [mixed slopes](audits/mixed-slopes.md),
+[PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
+of generators, including the count columns and the reversed second
+letter. [PowerRatios](MatrixMortality/PowerRatios.lean) and
+[DigitWindow](MatrixMortality/DigitWindow.lean) prove density on
+progressions and exact landing. [DigitReset](MatrixMortality/DigitReset.lean)
+fills an interval from bounded representatives and all differences.
+[DigitShot](MatrixMortality/DigitShot.lean) checks the signed binary
+case of that interval and constructs words in the original pair under
+the normalized action, interval, alignment and sign hypotheses. The
+general difference property, arithmetic preparations and decision
+procedure are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

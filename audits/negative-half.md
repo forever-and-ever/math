@@ -142,7 +142,9 @@ and example are ordinary deductions, separate from the kernel checks.
 
 **Theorem.** For every k ≥ 1, reachability under T and Cₖ is
 decidable on the rational projective line. In particular every
-integer reaches every other integer. This proof uses a separate
+integer reaches every other integer. This is also a consequence of
+[mixed slopes](mixed-slopes.md), with n = 3, r = −2 and e = k,
+without a finite cover. The direct proof below uses a separate
 exact integer computation outside Lean.
 
 Infinity is fixed and has no other preimages. For finite z let

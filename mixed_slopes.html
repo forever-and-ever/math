@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Mixed Slopes and Complete Digits">
+  <meta property="og:type" content="article">
+  <title>Mixed Slopes and Complete Digits | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Mixed Slopes and Complete Digits</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Suppose two rational affine maps have slopes <math><mi>a</mi></math> and <math><mn>1</mn><mo>/</mo><mi>b</mi></math> for signed integers of absolute value greater than one. Suppose their absolute values are multiplicatively independent and a word using both letters has slope <math><mn>1</mn><mo>/</mo><mn>2</mn></math> or <math><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>. Then reachability is decidable between all rational projective points.</strong>
+      <p>The two counts may have prescribed residues and lower bounds. A more general criterion works in arbitrarily large bases, even when the available digits have gaps.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#pair">The orbit question</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A slope test</a></li>
+        <li><a href="#fan">A digit from a change of order</a></li>
+        <li><a href="#scale">Expansion before the digits</a></li>
+        <li><a href="#gaps">Larger bases</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="pair">The orbit question<a class="fragment-link" href="#pair" aria-label="Link to this section">#</a></h3>
+          <p>Can some forward word take a given point to another? For a pair of invertible planar matrices, use their projective actions. Adjoining a rank-one matrix asks this question from its image line to its kernel line. The empty word is allowed between two copies of the rank-one matrix.</p>
+          <p>For a common finite centre only the slope product matters. We treat distinct centres. Independence means that no positive powers of <math><mo>|</mo><mi>a</mi><mo>|</mo></math> and <math><mo>|</mo><mi>b</mi><mo>|</mo></math> agree.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A slope test<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>If <math><mo>|</mo><mi>b</mi><msup><mo>|</mo><mi>l</mi></msup><mo>=</mo><mn>2</mn><mo>|</mo><mi>a</mi><msup><mo>|</mo><mi>j</mi></msup></math> for positive <math><mi>j</mi><mo>,</mo><mi>l</mi></math>, all endpoint questions are decidable.</strong> One can also prescribe both letter counts modulo any positive integers and require both to be arbitrarily large. Inverting both maps exchanges the endpoints and gives the reverse test.</p>
+          <p>For example, take</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mo>−</mo><mn>50</mn><mi>z</mi><mo>+</mo><mn>14</mn><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>+</mo><mn>137</mn></mrow><mrow><mn>500</mn></mrow></mfrac></math></div>
+          <p>Here <math><msup><mn>500</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>50</mn><mn>3</mn></msup></math>. Every rational with reduced denominator supported on two and five reaches every other such rational, even under the count restrictions. No nonempty word acts as the identity.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="fan">A digit from a change of order<a class="fragment-link" href="#fan" aria-label="Link to this section">#</a></h3>
+          <p>Choose <math><mi>i</mi><mo>,</mo><mi>k</mi></math> with <math><mi>i</mi><mi>l</mi><mo>−</mo><mi>j</mi><mi>k</mi><mo>=</mo><mn>1</mn></math> and <math><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>j</mi></math>. Two forward words <math><mi>T</mi><mo>,</mo><mi>C</mi></math> expose a family of equal-count words. In a common rational coordinate, put <math><mi>r</mi><mo>=</mo><msup><mi>b</mi><mi>l</mi></msup><mo>/</mo><msup><mi>a</mi><mi>j</mi></msup></math> and <math><mi>n</mi><mo>=</mo><msup><mi>a</mi><mi>i</mi></msup><mo>/</mo><msup><mi>b</mi><mi>k</mi></msup></math>. Then</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>z</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>D</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>C</mi><msup><mi>T</mi><mi>e</mi></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>e</mi><mo>=</mo><mo>⌊</mo><mi>j</mi><mo>/</mo><mi>i</mi><mo>⌋</mo></math></div>
+          <p>Move <math><mi>s</mi></math> copies of <math><mi>T</mi></math> through <math><mi>C</mi></math>. Each order has <math><mi>j</mi></math> copies of the first letter and <math><mi>l</mi></math> of the second, but the constant term changes:</p>
+          <div class="formula"><math display="block"><msup><mi>T</mi><mi>s</mi></msup><mi>C</mi><msup><mi>T</mi><mrow><mi>e</mi><mo>−</mo><mi>s</mi></mrow></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>+</mo><msub><mi>g</mi><mi>s</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>g</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><msub><mi>g</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>n</mi><msub><mi>g</mi><mi>s</mi></msub></math></div>
+          <p>The first two positions give the digits zero and one. At either sign of the binary slope, taking two steps gives four consecutive digits in base four.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scale">Expansion before the digits<a class="fragment-link" href="#scale" aria-label="Link to this section">#</a></h3>
+          <p>First use powers of the original letters at the two ends to clear denominators at the active primes. Match the remaining denominator by a finite residue test. In the middle, expand about the centre <math><mi>P</mi></math> of <math><mi>T</mi></math> and finish with pairs of digits. For prepared endpoints <math><mi>x</mi><mo>,</mo><mi>y</mi></math> the required digit integer is</p>
+          <div class="formula"><math display="block"><msup><mi>r</mi><mrow><mn>2</mn><mi>J</mi></mrow></msup><mi>y</mi><mo>−</mo><mo>(</mo><mi>P</mi><mo>+</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>I</mi></mrow></msup><mo>(</mo><mi>x</mi><mo>−</mo><mi>P</mi><mo>)</mo><mo>)</mo></math></div>
+          <p>The residue test makes this an integer for all sufficiently divisible <math><mi>I</mi><mo>,</mo><mi>J</mi></math>. The ratios <math><msup><mi>n</mi><mrow><mn>2</mn><mi>I</mi></mrow></msup><mo>/</mo><msup><mi>r</mi><mrow><mn>2</mn><mi>J</mi></mrow></msup></math> are dense on the positive axis. When the two endpoints are far enough out on the same side, choose the ratio so that the integer lies strictly inside the digit range. This gives an exact hit.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/mixed-slopes.md#5-hitting-a-target">full decision</a> also handles the other signs, fixed points and the case when a denominator fixes a letter count.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gaps">Larger bases<a class="fragment-link" href="#gaps" aria-label="Link to this section">#</a></h3>
+          <p>More generally take independent signed integers <math><mi>n</mi><mo>,</mo><mi>r</mi></math> of absolute value greater than one. Let <math><mi>a</mi><mo>=</mo><msup><mi>n</mi><mi>l</mi></msup><msup><mi>r</mi><mi>k</mi></msup></math> and <math><mi>b</mi><mo>=</mo><msup><mi>n</mi><mi>j</mi></msup><msup><mi>r</mi><mi>i</mi></msup></math> with nonnegative exponents satisfying <math><mi>i</mi><mi>l</mi><mo>−</mo><mi>j</mi><mi>k</mi><mo>=</mo><mn>1</mn></math> and <math><mi>j</mi><mo>≥</mo><mi>i</mi></math>. It suffices that <math><msub><mi>g</mi><mn>0</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>g</mi><mi>e</mi></msub></math> meet every residue modulo <math><mo>|</mo><mi>r</mi><mo>|</mo></math>.</p>
+          <p>For instance <math><mi>a</mi><mo>=</mo><mi>n</mi></math> and <math><mi>b</mi><mo>=</mo><msup><mi>n</mi><mi>e</mi></msup><mi>r</mi></math> work when <math><mi>n</mi><mo>≡</mo><mn>1</mn></math> modulo <math><mo>|</mo><mi>r</mi><mo>|</mo></math> and <math><mi>e</mi><mo>≥</mo><mo>|</mo><mi>r</mi><mo>|</mo><mo>−</mo><mn>1</mn></math>. At <math><mi>n</mi><mo>=</mo><mn>4</mn></math> and <math><mi>r</mi><mo>=</mo><mn>3</mn></math> the three digits <math><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>5</mn></math> already suffice.</p>
+          <p>Why do gaps disappear? A <a href="https://github.com/forever-and-ever/math/blob/main/audits/mixed-slopes.md#3-why-complete-digits-fill-an-interval">Fourier argument</a> shows that every integer occurs as the difference of two digit blocks of the same length. This lets one add a new carry to a common block without losing any previous carry. Handling finitely many carries together fills a fixed fraction of every sufficiently long digit range.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/mixed-slopes.md">Proof and endpoint algorithm</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PositiveBasis.lean">forward change of generators</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PowerRatios.lean">density in progressions</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitWindow.lean">digit interval and scale selection</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitReset.lean">carry argument given the difference property</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitShot.lean">construction of the original word under the alignment hypotheses</a>. The Fourier lemma, coordinate and endpoint preparations, and decision procedure are on paper. The binary result does not need the Fourier lemma.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

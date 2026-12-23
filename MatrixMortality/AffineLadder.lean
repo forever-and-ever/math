@@ -1,3 +1,4 @@
+import MatrixMortality.PositiveBasis
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.FieldSimp
@@ -151,22 +152,6 @@ private theorem enlargeDown (ha : 1 < a) (t : Ladder a b i j k l h) :
     obtain ⟨g, wg, eg⟩ := pull w
     exact ⟨g, by simpa using wg, fun x => by rw [show g x = f x from eg x, law]⟩
 
-private theorem pivot (det : i*l = j*k+1) :
-    (i ≤ k ∧ j ≤ l) ∨ (k ≤ i ∧ l ≤ j) ∨ (i = 1 ∧ j = 0 ∧ k = 0 ∧ l = 1) := by
-  rcases le_or_gt i k with left | right
-  · exact Or.inl ⟨left, le_of_not_gt fun bad => by
-      have := Nat.mul_le_mul left bad.le
-      rw [mul_comm k j] at this
-      omega⟩
-  rcases le_or_gt l j with lo | hi
-  · exact Or.inr (Or.inl ⟨right.le, lo⟩)
-  have bound := Nat.mul_le_mul (show k+1 ≤ i by omega) (show j+1 ≤ l by omega)
-  rw [add_mul, mul_add, one_mul, mul_one, mul_comm k j] at bound
-  have kj : k = 0 ∧ j = 0 := by omega
-  rw [kj.1, mul_zero, zero_add] at det
-  exact Or.inr (Or.inr ⟨Nat.eq_one_of_mul_eq_one_right det, kj.2, kj.1,
-    Nat.eq_one_of_mul_eq_one_left det⟩)
-
 private def base (l k : ℕ) := 2^l * 3^k
 
 private theorem product (l k j i : ℕ) :
@@ -183,7 +168,7 @@ private theorem expose (det : i*l = j*k+1) :
     have bp : 3 ∣ base j i := dvd_mul_of_dvd_right (dvd_pow_self 3 ip.ne') _
     have large : 1 < base j i := lt_of_lt_of_le (by decide : 1 < 3)
       (Nat.le_of_dvd (by unfold base; positivity) bp)
-    rcases pivot det with ⟨ik, jl⟩ | ⟨ki, lj⟩ | ⟨rfl, rfl, rfl, rfl⟩
+    rcases PositiveBasis.pivot det with ⟨ik, jl⟩ | ⟨ki, lj⟩ | ⟨rfl, rfl, rfl, rfl⟩
     · have small : i*(l-j) = j*(k-i)+1 := by
         rw [Nat.mul_sub, Nat.mul_sub, mul_comm j i]
         have := Nat.mul_le_mul_left j ik
