@@ -352,6 +352,15 @@ proves the exact upper slice for all sufficiently divisible q.
 Both inputs, effectivity and the description-length bound have
 ordinary proofs. Astra 6.3, elicited by @eternalism_4eva.
 
+For [displaced divisors](audits/slice-offset.md),
+[SliceSaturation](MatrixMortality/SliceSaturation.lean) gives
+the exchange criterion on filters, [SliceShift](MatrixMortality/SliceShift.lean)
+splits q−1 or q+1 with complementary residues and
+[SliceOffset](MatrixMortality/SliceOffset.lean) proves generation
+on a punctured progression for each sign under `PrincipalCenter N`
+alone. Effectivity and the prime corollary are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [integer-slope transit](audits/prime-transit.md),
 [TransitColor](MatrixMortality/TransitColor.lean) proves the exact
 stationary test for the split n = ab with a > 1 and coefficient n,

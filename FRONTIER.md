@@ -196,7 +196,14 @@ exceptional exponents at the top left, even with arbitrary
 cofactors coprime to N. A small power used twice exchanges
 columns; passing from membership to cosets leaves a central
 quotient killed by a lifting theorem. The exchange requires a
-square divisor. What can replace it at prime entries?
+square divisor.
+
+[D2-S44](SALVAGE.md#d2-s44-displaced-divisors) replaces one such
+generator by two at every q > 1 congruent to ±1 modulo a fixed
+integer coprime to N. This covers primes in every unit class
+modulo N without a sieve. The factorization uses q−1 or q+1
+rather than q. Can one handle sequences avoiding all three
+neighborhoods?
 
 [D2-D25](SALVAGE.md#d2-d25-integer-slope-transit) uses the
 same sieve directly on **positive words**. For every integer n ≥ 2,

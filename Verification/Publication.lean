@@ -35,6 +35,7 @@ import MatrixMortality.FerrersGap
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation
+import MatrixMortality.SliceOffset
 import MatrixMortality.TransitHalf
 import MatrixMortality.CuspMixed
 import MatrixMortality.VolleyOrbit

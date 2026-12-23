@@ -392,6 +392,21 @@
       "relations": []
     },
     {
+      "id": "mm/slice-offset",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Whole progressions of prime entries",
+      "summary": "For some effective M coprime to N, H(q) contains Γ₁(N) whenever q > 1 is coprime to N and congruent to 1 or −1 modulo M.",
+      "href": "/math/matrix_mortality/slice_offset/#result",
+      "requires": [
+        "mm/slice-saturation"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/prime-transit",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1076,6 +1091,7 @@
         "mm/binary-transit",
         "mm/power-slices",
         "mm/slice-saturation",
+        "mm/slice-offset",
         "mm/prime-transit",
         "mm/cusp-transfer",
         "mm/one-cycle",

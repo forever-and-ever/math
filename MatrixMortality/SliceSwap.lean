@@ -19,7 +19,7 @@ variable {N b : ℕ} {d c q x y : ℤ} {A : SL(2, ℤ)}
 def rotated (N : ℕ) (q : ℤ) : Subgroup SL(2, ℤ) :=
   (upper N q).comap (MulAut.conj S).toMonoidHom
 
-private theorem rotatedMem (top : A 0 0 = q) (mod : (N : ℤ) ∣ A 0 1) :
+theorem rotatedMem (top : A 0 0 = q) (mod : (N : ℤ) ∣ A 0 1) :
     A ∈ rotated N q := by
   change S * A * S⁻¹ ∈ upper N q
   refine (upper N q).inv_mem_iff.mp (Subgroup.mem_closure_of_mem ⟨Gamma0_mem.mpr ?_, ?_⟩)
@@ -82,7 +82,7 @@ private theorem Cross.realize (path : Cross N (A 0 0) (A 1 0) x y)
       simp [Matrix.mul_apply, Fin.sum_univ_two, -coe_mul, u, v, add_comm, mul_comm, mul_left_comm]
       simpa [mul_comm, mul_left_comm, add_comm] using adj
 
-private theorem spike (A : SL(2, ℤ)) (u : ℤ) :
+theorem spike (A : SL(2, ℤ)) (u : ℤ) :
     (A*T^(-u)*A⁻¹*S⁻¹ : SL(2, ℤ)) 0 0 = u*(A 0 0)^2 ∧
     (A*T^(-u)*A⁻¹*S⁻¹ : SL(2, ℤ)) 0 1 = 1+u*A 0 0*A 1 0 := by
   have det := (Matrix.det_fin_two _).symm.trans (det_coe A)

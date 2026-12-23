@@ -89,7 +89,10 @@ Bettin et al., Conjecture 3.1](audits/power-slices.md), including
 powers of every fixed base coprime to N and Fibonacci entries.
 The [power-divisor theorem](https://eternalist.moe/math/matrix_mortality/slice_saturation/)
 proves the full upper-left conclusion for every sufficiently high
-power and every multiple of it coprime to N.
+power and every multiple of it coprime to N. A
+[two-factor exchange](https://eternalist.moe/math/matrix_mortality/slice_offset/)
+gives entire progressions containing primes in every unit class
+modulo N.
 
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for

@@ -59,6 +59,11 @@
     },
     {
       "kind": "result",
+      "source": "slice_offset.html",
+      "route": "matrix_mortality/slice_offset"
+    },
+    {
+      "kind": "result",
       "source": "prime_transit.html",
       "route": "matrix_mortality/prime_transit"
     },

@@ -570,6 +570,7 @@ file owns the mathematical stock.
 | [`D2-S41`](#d2-s41-power-slices) | structure theorem | Γ₁(N) from W and one lower-left slice N bʲ; exact upper slices along linear recurrences | formalized reduction; audited inputs | active |
 | [`D2-S42`](#d2-s42-integral-returns) | structure theorem | positive approximation of adjugates at fixed determinant iff letters occur in projectively unimodular words | formalized in dimension two; audited extension | active |
 | [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
+| [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | whole progressions q ≡ ±1 modulo M coprime to N force H(q) to contain Γ₁(N) for q > 1 coprime to N | formalized reduction; audited input | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25625,10 +25626,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   principal coinvariant lemma, both proved on paper.
 - Use: Exclude unbounded valuations at any fixed prime from
   counterexamples to Bettin et al., Conjecture 3.1.
-- Next: Replace the square divisor used in the exchange step for
-  squarefree entries.
+- Next: D2-S44 handles two progressions containing primes.
+  Seek an exchange for arbitrary sufficiently large primes.
 - Artifacts: [Proof](audits/slice-saturation.md),
   [Lean](MatrixMortality/SliceSaturation.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S44: Displaced divisors
+
+- Kind: structure theorem.
+- Evidence: formalized reduction; audited input.
+- Disposition: active.
+- Scope: For each N ≥ 2 a computable M coprime to N works for both
+  signs. Lean checks the two-factor exchange and the progression
+  theorem for each sign under the principal coinvariant lemma.
+- Use: Cover prime entries on complete reduced progressions in
+  every unit residue modulo N without using the auxiliary sieve.
+- Next: Control entries missing the divisibility conditions on
+  all three of q−1, q and q+1.
+- Artifacts: [Proof](audits/slice-offset.md),
+  [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

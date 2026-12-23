@@ -18,6 +18,8 @@ def PrincipalCenter (N : ℕ) : Prop :=
   ∀ H : Subgroup SL(2, ℤ), T^(N : ℤ) ∈ H →
     (∀ g : SL(2, ℤ), ∀ X ∈ Gamma N, g*X*g⁻¹*X⁻¹ ∈ H) → Gamma N ≤ H
 
+open Filter
+
 variable {N b : ℕ} {d q : ℤ}
 
 private theorem extend (full : Gamma N ≤ rotated N q) (unit : IsCoprime q (N : ℤ)) :
@@ -35,44 +37,65 @@ private theorem extend (full : Gamma N ≤ rotated N q) (unit : IsCoprime q (N :
     simpa [MulAut.conj_apply, mul_assoc, Y] using back
   exact ((upper N q).mul_mem_cancel_right ((upper N q).zpow_mem (upperShears unit).1 _)).mp member
 
-private theorem simultaneous {α : Type*} (items : Finset α) (pass : α → ℤ → Prop)
-    (each : ∀ i ∈ items, ∃ e : ℕ, ∀ q : ℤ, (b : ℤ)^e ∣ q → pass i q) :
-    ∃ e : ℕ, ∀ q : ℤ, (b : ℤ)^e ∣ q → ∀ i ∈ items, pass i q := by
-  classical
-  induction items using Finset.induction_on with
-  | empty => exact ⟨0, by simp⟩
-  | insert i s _ ih =>
-    obtain ⟨e, left⟩ := each i (Finset.mem_insert_self ..)
-    obtain ⟨f, right⟩ := ih fun j hj => each j (Finset.mem_insert_of_mem hj)
-    refine ⟨e+f, ?_⟩
-    intro q fee j hj
-    rcases Finset.mem_insert.mp hj with rfl | past
-    · exact left q ((pow_dvd_pow _ (Nat.le_add_right e f)).trans fee)
-    · exact right q ((pow_dvd_pow _ (Nat.le_add_left f e)).trans fee) j past
-
-private theorem onResidue (sieve : SquareSieve) (center : PrincipalCenter N)
-    (level : 1 < N) (base : 1 < b) (free : IsCoprime (b : ℤ) (N : ℤ))
-    (unit : IsCoprime d (N : ℤ)) :
-    ∃ e : ℕ, ∀ q : ℤ, (b : ℤ)^e ∣ q → q ≡ d [ZMOD (N : ℤ)] → Gamma N ≤ rotated N q := by
-  have top : T ^ (N : ℤ) ∈ tailGroup N b d :=
-    ⟨0, fun _ tag _ => (rotatedShears (coprimeOfMod tag.symm unit)).1⟩
-  have inside := center _ top (tailCommutes sieve level base free unit)
+private theorem onResidue {F : Filter ℤ} (center : PrincipalCenter N)
+    (level : 1 < N) (unit : IsCoprime d (N : ℤ))
+    (free : ∀ᶠ q in F, IsCoprime q (N : ℤ)) (cuts : Turns N F d) :
+    ∀ᶠ q in F, Gamma N ≤ rotated N q := by
+  have top : T ^ (N : ℤ) ∈ tailGroup N F :=
+    free.mono fun _ h => (rotatedShears h).1
+  have inside := center _ top (tailCommutes cuts unit free)
   let : NeZero N := ⟨by omega⟩
   let : Group.FG SL(2, ℤ) := Group.fg_iff.mpr
     ⟨_, _root_.SpecialLinearGroup.SL2Z_generators, (Set.finite_singleton _).insert _⟩
   obtain ⟨items, full⟩ := (Group.fg_iff_subgroup_fg (Gamma N)).mp inferInstance
-  have mem : ∀ i ∈ items, i ∈ tailGroup N b d := by
+  have mem : ∀ i ∈ items, i ∈ tailGroup N F := by
     intro i hi
     exact inside (by rw [← full]; exact Subgroup.mem_closure_of_mem hi)
-  obtain ⟨e, all⟩ := simultaneous (b := b) items
-    (fun i q => q ≡ d [ZMOD (N : ℤ)] → i ∈ rotated N q) (by
-      intro i hi
-      obtain ⟨f, test⟩ := mem i hi
-      exact ⟨f, fun q fee tag => test q tag fee⟩)
-  refine ⟨e, ?_⟩
-  intro q fee tag
+  have all : ∀ᶠ q in F, ∀ i ∈ items, i ∈ rotated N q := (eventually_all_finset items).mpr mem
   rw [← full]
-  exact (Subgroup.closure_le _).mpr fun i hi => all q fee i hi tag
+  exact all.mono fun _ h => (Subgroup.closure_le _).mpr fun i hi => h i hi
+
+/-- One exchange per column suffices. Neither the intermediate
+translations nor the late-entry condition need be uniform. -/
+theorem saturate (F : Filter ℤ) (center : PrincipalCenter N) (level : 1 < N)
+    (turn : ∀ d : ℤ, IsCoprime d (N : ℤ) →
+      ∃ j : ℤ, IsCoprime j (N : ℤ) ∧
+        Turns N (F ⊓ Filter.principal {q | q ≡ d [ZMOD (N : ℤ)]}) j) :
+    ∀ᶠ q in F, IsCoprime q (N : ℤ) → Gamma1 N ≤ upper N q := by
+  have all : ∀ᶠ q in F, ∀ i ∈ Finset.range N, IsCoprime (i : ℤ) (N : ℤ) →
+      q ≡ (i : ℤ) [ZMOD (N : ℤ)] → Gamma N ≤ rotated N q := by
+    refine (eventually_all_finset _).mpr ?_
+    intro i _
+    by_cases unit : IsCoprime (i : ℤ) (N : ℤ)
+    · have valid : ∀ᶠ q in F ⊓ Filter.principal {q | q ≡ (i : ℤ) [ZMOD (N : ℤ)]},
+          q ≡ (i : ℤ) [ZMOD (N : ℤ)] :=
+        eventually_inf_principal.mpr (Eventually.of_forall fun _ h => h)
+      obtain ⟨j, live, cuts⟩ := turn _ unit
+      have pass := onResidue center level live (valid.mono fun _ h => coprimeOfMod h.symm unit) cuts
+      exact (eventually_inf_principal.mp pass).mono fun _ f _ h => f h
+    · exact Eventually.of_forall fun _ yes => (unit yes).elim
+  refine all.mono ?_
+  intro q pass good
+  let i := (q % N).toNat
+  have pos : 0 < (N : ℤ) := by omega
+  have size := Int.emod_lt_of_pos q pos
+  have nz := Int.emod_nonneg q pos.ne'
+  have hit : q ≡ (i : ℤ) [ZMOD (N : ℤ)] := by
+    unfold Int.ModEq i
+    rw [Int.toNat_of_nonneg nz, Int.emod_emod]
+  exact extend (pass i (Finset.mem_range.mpr (by unfold i; omega))
+    (coprimeOfMod hit good) hit) good
+
+private def multiples (b : ℕ) : Filter ℤ where
+  sets := {s | ∃ e : ℕ, ∀ q : ℤ, (b : ℤ)^e ∣ q → q ∈ s}
+  univ_sets := ⟨0, fun _ _ => trivial⟩
+  sets_of_superset := by
+    rintro _ _ ⟨e, h⟩ le
+    exact ⟨e, fun q fee => le (h q fee)⟩
+  inter_sets := by
+    rintro _ _ ⟨e, left⟩ ⟨f, right⟩
+    exact ⟨e+f, fun q fee => ⟨left q ((pow_dvd_pow _ (Nat.le_add_right e f)).trans fee),
+      right q ((pow_dvd_pow _ (Nat.le_add_left f e)).trans fee)⟩⟩
 
 /-- Every sufficiently divisible entry coprime to N generates Γ₁(N)
 inside the upper slice. The other factors of that entry are arbitrary. -/
@@ -80,22 +103,14 @@ theorem upperMultiples (sieve : SquareSieve) (center : PrincipalCenter N)
     (level : 1 < N) (base : 1 < b) (free : b.Coprime N) :
     ∃ e : ℕ, ∀ q : ℕ, b^e ∣ q → q.Coprime N → Gamma1 N ≤ upper N (q : ℤ) := by
   have clean : IsCoprime (b : ℤ) (N : ℤ) := by simpa using free
-  obtain ⟨e, all⟩ := simultaneous (b := b) (Finset.range N)
-    (fun i q => IsCoprime (i : ℤ) (N : ℤ) → q ≡ i [ZMOD (N : ℤ)] →
-      Gamma N ≤ rotated N q) (by
-      intro i _
-      by_cases unit : IsCoprime (i : ℤ) (N : ℤ)
-      · obtain ⟨e, test⟩ := onResidue sieve center level base clean unit
-        exact ⟨e, fun q fee _ => test q fee⟩
-      · exact ⟨0, fun _ _ yes => (unit yes).elim⟩)
-  refine ⟨e, ?_⟩
-  intro q cost unit
-  have hit : (q : ℤ) ≡ ((q % N : ℕ) : ℤ) [ZMOD (N : ℤ)] :=
-    Int.natCast_modEq_iff.mpr (Nat.mod_modEq q N).symm
-  have pay : (b : ℤ)^e ∣ (q : ℤ) := by exact_mod_cast cost
-  have good : IsCoprime (q : ℤ) (N : ℤ) := by simpa using unit
-  exact extend (all q pay (q%N) (Finset.mem_range.mpr (Nat.mod_lt q (by omega)))
-    (coprimeOfMod hit good) hit) good
+  have result := saturate (multiples b) center level (by
+    intro d unit
+    refine ⟨d, unit, ?_⟩
+    intro A first mark
+    obtain ⟨e, cut⟩ := swap sieve level base clean unit first mark
+    exact eventually_inf_principal.mpr ⟨e, fun q fee tag => cut q tag fee⟩)
+  obtain ⟨e, all⟩ := result
+  exact ⟨e, fun q cost unit => all q (by exact_mod_cast cost) (by simpa using unit)⟩
 
 /-- Exact subgroup, uniformly on the entire divisibility tail. -/
 theorem upperMultiplesExact (sieve : SquareSieve) (center : PrincipalCenter N)
