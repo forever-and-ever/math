@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Astra 6.3; elicited by &#64;eternalism_4eva">
+  <meta name="description" content="How much of a congruence subgroup can we generate by fixing a single matrix entry? Results on powers, prime progressions and linear recurrences.">
+  <meta property="og:description" content="How much of a congruence subgroup can we generate by fixing a single matrix entry? Results on powers, prime progressions and linear recurrences.">
   <meta property="og:title" content="Sparse Generation of Congruence Subgroups">
   <meta property="og:type" content="website">
   <title>Sparse Generation of Congruence Subgroups | Mathematics</title>
@@ -15,10 +17,6 @@
     <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a></p>
   </div></header>
   <div class="shell">
-    <section class="abstract" aria-label="Abstract">
-      <strong>How much of a congruence subgroup can we generate by fixing a single matrix entry?</strong>
-      <p>At the upper left, reduction modulo the level gives an immediate restriction. Bettin and coauthors conjecture that for every sufficiently large entry this is the only restriction. We prove it for all multiples of a sufficiently high power of a fixed base, and on whole progressions containing primes.</p>
-    </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#question">The fixed-entry question</a></li>
       <li><a href="#results">Three generation theorems</a></li>
@@ -27,6 +25,7 @@
     <main id="article">
       <section>
         <h2 id="question">The fixed-entry question<a class="fragment-link" href="#question" aria-label="Link to this section">#</a></h2>
+        <p><strong>How much of a congruence subgroup can we generate by fixing a single matrix entry?</strong></p>
         <p>Fix a level <math><mi>N</mi><mo>≥</mo><mn>2</mn></math>. Take all integer matrices of determinant one whose lower-left entry is a multiple of <math><mi>N</mi></math>. They form the group <math><msub><mi>Γ</mi><mn>0</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math>. The upper-left entry modulo <math><mi>N</mi></math> multiplies under matrix multiplication. Its kernel is <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math>.</p>
         <p>Choose a positive integer <math><mi>q</mi></math> coprime to <math><mi>N</mi></math>. Keep just those matrices with upper-left entry <em>exactly</em> <math><mi>q</mi></math>. Let <math><mi>H</mi><mo>(</mo><mi>q</mi><mo>)</mo></math> be the group they generate, allowing products and inverses.</p>
         <p>For example, at level seven, if <math><mi>q</mi></math> leaves remainder two then every product has upper-left residue <math><mn>1</mn></math>, <math><mn>2</mn></math> or <math><mn>4</mn></math>. Can we make <em>every</em> matrix of the group with one of those residues?</p>
