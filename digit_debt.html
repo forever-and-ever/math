@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Borrowing Missing Digits">
+  <meta property="og:type" content="article">
+  <title>Borrowing Missing Digits | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Borrowing Missing Digits</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Take two rational affine maps of slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>p</mi><msup><mi>n</mi><mrow><mi>p</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>)</mo></math> with distinct finite centres. For each prime <math><mi>p</mi><mo>≥</mo><mn>17</mn></math> a finite test decides all rational orbit questions for a density-one set of integers <math><mi>n</mi><mo>≡</mo><mn>1</mn></math> modulo <math><mi>p</mi></math>, <math><mo>|</mo><mi>n</mi><mo>|</mo><mo>&gt;</mo><mn>1</mn></math>.</strong>
+      <p>Every one-step digit set in this family misses a residue. Borrowing expansion steps across a block repairs the gap. The number of uncertified slopes up to <math><mi>X</mi></math> is bounded by a power of <math><mi>X</mi></math> strictly below the first, and the method allows more missing residues.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#digits">Sliding an expansion</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">How many slopes are certified?</a></li>
+        <li><a href="#loan">Paying back the expansion steps</a></li>
+        <li><a href="#collision">Counting failures twice</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/mixed_slopes/#result">mixed slopes and complete digits</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="digits">Sliding an expansion<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>For slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>p</mi><msup><mi>n</mi><mi>e</mi></msup><mo>)</mo></math> choose coordinates in which the maps <math><mi>T</mi><mo>,</mo><mi>C</mi></math> satisfy</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>z</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>C</mi><mo>(</mo><msup><mi>T</mi><mi>e</mi></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi></mrow><mrow><mi>p</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Moving <math><mi>s</mi></math> copies of <math><mi>T</mi></math> across <math><mi>C</mi></math> gives</p>
+          <div class="formula"><math display="block"><msup><mi>T</mi><mi>s</mi></msup><mi>C</mi><msup><mi>T</mi><mrow><mi>e</mi><mo>−</mo><mi>s</mi></mrow></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>+</mo><msub><mi>g</mi><mi>s</mi></msub></mrow><mrow><mi>p</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>g</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mi>s</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>If the digits <math><msub><mi>g</mi><mi>s</mi></msub></math> for <math><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>e</mi></math> meet every residue modulo <math><mi>p</mi></math>, the <a href="/math/matrix_mortality/mixed_slopes/#scale">expansion and landing argument</a> decides all endpoints. For <math><mi>n</mi><mo>≡</mo><mn>1</mn></math> modulo <math><mi>p</mi></math> and <math><mi>e</mi><mo>=</mo><mi>p</mi><mo>−</mo><mn>2</mn></math>, these digits give every residue except <math><mo>−</mo><mn>1</mn></math>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">How many slopes are certified?<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>d</mi><mo>≥</mo><mn>1</mn></math> count the missing residues. Take</p>
+          <div class="formula"><math display="block"><mi>e</mi><mo>=</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo>,</mo><mspace width="1em"></mspace><mi>α</mi><mo>=</mo><mfrac><mrow><mo>(</mo><mi>d</mi><mo>+</mo><mn>1</mn><msup><mo>)</mo><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><msup><mi>d</mi><mi>d</mi></msup></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>p</mi><mo>&gt;</mo><msup><mi>α</mi><mn>2</mn></msup></math></div>
+          <p>with <math><mi>p</mi></math> prime. Among the integers <math><mi>n</mi><mo>≡</mo><mn>1</mn></math> modulo <math><mi>p</mi></math> with <math><mn>1</mn><mo>&lt;</mo><mo>|</mo><mi>n</mi><mo>|</mo><mo>≤</mo><mi>X</mi></math>, the finite certificate below fails for at most a constant times <math><msup><mi>X</mi><mi>β</mi></msup></math>, where <math><msup><mi>p</mi><mi>β</mi></msup><mo>=</mo><msup><mi>α</mi><mn>2</mn></msup></math>. The constant depends only on <math><mi>p</mi><mo>,</mo><mi>d</mi></math>. For <math><mi>d</mi><mo>=</mo><mn>1</mn></math> the equation is <math><msup><mi>p</mi><mi>β</mi></msup><mo>=</mo><mn>16</mn></math>.</p>
+          <p>For every passing slope the algorithm allows arbitrary rational endpoints and congruences and lower bounds on both letter counts. This also decides matrix mortality with any rank-one separator. The test need not decide what happens at a failing slope.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="loan">Paying back the expansion steps<a class="fragment-link" href="#loan" aria-label="Link to this section">#</a></h3>
+          <p>Choose heights <math><msub><mi>s</mi><mn>0</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>s</mi><mi>m</mi></msub></math> with</p>
+          <div class="formula"><math display="block"><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mi>s</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>e</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>s</mi><mi>m</mi></msub><mo>≥</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>A single negative height would use an inverse. In the whole product each interior run of expansions has length <math><mi>e</mi><mo>+</mo><msub><mi>s</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>s</mi><mi>i</mi></msub></math>. All runs are nonnegative. The resulting word uses exactly <math><mi>m</mi><mi>e</mi></math> expansions and <math><mi>m</mi></math> contractions with numerator offset</p>
+          <div class="formula"><math display="block"><msub><mi>g</mi><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow></msub><mo>+</mo><mi>p</mi><msub><mi>g</mi><mrow><msub><mi>s</mi><mn>2</mn></msub></mrow></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msup><mi>p</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>g</mi><mrow><msub><mi>s</mi><mi>m</mi></msub></mrow></msub><mo>.</mo></math></div>
+          <p>Test whether these offsets cover every class modulo <math><msup><mi>p</mi><mi>m</mi></msup></math>, using the inverse of <math><mi>n</mi></math> for negative powers. Try lengths from one through the first <math><mi>m</mi><mo>≥</mo><mn>2</mn></math> with <math><msup><mi>p</mi><mi>m</mi></msup><mo>≥</mo><mo>|</mo><mi>n</mi><mo>|</mo></math>. Any success supplies a complete alphabet after clearing one fixed denominator. For <math><mi>p</mi><mo>=</mo><mn>17</mn></math> and <math><mi>n</mi><mo>=</mo><mn>18</mn></math>, five positions suffice.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="collision">Counting failures twice<a class="fragment-link" href="#collision" aria-label="Link to this section">#</a></h3>
+          <p>Read a missed address greedily from the low end. At each step exactly one increment between <math><mo>−</mo><mi>d</mi></math> and <math><mi>e</mi></math> matches the next digit. The final height must be negative. Lower one height by <math><mi>p</mi></math> and continue greedily: this second reading must also finish below zero.</p>
+          <p>Negative total height makes each string cheap to count. Agreement of the two addresses makes the pair informative: except at one increment, a difference calculation recovers a long residue of the parameter <math><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mi>p</mi></math>. Skip the exceptional run before changing the height. Each skipped increment is large and positive, leaving fewer possible tails. Together these bounds give the exponent <math><mi>β</mi></math>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/digit-debt.md">Full proof, general slope criterion and five-position example</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitDebt.lean">forward spelling and counts</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitClash.lean">rigidity of a collision</a>. The counting and endpoint deductions are on paper. The example is a separate finite calculation.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

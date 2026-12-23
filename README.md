@@ -84,6 +84,9 @@ For independent slopes a and 1/b with integers |a|,|b| > 1,
 [a mixed word of slope ±1/2](https://eternalist.moe/math/matrix_mortality/mixed_slopes/)
 suffices to decide reachability on all rational endpoints.
 A residue criterion covers larger bases.
+[Borrowing across digits](https://eternalist.moe/math/matrix_mortality/digit_debt/)
+also handles a density-one set of slopes in progressions where the
+single-step criterion always fails.
 
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)

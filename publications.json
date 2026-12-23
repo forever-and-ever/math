@@ -99,6 +99,11 @@
     },
     {
       "kind": "result",
+      "source": "digit_debt.html",
+      "route": "matrix_mortality/digit_debt"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

@@ -390,8 +390,14 @@ digit is missing?
 calculation unnecessary. For independent slopes a and 1/b with
 integer a,b, a mixed word of slope ±1/2 suffices, with no restriction
 to primes two and three. In other bases even digits with large gaps
-suffice if they cover the residues. Can bounded changes of order
-across adjacent digits compensate for a missing residue?
+suffice if they cover the residues.
+[D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
+steps across a block. For n ≡ 1 modulo p and e = p−2, every
+one-step test misses a digit. From p = 17 onwards the block test
+succeeds with density one, with a power saving on the exceptional
+set. Is there a single integer n ≠ 1 in this progression for which
+every block length fails? What if the powers of n cannot supply
+an entire residue even with unlimited slides?
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family
 only finitely many integer vertices occur. This is not an implication

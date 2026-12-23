@@ -8100,6 +8100,8 @@
 'MatrixMortality.TorsionFold.tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TorsionFold.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TorsionFold.four_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.DigitDebt.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.DigitDebt.spell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.DigitFibre.two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.DigitLift.address' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.DigitLift.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]

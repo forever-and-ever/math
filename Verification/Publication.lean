@@ -68,6 +68,8 @@ import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
 import MatrixMortality.ShearLock
 import MatrixMortality.FourPeriod
+import MatrixMortality.DigitClash
+import MatrixMortality.DigitDebt
 import MatrixMortality.DigitFibre
 import MatrixMortality.DigitLift
 import MatrixMortality.DigitTrace

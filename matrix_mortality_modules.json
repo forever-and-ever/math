@@ -533,6 +533,21 @@
       "relations": []
     },
     {
+      "id": "mm/digit-debt",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Borrowing Missing Digits",
+      "summary": "Borrowing expansion steps across digits certifies all endpoints for a density-one set of slopes in progressions with missing residues.",
+      "href": "/math/matrix_mortality/digit_debt/#result",
+      "requires": [
+        "mm/mixed-slopes"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1163,6 +1178,7 @@
         "mm/negative-half",
         "mm/mixed-slopes",
         "mm/digit-crossing",
+        "mm/digit-debt",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

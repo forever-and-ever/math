@@ -492,6 +492,15 @@ general difference property, arithmetic preparations and decision
 procedure are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [borrowing missing digits](audits/digit-debt.md),
+[DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
+and counts of a path with possibly negative intermediate heights.
+[DigitClash](MatrixMortality/DigitClash.lean) checks that a pair of
+readings fixes the slope parameter modulo the claimed prime power
+under the height and nonexceptional-increment hypotheses. The
+density bound and certificate algorithm are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.
