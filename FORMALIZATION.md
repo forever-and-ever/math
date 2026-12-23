@@ -501,6 +501,15 @@ under the height and nonexceptional-increment hypotheses. The
 density bound and certificate algorithm are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [bands of addresses](audits/digit-band.md),
+[DigitPack](MatrixMortality/DigitPack.lean) packs finitely many
+offsets from arbitrary initial vertices given paired differences
+and residue readings. [DigitBand](MatrixMortality/DigitBand.lean)
+proves the signed-base path identity, carry bound and band from
+the difference and coverage conditions. The matrix Fourier proof
+of differences and the affine applications are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

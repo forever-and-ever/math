@@ -548,6 +548,21 @@
       "relations": []
     },
     {
+      "id": "mm/digit-band",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Band in Every Admissible Class",
+      "summary": "For coprime signed bases n,r the slopes n and 1/(r nᵉ) are decidable beyond an explicit exponent depending only on the digit base.",
+      "href": "/math/matrix_mortality/digit_band/#result",
+      "requires": [
+        "mm/mixed-slopes"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1179,6 +1194,7 @@
         "mm/mixed-slopes",
         "mm/digit-crossing",
         "mm/digit-debt",
+        "mm/digit-band",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

@@ -549,6 +549,7 @@ file owns the mathematical stock.
 | [`D2-D32`](#d2-d32-mixed-slopes) | decidable stratum | a mixed slope ±1/2 suffices for independent integer and reciprocal-integer slopes; a residue criterion works in all bases | formalized landing; audited algorithm | active |
 | [`D2-D33`](#d2-d33-digit-crossing) | decidable stratum | complete residues plus a real crossing force inverses in squarefree bases above two; extra prime tests in general | formalized simulation and quadratic bound; audited group criterion | active |
 | [`D2-D34`](#d2-d34-borrowing-digits) | decidable stratum | a block test certifies almost every slope in progressions missing one or more residues | formalized word and rigidity; audited density and algorithm | active |
+| [`D2-D35`](#d2-d35-digit-bands) | decidable stratum | an exponent bound depending only on |r| for slopes n and 1/(r nᵉ) in coprime bases | formalized packing and band; audited Fourier argument and algorithm | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25100,6 +25101,24 @@ Astra 6.3, elicited by @eternalism_4eva.
   when arbitrary integer slide heights never attain it.
 - Artifacts: [Proof](audits/digit-debt.md), [spelling](MatrixMortality/DigitDebt.lean),
   [collision](MatrixMortality/DigitClash.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D35: Digit bands
+
+- Kind: decidable stratum.
+- Evidence: formalized packing and band; audited Fourier argument and algorithm.
+- Disposition: active.
+- Scope: Coprime signed integer bases n,r of absolute value above one.
+  Put b = |r| and m the order of n modulo b. For e ≥ bm−1, or
+  e ≥ m(b−m+1)−1 for prime b and m > 1, the affine pairs of D2-D32
+  admit the full endpoint and counts test.
+- Use: Track admissible low classes on a graph. Switching between
+  equal-residue edges forces the coordinates of a minimizing vector
+  of a matrix Fourier transform, giving all address differences.
+- Next: Decide the small exponents where a vertex may miss a residue,
+  even though a longer block can borrow expansions.
+- Artifacts: [Proof](audits/digit-band.md), [packing](MatrixMortality/DigitPack.lean),
+  [band](MatrixMortality/DigitBand.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

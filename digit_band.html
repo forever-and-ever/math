@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Band in Every Admissible Class">
+  <meta property="og:type" content="article">
+  <title>A Band in Every Admissible Class | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Band in Every Admissible Class</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Let <math><mi>n</mi><mo>,</mo><mi>r</mi></math> be coprime signed integers of absolute value greater than one. For two rational affine maps with slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>r</mi><msup><mi>n</mi><mi>e</mi></msup><mo>)</mo></math> and distinct centres, all rational orbit questions are decidable for every sufficiently large <math><mi>e</mi></math>, with a bound depending only on <math><mo>|</mo><mi>r</mi><mo>|</mo></math>.</strong>
+      <p>For <math><mo>|</mo><mi>r</mi><mo>|</mo><mo>=</mo><mi>p</mi></math> prime and <math><mi>n</mi></math> primitive modulo <math><mi>p</mi></math>, already <math><mi>e</mi><mo>≥</mo><mn>2</mn><mi>p</mi><mo>−</mo><mn>3</mn></math> suffices. The digit set can permanently miss a residue. A matrix Fourier argument fills a real interval in every admissible class.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#missing">A residue no slide can supply</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A bound on the exponent</a></li>
+        <li><a href="#graph">A graph of carries</a></li>
+        <li><a href="#minimum">A matrix minimum</a></li>
+        <li><a href="#application">From bands to rational orbits</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/mixed_slopes/#scale">mixed-slope landing argument</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="missing">A residue no slide can supply<a class="fragment-link" href="#missing" aria-label="Link to this section">#</a></h3>
+          <p>Choose a coordinate in which the maps <math><mi>T</mi><mo>,</mo><mi>C</mi></math> satisfy <math><mi>T</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>n</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>/</mo><mo>(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo>)</mo></math> and <math><mi>C</mi><msup><mi>T</mi><mi>e</mi></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>z</mi><mo>/</mo><mi>r</mi></math>. Moving <math><mi>s</mi></math> expansions across the contraction gives the digit</p>
+          <div class="formula"><math display="block"><msub><mi>g</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mi>s</mi></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><msup><mi>T</mi><mi>s</mi></msup><mi>C</mi><msup><mi>T</mi><mrow><mi>e</mi><mo>−</mo><mi>s</mi></mrow></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>+</mo><msub><mi>g</mi><mi>s</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>For <math><mi>n</mi><mo>=</mo><mn>2</mn></math> and <math><mi>r</mi><mo>=</mo><mn>3</mn></math> these digits alternate between zero and one modulo three. Even allowing negative heights cannot produce the missing residue. The <a href="/math/matrix_mortality/mixed_slopes/#gaps">complete-digit argument</a> needs a replacement.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A bound on the exponent<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Put <math><mi>b</mi><mo>=</mo><mo>|</mo><mi>r</mi><mo>|</mo></math> and let <math><mi>m</mi></math> be the multiplicative order of <math><mi>n</mi></math> modulo <math><mi>b</mi></math>. For arbitrary rational endpoints the orbit problem is decidable whenever</p>
+          <div class="formula"><math display="block"><mi>e</mi><mo>≥</mo><mi>b</mi><mi>m</mi><mo>−</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>For <math><mi>b</mi><mo>=</mo><mi>p</mi></math> prime and <math><mi>m</mi><mo>&gt;</mo><mn>1</mn></math> it suffices that</p>
+          <div class="formula"><math display="block"><mi>e</mi><mo>≥</mo><mi>m</mi><mo>(</mo><mi>p</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>In particular <math><mi>n</mi><mo>=</mo><mn>2</mn></math> and <math><mi>r</mi><mo>=</mo><mn>3</mn></math> work from <math><mi>e</mi><mo>=</mo><mn>3</mn></math> onwards. Both results allow independent congruences and lower bounds on the letter counts, and decide matrix mortality after adjoining any rank-one matrix.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="graph">A graph of carries<a class="fragment-link" href="#graph" aria-label="Link to this section">#</a></h3>
+          <p>In signed base <math><mi>v</mi></math> let <math><mi>C</mi></math> represent distinct residues and contain zero and one. The digit choices for class <math><mi>i</mi><mo>∈</mo><mi>C</mi></math> are <math><mi>i</mi><mo>+</mo><mi>v</mi><msub><mi>H</mi><mi>i</mi></msub></math>, with <math><msub><mi>H</mi><mi>i</mi></msub></math> a finite set of integers containing zero. Draw an edge from <math><mi>i</mi></math> to <math><mi>j</mi></math> of label <math><mi>h</mi><mo>+</mo><mi>j</mi></math> for every <math><mi>h</mi><mo>∈</mo><msub><mi>H</mi><mi>i</mi></msub></math>.</p>
+          <p>Suppose every vertex offers every residue among its outgoing labels. Join two destinations whenever some common source can reach them with labels equal modulo <math><mi>v</mi></math>. If this undirected graph is connected, all sufficiently long even blocks fill a fixed open interval after scaling, subject only to the original low residue lying in <math><mi>C</mi></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="minimum">A matrix minimum<a class="fragment-link" href="#minimum" aria-label="Link to this section">#</a></h3>
+          <p>The key is to realize any prescribed integer difference between two path addresses starting at arbitrary vertices, ending together after the same number of steps. A missing difference would give a stationary distribution on triples: two vertices and a carry.</p>
+          <p>Take the Fourier transform in the carry. The other two coordinates index a Hermitian matrix. At a minimum of its normalized quadratic form, switching between two edges of equal residue forces their destination coordinates to agree up to a phase. Connectivity determines the minimizing vector up to scale.</p>
+          <p>Only finitely many circle points can then minimize. Each needs a minimizing root, hence exactly one. Fourier inversion forces constant coordinates, and the two labels zero and one force the root one, which cannot minimize.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="application">From bands to rational orbits<a class="fragment-link" href="#application" aria-label="Link to this section">#</a></h3>
+          <p>In prime base with <math><mi>m</mi><mo>&gt;</mo><mn>1</mn></math>, group slides into blocks of length equal to the exponent of <math><mi>p</mi></math> in <math><msub><mi>g</mi><mi>m</mi></msub></math>. Their low residues give the graph vertices. A cyclic gap bound supplies coverage and connectivity. In arbitrary base a longer construction first fixes the low class and then fills every higher residue.</p>
+          <p>Outside the admissible classes either a large initial expansion enters them or the target bounds the number of contractions. Inside, a finite label makes the desired displacement integral. The ratio of two independent powers places it in the band.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/digit-band.md">Full proof, cyclic gap test and endpoint procedure</a>.</p>
+          <p>Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitPack.lean">simultaneous translation</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitBand.lean">the signed-base band</a> from differences and row coverage. The matrix Fourier argument and the applications to affine pairs are on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

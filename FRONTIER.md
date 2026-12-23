@@ -396,8 +396,13 @@ steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test
 succeeds with density one, with a power saving on the exceptional
 set. Is there a single integer n ≠ 1 in this progression for which
-every block length fails? What if the powers of n cannot supply
-an entire residue even with unlimited slides?
+every block length fails?
+[D2-D35](SALVAGE.md#d2-d35-digit-bands) no longer needs the
+lowest residues to be complete. For any coprime signed integer
+bases n,r, the slopes n and 1/(r nᵉ) are decidable beyond a bound
+depending only on |r|. The matrix Fourier argument gives e ≥ 2p−3
+for primitive n modulo p = |r|. What is the least e? In particular,
+can the necessary real band exist at n = 2, r = 3, e = 1?
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family
 only finitely many integer vertices occur. This is not an implication

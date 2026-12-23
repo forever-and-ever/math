@@ -104,6 +104,11 @@
     },
     {
       "kind": "result",
+      "source": "digit_band.html",
+      "route": "matrix_mortality/digit_band"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

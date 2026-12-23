@@ -1,4 +1,4 @@
-import MatrixMortality.DigitWindow
+import MatrixMortality.DigitPack
 
 /-!
 # From pairs of digit addresses to intervals
@@ -68,18 +68,17 @@ private theorem representative (wide : 1 < v) (bp : 0 ≤ B) (full : Full v D B)
 theorem reset (wide : 1 < v) (bp : 0 ≤ B) (full : Full v D B)
     (diff : Differences v D) (S : Finset ℤ) :
     ∃ n c, ∀ t ∈ S, Block v D n (c+t) := by
-  induction S using Finset.induction_on with
-  | empty => exact ⟨0, 0, by simp⟩
-  | @insert t S _ ih =>
-    obtain ⟨n, c, pack⟩ := ih
-    obtain ⟨b, m, hb, eq, _⟩ := representative wide bp full n (c+t)
-    obtain ⟨k, a, z, w⟩ := diff m
-    refine ⟨n+k, c+v^n*a, fun s hs => ?_⟩
-    rcases Finset.mem_insert.mp hs with same | old
-    · rw [same, add_right_comm, eq, add_assoc, add_comm (_*m), ← mul_add]
-      exact hb.append w
-    · rw [add_right_comm]
-      exact (pack s old).append z
+  let W : Unit → Unit → ℕ → ℤ → Prop := fun _ _ => Block v D
+  have sys : DigitPack.System v W := by
+    refine ⟨fun {_ _ _ _ _ _ _} p q => Block.append p q, ?_, ?_⟩
+    · intro _ n t
+      obtain ⟨a,m,h,eq,_⟩ := representative wide bp full n t
+      exact ⟨(),a,m,h,eq⟩
+    · intro _ _ t
+      obtain ⟨n,a,u,w⟩ := diff t
+      exact ⟨n,(),a,u,w⟩
+  obtain ⟨n,c,_,pack⟩ := DigitPack.pack sys () (S.image fun t => ((),t))
+  exact ⟨n,c,fun t ht => pack ((),t) (Finset.mem_image.mpr ⟨t,ht,rfl⟩)⟩
 
 private theorem carry (wide : 1 < v) (bp : 0 ≤ B) (full : Full v D B)
     {c : ℤ} (pack : ∀ t ∈ Finset.Icc (-B) (B+1), Block v D k (c+t))

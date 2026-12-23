@@ -87,6 +87,10 @@ A residue criterion covers larger bases.
 [Borrowing across digits](https://eternalist.moe/math/matrix_mortality/digit_debt/)
 also handles a density-one set of slopes in progressions where the
 single-step criterion always fails.
+For any coprime signed bases n,r of absolute value above one,
+[a band in every admissible class](https://eternalist.moe/math/matrix_mortality/digit_band/)
+decides the slopes n and 1/(r nᵉ) for every sufficiently large e,
+uniformly in n.
 
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)
