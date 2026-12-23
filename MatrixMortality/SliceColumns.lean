@@ -42,20 +42,6 @@ private theorem firstStep (level : 1 < N) (cop : IsCoprime a ((N : ℤ) * C)) :
     unit.mul_right (coprimeOfMod step cop.of_mul_right_right.symm).symm,
     primeAvoids prime (by omega) (by omega)⟩
 
-private theorem splitPrime {m n : ℕ} {x y : ℤ}
-    (mp : 0 < m) (np : 0 < n) (cop : IsCoprime (m : ℤ) (n : ℤ))
-    (mx : IsCoprime x (m : ℤ)) (ny : IsCoprime y (n : ℤ)) (bound : ℕ) :
-    ∃ p : ℕ, bound < p ∧ p.Prime ∧ (p : ℤ) ≡ x [ZMOD (m : ℤ)] ∧
-      (p : ℤ) ≡ y [ZMOD (n : ℤ)] := by
-  obtain ⟨z, zx, zy⟩ := crt cop x y
-  have unit : IsCoprime z ((m*n : ℕ) : ℤ) := by
-    rw [Nat.cast_mul]
-    exact (coprimeOfMod zx.symm mx).mul_right (coprimeOfMod zy.symm ny)
-  obtain ⟨p, large, prime, mod⟩ := Nat.forall_exists_prime_gt_and_zmodEq
-    bound (Nat.mul_pos mp np).ne' unit
-  have combined : (p : ℤ) ≡ z [ZMOD (m : ℤ)*n] := by simpa only [Nat.cast_mul] using mod
-  exact ⟨p, large, prime, (combined.of_mul_right _).trans zx, (combined.of_mul_left _).trans zy⟩
-
 private theorem unitTwice (prime : p.Prime)
     (cop : IsCoprime (p : ℤ) (N : ℤ)) (large : 2 < p) : p.Coprime (2*N) := by
   have two := prime.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt (by decide) large)

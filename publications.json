@@ -54,6 +54,11 @@
     },
     {
       "kind": "result",
+      "source": "prime_transit.html",
+      "route": "matrix_mortality/prime_transit"
+    },
+    {
+      "kind": "result",
       "source": "loosened_collatz.html",
       "route": "matrix_mortality/loosened_collatz"
     },

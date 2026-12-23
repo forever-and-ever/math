@@ -63,6 +63,12 @@ for every integer c at [a = 2](audits/binary-transit.md) and
 (x−1)/3, [weighted diagrams](https://eternalist.moe/math/matrix_mortality/loosened_collatz/)
 give a test at fixed letter counts. The unrestricted case is open.
 
+For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
+[all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)
+whenever n/c is a positive integer. At integral c, 26 runs of
+the second letter suffice. At c = n/2, [exponential alternation
+can be necessary](audits/prime-transit.md#9-half-a-step-forces-exponential-alternation).
+
 [Sparse generation of congruence subgroups](https://eternalist.moe/math/matrix_mortality/power_slices/)
 gives Γ₁(N) from matrices with just two lower-left entries, N and
 a higher power. The upper-left theorem gives a [sparse case of

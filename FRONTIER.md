@@ -191,6 +191,16 @@ and one higher power. The same sieve also reaches upper-left
 slices along linear recurrences, a sparse case of Bettin et al.,
 Conjecture 3.1.
 
+[D2-D25](SALVAGE.md#d2-d25-integer-slope-transit) uses the
+same sieve directly on **positive words**. For every integer n ≥ 2,
+addition of one and nx/(1−cx) are decidable whenever n/c is a
+positive integer. At integral c there is a uniform witness
+bound of 26 runs of the second letter. At c = n/2 the minimum
+can grow exponentially in input bits; a distance on a finite
+group estimates it to within an additive constant. The fixed
+denominator row of a word with an adjustable exponent is the
+key. Can other pairs supply such a row without fixing infinity?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.

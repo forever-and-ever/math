@@ -377,6 +377,22 @@
       "relations": []
     },
     {
+      "id": "mm/prime-transit",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Twenty-six runs or exponential alternation",
+      "summary": "Addition of one and nx/(1−cx) are decidable for n ≥ 2 and n/c both integral and positive. For integral c, 26 runs suffice. Half-steps can force exponentially many.",
+      "href": "/math/matrix_mortality/prime_transit/#result",
+      "requires": [
+        "mm/projective-incidence",
+        "mm/power-slices"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/loosened-collatz",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1012,6 +1028,7 @@
         "mm/collatz-group",
         "mm/binary-transit",
         "mm/power-slices",
+        "mm/prime-transit",
         "mm/loosened-collatz",
         "mm/mersenne-factors",
         "mm/two-reciprocals",

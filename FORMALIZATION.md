@@ -340,6 +340,23 @@ The sieve input, general recurrences and reduced-index refinement
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [integer-slope transit](audits/prime-transit.md),
+[TransitColor](MatrixMortality/TransitColor.lean) proves the exact
+stationary test for the split n = ab with a > 1 and coefficient n,
+assuming `SquareSieve`. [TransitSigns](MatrixMortality/TransitSigns.lean)
+and [TransitSieve](MatrixMortality/TransitSieve.lean) match the
+four crossings. [TransitRun](MatrixMortality/TransitRun.lean),
+[TransitSupply](MatrixMortality/TransitSupply.lean) and
+[TransitMatch](MatrixMortality/TransitMatch.lean) realize them by
+forward words. [TransitSwitch](MatrixMortality/TransitSwitch.lean)
+changes the Jacobi sign. [TransitStation](MatrixMortality/TransitStation.lean)
+removes the auxiliary restrictions at the two ends.
+[TransitHalf](MatrixMortality/TransitHalf.lean) proves the exponential
+translation-block lower bound for half-steps unconditionally and
+reachability using the sieve hypothesis. Reflection at a = 1, all
+other profiles, the 26-run bound and the finite metric are ordinary
+proofs. Astra 6.3, elicited by @eternalism_4eva.
+
 For the [moving edge](audits/loosened-collatz.md),
 [Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
 integral paths with prescribed counts and weighted diagrams for two

@@ -539,6 +539,7 @@ file owns the mathematical stock.
 | [`D2-D22`](#d2-d22-short-powers) | decidable stratum | linear exponent bounds for a fixed semisimple list and variable connectors; NP for mixed nonsplit and parabolic clocks | audited | active |
 | [`D2-D23`](#d2-d23-binary-transit) | decidable stratum | addition of one and 2x/(1−cx) for every integer c; binary expansion buys arbitrary translations on a component | audited; formalized core | active |
 | [`D2-D24`](#d2-d24-ternary-transit) | decidable stratum | addition of one and 3x/(1−cx) for every integer c; independent ×4 and ×9 reductions at c = 6 | audited with finite check | active |
+| [`D2-D25`](#d2-d25-integer-slope-transit) | decidable stratum | addition of one and nx/(1−cx) for all integers n ≥ 2 and n/c ≥ 1 integral; 26 runs for integral c, exponential alternation at c = n/2 | formalized core modulo sieve; audited extension | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -24891,6 +24892,29 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Next: Find a criterion for communication beyond these coefficients.
 - Artifacts: [proof](audits/ternary-transit.md),
   [finite check](tools/certify_ternary_transit.py).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D25: Integer slope transit
+
+- Kind: decidable stratum.
+- Evidence: formalized core modulo sieve; audited extension.
+- Disposition: active.
+- Scope: Arbitrary rational projective endpoints. For c = n the
+  signed denominator test classifies every stationary profile.
+  Lean checks the test for a > 1 using the square sieve as a
+  hypothesis. A finite quotient of the unit group estimates
+  minimum run counts to additive error at most 28. At n = 3ᵏ,
+  c = n/2 even O(k)-bit inputs may require exponentially many
+  runs; the translation-block lower bound is formalized.
+- Use: Change a quadratic sign by two forward words, then use
+  three primes to satisfy four successive denominator constraints.
+  The change of several prime profiles can be made in a single
+  run of the second letter.
+- Next: Extend the fixed-row argument to split letters whose
+  multiplier is a nonintegral rational.
+- Artifacts: [Proof](audits/prime-transit.md),
+  [stationary test](MatrixMortality/TransitColor.lean),
+  [half-step lower bound](MatrixMortality/TransitHalf.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

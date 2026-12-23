@@ -13,13 +13,6 @@ namespace MatrixMortality.PowerSlice
 
 variable {A K R P : ℕ} {x y ε : ℤ}
 
-theorem cancelMod (unit : IsCoprime x (R : ℤ)) {z : ℤ}
-    (h : x*y ≡ x*z [ZMOD (R : ℤ)]) : y ≡ z [ZMOD (R : ℤ)] := by
-  have diff : (R : ℤ) ∣ x * (z-y) := by
-    rw [mul_sub]
-    exact Int.modEq_iff_dvd.mp h
-  exact Int.modEq_iff_dvd.mpr (unit.symm.dvd_of_dvd_mul_left diff)
-
 theorem signUnit (sign : ε = 1 ∨ ε = -1) (n : ℤ) : IsCoprime ε n := by
   rcases sign with pos | neg
   · rw [pos]
@@ -30,7 +23,7 @@ theorem signUnit (sign : ε = 1 ∨ ε = -1) (n : ℤ) : IsCoprime ε n := by
 theorem signTwice (sign : ε = 1 ∨ ε = -1) (t : ℤ) : ε * (ε * t) = t := by
   rw [← mul_assoc, ← sq, sq_eq_one_iff.mpr sign, one_mul]
 
-private theorem chiMod [Fact P.Prime] (h : x ≡ y [ZMOD (P : ℤ)]) :
+theorem chiMod [Fact P.Prime] (h : x ≡ y [ZMOD (P : ℤ)]) :
     legendreSym P x = legendreSym P y := by
   rw [legendreSym.mod P x, legendreSym.mod P y, show x % P = y % P from h]
 
@@ -59,7 +52,7 @@ theorem lowerSquare [Fact A.Prime] [Fact P.Prime] (a3 : A % 4 = 3)
   · rw [pos, one_mul, ← pick, pos]
   · rw [neg, neg_one_mul, chiNeg a3, ← pick, neg, neg_neg]
 
-private theorem chiFlip [Fact P.Prime] [hR : Fact R.Prime]
+theorem chiFlip [Fact P.Prime] [hR : Fact R.Prime]
     (p3 : P % 4 = 3) (r2 : R ≠ 2) :
     legendreSym P R = legendreSym R (-(P : ℤ)) := by
   have odd := hR.out.eq_two_or_odd.resolve_left r2
