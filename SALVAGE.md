@@ -564,6 +564,7 @@ file owns the mathematical stock.
 | [`D2-S38`](#d2-s38-two-position-switch) | unrestricted incidence | one of two designated positions fires and the other sets the scale of the next reading | audited; matrix identities formalized | active |
 | [`D2-S39`](#d2-s39-count-mask) | unrestricted incidence | a compulsory exponential gap tests a count and retains the affine bias | formalized; periodic extension audited | active |
 | [`D2-S40`](#d2-s40-a-moving-edge) | unrestricted incidence | two affine letters measure weighted Young diagrams; a family of holes and a sufficient patch for loosened Collatz | formalized core; audited consequences | active |
+| [`D2-S41`](#d2-s41-power-slices) | structure theorem | Γ₁(N) from W and one lower-left slice N bʲ; exact upper slices along linear recurrences | formalized reduction; audited inputs | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25502,6 +25503,27 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/loosened-collatz.md),
   [path equivalence](MatrixMortality/Ferrers.lean),
   [gaps](MatrixMortality/FerrersGap.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S41: Power slices
+
+- Kind: structure theorem.
+- Evidence: formalized reduction; audited inputs.
+- Disposition: active.
+- Scope: At every level N ≥ 2, W and the lower-left slice N bʲ
+  generate Γ₁(N) on a subprogression of every progression of positive
+  j. The upper-left slice bʲ generates the largest permitted subgroup
+  for b coprime to N. Both extend to positive terms of nonconstant
+  linear recurrences sampled at polynomial indices under the stated
+  conditions. Lean checks the power case conditional on the explicit
+  square sieve; the sieve and extensions have ordinary proofs.
+- Use: Turn signed shears and pointwise dilation into all modular
+  moves. At the top left this gives a sparse case of Bettin et al.,
+  Conjecture 3.1.
+- Next: Determine whether exceptional exponents can persist for
+  a fixed base coprime to the level.
+- Artifacts: [Proof](audits/power-slices.md),
+  [Lean](MatrixMortality/PowerSlice.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

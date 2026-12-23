@@ -364,6 +364,19 @@
       "relations": []
     },
     {
+      "id": "mm/power-slices",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Sparse generation of congruence subgroups",
+      "summary": "Two lower-left entries, N and one higher power, generate Γ₁(N). Upper-left slices along linear recurrences give a sparse case of Bettin et al.’s conjecture.",
+      "href": "/math/matrix_mortality/power_slices/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/loosened-collatz",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -998,6 +1011,7 @@
         "mm/binary-rational-subset",
         "mm/collatz-group",
         "mm/binary-transit",
+        "mm/power-slices",
         "mm/loosened-collatz",
         "mm/mersenne-factors",
         "mm/two-reciprocals",

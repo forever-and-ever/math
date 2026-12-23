@@ -144,6 +144,7 @@ import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.FerrersGap
 import MatrixMortality.BinaryConnect
+import MatrixMortality.PowerSlice
 import MatrixMortality.PrimeGap
 import MatrixMortality.PrimePatch
 import MatrixMortality.ClockCompass

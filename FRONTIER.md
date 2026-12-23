@@ -182,6 +182,15 @@ maps. At a = 3, c = 6, controlling two crossings introduces an
 independent factor four alongside nine. How broadly can this
 mechanism replace an affine word fixing infinity?
 
+[D2-S41](SALVAGE.md#d2-s41-power-slices) gives a different way
+to pass from a few moves to all endpoints. With T the upper unit shear,
+W the lower shear of step N and D = diag(N,1), it suffices to
+realize W and all integral D⁻ʲ Tᵏ W Tˡ Dʲ for j ≥ 1 to get the
+entire action of Γ₁(N). Only two values of the lower-left entry are needed, N
+and one higher power. The same sieve also reaches upper-left
+slices along linear recurrences, a sparse case of Bettin et al.,
+Conjecture 3.1.
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.

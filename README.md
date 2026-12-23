@@ -63,6 +63,12 @@ for every integer c at [a = 2](audits/binary-transit.md) and
 (x−1)/3, [weighted diagrams](https://eternalist.moe/math/matrix_mortality/loosened_collatz/)
 give a test at fixed letter counts. The unrestricted case is open.
 
+[Sparse generation of congruence subgroups](https://eternalist.moe/math/matrix_mortality/power_slices/)
+gives Γ₁(N) from matrices with just two lower-left entries, N and
+a higher power. The upper-left theorem gives a [sparse case of
+Bettin et al., Conjecture 3.1](audits/power-slices.md), including
+powers of every fixed base coprime to N and Fibonacci entries.
+
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
 all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)

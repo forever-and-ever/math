@@ -49,6 +49,11 @@
     },
     {
       "kind": "result",
+      "source": "power_slices.html",
+      "route": "matrix_mortality/power_slices"
+    },
+    {
+      "kind": "result",
       "source": "loosened_collatz.html",
       "route": "matrix_mortality/loosened_collatz"
     },
