@@ -421,6 +421,15 @@ alternative under its trace hypotheses. The auxiliary return,
 local preparation and all-endpoint transfer are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [general crossing](audits/digit-crossing.md),
+[DigitLift](MatrixMortality/DigitLift.lean) works for any integer
+base above one and any solid open interval.
+[DigitFibre](MatrixMortality/DigitFibre.lean) proves the quadratic
+bound of two offsets from one occurrence of a letter. The prime
+dichotomy application, simultaneous pole, restricted return and
+group test are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For the [moving edge](audits/loosened-collatz.md),
 [Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
 integral paths with prescribed counts and weighted diagrams for two

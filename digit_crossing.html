@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Complete Digits and a Crossing">
+  <meta property="og:type" content="article">
+  <title>Complete Digits and a Crossing | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Complete Digits and a Crossing</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Suppose two rational projectivities spell <math><mi>x</mi><mo>↦</mo><mi>q</mi><mi>x</mi><mo>−</mo><mi>d</mi></math> for integer digits covering every residue in a squarefree base <math><mi>q</mi><mo>≥</mo><mn>3</mn></math>. A single word taking infinity into a computable open interval forces both inverses to be forward words.</strong>
+      <p>The monoid then contains a principal congruence subgroup and all rational orbit questions are decidable. In general bases one adds finite tests at repeated primes. For two positive determinants the group property itself is decidable given the digit words.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#blocks">A real interval from integer digits</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Exactly when the inverses occur</a></li>
+        <li><a href="#offsets">Why three digits matter</a></li>
+        <li><a href="#word">Turning the crossing into an identity</a></li>
+        <li><a href="#slope">A contraction instead of a crossing</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/mixed_slopes/#gaps">digit interval</a> and the <a href="/math/matrix_mortality/binary_digits/#result">dyadic return construction</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="blocks">A real interval from integer digits<a class="fragment-link" href="#blocks" aria-label="Link to this section">#</a></h3>
+          <p>Use one digit per residue. Put one centre at zero and divide by the gcd of the differences, which is prime to <math><mi>q</mi></math>. In this coordinate the digits include zero and have gcd one. The <a href="/math/matrix_mortality/mixed_slopes/#gaps">interval argument</a> supplies <math><mi>L</mi><mo>&lt;</mo><mi>H</mi></math> such that every sufficiently large <math><mi>m</mi></math> admits the words</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><msup><mi>q</mi><mi>m</mi></msup><mi>x</mi><mo>−</mo><mi>i</mi><mo>,</mo><mspace width="1em"></mspace><mi>i</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mspace width="1em"></mspace><msup><mi>q</mi><mi>m</mi></msup><mi>L</mi><mo>&lt;</mo><mi>i</mi><mo>&lt;</mo><msup><mi>q</mi><mi>m</mi></msup><mi>H</mi><mo>.</mo></math></div>
+          <p>The endpoints can be computed by a finite search for blocks that absorb all possible carries. We ask what happens if the pair also sends infinity inside that interval.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Exactly when the inverses occur<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose a generator moves infinity. The monoid is a group exactly when</p>
+          <ol><li>a forward word sends infinity into <math><mo>(</mo><mi>L</mi><mo>,</mo><mi>H</mi><mo>)</mo></math>, and</li><li>for every prime <math><mi>p</mi></math> dividing <math><mi>q</mi></math>, some word using both letters has squared trace divided by determinant integral at <math><mi>p</mi></math>.</li></ol>
+          <p>The prime tests are finite. They need not share a witness. If both determinants are positive, the first test can be replaced in this criterion by absence of a nontrivial proper invariant closed arc of the real projective line.</p>
+          <p>In the group case the monoid contains a principal congruence subgroup up to scalar. This decides reachability between all rational lines, hence matrix mortality with any additional rank-one letter.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="offsets">Why three digits matter<a class="fragment-link" href="#offsets" aria-label="Link to this section">#</a></h3>
+          <p>Suppose <math><mi>p</mi></math> divides <math><mi>q</mi></math> just once and fails the prime test. The prime dichotomy rules out two noncompact letters: too many words fix infinity. Two compact letters would pass. With one compact letter <math><mi>X</mi></math>, local length one forces every digit to have the form <math><mi>P</mi><mo>=</mo><msup><mi>X</mi><mi>i</mi></msup><mi>Y</mi><msup><mi>X</mi><mi>j</mi></msup></math> up to scalar.</p>
+          <p>So the trace of <math><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>X</mi><mi>P</mi><mi>X</mi></math> is constant by cyclicity. But for <math><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>q</mi><mi>x</mi><mo>+</mo><mi>t</mi></math> this trace is quadratic in <math><mi>t</mi></math>. Its leading coefficient is <math><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><mo>/</mo><mi>q</mi></math>, where <math><mi>c</mi></math> is the lower left entry of <math><mi>X</mi></math>. That entry cannot vanish or both letters would fix infinity. There are at most two offsets.</p>
+          <p>Thus in squarefree bases above two the crossing alone suffices. <a href="/math/matrix_mortality/binary_digits/#result">Base two</a> has a genuine exception.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="word">Turning the crossing into an identity<a class="fragment-link" href="#word" aria-label="Link to this section">#</a></h3>
+          <p>Local approximation lets us choose the crossing with pole integral at every prime of the base and determinant a unit away from those primes. After a change of coordinates this word acts as</p>
+          <div class="formula"><math display="block"><msub><mi>F</mi><mi>τ</mi></msub><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>−</mo><mi>Δ</mi></mrow><mrow><mi>y</mi><mo>+</mo><mi>τ</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Temporarily allow the denominator shift to vary in a fixed congruence class among rationals with denominator dividing a power of <math><mi>q</mi></math>. An auxiliary prime construction gives a product ending on the right with the original crossing and acting as a translation.</p>
+          <p>The interval realizes the other factors at one common scale. The intermediate changes of scale cancel. One final block chosen just below or just above a prescribed address gives two rational translations of opposite signs. Repeating them gives an identity using both letters. Cutting it at either letter gives that letter’s inverse.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="slope">A contraction instead of a crossing<a class="fragment-link" href="#slope" aria-label="Link to this section">#</a></h3>
+          <p>Suppose one more affine word has slope <math><mn>1</mn><mo>/</mo><mi>n</mi></math> for a signed integer <math><mo>|</mo><mi>n</mi><mo>|</mo><mo>&gt;</mo><mn>1</mn></math> multiplicatively independent of <math><mi>q</mi></math> in absolute value. If both generators preserve orientation, or some affine word reverses it, the group conclusion follows. At each prime the extra slope supplies a compact return. Over the reals it excludes an invariant arc in the first case and supplies dense ratios in the second.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/digit-crossing.md">Full proof and group test</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitFibre.lean">two-offset bound</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitLift.lean">simulation and signed shifts</a>. The local preparation, arithmetic return and other deductions are on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

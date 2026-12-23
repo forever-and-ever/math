@@ -246,6 +246,15 @@ gives both signs. At two the only nonreversible case reduces
 to D2-D26 in reverse. Can one supply the same splice from
 incomplete digits or nonintegral expansion?
 
+[D2-D33](SALVAGE.md#d2-d33-digit-crossing) handles complete
+digits in all bases. A real crossing gives both inverse words
+exactly when each prime test passes. At primes of exponent one
+a failure forces at most two offsets. Thus in squarefree bases
+above two the crossing suffices. For positive determinants even
+the crossing search in the group criterion can be replaced by
+a finite arc test. Can a repeated prime sustain three offsets
+without a mixed compact word?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.

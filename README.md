@@ -108,6 +108,10 @@ denominator prime to 12 reaches every other such fraction.
 if words act as 2x and 2x−1 and a third sends infinity into (0,1),
 the full pair is decidable. No translation word need be supplied.
 
+In [squarefree bases above two](https://eternalist.moe/math/matrix_mortality/digit_crossing/)
+complete digits and a real crossing force both inverses. Repeated
+primes add finite local tests.
+
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
 all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)

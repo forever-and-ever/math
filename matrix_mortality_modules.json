@@ -517,6 +517,22 @@
       "relations": []
     },
     {
+      "id": "mm/digit-crossing",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Complete Digits and a Crossing",
+      "summary": "A real crossing forces both inverses for complete digits in any squarefree base above two. Repeated primes require finite local tests.",
+      "href": "/math/matrix_mortality/digit_crossing/#result",
+      "requires": [
+        "mm/mixed-slopes",
+        "mm/binary-digits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1146,6 +1162,7 @@
         "mm/affine-words",
         "mm/negative-half",
         "mm/mixed-slopes",
+        "mm/digit-crossing",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

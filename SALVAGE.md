@@ -547,6 +547,7 @@ file owns the mathematical stock.
 | [`D2-D30`](#d2-d30-affine-words) | decidable stratum | words acting as 2x and (x−1)/3 decide the whole pair; if a letter moves infinity, both inverses and a principal subgroup are available | formalized reductions; audited transfer | active |
 | [`D2-D31`](#d2-d31-negative-halving) | decidable stratum | full dyadic orbit of zero; exact divisibility test and a reciprocal crossing criterion | formalized orbits; audited transfer | active |
 | [`D2-D32`](#d2-d32-mixed-slopes) | decidable stratum | a mixed slope ±1/2 suffices for independent integer and reciprocal-integer slopes; a residue criterion works in all bases | formalized landing; audited algorithm | active |
+| [`D2-D33`](#d2-d33-digit-crossing) | decidable stratum | complete residues plus a real crossing force inverses in squarefree bases above two; extra prime tests in general | formalized simulation and quadratic bound; audited group criterion | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25062,6 +25063,24 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [Proof](audits/mixed-slopes.md), [basis](MatrixMortality/PositiveBasis.lean),
   [ratios](MatrixMortality/PowerRatios.lean), [landing](MatrixMortality/DigitWindow.lean),
   [carries](MatrixMortality/DigitReset.lean), [words](MatrixMortality/DigitShot.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D33: Digit crossing
+
+- Kind: decidable stratum.
+- Evidence: formalized simulation and quadratic bound; audited group criterion.
+- Disposition: active.
+- Scope: Two rational projectivities spelling qx−d for integer d covering
+  every residue modulo q ≥ 2. At least one letter moves infinity.
+  A real crossing and a mixed compact word per prime of q are
+  necessary and sufficient for the monoid to be a group.
+- Use: Split the local poles, lift a restricted return through the
+  digit interval and spend the last block on shifts of opposite
+  signs. A trace quadratic removes simple primes above base two.
+- Next: Replace completeness by thinner affine words, or control more
+  than one occurrence of the noncompact letter.
+- Artifacts: [Proof](audits/digit-crossing.md), [simulation](MatrixMortality/DigitLift.lean),
+  [offsets](MatrixMortality/DigitFibre.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
