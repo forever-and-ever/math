@@ -153,6 +153,10 @@ import MatrixMortality.Loosened
 import MatrixMortality.AffineLadder
 import MatrixMortality.AffineSwitch
 import MatrixMortality.LoopReturn
+import MatrixMortality.NegativeHalf
+import MatrixMortality.NegativeCertificate
+import MatrixMortality.DyadicOrbit
+import MatrixMortality.SixOrbit
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

@@ -457,6 +457,18 @@ connector constructions are ordinary proofs using the preceding
 communication result.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [negative halving](audits/negative-half.md),
+[NegativeHalf](MatrixMortality/NegativeHalf.lean) proves soundness of the
+ternary descent checker. [NegativeCertificate](MatrixMortality/NegativeCertificate.lean)
+checks the full tree in the kernel and proves the integer orbit and a
+logarithmic word bound. [DyadicOrbit](MatrixMortality/DyadicOrbit.lean)
+proves the unrestricted orbit from zero, the reciprocal crossing criterion
+and the integer mortality test, including zero inputs.
+[SixOrbit](MatrixMortality/SixOrbit.lean) proves the extension to all
+denominators supported on two and three. The binary group implication
+is a paper deduction.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

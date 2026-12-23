@@ -487,6 +487,21 @@
       "relations": []
     },
     {
+      "id": "mm/negative-half",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "A Full Dyadic Orbit",
+      "summary": "From zero, 3z+1 and −(z+1)/2 reach exactly the dyadic rationals. The corresponding integer triples have a divisibility test.",
+      "href": "/math/matrix_mortality/negative_half/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1114,6 +1129,7 @@
         "mm/loosened-collatz",
         "mm/collatz-cover",
         "mm/affine-words",
+        "mm/negative-half",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

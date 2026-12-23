@@ -72,6 +72,11 @@ in a common rational coordinate, the **entire binary pair** has a
 decision procedure. When a generator moves infinity, the projective
 monoid is a group containing a principal congruence subgroup.
 
+From zero, 3z+1 and −(z+1)/2 reach
+[exactly the dyadic rationals](https://eternalist.moe/math/matrix_mortality/negative_half/).
+Lean checks all 359 branches of the descent certificate and the
+resulting three-matrix divisibility test.
+
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)
 whenever n/c is a positive integer. At integral c, 26 runs of

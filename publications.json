@@ -84,6 +84,11 @@
     },
     {
       "kind": "result",
+      "source": "negative_half.html",
+      "route": "matrix_mortality/negative_half"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

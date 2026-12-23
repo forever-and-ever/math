@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Full Dyadic Orbit">
+  <meta property="og:type" content="article">
+  <title>A Full Dyadic Orbit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Full Dyadic Orbit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>From zero the two maps <math><mi>z</mi><mo>↦</mo><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mi>z</mi><mo>↦</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> reach every dyadic rational and nothing else.</strong>
+      <p>The proof starts on the integers. A tree with 359 leaves gives a short path to every target in one residue class, positive or negative. Lean checks the entire tree and the resulting three-matrix decision test.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#bridge">From an orbit to a zero product</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The orbit of zero</a></li>
+        <li><a href="#descent">A ternary tree for a halving problem</a></li>
+        <li><a href="#matrix">A divisibility test</a></li>
+        <li><a href="#extension">Bringing three into the denominator</a></li>
+        <li><a href="#crossing">A return through infinity</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="bridge">From an orbit to a zero product<a class="fragment-link" href="#bridge" aria-label="Link to this section">#</a></h3>
+          <p>Adjoin a rank-one matrix <math><mi>K</mi></math> to two invertible matrices. A zero product exists exactly when some word in the invertible pair takes the image of <math><mi>K</mi></math> to its kernel. An empty word works when <math><msup><mi>K</mi><mn>2</mn></msup><mo>=</mo><mn>0</mn></math>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The orbit of zero<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>T</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Allow either move at any step. For a rational target <math><mi>q</mi></math>,</p>
+          <div class="formula"><math display="block"><mo>∃</mo><mi>W</mi><mo>,</mo><mi>W</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>q</mi><mspace width="1em"></mspace><mo>⇔</mo><mspace width="1em"></mspace><mo>∃</mo><mi>a</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mo>∃</mo><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo>,</mo><mi>q</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow></mfrac></math></div>
+          <p>Here <math><mi>W</mi></math> ranges over forward words in <math><mi>T</mi><mo>,</mo><mi>H</mi></math>. The source matters: from <math><mn>1</mn><mo>/</mo><mn>2</mn></math> the power of two in the reduced denominator can never decrease.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="descent">A ternary tree for a halving problem<a class="fragment-link" href="#descent" aria-label="Link to this section">#</a></h3>
+          <p>Set <math><mi>x</mi><mo>=</mo><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math>. On integers, start at <math><mn>1</mn></math>, triple and add one whenever desired, and divide by <math><mo>−</mo><mn>2</mn></math> only on even inputs. Both moves preserve the residue <math><mn>1</mn></math> modulo <math><mn>3</mn></math>. Every integer of this residue occurs.</p>
+          <p>For example, work backwards from <math><mn>7</mn></math>. Undo one negative halving, then a tripling step. This gives <math><mo>−</mo><mn>5</mn></math>, a smaller target in absolute value. The whole walk is</p>
+          <div class="formula"><math display="block"><mn>1</mn><mo>→</mo><mn>4</mn><mo>→</mo><mo>−</mo><mn>2</mn><mo>→</mo><mo>−</mo><mn>5</mn><mo>→</mo><mo>−</mo><mn>14</mn><mo>→</mo><mn>7</mn></math></div>
+          <p>For a general target, read its low ternary digits until the tree prescribes a list of gaps. Each gap <math><mi>h</mi></math> means replacing the current target <math><mi>v</mi></math> by</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mrow><mo>(</mo><mo>−</mo><mn>2</mn><msup><mo>)</mo><mi>h</mi></msup><mi>v</mi><mo>−</mo><mn>1</mn></mrow></mrow><mrow><mn>3</mn></mrow></mfrac></math></div>
+          <p>For every <math><mi>x</mi><mo>≡</mo><mn>1</mn></math> modulo <math><mn>3</mn></math> other than <math><mn>1</mn></math>, the list backs up at most <math><mn>49</mn></math> steps to another integer <math><mi>y</mi></math> in that class with <math><mn>100</mn><mo>|</mo><mi>y</mi><mo>|</mo><mo>≤</mo><mn>99</mn><mo>|</mo><mi>x</mi><mo>|</mo></math>. Hence <math><mn>49</mn><mi>k</mi></math> steps suffice whenever <math><msup><mn>99</mn><mi>k</mi></msup><mo>|</mo><mi>x</mi><mo>|</mo><mo>&lt;</mo><msup><mn>100</mn><mi>k</mi></msup></math>.</p>
+          <p>Returning to <math><mi>z</mi></math> gives every integer. On rational targets, <math><msup><mi>H</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mi>z</mi><mo>−</mo><mn>1</mn></math> strips a factor of two from the denominator. This proves the orbit formula since both forward maps preserve dyadic rationals.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="matrix">A divisibility test<a class="fragment-link" href="#matrix" aria-label="Link to this section">#</a></h3>
+          <p>Take the matrix for <math><mi>T</mi></math> with rows <math><mo>(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> and <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> and the matrix for <math><mi>H</mi></math> with rows <math><mo>(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>)</mo></math> and <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>)</mo></math>. Give the third matrix a zero top row and bottom row <math><mo>(</mo><mi>b</mi><mo>,</mo><mo>−</mo><mi>a</mi><mo>)</mo></math>.</p>
+          <p>The target equation from zero is <math><mi>b</mi><mi>z</mi><mo>=</mo><mi>a</mi></math>. For <math><mi>b</mi><mo>≠</mo><mn>0</mn></math> the triple is mortal exactly when the odd part of <math><mo>|</mo><mi>b</mi><mo>|</mo></math> divides <math><mi>a</mi></math>. For <math><mi>b</mi><mo>=</mo><mn>0</mn></math> it is mortal exactly when <math><mi>a</mi><mo>=</mo><mn>0</mn></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="extension">Bringing three into the denominator<a class="fragment-link" href="#extension" aria-label="Link to this section">#</a></h3>
+          <p>Keep <math><mi>T</mi></math> and replace the other letter by <math><msub><mi>C</mi><mi>k</mi></msub><mo>=</mo><mi>H</mi><msup><mi>T</mi><mrow><mo>−</mo><mi>k</mi></mrow></msup></math> for any positive integer <math><mi>k</mi></math>. Every rational whose reduced denominator has no prime factors beyond two and three is now reachable from zero, and only these are reachable.</p>
+          <p>Indeed <math><msub><mi>C</mi><mi>k</mi></msub><msup><mi>T</mi><mi>k</mi></msup></math> spells <math><mi>H</mi></math>, so the dyadics remain available. Taking a preimage under <math><msub><mi>C</mi><mi>k</mi></msub></math> strips factors of three.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="crossing">A return through infinity<a class="fragment-link" href="#crossing" aria-label="Link to this section">#</a></h3>
+          <p>Suppose two rational projective generators spell <math><mi>T</mi></math>, <math><mi>H</mi></math> and <math><mi>U</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></mfrac></math> in one rational coordinate, with <math><mi>d</mi><mo>≠</mo><mn>0</mn></math> and <math><mi>q</mi></math> dyadic. Choose a forward word <math><mi>W</mi></math> in the affine moves with <math><mi>W</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>q</mi></math>. Then <math><mi>U</mi><mi>W</mi></math> exchanges zero and infinity. Its square is the identity.</p>
+          <p>Since <math><msup><mi>H</mi><mn>2</mn></msup><mi>T</mi></math> fixes zero, we can insist that <math><mi>W</mi></math> uses both affine moves. They do not commute, so the identity uses both original generators. Cutting it at either letter gives a forward word for its inverse. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/negative-half.md">group argument</a> yields a finite congruence test for all rational endpoints.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/negative-half.md">full proof</a> includes the search rule and a transitive binary example.</p>
+          <p>Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NegativeHalf.lean">descent checker</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NegativeCertificate.lean">certificate and length bound</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DyadicOrbit.lean">dyadic orbit, matrix test and crossing criterion</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SixOrbit.lean">two-prime extension</a>. The deduction of the binary group test is on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

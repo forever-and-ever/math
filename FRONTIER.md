@@ -369,6 +369,11 @@ For nonaffine pairs an expanding point loop inside a return through
 infinity produces a positive identity. Both inverses and a principal
 congruence subgroup are available. Can finite-index count lattices still
 supply the affine connection?
+[D2-D31](SALVAGE.md#d2-d31-negative-halving) gives a different
+connection from one source: 3z+1 and −(z+1)/2 fill the dyadics
+from zero. A word taking infinity to zero with dyadic pole
+then supplies both inverse letters. Can all integer sources
+reach zero, or are there disjoint forward components?
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family
 only finitely many integer vertices occur. This is not an implication
