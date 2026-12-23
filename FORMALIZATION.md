@@ -444,6 +444,16 @@ constructs and checks the board outside Lean. The simple-cycle
 corollary and all-rational decision have ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [two words of slopes two and one third](audits/affine-words.md),
+[AffineLadder](MatrixMortality/AffineLadder.lean) checks the Euclidean
+subtractions, both word counts and the local and real coordinate
+conditions. [AffineSwitch](MatrixMortality/AffineSwitch.lean) proves
+the real scale choice and lifting of formal paths under the stated
+clearance, connection, reversibility and preparation hypotheses.
+The affine orbit decision and verification of the switch hypotheses
+are ordinary proofs using the preceding communication result.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

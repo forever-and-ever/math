@@ -471,6 +471,22 @@
       "relations": []
     },
     {
+      "id": "mm/affine-words",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Words of Slopes Two and One Third",
+      "summary": "Forward words acting as 2x and (x−1)/3 suffice for the entire binary pair. For a generator moving infinity, all group orbits are forward orbits.",
+      "href": "/math/matrix_mortality/affine_words/#result",
+      "requires": [
+        "mm/collatz-cover",
+        "mm/binary-digits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1097,6 +1113,7 @@
         "mm/binary-digits",
         "mm/loosened-collatz",
         "mm/collatz-cover",
+        "mm/affine-words",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

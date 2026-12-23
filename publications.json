@@ -79,6 +79,11 @@
     },
     {
       "kind": "result",
+      "source": "affine_words.html",
+      "route": "matrix_mortality/affine_words"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

@@ -37,3 +37,5 @@ The statements of Theorems 1.4 and 1.8 were rechecked against v5 on
 The positive-determinant application in D2-O28 also uses Theorem 1.6
 and the discrete-group alternative in the proof of Theorem 12.11,
 checked against v5 on 22 December 2026.
+[Two affine words](../audits/affine-words.md#5-finding-the-switch)
+uses the same alternative to obtain a real crossing.

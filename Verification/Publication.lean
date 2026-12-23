@@ -37,6 +37,8 @@ import MatrixMortality.FerrersLift
 import MatrixMortality.FerrersCover
 import MatrixMortality.PowerRatios
 import MatrixMortality.Loosened
+import MatrixMortality.AffineLadder
+import MatrixMortality.AffineSwitch
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

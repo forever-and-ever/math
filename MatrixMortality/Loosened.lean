@@ -12,18 +12,6 @@ in the same small window. Neither count needs an upper bound.
 
 namespace MatrixMortality.Ferrers
 
-private theorem ratios (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℚ}
-    (pos : 0 < l) (interval : l < h) :
-    ∃ i j : ℕ, start ≤ i ∧ start ≤ j ∧
-      l < (2:ℚ)^(m*i+a)/3^(m*j+b) ∧ (2:ℚ)^(m*i+a)/3^(m*j+b) < h := by
-  obtain ⟨i, j, left, right, lo, hi⟩ := powerRatios a b start step
-    (show 0 < (l:ℝ) by exact_mod_cast pos) (Rat.cast_lt.mpr interval)
-  refine ⟨i, j, left, right, Rat.cast_lt (K := ℝ) |>.mp ?_, Rat.cast_lt (K := ℝ) |>.mp ?_⟩
-  · push_cast
-    exact lo
-  · push_cast
-    exact hi
-
 private theorem inverse : ∀ u : Fin 81, u.val%3 ≠ 0 →
     ∃ a : Fin 54, (2^a.val*u.val)%81=1 := by decide +kernel
 
@@ -47,7 +35,8 @@ private theorem prepare {x : ℕ} (unit : x%3 ≠ 0) (y : ℕ) :
   have interval : 1000*(t:ℚ)/(1001*x) < 1000*(t:ℚ)/(999*x) :=
     div_lt_div_of_pos_left (by positivity) (by positivity)
       (by linarith only [show 0 < (x:ℚ) by positivity])
-  obtain ⟨i, j, far, _, lo, hi⟩ := ratios a 0 1 (by decide : 0 < 54) (by positivity) interval
+  obtain ⟨i, j, far, _, lo, hi⟩ :=
+    rationalPowerRatios a 0 1 (by decide : 0 < 54) (by positivity) interval
   simp only [Nat.add_zero] at lo hi
   rw [div_lt_div_iff₀ (by positivity) (by positivity)] at lo hi
   refine ⟨54*i+a, 54*j, align i, ?_, ?_, ?_⟩
@@ -81,7 +70,7 @@ private theorem target (start c d : ℕ) {m : ℕ} (step : 0 < m) {r s : ℕ} (l
   have rp : 0 < r := by omega
   have interval : ((s:ℚ)+111/100)/r < (s+112/100)/r :=
     div_lt_div_of_pos_right (by linarith) (by positivity)
-  obtain ⟨i, j, w, h, lo, hi⟩ := ratios c d (start+16) step (by positivity) interval
+  obtain ⟨i, j, w, h, lo, hi⟩ := rationalPowerRatios c d (start+16) step (by positivity) interval
   let P := m*i+c
   let Q := m*j+d
   have wp : start+16 ≤ P := w.trans ((Nat.le_mul_of_pos_left i step).trans (Nat.le_add_right _ _))

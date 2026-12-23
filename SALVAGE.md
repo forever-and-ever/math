@@ -544,6 +544,7 @@ file owns the mathematical stock.
 | [`D2-D27`](#d2-d27-one-cycle) | decidable stratum | an expanding integral cycle from infinity and an elliptic word of infinite order suffice | formalized bridge; audited transfer | active |
 | [`D2-D28`](#d2-d28-two-doublings) | decidable stratum | words acting as 2x and 2x−1 plus an image of infinity inside (0,1) suffice | formalized simulation; audited transfer | active |
 | [`D2-D29`](#d2-d29-loosened-collatz) | decidable stratum | 2x and (x−1)/3 on all rationals; communication in the loosened graph proves Le and Smith’s cycle conjecture | formalized reduction; audited finite cover | active |
+| [`D2-D30`](#d2-d30-affine-words) | decidable stratum | words acting as 2x and (x−1)/3 decide the whole pair; if a letter moves infinity, group orbits are forward orbits | formalized reductions; audited transfer | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25000,6 +25001,24 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/collatz-cover.md),
   [finite check](tools/certify_loosened_collatz.rs),
   [communication from the cover](MatrixMortality/Loosened.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D30: Affine words
+
+- Kind: decidable stratum.
+- Evidence: formalized reductions; audited transfer.
+- Disposition: active.
+- Scope: Rational projective pairs spelling both maps in a common
+  rational coordinate. For affine generators, counts may have lower
+  bounds and prescribed residues.
+- Use: Euclidean subtraction exposes the two moves in the affine case.
+  Otherwise a rescaling on both sides of a nonaffine letter turns
+  the affine connection of D2-D29 into a group orbit test.
+- Next: Find a replacement for the affine connection when the count
+  matrix has determinant greater than one.
+- Artifacts: [proof](audits/affine-words.md),
+  [subtraction](MatrixMortality/AffineLadder.lean),
+  [orbit transfer](MatrixMortality/AffineSwitch.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -81,4 +81,17 @@ theorem powerRatios (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℝ}
     eq]
   constructor <;> linarith only [lo, hi]
 
+/-- The progression result with rational bounds and arithmetic. -/
+theorem rationalPowerRatios (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℚ}
+    (pos : 0 < l) (interval : l < h) :
+    ∃ i j : ℕ, start ≤ i ∧ start ≤ j ∧
+      l < (2:ℚ)^(m*i+a)/3^(m*j+b) ∧ (2:ℚ)^(m*i+a)/3^(m*j+b) < h := by
+  obtain ⟨i, j, left, right, lo, hi⟩ := powerRatios a b start step
+    (show 0 < (l:ℝ) by exact_mod_cast pos) (Rat.cast_lt.mpr interval)
+  refine ⟨i, j, left, right, Rat.cast_lt (K := ℝ) |>.mp ?_, Rat.cast_lt (K := ℝ) |>.mp ?_⟩
+  · push_cast
+    exact lo
+  · push_cast
+    exact hi
+
 end MatrixMortality.Ferrers

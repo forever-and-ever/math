@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Words of Slopes Two and One Third">
+  <meta property="og:type" content="article">
+  <title>Two Words of Slopes Two and One Third | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Words of Slopes Two and One Third</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Suppose two words in a pair of rational projective maps act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in a common rational coordinate. Then reachability is decidable on all rational endpoints under the entire pair.</strong>
+      <p>If both generators are affine, the test also allows lower bounds and congruences on the two counts. If either generator moves infinity, the forward orbits coincide with the group orbits and a finite congruence test suffices.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#classes">The two available moves</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A decision for the original letters</a></li>
+        <li><a href="#affine">The two-prime slope lattice</a></li>
+        <li><a href="#switch">A change on both sides of a pole</a></li>
+        <li><a href="#group">Why the group calculation suffices</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/collatz_cover/#rationals">communication in the loosened Collatz graph</a> and the <a href="/math/matrix_mortality/binary_digits/#result">dyadic return calculation</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="classes">The two available moves<a class="fragment-link" href="#classes" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>D</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi></math> and <math><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. With inverses, these generate all maps</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><msup><mn>2</mn><mi>m</mi></msup><msup><mn>3</mn><mi>n</mi></msup><mi>x</mi><mo>+</mo><mi>r</mi><mo>,</mo><mspace width="1em"></mspace><mi>m</mi><mo>,</mo><mi>n</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mspace width="1em"></mspace><mi>r</mi><mo>∈</mo><mi>ℤ</mi><mo>[</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>]</mo><mo>.</mo></math></div>
+          <p>Here the possible translations are rationals whose denominators have no prime factors other than two and three. Indeed <math><mi>D</mi><mi>B</mi></math> and <math><mi>B</mi><mi>D</mi></math> differ by a translation of one third. Conjugating by the two slopes gives the others.</p>
+          <p>Call two points in the same orbit of this group <em>affinely equivalent</em>. They must have the same part <math><mi>d</mi></math> of the denominator prime to six. One then tests their numerators, after multiplying the points by <math><mi>d</mi></math> and reducing modulo <math><mi>d</mi></math>, up to multiplication by powers of two and three.</p>
+          <p>The <a href="/math/matrix_mortality/collatz_cover/#rationals">affine connection</a> says that equivalent points <math><mi>x</mi><mo>,</mo><mi>y</mi></math> can be joined in that order using only forward moves if <math><mi>x</mi></math> is a unit at three, <math><mi>y</mi></math> is integral at two, and <math><mi>x</mi></math> and <math><mn>2</mn><mi>y</mi><mo>+</mo><mn>1</mn></math> have the same strict sign. The two counts can be arbitrarily large in any compatible progressions.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A decision for the original letters<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> If two forward words in <math><mi>X</mi><mo>,</mo><mi>Y</mi></math> act as <math><mi>D</mi><mo>,</mo><mi>B</mi></math> in one rational coordinate, the orbit problem for <math><mi>X</mi><mo>,</mo><mi>Y</mi></math> is decidable. Consequently one can also decide mortality after adjoining any rank-one matrix.</p>
+          <p>For example, take <math><mi>X</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi></math> and</p>
+          <div class="formula"><math display="block"><mi>Y</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mrow><mn>8</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac><mo>.</mo></math></div>
+          <p>In matrix order, <math><msup><mi>Y</mi><mn>2</mn></msup><mi>X</mi><mi>Y</mi></math> acts as <math><mi>x</mi><mo>/</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>/</mo><mn>12</mn></math>. Changing coordinate to <math><mo>−</mo><mn>4</mn><mi>x</mi><mo>/</mo><mn>5</mn></math> gives the required pair of words.</p>
+          <p>Merely knowing how to decide paths made of the two words would leave a problem: the original generators can be used in any order, including orders that never complete either word.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="affine">The two-prime slope lattice<a class="fragment-link" href="#affine" aria-label="Link to this section">#</a></h3>
+          <p>Suppose both original generators fix infinity. After exchanging them if needed, their slopes must have the form</p>
+          <div class="formula"><math display="block"><mi>a</mi><mo>=</mo><msup><mn>2</mn><mi>l</mi></msup><msup><mn>3</mn><mi>k</mi></msup><mo>,</mo><mspace width="1em"></mspace><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><msup><mn>2</mn><mi>j</mi></msup><msup><mn>3</mn><mi>i</mi></msup></mrow></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>i</mi><mi>l</mi><mo>−</mo><mi>j</mi><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1em"></mspace><mi>i</mi><mo>,</mo><mi>j</mi><mo>,</mo><mi>k</mi><mo>,</mo><mi>l</mi><mo>≥</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>Indeed the matrix of the two valuation vectors times the two columns of word counts is diagonal with entries <math><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn></math>. Both matrices have determinant of absolute value one. Solving for the original slopes gives the formula.</p>
+          <p>Every pair of this form with distinct finite centres works. Put the generators in the form <math><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>a</mi><mi>x</mi></math> and <math><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>b</mi></mrow></mfrac></math>. Subtract the smaller exponent pair from the larger, replacing <math><mi>F</mi></math> by <math><mi>G</mi><mi>F</mi></math> or <math><mi>G</mi></math> by <math><mi>F</mi><mi>G</mi></math>. In the first case use the coordinate <math><mfrac><mrow><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mrow><mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></mrow></mfrac></math>. The second needs no coordinate change.</p>
+          <p>For example <math><mn>12</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>6</mn></mrow></mfrac></math> supply <math><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>/</mo><mn>6</mn></math>, and applying this word after the second letter gives <math><mi>x</mi><mo>/</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>.</p>
+          <p>The subtraction ends at <math><mi>D</mi><mo>,</mo><mi>B</mi></math> and leaves the generated group unchanged up to the coordinate change. Long initial and final runs of the original letters prepare the two endpoints for the affine connection. The count matrix is invertible modulo every integer, so those runs can be compensated for in both counts. <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-words.md#3-all-affine-pairs-under-the-promise">The full test</a> includes crossings between the two sign regions and the cases where one count is bounded.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="switch">A change on both sides of a pole<a class="fragment-link" href="#switch" aria-label="Link to this section">#</a></h3>
+          <p>Now suppose a generator moves infinity. The central step is a word of the form</p>
+          <div class="formula"><math display="block"><mi>H</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>α</mi><mo>−</mo><mfrac><mrow><mi>δ</mi></mrow><mrow><mi>x</mi><mo>−</mo><mi>β</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>δ</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="1em"></mspace><mi>β</mi><mo>&gt;</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo></math></div>
+          <p>with <math><mi>α</mi></math> a unit at three and <math><mi>β</mi></math> integral at two. Allow the whole affine group temporarily, interspersed with forward uses of <math><mi>H</mi></math>. To carry out one such step at a point <math><mi>x</mi><mo>≠</mo><mi>β</mi></math>, change its input and output together:</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>′</mo><mo>=</mo><mi>β</mi><mo>+</mo><mi>t</mi><mo>(</mo><mi>x</mi><mo>−</mo><mi>β</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>H</mi><mo>(</mo><mi>x</mi><mo>′</mo><mo>)</mo><mo>=</mo><mi>α</mi><mo>+</mo><mfrac><mrow><mi>H</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>−</mo><mi>α</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Take <math><mi>t</mi><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup><mo>/</mo><msup><mn>3</mn><mi>m</mi></msup></math>. Sufficient divisibility of both exponents keeps each endpoint in its own affine class. Taking both exponents large makes the new input integral at two and the new output a unit at three.</p>
+          <p>If <math><mi>x</mi><mo>&gt;</mo><mi>β</mi></math> take <math><mi>t</mi></math> large. Then <math><mi>x</mi><mo>′</mo></math> is large positive and <math><mi>H</mi><mo>(</mo><mi>x</mi><mo>′</mo><mo>)</mo></math> is close to <math><mi>α</mi></math>. If <math><mi>x</mi><mo>&lt;</mo><mi>β</mi></math> take <math><mi>t</mi></math> small. Now <math><mi>x</mi><mo>′</mo></math> approaches <math><mi>β</mi></math> and <math><mi>H</mi><mo>(</mo><mi>x</mi><mo>′</mo><mo>)</mo></math> becomes large positive. Either way, every new output can be connected to the next new input by forward words whenever their affine classes match. The step from the pole to infinity and the one from infinity to <math><mi>α</mi></math> work unchanged.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="group">Why the group calculation suffices<a class="fragment-link" href="#group" aria-label="Link to this section">#</a></h3>
+          <p>The determinant classes of the two words are two and three modulo rational squares. The two original classes must therefore generate exactly the four classes <math><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn></math>. In particular both generators preserve orientation.</p>
+          <p>This brings the pair under the <a href="https://arxiv.org/abs/1609.00576v5">Jacques–Short classification</a>. No proper closed arc can be invariant: <math><mi>D</mi></math> forces infinity into it, <math><mi>B</mi></math> rules out an interior infinity, and a word using both letters fixes infinity. At a boundary point that would force both letters to fix it. The affine group contains arbitrarily small translations, excluding a discrete group. This gives real density.</p>
+          <p>Combining real and local approximations supplies <math><mi>H</mi></math> with determinant a unit away from two and three. In the formal calculation the <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-digits.md#4-a-return-with-restricted-dyadic-digits">dyadic return</a> supplies its inverse. Translations and their conjugates then give a principal congruence subgroup.</p>
+          <p>Prepare the endpoints, change each crossing as above, and fill the affine segments. This lets us undo <math><mi>D</mi></math> and <math><mi>B</mi></math> on any point. Cutting the product <math><mi>D</mi><mi>B</mi></math> at either original generator now lets us undo that generator too. This proves equality of forward and group orbits on points, without requiring a single spelling of an inverse that works at every point.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-words.md">full proof</a> gives the endpoint tests, local approximations, group argument and references. Both cases use the <a href="/math/matrix_mortality/collatz_cover/#checks">computer-assisted cover</a>.</p>
+          <p>Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineLadder.lean">Euclidean substitution with its counts and coordinate conditions</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineSwitch.lean">two real scale choices and path transfer</a> under the stated hypotheses. The remaining steps have ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
