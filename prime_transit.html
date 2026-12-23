@@ -39,7 +39,7 @@
       </ol></li>
     </ol></nav>
     <main id="article"><article>
-      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a> and the <a href="/math/matrix_mortality/power_slices/#sieve">three-prime sieve</a>. <b>Compare</b> <a href="/math/matrix_mortality/binary_transit/#result">the binary windows</a>.</p></nav>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a> and the <a href="/math/congruence_subgroups/power_slices/#sieve">three-prime sieve</a>. <b>Compare</b> <a href="/math/matrix_mortality/binary_transit/#result">the binary windows</a>.</p></nav>
       <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="words">Counting runs<a class="fragment-link" href="#words" aria-label="Link to this section">#</a></h3>
@@ -48,7 +48,7 @@
         </section>
         <section class="fragment-section">
           <h3 id="input">A sieve for squares<a class="fragment-link" href="#input" aria-label="Link to this section">#</a></h3>
-          <p>We use <a href="/math/matrix_mortality/power_slices/#sieve">three fixed auxiliary primes</a>. There are arbitrarily large primes <math><mi>P</mi></math> at which their products represent every nonzero square. We can require <math><mi>P</mi></math> to equal minus one modulo <math><mn>16</mn><mi>m</mi></math> and prescribe unit classes different from one at further odd prime powers coprime to <math><mi>m</mi></math>.</p>
+          <p>We use <a href="/math/congruence_subgroups/power_slices/#sieve">three fixed auxiliary primes</a>. There are arbitrarily large primes <math><mi>P</mi></math> at which their products represent every nonzero square. We can require <math><mi>P</mi></math> to equal minus one modulo <math><mn>16</mn><mi>m</mi></math> and prescribe unit classes different from one at further odd prime powers coprime to <math><mi>m</mi></math>.</p>
           <p>The other input is lifting. If an integer <math><mi>a</mi><mo>&gt;</mo><mn>1</mn></math> is prime to an odd prime <math><mi>ℓ</mi></math>, choose <math><mi>J</mi></math> a multiple of <math><mi>ℓ</mi><mo>−</mo><mn>1</mn></math>. If <math><msup><mi>ℓ</mi><mi>e</mi></msup></math> exactly divides <math><msup><mi>a</mi><mi>J</mi></msup><mo>−</mo><mn>1</mn></math>, the powers of <math><msup><mi>a</mi><mi>J</mi></msup></math> attain every unit congruent to one modulo <math><msup><mi>ℓ</mi><mi>e</mi></msup></math> at any higher precision. We can impose three such targets together by the Chinese remainder theorem.</p>
         </section>
       </details>
@@ -127,7 +127,7 @@
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="checks">Proofs and attribution<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
-          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-transit.md">full proof</a> includes the simultaneous congruence, the two cuts and the finite metric. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TransitColor.lean">Lean stationary theorem</a> for <math><mi>a</mi><mo>&gt;</mo><mn>1</mn></math> uses the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SquareBridge.lean">explicit square sieve</a>, proved on paper using <a href="/math/matrix_mortality/power_slices/#references">Heath-Brown and Zannier</a>.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-transit.md">full proof</a> includes the simultaneous congruence, the two cuts and the finite metric. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TransitColor.lean">Lean stationary theorem</a> for <math><mi>a</mi><mo>&gt;</mo><mn>1</mn></math> uses the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SquareBridge.lean">explicit square sieve</a>, proved on paper using <a href="/math/congruence_subgroups/power_slices/#references">Heath-Brown and Zannier</a>.</p>
           <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TransitHalf.lean">Lean checks the exponential translation-block lower bound</a> without this hypothesis, and reachability with it. Reflection for <math><mi>a</mi><mo>=</mo><mn>1</mn></math>, the remaining cases and the numerical upper bounds on runs are ordinary proofs.</p>
         </section>
       </details>

@@ -1,4 +1,6 @@
-# Integer matrix mortality in dimensions two and three
+# Mathematics
+
+## Integer matrix mortality in dimensions two and three
 
 [**Preprint (PDF)**](output/pdf/mortality.pdf) · [LaTeX](preprint/) · [Source ZIP](output/pdf/mortality-source.zip)
 
@@ -24,7 +26,7 @@ to test for halting.
 Repeating a matrix increases *k*. Appending a zero block to each matrix
 increases *d*. Neither changes the answer.
 
-## M₂(3): the open case
+### M₂(3): the open case
 
 Mortality for three 2 × 2 matrices is equivalent to the following problem:
 
@@ -82,18 +84,6 @@ one cycle using the reciprocal reachable from zero suffices.
 For [5/12](audits/one-cycle.md) every reduced fraction with
 denominator prime to 12 reaches every other such fraction.
 
-[Sparse generation of congruence subgroups](https://eternalist.moe/math/matrix_mortality/power_slices/)
-gives Γ₁(N) from matrices with just two lower-left entries, N and
-a higher power. The upper-left theorem gives a [sparse case of
-Bettin et al., Conjecture 3.1](audits/power-slices.md), including
-powers of every fixed base coprime to N and Fibonacci entries.
-The [power-divisor theorem](https://eternalist.moe/math/matrix_mortality/slice_saturation/)
-proves the full upper-left conclusion for every sufficiently high
-power and every multiple of it coprime to N. A
-[two-factor exchange](https://eternalist.moe/math/matrix_mortality/slice_offset/)
-gives entire progressions containing primes in every unit class
-modulo N.
-
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
 all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)
@@ -103,6 +93,21 @@ A [two-query reduction](MatrixMortality/Undecidability/PlanarReduction.lean)
 turns each triple into two pairs of 3 × 3 matrices. The triple is mortal
 if and only if at least one pair is. Both matrices in each pair have
 rank two, a case that remains open.
+
+## [Sparse generation of congruence subgroups](https://eternalist.moe/math/congruence_subgroups/)
+
+Fix the upper-left entry q of every generator in Γ₀(N). For q
+coprime to N, does the resulting group contain Γ₁(N)? Bettin et al.
+conjecture this for every sufficiently large q.
+
+* [A large power divisor](https://eternalist.moe/math/congruence_subgroups/slice_saturation/)
+  suffices: fix b ≥ 2 coprime to N. Every multiple of bᵉ coprime to N
+  works for an effective e depending only on N and b.
+* [Whole progressions](https://eternalist.moe/math/congruence_subgroups/slice_offset/)
+  work, including infinitely many primes in each unit class modulo N.
+* [Linear recurrences](https://eternalist.moe/math/congruence_subgroups/power_slices/)
+  supply both upper-left and lower-left entries. Just two lower-left
+  values suffice to generate Γ₁(N): N and a higher power of N.
 
 ## Verification
 

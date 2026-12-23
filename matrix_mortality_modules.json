@@ -364,46 +364,16 @@
       "relations": []
     },
     {
-      "id": "mm/power-slices",
-      "kind": "theorem",
-      "prominence": "endpoint",
-      "origin": "project",
+      "id": "mm/three-prime-sieve",
+      "kind": "lemma",
+      "prominence": "supporting",
+      "origin": "literature",
       "assurance": "audited",
       "status": "established",
-      "title": "Sparse generation of congruence subgroups",
-      "summary": "Two lower-left entries, N and one higher power, generate Γ₁(N). Upper-left slices along linear recurrences give a sparse case of Bettin et al.’s conjecture.",
-      "href": "/math/matrix_mortality/power_slices/#result",
+      "title": "A sieve for squares",
+      "summary": "Three fixed auxiliary primes generate a subgroup containing all nonzero squares modulo arbitrarily large primes in suitable progressions.",
+      "href": "/math/matrix_mortality/prime_transit/#input",
       "requires": [],
-      "relations": []
-    },
-    {
-      "id": "mm/slice-saturation",
-      "kind": "theorem",
-      "prominence": "endpoint",
-      "origin": "project",
-      "assurance": "audited",
-      "status": "established",
-      "title": "A large power divisor forces the full upper slice",
-      "summary": "For fixed coprime N,b ≥ 2, the slice at every q coprime to N and divisible by a sufficiently high power of b generates a group containing Γ₁(N).",
-      "href": "/math/matrix_mortality/slice_saturation/#result",
-      "requires": [
-        "mm/power-slices"
-      ],
-      "relations": []
-    },
-    {
-      "id": "mm/slice-offset",
-      "kind": "theorem",
-      "prominence": "endpoint",
-      "origin": "project",
-      "assurance": "audited",
-      "status": "established",
-      "title": "Whole progressions of prime entries",
-      "summary": "For some effective M coprime to N, H(q) contains Γ₁(N) whenever q > 1 is coprime to N and congruent to 1 or −1 modulo M.",
-      "href": "/math/matrix_mortality/slice_offset/#result",
-      "requires": [
-        "mm/slice-saturation"
-      ],
       "relations": []
     },
     {
@@ -418,7 +388,7 @@
       "href": "/math/matrix_mortality/prime_transit/#result",
       "requires": [
         "mm/projective-incidence",
-        "mm/power-slices"
+        "mm/three-prime-sieve"
       ],
       "relations": []
     },
@@ -434,7 +404,7 @@
       "href": "/math/matrix_mortality/cusp_transfer/#result",
       "requires": [
         "mm/prime-transit",
-        "mm/power-slices"
+        "mm/three-prime-sieve"
       ],
       "relations": []
     },
@@ -1089,9 +1059,7 @@
         "mm/binary-rational-subset",
         "mm/collatz-group",
         "mm/binary-transit",
-        "mm/power-slices",
-        "mm/slice-saturation",
-        "mm/slice-offset",
+        "mm/three-prime-sieve",
         "mm/prime-transit",
         "mm/cusp-transfer",
         "mm/one-cycle",

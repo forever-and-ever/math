@@ -49,21 +49,6 @@
     },
     {
       "kind": "result",
-      "source": "power_slices.html",
-      "route": "matrix_mortality/power_slices"
-    },
-    {
-      "kind": "result",
-      "source": "slice_saturation.html",
-      "route": "matrix_mortality/slice_saturation"
-    },
-    {
-      "kind": "result",
-      "source": "slice_offset.html",
-      "route": "matrix_mortality/slice_offset"
-    },
-    {
-      "kind": "result",
       "source": "prime_transit.html",
       "route": "matrix_mortality/prime_transit"
     },
@@ -153,6 +138,26 @@
       "kind": "result",
       "source": "m3_2_return_guard.html",
       "route": "matrix_mortality/m3_2_return_guard"
+    },
+    {
+      "kind": "collection",
+      "source": "congruence_subgroups.html",
+      "route": "congruence_subgroups"
+    },
+    {
+      "kind": "result",
+      "source": "power_slices.html",
+      "route": "congruence_subgroups/power_slices"
+    },
+    {
+      "kind": "result",
+      "source": "slice_saturation.html",
+      "route": "congruence_subgroups/slice_saturation"
+    },
+    {
+      "kind": "result",
+      "source": "slice_offset.html",
+      "route": "congruence_subgroups/slice_offset"
     }
   ],
   "redirects": [
@@ -160,6 +165,18 @@
       "route": "matrix_mortality/m9_2",
       "target": "matrix_mortality/m8_2",
       "fragment": "tilted-separator"
+    },
+    {
+      "route": "matrix_mortality/power_slices",
+      "target": "congruence_subgroups/power_slices"
+    },
+    {
+      "route": "matrix_mortality/slice_saturation",
+      "target": "congruence_subgroups/slice_saturation"
+    },
+    {
+      "route": "matrix_mortality/slice_offset",
+      "target": "congruence_subgroups/slice_offset"
     }
   ]
 }

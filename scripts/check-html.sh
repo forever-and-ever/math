@@ -384,7 +384,11 @@ PRIORITY
   assert_xpath_count 0 "$formulas[count(math) != 1 or *[not(self::math)]]"
   assert_xpath_count 0 \
     '//math[@display="block"][not(ancestor::div[contains(concat(" ", normalize-space(@class), " "), " formula ")])]'
+}
 
+check_collection_links() {
+  PUBLICATION="$1"
+  local route="$2" child_route
   check_toc_level 2 \
     '//nav[contains(concat(" ", normalize-space(@class), " "), " contents ")]/ol/li'
 
@@ -431,6 +435,9 @@ check_reference() {
 }
 
 check_collection matrix_mortality.html matrix_mortality
+while IFS=$'\t' read -r source route; do
+  check_collection_links "$source" "$route"
+done < <(jq -r '.publications[] | select(.kind == "collection") | [.source, .route] | @tsv' "$MANIFEST")
 check_reference matrix_mortality_glossary.html
 while IFS= read -r source; do
   case "$source" in
