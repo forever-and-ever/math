@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Buying Negative Translations with Binary Digits">
+  <meta property="og:type" content="article">
+  <title>Buying Negative Translations with Binary Digits | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Buying Negative Translations with Binary Digits</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Add one, or send <math><mi>u</mi></math> to <math><mn>2</mn><mi>u</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mi>u</mi><mo>)</mo></math>. Every rational of odd denominator can reach every other.</strong>
+      <p>The order is unrestricted and neither move has an inverse among the available words. Changing coordinates lets us use doubling to travel arbitrarily far to the left. Four short patterns in a periodic binary expansion then force descent, both to and from zero.</p>
+      <p>This gives a decision procedure for a family of planar matrix mortality problems. The all-endpoint test extends to <math><mi>a</mi><mi>u</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mi>u</mi><mo>)</mo></math> for <math><mi>a</mi><mo>=</mo><mn>2</mn></math> or <math><mi>a</mi><mo>=</mo><mn>3</mn></math> and every integer <math><mi>c</mi></math>. The general three-matrix problem remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#points">The two moves</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One component</a></li>
+        <li><a href="#passage">From a residue to an exact hit</a></li>
+        <li><a href="#windows">Four binary patterns</a></li>
+        <li><a href="#down">Going to zero</a></li>
+        <li><a href="#up">Going from zero</a></li>
+        <li><a href="#size">What the path costs</a></li>
+        <li><a href="#layers">The rest of the projective line</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#scope">Verification and extensions</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="points">The two moves<a class="fragment-link" href="#points" aria-label="Link to this section">#</a></h3>
+          <p>A line through the origin is represented by a primitive integer column <math><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo></math>, read as <math><mi>u</mi><mo>=</mo><mi>p</mi><mo>/</mo><mi>q</mi></math>. The denominator zero gives infinity. We use the letters</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>p</mi><mo>+</mo><mi>q</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>B</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mi>p</mi><mo>,</mo><mi>q</mi><mo>−</mo><mn>4</mn><mi>p</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Read a string in time order, leftmost first. The empty word stays put. A word taking one line to another is exactly what a third, rank-one matrix can test: give it the first line as image and the second as kernel. Between two consecutive copies the word kills the image precisely when it lands on the kernel. This is the <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">projective incidence problem</a>.</p>
+          <p>Odd denominator is preserved. Neither move introduces a common factor there: the determinants are one and two, respectively. We will use the fact that a nonintegral fraction of odd denominator has a nonconstant purely periodic binary expansion modulo one. Indeed doubling permutes the residues of that denominator.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One component<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> All rational points of odd denominator form one strongly connected component. For two such points of total bit length <math><mi>L</mi></math>, instructions for a path can be constructed in polynomial time in <math><mi>O</mi><mo>(</mo><msup><mi>L</mi><mn>2</mn></msup><mo>)</mo></math> bits, encoding translation counts in binary.</p>
+          <p>There is no word for subtraction of one. Any nonempty word made of translations moves forward. Any word containing <math><mi>B</mi></math> has even determinant and odd bottom right entry, whereas an integral matrix representing subtraction of one and having even determinant must have all entries even.</p>
+          <p>Nevertheless we can get from zero to minus one: <code>TBTBT</code> gives the successive points <math><mn>1</mn></math>, <math><mo>−</mo><mn>2</mn><mo>/</mo><mn>3</mn></math>, <math><mn>1</mn><mo>/</mo><mn>3</mn></math>, <math><mo>−</mo><mn>2</mn></math>, <math><mo>−</mo><mn>1</mn></math>. The question is how to choose a word for an arbitrary pair.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="passage">From a residue to an exact hit<a class="fragment-link" href="#passage" aria-label="Link to this section">#</a></h3>
+          <p>Keep a second denominator <math><mi>z</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>4</mn><mi>p</mi></math> and use the coordinate <math><mi>v</mi><mo>=</mo><mi>p</mi><mo>/</mo><mi>z</mi></math>. A single <math><mi>B</mi></math> keeps <math><mi>z</mi></math> and doubles <math><mi>v</mi></math>. The word <code>TBTB</code> gives the column <math><mo>(</mo><mn>4</mn><mi>p</mi><mo>−</mo><mn>2</mn><mi>z</mi><mo>,</mo><mi>z</mi><mo>)</mo></math>. Thus we can change coordinates as follows:</p>
+          <div class="formula"><math display="block"><mi>v</mi><mspace width="1em"></mspace><mo>↦</mo><mspace width="1em"></mspace><mi>u</mi><mo>=</mo><msup><mn>2</mn><mi>k</mi></msup><mi>v</mi><mo>−</mo><mn>2</mn><mo>,</mo><mspace width="1em"></mspace><mi>k</mi><mo>≥</mo><mn>2</mn><mo>.</mo></math></div>
+          <p>Use <math><mi>k</mi><mo>−</mo><mn>2</mn></math> copies of <math><mi>B</mi></math> followed by <code>TBTB</code>. If <math><mi>v</mi><mo>&lt;</mo><mn>0</mn></math>, the output tends to minus infinity. Its fractional part periodically visits every residue in the doubling orbit of <math><mi>v</mi></math>. So we can choose <em>any</em> representative of <em>any</em> of those residues: wait for the right one far enough to the left and translate forward.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="windows">Four binary patterns<a class="fragment-link" href="#windows" aria-label="Link to this section">#</a></h3>
+          <p>Look somewhere in the repeating bits of a nonintegral fraction. If two ones are adjacent, eventually there is <code>110</code>. Without adjacent ones the bits either alternate or contain <code>001</code>. In the latter case a zero follows. We now have <code>00100</code> or <code>001010</code>. One more bit gives <code>0010100</code> or a copy of <code>010101</code> starting at the second bit.</p>
+          <p>Let <math><mi>t</mi></math> be the fractional part starting at the pattern. Shifting the starting bit just doubles modulo one. Group the four possibilities into three rows. Dyadic endpoints are impossible.</p>
+          <table>
+            <thead><tr><th scope="col">Row</th><th scope="col">Initial bits</th><th scope="col">Window</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td><code>110</code></td><td><math><mn>3</mn><mo>/</mo><mn>4</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>7</mn><mo>/</mo><mn>8</mn></math></td></tr>
+              <tr><th scope="row">B</th><td><code>00100</code> or <code>0010100</code></td><td><math><mn>1</mn><mo>/</mo><mn>8</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>21</mn><mo>/</mo><mn>128</mn></math></td></tr>
+              <tr><th scope="row">C</th><td><code>010101</code></td><td><math><mn>21</mn><mo>/</mo><mn>64</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>11</mn><mo>/</mo><mn>32</mn></math></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="fragment-section">
+          <h3 id="down">Going to zero<a class="fragment-link" href="#down" aria-label="Link to this section">#</a></h3>
+          <p>First translate to <math><mi>u</mi><mo>&gt;</mo><mn>1</mn></math> and apply <code>BTTTTBTBT</code>. The new <math><mi>v</mi></math> is <math><mo>(</mo><mn>4</mn><mi>u</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mo>(</mo><mn>9</mn><mo>−</mo><mn>28</mn><mi>u</mi><mo>)</mo></math> and is negative. When <math><mi>v</mi></math> is integral the passage already gives zero. Otherwise take <math><mi>t</mi></math> in its doubling orbit as above. The passage gives the input in the next table. Applying the word gives the listed <math><mi>p</mi></math> and <math><mi>z</mi></math>, both divided by the old positive denominator of <math><mi>v</mi></math>.</p>
+          <table>
+            <thead><tr><th scope="col">Row</th><th scope="col">Input <math><mi>u</mi></math></th><th scope="col">Word</th><th scope="col">Scaled <math><mi>p</mi></math></th><th scope="col">Scaled <math><mi>z</mi></math></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td><math><mi>t</mi><mo>−</mo><mn>1</mn></math></td><td>Empty</td><td><math><mi>t</mi><mo>−</mo><mn>1</mn></math></td><td><math><mn>4</mn><mi>t</mi><mo>−</mo><mn>3</mn></math></td></tr>
+              <tr><th scope="row">B</th><td><math><mi>t</mi><mo>−</mo><mn>1</mn></math></td><td><code>BTBTBTBTBT</code></td><td><math><mn>3</mn><mo>−</mo><mn>4</mn><mi>t</mi></math></td><td><math><mn>1</mn><mo>−</mo><mn>12</mn><mi>t</mi></math></td></tr>
+              <tr><th scope="row">C</th><td><math><mi>t</mi></math></td><td><code>BTTTTBTBT</code></td><td><math><mn>4</mn><mi>t</mi><mo>−</mo><mn>1</mn></math></td><td><math><mn>9</mn><mo>−</mo><mn>28</mn><mi>t</mi></math></td></tr>
+            </tbody>
+          </table>
+          <p>For instance in row B the word sends <math><mo>(</mo><mi>u</mi><mo>,</mo><mn>1</mn><mo>)</mo></math> to <math><mo>(</mo><mo>−</mo><mn>4</mn><mi>u</mi><mo>−</mo><mn>1</mn><mo>,</mo><mn>4</mn><mi>u</mi><mo>−</mo><mn>7</mn><mo>)</mo></math>. Put <math><mi>u</mi><mo>=</mo><mi>t</mi><mo>−</mo><mn>1</mn></math> and add four times the first coordinate to the second to get <math><mn>1</mn><mo>−</mo><mn>12</mn><mi>t</mi></math>. All three rows have opposite signs in the last two columns. The absolute value in the last column is positive and at most <math><mn>31</mn><mo>/</mo><mn>32</mn></math>. We have returned to a negative <math><mi>v</mi></math> of strictly smaller odd denominator.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="up">Going from zero<a class="fragment-link" href="#up" aria-label="Link to this section">#</a></h3>
+          <p>The word <code>TTBTBT</code> from zero gives <math><mi>v</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>, so every integer is accessible. For a nonintegral target <math><mi>y</mi></math> take <math><mi>t</mi></math> in the doubling orbit of <math><mo>−</mo><mi>y</mi></math>. This time work backwards to find a smaller prerequisite.</p>
+          <table>
+            <thead><tr><th scope="col">Row</th><th scope="col">Prerequisite <math><mi>u</mi></math></th><th scope="col">Word</th><th scope="col">Resulting <math><mi>v</mi></math></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td><math><mfrac><mrow><mn>7</mn><mi>t</mi><mo>−</mo><mn>5</mn></mrow><mrow><mn>4</mn><mi>t</mi><mo>−</mo><mn>3</mn></mrow></mfrac></math></td><td><code>BTBTTTBTBT</code></td><td><math><mn>11</mn><mo>−</mo><mn>16</mn><mi>t</mi></math></td></tr>
+              <tr><th scope="row">B</th><td><math><mfrac><mrow><mn>1</mn><mo>−</mo><mn>13</mn><mi>t</mi></mrow><mrow><mn>1</mn><mo>−</mo><mn>12</mn><mi>t</mi></mrow></mfrac></math></td><td><code>BBTBTTBTBTTBT</code></td><td><math><mn>5</mn><mo>−</mo><mn>64</mn><mi>t</mi></math></td></tr>
+              <tr><th scope="row">C</th><td><math><mfrac><mrow><mn>8</mn><mo>−</mo><mn>25</mn><mi>t</mi></mrow><mrow><mn>9</mn><mo>−</mo><mn>28</mn><mi>t</mi></mrow></mfrac></math></td><td><code>BTTBTBBTBTBBT</code></td><td><math><mn>41</mn><mo>−</mo><mn>128</mn><mi>t</mi></math></td></tr>
+            </tbody>
+          </table>
+          <p>The very same denominator factors recur, so induction supplies the prerequisite. Direct substitution gives the last column. It is negative and differs from a power of two times <math><mo>−</mo><mi>t</mi></math> by an integer. Hence the passage can finish at <math><mi>y</mi></math>. This proves communication.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="size">What the path costs<a class="fragment-link" href="#size" aria-label="Link to this section">#</a></h3>
+          <p>A residue of odd denominator <math><mi>n</mi><mo>&gt;</mo><mn>1</mn></math> has no run of identical bits longer than the bit length of <math><mi>n</mi></math>, since every shifted fraction has distance at least <math><mn>1</mn><mo>/</mo><mi>n</mi></math> from an integer. Call that length <math><mi>h</mi></math>. Any segment of <math><mn>2</mn><mi>h</mi><mo>+</mo><mn>16</mn></math> bits contains a pattern. If it has no <code>110</code>, remove the last <math><mi>h</mi></math> bits to exclude adjacent ones. Either the first seven remaining digits alternate, or a pair of zeros leads to <code>001</code> within another <math><mi>h</mi></math> places, with four bits to spare.</p>
+          <p>To go down, read a window sufficiently far ahead. To go up, read sufficiently far <em>back</em> from the target by inverting doubling on residues. In the latter table, if the residue of <math><mo>−</mo><mi>t</mi></math> is <math><mi>j</mi></math> places back and the coefficient of <math><mo>−</mo><mi>t</mi></math> is <math><msup><mn>2</mn><mi>d</mi></msup></math>, take <math><mi>k</mi><mo>=</mo><mi>j</mi><mo>−</mo><mi>d</mi></math>. Moving <math><mi>O</mi><mo>(</mo><mi>L</mi><mo>)</mo></math> places suffices in both cases: <math><mo>|</mo><mi>v</mi><mo>|</mo><mo>≥</mo><mn>1</mn><mo>/</mo><mi>n</mi></math> and the output must only lie below an <math><mi>O</mi><mo>(</mo><mi>L</mi><mo>)</mo></math>-bit rational.</p>
+          <p>The initial shift and fixed word use linear bits. After clearing denominators the table entries have size at most a constant times the old denominator. There are <math><mi>O</mi><mo>(</mo><mi>L</mi><mo>)</mo></math> reductions, each costing <math><mi>O</mi><mo>(</mo><mi>L</mi><mo>)</mo></math> copies of <math><mi>B</mi></math> and a bounded number of <math><mi>O</mi><mo>(</mo><mi>L</mi><mo>)</mo></math>-bit translation counts. This bounds the instructions, not the expanded length.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="layers">The rest of the projective line<a class="fragment-link" href="#layers" aria-label="Link to this section">#</a></h3>
+          <p>The reflection <math><mi>ρ</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>=</mo><mo>−</mo><mn>1</mn><mo>/</mo><mn>4</mn><mo>−</mo><mi>u</mi></math> conjugates each letter to its inverse. Write <math><mi>I</mi></math> for the odd-denominator component, <math><mi>J</mi></math> for denominators congruent to two modulo four, and <math><mi>E</mi></math> for denominators divisible by eight, including infinity. The layers in order are</p>
+          <div class="formula"><math display="block"><mi>ρ</mi><mo>(</mo><mi>I</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>ρ</mi><mo>(</mo><mi>J</mi><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>E</mi><mo>,</mo><mspace width="1em"></mspace><mi>J</mi><mo>,</mo><mspace width="1em"></mspace><mi>I</mi><mo>.</mo></math></div>
+          <p>For <math><mi>q</mi><mo>=</mo><mn>4</mn><mi>r</mi></math> with <math><mi>r</mi></math> odd, the first two layers have <math><mi>p</mi><mo>≡</mo><mo>−</mo><mi>r</mi></math> and <math><mi>p</mi><mo>≡</mo><mi>r</mi></math> modulo four respectively. Translation stays in a layer. From each intermediate layer <math><mi>B</mi></math> goes to the next: divide the output column by two. From the first layer choose zero or one translation to get <math><mi>r</mi><mo>≡</mo><mn>3</mn><mi>p</mi></math> modulo eight, then <math><mi>B</mi></math> enters the second layer. Thus every line reaches all of <math><mi>I</mi></math> and, by reflection, every point of <math><mi>ρ</mi><mo>(</mo><mi>I</mi><mo>)</mo></math> reaches every line.</p>
+          <p>Between intermediate layers there are at most two uses of <math><mi>B</mi></math>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-transit.md#all-the-other-lines">finite translation test</a> decides those cases. With a different coefficient the layers can merge. For instance replacing four by two leaves just one intermediate layer.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="scope">Verification and extensions<a class="fragment-link" href="#scope" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BinaryWindow.lean">three windows</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BinaryTransit.lean">passage from a residue to an exact word</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BinaryConnect.lean">both directions of communication</a> on integral columns. Path size and the other layers are ordinary proofs.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-transit.md">binary classification</a> handles <math><mn>2</mn><mi>u</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mi>u</mi><mo>)</mo></math> for every integer <math><mi>c</mi></math>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/ternary-transit.md">ternary classification</a> handles <math><mn>3</mn><mi>u</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mi>u</mi><mo>)</mo></math> for every integer <math><mi>c</mi></math>. At six, powers of nine matched modulo growing powers of two introduce an independent factor four. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_ternary_transit.py">finite check</a> uses exact rational arithmetic.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

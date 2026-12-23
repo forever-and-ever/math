@@ -57,6 +57,12 @@ Without regular control, addition of one and x ↦ N/x admit an
 The proof uses [positive descent](audits/positive-reciprocals.md)
 and [two returns in the ternary case](audits/third-reciprocal.md).
 
+Addition of one and x ↦ ax/(1−cx) have [all-endpoint tests](https://eternalist.moe/math/matrix_mortality/binary_transit/)
+for every integer c at [a = 2](audits/binary-transit.md) and
+[a = 3](audits/ternary-transit.md). In the affine pair 2x and
+(x−1)/3, [weighted diagrams](https://eternalist.moe/math/matrix_mortality/loosened_collatz/)
+give a test at fixed letter counts. The unrestricted case is open.
+
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
 all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)

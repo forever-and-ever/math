@@ -536,6 +536,9 @@ file owns the mathematical stock.
 | [`D2-D19`](#d2-d19-directed-products) | decidable stratum | at a directed prime exact binary product membership is decidable even with regular control | audited; formalized core | active |
 | [`D2-D20`](#d2-d20-spectral-height) | decidable stratum | spectral consistency characterizes uniform height control on positive binary walks without a common eigenline | audited; formalized core | active |
 | [`D2-D21`](#d2-d21-two-readings) | decidable stratum | four distinct lines modulo a prime give a polynomial-time decision off sparse endpoint sets | audited; formalized core | active |
+| [`D2-D22`](#d2-d22-short-powers) | decidable stratum | linear exponent bounds for a fixed semisimple list and variable connectors; NP for mixed nonsplit and parabolic clocks | audited | active |
+| [`D2-D23`](#d2-d23-binary-transit) | decidable stratum | addition of one and 2x/(1−cx) for every integer c; binary expansion buys arbitrary translations on a component | audited; formalized core | active |
+| [`D2-D24`](#d2-d24-ternary-transit) | decidable stratum | addition of one and 3x/(1−cx) for every integer c; independent ×4 and ×9 reductions at c = 6 | audited with finite check | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -552,6 +555,7 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-O30`](#d2-o30-affine-repetitions) | obstruction | bounded nested-power syntax visits only finitely many integer cycle vertices in an affine alphabet with no unit-slope product | audited | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
 | [`D2-S35`](#d2-s35-five-phases) | unrestricted incidence | twelve points modulo 181 decide eight count differences per sign at bias zero | formalized | active |
@@ -559,6 +563,7 @@ file owns the mathematical stock.
 | [`D2-S37`](#d2-s37-fixed-numerator) | undecidability | one integer numerator and freely concatenated digits from a fixed finite set | audited; parser and transfer core formalized | active |
 | [`D2-S38`](#d2-s38-two-position-switch) | unrestricted incidence | one of two designated positions fires and the other sets the scale of the next reading | audited; matrix identities formalized | active |
 | [`D2-S39`](#d2-s39-count-mask) | unrestricted incidence | a compulsory exponential gap tests a count and retains the affine bias | formalized; periodic extension audited | active |
+| [`D2-S40`](#d2-s40-a-moving-edge) | unrestricted incidence | two affine letters measure weighted Young diagrams; a family of holes and a sufficient patch for loosened Collatz | formalized core; audited consequences | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -24838,6 +24843,55 @@ Astra 6.3, elicited by @eternalism_4eva.
   [area bound](MatrixMortality/PeakRepeat.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D22: Short powers
+
+- Kind: decidable stratum.
+- Evidence: audited.
+- Disposition: active.
+- Scope: Independent powers of fixed diagonalizable matrices over a
+  number field admit witnesses with linear exponents in the bit
+  length of the endpoints and connectors. For invertible planar
+  matrices over ℚ one can mix parabolic and nonsplit powers, bounding
+  the parabolic exponents in bits. The constants are ineffective.
+- Use: P for each fixed semisimple list, NP for the mixed planar case.
+- Next: Handle parabolics separated by a rationally split block of
+  unbounded eigenvalue ratio.
+- Artifacts: [proof](audits/short-powers.md).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D23: Binary transit
+
+- Kind: decidable stratum.
+- Evidence: audited; formalized core.
+- Disposition: active.
+- Scope: Unrestricted addition of one and 2x/(1−cx) with c integral
+  or 4 divided by a positive integer. At c = 4 two large components
+  flank three layers. Within the odd-denominator component, paths
+  need only quadratic bits with translation counts in binary.
+- Use: Positive expansions buy signed shifts at points without
+  giving any negative translation as a global map.
+- Next: Find more ways to enter and leave the expanding chart.
+- Artifacts: [proof](audits/binary-transit.md),
+  [windows](MatrixMortality/BinaryWindow.lean),
+  [transfer](MatrixMortality/BinaryTransit.lean),
+  [component](MatrixMortality/BinaryConnect.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D24: Ternary transit
+
+- Kind: decidable stratum.
+- Evidence: audited with finite check.
+- Disposition: active.
+- Scope: Unrestricted addition of one and 3x/(1−cx) for integer c.
+  At c = 6 three components on denominators prime to 3 are
+  distinguished by residues modulo 24.
+- Use: Select a second multiplier by matching an intermediate
+  translation against powers of nine modulo growing powers of two.
+- Next: Find a criterion for communication beyond these coefficients.
+- Artifacts: [proof](audits/ternary-transit.md),
+  [finite check](tools/certify_ternary_transit.py).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -25094,6 +25148,22 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/height-peaks.md#two-explicit-pairs),
   [unique hit](MatrixMortality/PeakWord.lean),
   [height excursion](MatrixMortality/PeakForced.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O30: Affine repetitions
+
+- Kind: obstruction.
+- Evidence: audited.
+- Disposition: active.
+- Scope: A fixed rational affine alphabet with no nonempty product
+  of slope one. For a bounded number of variable repeated blocks,
+  length after stripping stationary repetitions is linear in the
+  unpowered description length, the logarithm of the denominator
+  away from fixed primes and the height of an affine closing map.
+- Use: On closed walks through S-integers, bounded syntax with nested
+  powers visits only finitely many vertices. This includes D2-S40.
+- Next: Quantify the dependence on the number of blocks.
+- Artifacts: [proof](audits/affine-repetition.md).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O18: Clock programs
@@ -25417,6 +25487,22 @@ without a separately supplied list of future readings.
 [compiler](MatrixMortality/FuseMask.lean),
 [exact readout](MatrixMortality/FuseWord.lean).
 Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S40: A moving edge
+
+- Kind: unrestricted incidence.
+- Evidence: formalized core; audited consequences.
+- Disposition: active.
+- Scope: Multiply by a or subtract r and divide by b, for coprime
+  bases and nonnegative r. At 2, 3, 1 the reversed paths on positive
+  integers give the loosened Collatz graph.
+- Use: A constrained diagram value decides each pair of counts;
+  one full patch would give communication despite infinitely many gaps.
+- Next: Decide whether any such patch has exact coverage.
+- Artifacts: [proof](audits/loosened-collatz.md),
+  [path equivalence](MatrixMortality/Ferrers.lean),
+  [gaps](MatrixMortality/FerrersGap.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing
 

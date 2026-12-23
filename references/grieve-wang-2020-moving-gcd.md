@@ -12,7 +12,7 @@ https://doi.org/10.1090/tran/8220.
 - Retrieved: 2026-08-06
 - SHA-256: `cb406c594f528e69359268af73f38f1facd98eb4afeecd47e0ba9658cd215e9f`
 - Access and retention: author-distributed arXiv manuscript; no explicit artifact license was located
-- Synopsis basis: full-text inspection of Theorems 1.1–1.7 and their moving-target hypotheses
+- Synopsis basis: full-text inspection of Theorems 1.1–1.7, their moving-target hypotheses, and Theorem 2.1
 
 ## Synopsis
 
@@ -38,6 +38,11 @@ The local arXiv v2 postdates the journal publication and identifies the version 
 correction or source-level defect was found.
 
 ## Project Use
+
+The [short powers](../audits/short-powers.md) and [affine repetition](../audits/affine-repetition.md)
+proofs use Theorem 2.1, the ordinary fixed-linear-form Subspace Theorem,
+not a moving-target extension. In particular the forms at each place
+come from fixed finite lists; it is the point that varies.
 
 Supplies a classification theorem for the equality locus of an adelic height bound, provided
 guard endpoints can be encoded as fixed-rank S-unit points with slow-moving coefficients.

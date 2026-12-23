@@ -349,6 +349,36 @@
       "relations": []
     },
     {
+      "id": "mm/binary-transit",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Communication at odd denominator",
+      "summary": "Addition of one and the map u ↦ 2u/(1−4u) connect every pair of rational points of odd denominator.",
+      "href": "/math/matrix_mortality/binary_transit/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
+      "id": "mm/loosened-collatz",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Weighted diagrams for the loosened Collatz graph",
+      "summary": "Words with prescribed counts correspond to Young diagrams. A single weighted sum tests the target.",
+      "href": "/math/matrix_mortality/loosened_collatz/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -967,6 +997,8 @@
       "nodes": [
         "mm/binary-rational-subset",
         "mm/collatz-group",
+        "mm/binary-transit",
+        "mm/loosened-collatz",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

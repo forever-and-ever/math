@@ -169,6 +169,19 @@ the peak pair, a long shortest witness must have more than twice
 as many distinct factors as their length at a computable logarithmic
 scale. The remaining paths must evade both tests.
 
+[D2-D22](SALVAGE.md#d2-d22-short-powers) puts every fixed bounded
+expression in semisimple clocks in P for variable endpoints, even
+with variable connectors. The constants are ineffective. The mixed
+planar argument leaves parabolics interspersed with split clocks.
+[D2-D23](SALVAGE.md#d2-d23-binary-transit) and
+[D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families
+**without** bounding runs: addition of one and ax/(1−cx) for a = 2
+or 3 and every integer c. A positive word can expand after a change
+of chart, buying every integer shift at certain points but not as
+maps. At a = 3, c = 6, controlling two crossings introduces an
+independent factor four alongside nine. How broadly can this
+mechanism replace an affine word fixing infinity?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.
@@ -273,6 +286,16 @@ cycles. Gathering their detours allows a batch of cycles to move
 to a higher visit in fewer copies. A shortest witness therefore
 has bounded visits per height.
 The remaining affine case needs two independent multipliers.
+
+[D2-S40](SALVAGE.md#d2-s40-a-moving-edge) turns the moves 2x and
+(x−1)/3 into a weighted Young diagram. Reversing the moves gives
+Le and Smith’s loosened Collatz graph. One complete patch of diagram
+values with specified real and local conditions would suffice for
+communication, though there are infinitely many holes.
+[D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
+number of nested powers cannot cover all cycles: on any such family
+only finitely many integer vertices occur. This is not an implication
+from ordinary Collatz or an obstruction to aperiodic computation.
 
 [D2-O23](SALVAGE.md#d2-o23-symbolic-affine-maps) excludes a symbolic
 binary affine construction. Over rational functions in any number of

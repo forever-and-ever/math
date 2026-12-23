@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Young Diagrams in the Loosened Collatz Graph">
+  <meta property="og:type" content="article">
+  <title>Young Diagrams in the Loosened Collatz Graph | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Young Diagrams in the Loosened Collatz Graph</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Double a positive integer. Keep the result or delete a final digit two in base six.</strong>
+      <p>These are the reversed moves of the loosened Collatz graph. Every word with prescribed counts traces a Young diagram, with cell weights <math><msup><mn>2</mn><mi>p</mi></msup><msup><mn>3</mn><mi>q</mi></msup></math>. A single weighted sum decides whether the word hits a given target.</p>
+      <p>There are infinitely many missing values even with no limit on the size of the diagram. And cycles through arbitrarily large integers cannot all be described by a bounded number of nested repetitions. Whether every positive integer prime to three lies on a cycle remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#moves">What is loosened?</a></li>
+        <li><a href="#shape">Rows of squares</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The word is the boundary</a></li>
+        <li><a href="#gaps">A family of missing values</a></li>
+        <li><a href="#powers">How complicated must cycles be?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proofs and attribution</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="moves">What is loosened?<a class="fragment-link" href="#moves" aria-label="Link to this section">#</a></h3>
+          <p>In <a href="https://arxiv.org/abs/2109.01180v4">Le and Smith’s graph</a>, halve an even positive integer or apply <math><mi>x</mi><mo>↦</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> to <em>any</em> positive integer. The extra freedom is at even vertices. Their Conjecture 1 asks whether every positive integer not divisible by three lies on a cycle.</p>
+          <p>We read the edges backwards, using</p>
+          <div class="formula"><math display="block"><mi>D</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>In base six just double the register. For <code>D</code> keep it. For <code>B</code> delete the last digit, which must be two: <math><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>/</mo><mn>6</mn><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>3</mn></math>. These are not the <a href="/math/matrix_mortality/shortcut_collatz_incidence/#shortcut-map">shortcut Collatz</a> predecessors.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="shape">Rows of squares<a class="fragment-link" href="#shape" aria-label="Link to this section">#</a></h3>
+          <p>A Young diagram is a stack of left-aligned rows, weakly decreasing in length. Index columns <math><mi>p</mi></math> from the left and rows <math><mi>q</mi></math> from the top, starting at zero. Give a cell weight <math><msup><mn>2</mn><mi>p</mi></msup><msup><mn>3</mn><mi>q</mi></msup></math> and write <math><mi>F</mi></math> for the total. We will use the value <math><mn>2</mn><mi>F</mi><mo>−</mo><mn>1</mn></math>, which is minus one for the empty diagram.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The word is the boundary<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> A word with <math><mi>i</mi></math> doubles and <math><mi>j</mi></math> deletions takes a positive integer <math><mi>x</mi></math> to a positive integer <math><mi>y</mi></math> if and only if its diagram satisfies</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>x</mi><mo>−</mo><msup><mn>3</mn><mi>j</mi></msup><mo>(</mo><mn>2</mn><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mi>F</mi><mo>−</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>Read from left to right. At each deletion record the number of doubles still to come. The resulting list is the list of row lengths <math><msub><mi>d</mi><mi>q</mi></msub></math>. Conversely any diagram in the <math><mi>i</mi></math> by <math><mi>j</mi></math> rectangle gives one word: pad with empty rows and use the differences between consecutive lengths, starting at <math><mi>i</mi></math> and ending at zero, to insert the doubles.</p>
+          <p>For example <code>DDBDBBD</code> has row lengths two, one and one. Its total weight is <math><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>)</mo><mo>+</mo><mn>3</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>15</mn></math>. The word <code>BDDDDBB</code> has a single nonempty row of length four and the same weight. Both act by <math><mi>x</mi><mo>↦</mo><mo>(</mo><mn>16</mn><mi>x</mi><mo>−</mo><mn>28</mn><mo>)</mo><mo>/</mo><mn>27</mn></math>.</p>
+          <p>To prove the criterion, each subtraction at a deletion carries a factor of two for each later double. After clearing denominators it also carries a factor of three for each earlier deletion. Hence</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mi>i</mi></msup><mi>x</mi><mo>=</mo><msup><mn>3</mn><mi>j</mi></msup><mi>y</mi><mo>+</mo><msub><mo>∑</mo><mrow><mi>q</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msup><mn>3</mn><mi>q</mi></msup><msup><mn>2</mn><mrow><msub><mi>d</mi><mi>q</mi></msub></mrow></msup><mo>.</mo></math></div>
+          <p>Row <math><mi>q</mi></math> contributes <math><msup><mn>3</mn><mi>q</mi></msup><mo>(</mo><msup><mn>2</mn><mrow><msub><mi>d</mi><mi>q</mi></msub></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo></math> to <math><mi>F</mi></math>, giving the formula. An illegal division introduces a factor of three in the reduced denominator, which neither map can clear. And a positive endpoint forces every preceding value to be positive, since both inverse maps preserve positivity. So the rational calculation introduces no spurious hits.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gaps">A family of missing values<a class="fragment-link" href="#gaps" aria-label="Link to this section">#</a></h3>
+          <p>Every diagram value is odd and prime to three: reduce the first row modulo three. The converse fails even if the rectangle can be as large as we like.</p>
+          <p><strong>Theorem.</strong> No diagram has value <math><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mn>3</mn><mi>j</mi></msup></math> when</p>
+          <div class="formula"><math display="block"><msup><mn>3</mn><mi>j</mi></msup><mo>+</mo><mn>3</mn><mo>&lt;</mo><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>&lt;</mo><mn>2</mn><mo>·</mo><msup><mn>3</mn><mi>j</mi></msup><mo>−</mo><mn>2</mn><mo>.</mo></math></div>
+          <p>A diagram too wide for the rectangle would have value at least <math><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>2</mn></mrow></msup><mo>−</mo><mn>3</mn></math> from the first row alone. One too tall would give at least <math><msup><mn>3</mn><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>2</mn></math> from the first column. Both lower bounds exceed the proposed value. So the diagram would fit, and the boundary word would send one to minus one.</p>
+          <p>This is impossible. An integer walk from one stays nonnegative until the first illegal division, and after that it cannot end at an integer. There are infinitely many pairs of exponents satisfying the inequalities, since the ratio of the logarithms of two and three is irrational and the powers can have ratio arbitrarily close to <math><mn>3</mn><mo>/</mo><mn>2</mn></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="powers">How complicated must cycles be?<a class="fragment-link" href="#powers" aria-label="Link to this section">#</a></h3>
+          <p>Count one symbol for a letter, one for concatenation and one for raising a block to a positive integer power. Charge nothing for the exponent. In particular a billion repetitions cost as much as two, and a repeated block can itself contain repetitions.</p>
+          <p><strong>Consequence of the <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-repetition.md">affine repetition theorem</a>.</strong> For each fixed symbol budget only finitely many vertices lie on nonempty closed walks described within the budget. The theorem applies because no nonempty product of the two slopes has slope one. Reversing the order of the letters and inverting each move preserves the symbol budget.</p>
+          <p>Thus if Le and Smith’s conjecture holds, descriptions of cycles through large vertices must eventually exceed every fixed budget. This is about the structure of a walk, not simply its length.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proofs and attribution<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Ferrers.lean">word and diagram equivalence</a> for coprime bases and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/FerrersGap.lean">exclusion under the displayed inequalities</a>. Infinitude and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/loosened-collatz.md">sufficient condition for communication</a> are ordinary arguments. The repetition theorem is a separate proof using <a href="https://github.com/forever-and-ever/math/blob/main/audits/short-powers.md#separation-of-exponential-terms">the Subspace Theorem</a>.</p>
+          <p>The graph and Conjecture 1 are from Q Le and Edward Smith, <a href="https://arxiv.org/abs/2109.01180v4">Observations on cycles in a variant of the Collatz Graph</a>, version four.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

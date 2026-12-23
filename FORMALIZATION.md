@@ -312,6 +312,28 @@ The Presburger algorithms, sign ordering, application to arbitrary
 finite sets of primes and control obstruction are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [binary transit](audits/binary-transit.md),
+[BinaryWindow](MatrixMortality/BinaryWindow.lean) proves that every
+nonzero doubling orbit at odd denominator meets one of three windows.
+[BinaryTransit](MatrixMortality/BinaryTransit.lean) turns a modular
+condition into a positive word on integral columns.
+[BinaryConnect](MatrixMortality/BinaryConnect.lean) proves that
+x+1 and 2x/(1−4x) connect every pair of rational points of odd
+denominator. The path-size bound and all-coefficient classifications
+are ordinary proofs. The [ternary case](audits/ternary-transit.md)
+uses an [exact finite calculation](tools/certify_ternary_transit.py).
+Astra 6.3, elicited by @eternalism_4eva.
+
+For the [moving edge](audits/loosened-collatz.md),
+[Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
+integral paths with prescribed counts and weighted diagrams for two
+coprime bases. [FerrersGap](MatrixMortality/FerrersGap.lean) proves
+the rectangle bounds and the family of missing values under the
+two stated inequalities. Infinitude, the sufficient patch condition,
+[short powers](audits/short-powers.md) and the [affine repetition
+bound](audits/affine-repetition.md) are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.
