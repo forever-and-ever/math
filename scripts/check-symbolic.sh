@@ -79,6 +79,11 @@ rustc --edition 2021 -D warnings -C opt-level=2 -C overflow-checks=yes \
   tools/certify_exceptional_reciprocals.rs -o "$SCRATCH/certify_exceptional_reciprocals"
 "$SCRATCH/certify_exceptional_reciprocals"
 
+rustfmt --edition 2021 --check tools/certify_loosened_collatz.rs
+rustc --edition 2021 -D warnings -C opt-level=2 -C overflow-checks=yes \
+  tools/certify_loosened_collatz.rs -o "$SCRATCH/certify_loosened_collatz"
+"$SCRATCH/certify_loosened_collatz"
+
 rustfmt --edition 2021 --check tools/audit_mixed_prime_kernel.rs
 rustc --crate-name mixed_prime_kernel_audit --edition 2021 -D warnings -C opt-level=2 \
   tools/audit_mixed_prime_kernel.rs -o "$SCRATCH/audit_mixed_prime_kernel"

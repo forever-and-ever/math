@@ -543,6 +543,7 @@ file owns the mathematical stock.
 | [`D2-D26`](#d2-d26-two-word-transfer) | decidable stratum | two words acting as x+1 and −1/(1+nx) or nx/(1−nx) decide the whole binary action | formalized bridge; audited transfer | active |
 | [`D2-D27`](#d2-d27-one-cycle) | decidable stratum | an expanding integral cycle from infinity and an elliptic word of infinite order suffice | formalized bridge; audited transfer | active |
 | [`D2-D28`](#d2-d28-two-doublings) | decidable stratum | words acting as 2x and 2x−1 plus an image of infinity inside (0,1) suffice | formalized simulation; audited transfer | active |
+| [`D2-D29`](#d2-d29-loosened-collatz) | decidable stratum | 2x and (x−1)/3 on all rationals; communication in the loosened graph proves Le and Smith’s cycle conjecture | formalized reduction; audited finite cover | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -24982,6 +24983,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   [exception](MatrixMortality/DigitTrace.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D29: Loosened Collatz
+
+- Kind: decidable stratum.
+- Evidence: formalized reduction; audited finite cover.
+- Disposition: active.
+- Scope: Two affine maps of slopes 2 and 1/3, or both inverted, with
+  distinct finite centres; arbitrary rational endpoints, lower bounds
+  and congruences on both counts. In the loosened Collatz graph every
+  positive start reaches every target prime to three.
+- Use: A box cover in two real and two modular coordinates gives
+  a solid patch for the weighted diagrams of D2-S40. Two independent
+  choices of counts suffice to put both endpoints in that patch.
+- Next: Determine which other pairs of coprime bases have a solid
+  patch by the same cuts.
+- Artifacts: [proof](audits/collatz-cover.md),
+  [finite check](tools/certify_loosened_collatz.rs),
+  [communication from the cover](MatrixMortality/Loosened.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -25588,7 +25608,7 @@ Astra 6.3, elicited by @eternalism_4eva.
   integers give the loosened Collatz graph.
 - Use: A constrained diagram value decides each pair of counts;
   one full patch would give communication despite infinitely many gaps.
-- Next: Decide whether any such patch has exact coverage.
+- Next: D2-D29 supplies exact coverage for a patch at bases two and three.
 - Artifacts: [proof](audits/loosened-collatz.md),
   [path equivalence](MatrixMortality/Ferrers.lean),
   [gaps](MatrixMortality/FerrersGap.lean).

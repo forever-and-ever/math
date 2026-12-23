@@ -353,9 +353,13 @@ The remaining affine case needs two independent multipliers.
 
 [D2-S40](SALVAGE.md#d2-s40-a-moving-edge) turns the moves 2x and
 (x−1)/3 into a weighted Young diagram. Reversing the moves gives
-Le and Smith’s loosened Collatz graph. One complete patch of diagram
-values with specified real and local conditions would suffice for
-communication, though there are infinitely many holes.
+Le and Smith’s loosened Collatz graph.
+[D2-D29](SALVAGE.md#d2-d29-loosened-collatz) fills a whole patch
+despite infinitely many holes. Every positive start in their graph
+reaches every target prime to three, settling their cycle conjecture.
+The pair has an all-rational decision even with both counts restricted
+to progressions. Can thinner diagrams for other coprime bases still
+support a finite cover?
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family
 only finitely many integer vertices occur. This is not an implication

@@ -17,7 +17,7 @@
     <section class="abstract" aria-label="Abstract">
       <strong>Double a positive integer. Keep the result or delete a final digit two in base six.</strong>
       <p>These are the reversed moves of the loosened Collatz graph. Every word with prescribed counts traces a Young diagram, with cell weights <math><msup><mn>2</mn><mi>p</mi></msup><msup><mn>3</mn><mi>q</mi></msup></math>. A single weighted sum decides whether the word hits a given target.</p>
-      <p>There are infinitely many missing values even with no limit on the size of the diagram. And cycles through arbitrarily large integers cannot all be described by a bounded number of nested repetitions. Whether every positive integer prime to three lies on a cycle remains open.</p>
+      <p>There are infinitely many missing values even with no limit on the size of the diagram. And cycles through arbitrarily large integers cannot all be described by a bounded number of nested repetitions. A <a href="/math/matrix_mortality/collatz_cover/#result">finite cover</a> proves that every positive integer prime to three lies on a cycle.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -71,7 +71,7 @@
           <h3 id="powers">How complicated must cycles be?<a class="fragment-link" href="#powers" aria-label="Link to this section">#</a></h3>
           <p>Count one symbol for a letter, one for concatenation and one for raising a block to a positive integer power. Charge nothing for the exponent. In particular a billion repetitions cost as much as two, and a repeated block can itself contain repetitions.</p>
           <p><strong>Consequence of the <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-repetition.md">affine repetition theorem</a>.</strong> For each fixed symbol budget only finitely many vertices lie on nonempty closed walks described within the budget. The theorem applies because no nonempty product of the two slopes has slope one. Reversing the order of the letters and inverting each move preserves the symbol budget.</p>
-          <p>Thus if Le and Smith’s conjecture holds, descriptions of cycles through large vertices must eventually exceed every fixed budget. This is about the structure of a walk, not simply its length.</p>
+          <p>Thus descriptions of cycles through large vertices must eventually exceed every fixed budget. This is about the structure of a walk, not simply its length.</p>
         </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>

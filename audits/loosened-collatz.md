@@ -84,7 +84,7 @@ weight 9 suffices: the first row weighs 1, 3 or 7; the remaining weight must be 
 three, leaving only 3, after which the next row would have to
 weigh two modulo three.
 
-## One patch would suffice
+## Why one patch suffices
 
 Let Y be the set of values with unrestricted diagram size. There
 is a local-to-global **sufficient** condition for all positive
@@ -104,7 +104,8 @@ belongs to Y. Congruences use the inverse of the denominator.
 
 **Consequence.** Every positive x not divisible by three reaches
 every positive y under D,B. In particular Le and Smith's Conjecture 1
-holds. This is a conditional implication; the patch is not known.
+holds. A [finite cover](collatz-cover.md) supplies a patch with
+I = J = (11/10,9/8), h = 4, k = 5, r = 1 and every odd s.
 
 First change y to an integer z which reaches y, so that
 −(2z+1) is in the coset s⟨3⟩ modulo 2ᵏ. In reverse apply z ↦ 3z+1
@@ -149,7 +150,7 @@ such descriptions. This includes nested powers and words with
 arbitrarily many visits to a single vertex. It does not bound the
 number of laps around a given cycle.
 
-Consequently, if the conjecture is true, cycles through large
+Consequently cycles through large
 vertices require descriptions of unbounded size in this language.
 Even allowing the repeated blocks to vary with the vertex, a fixed
 number of powers cannot compress simple cycles by an unbounded

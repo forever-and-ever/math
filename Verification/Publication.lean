@@ -32,6 +32,11 @@ import MatrixMortality.MarkRows
 import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.FerrersGap
+import MatrixMortality.FerrersCut
+import MatrixMortality.FerrersLift
+import MatrixMortality.FerrersCover
+import MatrixMortality.PowerRatios
+import MatrixMortality.Loosened
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

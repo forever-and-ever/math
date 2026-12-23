@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Communication in the Loosened Collatz Graph">
+  <meta property="og:type" content="article">
+  <title>Communication in the Loosened Collatz Graph | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Communication in the Loosened Collatz Graph</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Halve an even number or apply <math><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> to any number, even or odd. Every positive integer can reach every positive integer prime to three.</strong>
+      <p>Taking the target equal to the start proves the cycle conjecture of Le and Smith. Both move counts can be arbitrarily large in any prescribed residue classes.</p>
+      <p>In reverse the moves are <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math>. Reachability for this pair is decidable on all rational endpoints. The proof uses a finite cover of weighted Young diagrams, checked by integer arithmetic.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#cycle">A choice at four</a></li>
+        <li><a href="#diagram">Read the arrows backwards</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Every start reaches every eligible target</a></li>
+        <li><a href="#cuts">Remove a row or a column</a></li>
+        <li><a href="#counts">Choose the counts twice</a></li>
+        <li><a href="#rationals">The rational orbit problem</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/loosened_collatz/#result">weighted diagrams for the loosened Collatz graph</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="cycle">A choice at four<a class="fragment-link" href="#cycle" aria-label="Link to this section">#</a></h3>
+          <p>Starting at five, follow the ordinary Collatz moves down to four. There, triple and add one instead of halving.</p>
+          <div class="formula"><math display="block"><mn>5</mn><mo>→</mo><mn>16</mn><mo>→</mo><mn>8</mn><mo>→</mo><mn>4</mn><mo>→</mo><mn>13</mn><mo>→</mo><mn>40</mn><mo>→</mo><mn>20</mn><mo>→</mo><mn>10</mn><mo>→</mo><mn>5</mn></math></div>
+          <p>That single choice closes a cycle through five. <a href="https://arxiv.org/abs/2109.01180v4">Le and Smith</a> allow this choice at every even number. Their Conjecture 1 asks whether every positive integer prime to three lies on a cycle in this graph.</p>
+          <p>A multiple of three cannot lie on one. Halving alone strictly decreases, and once we triple and add one we can never return to a multiple of three.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="diagram">Read the arrows backwards<a class="fragment-link" href="#diagram" aria-label="Link to this section">#</a></h3>
+          <p>Read a proposed path from its target <math><mi>x</mi></math> back to its start <math><mi>y</mi></math>. The reversed moves are doubling and subtracting one then dividing by three. Suppose we use <math><mi>i</mi></math> doubles and <math><mi>j</mi></math> divisions. For each division draw a row whose length is the number of doubles still to come.</p>
+          <p>The rows decrease weakly. Give cell <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>r</mi><mo>)</mo></math> weight <math><msup><mn>2</mn><mi>c</mi></msup><msup><mn>3</mn><mi>r</mi></msup></math>, starting both indices at zero. Write <math><mi>F</mi></math> for the total weight and <math><mi>N</mi><mo>=</mo><mn>2</mn><mi>F</mi><mo>−</mo><mn>1</mn></math>. The <a href="/math/matrix_mortality/loosened_collatz/#result">diagram criterion</a> is</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>x</mi><mo>−</mo><msup><mn>3</mn><mi>j</mi></msup><mo>(</mo><mn>2</mn><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>=</mo><mi>N</mi><mo>.</mo></math></div>
+          <p>It is enough to find any diagram with this value inside the rectangle of width <math><mi>i</mi></math> and height <math><mi>j</mi></math>. Even with no size bound, infinitely many values are missing.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Every start reaches every eligible target<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> In the loosened graph every positive start reaches every positive target prime to three. Both counts can exceed any given bound, in any two prescribed residue classes modulo any positive integer.</p>
+          <p>Set the two endpoints equal and require a nonempty return. A shortest nonempty return through that vertex is a simple cycle. This proves Conjecture 1.</p>
+          <p>The key is a small region with no missing values. Call a rectangle of width <math><mi>P</mi><mo>−</mo><mn>1</mn></math> and height <math><mi>Q</mi></math> sufficient if it holds a diagram of value <math><mi>N</mi></math>. For odd <math><mi>N</mi><mo>≥</mo><mn>20000</mn></math> it is sufficient whenever</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mn>11</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&lt;</mo><mfrac><mrow><mi>N</mi></mrow><mrow><msup><mn>2</mn><mi>P</mi></msup></mrow></mfrac><mo>&lt;</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mfrac><mrow><mn>11</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>&lt;</mo><mfrac><mrow><mi>N</mi></mrow><mrow><msup><mn>3</mn><mi>Q</mi></msup></mrow></mfrac><mo>&lt;</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>N</mi><mo>≡</mo><msup><mn>2</mn><mi>P</mi></msup><mspace width="1em"></mspace><mo>(</mo><mn>81</mn><mo>)</mo><mo>.</mo></math></div>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cuts">Remove a row or a column<a class="fragment-link" href="#cuts" aria-label="Link to this section">#</a></h3>
+          <p>A first row of length <math><mi>p</mi><mo>−</mo><mn>1</mn></math> leaves a diagram of value <math><mi>n</mi></math> and width at most <math><mi>p</mi><mo>−</mo><mn>1</mn></math>. A first column of height <math><mi>q</mi></math> leaves a diagram of height at most <math><mi>q</mi></math>. The two identities are</p>
+          <div class="formula"><math display="block"><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>p</mi></msup><mo>+</mo><mn>3</mn><mi>n</mi><mo>,</mo><mspace width="1em"></mspace><mi>N</mi><mo>=</mo><msup><mn>3</mn><mi>q</mi></msup><mo>+</mo><mn>2</mn><mi>n</mi><mo>.</mo></math></div>
+          <p>One can also tighten a side without changing the value. All four operations decrease <math><mi>P</mi><mo>+</mo><mi>Q</mi></math>. The difficulty is to choose a move that leaves room for the rest of the diagram.</p>
+          <p>Record the two ratios <math><mi>X</mi><mo>=</mo><mfrac><mrow><mi>N</mi></mrow><mrow><msup><mn>2</mn><mi>P</mi></msup></mrow></mfrac></math> and <math><mi>Y</mi><mo>=</mo><mfrac><mrow><mi>N</mi></mrow><mrow><msup><mn>3</mn><mi>Q</mi></msup></mrow></mfrac></math> twice: as real numbers and as residues <math><mi>U</mi></math> modulo 81 and <math><mi>V</mi></math> modulo 32 respectively. For a row take <math><mi>p</mi><mo>=</mo><mi>P</mi><mo>−</mo><mi>d</mi></math>. Put <math><mi>A</mi><mo>=</mo><msup><mn>2</mn><mi>d</mi></msup><mi>X</mi></math>. The real ratios become</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mo>(</mo><mi>A</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mfrac><mrow><mi>Y</mi><mo>(</mo><mi>A</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>A</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>The first residue becomes <math><mfrac><mrow><mo>(</mo><msup><mn>2</mn><mi>d</mi></msup><mi>U</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math>, using one extra base-three digit before dividing. For <math><mi>p</mi><mo>≥</mo><mn>5</mn></math> the second residue is unchanged. A column works the same way with the bases exchanged.</p>
+          <p>Partition the real axes into intervals. For each pair of intervals and residues demand a move for every lift by one more digit, with the entire image still covered. For <math><mn>20000</mn><mo>≤</mo><mi>N</mi><mo>&lt;</mo><msup><mn>2</mn><mrow><mn>21</mn></mrow></msup></math> check the rectangles directly, by computing the minimum width at each height. Above this range require the child value to stay at least 20,000.</p>
+          <p>Discard boxes failing either test until a pass discards none. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_loosened_collatz.rs">exact check</a> leaves 14,394,492 boxes, including the displayed square at <math><mi>U</mi><mo>=</mo><mn>1</mn></math> and every odd <math><mi>V</mi></math>. Induction on <math><mi>P</mi><mo>+</mo><mi>Q</mi></math> proves sufficiency.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="counts">Choose the counts twice<a class="fragment-link" href="#counts" aria-label="Link to this section">#</a></h3>
+          <p>First choose large offsets <math><mi>a</mi><mo>,</mo><mi>b</mi></math> so that</p>
+          <div class="formula"><math display="block"><mi>R</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mi>x</mi><mo>≡</mo><mn>1</mn><mspace width="1em"></mspace><mo>(</mo><mn>81</mn><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mi>S</mi><mo>=</mo><msup><mn>3</mn><mi>b</mi></msup><mo>(</mo><mn>2</mn><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace width="1em"></mspace><mfrac><mrow><mn>999</mn></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>&lt;</mo><mfrac><mrow><mi>S</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&lt;</mo><mfrac><mrow><mn>1001</mn></mrow><mrow><mn>1000</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>Two generates all units modulo 81. Fixing the corresponding progression for <math><mi>a</mi></math> still leaves the power ratios dense, since the ratio of the logarithms of two and three is irrational.</p>
+          <p>With <math><mi>R</mi><mo>&gt;</mo><mn>2000</mn></math> fixed, choose large <math><mi>P</mi><mo>,</mo><mi>Q</mi></math> so that</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mn>111</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>&lt;</mo><mi>t</mi><mi>R</mi><mo>−</mo><mi>S</mi><mo>&lt;</mo><mfrac><mrow><mn>112</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>t</mi><mo>=</mo><mfrac><mrow><msup><mn>2</mn><mi>P</mi></msup></mrow><mrow><msup><mn>3</mn><mi>Q</mi></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>Density again permits any progressions for the two exponents. Now <math><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>P</mi></msup><mi>R</mi><mo>−</mo><msup><mn>3</mn><mi>Q</mi></msup><mi>S</mi></math> is large, odd and congruent to <math><msup><mn>2</mn><mi>P</mi></msup></math> modulo 81. Its second ratio is <math><mi>t</mi><mi>R</mi><mo>−</mo><mi>S</mi></math>. Its first is this quantity divided by <math><mi>t</mi></math>, which lies between <math><mfrac><mrow><mn>998</mn></mrow><mrow><mn>1000</mn></mrow></mfrac></math> and <math><mfrac><mrow><mn>1002</mn></mrow><mrow><mn>1000</mn></mrow></mfrac></math>. Both ratios fit the square.</p>
+          <p>Take <math><mi>i</mi><mo>=</mo><mi>P</mi><mo>+</mo><mi>a</mi><mo>−</mo><mn>1</mn></math> and <math><mi>j</mi><mo>=</mo><mi>Q</mi><mo>+</mo><mi>b</mi></math>. The guaranteed rectangle fits, and the diagram criterion gives the path.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rationals">The rational orbit problem<a class="fragment-link" href="#rationals" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> For <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math>, rational projective reachability is decidable, including lower bounds and residues on both counts. This also decides the rank-one mortality test when the two nonsingular letters act this way in a common rational coordinate.</p>
+          <p>For example, start at a positive rational <math><mi>x</mi></math> that is a unit at three and seek a positive rational <math><mi>y</mi></math> integral at two. The part <math><mi>d</mi></math> of the reduced denominator prime to six must be the same. The only further test is whether the allowed counts can satisfy</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mi>i</mi></msup><mo>(</mo><mi>d</mi><mi>x</mi><mo>)</mo><mo>≡</mo><msup><mn>3</mn><mi>j</mi></msup><mo>(</mo><mi>d</mi><mi>y</mi><mo>)</mo><mspace width="1em"></mspace><mo>(</mo><mi>d</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Reduce remaining denominators by inversion. This finite test is sufficient: it makes the proposed diagram value integral, and both choices of exponents above still work in progressions. <a href="https://github.com/forever-and-ever/math/blob/main/audits/collatz-cover.md#6-rational-endpoints">The full argument</a> handles signs, other valuations and infinity.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and verification<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The graph and Conjecture 1 are from Q Le and Edward Smith, <a href="https://arxiv.org/abs/2109.01180v4">Observations on cycles in a variant of the Collatz Graph</a>, version four.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/collatz-cover.md">full proof</a> includes reproduction instructions. Lean derives <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Loosened.lean">communication with prescribed residues</a> from <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/FerrersCover.lean">four cover conditions</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_loosened_collatz.rs">integer checker</a> establishes those conditions outside Lean. The extension to all rational endpoints has an ordinary proof.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

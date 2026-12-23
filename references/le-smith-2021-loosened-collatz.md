@@ -25,7 +25,8 @@ cycle.
 
 The [diagram calculation](../audits/loosened-collatz.md) uses the two
 moves in reverse order along paths. The [repetition bound](../audits/affine-repetition.md)
-uses the graph as an example. Neither uses a conjecture or a theorem
-of the preprint as a premise. No defect affecting the definition or
+uses the graph as an example. The [finite cover](../audits/collatz-cover.md)
+proves Conjecture 1 via communication. None of these arguments uses
+any claimed result of the preprint as a premise. No defect affecting the definition or
 statement of Conjecture 1 was found. The later structural results on
 tuples would need independent verification before use.

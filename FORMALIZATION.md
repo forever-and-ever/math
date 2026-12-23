@@ -431,6 +431,19 @@ two stated inequalities. Infinitude, the sufficient patch condition,
 bound](audits/affine-repetition.md) are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [loosened Collatz](audits/collatz-cover.md),
+[FerrersCut](MatrixMortality/FerrersCut.lean) checks both diagram
+recursions. [FerrersLift](MatrixMortality/FerrersLift.lean) and
+[FerrersCover](MatrixMortality/FerrersCover.lean) deduce the solid
+patch from a board satisfying four conditions. With the unconditional
+[power ratio theorem](MatrixMortality/PowerRatios.lean),
+[Loosened](MatrixMortality/Loosened.lean) proves communication with
+arbitrary lower bounds and residues on both move counts under just
+that board hypothesis. The [integer checker](tools/certify_loosened_collatz.rs)
+constructs and checks the board outside Lean. The simple-cycle
+corollary and all-rational decision have ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

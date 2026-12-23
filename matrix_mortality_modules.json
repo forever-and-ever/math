@@ -456,6 +456,21 @@
       "relations": []
     },
     {
+      "id": "mm/collatz-cover",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Communication in the Loosened Collatz Graph",
+      "summary": "Every positive start reaches every target prime to three, proving Le and Smith’s cycle conjecture. The reverse pair 2x and (x−1)/3 is decidable on all rational endpoints.",
+      "href": "/math/matrix_mortality/collatz_cover/#result",
+      "requires": [
+        "mm/loosened-collatz"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1081,6 +1096,7 @@
         "mm/one-cycle",
         "mm/binary-digits",
         "mm/loosened-collatz",
+        "mm/collatz-cover",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

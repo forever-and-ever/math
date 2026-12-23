@@ -74,6 +74,11 @@
     },
     {
       "kind": "result",
+      "source": "collatz_cover.html",
+      "route": "matrix_mortality/collatz_cover"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

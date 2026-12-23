@@ -62,8 +62,10 @@ and [two returns in the ternary case](audits/third-reciprocal.md).
 Addition of one and x ↦ ax/(1−cx) have [all-endpoint tests](https://eternalist.moe/math/matrix_mortality/binary_transit/)
 for every integer c at [a = 2](audits/binary-transit.md) and
 [a = 3](audits/ternary-transit.md). In the affine pair 2x and
-(x−1)/3, [weighted diagrams](https://eternalist.moe/math/matrix_mortality/loosened_collatz/)
-give a test at fixed letter counts. The unrestricted case is open.
+(x−1)/3, a [finite cover of weighted diagrams](https://eternalist.moe/math/matrix_mortality/collatz_cover/)
+decides all rational endpoints and proves Le and Smith’s cycle
+conjecture for the loosened Collatz graph. The tripling step there
+is allowed even at even inputs.
 
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)
