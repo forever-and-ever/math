@@ -238,6 +238,14 @@ exact stationary classes. The example 5/12 excludes both
 two-word patterns. Which shifts admit such a repetition?
 Can we use two paths that meet without one extending the other?
 
+[D2-D28](SALVAGE.md#d2-d28-two-doublings) replaces a supplied
+translation by the two words, 2x and 2x−1. One image
+of infinity inside (0,1) then decides every endpoint. A uniform
+rescaling simulates a formal dyadic alphabet; a four-entry splice
+gives both signs. At two the only nonreversible case reduces
+to D2-D26 in reverse. Can one supply the same splice from
+incomplete digits or nonintegral expansion?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.

@@ -110,6 +110,8 @@ import MatrixMortality.SymmetricSquareLeakageTaxonomy
 import MatrixMortality.CongruenceBlindOrbit
 import MatrixMortality.ShearLock
 import MatrixMortality.FourPeriod
+import MatrixMortality.DigitLift
+import MatrixMortality.DigitTrace
 import MatrixMortality.ReturnPair
 import MatrixMortality.ReturnClosure
 import MatrixMortality.UnrestrictedQuarter

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Doublings and a Crossing">
+  <meta property="og:type" content="article">
+  <title>Two Doublings and a Crossing | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Doublings and a Crossing</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Two rational projective maps have a decidable forward orbit problem if three words in them act as <math><mn>2</mn><mi>x</mi></math>, <math><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></math> and a map taking infinity strictly between zero and one, in a common rational coordinate.</strong>
+      <p>In one case the words already supply both inverses and an entire congruence subgroup. In the other, reversing the question gives a translation and <math><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mfrac></math>. In either case the test works on all rational endpoints and the full alphabet.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#digits">A full set of digits</a></li>
+        <li><a href="#test">A test at two</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A test for every endpoint</a></li>
+        <li><a href="#example">A family with a variable multiplier</a></li>
+        <li><a href="#scale">An exact change of scale</a></li>
+        <li><a href="#return">Making a return</a></li>
+        <li><a href="#exception">An actual exception</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proofs and attribution</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/prime_transit/#input">three-prime sieve</a> and <a href="/math/matrix_mortality/cusp_transfer/#result">two-word transfer</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="digits">A full set of digits<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>Words contain only the two given letters. Write them as matrices acting rightmost first. The two maps <math><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi></math> and <math><mi>Q</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></math> double about zero and one. Their words of length <math><mi>k</mi></math> are exactly</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><msup><mn>2</mn><mi>k</mi></msup><mi>x</mi><mo>−</mo><mi>i</mi><mo>,</mo><mspace width="1em"></mspace><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><msup><mn>2</mn><mi>k</mi></msup><mo>.</mo></math></div>
+          <p>Each successive digit appends a bit to <math><mi>i</mi></math>. As maps they can only expand. But a block followed by a map with a pole can perform a calculation at a finer scale.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="test">A test at two<a class="fragment-link" href="#test" aria-label="Link to this section">#</a></h3>
+          <p>Call a word compact at two if its squared trace divided by its determinant has odd reduced denominator. A <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-dichotomy.md">finite test</a> decides whether there is such a word using both letters. This matters because the positive powers of a compact word approximate its inverse at two.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A test for every endpoint<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the positive words supply <math><mi>P</mi></math> and <math><mi>Q</mi></math> and some <math><msub><mi>H</mi><mn>0</mn></msub></math> with <math><mn>0</mn><mo>&lt;</mo><msub><mi>H</mi><mn>0</mn></msub><mo>(</mo><mo>∞</mo><mo>)</mo><mo>&lt;</mo><mn>1</mn></math>. A real elliptic word of infinite order suffices for the last condition, by density of its orbits.</p>
+          <p>If a compact word uses both letters, the monoid is a group containing a principal congruence subgroup up to scale. <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-congruence-orbits.md">Finite residue tests</a> then decide reachability. Otherwise the inverse letters spell <math><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow></mfrac></math> in a suitable coordinate. Apply the two-word test from the target back to the source.</p>
+          <p>We may search for the three words and the chart under the promise. This gives no bound on when such words must occur.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="example">A family with a variable multiplier<a class="fragment-link" href="#example" aria-label="Link to this section">#</a></h3>
+          <p>Take any rational <math><mi>w</mi></math> other than zero, one and two. Set <math><mi>u</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>−</mo><mi>w</mi></mrow></mfrac></math> and</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>w</mi><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>u</mi><mo>−</mo><mfrac><mrow><mn>2</mn><mo>(</mo><mi>u</mi><mo>−</mo><mn>1</mn><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>The word <math><mi>B</mi><mo>=</mo><msup><mi>Y</mi><mn>2</mn></msup><mi>X</mi><mi>Y</mi></math> is affine of slope <math><mfrac><mrow><mn>2</mn></mrow><mrow><mi>w</mi></mrow></mfrac></math> and nonzero constant term. So <math><mi>X</mi><mi>B</mi></math> and <math><mi>B</mi><mi>X</mi></math> double about different points. Move them to zero and one. The trace ratio of <math><mi>Y</mi></math> is one half, so <math><mi>Y</mi></math> is elliptic of infinite order. The monoid is a group here: the exceptional case would require a nontrivial parabolic power of a letter.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scale">An exact change of scale<a class="fragment-link" href="#scale" aria-label="Link to this section">#</a></h3>
+          <p>In the compact case choose a word <math><mi>H</mi></math> with matrix entries <math><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi></math> in row order. We can have <math><mi>C</mi></math> odd and positive, <math><mn>0</mn><mo>&lt;</mo><mi>A</mi><mo>&lt;</mo><mi>C</mi></math>, <math><mi>D</mi></math> integral, <math><mi>A</mi></math> dyadic and determinant <math><mi>Δ</mi></math> a signed power of two. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-digits.md#2-a-real-image-and-a-2-adic-pole">selection</a> matches the real image of infinity, the pole at two and the determinant at the odd primes.</p>
+          <p>In the coordinate <math><mi>y</mi><mo>=</mo><mi>C</mi><mi>x</mi><mo>−</mo><mi>A</mi></math> the word <math><mi>H</mi></math> acts as <math><msub><mi>F</mi><mi>τ</mi></msub></math> where <math><mi>τ</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>D</mi></math> and <math><msub><mi>F</mi><mi>t</mi></msub><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>−</mo><mi>Δ</mi></mrow><mrow><mi>y</mi><mo>+</mo><mi>t</mi></mrow></mfrac></math>. Allow a formal shift <math><mi>t</mi><mo>=</mo><mi>τ</mi><mo>+</mo><mi>C</mi><mi>z</mi></math> for any dyadic rational <math><mi>z</mi></math>. For large <math><mi>E</mi><mo>=</mo><msup><mn>2</mn><mi>e</mi></msup></math> with <math><mi>C</mi><mo>∣</mo><mi>E</mi><mo>−</mo><mn>1</mn></math> take</p>
+          <div class="formula"><math display="block"><mi>i</mi><mo>=</mo><mfrac><mrow><msup><mi>E</mi><mn>2</mn></msup><mi>A</mi><mo>+</mo><mi>D</mi><mo>−</mo><mi>E</mi><mi>t</mi></mrow><mrow><mi>C</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>This is an integer since it equals <math><mo>(</mo><mi>E</mi><mo>−</mo><mn>1</mn><mo>)</mo><mfrac><mrow><mi>E</mi><mi>A</mi><mo>−</mo><mi>D</mi></mrow><mrow><mi>C</mi></mrow></mfrac><mo>−</mo><mi>E</mi><mi>z</mi></math>. It lies between zero and <math><msup><mi>E</mi><mn>2</mn></msup></math> for large <math><mi>e</mi></math> because <math><mfrac><mrow><mi>A</mi></mrow><mrow><mi>C</mi></mrow></mfrac></math> is strictly inside the digit interval. Follow the available block <math><mi>x</mi><mo>↦</mo><msup><mi>E</mi><mn>2</mn></msup><mi>x</mi><mo>−</mo><mi>i</mi></math> by <math><mi>H</mi></math>. In the new coordinate the result is exactly <math><mfrac><mrow><msub><mi>F</mi><mi>t</mi></msub><mo>(</mo><mi>E</mi><mi>y</mi><mo>)</mo></mrow><mrow><mi>E</mi></mrow></mfrac></math>.</p>
+          <p>One scale works for an entire finite calculation. Adjacent changes of scale cancel. This lets a return in the formal alphabet produce genuine translations of both signs.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="return">Making a return<a class="fragment-link" href="#return" aria-label="Link to this section">#</a></h3>
+          <p>A first column after <math><mi>j</mi></math> formal letters has the form <math><mo>(</mo><mo>−</mo><mi>Δ</mi><msub><mi>s</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>s</mi><mi>j</mi></msub><mo>)</mo></math> with <math><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math>, <math><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></math> and</p>
+          <div class="formula"><math display="block"><msub><mi>s</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>t</mi><mi>j</mi></msub><msub><mi>s</mi><mi>j</mi></msub><mo>−</mo><mi>Δ</mi><msub><mi>s</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>.</mo></math></div>
+          <p>Run this recurrence from both ends. The end condition at an even <math><mi>m</mi></math> is <math><msub><mi>s</mi><mi>m</mi></msub><mo>=</mo><mn>0</mn></math> and <math><msub><mi>s</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><msup><mi>Δ</mi><mrow><mfrac><mrow><mi>m</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>1</mn></mrow></msup></math>. The determinant then forces a translation up to scale.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-digits.md#4-a-return-with-restricted-dyadic-digits">arithmetic argument</a> fills a gap of four entries. At primes of <math><mi>C</mi></math>, keep the residues of a fixed recurrence. Elsewhere use three auxiliary primes which generate all squares at a chosen prime. Making the exponent of two in <math><mi>Δ</mi><msub><mi>s</mi><mn>2</mn></msub></math> odd makes the same primes generate the nonsquares as well.</p>
+          <p>Translations of opposite signs cancel after positive repetitions. Both letters must occur in the resulting identity, so both have forward inverses.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="exception">An actual exception<a class="fragment-link" href="#exception" aria-label="Link to this section">#</a></h3>
+          <p>If there is no mixed compact word, each digit uses one copy of the noncompact letter. The two remaining gaps are powers of the same letter. Commutation and the trace equation reduce the possibilities to six signed divisors of nine. Only one survives.</p>
+          <p>For example, take <math><mi>P</mi></math> and <math><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow><mrow><mn>3</mn><mo>−</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math>. Then <math><mi>Q</mi><mo>=</mo><mi>A</mi><mi>P</mi><msup><mi>A</mi><mn>2</mn></msup></math> and <math><mi>A</mi><mo>(</mo><mo>∞</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>. In the chart <math><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math> <math><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> adds one and <math><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> sends <math><mi>y</mi></math> to <math><mfrac><mrow><mn>2</mn><mi>y</mi></mrow><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>y</mi></mrow></mfrac></math>. Every product of these inverses using the second has odd trace and even determinant using the matrices read directly from those formulas.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proofs and attribution<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-digits.md">Full proof</a> by Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitLift.lean">dyadic simulation and both signs</a> given the formal return, and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitTrace.lean">six-divisor calculation</a> under the normalized hypotheses. The arithmetic return, local reductions and decision argument have ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

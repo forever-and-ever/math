@@ -411,6 +411,16 @@ modulo the sieve. The general cycle criterion, all other profiles,
 the algorithm and complexity are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [two doublings](audits/binary-digits.md),
+[DigitLift](MatrixMortality/DigitLift.lean) proves that all
+formal dyadic words can be simulated at sufficiently fine scales,
+and that a triangular return with equal diagonal entries gives
+translations of both signs. [DigitTrace](MatrixMortality/DigitTrace.lean)
+checks the normalized commuting calculation and the six-divisor
+alternative under its trace hypotheses. The auxiliary return,
+local preparation and all-endpoint transfer are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For the [moving edge](audits/loosened-collatz.md),
 [Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
 integral paths with prescribed counts and weighted diagrams for two

@@ -425,6 +425,22 @@
       "relations": []
     },
     {
+      "id": "mm/binary-digits",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two doublings and a crossing",
+      "summary": "Words acting as 2x and 2x−1, and one taking infinity into (0,1), suffice for a decision on all endpoints. Either both inverses are available or two-word transfer applies in reverse.",
+      "href": "/math/matrix_mortality/binary_digits/#result",
+      "requires": [
+        "mm/cusp-transfer",
+        "mm/three-prime-sieve"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/loosened-collatz",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1063,6 +1079,7 @@
         "mm/prime-transit",
         "mm/cusp-transfer",
         "mm/one-cycle",
+        "mm/binary-digits",
         "mm/loosened-collatz",
         "mm/mersenne-factors",
         "mm/two-reciprocals",

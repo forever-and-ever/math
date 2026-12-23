@@ -84,6 +84,10 @@ one cycle using the reciprocal reachable from zero suffices.
 For [5/12](audits/one-cycle.md) every reduced fraction with
 denominator prime to 12 reaches every other such fraction.
 
+[Two doublings and a crossing](https://eternalist.moe/math/matrix_mortality/binary_digits/):
+if words act as 2x and 2x−1 and a third sends infinity into (0,1),
+the full pair is decidable. No translation word need be supplied.
+
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
 all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)

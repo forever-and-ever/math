@@ -52,6 +52,8 @@ import MatrixMortality.ReverseEdge
 import MatrixMortality.TiltedGeometricHankel
 import MatrixMortality.ShearLock
 import MatrixMortality.FourPeriod
+import MatrixMortality.DigitLift
+import MatrixMortality.DigitTrace
 import MatrixMortality.UnrestrictedQuarter
 import MatrixMortality.Undecidability.UniversalCorner32
 import Verification.Archive

@@ -20,10 +20,12 @@ def twice (p : ℚ) : Plate := !![2,-p; 0,1]
 /-- Dilation through n binary places about the prescribed center. -/
 def stretch (n : ℕ) (h : ℚ) : Plate := !![2^n,(1-2^n)*h; 0,1]
 
-private def tile (p q : ℚ) (n k : ℕ) : Plate :=
+/-- A block read as one binary integer. -/
+def tile (p q : ℚ) (n k : ℕ) : Plate :=
   !![2^n,(1-2^n)*p+k*(p-q); 0,1]
 
-private theorem tiles {M : Submonoid Plate} {p q : ℚ}
+/-- Every in-range address has a positive spelling. -/
+theorem tiles {M : Submonoid Plate} {p q : ℚ}
     (left : twice p ∈ M) (right : twice q ∈ M) (n k : ℕ) (bound : k < 2^n) :
     tile p q n k ∈ M := by
   induction n generalizing k with
