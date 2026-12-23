@@ -17,6 +17,7 @@
     <section class="abstract" aria-label="Abstract">
       <strong>From zero the two maps <math><mi>z</mi><mo>↦</mo><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mi>z</mi><mo>↦</mo><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> reach every dyadic rational and nothing else.</strong>
       <p>The proof starts on the integers. A tree with 359 leaves gives a short path to every target in one residue class, positive or negative. Lean checks the entire tree and the resulting three-matrix decision test.</p>
+      <p>Precede the second move by any fixed positive number of inverse steps of the first. For this pair we can decide reachability between <a href="#endpoints">all rational endpoints</a>.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -27,6 +28,7 @@
         <li><a href="#descent">A ternary tree for a halving problem</a></li>
         <li><a href="#matrix">A divisibility test</a></li>
         <li><a href="#extension">Bringing three into the denominator</a></li>
+        <li><a href="#endpoints">All endpoints for the stretched pair</a></li>
         <li><a href="#crossing">A return through infinity</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
@@ -69,6 +71,11 @@
           <p>Indeed <math><msub><mi>C</mi><mi>k</mi></msub><msup><mi>T</mi><mi>k</mi></msup></math> spells <math><mi>H</mi></math>, so the dyadics remain available. Taking a preimage under <math><msub><mi>C</mi><mi>k</mi></msub></math> strips factors of three.</p>
         </section>
         <section class="fragment-section">
+          <h3 id="endpoints">All endpoints for the stretched pair<a class="fragment-link" href="#endpoints" aria-label="Link to this section">#</a></h3>
+          <p><strong>For every <math><mi>k</mi><mo>≥</mo><mn>1</mn></math>, reachability under <math><mi>T</mi><mo>,</mo><msub><mi>C</mi><mi>k</mi></msub></math> is decidable between arbitrary rational projective points.</strong> In particular every integer reaches every other integer. This stronger result uses a different proof.</p>
+          <p>The pair spells both <math><mo>−</mo><mi>z</mi><mo>/</mo><mn>2</mn></math> and <math><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Their words supply consecutive binary digits. In reverse, five cases modulo nine bring a target into a bounded region. A <a href="https://github.com/forever-and-ever/math/blob/main/audits/negative-half.md#5-all-endpoints-for-the-stretched-pair">finite interval calculation</a> then brings it inside the range of the binary digits.</p>
+        </section>
+        <section class="fragment-section">
           <h3 id="crossing">A return through infinity<a class="fragment-link" href="#crossing" aria-label="Link to this section">#</a></h3>
           <p>Suppose two rational projective generators spell <math><mi>T</mi></math>, <math><mi>H</mi></math> and <math><mi>U</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mo>(</mo><mi>z</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow></mfrac></math> in one rational coordinate, with <math><mi>d</mi><mo>≠</mo><mn>0</mn></math> and <math><mi>q</mi></math> dyadic. Choose a forward word <math><mi>W</mi></math> in the affine moves with <math><mi>W</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>q</mi></math>. Then <math><mi>U</mi><mi>W</mi></math> exchanges zero and infinity. Its square is the identity.</p>
           <p>Since <math><msup><mi>H</mi><mn>2</mn></msup><mi>T</mi></math> fixes zero, we can insist that <math><mi>W</mi></math> uses both affine moves. They do not commute, so the identity uses both original generators. Cutting it at either letter gives a forward word for its inverse. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/negative-half.md">group argument</a> yields a finite congruence test for all rational endpoints.</p>
@@ -78,7 +85,7 @@
         <section class="fragment-section">
           <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/negative-half.md">full proof</a> includes the search rule and a transitive binary example.</p>
-          <p>Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NegativeHalf.lean">descent checker</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NegativeCertificate.lean">certificate and length bound</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DyadicOrbit.lean">dyadic orbit, matrix test and crossing criterion</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SixOrbit.lean">two-prime extension</a>. The deduction of the binary group test is on paper.</p>
+          <p>Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NegativeHalf.lean">descent checker</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NegativeCertificate.lean">certificate and length bound</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DyadicOrbit.lean">dyadic orbit, matrix test and crossing criterion</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SixOrbit.lean">two-prime extension</a>. The all-endpoint extension uses a separate exact integer computation outside Lean. The binary group test is a paper deduction.</p>
         </section>
       </details>
     </article></main>

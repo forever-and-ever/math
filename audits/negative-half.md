@@ -137,3 +137,115 @@ Here 216 is a unit of R, as is s, so j = 1. The monoid contains
 SL₂(ℤ) projectively and is transitive on rational lines by Bézout.
 Adjoining any rank-one matrix gives mortality. The binary consequence
 and example are ordinary deductions, separate from the kernel checks.
+
+## 5. All endpoints for the stretched pair
+
+**Theorem.** For every k ≥ 1, reachability under T and Cₖ is
+decidable on the rational projective line. In particular every
+integer reaches every other integer. This proof uses a separate
+exact integer computation outside Lean.
+
+Infinity is fixed and has no other preimages. For finite z let
+d(z) be the part of the reduced denominator prime to six. Both
+letters preserve d. Reject unequal values; otherwise write d for
+their common value. Reduce dz modulo d by inverting its remaining
+denominator. Call points compatible if these residues belong to the
+same orbit under multiplication by 3 and −2 modulo d. For d = 1
+this is automatic. Compatibility is necessary: the letters multiply
+residues by 3 and −1/(2·3ᵏ), respectively.
+
+If the initial reduced denominator is even, T preserves its exponent
+of two and Cₖ increases it by one, since
+
+    Cₖ(z) = −(z+(3ᵏ+1)/2)/(2·3ᵏ).
+
+Thus the target fixes the count b of Cₖ. Reject negative b. All
+intermediate denominators divide the initial denominator times
+(2·3ᵏ)ᵇ. Reading backwards, T⁻¹ preserves every interval [−M,M]
+with M ≥ 1, while Cₖ⁻¹ increases the bound to at most
+2·3ᵏ M + (3ᵏ+1)/2. Start with M = max(1, absolute target) and
+iterate this bound b times. The resulting finite graph suffices.
+
+**For starts integral at two, compatibility is sufficient.** Apply
+T enough times to the start to clear powers of three. Take enough
+preimages of the target under Cₖ to clear both two and three:
+Cₖ⁻¹ is integral affine of slope −2·3ᵏ. Both denominators now
+divide d and compatibility is preserved.
+
+### Binary digits
+
+The given pair spells C₁ by applying T exactly k−1 times before Cₖ.
+Hence we have both
+
+    F₀(z) = T C₁(z) = −z/2,       F₋₁(z) = C₁ T(z) = −(z+1)/2.
+
+Let I = (−2/3,1/3). From the prepared start x we can reach every
+compatible t in I with denominator dividing d. Choose nonnegative
+a,n with
+
+    d·3ᵃ x ≡ d·(−2)ⁿ t   modulo d.
+
+This is possible by compatibility and periodicity. Fix a and take n
+arbitrarily large in its progression. Then Tᵃ(x)−(−2)ⁿt is integral.
+Applying n inverse digits z ↦ −2z+r, r = 0,−1, to t gives (−2)ⁿt
+plus every integer in a consecutive block of length 2ⁿ. There are
+no gaps by induction since the two digits supply both parities.
+Summing negative contributions gives minimum offset (1−2ⁿ)/3 for
+even n and (1−2^(n+1))/3 for odd n. Since t lies strictly inside I,
+the translated block extends beyond Tᵃ(x) in both directions for
+large n. Reversing these steps proves the assertion.
+
+### Returning to the interval
+
+Work backwards from the prepared target z. Use inverse digits
+and the cut z ↦ (z−1)/3 only cutting on residue 1 modulo three.
+Denominators still divide d and compatibility is preserved. For
+|z| > 9 use the table below. Each entry (h,r) means h inverse
+digits giving (−2)ʰz+r, followed by a cut.
+
+| Condition | Entries in order | Result |
+|---|---|---|
+| z ≡ 1 mod 3 | (0,0) | (z−1)/3 |
+| z ≡ 2 mod 3 | (1,−1) | (−2z−2)/3 |
+| z ≡ 0 mod 9 | (3,−5), (0,0) | (−8z−9)/9 |
+| z ≡ 3 mod 9 | (2,1), (0,0) | (4z−3)/9 |
+| z ≡ 6 mod 9 | (2,1), (1,−1) | (−8z−6)/9 |
+
+Each successive cut is legal by substitution. The new absolute value
+is at most 8|z|/9 + 1. Strict descent on the lattice of step 1/d
+brings us to [−9,9].
+
+Here is the full remaining check in Python. At depth j, entry i
+certifies that every z of residue i modulo 3ʲ in the open interval
+(L[i]/s,U[i]/s) can be taken back to I. The base is I itself.
+At each new depth the T image is allowed for residue 3i+1 since
+cutting gives residue i at the preceding depth. This image contains
+I. At the same depth extend by the F images: preimage residue
+q = r−2i, with endpoints reversed. The union stays an interval
+since each image contains F(I), a nonempty subinterval of I.
+Rounding inwards is safe. Each assignment uses only intervals
+already certified. Eight sweeps suffice; no convergence is assumed.
+
+```python
+s = 3 * 65536
+L, U = [-2*s//3], [s//3]
+for j in range(11):
+    n = 3 * len(L)
+    l, u = [-2*s//3] * n, [s//3] * n
+    for i in range(len(L)):
+        l[3*i+1], u[3*i+1] = 3*L[i]+s, 3*U[i]+s
+    for _ in range(8):
+        for i in range(n):
+            for r in (0, -1):
+                q = (r-2*i) % n
+                l[i] = min(l[i], -((u[q]-r*s)//2))
+                u[i] = max(u[i], (r*s-l[q])//2)
+    L, U = l, u
+print(max(L), min(U), 9*s)
+assert max(L) < -9*s and min(U) > 9*s
+```
+
+The output is `-2509416 2199492 1769472`. Thus the certified
+intervals contain [−9,9] for every residue. The binary construction
+reaches the resulting point of I; reversing the reductions reaches
+the original target. This proves sufficiency and the decision theorem.

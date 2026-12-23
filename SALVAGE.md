@@ -25031,11 +25031,12 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Disposition: active.
 - Scope: Integer tripling plus one with negative halving of evens,
   and unrestricted rational T(z) = 3z+1, H(z) = −(z+1)/2 from zero.
-  Replacing H by H T⁻ᵏ for k ≥ 1 gives the full orbit ℤ[1/6].
+  Replacing H by H T⁻ᵏ for k ≥ 1 gives the full orbit ℤ[1/6]
+  and an all-endpoint test by a separate interval calculation.
 - Use: A ternary descent tree covers both signs. The rational orbit
   decides a three-matrix family and closes a reciprocal word to an
   identity in suitable binary projective pairs.
-- Next: Determine which integer starts return to zero.
+- Next: Determine which integer starts return to zero for k = 0.
 - Artifacts: [Proof](audits/negative-half.md),
   [checker](MatrixMortality/NegativeHalf.lean),
   [certificate](MatrixMortality/NegativeCertificate.lean),

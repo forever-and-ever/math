@@ -75,7 +75,10 @@ monoid is a group containing a principal congruence subgroup.
 From zero, 3z+1 and −(z+1)/2 reach
 [exactly the dyadic rationals](https://eternalist.moe/math/matrix_mortality/negative_half/).
 Lean checks all 359 branches of the descent certificate and the
-resulting three-matrix divisibility test.
+resulting three-matrix divisibility test. With the second move preceded
+by any fixed positive number of inverse tripling steps, a separate
+[all-endpoint test](https://eternalist.moe/math/matrix_mortality/negative_half/#endpoints)
+applies.
 
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)
