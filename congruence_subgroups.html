@@ -29,9 +29,12 @@
         <p>Fix a level <math><mi>N</mi><mo>≥</mo><mn>2</mn></math>. Take all integer matrices of determinant one whose lower-left entry is a multiple of <math><mi>N</mi></math>. They form the group <math><msub><mi>Γ</mi><mn>0</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math>. The upper-left entry modulo <math><mi>N</mi></math> multiplies under matrix multiplication. Its kernel is <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math>.</p>
         <p>Choose a positive integer <math><mi>q</mi></math> coprime to <math><mi>N</mi></math>. Keep just those matrices with upper-left entry <em>exactly</em> <math><mi>q</mi></math>. Let <math><mi>H</mi><mo>(</mo><mi>q</mi><mo>)</mo></math> be the group they generate, allowing products and inverses.</p>
         <p>For example, at level seven, if <math><mi>q</mi></math> leaves remainder two then every product has upper-left residue <math><mn>1</mn></math>, <math><mn>2</mn></math> or <math><mn>4</mn></math>. Can we make <em>every</em> matrix of the group with one of those residues?</p>
-        <p>In general the attainable residues are precisely the powers of <math><mi>q</mi></math> modulo <math><mi>N</mi></math>. So the question is whether we get the whole kernel:</p>
-        <div class="formula"><math display="block"><mi>H</mi><mo>(</mo><mi>q</mi><mo>)</mo><mo>⊇</mo><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math></div>
-        <p><a href="https://doi.org/10.1007/s11139-017-9953-y">Bettin et al., Conjecture 3.1</a>, predict this for every sufficiently large <math><mi>q</mi></math> coprime to <math><mi>N</mi></math>. Their Theorem 3.2 proves it for a set of relative density one among integers and among primes. That still leaves room for every power of two to fail at an odd level.</p>
+        <p>In general the attainable residues are precisely the powers of <math><mi>q</mi></math> modulo <math><mi>N</mi></math>. To get every matrix with one of those residues, it suffices to generate the whole kernel.</p>
+        <div class="aside">
+          <p><strong>Motivating conjecture</strong> (<a href="https://doi.org/10.1007/s11139-017-9953-y">Bettin et al., Conjecture 3.1</a>). For each fixed level <math><mi>N</mi></math> and every sufficiently large <math><mi>q</mi></math> coprime to <math><mi>N</mi></math>,</p>
+          <div class="formula"><math display="block"><mi>H</mi><mo>(</mo><mi>q</mi><mo>)</mo><mo>⊇</mo><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo><mo>.</mo></math></div>
+        </div>
+        <p>Bettin et al. prove this for a set of relative density one among integers and among primes (Theorem 3.2). That still leaves room for every power of two to fail at an odd level.</p>
       </section>
       <section>
         <h2 id="results">Three generation theorems<a class="fragment-link" href="#results" aria-label="Link to this section">#</a></h2>
