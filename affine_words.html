@@ -16,7 +16,7 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>Suppose two words in a pair of rational projective maps act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in a common rational coordinate. Then reachability is decidable on all rational endpoints under the entire pair.</strong>
-      <p>If both generators are affine, the test also allows lower bounds and congruences on the two counts. If either generator moves infinity, the forward orbits coincide with the group orbits and a finite congruence test suffices.</p>
+      <p>If both generators are affine, the test also allows lower bounds and congruences on the two counts. If either generator moves infinity, the forward monoid is a group containing a principal congruence subgroup.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -27,6 +27,7 @@
         <li><a href="#affine">The two-prime slope lattice</a></li>
         <li><a href="#switch">A change on both sides of a pole</a></li>
         <li><a href="#group">Why the group calculation suffices</a></li>
+        <li><a href="#loop">One word that undoes a generator everywhere</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proof">Proof and verification</a></li>
@@ -76,14 +77,25 @@
           <p>The determinant classes of the two words are two and three modulo rational squares. The two original classes must therefore generate exactly the four classes <math><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn></math>. In particular both generators preserve orientation.</p>
           <p>This brings the pair under the <a href="https://arxiv.org/abs/1609.00576v5">Jacques–Short classification</a>. No proper closed arc can be invariant: <math><mi>D</mi></math> forces infinity into it, <math><mi>B</mi></math> rules out an interior infinity, and a word using both letters fixes infinity. At a boundary point that would force both letters to fix it. The affine group contains arbitrarily small translations, excluding a discrete group. This gives real density.</p>
           <p>Combining real and local approximations supplies <math><mi>H</mi></math> with determinant a unit away from two and three. In the formal calculation the <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-digits.md#4-a-return-with-restricted-dyadic-digits">dyadic return</a> supplies its inverse. Translations and their conjugates then give a principal congruence subgroup.</p>
-          <p>Prepare the endpoints, change each crossing as above, and fill the affine segments. This lets us undo <math><mi>D</mi></math> and <math><mi>B</mi></math> on any point. Cutting the product <math><mi>D</mi><mi>B</mi></math> at either original generator now lets us undo that generator too. This proves equality of forward and group orbits on points, without requiring a single spelling of an inverse that works at every point.</p>
+          <p>Prepare the endpoints, change each crossing as above, and fill the affine segments. This lets us undo <math><mi>D</mi></math> and <math><mi>B</mi></math> on any point. Cutting the product <math><mi>D</mi><mi>B</mi></math> at either original generator now lets us undo that generator too. This proves equality of forward and group orbits on points.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="loop">One word that undoes a generator everywhere<a class="fragment-link" href="#loop" aria-label="Link to this section">#</a></h3>
+          <p>At a positive point <math><mi>z</mi></math> integral at two and a unit at three, choose a loop <math><mi>L</mi></math> using both <math><mi>D</mi></math> and <math><mi>B</mi></math>. Its slope <math><mi>m</mi><mo>=</mo><msup><mn>2</mn><mi>i</mi></msup><mo>/</mo><msup><mn>3</mn><mi>j</mi></msup></math> exceeds one, since it fixes a positive point and subtracts a positive amount.</p>
+          <p>The orbit calculation lets us choose <math><mi>z</mi></math> and two connecting words <math><mi>F</mi><mo>,</mo><mi>G</mi></math> with</p>
+          <div class="formula"><math display="block"><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>z</mi><mo>−</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mi>x</mi><mo>−</mo><mi>β</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>γ</mi><mo>−</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>x</mi><mo>−</mo><mi>z</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>γ</mi><mo>&gt;</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>The ratio <math><mi>f</mi><mo>/</mo><mi>h</mi></math> is a positive unit in the ring of rationals with only twos and threes in the denominator. Insert <math><mi>n</mi></math> laps at <math><mi>z</mi></math>. The return through infinity has the <em>reciprocal</em> slope:</p>
+          <div class="formula"><math display="block"><mi>G</mi><msup><mi>L</mi><mi>n</mi></msup><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>γ</mi><mo>+</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>β</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>t</mi><mo>=</mo><mfrac><mrow><mi>f</mi></mrow><mrow><mi>h</mi></mrow></mfrac><msup><mi>m</mi><mi>n</mi></msup><mo>=</mo><msup><mn>2</mn><mi>u</mi></msup><mo>/</mo><msup><mn>3</mn><mi>v</mi></msup><mo>.</mo></math></div>
+          <p>For large <math><mi>n</mi></math> both exponents are positive and large. Finish with <math><msup><mi>B</mi><mi>v</mi></msup><msup><mi>D</mi><mi>u</mi></msup></math> or <math><msup><mi>D</mi><mi>u</mi></msup><msup><mi>B</mi><mi>v</mi></msup></math>. The two orders have the same slope, so each gives a translation. The shifts are</p>
+          <div class="formula"><math display="block"><mi>t</mi><mi>γ</mi><mo>−</mo><mi>β</mi><mo>−</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mn>3</mn><mrow><mo>−</mo><mi>v</mi></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>t</mi><mi>γ</mi><mo>−</mo><mi>β</mi><mo>−</mo><mfrac><mrow><mi>t</mi><mo>(</mo><msup><mn>3</mn><mi>v</mi></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>The first is eventually positive and the second negative. Repeat each a suitable number of times to cancel the two rational shifts. We have a projective identity word using both generators. Cutting it at either letter supplies a forward spelling of its inverse, valid on every point.</p>
         </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">&#64;eternalism_4eva</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-words.md">full proof</a> gives the endpoint tests, local approximations, group argument and references. Both cases use the <a href="/math/matrix_mortality/collatz_cover/#checks">computer-assisted cover</a>.</p>
-          <p>Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineLadder.lean">Euclidean substitution with its counts and coordinate conditions</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineSwitch.lean">two real scale choices and path transfer</a> under the stated hypotheses. The remaining steps have ordinary proofs.</p>
+          <p>Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineLadder.lean">Euclidean substitution with its counts and coordinate conditions</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineSwitch.lean">two real scale choices and path transfer</a> under the stated hypotheses, and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/LoopReturn.lean">two translation signs</a> given the normalized connecting words. The remaining steps have ordinary proofs.</p>
         </section>
       </details>
     </article></main>

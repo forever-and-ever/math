@@ -15,7 +15,8 @@ points under the **whole binary alphabet** is decidable.
 
 - If both letters are affine in this coordinate, lower bounds and
   congruences on both letter counts can also be imposed.
-- Otherwise every group orbit is a single forward communication class.
+- Otherwise the projective monoid is a group containing a principal
+  congruence subgroup.
   Some effective modulus M suffices: any two primitive integer columns
   congruent modulo M represent points which communicate.
 
@@ -36,9 +37,8 @@ Two examples, in their original coordinates:
 
 The proof uses [communication in the loosened Collatz graph](collatz-cover.md),
 including its finite arithmetic check. In the affine case we preserve
-the count lattice. In the projective case we can imitate a group
-calculation on *points*, without claiming positive spellings of the
-inverse matrices.
+the count lattice. In the projective case we first imitate a group
+calculation on *points*. A loop then supplies the inverse matrices.
 
 ## 2. The affine classes
 
@@ -412,20 +412,73 @@ representative of H therefore has determinant supported on two
 and three. This supplies (5), with δ positive by orientation.
 One can simply enumerate words and check these rational conditions.
 
-## 6. Decision and verification
+## 6. From a point loop to inverse matrices
 
-The physical subalphabet D,B,H realizes the orbits of its group
-by Section 4, hence can undo D and B point by point. If DB = U X V,
-then X⁻¹ = V (DB)⁻¹ U in matrix order, so X can be undone at
-every point. The same holds for Y. This proves the asserted orbit
-equality for the whole alphabet.
+We know that D,B,H realize the orbits of their group. To get a
+**single word** for an inverse, rather than a path depending on
+the input, we use a loop at one finite point.
 
-The [finite residue test](positive-congruence-orbits.md#building-the-graph)
-is exact because every change of primitive lift at the supplied
-level can be made by a path. This last fact is all that the proof
-of the test uses from principal subgroup coverage. Alternatively,
-interleave the positive search with rejection tests over all levels.
-One sufficient level guarantees termination.
+Choose positive rationals z,w affinely equivalent to α,β respectively,
+both integral at two and units at three. In (1) one can clear the
+two and three parts of any denominator, translate by an integer
+to avoid divisibility by three, and add a large multiple of three.
+There are affine forward words U,V taking α to z and w to β by
+Section 2. Each of z,w lies on a D,B loop using both letters.
+Any such loop has slope greater than one: its translation term
+is strictly negative and the fixed point is positive.
+
+Set F = U H, so F(∞) = z. We need a forward word G taking z to
+infinity with G(∞) = γ **positive**. There is a word W in D,B,H
+taking z to w, since in the formal group both are in the orbit of
+infinity. If W is affine, take G = H V W: then γ = α. Otherwise
+let J be the expanding loop at w and use
+
+    G = H V Jᵏ W.
+
+Since W(∞) is finite and different from W(z) = w, its images by
+Jᵏ tend to infinity. Thus G(∞) approaches α > 0. In both cases
+G has pole z. Write
+
+    F(x) = z − f/(x−β),          G(x) = γ − h/(x−z).
+
+The slope of GF is h/f. It is a positive unit of R: the product
+has an upper triangular representative in GL₂(R), so both diagonal
+entries are units. Let L fix z with counts i,j > 0 and slope
+m = 2ⁱ/3ʲ > 1. For every large n the number
+
+    t = (f/h)mⁿ = 2ᵘ/3ᵛ
+
+has u,v positive integers tending to infinity. A direct substitution
+shows the reversal of slope at infinity:
+
+    G Lⁿ F (x) = γ + (x−β)/t.
+
+Now multiply this word on the left by BᵛDᵘ or DᵘBᵛ. Both results
+are translations, by
+
+    tγ − β − (1−3⁻ᵛ)/2,           tγ − β − t(3ᵛ−1)/2,
+
+respectively. The first tends to positive infinity; the second,
+even after division by t, tends to negative infinity. The two
+nonzero rational shifts have positive integer multiples summing
+to zero. This gives a positive identity word containing D,B,H.
+Their projective monoid is therefore the group of Section 4.
+
+[Lean](../MatrixMortality/LoopReturn.lean) checks the matrix
+calculation and the existence of shifts of both signs after absorbing
+a fixed initial number of laps into F, so that f/h = 2ʳ/3ˢ with
+nonnegative r,s. The proof uses no bound on the length of an
+initial word W.
+
+## 7. Decision and verification
+
+Both original letters occur in DB. Cutting the identity spelling
+at either one and rotating what remains gives its projective
+inverse as a forward word. Section 4 gives principal subgroup
+coverage. The [finite residue test](positive-congruence-orbits.md#building-the-graph)
+is therefore exact. Alternatively, interleave the positive search
+with rejection tests over all levels. One sufficient level guarantees
+termination.
 
 [AffineSwitch](../MatrixMortality/AffineSwitch.lean) proves the
 two real scale choices, the conjugate change on the two sides of

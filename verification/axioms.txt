@@ -8274,6 +8274,8 @@
 'MatrixMortality.AffineSwitch.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.AffineSwitch.Transfer.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.AffineSwitch.Transfer.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.LoopReturn.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.LoopReturn.signed_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeGap.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeGap.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimePatch.variation' depends on axioms: [propext, Classical.choice, Quot.sound]

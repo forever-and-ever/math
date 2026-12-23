@@ -365,8 +365,9 @@ whole alphabet whenever two forward words act as 2x and (x−1)/3.
 For affine generators this covers every nonnegative unimodular
 basis of opposite slopes supported on two and three of the form
 in the [proof](audits/affine-words.md#3-all-affine-pairs-under-the-promise).
-For nonaffine pairs the forward orbits are group orbits and have
-a finite congruence test. Can finite-index count lattices still
+For nonaffine pairs an expanding point loop inside a return through
+infinity produces a positive identity. Both inverses and a principal
+congruence subgroup are available. Can finite-index count lattices still
 supply the affine connection?
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family

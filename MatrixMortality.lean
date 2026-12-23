@@ -152,6 +152,7 @@ import MatrixMortality.PowerRatios
 import MatrixMortality.Loosened
 import MatrixMortality.AffineLadder
 import MatrixMortality.AffineSwitch
+import MatrixMortality.LoopReturn
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

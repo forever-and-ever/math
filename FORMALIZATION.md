@@ -450,8 +450,11 @@ subtractions, both word counts and the local and real coordinate
 conditions. [AffineSwitch](MatrixMortality/AffineSwitch.lean) proves
 the real scale choice and lifting of formal paths under the stated
 clearance, connection, reversibility and preparation hypotheses.
-The affine orbit decision and verification of the switch hypotheses
-are ordinary proofs using the preceding communication result.
+[LoopReturn](MatrixMortality/LoopReturn.lean) checks the insertion
+of an expanding loop and production of both translation signs from
+the normalized connectors. The affine orbit decision, switch and
+connector constructions are ordinary proofs using the preceding
+communication result.
 Astra 6.3, elicited by @eternalism_4eva.
 
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)

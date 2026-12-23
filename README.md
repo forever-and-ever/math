@@ -69,8 +69,8 @@ is allowed even at even inputs.
 
 If 2x and (x−1)/3 occur as [two forward words](https://eternalist.moe/math/matrix_mortality/affine_words/)
 in a common rational coordinate, the **entire binary pair** has a
-decision procedure. When a generator moves infinity, forward orbits
-are group orbits.
+decision procedure. When a generator moves infinity, the projective
+monoid is a group containing a principal congruence subgroup.
 
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)

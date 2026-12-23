@@ -478,7 +478,7 @@
       "assurance": "audited",
       "status": "established",
       "title": "Two Words of Slopes Two and One Third",
-      "summary": "Forward words acting as 2x and (x−1)/3 suffice for the entire binary pair. For a generator moving infinity, all group orbits are forward orbits.",
+      "summary": "Forward words acting as 2x and (x−1)/3 suffice for the entire binary pair. If either letter moves infinity, the projective monoid is a group containing a principal congruence subgroup.",
       "href": "/math/matrix_mortality/affine_words/#result",
       "requires": [
         "mm/collatz-cover",
