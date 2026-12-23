@@ -54,6 +54,11 @@
     },
     {
       "kind": "result",
+      "source": "slice_saturation.html",
+      "route": "matrix_mortality/slice_saturation"
+    },
+    {
+      "kind": "result",
       "source": "prime_transit.html",
       "route": "matrix_mortality/prime_transit"
     },

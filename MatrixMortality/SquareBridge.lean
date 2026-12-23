@@ -130,7 +130,7 @@ theorem transfer (sieve : SquareSieve) (level : 0 < M)
     (first : IsCoprime x (R : ℤ)) (second : IsCoprime (x-1) (R : ℤ))
     (u v : ℤ) (nz : u ≠ 0) (vz : v ≠ 0) (different : v * (b : ℤ)^j ≠ u)
     (want : ℕ → ℤ → Prop) (square : ∀ P : ℕ, ∀ hP : P.Prime,
-      P % 4 = 3 → IsCoprime (P : ℤ) (M : ℤ) → (P : ℤ) ≡ x [ZMOD (R : ℤ)] →
+      P % 4 = 3 → (P : ℤ) ≡ -1 [ZMOD (M : ℤ)] → (P : ℤ) ≡ x [ZMOD (R : ℤ)] →
       ∃ z : ℤ, @legendreSym P ⟨hP⟩ z = 1 ∧ ∀ Q, z ≡ Q [ZMOD (P : ℤ)] → want P Q) :
     ∃ (P : ℕ) (Q : ℤ) (r t : ℕ), 0 < P ∧ 0 < Q ∧ 0 < t ∧
       (P : ℤ) ≡ -1 [ZMOD (M : ℤ)] ∧ (P : ℤ) ≡ x [ZMOD (R : ℤ)] ∧
@@ -173,8 +173,7 @@ theorem transfer (sieve : SquareSieve) (level : 0 < M)
     have four : (P : ℤ) ≡ -1 [ZMOD 4] := pM.of_dvd (dvd_mul_of_dvd_left (by decide) _)
     unfold Int.ModEq at four
     omega
-  have pm := coprimeOfMod (pM.of_mul_left _).symm isCoprime_one_left.neg_left
-  obtain ⟨z, hz, reach⟩ := square P hP sign pm pr
+  obtain ⟨z, hz, reach⟩ := square P hP sign (pM.of_mul_left _) pr
   obtain ⟨Q, qp, qm, zq, h, qh⟩ := cover z hz
   have divides : Q ∣ (D : ℤ)^h := qh.trans (pow_dvd_pow_of_dvd (by exact_mod_cast ld) _)
   have qR := dMR.of_mul_right_right.pow_left.of_isCoprime_of_dvd_left divides

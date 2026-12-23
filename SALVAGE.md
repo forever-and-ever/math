@@ -569,6 +569,7 @@ file owns the mathematical stock.
 | [`D2-S40`](#d2-s40-a-moving-edge) | unrestricted incidence | two affine letters measure weighted Young diagrams; a family of holes and a sufficient patch for loosened Collatz | formalized core; audited consequences | active |
 | [`D2-S41`](#d2-s41-power-slices) | structure theorem | Γ₁(N) from W and one lower-left slice N bʲ; exact upper slices along linear recurrences | formalized reduction; audited inputs | active |
 | [`D2-S42`](#d2-s42-integral-returns) | structure theorem | positive approximation of adjugates at fixed determinant iff letters occur in projectively unimodular words | formalized in dimension two; audited extension | active |
+| [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25588,8 +25589,8 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Turn signed shears and pointwise dilation into all modular
   moves. At the top left this gives a sparse case of Bettin et al.,
   Conjecture 3.1.
-- Next: Determine whether exceptional exponents can persist for
-  a fixed base coprime to the level.
+- Next: D2-S43 settles the upper power case. Determine whether
+  exceptional exponents persist in the lower slice.
 - Artifacts: [Proof](audits/power-slices.md),
   [Lean](MatrixMortality/PowerSlice.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25610,6 +25611,24 @@ Astra 6.3, elicited by @eternalism_4eva.
   each prime individually for non-elementary pairs.
 - Artifacts: [Proof](audits/cusp-transfer.md#3-when-positive-words-imitate-inverses),
   [Lean](MatrixMortality/CuspReturn.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S43: Power divisors
+
+- Kind: structure theorem.
+- Evidence: formalized reduction; audited inputs.
+- Disposition: active.
+- Scope: For every coprime N,b ≥ 2 there is an effective e such that
+  every positive q coprime to N and divisible by bᵉ works. The
+  exact subgroup is the inverse image of the powers of q modulo N.
+  Lean checks the full reduction under the three-prime sieve and a
+  principal coinvariant lemma, both proved on paper.
+- Use: Exclude unbounded valuations at any fixed prime from
+  counterexamples to Bettin et al., Conjecture 3.1.
+- Next: Replace the square divisor used in the exchange step for
+  squarefree entries.
+- Artifacts: [Proof](audits/slice-saturation.md),
+  [Lean](MatrixMortality/SliceSaturation.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

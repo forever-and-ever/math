@@ -105,6 +105,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Dong24](dong-2024-semigroup-algorithmic-problems-metabelian.md) | peer-reviewed STOC 2024; retained arXiv v1 full version | Identity, Group, and Inverse Problems are decidable for finitely generated metabelian groups; target membership is outside the theorem |
 | [Dong25](dong-2025-submonoid-membership-lamplighter.md) | peer-reviewed ICALP 2025; CC-BY | Submonoid Membership is decidable for finitely presented Laurent modules over a prime field; characteristic zero and rational subsets remain outside the theorem |
 | [Zan03](zannier-2003-skolem.md) | peer-reviewed Acta Arith. 2003; CC BY | Polynomial parametrization over S-integers; sieve and small-image estimates for auxiliary primes in progressions |
+| [DLN15](dong-2015-congruence.md) | peer-reviewed Algebra Number Theory 2015; arXiv v7 | Projective congruence kernels lift to congruence kernels; order of the unit translation gives the level |
 | [BBB+18](bettin-2018-hecke-converse.md) | peer-reviewed Ramanujan J. 2018; CC BY 4.0 | Converse theorems and generation of Γ₁(N) by fixed upper-left entries at density one |
 | [MRS18](morgan-2018-bounded-generation.md) | peer-reviewed ANT 2018; metadata only | Prime powers and unit lifting for bounded elementary generation over S-integers |
 | [JZ19](jordan-2019-arithmetic-sl2.md) | peer-reviewed PNAS 2019; metadata only | Reciprocity in the eight-factor proof; stronger conditional bounds |

@@ -340,6 +340,18 @@ The sieve input, general recurrences and reduced-index refinement
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [power divisors](audits/slice-saturation.md),
+[SliceCross](MatrixMortality/SliceCross.lean) and
+[SliceSwap](MatrixMortality/SliceSwap.lean) prove the symmetric
+column reduction and the square-divisor exchange under `SquareSieve`.
+[SliceAction](MatrixMortality/SliceAction.lean) and
+[SliceTail](MatrixMortality/SliceTail.lean) reach all commutators
+with Γ(N). With the additional central quotient lemma
+`PrincipalCenter N`, [SliceSaturation](MatrixMortality/SliceSaturation.lean)
+proves the exact upper slice for all sufficiently divisible q.
+Both inputs, effectivity and the description-length bound have
+ordinary proofs. Astra 6.3, elicited by @eternalism_4eva.
+
 For [integer-slope transit](audits/prime-transit.md),
 [TransitColor](MatrixMortality/TransitColor.lean) proves the exact
 stationary test for the split n = ab with a > 1 and coefficient n,

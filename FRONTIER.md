@@ -191,6 +191,13 @@ and one higher power. The same sieve also reaches upper-left
 slices along linear recurrences, a sparse case of Bettin et al.,
 Conjecture 3.1.
 
+[D2-S43](SALVAGE.md#d2-s43-power-divisors) eliminates all large
+exceptional exponents at the top left, even with arbitrary
+cofactors coprime to N. A small power used twice exchanges
+columns; passing from membership to cosets leaves a central
+quotient killed by a lifting theorem. The exchange requires a
+square divisor. What can replace it at prime entries?
+
 [D2-D25](SALVAGE.md#d2-d25-integer-slope-transit) uses the
 same sieve directly on **positive words**. For every integer n ≥ 2,
 addition of one and nx/(1−cx) are decidable whenever n/c is a

@@ -94,7 +94,8 @@ theorem weave (sieve : SquareSieve) (u v : Weight L) {α β γ : ℤ}
   obtain ⟨P, Q, i, t, pp, qp, tp, pm, pu, qm, qac, win, power⟩ :=
     transfer sieve mp base (Nat.mul_pos jp (Nat.totient_pos.mpr ap)) (Nat.mul_pos ap cp)
       clean good better (v.val*(-(D : ℤ))) (u.val*r) rightNeg.ne leftPos.ne'
-      (by rw [pow_zero, mul_one]; omega : u.val*r*(a : ℤ)^0 ≠ v.val*(-(D : ℤ))) goal square
+      (by rw [pow_zero, mul_one]; omega : u.val*r*(a : ℤ)^0 ≠ v.val*(-(D : ℤ))) goal
+      (fun P hp sign mod => square P hp sign (coprimeOfMod mod.symm isCoprime_one_left.neg_left))
   have pm' : (P : ℤ) ≡ -1 [ZMOD (L : ℤ)*r*D] := by simpa [M] using pm
   have qm' : Q ≡ 1 [ZMOD (L : ℤ)*r*D] := by simpa [M] using qm
   have qa : IsCoprime (A : ℤ) Q :=

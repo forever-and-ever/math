@@ -63,9 +63,10 @@ ask whether Γ₁(N) is contained in H(q) for every sufficiently
 large q coprime to N and prove this for almost all such q, among
 integers and separately among primes. Density one alone can miss
 all powers of a fixed base. The theorem here is unconditional,
-but proves neither their full conjecture nor the assertion for
-all sufficiently large exponents. No converse theorem for composite
-twisting moduli is inferred.
+and does not settle their full conjecture. For the upper slice,
+[the power-divisor theorem](slice-saturation.md) proves generation
+for all sufficiently large exponents. No converse theorem for
+composite twisting moduli is inferred.
 
 ## The two freedoms
 

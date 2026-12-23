@@ -188,6 +188,7 @@
           <p>For <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mi>n</mi><mi>x</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mi>x</mi><mo>)</mo></math> with <math><mi>n</mi><mo>≥</mo><mn>2</mn></math> and <math><mi>n</mi><mo>/</mo><mi>c</mi></math> positive integers, <a href="/math/matrix_mortality/prime_transit/#result">every pair of endpoints has a finite test</a>. If <math><mi>c</mi></math> is integral, 26 runs of the second letter suffice. For <math><mi>c</mi><mo>=</mo><mi>n</mi><mo>/</mo><mn>2</mn></math> the minimum can be <a href="/math/matrix_mortality/prime_transit/#alternation">exponential in the input size</a>.</p>
           <p>It suffices to find <a href="/math/matrix_mortality/cusp_transfer/#result">two words</a> acting as <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mo>−</mo><mn>1</mn><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>n</mi><mi>x</mi><mo>)</mo></math> in a common coordinate for an integer <math><mi>n</mi><mo>≥</mo><mn>2</mn></math>. This decides the entire binary action. A mixed word with integral squared trace divided by determinant makes every rational line reachable from every other.</p>
           <p><a href="/math/matrix_mortality/one_cycle/#result">One cycle decides all endpoints</a> for addition of one and <math><mi>x</mi><mo>↦</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></mfrac></math> when <math><mi>a</mi><mo>/</mo><mi>b</mi><mo>&lt;</mo><mn>2</mn></math> is nonintegral and some path from zero repeats. For <math><mn>5</mn><mo>/</mo><mn>12</mn></math> all fractions of denominator coprime to twelve communicate.</p>
+          <p><a href="/math/matrix_mortality/slice_saturation/#result">A large power divisor forces the full upper slice</a>: at fixed level <math><mi>N</mi></math> and fixed base <math><mi>b</mi></math> coprime to it, every sufficiently high power works, even multiplied by any integer coprime to the level.</p>
           <p>Without word restrictions, addition of one and <math><mi>x</mi><mo>↦</mo><mi>a</mi><mi>x</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mi>x</mi><mo>)</mo></math> have an all-endpoint test for every integer <math><mi>c</mi></math> when <math><mi>a</mi><mo>=</mo><mn>2</mn></math> or <math><mi>a</mi><mo>=</mo><mn>3</mn></math>. At <math><mi>a</mi><mo>=</mo><mn>2</mn></math> and <math><mi>c</mi><mo>=</mo><mn>4</mn></math>, <a href="/math/matrix_mortality/binary_transit/#result">every pair of points of odd denominator communicates</a>. The words can move arbitrarily far left without ever spelling subtraction of one.</p>
           <p>A <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-congruence-orbits.md">finite test on primitive columns</a> decides incidence if the available words realize, up to scale, all determinant-one integer matrices congruent to the identity modulo some positive integer. Rejection at any modulus is sound even without this hypothesis. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ResidueOrbit.lean">Lean proof</a> handles primes dividing the determinants. This test and the <a href="/math/matrix_mortality/binary_rational_subset/#consequences">sign comparison</a> are by Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
           <p>For <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mi>N</mi><mo>/</mo><mi>x</mi></math>, <strong>every nonzero integer <math><mi>N</mi></math> admits an exact test</strong>. If <math><mi>N</mi></math> is negative all rational lines communicate. For positive integers other than 1, 2, 3, 4 and 6, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-reciprocals.md">descent proof</a> gives three classes in order: negative rationals, the two axes together, positive rationals. A word exists exactly when the target is in the same class as the source or a later one. At 1 and 2, backward search from any positive target inside the positive rationals is finite.</p>
@@ -796,7 +797,22 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/prime_transit/#result">Twenty-six runs or exponential alternation</a>, <a href="/math/matrix_mortality/cusp_transfer/#result">Two words decide the whole pair</a></dd>
+                    <dd><a href="/math/matrix_mortality/slice_saturation/#result">A large power divisor forces the full upper slice</a>, <a href="/math/matrix_mortality/prime_transit/#result">Twenty-six runs or exponential alternation</a>, <a href="/math/matrix_mortality/cusp_transfer/#result">Two words decide the whole pair</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/slice-saturation">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/slice_saturation/#result"><b>A large power divisor forces the full upper slice</b></a>
+                </p>
+                <p class="module-summary">For fixed coprime N,b ≥ 2, the slice at every q coprime to N and divisible by a sufficiently high power of b generates a group containing Γ₁(N).</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/power_slices/#result">Sparse generation of congruence subgroups</a></dd>
                   </div>
                 </dl>
               </li>

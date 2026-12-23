@@ -117,7 +117,7 @@ private theorem hasEntry {q : ℤ} (unit : IsCoprime q (N : ℤ)) :
   change ((N : ℤ) : ZMod N) = 0
   simp
 
-private theorem upperShears {q : ℤ} (unit : IsCoprime q (N : ℤ)) :
+theorem upperShears {q : ℤ} (unit : IsCoprime q (N : ℤ)) :
     ModularGroup.T ∈ upper N q ∧ W N ∈ upper N q := by
   obtain ⟨a, good, top⟩ := hasEntry unit
   have member : a ∈ upper N q := Subgroup.mem_closure_of_mem ⟨good, top⟩
@@ -280,6 +280,27 @@ private theorem quotient {a : SL(2, ℤ)} (ha : a ∈ Gamma0 N) (hg : g ∈ Gamm
   have det := (Matrix.det_fin_two _).symm.trans (det_coe w)
   simpa [top, bottom] using congrArg (fun n : ℤ => (n : ZMod N)) det
 
+/-- Once the principal part is present, the diagonal character
+is the only remaining restriction on the generated group. -/
+theorem exactOfFull {q : ℕ} (pos : 0 < N) (coprime : q.Coprime N)
+    (full : Gamma1 N ≤ upper N (q : ℤ)) (g : SL(2, ℤ)) :
+    g ∈ upper N (q : ℤ) ↔
+      g ∈ Gamma0 N ∧ ∃ i : ℕ, g 0 0 ≡ (q : ℤ)^i [ZMOD (N : ℤ)] := by
+  have unit : IsCoprime (q : ℤ) (N : ℤ) := by simpa using coprime
+  have period : (q : ℤ)^N.totient ≡ 1 [ZMOD (N : ℤ)] := by
+    simpa using Int.natCast_modEq_iff.mpr (Nat.ModEq.pow_totient coprime)
+  refine ⟨onlyPowers pos unit period, ?_⟩
+  rintro ⟨good, i, hi⟩
+  obtain ⟨a, ha, value⟩ := hasEntry unit
+  have member : a ∈ upper N (q : ℤ) := Subgroup.mem_closure_of_mem ⟨ha, value⟩
+  have same : (a ^ i : SL(2, ℤ)) 0 0 ≡ g 0 0 [ZMOD (N : ℤ)] := by
+    refine (entryPower ha i).trans ?_
+    rw [value]
+    exact hi.symm
+  have lift := full (quotient ((Gamma0 N).pow_mem ha i) good same)
+  exact ((upper N _).mul_mem_cancel_left ((upper N _).inv_mem
+    ((upper N _).pow_mem member i))).mp lift
+
 /-- The upper slice generates exactly the largest subgroup permitted
 by the level: the upper-left entry runs through the powers of q. -/
 theorem upperExact (sieve : SquareSieve) (level : 1 < N) (base : 1 < b)
@@ -288,19 +309,7 @@ theorem upperExact (sieve : SquareSieve) (level : 1 < N) (base : 1 < b)
       g ∈ Gamma0 N ∧ ∃ i : ℕ, g 0 0 ≡ ((b : ℤ)^j)^i [ZMOD (N : ℤ)] := by
   refine (upperPowers sieve level base coprime).mono ?_
   intro j full g
-  have unit : IsCoprime (b : ℤ) (N : ℤ) := by simpa using coprime
-  have period : ((b : ℤ)^j) ^ N.totient ≡ 1 [ZMOD (N : ℤ)] := by
-    simpa using Int.natCast_modEq_iff.mpr (Nat.ModEq.pow_totient (coprime.pow_left j))
-  refine ⟨onlyPowers (by omega) unit.pow_left period, ?_⟩
-  rintro ⟨good, i, hi⟩
-  obtain ⟨a, ha, value⟩ := hasEntry (unit.pow_left (m := j))
-  have member : a ∈ upper N ((b : ℤ)^j) := Subgroup.mem_closure_of_mem ⟨ha, value⟩
-  have same : (a ^ i : SL(2, ℤ)) 0 0 ≡ g 0 0 [ZMOD (N : ℤ)] := by
-    refine (entryPower ha i).trans ?_
-    rw [value]
-    exact hi.symm
-  have lift := full (quotient ((Gamma0 N).pow_mem ha i) good same)
-  exact ((upper N _).mul_mem_cancel_left ((upper N _).inv_mem
-    ((upper N _).pow_mem member i))).mp lift
+  simpa using exactOfFull (by omega : 0 < N) (coprime.pow_left j)
+    (by simpa using full) g
 
 end MatrixMortality.PowerSlice

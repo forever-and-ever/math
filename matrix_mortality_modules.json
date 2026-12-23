@@ -377,6 +377,21 @@
       "relations": []
     },
     {
+      "id": "mm/slice-saturation",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A large power divisor forces the full upper slice",
+      "summary": "For fixed coprime N,b ≥ 2, the slice at every q coprime to N and divisible by a sufficiently high power of b generates a group containing Γ₁(N).",
+      "href": "/math/matrix_mortality/slice_saturation/#result",
+      "requires": [
+        "mm/power-slices"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/prime-transit",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1060,6 +1075,7 @@
         "mm/collatz-group",
         "mm/binary-transit",
         "mm/power-slices",
+        "mm/slice-saturation",
         "mm/prime-transit",
         "mm/cusp-transfer",
         "mm/one-cycle",
