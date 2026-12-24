@@ -23,6 +23,11 @@
       "route": "matrix_mortality/glossary"
     },
     {
+      "kind": "reference",
+      "source": "m3_2_explained.html",
+      "route": "matrix_mortality/m3_2_explained"
+    },
+    {
       "kind": "module",
       "source": "paired_scalar_series.html",
       "route": "matrix_mortality/paired_scalar_series"

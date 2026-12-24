@@ -77,7 +77,7 @@
           <p>A zero product must certify a halting computation. The difficulty is that the matrices can occur in <em>any</em> order. Here are four ways to enforce the certificate.</p>
           <ul>
             <li><b>Dimension two.</b> The <a href="#planar">two-place reader</a> uses one rational line twice. A wrong prefix must fail either an interval test or a congruence.</li>
-            <li><b>Dimension three, two matrices.</b> A <a href="/math/matrix_mortality/m3_2/#result">rank-two cut</a> exposes a different planar map for each wait. Four waits read bits, write a pattern, test for a halt and change the denominator. A seven-place code excludes unintended words.</li>
+            <li><b>Dimension three, two matrices.</b> A <a href="/math/matrix_mortality/m3_2/#result">rank-two cut</a> exposes a different planar map for each wait. Four waits read bits, write a pattern, test for a halt and change the denominator. A seven-place code excludes unintended words. <a href="/math/matrix_mortality/m3_2_explained/#division">See how two flashes divide a distance.</a></li>
             <li><b>Dimension three, three matrices.</b> In the <a href="/math/matrix_mortality/m3_3/#scalar">signed queue</a>, one matrix counts and the other sends a pulse. Two pulses at the same position cancel. This lets one coordinate check a whole computation, even when the counts are unbounded. A rank-one separator converts a zero coefficient into a zero product.</li>
             <li><b>Dimension four.</b> The <a href="/math/matrix_mortality/m4_2/#result">binary pair</a> folds the separator into the clock. A correct computation reduces a plane to a line. Incorrect guesses move the line into the kernel of a second correct computation without creating a false rank drop.</li>
           </ul>
@@ -211,6 +211,12 @@
         <section>
           <h2 id="reference">Reference<a class="fragment-link" href="#reference" aria-label="Link to this section">#</a></h2>
           <ul class="artifact-list" aria-label="Matrix mortality reference">
+            <li>
+              <a href="/math/matrix_mortality/m3_2_explained/">
+                <b>How to Hide a Computer in Two Matrices</b>
+                A guide to the proof for two 3 × 3 matrices, starting from the rules of the game.
+              </a>
+            </li>
             <li>
               <a href="/math/matrix_mortality/glossary/">
                 <b>Matrix Mortality Glossary</b>

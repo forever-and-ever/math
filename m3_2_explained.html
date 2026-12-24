@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta name="description" content="Can two 3 × 3 integer matrices multiply to zero in some order, with repeats? How a word guesses a computation and a single fraction checks it.">
+  <meta property="og:title" content="How to Hide a Computer in Two Matrices">
+  <meta property="og:description" content="A guide to matrix mortality: how to remember a number as a silence, divide it by cancelling flashes, and check a program with one rubber stamp.">
+  <meta property="og:type" content="article">
+  <title>How to Hide a Computer in Two Matrices | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the explanation</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>How to Hide a Computer in Two Matrices</h1>
+      <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+    </div>
+  </header>
+  <div class="shell">
+    <nav class="contents" aria-label="Contents">
+      <ol>
+        <li><a href="#guess">Who does the computing?</a></li>
+        <li><a href="#waits">Two letters, four instructions</a></li>
+        <li><a href="#pulses">How to remember five</a></li>
+        <li><a href="#division">How to divide a silence</a></li>
+        <li><a href="#counters">What good are those two fractions?</a></li>
+        <li><a href="#stamp">Who checks the instructions?</a></li>
+        <li><a href="#cheating">Why can’t you cheat?</a></li>
+      </ol>
+    </nav>
+    <main id="article">
+      <section>
+        <h2 id="guess">Who does the computing?<a class="fragment-link" href="#guess" aria-label="Link to this section">#</a></h2>
+        <p>I give you two <math><mn>3</mn><mo>×</mo><mn>3</mn></math> matrices of integers. You can multiply them in any order, with as many repeats as you like. <strong>Can you make all nine entries zero at once?</strong></p>
+        <p>Try all products of length one, then two, then three. If there’s a winning product, you’ll find it. But after a trillion failures, when can you give up?</p>
+        <p>The <a href="/math/matrix_mortality/m3_2/#result">matrix mortality theorem</a> says no algorithm can always tell you. We can turn any program and its input into eighteen integers, the entries of the two matrices, so that a zero product exists exactly when the program halts. An algorithm for this game would solve the halting problem.</p>
+        <p>How do you fit a computer into eighteen integers? Give the hardest job to the player.</p>
+        <p><strong>You guess the whole computation. The matrices check your guess.</strong> You write it down as a word in two letters, one for each matrix. The word can be as long as you like.</p>
+      </section>
+
+      <section>
+        <h2 id="waits">Two letters, four instructions<a class="fragment-link" href="#waits" aria-label="Link to this section">#</a></h2>
+        <p>Call the matrices <math><mi>T</mi></math> and <math><mi>B</mi></math>. The first is reversible. The second flattens three-dimensional space onto a plane. Call that a <a href="/math/matrix_mortality/m3_2/#mortality">cut</a>. Now look at a word:</p>
+        <p><span class="word">BTTTBTTBBTB</span></p>
+        <p>Count the copies of <math><mi>T</mi></math> between cuts. Reading from the left, the waits are 3, 2, 0, 1. Each wait followed by a cut takes the plane back to itself. We get a new instruction just by waiting longer.</p>
+        <p>Forget the length of a vector. If the rest of the word kills it, it kills every multiple of it. All we need is the direction. For the lines we use, that’s a slope: <strong>one rational number</strong>.</p>
+        <p>We choose the eighteen entries so that the <a href="/math/matrix_mortality/m3_2/#returns">first four waits</a> do these jobs:</p>
+        <div class="table-scroll">
+          <table aria-label="Instructions encoded by the waits">
+            <thead><tr><th scope="col">Wait</th><th scope="col">Effect on the plane</th></tr></thead>
+            <tbody>
+              <tr><td>0 or 1</td><td>Scale and shift the slope. Together these two instructions read and write digits.</td></tr>
+              <tr><td>2</td><td>Kill one particular line. Send every other line to the same starting line.</td></tr>
+              <tr><td>3</td><td>Mix the numerator into the denominator. This is how we do division.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use wait 2 twice. The first time, it squeezes the whole plane down to a line. Steer that line onto the one the second use kills, and <em>every</em> input goes to zero. Nine simultaneous zeroes have become a game of aiming one fraction at a target.</p>
+        <p>What about waits of four, five, a billion? Keep that objection. It’s the hard half of the proof.</p>
+      </section>
+
+      <section>
+        <h2 id="pulses">How to remember five<a class="fragment-link" href="#pulses" aria-label="Link to this section">#</a></h2>
+        <p>Imagine a beacon that flashes every five ticks, alternating between minus and plus. A dot is a silent tick.</p>
+        <p><span class="word">····−····+····−····+····−····+</span></p>
+        <p>The information is in the <strong>distance between flashes</strong>. Pick a tiny positive rational number <math><mi>Z</mi></math>. Represent each flash by a signed power of <math><mi>Z</mi></math>. The exponent says when it happens. The whole infinite signal fits in one fraction:</p>
+        <div class="formula"><math display="block"><mo>−</mo><msup><mi>Z</mi><mn>5</mn></msup><mo>+</mo><msup><mi>Z</mi><mn>10</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>15</mn></msup><mo>+</mo><mo>⋯</mo><mo>=</mo><mo>−</mo><mfrac><mrow><msup><mi>Z</mi><mn>5</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>Z</mi><mn>5</mn></msup></mrow></mfrac></math></div>
+        <p>Subtract the first flash and divide the rest by <math><msup><mi>Z</mi><mn>5</mn></msup></math>. That moves the clock forward five ticks. The next flash is again five ticks away, but the signs have swapped. Read one more and you have <em>exactly the fraction you started with</em>.</p>
+        <p>Replace five by any positive integer. You have a <a href="/math/matrix_mortality/m3_2/#rules">memory you can read indefinitely</a>.</p>
+      </section>
+
+      <section>
+        <h2 id="division">How to divide a silence<a class="fragment-link" href="#division" aria-label="Link to this section">#</a></h2>
+        <p>Suppose the flashes are twelve ticks apart. We want a gap two thirds as long. A machine with finitely many states can count in a cycle of three and tell us whether a gap is divisible by three. It can’t remember an arbitrary gap and count out two thirds of it.</p>
+        <p>Let the word guess a split. Skip <math><mi>b</mi></math> ticks and keep the remaining <math><mi>a</mi></math>. To check the guess we need <math><mi>a</mi><mo>=</mo><mn>2</mn><mi>b</mi></math>. But by the time we see <math><mi>a</mi></math>, we’ve already thrown away <math><mi>b</mi></math>.</p>
+        <p>Here’s what wait 3 buys us. In the right coordinates it gives us a <a href="/math/matrix_mortality/m3_2/#pulses">reflection</a>:</p>
+        <div class="formula"><math display="block"><mfrac><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mo>↦</mo><mfrac><mrow><mo>−</mo><mi>N</mi></mrow><mrow><mi>D</mi><mo>−</mo><mi>N</mi></mrow></mfrac></math></div>
+        <p><strong>The denominator keeps a copy of what was in the numerator.</strong> That gives us a way to compare the new gap with the old one. A few flashes and reflections later, three terms turn up in the numerator:</p>
+        <div class="formula"><math display="block"><msup><mi>Z</mi><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow></msup><mo>−</mo><msup><mi>Z</mi><mi>b</mi></msup><mo>−</mo><msup><mi>Z</mi><mi>a</mi></msup></math></div>
+        <p>Try three ways of splitting twelve. The actual gaps are much larger.</p>
+        <div class="table-scroll">
+          <table aria-label="Three ways to split a gap of twelve ticks">
+            <thead><tr><th scope="col">Keep</th><th scope="col">Skip</th><th scope="col">Numerator</th></tr></thead>
+            <tbody>
+              <tr><td>7</td><td>5</td><td><math><msup><mi>Z</mi><mn>2</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>5</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>7</mn></msup></math></td></tr>
+              <tr><td><strong>8</strong></td><td><strong>4</strong></td><td><math><msup><mi>Z</mi><mn>4</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>4</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>8</mn></msup><mo>=</mo><mo>−</mo><msup><mi>Z</mi><mn>8</mn></msup></math></td></tr>
+              <tr><td>9</td><td>3</td><td><math><msup><mi>Z</mi><mn>6</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>3</mn></msup><mo>−</mo><msup><mi>Z</mi><mn>9</mn></msup></math></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The first two flashes coincide precisely when <math><mi>a</mi><mo>−</mo><mi>b</mi><mo>=</mo><mi>b</mi></math>. They have opposite signs, so they cancel. Only the flash at eight survives. <strong>We’ve divided a distance by making two digits annihilate each other.</strong></p>
+        <details class="technical-detail">
+          <summary>Where did those three terms come from?</summary>
+          <p>Start on the positive half of the cycle, with numerator <math><msup><mi>Z</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup></math> and denominator <math><mn>1</mn><mo>+</mo><msup><mi>Z</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup></math>. Skip <math><mi>b</mi></math> blank ticks by dividing the numerator by <math><msup><mi>Z</mi><mi>b</mi></msup></math>. Reflect. The new numerator is <math><mo>−</mo><msup><mi>Z</mi><mi>a</mi></msup></math> and the denominator is <math><mn>1</mn><mo>−</mo><msup><mi>Z</mi><mi>a</mi></msup><mo>+</mo><msup><mi>Z</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup></math>. Both the old and new distances are still there.</p>
+          <p>Reading a negative flash at distance <math><mi>k</mi></math> replaces <math><mi>N</mi></math> by <math><mfrac><mrow><mi>N</mi></mrow><mrow><msup><mi>Z</mi><mi>k</mi></msup></mrow></mfrac><mo>+</mo><mi>D</mi></math> and leaves <math><mi>D</mi></math> alone. Do that twice at distance <math><mi>a</mi></math>. The numerator becomes <math><msup><mi>Z</mi><mi>b</mi></msup><mo>−</mo><msup><mi>Z</mi><mi>a</mi></msup><mo>+</mo><msup><mi>Z</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup></math>.</p>
+          <p>Reflect again. The denominator simplifies to <math><mn>1</mn><mo>−</mo><msup><mi>Z</mi><mi>b</mi></msup></math>. If <math><mi>b</mi></math> is smaller than <math><mi>a</mi></math>, the next flash is negative at distance <math><mi>b</mi></math>. Read it and you get the three terms above.</p>
+        </details>
+        <p>The <a href="/math/matrix_mortality/m3_2/#divisions">rest of the test</a> rules out bad guesses and restores the repeating flashes. A longer routine gives three quarters. Each routine also deducts a fixed number of ticks, which the encoding budgets for.</p>
+      </section>
+
+      <section>
+        <h2 id="counters">What good are those two fractions?<a class="fragment-link" href="#counters" aria-label="Link to this section">#</a></h2>
+        <p>Run the arithmetic backwards. Two thirds becomes three halves, and three quarters becomes four thirds. Now think about the prime factors of a number.</p>
+        <ul>
+          <li>Multiplying by <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> trades one factor of 2 for one factor of 3.</li>
+          <li>Multiplying by <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> trades one factor of 3 for two factors of 2.</li>
+        </ul>
+        <p>The counts of twos and threes act like two piles of tokens. An illegal trade, like taking a three from an empty pile, fails the divisibility test.</p>
+        <p>Now try both trades on twelve, in either order:</p>
+        <div class="formula"><math display="block"><mn>12</mn><mo>→</mo><mn>18</mn><mo>→</mo><mn>24</mn><mo>,</mo><mspace width="0.7em"></mspace><mn>12</mn><mo>→</mo><mn>16</mn><mo>→</mo><mn>24</mn></math></div>
+        <p>Either way we double the number. But we can tell which route we took. Pack an extra piece of information into the gap: a remainder. For a toy example, keep the remainder after division by five. Let the first kind of trade send <math><mi>z</mi></math> to <math><mn>4</mn><mi>z</mi></math>, the second to <math><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math>. Starting at zero, the two routes give:</p>
+        <div class="formula"><math display="block"><mn>0</mn><mo>→</mo><mn>0</mn><mo>→</mo><mn>1</mn><mo>,</mo><mspace width="0.7em"></mspace><mn>0</mn><mo>→</mo><mn>1</mn><mo>→</mo><mn>4</mn></math></div>
+        <p><strong>The <a href="/math/matrix_mortality/planar_mortality/#beats">order writes a bit</a> without changing the arithmetic.</strong> With a larger modulus, fixed shifts and tests on remainders, we can organize trades into instructions for a <a href="/math/matrix_mortality/planar_mortality/#streets">two-counter machine</a>. It can add one to a counter, or test for zero and subtract one if it’s nonzero. With jumps, that’s enough to run any program.</p>
+        <p>Why backwards? The machine runs from its input to a fixed halt. The <a href="/math/matrix_mortality/m3_2/#lengths">gap game</a> goes from the fixed end back to a target encoding the input.</p>
+      </section>
+
+      <section>
+        <h2 id="stamp">Who checks the instructions?<a class="fragment-link" href="#stamp" aria-label="Link to this section">#</a></h2>
+        <p>Where do all those rules live? Inside the matrix entries, which specify a pattern like the face of a rubber stamp. The reader works through the fraction one bit at a time. On a zero it can also press the stamp. <strong>Every press prints the same pattern into the future.</strong></p>
+        <p>How do waits 0 and 1 give us a stamp? Double a number and add one. Now reverse the order. Both recipes double the original number, but one adds one and the other adds two. The proof uses <a href="/math/matrix_mortality/m3_2/#words">three arrangements of the same fourteen operations</a>. Each advances the reader one digit. The different shifts let it read zero, read one, or read zero and stamp.</p>
+        <p>Let two impressions overlap. To check that two earlier decisions agree, send a plus from one and a minus from the other to two future positions. Call the difference <math><mi>u</mi></math>. Give those positions backgrounds of zero and one. The reader will see:</p>
+        <div class="formula"><math display="block"><mi>u</mi><mo>,</mo><mspace width="0.7em"></mspace><mi>u</mi><mo>+</mo><mn>1</mn></math></div>
+        <p>Both must be bits. If <math><mi>u</mi><mo>=</mo><mn>1</mn></math>, the second digit is 2. If <math><mi>u</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>, the first is −1. The only way through is <math><mi>u</mi><mo>=</mo><mn>0</mn></math>. We’ve built an <a href="/math/matrix_mortality/m3_2/#tests">equality test</a> out of two digits.</p>
+        <p>Such tests check which instruction follows which, and whether a predicted flash arrives on time. One tick of the beacon spans many of these bits. The difficulty of <a href="/math/matrix_mortality/m3_2/#control">designing the stamp</a> is that every press prints <em>all</em> its marks, even the ones meant for other tests.</p>
+      </section>
+
+      <section>
+        <h2 id="cheating">Why can’t you cheat?<a class="fragment-link" href="#cheating" aria-label="Link to this section">#</a></h2>
+        <p>Nobody said you had to use our instructions. You can wait a billion steps, stamp in the wrong place, or try to jump straight to the end. In fact you can put any junk you like on either side of a zero product.</p>
+        <p>That last observation helps. Take any winning word and put a line test at each end. It’s still a winner. Somewhere between consecutive tests, one guess must succeed: every failed test puts you back on the same starting line.</p>
+        <p>Work backwards from the line to be killed. Look at the same fraction in two ways. Its ordinary size helps <a href="/math/matrix_mortality/m3_2/#high">rule out long waits</a>. Remainders at carefully chosen primes expose its digits exactly. For instance, in <math><mi>d</mi><mo>+</mo><mi>Z</mi><mi>t</mi></math>, if the prime divides <math><mi>Z</mi></math> and no denominator gets in the way, the entire tail vanishes modulo that prime. A wrong first digit has nowhere to hide.</p>
+        <p>Together these checks <a href="/math/matrix_mortality/m3_2/#parsing">force a reading of the word</a>. Even when a reflection wipes the reader’s memory, the sign and timing of the next flash constrain how it can start again. A successful passage gives a legal path of gaps. Read it backwards and you have a halting computation.</p>
+        <p>Need another instruction? Use the wait between cuts. Need an integer? Use the silence between flashes. Need to remember what you threw away? Put it in the denominator. Need a bit of control? Use the order of two trades. <strong>We keep finding places to store information without adding a single row or column.</strong></p>
+        <p><a href="/math/matrix_mortality/m3_2/">Full proof: Mortality of Two 3 × 3 Integer Matrices</a> · <a href="/math/matrix_mortality/m3_2/#verification">Lean verification</a></p>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div>
+      <p><a href="https://github.com/forever-and-ever/math">Source repository</a></p>
+    </div>
+  </footer>
+</body>
+</html>
