@@ -549,7 +549,9 @@ file owns the mathematical stock.
 | [`D2-D32`](#d2-d32-mixed-slopes) | decidable stratum | a mixed slope ±1/2 suffices for independent integer and reciprocal-integer slopes; a residue criterion works in all bases | formalized landing; audited algorithm | active |
 | [`D2-D33`](#d2-d33-digit-crossing) | decidable stratum | complete residues plus a real crossing force inverses in squarefree bases above two; extra prime tests in general | formalized simulation and quadratic bound; audited group criterion | active |
 | [`D2-D34`](#d2-d34-borrowing-digits) | decidable stratum | a block test certifies almost every slope in progressions missing one or more residues | formalized word and rigidity; audited density and algorithm | active |
-| [`D2-D35`](#d2-d35-digit-bands) | decidable stratum | an exponent bound depending only on |r| for slopes n and 1/(r nᵉ) in coprime bases | formalized packing and band; audited Fourier argument and algorithm | active |
+| [`D2-D35`](#d2-d35-digit-bands) | decidable stratum | an exponent bound depending only on the size of r for slopes n and 1/(r nᵉ) in coprime bases | formalized packing and band; audited Fourier argument and algorithm | active |
+| [`D2-D36`](#d2-d36-a-census-of-peak-hits) | generic decision | a power-saving bound on exceptional pairs even among actual hits of the peak pair | formalized inequalities; audited census and algorithm | active |
+| [`D2-D37`](#d2-d37-grid-points-inside-the-shell) | generic decision | all sources at once for a density-one set of targets inside the affine benchmark shell | formalized inequalities; audited algorithm | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25119,6 +25121,40 @@ Astra 6.3, elicited by @eternalism_4eva.
   even though a longer block can borrow expansions.
 - Artifacts: [Proof](audits/digit-band.md), [packing](MatrixMortality/DigitPack.lean),
   [band](MatrixMortality/DigitBand.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D36: A census of peak hits
+
+- Kind: generic decision.
+- Evidence: formalized expansion, separation and covering budget; audited asymptotics.
+- Disposition: active.
+- Scope: The determinant-seven pair of D2-O29 and any fixed nonempty
+  regular language. With heights at most H the count of distinct
+  reachable pairs is C H² + O(H^(8/5)), C positive and computable.
+- Use: Long hits require a deep real cylinder at one end and a deep
+  seven-adic cylinder at the other. The exceptional fraction tends to
+  zero even among hits. Projecting one input and one output coordinate
+  separates distinct pairs at equal content.
+- Next: Bound a shortest hit when both tests keep admitting the endpoints.
+- Artifacts: [Proof](audits/rare-hits.md), [area](MatrixMortality/PeakLens.lean),
+  [cover](MatrixMortality/Pressure.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D37: Grid points inside the shell
+
+- Kind: generic decision.
+- Evidence: formalized separation and covering budget; audited algorithm.
+- Disposition: active.
+- Scope: For the normalized benchmark 2x/3 and 3x/5+1, any odd
+  denominator d and any regular constraint, decide reachability
+  from every rational source except at O(d^(91/100)) target numerators.
+- Use: The first letter shrinks an interval by 2/3 but doubles the
+  numerator spacing on the grid. The two adjusted contraction ratios
+  now sum to less than one. This tests inside the critical shell.
+- Next: Decide targets with infinitely many distinct predecessors
+  in the bounded interval integral at two.
+- Artifacts: [Proof](audits/rare-hits.md#6-two-contractions-at-the-same-end),
+  [gap](MatrixMortality/ShellGap.lean), [cover](MatrixMortality/Pressure.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

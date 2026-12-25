@@ -526,6 +526,16 @@ positive pairs without a common algebraic eigenline and the
 [two-path algorithm](audits/two-rays.md) are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [count of long hits](audits/rare-hits.md),
+[PeakLens](MatrixMortality/PeakLens.lean) proves the entrywise
+growth estimate on nonempty products and divisibility of the
+projected area by the leading entry at equal content.
+[ShellGap](MatrixMortality/ShellGap.lean) proves separation
+at a common target denominator, and [Pressure](MatrixMortality/Pressure.lean)
+checks the binary covering estimate with both sets of weights.
+The lattice count, exceptional sets, and algorithms are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one compact letter](audits/compact-letter.md),
 [PrimeGap](MatrixMortality/PrimeGap.lean) checks the ball image
 and exact collision criterion. [PrimePatch](MatrixMortality/PrimePatch.lean)

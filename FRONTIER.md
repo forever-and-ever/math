@@ -169,6 +169,19 @@ the peak pair, a long shortest witness must have more than twice
 as many distinct factors as their length at a computable logarithmic
 scale. The remaining paths must evade both tests.
 
+[D2-D36](SALVAGE.md#d2-d36-a-census-of-peak-hits) counts reachable
+pairs for those same letters. Out of C H² + O(H^(8/5)) actual
+hits with endpoint heights through H, at most O(H^(8/5)) pairs
+escape a bit-polynomial decision test. The test couples a
+seven-adic condition at one end to a real condition at the other.
+[D2-D37](SALVAGE.md#d2-d37-grid-points-inside-the-shell) couples
+real and dyadic conditions at the same end for the affine benchmark
+2x/3 and 3x/5+1. On the grid of any odd denominator d, only
+O(d^(91/100)) target numerators can escape a decision for all
+sources. The unresolved case requires infinitely many distinct
+predecessors in a bounded interval with odd denominators.
+Can a rational target have such a path?
+
 [D2-D22](SALVAGE.md#d2-d22-short-powers) puts every fixed bounded
 expression in semisimple clocks in P for variable endpoints, even
 with variable connectors. The constants are ineffective. The mixed

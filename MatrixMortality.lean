@@ -149,6 +149,8 @@ import MatrixMortality.PowerGaps
 import MatrixMortality.MarkRows
 import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
+import MatrixMortality.PeakLens
+import MatrixMortality.ShellGap
 import MatrixMortality.FerrersGap
 import MatrixMortality.FerrersCut
 import MatrixMortality.FerrersLift

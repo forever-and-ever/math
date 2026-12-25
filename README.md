@@ -123,6 +123,9 @@ For [strictly positive pairs without a common eigenline](audits/height-peaks.md)
 a spectral criterion characterizes a uniform height bound for
 all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)
 can force a unique word with an exponential rise and fall in height.
+For that same pair a [count of reachable pairs](audits/rare-hits.md)
+shows that a bit-polynomial test decides all but an O(H^(−2/5))
+fraction even among the yes instances of endpoint heights at most H.
 
 A [two-query reduction](MatrixMortality/Undecidability/PlanarReduction.lean)
 turns each triple into two pairs of 3 × 3 matrices. The triple is mortal
