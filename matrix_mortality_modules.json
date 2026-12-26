@@ -647,6 +647,21 @@
       "relations": []
     },
     {
+      "id": "mm/cheap-blocks",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Trading Real Size for Denominator Depth",
+      "summary": "A finite residue cover decides positive affine reachability even when the inverse words shrink real distances. This includes first slope p/2ᵐ below one and slope product two for p = 3, 5 or 7.",
+      "href": "/math/matrix_mortality/cheap_blocks/#result",
+      "requires": [
+        "mm/reverse-peaks"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1376,6 +1391,7 @@
         "mm/mixed-slopes",
         "mm/turning-digits",
         "mm/reverse-peaks",
+        "mm/cheap-blocks",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

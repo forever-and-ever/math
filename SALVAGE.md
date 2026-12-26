@@ -565,6 +565,7 @@ file owns the mathematical stock.
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-D48`](#d2-d48-turning-digits) | decidable stratum | independent rational slopes on opposite sides of one in magnitude, one negative: a mixed word of absolute slope two or one half suffices | formalized digit steering; audited | active |
 | [`D2-D49`](#d2-d49-reverse-peaks) | decidable stratum | a mixed slope two with positive slopes: a real rate comparison gives all endpoints; without it the finite tests suffice with power-saving exceptions on a fixed grid | formalized guard and peak estimate; audited | active |
+| [`D2-D50`](#d2-d50-cheap-blocks) | decidable stratum | a finite local test for positive affine slopes; in particular p/2ᵐ and 2ᵐ⁺¹/p for p = 3, 5, 7 below unit first slope | formalized linear ceiling and path bound; audited | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25425,11 +25426,30 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Two digit blocks separated by a contraction cover almost
   every logarithmic phase. Any large reverse peak needs many
   different marks, forcing a phase inside the cover.
-- Next: Below the rate threshold, can backward words uniformly
-  read the numerator primes while expanding real size? Start
-  with slopes 3/8 and 16/3.
+- Next: [D2-D50](#d2-d50-cheap-blocks) reads numerator residues
+  below the rate threshold. Can a rational nonintegral radix
+  give the same almost-everywhere phase coverage?
 - Artifacts: [Proof](audits/reverse-peaks.md),
   [Lean](MatrixMortality/ReversePeaks.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D50: Cheap blocks
+
+- Kind: decidable stratum.
+- Evidence: formalized descent and path bound; audited.
+- Disposition: active.
+- Scope: Under the integer band hypotheses of D2-D49 and L > s,
+  a finite local cover by inverse words with U,V counts satisfying
+  u > (r+s−rs/L)v suffices for the same all-endpoint decision.
+  This covers p/2ᵐ < 1 and 2ᵐ⁺¹/p for p = 3, 5, 7, and for any
+  odd p > 1 with m ≥ 2⌈log₂ p⌉.
+- Use: Backward blocks can lose real size if they clear enough
+  second depth. At first depth zero the resulting linear ceiling
+  controls the entire search via the forward guard.
+- Next: Can the local cover also read digits at a prime where a
+  slope is a unit? For odd q start with 3/q and 2q/3.
+- Artifacts: [Proof and finite calculation](audits/cheap-blocks.md),
+  [Lean](MatrixMortality/CheapBlocks.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

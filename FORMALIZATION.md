@@ -585,6 +585,13 @@ ceiling. The application to rational points, coverage of real
 scales, exceptional count and rotation argument are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [cheap inverse blocks](audits/cheap-blocks.md),
+[CheapBlocks](MatrixMortality/CheapBlocks.lean) proves the linear
+height ceiling from blocks with controlled loss and the full
+path bound from the ceiling at first depth zero. The local cover
+test, affine application and binary address calculations are on
+paper. Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

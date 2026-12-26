@@ -134,6 +134,11 @@
     },
     {
       "kind": "result",
+      "source": "cheap_blocks.html",
+      "route": "matrix_mortality/cheap_blocks"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

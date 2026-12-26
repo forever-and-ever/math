@@ -495,9 +495,14 @@ covers almost every logarithmic scale on the remaining ray using
 two blocks and an intervening contraction. A comparison of real
 growth with two valuation ratios forces an arbitrarily large
 reverse peak to meet the cover. This decides 3/4 and 8/3,
-5/6 and 12/5, and 2/q and q for odd q ≥ 3. At 3/8 and 16/3 can
-we replace the comparison by a finite set of backwards words
-reading all residues at three while raising the real height?
+5/6 and 12/5, and 2/q and q for odd q ≥ 3.
+[D2-D50](SALVAGE.md#d2-d50-cheap-blocks) allows real size to
+shrink in exchange for clearing denominators. At slopes p/2ᵐ < 1
+and 2ᵐ⁺¹/p this covers p = 3, 5, 7 for every m. At 9/16 and
+32/9 can an individual unbounded search keep trading off the
+two depths and avoid all large points of bounded denominator?
+For slopes 3/q and 2q/3 with q odd try reading a residue at
+three simultaneously with a string of binary digits.
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

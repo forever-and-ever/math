@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Trading Real Size for Denominator Depth">
+  <meta property="og:type" content="article">
+  <title>Trading Real Size for Denominator Depth | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Trading Real Size for Denominator Depth</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Multiply by three eighths, or multiply by sixteen thirds and add one. Can one rational number reach another?</strong>
+      <p>Read the target backwards. A block of inverse moves can shrink the number and still help, because it cuts down its denominator. A table of just 27 residues makes the search terminate on every no instance.</p>
+      <p>The same test gives an algorithm for positive affine maps with distinct centres, slopes multiplying to two and smaller slope <math><mi>p</mi><mo>/</mo><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup></math> for <math><mi>p</mi><mo>=</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn></math>. This decides planar matrix mortality with such a pair and a third matrix of rank one. The test is sufficient; it does not decide all pairs of positive slopes.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#depth">The two halves of the denominator</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">When a loss is affordable</a></li>
+        <li><a href="#ceiling">Why the search ends</a></li>
+        <li><a href="#addresses">Three eighths</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/reverse_peaks/#scales">almost every logarithmic scale</a> for large points of bounded denominator.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="depth">The two halves of the denominator<a class="fragment-link" href="#depth" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi></math> and <math><mi>B</mi><mi>z</mi><mo>=</mo><mi>b</mi><mi>z</mi><mo>+</mo><mn>1</mn></math>, with independent positive rational slopes <math><mi>a</mi><mo>&lt;</mo><mn>1</mn><mo>&lt;</mo><mi>b</mi></math>. Suppose a mixed word has slope two. Use the inverses <math><mi>U</mi><mi>z</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>a</mi></math> and <math><mi>V</mi><mi>z</mi><mo>=</mo><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mi>b</mi></math> to search back from the target.</p>
+          <p>On the <a href="/math/matrix_mortality/reverse_peaks/#rays">remaining positive ray</a> keep three numbers. The first is <math><mi>H</mi><mo>=</mo><mi>log</mi><mo>(</mo><mi>b</mi><mi>z</mi><mo>)</mo><mo>/</mo><mi>log</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>a</mi><mo>)</mo></math>. A U step adds one. A V step subtracts at least <math><mi>L</mi><mo>=</mo><mi>log</mi><mi>b</mi><mo>/</mo><mi>log</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>a</mi><mo>)</mo></math>.</p>
+          <p>Split the primes of a into numerator and denominator primes. Take the largest depth in the denominator of z on each side, calling them D and E respectively. Measure each depth in units of the exponent of that prime in a. A missing prime contributes zero.</p>
+          <p>On the same two sides take the largest opposite valuation ratios <math><mo>−</mo><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>b</mi><mo>)</mo><mo>/</mo><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo></math>, including zero in the maxima. Call them r and s. A V step can cut D by at most r and add at most s to E. A U step cuts E by one down to zero, and adds one to D whenever D is positive.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">When a loss is affordable<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Assume <math><mi>L</mi><mo>&gt;</mo><mi>s</mi></math>. Require integrality at the numerator primes of a and the <a href="/math/matrix_mortality/turning_digits/">local target test</a> at two if one slope is a unit there. Give a finite list of inverse words such that every tuple passing these local tests can pass again by using one word. For the counts u of U and v of V in each word require</p>
+          <div class="formula"><math display="block"><mi>u</mi><mo>&gt;</mo><mo>(</mo><mi>r</mi><mo>+</mo><mi>s</mi><mo>−</mo><mi>r</mi><mi>s</mi><mo>/</mo><mi>L</mi><mo>)</mo><mi>v</mi><mo>.</mo></math></div>
+          <p>Then reachability is decidable for every rational pair of endpoints, even with congruences and lower bounds on the counts. Checking the list takes only finite residue calculations and rational comparisons.</p>
+          <p>Here is the price being paid. A block clears at least <math><mi>u</mi><mo>−</mo><mi>s</mi><mi>v</mi></math> units of E when E is large. At high starting points its loss of H approaches <math><mi>L</mi><mi>v</mi><mo>−</mo><mi>u</mi></math>. We can choose a common price <math><mi>t</mi><mo>≥</mo><mn>0</mn></math> so that</p>
+          <div class="formula"><math display="block"><mi>L</mi><mi>v</mi><mo>−</mo><mi>u</mi><mo>&lt;</mo><mi>t</mi><mo>(</mo><mi>u</mi><mo>−</mo><mi>s</mi><mi>v</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><mo>(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>)</mo><mi>r</mi><mo>&lt;</mo><mi>L</mi><mo>.</mo></math></div>
+          <p>The first inequality pays for the block. The second keeps the search bounded.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="ceiling">Why the search ends<a class="fragment-link" href="#ceiling" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the finite label test passes but there is no hit. At points passing the local tests with bounded E, height is bounded. Otherwise start very high and take many blocks. At their ends all denominator depths stay bounded. Each block also has <math><mi>u</mi><mo>&gt;</mo><mi>s</mi><mi>v</mi></math>, so it gives a fresh <a href="/math/matrix_mortality/reverse_peaks/#peaks">mark</a>. The rotation argument for reverse peaks forbids that many different marks at high points of bounded denominator.</p>
+          <p>At large E keep taking blocks while the height is high. Each cuts E and increases <math><mi>H</mi><mo>−</mo><mi>t</mi><mi>E</mi></math>. It follows that at points passing the local tests</p>
+          <div class="formula"><math display="block"><mi>H</mi><mo>≤</mo><mi>T</mi><mo>+</mo><mi>t</mi><mi>E</mi></math></div>
+          <p>for some constant T. We need this bound only where <math><mi>D</mi><mo>=</mo><mn>0</mn></math>.</p>
+          <p>The quantity <math><mi>H</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>)</mo><mi>D</mi><mo>−</mo><mi>t</mi><mi>E</mi></math> cannot increase except on a U step from <math><mi>D</mi><mo>=</mo><mn>0</mn></math>, where it starts at most T and gains at most <math><mn>1</mn><mo>+</mo><mi>t</mi></math>. The <a href="/math/matrix_mortality/reverse_peaks/#result">forward bound</a> therefore bounds H and D whenever <math><mi>E</mi><mo>≤</mo><mn>1</mn></math>. Finally <math><mi>H</mi><mo>+</mo><mi>E</mi></math> cannot increase except on U from small E. This gives the bounds on all three quantities that make a no-instance search finite.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="addresses">Three eighths<a class="fragment-link" href="#addresses" aria-label="Link to this section">#</a></h3>
+          <p>At <math><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mn>8</mn></math> and <math><mi>b</mi><mo>=</mo><mn>16</mn><mo>/</mo><mn>3</mn></math> the local test is just integrality at three. Use <math><mi>u</mi><mo>=</mo><mi>v</mi><mo>+</mo><mi>k</mi></math> with <math><mi>k</mi><mo>&gt;</mo><mn>0</mn></math>. In inverse reading order, just before each V record the excess h of U’s over V’s so far. Restrict h to the integers from zero to k. It can fall by at most one from one record to the next.</p>
+          <p>The forward map corresponding to the block has slope <math><msup><mn>2</mn><mrow><mi>v</mi></mrow></msup><msup><mi>a</mi><mrow><mi>k</mi></mrow></msup></math>. Its offset is a sum: the V numbered j from zero contributes <math><msup><mn>2</mn><mrow><mi>j</mi></mrow></msup><msup><mi>a</mi><mrow><mi>h</mi></mrow></msup></math>. The block returns to integrality precisely when the input agrees with that sum modulo <math><msup><mn>3</mn><mrow><mi>k</mi></mrow></msup></math>.</p>
+          <p>At <math><mi>k</mi><mo>=</mo><mn>1</mn></math> use at most one V. The addresses miss one residue out of three. At <math><mi>k</mi><mo>=</mo><mn>2</mn></math> allow three V’s. Including the earlier addresses leaves one gap out of nine. At <math><mi>k</mi><mo>=</mo><mn>3</mn></math> allow five V’s. All 27 residues are covered.</p>
+          <p>For <math><mi>a</mi><mo>=</mo><mn>7</mn><mo>/</mo><mn>16</mn></math> the calculation reaches ten levels. One level alone suffices whenever <math><mi>a</mi><mo>=</mo><mi>p</mi><mo>/</mo><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup></math> with odd <math><mi>p</mi><mo>&gt;</mo><mn>1</mn></math>, <math><mi>a</mi><mi>b</mi><mo>=</mo><mn>2</mn></math> and <math><mi>m</mi><mo>≥</mo><mn>2</mn><mo>⌈</mo><msub><mi>log</mi><mn>2</mn></msub><mi>p</mi><mo>⌉</mo></math>. Each recorded height is zero or one, so the offset modulo p simply reads a binary integer.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/cheap-blocks.md">proof</a> gives the exact residue calculations and the extension to integer digit bands.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CheapBlocks.lean">Lean</a> checks the descent to the linear height bound and the conversion of this bound to cutoffs for all three coordinates.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
