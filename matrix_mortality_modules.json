@@ -722,6 +722,21 @@
       "relations": []
     },
     {
+      "id": "mm/counterread",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Reading an Affine Word from the Other End",
+      "summary": "For reduced 3/q and 2q/3 at distinct affine centres with q > 3 twice an odd number, compare with a trit function and test restricted visits. Only at ten can the forward rule branch.",
+      "href": "/math/matrix_mortality/counterread/#result",
+      "requires": [
+        "mm/trit-sieve"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1456,6 +1471,7 @@
         "mm/dyadic-toll",
         "mm/forced-trit",
         "mm/trit-sieve",
+        "mm/counterread",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

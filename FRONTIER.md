@@ -519,9 +519,13 @@ on such an orbit?
 [D2-D53](SALVAGE.md#d2-d53-one-list-for-all-sources) gives one
 exceptional list for all sources, with power savings even at
 q = 10, 14. Only six and five first cuts respectively survive
-a comparison of the costs at nine trits. At q = 14 try reading
-from the other end with residues at seven. At q = 10 look for
-a way to distinguish the zero and one translation cases.
+a comparison of the costs at nine trits.
+[D2-S52](SALVAGE.md#d2-s52-opposite-reading) reads from the
+other end. At fourteen three digits at seven identify the next
+cut. At ten four digits at five leave only the choice between
+no translation and one. Can two choices persist on a recurrent
+path? Does a rational point exactly on the minimum cost graph
+ever admit an infinite positive reading but no periodic tail?
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

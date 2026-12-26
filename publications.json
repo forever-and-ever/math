@@ -159,6 +159,11 @@
     },
     {
       "kind": "result",
+      "source": "counterread.html",
+      "route": "matrix_mortality/counterread"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

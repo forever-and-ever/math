@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Reading an Affine Word from the Other End">
+  <meta property="og:type" content="article">
+  <title>Reading an Affine Word from the Other End | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Reading an Affine Word from the Other End</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>At slopes three fourteenths and twenty-eight thirds, three base-seven digits distinguish five moves.</strong>
+      <p>For two rational affine maps of distinct centres with these slopes, reachability is equivalent to two questions. Compare a rational number with a real number computed from its trits. Test a point visit on one deterministic orbit, with a short condition on the target.</p>
+      <p>The equivalence works for slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math> whenever <math><mi>q</mi><mo>≥</mo><mn>14</mn></math> is twice an odd number and prime to three. At ten one possible fork remains. Neither the strict comparison nor general orbit termination is settled.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#two">Two ways to read the same word</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two equivalent tasks taken together</a></li>
+        <li><a href="#compare">A ceiling given by the trits</a></li>
+        <li><a href="#reader">How to read at seven</a></li>
+        <li><a href="#join">The risk of asking a word question</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/trit_sieve/#minima">competing cuts</a> and the <a href="/math/matrix_mortality/forced_trit/#exit">high-point test</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="two">Two ways to read the same word<a class="fragment-link" href="#two" aria-label="Link to this section">#</a></h3>
+          <p>Use the forward moves</p>
+          <div class="formula"><math display="block"><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi><mo>,</mo><mspace width="2em"/><mi>B</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>z</mi><mo>/</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"/><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mi>q</mi></math></div>
+          <p>A search from the target undoes the letters. A <a href="/math/matrix_mortality/dyadic_toll/#crossing">cut</a> undoes one more A than B. Its forward map has the form</p>
+          <div class="formula"><math display="block"><mi>g</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>c</mi><mo>+</mo><msup><mn>2</mn><mrow><mi>v</mi></mrow></msup><mi>a</mi><mi>z</mi></math></div>
+          <p>Here v is the number of B steps. We can read a long word one cut at a time. At a rational point whose denominator is prime to three, the residue modulo three tells us which offsets c are possible.</p>
+          <p>At <math><mi>q</mi><mo>=</mo><mn>14</mn></math> that does not determine the cut. Five of them survive the <a href="/math/matrix_mortality/trit_sieve/#minima">short tests</a>. Instead start at the other end of the word and ask which of these five maps can come next.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two equivalent tasks taken together<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>q</mi><mo>=</mo><mn>2</mn><mi>Q</mi></math> with Q odd, greater than three and prime to three. For rational affine maps with slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math> and distinct finite centres, word reachability is Turing equivalent to solving both of these problems:</p>
+          <ol><li>Given a positive rational z of denominator prime to three, is <math><mi>z</mi><mo>&gt;</mo><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></math> for the function below?</li><li>Can the rule P below reach a specified point? The target must have a short continuation in the bounded region, supplied with the question.</li></ol>
+          <p>For <math><mi>q</mi><mo>≥</mo><mn>14</mn></math> the rule is deterministic. Even count congruences and lower bounds on the original word add no difficulty relative to these two tasks. At <math><mi>q</mi><mo>=</mo><mn>10</mn></math> the rule can branch; in the counted version retain the count tests on the visit.</p>
+          <p>The equivalence is uniform. It includes the empty word and all rational projective endpoints of the original problem.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="compare">A ceiling given by the trits<a class="fragment-link" href="#compare" aria-label="Link to this section">#</a></h3>
+          <p>For the first n trits of z minimize the real cost of a compatible sequence of n cuts. Use zero at its far end for a lower bound. For an upper bound use the real ceiling from the <a href="/math/matrix_mortality/trit_sieve/#count">target sieve</a>, also allowing a stop at that ceiling along the way.</p>
+          <p>The bounds converge to the same number <math><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></math>. Even a cut which expands real distances has a large positive offset. On a bounded reading this makes the product of slopes decay. After n trits the bounds differ by at most</p>
+          <div class="formula"><math display="block"><mn>132</mn><msup><mrow><mo>(</mo><mn>19</mn><mo>/</mo><mn>20</mn><mo>)</mo></mrow><mi>n</mi></msup></math></div>
+          <p>Above this graph we can undo cuts to reach a high point, which settles the word question by a finite residue test. Strictly below, the lower bounds eventually rule out long readings. Only equality can sustain an infinite bounded reading. Computing a number to arbitrary precision need not decide equality with it.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reader">How to read at seven<a class="fragment-link" href="#reader" aria-label="Link to this section">#</a></h3>
+          <p>For <math><mi>q</mi><mo>=</mo><mn>14</mn></math> the rule P uses the residue of <math><mn>7</mn><mi>x</mi></math> modulo <math><mn>343</mn></math> at the current point x. The five forward moves are selected as follows:</p>
+          <ul><li>0, 49, 91, 196: use <math><mn>3</mn><mi>x</mi><mo>/</mo><mn>14</mn></math>.</li><li>98, 294: use <math><mn>1</mn><mo>+</mo><mn>3</mn><mi>x</mi><mo>/</mo><mn>7</mn></math>.</li><li>182, 280: use <math><mn>31</mn><mo>/</mo><mn>14</mn><mo>+</mo><mn>6</mn><mi>x</mi><mo>/</mo><mn>7</mn></math>.</li><li>35, 84: use <math><mn>38</mn><mo>/</mo><mn>7</mn><mo>+</mo><mn>12</mn><mi>x</mi><mo>/</mo><mn>7</mn></math>.</li><li>289, 338: use <math><mn>877</mn><mo>/</mo><mn>196</mn><mo>+</mo><mn>12</mn><mi>x</mi><mo>/</mo><mn>7</mn></math>.</li></ul>
+          <p>Stay in <math><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mn>11</mn></math> with denominator prime to three and at most one factor of seven downstairs. Stop on a missing residue or an exit.</p>
+          <p>Why only three digits? Undoing any cut gains a digit of precision at seven. After three cuts the starting residue no longer matters. Among triples that survive the real and ternary tests, the last cut undone is unique at each resulting residue. That is the next forward move.</p>
+          <p>The target condition here is two further forward cuts from the five, staying in the domain and ending at a point <math><mi>z</mi><mo>≤</mo><mi>G</mi><mo>(</mo><mi>z</mi><mo>)</mo></math>. They need not follow P. They supply the other two cuts when decoding a step next to the target.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="join">The risk of asking a word question<a class="fragment-link" href="#join" aria-label="Link to this section">#</a></h3>
+          <p>A P path always spells a word. The converse takes work. An ordinary word can leave an extra piece with equally many A and B steps. That piece need not be a P move.</p>
+          <p>Wait for a chosen cut containing a B before asking the word question. When the words are joined, any extra balanced piece would add its B steps to that cut. This would give two different choices at the same code, both containing a B.</p>
+          <p>Even at ten this is impossible. Four digits at five allow just one kind of ambiguity: the two cuts with zero and one B. The proof also handles short answers that could end before the join.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/counterread.md">proof</a> gives the rules for the other denominators, the domain and target conditions, both reductions and the residue calculation.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Counterread.lean">Lean</a> checks the contraction estimate, the ambiguity of the two tables and the exclusion of extra translated slots.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

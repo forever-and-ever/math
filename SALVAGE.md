@@ -602,6 +602,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S52`](#d2-s52-opposite-reading) | structure theorem | the remaining reduced 3/q family is equivalent to a trit comparison and restricted visits, deterministic except at ten | formalized contraction and table separation; audited with exact residues | active |
 | [`D2-S51`](#d2-s51-forced-trit) | structure theorem | for slopes 3/q and 2q/3 with q ≥ 22 twice an odd number and prime to three, word reachability is equivalent to the trit orbit and exit problems | formalized parser; audited and checked cover | active |
 | [`D2-S50`](#d2-s50-frozen-powers) | structure theorem | polynomial powers of simple-spectrum matrices can be frozen in parametric identities even with arbitrary fixed nesting | audited | active |
 | [`D2-S49`](#d2-s49-six-runs) | structure theorem | all three open nineteenth fractions have positive shear relations; at 10/11 six runs on either side do not suffice | formalized relations and cuts; audited and checked exhaustion | active |
@@ -25512,8 +25513,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   cut types. Testing six consecutive cuts makes the weighted sum
   contract even when one cut increases the real width per trit.
   Integer determinants count targets of all denominators together.
-- Next: Read back a surviving chain from the other prime. At
-  q = 14 can residues at seven force the previous cut?
+- Next: [D2-S52](#d2-s52-opposite-reading) reads these chains
+  at the other prime. Can the exceptional list be emptied?
 - Artifacts: [Proof and check](audits/trit-sieve.md),
   [Lean](MatrixMortality/TritSieve.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -26243,6 +26244,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S52: Opposite reading
+
+- Kind: structure theorem.
+- Evidence: formalized contraction, separation of translated
+  choices and the exclusion of extra slots; audited reductions
+  and checked residue generation.
+- Disposition: active.
+- Scope: All rational endpoints at distinct affine centres with
+  slopes 3/q and 2q/3, q > 3 twice an odd number and prime to
+  three. Reachability is equivalent to comparison with G and
+  visits to targets with a short continuation. Counting can be
+  dropped on the visit side for q ≥ 14.
+- Use: At fourteen three digits at seven identify the unique
+  forward cut. At ten the only ambiguity is between zero and
+  one translated slots. Both allow a nonempty slot list to
+  exclude a spurious balanced piece.
+- Next: Determine whether a bounded rational reading can escape
+  every cycle. At ten can two choices persist on recurrent paths?
+- Artifacts: [Proof and tables](audits/counterread.md),
+  [Lean](MatrixMortality/Counterread.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S51: Forced trit

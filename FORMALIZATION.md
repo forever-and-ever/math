@@ -624,6 +624,14 @@ q = 10, 14 are separate. The word decomposition, all-denominator
 bound and decision with short certificates are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [opposite reading](audits/counterread.md),
+[Counterread](MatrixMortality/Counterread.lean) checks the
+contraction of a bounded reading and the exclusivity of
+translated choices at five and seven, including the exclusion
+of extra slots at a join. Table generation is a separate
+calculation. The oracle equivalences are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.
