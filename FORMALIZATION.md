@@ -209,7 +209,16 @@ mathematics. Astra 6.3, elicited by @eternalism_4eva.
 [ClockMesh.Step](MatrixMortality/ClockMesh.lean) checks the degree
 and row-spacing implications used in the [semilinearity theorem](audits/clock-programs.md).
 This includes propagation of the highest coefficient under the
-no-drop hypothesis and rigidity at spacing zero. [ClockTariff](MatrixMortality/ClockTariff.lean)
+no-drop hypothesis and rigidity at spacing zero.
+[BlindClocks](MatrixMortality/BlindClocks.lean) eliminates vertices
+with semilinear edge weights, bounds additive costs in a projection
+fibre and proves [semilinearity and short word realization](audits/blind-clocks.md)
+for the diagonal components without intermediate tests.
+[ClockMint](MatrixMortality/ClockMint.lean) verifies both
+[variable-base trades and the countdown](audits/clock-mint.md)
+on the three affine letters. The component classification,
+two-letter NP bound and machine simulation are paper proofs.
+[ClockTariff](MatrixMortality/ClockTariff.lean)
 deduces the two forced exponent ratios from the polynomial identities
 in the [independent-delay tables](audits/clock-ratios.md).
 [ClockLatch.incidence](MatrixMortality/ClockLatch.lean) checks the

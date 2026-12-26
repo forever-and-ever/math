@@ -573,6 +573,7 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-O31`](#d2-o31-unchecked-clocks) | obstruction | a semilinear relation between checked paths and quadratically short unchecked hits, even with unrelated bases | formalized diagonal case; audited | active |
 | [`D2-O30`](#d2-o30-affine-repetitions) | obstruction | bounded nested-power syntax visits only finitely many integer cycle vertices in an affine alphabet with no unit-slope product | audited | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
 | [`D2-S34`](#d2-s34-exact-pole-tests) | unrestricted incidence | the final block forces an exact pole or a third exit bit on finite codes | formalized | active |
@@ -586,6 +587,7 @@ file owns the mathematical stock.
 | [`D2-S42`](#d2-s42-integral-returns) | structure theorem | positive approximation of adjugates at fixed determinant iff letters occur in projectively unimodular words | formalized in dimension two; audited extension | active |
 | [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
 | [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | first powers of finitely many primes dividing q−h force H(q) ⊇ Γ₁(N) for q ≠ h coprime to N, any fixed h ≠ 0 | formalized reduction; audited input | active |
+| [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
@@ -25523,6 +25525,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   [height excursion](MatrixMortality/PeakForced.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-O31: Unchecked clocks
+
+- Kind: obstruction.
+- Evidence: formalized diagonal elimination, endpoint projection
+  and short-word realization; audited component and prime arguments.
+- Disposition: active.
+- Scope: Fixed algebraic clock programs with a separate contracting
+  base per vertex. Without forks or without drops, a semilinear
+  relation contains the checked hits and is contained in the
+  unchecked hits of at most quadratic word length. Also under
+  tame reduction or the directed-prime orientation test.
+- Use: Even if only halting inputs must have checked paths, a
+  simulation sound for unrestricted words needs both transfers.
+  An equal-speed pair at prime 13 fails the test.
+- Next: Force the transfers on one growing cycle with a surviving
+  split clock oriented forward at all directed primes.
+- Artifacts: [Proof](audits/blind-clocks.md),
+  [Lean](MatrixMortality/BlindClocks.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O30: Affine repetitions
 
 - Kind: obstruction.
@@ -25951,6 +25973,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S46: Two letters or three
+
+- Kind: structure theorem.
+- Evidence: formalized register transitions; audited upper bound
+  and reduction from the two-balance machine.
+- Disposition: active.
+- Scope: For fixed real algebraic clock programs without drops,
+  reachability on two letters with every intermediate register
+  tested is in NP for binary indices. Three affine letters suffice
+  for undecidability, even with just two commuting clocks.
+- Use: Separate the contribution of the register tests from that
+  of the words. After the first component of higher rank on an
+  active binary path, only logarithmically many changes
+  of scale are needed.
+- Next: With drops but no forks, can the third letter be removed?
+- Artifacts: [Proof](audits/clock-mint.md),
+  [Lean](MatrixMortality/ClockMint.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S45: Entropy of extremal words

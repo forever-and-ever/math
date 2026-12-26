@@ -86,7 +86,7 @@ apply to a single encoded load or to a number of changes of block
 growing with that load. A real interval alone is not enough for the
 hypothesis: the two endpoints must both go strictly inside it.
 
-For a **single** register two events are necessary on the same
+For a **single** register in a common base two events are necessary on the same
 cycle of templates. A **fork** carries the attracting line of one
 powered block to that of another without carrying the corresponding
 repelling line. A **drop** carries a repelling line to an attracting
@@ -99,6 +99,19 @@ edges traversed are unbounded. This applies at any one place with
 a compact invariant set excluding the repellers. In particular
 disjoint digit images can enforce so much control that they prevent
 a fixed universal program of this kind.
+
+With different register bases the tests themselves can compute.
+[D2-S46](SALVAGE.md#d2-s46-two-letters-or-three) implements
+both trades with two commuting dilations and finishes at a single
+target with a third letter. Under no drop, two real letters give
+NP reachability between checked indices for each fixed program.
+[D2-O31](SALVAGE.md#d2-o31-unchecked-clocks) rules out bypassing
+either requirement just by changing bases: without a fork or
+without a drop, a semilinear relation contains every checked pair
+and admits only genuine unchecked words of at most quadratic
+length. Look for a cycle with both transfers. At directed primes
+with one compact letter a split clock must also be forward at
+every tested prime and contain each local noncompact letter.
 
 [D2-S30](SALVAGE.md#d2-s30-independent-delays) forces 3/2 and 4/3
 with six and seven independent delays, respectively, on one clock.
