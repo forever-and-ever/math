@@ -602,6 +602,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S54`](#d2-s54-marked-pump) | structure theorem | exact test for context-free families of hits with infinite trace; regular or every prefix at reduced 3/q except ten | formalized trace criterion and pump inference; audited | active |
 | [`D2-S53`](#d2-s53-exact-counts) | structure theorem | exponential multiplicity at every eligible lattice point inside an affine count region up to bounded distance from the irrational edge | formalized strip and correction bounds; audited with exact cover | active |
 | [`D2-S52`](#d2-s52-opposite-reading) | structure theorem | the remaining reduced 3/q family is equivalent to a trit comparison and restricted visits, deterministic except at ten | formalized contraction and table separation; audited with exact residues | active |
 | [`D2-S51`](#d2-s51-forced-trit) | structure theorem | for slopes 3/q and 2q/3 with q ≥ 22 twice an odd number and prime to three, word reachability is equivalent to the trit orbit and exit problems | formalized parser; audited and checked cover | active |
@@ -26247,6 +26248,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-S54: Marked pump
+
+- Kind: structure theorem.
+- Evidence: formalized regularity criterion and pump inference;
+  audited grammar and affine arguments.
+- Disposition: active.
+- Scope: Arbitrary rational projectivities. A context-free
+  sublanguage of hits visits infinitely many points exactly
+  when V W U = W occurs on a hit with an infinite input orbit
+  under U. For 3x/q and 2qx/3+1 between positive rationals,
+  q > 3 prime to three except ten, hits form a regular language
+  or allow every prefix and are not context-free.
+- Use: At q twice an odd number from fourteen on, unsaturated
+  returns are powers of one word or only the empty word.
+  Saturation is equivalent to two different returns of the
+  same length.
+- Next: Can recurrent ambiguity at ten support unbounded
+  intermediate points on unsaturated hits? Which pairs with
+  no directed prime support an infinite-order sandwich?
+- Artifacts: [Proof](audits/marked-pump.md),
+  [Lean](MatrixMortality/MarkedPump.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-S53: Exact counts
 
 - Kind: structure theorem.
@@ -26262,9 +26286,9 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: A backwards binary tree reaches a compact phase set on
   every branch with bounded gaps. Two returns and a finite
   residue correction turn near-edge hits into exact counts.
-- Next: At nonsaturated targets, what languages of successful
-  words remain? How far does common divisibility of positive
-  words extend without a binary digit band?
+- Next: [D2-S54](#d2-s54-marked-pump) classifies the other side
+  at numerator three except at ten. How far does common
+  divisibility extend without a binary digit band?
 - Artifacts: [Proof and check](audits/count-fan.md),
   [Lean](MatrixMortality/CountFan.lean).
   Astra 6.3, elicited by @eternalism_4eva.

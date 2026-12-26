@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="When a Stack Cannot Enlarge the Search">
+  <meta property="og:type" content="article">
+  <title>When a Stack Cannot Enlarge the Search | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>When a Stack Cannot Enlarge the Search</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>A finite automaton can remember only finitely many points on successful paths. Can a context-free grammar do better?</strong>
+      <p>For rational projective maps we give an exact criterion. A grammar can cover infinitely many intermediate points using only successful words precisely when two pieces can grow together around a fixed middle word without changing its action, while moving the input through infinitely many points.</p>
+      <p>For the positive affine family <math><mn>3</mn><mi>x</mi><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mi>x</mi><mo>/</mo><mn>3</mn><mo>+</mo><mn>1</mn></math>, with <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> prime to three and <math><mi>q</mi><mo>≠</mo><mn>10</mn></math>, hits between positive rationals either form a regular language or allow every prefix and are not context-free. This does not decide which case holds in general.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#meaning">What a finite state knows</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">An exact test for what a grammar can express</a></li>
+        <li><a href="#mark">The marked letter</a></li>
+        <li><a href="#affine">Every prefix or a regular language</a></li>
+        <li><a href="#returns">Two different returns of one length</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/counterread/#reader">opposite reading</a> and the <a href="/math/matrix_mortality/count_fan/#result">count theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="meaning">What a finite state knows<a class="fragment-link" href="#meaning" aria-label="Link to this section">#</a></h3>
+          <p>A word is a hit if it carries the source point to the target. Its intermediate points include both ends. Write the letters in time order.</p>
+          <p>Suppose a finite automaton accepts only hits. At a state from which acceptance is possible, choose one successful continuation. Its action is injective. It can send only one point to the target, so every prefix reaching this state must be at that same point.</p>
+          <p>Conversely if a collection of hits visits only finitely many points, keep the transitions between those points. Add a dead state for leaving the set. This recognizes a regular language of hits containing the collection.</p>
+          <p>A context-free grammar can repeat one piece on the left while repeating a matching piece on the right. Doubling and halving, for example, give a nonregular context-free language of returns to one: exactly the words with equal counts.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">An exact test for what a grammar can express<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take any finite alphabet of rational projective maps of the line. Fix a source and a target. <strong>Some context-free language consisting entirely of hits visits infinitely many points if and only if the following configuration exists.</strong></p>
+          <p>In a successful word choose a middle part w, possibly empty. There must be two words u and v such that their maps satisfy</p>
+          <div class="formula"><math display="block"><mi>V</mi><mi>W</mi><mi>U</mi><mo>=</mo><mi>W</mi></math></div>
+          <p>Here U acts first in the displayed product. The point entering w must have infinite orbit under U.</p>
+          <p>The condition is sufficient because the grammar can replace w by <math><msup><mi>u</mi><mrow><mi>n</mi></mrow></msup><mi>w</mi><msup><mi>v</mi><mrow><mi>n</mi></mrow></msup></math>. It is impossible for two affine maps with independent slopes: the extra multipliers would have to multiply to one. It is also impossible for a pair with <a href="https://github.com/forever-and-ever/math/blob/main/audits/directed-products.md">a directed prime</a> and no common eigenline over the algebraic closure.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="mark">The marked letter<a class="fragment-link" href="#mark" aria-label="Link to this section">#</a></h3>
+          <p>To see necessity, mark a letter immediately after a point we want to visit. Take a derivation tree with a shortest path to the marker. Colour the grammar symbols along that path by their names and by the preceding prefix map reduced at one good prime.</p>
+          <p>Two equal colours let us repeat the surrounding pieces u and v. If U fixed the point entering the outer occurrence, we could delete one layer without changing the point at the marker. Otherwise this choice of colour makes the U orbit infinite.</p>
+          <p>Using zero, one, two and three copies shows that VWU and W agree at three successive points of that orbit. Three distinct points determine a projective map.</p>
+          <p>Without such a pair the marker path has bounded length. Replace every side tree before the marker by a fixed derivation for its symbol. The suffix from the marker has not changed, so injectivity keeps the marked point. Now only finitely many prefixes remain.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="affine">Every prefix or a regular language<a class="fragment-link" href="#affine" aria-label="Link to this section">#</a></h3>
+          <p>Take positive rational endpoints and the two maps <math><mn>3</mn><mi>x</mi><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mi>x</mi><mo>/</mo><mn>3</mn><mo>+</mo><mn>1</mn></math> with <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> prime to three, except ten. The empty word counts when the endpoints agree.</p>
+          <ul><li>At a <a href="/math/matrix_mortality/count_fan/#result">saturated</a> target with compatible labels, <strong>every finite prefix</strong> extends to a hit. In particular arbitrary runs of the second letter visit infinitely many points. Even a context-free grammar cannot describe all the hits.</li><li>Otherwise the hit language is regular. When q is twice an odd number, it is even a finite union of individual words and patterns <math><mi>r</mi><msup><mi>s</mi><mrow><mo>∗</mo></mrow></msup><mi>t</mi></math> with one repeated word.</li></ul>
+          <p>For odd q and multiples of four, failure of saturation bounds a backwards search. A single failed source with compatible residues supplies the real bound for every other source. When q is twice an odd number, read forward instead. Between bounded ends a deterministic rule takes over. A visit happens just once or comes back around one cycle.</p>
+          <p>The possible fork at ten prevents this last argument. The saturated case still holds there.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="returns">Two different returns of one length<a class="fragment-link" href="#returns" aria-label="Link to this section">#</a></h3>
+          <p>Suppose q is twice an odd number, prime to three and at least fourteen. On the regular side the number of hits of each length is bounded. Two returns r and s to the target must commute as <em>words</em>. Otherwise the two orders rs and sr give exponentially many returns by taking successive independent choices.</p>
+          <p>If there is a nonempty return, all returns are therefore powers of one primitive word. On the saturated side there are exponentially many returns even with the same counts.</p>
+          <p>So for a positive target whose denominator is prime to three, the <a href="/math/matrix_mortality/counterread/#compare">strict comparison</a> with the trit function is equivalent to asking whether two distinct returns of the same length exist.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/marked-pump.md">proof</a> includes the transfer to the language of zero matrix products and the treatment of count tests. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/MarkedPump.lean">Lean</a> checks the regularity criterion, the bound for regular subsets and the inference from four repetition counts.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

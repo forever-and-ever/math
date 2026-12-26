@@ -169,6 +169,11 @@
     },
     {
       "kind": "result",
+      "source": "marked_pump.html",
+      "route": "matrix_mortality/marked_pump"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

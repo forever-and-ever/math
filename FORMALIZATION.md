@@ -640,6 +640,13 @@ in the return basis. The seventeen-trit check is separate.
 The multiplicity and lattice arguments are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the language of hits](audits/marked-pump.md),
+[MarkedPump](MatrixMortality/MarkedPump.lean) proves the
+finite-trace criterion for regularity, its necessary direction
+for sublanguages and the three-point inference from four pump
+counts. The grammar argument, projective cases and affine
+dichotomy are on paper. Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

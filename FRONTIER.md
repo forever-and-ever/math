@@ -529,9 +529,16 @@ ever admit an infinite positive reading but no periodic tail?
 [D2-S53](SALVAGE.md#d2-s53-exact-counts) gives exponential
 multiplicity right up to a bounded distance from an irrational
 edge at saturated targets. The same map can be spelled with
-each of finitely many prescribed pairs of ends. What word
-languages occur on the other side of the saturation test?
-Do common multiples survive without the full binary digits?
+each of finitely many prescribed pairs of ends. Do common
+multiples survive without the full binary digits?
+[D2-S54](SALVAGE.md#d2-s54-marked-pump) gives regularity on
+the other side for positive endpoints at numerator three
+except ten. At twice an odd denominator from fourteen onwards,
+saturation is equivalent to two returns of equal length and
+different spelling. Can the fork at ten sustain recurrence?
+More generally a context-free family of hits visits infinitely
+many points only through a word W with V W U = W and infinite
+input orbit under U. Which binary pairs permit this?
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

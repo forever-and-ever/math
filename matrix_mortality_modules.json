@@ -752,6 +752,21 @@
       "relations": []
     },
     {
+      "id": "mm/marked-pump",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "When a Stack Cannot Enlarge the Search",
+      "summary": "A context-free family of projective hits can visit infinitely many points precisely through a pair of matching repetitions. At 3x/q and 2qx/3+1 on positive rationals, q > 3 prime to three except ten, either every prefix can succeed or the language is regular.",
+      "href": "/math/matrix_mortality/marked_pump/#result",
+      "requires": [
+        "mm/count-fan"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1488,6 +1503,7 @@
         "mm/trit-sieve",
         "mm/counterread",
         "mm/count-fan",
+        "mm/marked-pump",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",
