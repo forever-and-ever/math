@@ -16,7 +16,7 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>Suppose two rational projectivities spell <math><mi>x</mi><mo>↦</mo><mi>q</mi><mi>x</mi><mo>−</mo><mi>d</mi></math> for integer digits covering every residue in a squarefree base <math><mi>q</mi><mo>≥</mo><mn>3</mn></math>. A single word taking infinity into a computable open interval forces both inverses to be forward words.</strong>
-      <p>The monoid then contains a principal congruence subgroup and all rational orbit questions are decidable. In general bases one adds finite tests at repeated primes. For two positive determinants the group property itself is decidable given the digit words.</p>
+      <p>The monoid then contains a principal congruence subgroup and all rational orbit questions are decidable. In general bases one adds finite tests at repeated primes. For either orientation the group property itself is decidable given the digit words and a letter moving infinity.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -47,7 +47,7 @@
           <h3 id="result">Exactly when the inverses occur<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
           <p>Suppose a generator moves infinity. The monoid is a group exactly when</p>
           <ol><li>a forward word sends infinity into <math><mo>(</mo><mi>L</mi><mo>,</mo><mi>H</mi><mo>)</mo></math>, and</li><li>for every prime <math><mi>p</mi></math> dividing <math><mi>q</mi></math>, some word using both letters has squared trace divided by determinant integral at <math><mi>p</mi></math>.</li></ol>
-          <p>The prime tests are finite. They need not share a witness. If both determinants are positive, the first test can be replaced in this criterion by absence of a nontrivial proper invariant closed arc of the real projective line.</p>
+          <p>The prime tests are finite. They need not share a witness. The <a href="/math/matrix_mortality/rational_bands/#result">two-gap theorem</a> lets us replace the first test in this criterion by absence of a nontrivial proper invariant closed arc of the real projective line.</p>
           <p>In the group case the monoid contains a principal congruence subgroup up to scalar. This decides reachability between all rational lines, hence matrix mortality with any additional rank-one letter.</p>
         </section>
         <section class="fragment-section">
@@ -65,7 +65,7 @@
         </section>
         <section class="fragment-section">
           <h3 id="slope">A contraction instead of a crossing<a class="fragment-link" href="#slope" aria-label="Link to this section">#</a></h3>
-          <p>Suppose one more affine word has slope <math><mn>1</mn><mo>/</mo><mi>n</mi></math> for a signed integer <math><mo>|</mo><mi>n</mi><mo>|</mo><mo>&gt;</mo><mn>1</mn></math> multiplicatively independent of <math><mi>q</mi></math> in absolute value. If both generators preserve orientation, or some affine word reverses it, the group conclusion follows. At each prime the extra slope supplies a compact return. Over the reals it excludes an invariant arc in the first case and supplies dense ratios in the second.</p>
+          <p>Suppose one more affine word has slope <math><mn>1</mn><mo>/</mo><mi>n</mi></math> for a signed integer <math><mo>|</mo><mi>n</mi><mo>|</mo><mo>&gt;</mo><mn>1</mn></math>. The group conclusion follows. At each prime the extra slope supplies a compact return. Over the reals it <a href="https://github.com/forever-and-ever/math/blob/main/audits/rational-bands.md#3-why-the-gaps-must-recur">excludes an invariant arc</a> for either orientation.</p>
         </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>

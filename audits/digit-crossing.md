@@ -45,7 +45,9 @@ For two generators of **positive determinant** the group property
 itself is decidable given the digits. In place of condition 1, test
 that there is no nontrivial proper invariant closed arc on the real
 projective line. Section 6 gives this test and a sufficient condition
-using just one more slope.
+using just one more slope. The [two-gap theorem](rational-bands.md)
+gives the arc test for **either** orientation, and removes the
+independence and orientation conditions in the corollary.
 
 Necessity follows at once. A group gives a mixed identity word. In the
 group, digit quotients give translations by the differences of digits,

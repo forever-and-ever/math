@@ -114,6 +114,11 @@
     },
     {
       "kind": "result",
+      "source": "rational_bands.html",
+      "route": "matrix_mortality/rational_bands"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

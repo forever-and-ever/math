@@ -76,6 +76,8 @@ import MatrixMortality.DigitPack
 import MatrixMortality.DigitBand
 import MatrixMortality.DigitDebt
 import MatrixMortality.DigitFibre
+import MatrixMortality.GapFork
+import MatrixMortality.RationalStrip
 import MatrixMortality.DigitLift
 import MatrixMortality.DigitTrace
 import MatrixMortality.UnrestrictedQuarter

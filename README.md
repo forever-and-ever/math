@@ -117,7 +117,10 @@ the full pair is decidable. No translation word need be supplied.
 
 In [squarefree bases above two](https://eternalist.moe/math/matrix_mortality/digit_crossing/)
 complete digits and a real crossing force both inverses. Repeated
-primes add finite local tests.
+primes add finite local tests. The [two-gap argument](https://eternalist.moe/math/matrix_mortality/rational_bands/)
+tests the crossing for either orientation. Two words giving a nonzero
+translation and an affine map of slope other than ±1 in the same chart
+suffice for decision on the **whole pair**.
 
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for

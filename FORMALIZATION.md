@@ -432,6 +432,16 @@ dichotomy application, simultaneous pole, restricted return and
 group test are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [rational digit bands](audits/rational-bands.md),
+[GapFork](MatrixMortality/GapFork.lean) proves the cyclic cut and
+label recurrence under expansion and relative compactness.
+[RationalStrip](MatrixMortality/RationalStrip.lean) proves the
+finite strip and the minimum in the constant-digit residue.
+[DigitLift](MatrixMortality/DigitLift.lean) proves the rational
+grid address, simulation and signed shifts. The geometry, threshold
+limits, local preparation, formal return and decision are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For the [moving edge](audits/loosened-collatz.md),
 [Ferrers](MatrixMortality/Ferrers.lean) proves the equivalence between
 integral paths with prescribed counts and weighted diagrams for two

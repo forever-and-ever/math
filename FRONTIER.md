@@ -266,17 +266,21 @@ translation by the two words, 2x and 2x−1. One image
 of infinity inside (0,1) then decides every endpoint. A uniform
 rescaling simulates a formal dyadic alphabet; a four-entry splice
 gives both signs. At two the only nonreversible case reduces
-to D2-D26 in reverse. Can one supply the same splice from
-incomplete digits or nonintegral expansion?
+to D2-D26 in reverse.
 
 [D2-D33](SALVAGE.md#d2-d33-digit-crossing) handles complete
 digits in all bases. A real crossing gives both inverse words
 exactly when each prime test passes. At primes of exponent one
 a failure forces at most two offsets. Thus in squarefree bases
-above two the crossing suffices. For positive determinants even
-the crossing search in the group criterion can be replaced by
-a finite arc test. Can a repeated prime sustain three offsets
-without a mixed compact word?
+above two the crossing suffices. Can a repeated prime sustain
+three offsets without a mixed compact word?
+
+[D2-D39](SALVAGE.md#d2-d39-rational-bands) replaces the real
+search by an arc test for either orientation and the complete digits
+by a band in one fixed progression at any rational radix a/b > 1.
+Consecutive digits give a band exactly from max(a,2b) digits on.
+The order-six fold at 4/3 gives only two: can the other products
+make up the difference?
 
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
@@ -499,11 +503,12 @@ word of slope other than ±1 guarantees a finite test for all endpoints.
 No parabolic letter is needed when XY and YX are affine with reciprocal
 slopes of absolute values different from one and distinct finite fixed
 points. This covers a/(z−1) and 1+b/z for any nonzero rationals a,b
-with |a| ≠ |b|. For infinite-order letters of positive determinant
-with no common rational fixed point, the two affine words need not
-even be cyclic permutations. Thus these configurations cannot hide
-a finite controller. The tests do not find all affine words or decide
-pairs with only co-directed contractions.
+with |a| ≠ |b|. [D2-D39](SALVAGE.md#d2-d39-rational-bands) needs
+only a translation **word** and an affine word of slope other than ±1.
+This includes
+noncommuting affine returns with absolute slopes opposite powers of
+one base, irrespective of orientation or torsion. Can independent
+opposing slopes also force a group when a letter moves infinity?
 
 [D2-D13](SALVAGE.md#d2-d13-positive-shear-tails) gives an unconditional
 test for a rational dilation and a rotation of order three, four or six

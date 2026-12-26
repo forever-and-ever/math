@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Gaps and Rational Digit Bands">
+  <meta property="og:type" content="article">
+  <title>Two Gaps and Rational Digit Bands | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Gaps and Rational Digit Bands</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Suppose two rational projective maps can spell a nonzero translation and an affine map of slope other than <math><mo>±</mo><mn>1</mn></math> in the same rational coordinate. Then reachability between any two rational lines is decidable for the entire two-letter alphabet.</strong>
+      <p>This decides matrix mortality with any additional rank-one matrix. If a letter moves infinity, the forward words already form a group. The proof gives a real orbit test for either orientation and a sharp digit threshold in every rational base above one.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#words">What a word promises</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A return forces density or an invariant arc</a></li>
+        <li><a href="#digits">How many digits a fraction needs</a></li>
+        <li><a href="#group">When the buttons can undo each other</a></li>
+        <li><a href="#translation">A translation hidden inside words</a></li>
+        <li><a href="#prime">An expansion and a contraction</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/digit_crossing/#word">restricted return</a> and <a href="/math/matrix_mortality/digit_band/#result">bands of admissible offsets</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="words">What a word promises<a class="fragment-link" href="#words" aria-label="Link to this section">#</a></h3>
+          <p>Start with two buttons. Suppose some sequence of presses adds one, and another doubles. The question is whether we can get from a given starting number to a given target. We may use the original buttons in any order, even half of one sequence followed by the end of the other. A decision for just addition and doubling would not answer that question.</p>
+          <p>Each button acts by <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mi>x</mi><mo>+</mo><mi>d</mi></mrow></mfrac></math> with nonzero determinant. Include infinity, so each map is invertible. The inverse need not be available as a forward word. The real projective line is a circle: the two ends of the number line meet at infinity.</p>
+          <p>If both buttons fix infinity, they are affine. The translation word makes their slopes multiplicatively dependent in absolute value, so the <a href="https://github.com/forever-and-ever/math/blob/main/audits/rational-height.md">dependent case</a> decides the question. Suppose from here on that a button moves infinity.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A return forces density or an invariant arc<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Real dichotomy.</b> Suppose two noncommuting words return a point to itself, one with absolute derivative less than one there. Assume some letter moves the point. Then either its forward orbit is dense or both letters send the same proper closed arc of positive length into itself. Exactly one happens.</p>
+          <p>Suppose the orbit is not dense. Consider its closure. Its gaps are open intervals. Inverse letters send gaps into gaps. Mark the points visited along both return words. Now put two pins in the gaps, with a mark on each side of the pair around the circle.</p>
+          <p>At a mark where the two paths branch we can use either inverse letter. Pick a mark on the other side of the pins and use the letter that works there. Both marks still land on marks, so the pins stay separated. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/rational-bands.md#2-two-marked-gaps">finite-order case</a> uses a rotation before this step.</p>
+          <p>If the pins come very close, the short arc between them contains a single mark. Go from that mark to the original point, run the attracting word backwards many times and come back. This loop can more than double the distance between the pins. So the pins keep returning to a definite distance apart.</p>
+          <p>At that distance only finitely many pairs of gaps can occur. Indeed, a sequence of projective matrices approaching a singular matrix after rescaling would send the pins together: its kernel must belong to the closed orbit, outside the gaps. An invertible limit keeps the pins in the gaps.</p>
+          <p>A repeated pair of gaps would give a word trapping two disjoint closed arcs separately. Our moves have infinite order, so this cannot happen: generic iterates would have to approach the same point in both arcs. Thus we could not place the two pins. All gaps fit between two consecutive marks, and their interval hull gives the invariant arc for the inverse letters. Take the opposite arc for the forward letters.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="digits">How many digits a fraction needs<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>Take coprime integers <math><mi>a</mi><mo>&gt;</mo><mi>b</mi><mo>≥</mo><mn>1</mn></math>. Give the maps below consecutive digits starting at zero. On the right is the general form of a product of <math><mi>m</mi></math> digits.</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><mfrac><mrow><mi>a</mi><mi>x</mi><mo>−</mo><mi>d</mi></mrow><mi>b</mi></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>x</mi><mo>↦</mo><mfrac><mrow><msup><mi>a</mi><mi>m</mi></msup><mi>x</mi><mo>−</mo><mi>i</mi></mrow><msup><mi>b</mi><mi>m</mi></msup></mfrac><mo>.</mo></math></div>
+          <p>A <b>band</b> is a fixed open interval in which every grid point <math><mi>i</mi><mo>/</mo><msup><mi>a</mi><mi>m</mi></msup></math> occurs for every sufficiently large exponent. A band exists exactly when the number of digits is at least</p>
+          <div class="formula"><math display="block"><mi>max</mi><mo>(</mo><mi>a</mi><mo>,</mo><mn>2</mn><mi>b</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>The last digit must cover every residue modulo <math><mi>a</mi></math>. The first digits impose a different constraint: modulo a power of <math><mi>b</mi></math> the repeated digit <math><mi>b</mi><mo>−</mo><mn>1</mn></math> forces a minimum address. Reflect the digits to get a maximum. With too few digits these two constraints leave no room for a band.</p>
+          <p>For instance in base <math><mn>4</mn><mo>/</mo><mn>3</mn></math> four consecutive digits cover the residues. Even five fail. With six digits, any closed subinterval strictly between two and three fills up at all large exponents.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="group">When the buttons can undo each other<a class="fragment-link" href="#group" aria-label="Link to this section">#</a></h3>
+          <p><b>Group test.</b> Suppose the words supply a band in a rational base. We may even ask for just the offsets in one fixed arithmetic progression. The forward words form a group exactly when</p>
+          <ol><li>there is no common proper invariant closed arc of positive length, and</li><li>for every prime dividing the numerator or denominator of the base, some word using both buttons has <math><msup><mi>tr</mi><mn>2</mn></msup><mo>/</mo><mi>det</mi></math> integral at that prime.</li></ol>
+          <p>Both tests are finite. The first uses real inequalities for two endpoints. The second uses the <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-dichotomy.md">local word test</a>, with a possibly different word at each prime.</p>
+          <p>Two offsets at the same exponent give two noncommuting returns to infinity. The real dichotomy puts an image of infinity inside the band. We can control its denominator at the primes of the base denominator, and the pole at the primes of the numerator. This lets us spell a <a href="/math/matrix_mortality/digit_crossing/#word">formal return</a> at a common scale. A final offset chosen just above or below the right address gives translations in opposite directions. Repeating them produces an identity using both letters.</p>
+          <p>The group contains a principal congruence subgroup. This gives a <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-congruence-orbits.md">finite orbit test</a>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="translation">A translation hidden inside words<a class="fragment-link" href="#translation" aria-label="Link to this section">#</a></h3>
+          <p>Square the affine word if needed and reverse the whole question if needed. Choose coordinates so that the translation subtracts one and the other word multiplies by <math><mi>a</mi><mo>/</mo><mi>b</mi><mo>&gt;</mo><mn>1</mn></math>. Translate before and after multiplying. The available digits include every nonnegative combination of <math><mi>a</mi></math> and <math><mi>b</mi></math>. That gives arbitrarily long consecutive runs, hence a band after shifting the origin.</p>
+          <p>The translation rules out a bounded invariant interval for the inverse maps. An invariant arc with infinity as an endpoint would force the two returns to commute, since each letter used on a return must send endpoint to endpoint. So the real test passes. The translation is compact at every prime. If it uses only one letter, that letter must itself be a translation, and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-prime-closure.md#one-prime">one-prime test</a> supplies the mixed word.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="prime">An expansion and a contraction<a class="fragment-link" href="#prime" aria-label="Link to this section">#</a></h3>
+          <p>There is also an all-endpoint decision when two noncommuting affine words have slopes</p>
+          <div class="formula"><math display="block"><mi>n</mi><mo>,</mo><mspace width="1em"></mspace><mfrac><mn>1</mn><mrow><mo>±</mo><mi>p</mi><msup><mi>n</mi><mi>e</mi></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>Here <math><mi>p</mi></math> is prime and <math><mi>n</mi></math> is an integer prime to it of absolute value above one. With <math><mi>m</mi></math> the order of <math><mi>n</mi></math> modulo <math><mi>p</mi></math>, it suffices that <math><mi>e</mi><mo>≥</mo><mi>m</mi><mo>(</mo><mi>p</mi><mo>−</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>−</mo><mn>1</mn></math>. For <math><mi>p</mi><mo>=</mo><mn>2</mn></math> and <math><mi>e</mi><mo>≥</mo><mn>1</mn></math>, there is no parity restriction on <math><mi>n</mi></math>.</p>
+          <p>For example, take</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>11</mn><mn>23</mn></mfrac><mo>−</mo><mfrac><mn>12</mn><mrow><mn>529</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>The word <math><msup><mi>Y</mi><mn>2</mn></msup><mi>X</mi><mi>Y</mi></math> acts as <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>/</mo><mn>24</mn><mo>+</mo><mn>265</mn><mo>/</mo><mn>552</mn></math>. In the reverse question the <a href="/math/matrix_mortality/digit_band/#result">admissible digits</a> fill a band even though one residue modulo three is missing. The original buttons generate a group.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/rational-bands.md">Full proof</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapFork.lean">gap recurrence</a> under the compactness and expansion hypotheses, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RationalStrip.lean">integer strip and minimum</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitLift.lean">rational simulation</a>. The circle geometry, limit arguments, local preparation, formal return and orbit deductions are paper proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

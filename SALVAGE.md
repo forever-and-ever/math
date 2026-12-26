@@ -553,6 +553,7 @@ file owns the mathematical stock.
 | [`D2-D36`](#d2-d36-a-census-of-peak-hits) | generic decision | a power-saving bound on exceptional pairs even among actual hits of the peak pair | formalized inequalities; audited census and algorithm | active |
 | [`D2-D37`](#d2-d37-grid-points-inside-the-shell) | generic decision | all sources at once for a density-one set of targets inside the affine benchmark shell | formalized inequalities; audited algorithm | active |
 | [`D2-D38`](#d2-d38-quadratic-hits) | decidable stratum | bit-polynomial search under finite block comparisons; quadratic length is sharp | formalized witness; audited algorithm | active |
+| [`D2-D39`](#d2-d39-rational-bands) | decidable stratum | two-gap dichotomy and rational bands; one translation word and one genuine dilation suffice | formalized recurrence, digit strip and simulation; audited decision | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -24777,8 +24778,8 @@ orders and their centers. A parabolic letter and a return with genuine
 dilation already suffice for decidability, irrespective of the sign
 of the shift.
 
-**Next:** understand returns with no reciprocal slope, and the sign
-obstruction for generators reversing orientation.
+**Next:** understand returns with independent absolute slopes.
+D2-D39 removes the sign obstruction and allows a translation word.
 
 **Artifacts:** [proof](audits/translation-tail.md) and
 [matched rows](MatrixMortality/ShearLock.lean).
@@ -25082,8 +25083,8 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Split the local poles, lift a restricted return through the
   digit interval and spend the last block on shifts of opposite
   signs. A trace quadratic removes simple primes above base two.
-- Next: Replace completeness by thinner affine words, or control more
-  than one occurrence of the noncompact letter.
+- Next: Control more than one occurrence of the noncompact letter.
+  D2-D39 replaces complete digits by bands.
 - Artifacts: [Proof](audits/digit-crossing.md), [simulation](MatrixMortality/DigitLift.lean),
   [offsets](MatrixMortality/DigitFibre.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25175,6 +25176,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   or construct a superquadratic hit.
 - Artifacts: [Proof](audits/quadratic-hits.md),
   [forced language](MatrixMortality/Ratchet.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D39: Rational bands
+
+- Kind: decidable stratum.
+- Evidence: formalized recurrence, strip, minimum and rational simulation;
+  audited dichotomy and group test.
+- Disposition: active.
+- Scope: A nonzero translation and an affine slope other than ±1 among
+  the words suffice for all-endpoint decision in a common rational chart.
+  The group test for a band at a rational radix uses an invariant arc
+  and one compactness test per prime. Either orientation is allowed.
+  The prime slope bound in D2-D35 extends to two noncommuting words
+  of slopes n and 1/(±p nᵉ) in a binary alphabet.
+- Use: Keep two gaps apart by expanding at return points. Control the
+  image at primes of the denominator and the pole at primes of the
+  numerator to realize the formal return. Consecutive digits fill
+  a band exactly from max(a,2b) digits at reduced radix a/b > 1.
+- Next: Handle thinner alphabets, particularly two digits at 4/3.
+- Artifacts: [Proof](audits/rational-bands.md),
+  [recurrence](MatrixMortality/GapFork.lean),
+  [strip](MatrixMortality/RationalStrip.lean),
+  [simulation](MatrixMortality/DigitLift.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -563,6 +563,22 @@
       "relations": []
     },
     {
+      "id": "mm/rational-bands",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Gaps and Rational Digit Bands",
+      "summary": "A translation and a genuine dilation among the words suffice for decision on the whole pair. Two gaps detect a real crossing in either orientation.",
+      "href": "/math/matrix_mortality/rational_bands/#result",
+      "requires": [
+        "mm/digit-crossing",
+        "mm/digit-band"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1195,6 +1211,7 @@
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",
+        "mm/rational-bands",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",
