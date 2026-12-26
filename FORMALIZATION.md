@@ -512,6 +512,16 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one reversible orbit](audits/reversible-orbit.md),
+[CuspLoop](MatrixMortality/CuspLoop.lean) proves generation by
+positive loops from two-sided coset visits, inversion from
+inverse loops, the lower shear for a repeatable affine word,
+the diagonal change on every lap and closure of the slope
+monoid under inverses from a spanning product. The geometric
+and arithmetic applications, the sign argument and
+[window transfer](audits/ordinary-windows.md) are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second
@@ -728,8 +738,10 @@ depends only on the primitive input modulo m·|det A|.
 
 [ResidueOrbit](MatrixMortality/ResidueOrbit.lean) defines a Boolean test
 over finite sets of colors. `test_of_mortal` makes every rejection sound.
-`mortal_iff_test` gives exactness when the monoid spells every determinant-one
-integer matrix congruent to the identity modulo m up to nonzero scale.
+`Joins.mortal_iff_test` gives exactness from pointwise hits between
+primitive columns of each color. `mortal_iff_test` specializes this
+when the monoid spells every determinant-one integer matrix congruent
+to the identity modulo m up to nonzero scale.
 The alphabet and ordered primitive source and target are arbitrary.
 [UnrestrictedQuarter](MatrixMortality/UnrestrictedQuarter.lean) proves
 `quarter_transitive` for translation and negative integral reciprocal,

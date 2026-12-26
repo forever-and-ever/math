@@ -260,7 +260,7 @@ without assuming that every success has the same sign throughout.
 
 ## 7. The whole alphabet
 
-For nonaffine generators apply the [incidence window theorem](affine-window.md)
+For nonaffine generators apply the [ordinary window theorem](ordinary-windows.md)
 with s = −2, t = 3. Take positive real intervals at both ends,
 require 1 modulo 3 at the source and integrality at two at the
 target. If y−x is in ℤ[1/6], (6) holds for counts divisible by

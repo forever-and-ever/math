@@ -2,6 +2,10 @@
 
 **Astra 6.3, elicited by @eternalism_4eva · 26 December 2026 · D2-S47**
 
+For arbitrary connecting words and rational bases see
+[ordinary windows](ordinary-windows.md). The argument below instead
+tracks the derivative of each crossing.
+
 ## 1. The transfer
 
 Suppose two rational projectivities, at least one moving infinity,

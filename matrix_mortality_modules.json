@@ -502,6 +502,35 @@
       "relations": []
     },
     {
+      "id": "mm/reversible-orbit",
+      "kind": "theorem",
+      "prominence": "load-bearing",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Reversible Orbit",
+      "summary": "At a moved rational point with nonabelian stabilizer, equality of the forward and backward orbits forces each inverse matrix to be a forward word projectively.",
+      "href": "/math/matrix_mortality/reversible_orbit/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/ordinary-windows",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Window of Ordinary Hits",
+      "summary": "A local family of hits gives all-endpoint decision with an infinite rotation and a hyperbolic word, or with two opposing affine returns and compact words at the required primes. The connecting words may be arbitrary.",
+      "href": "/math/matrix_mortality/reversible_orbit/#windows",
+      "requires": [
+        "mm/reversible-orbit",
+        "mm/rational-bands"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/signed-cover",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -512,7 +541,7 @@
       "summary": "Tripling plus one and negative halving of evens reach every integer congruent to one modulo three from any integer. Two projective words of slopes −2 and 1/3 with distinct finite centres in one affine chart suffice for decision on the whole pair.",
       "href": "/math/matrix_mortality/signed_cover/#result",
       "requires": [
-        "mm/rational-bands"
+        "mm/ordinary-windows"
       ],
       "relations": []
     },
@@ -1251,6 +1280,8 @@
         "mm/collatz-cover",
         "mm/affine-words",
         "mm/negative-half",
+        "mm/reversible-orbit",
+        "mm/ordinary-windows",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/digit-crossing",

@@ -8,7 +8,7 @@ import MatrixMortality.TerminalTile
 A color is the reduction of a primitive column. Edges are computed from
 one lift of each finer residue, including at bad determinant primes. The
 finite test rejects only unreachable targets. It is exact when the monoid
-realizes every element of a principal congruence group projectively.
+joins all primitive columns of each color projectively.
 -/
 
 set_option autoImplicit false
@@ -25,6 +25,11 @@ scale, not the choice of word. -/
 def Carries (X : ι → Letter) (s t : Column) : Prop :=
   ∃ w : List ι, ∃ k : ℤ, k ≠ 0 ∧ wordProduct X w *ᵥ s = k • t
 
+/-- A spelling may depend on both endpoints, even for a fixed matrix
+taking one to the other. -/
+def Joins (X : ι → Letter) (m : ℕ) : Prop :=
+  ∀ ⦃s t : Column⦄, Primitive s → Primitive t → color m s = color m t → Carries X s t
+
 /-- No inverse letters are added. Each required matrix must have an actual
 spelling in the monoid, up to a nonzero integral multiple. -/
 def Covers (X : ι → Letter) (m : ℕ) : Prop :=
@@ -38,8 +43,8 @@ theorem Carries.trans (h : Carries X s u) (g : Carries X u t) : Carries X s t :=
   refine ⟨v ++ w, k * l, mul_ne_zero nz ne, ?_⟩
   rw [wordProduct_append, ← Matrix.mulVec_mulVec, hw, Matrix.mulVec_smul, hv, smul_smul]
 
-theorem Covers.joins (h : Covers X m) (ps : Primitive s) (pt : Primitive t)
-    (same : color m s = color m t) : Carries X s t := by
+theorem Covers.joins (h : Covers X m) : Joins X m := by
+  intro s t ps pt same
   obtain ⟨A, det, level, send⟩ := connector ps pt same
   obtain ⟨w, k, nz, eq⟩ := h A det level
   exact ⟨w, k, nz, by rw [eq, Matrix.smul_mulVec, send]⟩
@@ -128,10 +133,10 @@ private def InOrbit (X : ι → Letter) (s : Column) {m : ℕ} (r : Color m) : P
   ∃ v : Column, Primitive v ∧ color m v = r ∧ Carries X s v
 
 omit [NeZero m] in
-private theorem reach (h : Covers X m) (pt : Primitive t)
+private theorem reach (h : Joins X m) (pt : Primitive t)
     (found : InOrbit X s (color m t)) : Carries X s t := by
   obtain ⟨v, pv, eq, path⟩ := found
-  exact path.trans (h.joins pv pt eq)
+  exact path.trans (h pv pt eq)
 
 private theorem back (h : Carries X s (-t)) : Carries X s t := by
   obtain ⟨w, k, nz, hw⟩ := h
@@ -140,7 +145,7 @@ private theorem back (h : Carries X s (-t)) : Carries X s t := by
 omit [NeZero m] in
 /-- The converse is obtained by cutting out the actual reachable colors.
 The join to an edge's chosen lift is itself a positive word. -/
-theorem carries_of_pass (nz : ∀ i, (X i).det ≠ 0) (h : Covers X m)
+theorem carries_of_pass (nz : ∀ i, (X i).det ≠ 0) (h : Joins X m)
     (ps : Primitive s) (pt : Primitive t) (passes : Pass X m s t) : Carries X s t := by
   classical
   let c : Color m → Bool := fun r => decide (InOrbit X s r)
@@ -160,8 +165,8 @@ theorem carries_of_pass (nz : ∀ i, (X i).det ≠ 0) (h : Covers X m)
   · have pneg : Primitive (-t) := by simpa [Primitive, content] using pt
     exact back (reach h pneg ((spec _).mp yes))
 
-/-- The finite test is exact for positive incidence under the covering hypothesis. -/
-theorem test_iff_carries [Fintype ι] (nz : ∀ i, (X i).det ≠ 0) (h : Covers X m)
+/-- Realizing the color classes suffices for an exact test. -/
+theorem Joins.test_iff_carries (h : Joins X m) [Fintype ι] (nz : ∀ i, (X i).det ≠ 0)
     (ps : Primitive s) (pt : Primitive t) : test X nz m s t = true ↔ Carries X s t := by
   rw [test_eq_true]
   refine ⟨carries_of_pass nz h ps pt, ?_⟩
@@ -169,6 +174,11 @@ theorem test_iff_carries [Fintype ι] (nz : ∀ i, (X i).det ≠ 0) (h : Covers 
   refine pass_of_cross nz ps pt w ?_
   rw [hw, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
   ring
+
+/-- The finite test is exact for positive incidence under the covering hypothesis. -/
+theorem test_iff_carries [Fintype ι] (nz : ∀ i, (X i).det ≠ 0) (h : Covers X m)
+    (ps : Primitive s) (pt : Primitive t) : test X nz m s t = true ↔ Carries X s t :=
+  h.joins.test_iff_carries nz ps pt
 
 /-- Integral letters interpreted over the rationals. -/
 def rational (X : ι → Letter) : ι → Square (Fin 2) ℚ :=
@@ -212,11 +222,17 @@ theorem test_of_mortal [Fintype ι] (nz : ∀ i, (X i).det ≠ 0)
   obtain ⟨w, eq⟩ := (mortal_iff_cross X s t).mp hit
   exact (test_eq_true nz).mpr (pass_of_cross nz ps pt w eq)
 
+/-- Pointwise joins decide mortality after adjoining a rank-one matrix. -/
+theorem Joins.mortal_iff_test (h : Joins X m) [Fintype ι] (nz : ∀ i, (X i).det ≠ 0)
+    (ps : Primitive s) (pt : Primitive t) :
+    IsMortal (separatedGenerator (separator s t) (rational X)) ↔ test X nz m s t = true :=
+  ⟨test_of_mortal nz ps pt, fun yes => ((h.test_iff_carries nz ps pt).mp yes).mortal⟩
+
 /-- One rank-one separator and an arbitrary finite covering alphabet.
 No promise on the order or length of a successful word is needed. -/
 theorem mortal_iff_test [Fintype ι] (nz : ∀ i, (X i).det ≠ 0) (h : Covers X m)
     (ps : Primitive s) (pt : Primitive t) :
-    IsMortal (separatedGenerator (separator s t) (rational X)) ↔ test X nz m s t = true := by
-  exact ⟨test_of_mortal nz ps pt, fun yes => ((test_iff_carries nz h ps pt).mp yes).mortal⟩
+    IsMortal (separatedGenerator (separator s t) (rational X)) ↔ test X nz m s t = true :=
+  h.joins.mortal_iff_test nz ps pt
 
 end MatrixMortality.ResidueOrbit

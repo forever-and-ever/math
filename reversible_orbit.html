@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Reversible Orbit">
+  <meta property="og:type" content="article">
+  <title>One Reversible Orbit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Reversible Orbit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>If the points reachable from a rational line are exactly the ones that can reach it, must the inverse of each matrix be a forward word?</strong>
+      <p>Yes, projectively, for any finite alphabet of invertible rational two by two matrices, provided the generated group moves the line and its stabilizer is nonabelian. With an infinite-order slope in that stabilizer, the same test works at every rational line.</p>
+      <p>For a pair with two opposing affine returns, a window of ordinary hits and finite prime tests suffice. An infinite rotation and a hyperbolic word give a separate window criterion for decidability. The general planar three-matrix mortality problem remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#returns">What the two orbits say</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The orbit theorem</a></li>
+        <li><a href="#swap">Swap one pair of factors</a></li>
+        <li><a href="#lap">Pay for the return with one loop</a></li>
+        <li><a href="#windows">A window of ordinary hits</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/rational_bands/#result">the two-gap theorem</a> and the <a href="/math/matrix_mortality/digit_crossing/#result">restricted return</a> for the window criterion.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="returns">What the two orbits say<a class="fragment-link" href="#returns" aria-label="Link to this section">#</a></h3>
+          <p>Start at a point and draw every possible arrow labelled by a generator. The forward orbit consists of the places you can get to; the backward orbit consists of the places you can get back from. Include the starting point on both lists.</p>
+          <p>Suppose the lists agree. Follow one arrow and take any path back. This gives a loop. To turn the path back into a genuine inverse, we have to <em>undo the loop</em>. A projectivity can fix one point while moving every other point.</p>
+          <p>Write <math><mi>M</mi></math> for the monoid of forward words and <math><mi>G</mi></math> for the group in which we also allow inverse letters. The stabilizer of a point consists of the elements of <math><mi>G</mi></math> fixing it. In a rational chart putting that point at infinity, these are affine maps. A loop is a forward word in the stabilizer.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The orbit theorem<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> Let <math><mi>G</mi></math> move a rational point <math><mi>p</mi></math> whose stabilizer contains two elements that do not commute. Then</p>
+          <div class="formula"><math display="block"><mi>M</mi><mi>p</mi><mo>=</mo><msup><mi>M</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>p</mi><mspace width="1em"/><mo>⟺</mo><mspace width="1em"/><mi>M</mi><mo>=</mo><mi>G</mi><mo>.</mo></math></div>
+          <p>If that stabilizer has a slope of absolute value different from one, the criterion holds at every rational point and the group contains a principal congruence subgroup projectively.</p>
+          <p>For example, it suffices that the <em>group</em> contain a nonzero translation, a genuine dilation and a map moving infinity. None of the three has to be given as a forward word.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="swap">Swap one pair of factors<a class="fragment-link" href="#swap" aria-label="Link to this section">#</a></h3>
+          <p>Put the starting point at infinity. Equal orbits let us travel both ways to every point in the group orbit. The forward loops generate the whole stabilizer as a group: choose paths out and back at each point and turn every edge into a loop. Following an edge backwards uses the inverse loop with the same connecting paths.</p>
+          <p>If all slopes are signs, some forward loop is a reflection. It inverts every translation by conjugation. Otherwise choose a product whose factors include generators for the group of slopes. There are only finitely many primes in the determinants, so finitely many slopes suffice. Add two adjacent noncommuting loops. Interchanging them gives a second map of the same slope. Arrange their common slope to exceed one, reversing the entire problem first if necessary.</p>
+          <p>By a change of origin and scale the maps become</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>q</mi><mi>x</mi><mo>,</mo><mspace width="2em"/><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>q</mi><mi>x</mi><mo>+</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>The group contains a nonzero translation by taking a commutator. Conjugating by the slopes gives arbitrarily fine translations. Together with their conjugates by a map moving infinity, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-shear-tails.md">two-shear theorem</a> supplies a principal subgroup over the ring obtained by inverting the slope primes.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="lap">Pay for the return with one loop<a class="fragment-link" href="#lap" aria-label="Link to this section">#</a></h3>
+          <p>Choose a positive exponent so that the corresponding power of the slope is one modulo the level. The word and its fixed point are</p>
+          <div class="formula"><math display="block"><mi>W</mi><mo>=</mo><mi>B</mi><msup><mi>A</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="2em"/><mi>z</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>q</mi><mi>n</mi></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>The numerator one matters. The lower shear with that denominator in the lower left takes infinity to the fixed point and belongs to the principal subgroup. So we can take forward paths there and back.</p>
+          <p>Suppose the round trip has slope <math><mi>h</mi></math>. Insert <math><mi>k</mi></math> laps at the fixed point. The new slope is</p>
+          <div class="formula"><math display="block"><mfrac><mi>h</mi><msup><mi>q</mi><mrow><mi>n</mi><mi>k</mi></mrow></msup></mfrac><mo>.</mo></math></div>
+          <p>Each lap multiplies the local derivative of the round trip. At infinity that derivative is the <em>reciprocal</em> of the ordinary affine slope. The factors of the denominator include every selected slope. Taking enough laps clears all the factors in the unknown round trip as well as those in any slope we want to invert.</p>
+          <p>That reverses slopes. To reverse actual maps we need translations of both signs. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/reversible-orbit.md#4-the-sign-of-a-translation">sign argument</a> starts with a tail of positive shifts, builds expanding loops at sufficiently negative points, and uses one of them to force a negative shift.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="windows">A window of ordinary hits<a class="fragment-link" href="#windows" aria-label="Link to this section">#</a></h3>
+          <p>Can a small family of point queries already settle every orbit question? Fix a finite set of at least two primes. Let <math><mi>R</mi></math> be the rationals with denominators supported on that set. Take nonempty open real intervals for the source and target. One may also prescribe open balls at disjoint proper subsets of the primes, one subset for each end.</p>
+          <p>A window requires a hit for every pair of rational points in the specified sets satisfying</p>
+          <div class="formula"><math display="block"><mi>y</mi><mo>−</mo><mi>x</mi><mo>∈</mo><mi>N</mi><mi>R</mi></math></div>
+          <p>for one fixed positive integer <math><mi>N</mi></math>. Each hit may use a completely different word.</p>
+          <p><strong>Binary theorem.</strong> Suppose two projectivities spell the affine maps</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><mi>s</mi><mi>x</mi><mo>,</mo><mspace width="2em"/><mi>x</mi><mo>↦</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mi>t</mi></mfrac><mo>.</mo></math></div>
+          <p>Take rational bases of absolute value above one and the primes in their numerators and denominators. Suppose a letter moves infinity. The monoid is a group exactly when there is a window and at each prime some mixed word has compact projective powers there. The tests at the primes are finite. They are automatic for integer bases, or if the window hits use only the displayed maps. With just one prime the <a href="/math/matrix_mortality/rational_bands/#translation">dependent slope case</a> already gives a group.</p>
+          <p><strong>Real theorem.</strong> For any finite alphabet invertible over the indicated ring up to scale, suppose two words give an elliptic of infinite order and a hyperbolic over the reals. A window with no ball conditions suffices for all-endpoint decision.</p>
+          <p>In both cases one first writes a formal path allowing translations. A crossing takes points near a pole to points far from the image of infinity. Scaling the distance on one side scales it reciprocally on the other. This lets us arrange that every missing link is a hit in the window. A finite list of crossings suffices for all endpoints by compactness.</p>
+          <p>The resulting words join primitive columns of each residue class at some level. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-congruence-orbits.md">finite test</a> is then exact. In the binary theorem the pointwise inverses also give genuine inverse words by the orbit theorem.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The proofs of <a href="https://github.com/forever-and-ever/math/blob/main/audits/reversible-orbit.md">orbit reversal</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/ordinary-windows.md">window criteria</a> give the arithmetic, approximation and orientation arguments.</p>
+          <p>Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CuspLoop.lean">generation by loops, the fixed point, diagonal change and slope cancellation</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ResidueOrbit.lean">finite decision from pointwise joins</a>. The full theorems are proved on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -306,12 +306,20 @@ Consecutive digits give a band exactly from max(a,2b) digits on.
 The order-six fold at 4/3 gives only two: can the other products
 make up the difference?
 
-[D2-S47](SALVAGE.md#d2-s47-incidence-windows) needs only a
-window of point hits, not a band of maps. When the bases are
-coprime, moving the crossings separately lets the affine words
-have unrelated slopes. Each link needs both counts arbitrarily
-large to pay for the changes of scale. Can one dispense with
-this requirement?
+[D2-D44](SALVAGE.md#d2-d44-ordinary-windows) replaces the band
+by a window of ordinary point hits. The words may even be
+nonaffine. For two opposing affine returns this works at rational
+bases, including shared primes. In a different direction, a real
+window suffices with an infinite rotation and a hyperbolic word,
+given at least two primes in the allowed denominators. Can we
+reach such a window without first producing affine returns?
+
+[D2-S48](SALVAGE.md#d2-s48-one-reversible-orbit) separates
+reversibility on points from reversibility of matrices. They
+coincide as soon as **one** moved rational point has equal forward
+and backward orbits and a nonabelian stabilizer in the generated
+group. Can a cyclic parabolic stabilizer retain a one-way shift
+despite equal orbits?
 
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter

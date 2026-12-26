@@ -558,6 +558,7 @@ file owns the mathematical stock.
 | [`D2-D41`](#d2-d41-subexponential-hits) | decidable stratum | subexponential shortest-hit search under the height criterion and separation or directedness | audited | active |
 | [`D2-D42`](#d2-d42-ternary-landing) | decidable stratum | ternary exponent one through absolute base 32 and the exact threshold for a contracting band | formalized block transfer; finite check and audited decision | active |
 | [`D2-D43`](#d2-d43-two-ended-cuts) | decidable stratum | every integer reaches the class 1 modulo 3 by tripling plus one and legal negative halving; slopes −2 and 1/3 as words decide the binary pair | formalized from two finite checks; audited decision | active |
+| [`D2-D44`](#d2-d44-ordinary-windows) | decidable stratum | a box of ordinary hits gives a finite test for projective alphabets with real rotation and expansion, or two affine returns and local compact words | formalized decision from joins; audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -589,7 +590,8 @@ file owns the mathematical stock.
 | [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
 | [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | first powers of finitely many primes dividing q−h force H(q) ⊇ Γ₁(N) for q ≠ h coprime to N, any fixed h ≠ 0 | formalized reduction; audited input | active |
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
-| [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | active |
+| [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
+| [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
 | [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
@@ -25293,6 +25295,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   [landing](MatrixMortality/SignedLanding.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D44: Ordinary windows
+
+- Kind: decidable stratum.
+- Evidence: audited; formalized decision from pointwise residue joins.
+- Disposition: active.
+- Scope: A box of all rational point hits with difference in one
+  ideal of ℤ[S⁻¹], |S| ≥ 2. Real intervals suffice for letters
+  projectively invertible over that ring spelling a hyperbolic
+  and an infinite elliptic. For a binary pair moving infinity
+  with affine words sx and (x−1)/t, |s|,|t| > 1 rational, take S
+  their prime support. Local balls at disjoint proper subsets
+  are allowed. Given mixed compact words at S, a window is
+  equivalent to being a group. Prime checks are automatic for
+  integer bases or for window hits using only the two affine words.
+- Use: A finite list of crossings suffices for all endpoints.
+  Move the two sides of each internal crossing by reciprocal units,
+  then make one unconstrained hit. D2-S48 upgrades pointwise
+  inverses to matrix inverses in the affine return case.
+- Next: Determine when a pair with no affine returns admits the
+  real window and whether a single denominator prime suffices.
+- Artifacts: [Proof](audits/ordinary-windows.md),
+  [Lean](MatrixMortality/ResidueOrbit.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -26001,11 +26027,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-S48: One reversible orbit
+
+- Kind: structure theorem.
+- Evidence: audited; formalized stabilizer, cusp and slope steps.
+- Disposition: active.
+- Scope: Any finite rational projective alphabet. At a rational
+  point moved by the generated group with nonabelian stabilizer,
+  equality of the forward and backward orbits is equivalent to
+  the monoid being a group. An infinite-order slope in that
+  stabilizer extends the criterion to every rational point.
+- Use: Generate the stabilizer by forward loops as a group.
+  Two products differing by a swap put a fixed point in the right
+  orbit. Repeating its loop gives all reciprocal slopes. A tail
+  of translations then forces shifts of both signs.
+- Next: What happens for an infinite cyclic stabilizer of translations?
+- Artifacts: [Proof](audits/reversible-orbit.md),
+  [Lean](MatrixMortality/CuspLoop.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-S47: Incidence windows
 
 - Kind: structure theorem.
 - Evidence: audited.
-- Disposition: active.
+- Disposition: closed by [D2-D44](#d2-d44-ordinary-windows).
 - Scope: Nonaffine binary pairs spelling sx and (x−1)/t for
   coprime signed bases. A real and local window of affine point
   hits with both counts arbitrarily large gives a group and
@@ -26013,7 +26058,6 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Rescale each formal crossing independently. Replacing a
   translation at one point changes the derivative at infinity
   by a known slope. No common count ratio is needed.
-- Next: Can ordinary hits, without unbounded counts, suffice?
 - Artifacts: [Proof](audits/affine-window.md),
   [application](audits/signed-cover.md#7-the-whole-alphabet).
   Astra 6.3, elicited by @eternalism_4eva.

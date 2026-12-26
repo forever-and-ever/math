@@ -175,6 +175,7 @@
           <p>The <a href="/math/matrix_mortality/loosened_collatz/#result">loosened Collatz graph</a> has a different pair of reverse moves. Counting their order with a weighted Young diagram gives an exact incidence test at fixed counts. Cycles through arbitrarily large integers require more than a fixed number of nested repetitions.</p>
           <p>A <a href="/math/matrix_mortality/collatz_cover/#result">finite cover of diagrams</a> proves Le and Smith’s cycle conjecture. In the loosened graph, every positive integer reaches every positive integer prime to three. The reverse pair <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> has a decision procedure on all rational endpoints.</p>
           <p>A <a href="/math/matrix_mortality/rational_bands/#translation">nonzero translation and a dilation</a> among the words in a common rational chart suffice for all-endpoint decision. The dilation may have any rational slope other than <math><mn>0</mn><mo>,</mo><mo>±</mo><mn>1</mn></math>. Neither word has to be a single letter.</p>
+          <p>At a rational point moved by the generated group with nonabelian stabilizer, <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> forces every inverse to be a forward word. With opposing affine returns and the local compactness tests, a <a href="/math/matrix_mortality/reversible_orbit/#windows">window of ordinary hits</a> suffices.</p>
           <p>When <a href="/math/matrix_mortality/affine_words/#result">two forward words</a> act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in one rational coordinate, the decision extends to the entire pair. If either letter moves infinity, both inverses are themselves forward words.</p>
           <p>With <math><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> the orbit of zero is <a href="/math/matrix_mortality/negative_half/#result">exactly the dyadic rationals</a>. A ternary descent tree gives a logarithmic bound on integer walks. A <a href="/math/matrix_mortality/signed_cover/#result">two-ended diagram cover</a> gives the return from every integer and a decision on all rational endpoints, also available for the <a href="/math/matrix_mortality/negative_half/#endpoints">stretched pairs</a>.</p>
           <p>For independent slopes <math><mi>a</mi></math> and <math><mn>1</mn><mo>/</mo><mi>b</mi></math> with signed integer <math><mi>a</mi><mo>,</mo><mi>b</mi></math> of absolute value greater than one, <a href="/math/matrix_mortality/mixed_slopes/#result">a mixed word of slope <math><mo>±</mo><mn>1</mn><mo>/</mo><mn>2</mn></math></a> suffices. Larger bases work when the available digits cover the residues.</p>
@@ -958,6 +959,40 @@
                   </div>
                 </dl>
               </li>
+              <li class="module-node" data-node-id="mm/reversible-orbit">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/reversible_orbit/#result"><b>One Reversible Orbit</b></a>
+                </p>
+                <p class="module-summary">At a moved rational point with nonabelian stabilizer, equality of the forward and backward orbits forces each inverse matrix to be a forward word projectively.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/reversible_orbit/#windows">A Window of Ordinary Hits</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/ordinary-windows">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/reversible_orbit/#windows"><b>A Window of Ordinary Hits</b></a>
+                </p>
+                <p class="module-summary">A local family of hits gives all-endpoint decision with an infinite rotation and a hyperbolic word, or with two opposing affine returns and compact words at the required primes. The connecting words may be arbitrary.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/reversible_orbit/#result">One Reversible Orbit</a>, <a href="/math/matrix_mortality/rational_bands/#result">Two Gaps and Rational Digit Bands</a></dd>
+                  </div>
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/signed_cover/#result">Negative Halving from Every Integer</a></dd>
+                  </div>
+                </dl>
+              </li>
               <li class="module-node" data-node-id="mm/signed-cover">
                 <p class="module-kind">
                   <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
@@ -969,7 +1004,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Requires</dt>
-                    <dd><a href="/math/matrix_mortality/rational_bands/#result">Two Gaps and Rational Digit Bands</a></dd>
+                    <dd><a href="/math/matrix_mortality/reversible_orbit/#windows">A Window of Ordinary Hits</a></dd>
                   </div>
                 </dl>
               </li>
@@ -1060,7 +1095,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/signed_cover/#result">Negative Halving from Every Integer</a></dd>
+                    <dd><a href="/math/matrix_mortality/reversible_orbit/#windows">A Window of Ordinary Hits</a></dd>
                   </div>
                 </dl>
               </li>
