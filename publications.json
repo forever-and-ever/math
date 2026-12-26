@@ -164,6 +164,11 @@
     },
     {
       "kind": "result",
+      "source": "count_fan.html",
+      "route": "matrix_mortality/count_fan"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

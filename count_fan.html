@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Exponentially Many Words at Exact Letter Counts">
+  <meta property="og:type" content="article">
+  <title>Exponentially Many Words at Exact Letter Counts | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Exponentially Many Words at Exact Letter Counts</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Start at 25. Multiply by three tenths, or multiply by twenty thirds and add one. How many ways are there to come back?</strong>
+      <p>Write v for the number of uses of the second move and k for the excess of the first over the second. For every sufficiently large k and every multiple of three between <math><mn>1.6</mn><mi>k</mi></math> and <math><mn>1.7</mn><mi>k</mi></math> there are exponentially many returns with exactly those counts. They all give the same affine map.</p>
+      <p>More generally, at saturated targets in a family of rational affine systems, the exact counts fill a region up to bounded distance from an irrational edge. The only gaps in that region come from a finite residue test.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#edge">A hard edge</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Filling the region</a></li>
+        <li><a href="#example">Why 25?</a></li>
+        <li><a href="#branch">Two choices that always work</a></li>
+        <li><a href="#fill">From a box to each lattice point</a></li>
+        <li><a href="#ends">One map with prescribed ends</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/reverse_peaks/#scales">large-target cover</a> and <a href="/math/matrix_mortality/counterread/#compare">clean-point ceilings</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="edge">A hard edge<a class="fragment-link" href="#edge" aria-label="Link to this section">#</a></h3>
+          <p>Let A multiply by a positive fraction <math><mi>a</mi><mo>=</mo><mi>p</mi><mo>/</mo><mi>q</mi></math> below one. Let B multiply by <math><mn>2</mn><mo>/</mo><mi>a</mi></math> and add one. We ask for a word taking a positive rational x to a positive rational y.</p>
+          <p>If B occurs v times and A occurs <math><mi>k</mi><mo>+</mo><mi>v</mi></math> times, the slope is <math><msup><mi>a</mi><mrow><mi>k</mi></mrow></msup><msup><mn>2</mn><mrow><mi>v</mi></mrow></msup></math>. Every translation adds a nonnegative amount. Therefore</p>
+          <div class="formula"><math display="block"><mi>v</mi><mo>≤</mo><mi>μ</mi><mi>k</mi><mo>+</mo><msub><mi>log</mi><mn>2</mn></msub><mo>(</mo><mi>y</mi><mo>/</mo><mi>x</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><mi>μ</mi><mo>=</mo><msub><mi>log</mi><mn>2</mn></msub><mo>(</mo><mi>q</mi><mo>/</mo><mi>p</mi><mo>)</mo></math></div>
+          <p>There is also a finite obstruction. In the coordinate <math><mi>w</mi><mo>=</mo><mo>(</mo><mi>z</mi><mo>+</mo><mi>a</mi><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo></math> the two letters add offsets a and minus one. Ignore differences with denominators supported on primes dividing <math><mn>2</mn><mi>p</mi><mi>q</mi></math>. The remaining label just gets multiplied by the slope. Call a count pair eligible if this carries the label of x to the label of y.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Filling the region<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take odd coprime <math><mi>Q</mi><mo>&gt;</mo><mi>p</mi><mo>&gt;</mo><mn>1</mn></math> and <math><mi>q</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup><mi>Q</mi></math> with <math><mi>m</mi><mo>≥</mo><mn>1</mn></math>. Assume <math><mi>p</mi><mo>=</mo><mn>3</mn></math> or <math><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup><mo>≥</mo><mn>2</mn><mi>p</mi></math>.</p>
+          <p>A target is saturated if every positive source can reach it with counts arbitrarily large in any eligible residue classes, modulo any period. To test this it suffices to ask for one ordinary hit from a sufficiently high point with the same label and denominator prime to p.</p>
+          <p>For a saturated target let ρ be the infimum of <math><mi>v</mi><mo>/</mo><mi>k</mi></math> on its nonempty returns. Pick <math><mi>ρ</mi><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mi>μ</mi></math>. For any positive source with a passing label there are positive constants C and δ such that <strong>every eligible pair</strong> with positive k and</p>
+          <div class="formula"><math display="block"><mi>θ</mi><mi>k</mi><mo>≤</mo><mi>v</mi><mo>≤</mo><mi>μ</mi><mi>k</mi><mo>−</mo><mi>C</mi></math></div>
+          <p>has at least <math><msup><mn>2</mn><mrow><mi>δ</mi><mi>k</mi></mrow></msup></math> spellings. Even a fixed prefix may be prescribed, changing the constants. The theorem leaves the lower boundary and the final strip next to the upper edge open.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="example">Why 25?<a class="fragment-link" href="#example" aria-label="Link to this section">#</a></h3>
+          <p>For <math><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mn>10</mn></math> every integer above eleven is saturated. Apply A twice, then repeat A followed by B three times. This is the map</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mn>18</mn><mi>z</mi><mo>/</mo><mn>25</mn><mo>+</mo><mn>7</mn></math></div>
+          <p>It fixes 25, so <math><mi>ρ</mi><mo>≤</mo><mn>3</mn><mo>/</mo><mn>2</mn></math>. The label coordinate of 25 is <math><mn>253</mn><mo>/</mo><mn>7</mn></math>. Modulo seven the first multiplier is one and the second has order three. Thus v must be a multiple of three, and this is the entire eligibility test.</p>
+          <p>Since <math><mn>1.7</mn><mo>&lt;</mo><msub><mi>log</mi><mn>2</mn></msub><mo>(</mo><mn>10</mn><mo>/</mo><mn>3</mn><mo>)</mo></math>, the region in the opening example stays inside the theorem for all sufficiently large k.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="branch">Two choices that always work<a class="fragment-link" href="#branch" aria-label="Link to this section">#</a></h3>
+          <p>Take a high backwards point whose denominator is prime to p. We can undo <em>either of two different words</em> of exactly the same counts and keep that denominator property. Both predecessors are higher still.</p>
+          <p>At numerator three, the finite test reads up to seventeen trits. Keep two tables of possible sums: one for at least one spelling and one for at least two. When merging choices, every overlap of the first tables goes into the second. At sixteen trits one pair of residues still fails. At seventeen none do.</p>
+          <p>Each split gives two different suffixes of equal length. Along every branch the logarithm of real size follows an irrational rotation, sampled with bounded gaps. A <a href="/math/matrix_mortality/reverse_peaks/#scales">large-target argument</a> supplies a prefix within a bounded number of additional steps on that branch.</p>
+          <p>This gives exponentially many words in a bounded box of counts near any sufficiently distant position along the edge. At least one pair in the box gets an exponential share.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="fill">From a box to each lattice point<a class="fragment-link" href="#fill" aria-label="Link to this section">#</a></h3>
+          <p>To hit one requested pair, aim earlier along the edge. Leave room to append copies of two return words with different count ratios.</p>
+          <p>The two return vectors span a lattice of finite index. A bounded list of other returns takes care of its residue classes. Choose the starting box so the remaining vector lies well inside the angle between the first two returns. Its coefficients are then nonnegative integers. Appending those words keeps every spelling distinct.</p>
+          <p>An irrational edge also rules out a semilinear description of the count set. In a finite union of linear sets, every nonzero period would have to lose a strictly positive amount of log slope. Arbitrarily long hits could not stay in a fixed strip along the edge.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="ends">One map with prescribed ends<a class="fragment-link" href="#ends" aria-label="Link to this section">#</a></h3>
+          <p>Give any finite list of prefix and suffix pairs. One affine map can be spelled with <em>each</em> pair as its two ends, with exponentially many choices for the middle.</p>
+          <p>Use a source and a high target of label zero. Apply each prefix and undo each suffix. For a high enough original target all resulting targets are saturated. Choose common total counts, allowing for the bounded changes at the ends. The slope and the image of the original source fix the whole map.</p>
+          <p>In particular every group element is a fraction of positive words with the inverse on either prescribed side.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/count-fan.md">proof</a> includes the two-spelling calculation, the uniform argument along all branches and the exact lattice correction.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CountFan.lean">Lean</a> checks the error bound in the correction, the signs of the coefficients and the obstruction to semilinearity.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -602,6 +602,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S53`](#d2-s53-exact-counts) | structure theorem | exponential multiplicity at every eligible lattice point inside an affine count region up to bounded distance from the irrational edge | formalized strip and correction bounds; audited with exact cover | active |
 | [`D2-S52`](#d2-s52-opposite-reading) | structure theorem | the remaining reduced 3/q family is equivalent to a trit comparison and restricted visits, deterministic except at ten | formalized contraction and table separation; audited with exact residues | active |
 | [`D2-S51`](#d2-s51-forced-trit) | structure theorem | for slopes 3/q and 2q/3 with q ≥ 22 twice an odd number and prime to three, word reachability is equivalent to the trit orbit and exit problems | formalized parser; audited and checked cover | active |
 | [`D2-S50`](#d2-s50-frozen-powers) | structure theorem | polynomial powers of simple-spectrum matrices can be frozen in parametric identities even with arbitrary fixed nesting | audited | active |
@@ -26244,6 +26245,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S53: Exact counts
+
+- Kind: structure theorem.
+- Evidence: formalized obstruction to semilinearity and bounds
+  for lattice correction; audited with exact two-spelling cover.
+- Disposition: active.
+- Scope: Positive endpoints at slopes p/q and 2q/p, q = 2ᵐQ,
+  odd coprime Q > p > 1, m ≥ 1, with p = 3 or 2ᵐ ≥ 2p.
+  At saturated targets all eligible count pairs in the indicated
+  region have exponentially many spellings. The count set is
+  not semilinear. Any finite list of prescribed end pairs fits
+  one map at common counts.
+- Use: A backwards binary tree reaches a compact phase set on
+  every branch with bounded gaps. Two returns and a finite
+  residue correction turn near-edge hits into exact counts.
+- Next: At nonsaturated targets, what languages of successful
+  words remain? How far does common divisibility of positive
+  words extend without a binary digit band?
+- Artifacts: [Proof and check](audits/count-fan.md),
+  [Lean](MatrixMortality/CountFan.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S52: Opposite reading

@@ -737,6 +737,21 @@
       "relations": []
     },
     {
+      "id": "mm/count-fan",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Exponentially Many Words at Exact Letter Counts",
+      "summary": "At saturated positive targets for slopes p/q and 2q/p with q = 2ᵐQ, m ≥ 1, odd coprime Q > p > 1 and p = 3 or 2ᵐ ≥ 2p, every eligible count pair in the stated region has exponentially many spellings.",
+      "href": "/math/matrix_mortality/count_fan/#result",
+      "requires": [
+        "mm/counterread"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1472,6 +1487,7 @@
         "mm/forced-trit",
         "mm/trit-sieve",
         "mm/counterread",
+        "mm/count-fan",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

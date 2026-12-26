@@ -526,6 +526,12 @@ cut. At ten four digits at five leave only the choice between
 no translation and one. Can two choices persist on a recurrent
 path? Does a rational point exactly on the minimum cost graph
 ever admit an infinite positive reading but no periodic tail?
+[D2-S53](SALVAGE.md#d2-s53-exact-counts) gives exponential
+multiplicity right up to a bounded distance from an irrational
+edge at saturated targets. The same map can be spelled with
+each of finitely many prescribed pairs of ends. What word
+languages occur on the other side of the saturation test?
+Do common multiples survive without the full binary digits?
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

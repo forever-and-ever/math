@@ -632,6 +632,14 @@ of extra slots at a join. Table generation is a separate
 calculation. The oracle equivalences are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [exact letter counts](audits/count-fan.md),
+[CountFan](MatrixMortality/CountFan.lean) checks the strip
+obstruction for semilinear sets, the error after subtracting
+a near-edge pair and a coset representative, and the signs
+in the return basis. The seventeen-trit check is separate.
+The multiplicity and lattice arguments are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.
