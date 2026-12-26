@@ -45,6 +45,8 @@ can produce the missing residue when n is a unit. Nevertheless
 **all** the pairs (1) with n = 2, r = ±3, e ≥ 3 are covered.
 The point is to fill an interval in every admissible class and
 exclude sources outside the classes by a separate argument.
+At e = 2 this example is covered by a
+[ternary reserve table](ternary-debt.md).
 
 ## 2. A digit theorem
 

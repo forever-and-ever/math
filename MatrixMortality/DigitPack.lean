@@ -13,29 +13,34 @@ namespace MatrixMortality.DigitPack
 
 variable {ι : Type*} {v : ℤ} {W : ι → ι → ℕ → ℤ → Prop}
 
-/-- A path can read any residue, and two paths can realize any
-difference. The terminal vertex in the second condition is shared. -/
-structure System (v : ℤ) (W : ι → ι → ℕ → ℤ → Prop) : Prop where
+/-- An allowed carry can be read to any depth. The common terminal
+vertex in the difference condition need not accept the same carries. -/
+structure System (v : ℤ) (W : ι → ι → ℕ → ℤ → Prop) (allowed : ι → ℤ → Prop) : Prop where
   append : ∀ {i j l : ι} {n k : ℕ} {a b : ℤ},
     W i j n a → W j l k b → W i l (n+k) (a+v^n*b)
-  read : ∀ (i : ι) (n : ℕ) (t : ℤ), ∃ j a m, W i j n a ∧ t = a+v^n*m
+  read : ∀ (i : ι) (n : ℕ) (t : ℤ), allowed i t → ∃ j a m, W i j n a ∧ t = a+v^n*m
   pair : ∀ (i j : ι) (t : ℤ), ∃ n l a, W i l n a ∧ W j l n (a+t)
 
-/-- Synchronize any finite list of initial vertices and carries. -/
-theorem pack (sys : System v W) (root : ι) (S : Finset (ι × ℤ)) :
-    ∃ n c j, ∀ x ∈ S, W x.1 j n (c+x.2) := by
+/-- Synchronize a finite list of vertex-carry pairs by a translation
+that does not disturb the low residues. -/
+theorem pack {allowed : ι → ℤ → Prop} {L : ℕ} (sys : System v W allowed)
+    (stable : ∀ i t c, allowed i t → allowed i (t+v^L*c))
+    (root : ι) (S : Finset (ι × ℤ)) (ok : ∀ x ∈ S, allowed x.1 x.2) :
+    ∃ n ≥ L, ∃ c j, ∀ x ∈ S, W x.1 j n (x.2+v^L*c) := by
   classical
   induction S using Finset.induction_on with
-  | empty => exact ⟨0,0,root,by simp⟩
+  | empty => exact ⟨L, le_rfl, 0, root, by simp⟩
   | @insert x S _ ih =>
-    obtain ⟨n,c,j,batch⟩ := ih
-    obtain ⟨i,b,m,hb,eq⟩ := sys.read x.1 n (c+x.2)
+    obtain ⟨n, large, c, j, batch⟩ := ih (fun y hy => ok y (Finset.mem_insert_of_mem hy))
+    have valid := stable x.1 x.2 c (ok x (Finset.mem_insert_self _ _))
+    obtain ⟨i,b,m,hb,eq⟩ := sys.read _ n _ valid
     obtain ⟨k,l,a,u,w⟩ := sys.pair j i m
-    refine ⟨n+k,c+v^n*a,l,fun y hy => ?_⟩
+    obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le large
+    refine ⟨L+r+k, by omega, c+v^r*a, l, fun y hy => ?_⟩
+    rw [mul_add, ← mul_assoc, ← pow_add, ← add_assoc]
     rcases Finset.mem_insert.mp hy with same | old
-    · rw [same, add_right_comm, eq, add_assoc, add_comm (_*m), ← mul_add]
+    · rw [same, eq, add_assoc b, ← mul_add, add_comm m a]
       exact sys.append hb w
-    · rw [add_right_comm]
-      exact sys.append (batch y old) u
+    · exact sys.append (batch y old) u
 
 end MatrixMortality.DigitPack

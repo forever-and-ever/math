@@ -554,6 +554,7 @@ file owns the mathematical stock.
 | [`D2-D37`](#d2-d37-grid-points-inside-the-shell) | generic decision | all sources at once for a density-one set of targets inside the affine benchmark shell | formalized inequalities; audited algorithm | active |
 | [`D2-D38`](#d2-d38-quadratic-hits) | decidable stratum | bit-polynomial search under finite block comparisons; quadratic length is sharp | formalized witness; audited algorithm | active |
 | [`D2-D39`](#d2-d39-rational-bands) | decidable stratum | two-gap dichotomy and rational bands; one translation word and one genuine dilation suffice | formalized recurrence, digit strip and simulation; audited decision | active |
+| [`D2-D40`](#d2-d40-ternary-reserve) | decidable stratum | ternary exponent two outside six high-delay unit classes, including words in a binary alphabet | formalized table transfer; finite check and audited decision | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25199,6 +25200,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   [recurrence](MatrixMortality/GapFork.lean),
   [strip](MatrixMortality/RationalStrip.lean),
   [simulation](MatrixMortality/DigitLift.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D40: Ternary reserve
+
+- Kind: decidable stratum.
+- Evidence: formalized from the reserve table through the exact
+  positive words; finite check of the tables and audited decision.
+- Disposition: active.
+- Scope: Two noncommuting affine words of slopes n and 1/(±3n²) with
+  |n| > 1 integral and prime to three. Exclude ν = v₃(n+1) ≥ 6 with
+  (n+1)/3^ν in ±2, ±4 or ±245 modulo 729. All rational endpoints
+  are decidable for the entire binary alphabet.
+- Use: Charge the sign changes hiding in the delay, clip excess
+  height by six and pack legal carries by balanced differences.
+- Next: Cover the exceptional unit classes or find a failure of
+  bounded reserve. Lower the budget to one.
+- Artifacts: [Proof](audits/ternary-debt.md),
+  [check](tools/certify_ternary_debt.py),
+  [paths](MatrixMortality/TernaryDebt.lean),
+  [table transfer](MatrixMortality/TernaryTable.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

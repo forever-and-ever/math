@@ -69,16 +69,18 @@ theorem reset (wide : 1 < v) (bp : 0 ≤ B) (full : Full v D B)
     (diff : Differences v D) (S : Finset ℤ) :
     ∃ n c, ∀ t ∈ S, Block v D n (c+t) := by
   let W : Unit → Unit → ℕ → ℤ → Prop := fun _ _ => Block v D
-  have sys : DigitPack.System v W := by
+  have sys : DigitPack.System v W (fun _ _ => True) := by
     refine ⟨fun {_ _ _ _ _ _ _} p q => Block.append p q, ?_, ?_⟩
-    · intro _ n t
+    · intro _ n t _
       obtain ⟨a,m,h,eq,_⟩ := representative wide bp full n t
       exact ⟨(),a,m,h,eq⟩
     · intro _ _ t
       obtain ⟨n,a,u,w⟩ := diff t
       exact ⟨n,(),a,u,w⟩
-  obtain ⟨n,c,_,pack⟩ := DigitPack.pack sys () (S.image fun t => ((),t))
-  exact ⟨n,c,fun t ht => pack ((),t) (Finset.mem_image.mpr ⟨t,ht,rfl⟩)⟩
+  obtain ⟨n, _, c, _, pack⟩ := DigitPack.pack (L := 0) sys (by simp) ()
+    (S.image fun t => ((),t)) (by simp)
+  refine ⟨n, c, fun t ht => ?_⟩
+  simpa [W, add_comm] using pack ((),t) (Finset.mem_image.mpr ⟨t,ht,rfl⟩)
 
 private theorem carry (wide : 1 < v) (bp : 0 ≤ B) (full : Full v D B)
     {c : ℤ} (pack : ∀ t ∈ Finset.Icc (-B) (B+1), Block v D k (c+t))

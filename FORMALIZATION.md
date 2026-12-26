@@ -522,6 +522,16 @@ the difference and coverage conditions. The matrix Fourier proof
 of differences and the affine applications are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [ternary reserve](audits/ternary-debt.md),
+[TernaryDebt](MatrixMortality/TernaryDebt.lean) realizes every
+balanced difference and pays off a path after packing restricted
+carries. [TernaryTable](MatrixMortality/TernaryTable.lean) proves
+that a periodic reserve table yields a band of forward words,
+including their exact action and counts. The sign compression
+and endpoint transfer are paper proofs; the [table check](tools/certify_ternary_debt.py)
+is an external finite calculation.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

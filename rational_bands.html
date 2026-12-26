@@ -28,6 +28,7 @@
         <li><a href="#group">When the buttons can undo each other</a></li>
         <li><a href="#translation">A translation hidden inside words</a></li>
         <li><a href="#prime">An expansion and a contraction</a></li>
+        <li><a href="#ternary">Two steps in base three</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proof">Proof and verification</a></li>
@@ -84,12 +85,21 @@
           <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>11</mn><mn>23</mn></mfrac><mo>−</mo><mfrac><mn>12</mn><mrow><mn>529</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
           <p>The word <math><msup><mi>Y</mi><mn>2</mn></msup><mi>X</mi><mi>Y</mi></math> acts as <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>/</mo><mn>24</mn><mo>+</mo><mn>265</mn><mo>/</mo><mn>552</mn></math>. In the reverse question the <a href="/math/matrix_mortality/digit_band/#result">admissible digits</a> fill a band even though one residue modulo three is missing. The original buttons generate a group.</p>
         </section>
+        <section class="fragment-section">
+          <h3 id="ternary">Two steps in base three<a class="fragment-link" href="#ternary" aria-label="Link to this section">#</a></h3>
+          <p>For slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mo>±</mo><mn>3</mn><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo></math> the exponent two works beyond the prime bound above. Again assume <math><mi>n</mi></math> is an integer of absolute value above one and prime to three. Write <math><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>3</mn><mi>ν</mi></msup><mi>u</mi></math> with <math><mi>u</mi></math> prime to three. The decision for the whole binary alphabet holds outside</p>
+          <div class="formula"><math display="block"><mi>ν</mi><mo>≥</mo><mn>6</mn><mspace width="1em"></mspace><mtext>and</mtext><mspace width="1em"></mspace><mi>u</mi><mo>≡</mo><mo>±</mo><mn>2</mn><mo>,</mo><mo>±</mo><mn>4</mn><mo>,</mo><mo>±</mo><mn>245</mn><mspace width="0.5em"></mspace><mo>(</mo><mi>mod</mi><mspace width="0.25em"></mspace><mn>729</mn><mo>)</mo><mo>.</mo></math></div>
+          <p>The excluded set has density <math><mn>1</mn><mo>/</mo><mn>59049</mn></math> among all integers. For example the theorem covers the slopes two and one twelfth.</p>
+          <p>Think of each step as depositing two expansion letters into a reserve. A digit that cannot be read right away can borrow against that reserve. The cost of the next choice can depend on signs far ahead in the input. Instead of tabulating a long string of signs, count its sign changes and keep just the first few signs, the last sign and a few following ternary digits. Shifting the string removes one possible sign change and adds one. We can charge for both without seeing the middle.</p>
+          <p>This reads the desired offset modulo arbitrarily high powers of three. There are only finitely many possible carries left over. Balanced ternary gives two paths with any requested difference, so one common extension can absorb all those carries and repay the reserve. The words hit the target exactly.</p>
+        </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/rational-bands.md">Full proof</a>.</p>
           <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapFork.lean">gap recurrence</a> under the compactness and expansion hypotheses, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RationalStrip.lean">integer strip and minimum</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitLift.lean">rational simulation</a>. The circle geometry, limit arguments, local preparation, formal return and orbit deductions are paper proofs.</p>
+          <p>For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/ternary-debt.md">ternary bound</a>, Lean proves that a <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TernaryTable.lean">valid reserve table gives exact words</a>. A separate <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_ternary_debt.py">finite check</a> verifies the table inequalities. The reduction to finitely many states and the decision argument are on paper.</p>
         </section>
       </details>
     </article></main>
