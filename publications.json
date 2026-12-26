@@ -154,6 +154,11 @@
     },
     {
       "kind": "result",
+      "source": "trit_sieve.html",
+      "route": "matrix_mortality/trit_sieve"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

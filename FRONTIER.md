@@ -515,8 +515,13 @@ questions about a single orbit: point visits and upper exit.
 A rational survivor without a repeat would answer the periodic
 address question negatively for a rational affine attractor.
 Can the accumulated excess of twos over zeros tend to infinity
-on such an orbit? At q = 10, 14 look for alternate cuts that
-force a smaller real ceiling.
+on such an orbit?
+[D2-D53](SALVAGE.md#d2-d53-one-list-for-all-sources) gives one
+exceptional list for all sources, with power savings even at
+q = 10, 14. Only six and five first cuts respectively survive
+a comparison of the costs at nine trits. At q = 14 try reading
+from the other end with residues at seven. At q = 10 look for
+a way to distinguish the zero and one translation cases.
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Exceptional List for All Sources">
+  <meta property="og:type" content="article">
+  <title>One Exceptional List for All Sources | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Exceptional List for All Sources</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>For most rational targets we can decide reachability from every source.</strong>
+      <p>Take two rational affine maps with distinct centres and slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math>. Fix <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> twice an odd number and prime to three. This is the remaining denominator type in the reduced family.</p>
+      <p>There are order <math><msup><mi>H</mi><mrow><mn>2</mn></mrow></msup></math> targets up to height H. For <math><mi>q</mi><mo>≥</mo><mn>22</mn></math> the algorithm sets aside only <math><mi>O</mi><mo>(</mo><msup><mi>H</mi><mrow><mn>24</mn><mo>/</mo><mn>25</mn></mrow></msup><mo>)</mo></math> of them. Even at <math><mi>q</mi><mo>=</mo><mn>10</mn></math> and <math><mi>q</mi><mo>=</mo><mn>14</mn></math> the bounds are <math><mi>O</mi><mo>(</mo><msup><mi>H</mi><mrow><mn>7</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>)</mo></math> and <math><mi>O</mi><mo>(</mo><msup><mi>H</mi><mrow><mn>5</mn><mo>/</mo><mn>4</mn></mrow></msup><mo>)</mo></math>. The list need not be empty.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#setup">Why count targets?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The bounds</a></li>
+        <li><a href="#minima">Competing ways to read the same trit</a></li>
+        <li><a href="#count">Charging for a narrow interval</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/forced_trit/#exit">high-point test</a> and the <a href="/math/matrix_mortality/dyadic_toll/#crossing">last crossing</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="setup">Why count targets?<a class="fragment-link" href="#setup" aria-label="Link to this section">#</a></h3>
+          <p>For two invertible matrices and a third of rank one, mortality asks for a word taking the image of the third matrix to its kernel. Knowing the kernel can settle which algorithm to use before we are told the image.</p>
+          <p>Take the two affine maps in the form</p>
+          <div class="formula"><math display="block"><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi><mo>,</mo><mspace width="1em"/><mi>B</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>z</mi><mo>/</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mi>q</mi></math></div>
+          <p>In the hard case we search backwards from a positive target. Call a rational clean if its denominator is prime to three. At a sufficiently high clean point the <a href="/math/matrix_mortality/reverse_peaks/#scales">large-target cover</a> supplies an actual word whenever the finite residue test passes.</p>
+          <p>The other possibility is to read backwards for a long time without getting high. Each <a href="/math/matrix_mortality/dyadic_toll/#crossing">cut at the last crossing</a> then limits the real size and fixes one more trit.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The bounds<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> twice an odd number and prime to three. Use two rational affine maps of distinct finite centres with slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math>. Height is the larger absolute coordinate of a primitive integer representative of a rational line.</p>
+          <p><strong>Up to height H one can list exceptions and decide reachability everywhere else.</strong> Any rational projective source is allowed. The list is independent even of congruences and lower bounds imposed on both letter counts. Its size is</p>
+          <ul><li><math><mi>O</mi><mo>(</mo><msup><mi>H</mi><mrow><mn>7</mn><mo>/</mo><mn>5</mn></mrow></msup><mo>)</mo></math> for <math><mi>q</mi><mo>=</mo><mn>10</mn></math>,</li><li><math><mi>O</mi><mo>(</mo><msup><mi>H</mi><mrow><mn>5</mn><mo>/</mo><mn>4</mn></mrow></msup><mo>)</mo></math> for <math><mi>q</mi><mo>=</mo><mn>14</mn></math>,</li><li><math><mi>O</mi><mo>(</mo><msup><mi>H</mi><mrow><mn>24</mn><mo>/</mo><mn>25</mn></mrow></msup><mo>)</mo></math> for <math><mi>q</mi><mo>≥</mo><mn>22</mn></math>.</li></ul>
+          <p>Outside the list, a yes answer has a certificate checkable in polynomial time in the input bit length. Either a finite test suffices, possibly after a short backwards path, or we can exhibit a short hit. Repetitions fixing an endpoint or zero can be recorded by their counts.</p>
+          <p>For other reduced denominators the <a href="/math/matrix_mortality/twin_addresses/#result">odd case</a> and <a href="/math/matrix_mortality/dyadic_toll/#result">multiples of four</a> give a decision without exceptions.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="minima">Competing ways to read the same trit<a class="fragment-link" href="#minima" aria-label="Link to this section">#</a></h3>
+          <p>From twenty-two on, a <a href="/math/matrix_mortality/forced_trit/#why">single trit</a> forces the entire cut. At ten and fourteen there are competitors.</p>
+          <p>For example take <math><mi>q</mi><mo>=</mo><mn>10</mn></math>. Two cuts have forward actions</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mn>23</mn><mo>/</mo><mn>10</mn><mo>+</mo><mn>6</mn><mi>z</mi><mo>/</mo><mn>5</mn><mo>,</mo><mspace width="2em"/><mi>z</mi><mo>↦</mo><mn>28</mn><mo>/</mo><mn>5</mn><mo>+</mo><mn>12</mn><mi>z</mi><mo>/</mo><mn>5</mn></math></div>
+          <p>Both give residue two at three on clean inputs. If we look only at real size the first seems cheaper. But the two inverses leave different residues for the next cut.</p>
+          <p>For each string of trits compute two minima. Start at the far end with zero, or with a real ceiling of eleven. For each possible cut take its forward image of the previous bound, keeping the cheapest compatible value at each residue. Allow eleven itself as an option for the upper bound.</p>
+          <p>At nine trits even the largest upper bound is strictly below eleven. This justifies the ceiling: starting above it, we can undo a block and move farther above it, repeatedly. Comparing the two bounds leaves only six possible cuts at ten and five at fourteen in a long reading.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="count">Charging for a narrow interval<a class="fragment-link" href="#count" aria-label="Link to this section">#</a></h3>
+          <p>A cut with v translated letters has forward slope <math><msup><mn>2</mn><mrow><mi>v</mi></mrow></msup><mi>a</mi></math>. It also fixes one trit. Thus it changes the real width divided by the spacing of the rational points by a factor</p>
+          <div class="formula"><math display="block"><mi>r</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>v</mi></mrow></msup><mo>/</mo><mi>q</mi></math></div>
+          <p>The spacing argument works across <em>different</em> denominators. If two rationals clean at three agree through n trits, their cross product difference is a multiple of <math><msup><mn>3</mn><mrow><mi>n</mi></mrow></msup></math>. Unless the points coincide, this gives a lower bound for their real separation. The proof accounts separately for the short initial approach to a clean point.</p>
+          <p>Some cuts make r larger than one. Instead of charging for each separately, keep five successive cuts in memory and check which sixth cuts can follow. Weight each transition by an upper bound on <math><msup><mi>r</mi><mi>σ</mi></msup></math>, where σ is half the claimed exponent.</p>
+          <p>Over 120 steps the sum of product weights drops by at least half, from every starting window. Keep splitting until each remaining interval with its given trits can contain at most one target. The total number of splits is controlled by the initial budget, of order <math><msup><mi>H</mi><mrow><mn>2</mn><mi>σ</mi></mrow></msup></math>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/trit-sieve.md">proof</a> includes the exact trit tables algorithm and weight checks, the treatment of all denominators and the certificate bounds.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TritSieve.lean">Lean</a> checks the determinant estimate, budget propagation, stopping condition, branching bound and the weights from twenty-two on.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

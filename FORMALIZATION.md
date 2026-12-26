@@ -616,6 +616,14 @@ bounded cover is checked separately in Python. The two oracle
 reductions and rational address argument are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [exceptional targets](audits/trit-sieve.md),
+[TritSieve](MatrixMortality/TritSieve.lean) verifies determinant
+separation, propagation and stopping of the rational budget,
+the tree bound and the weights at q ≥ 22. The exact checks for
+q = 10, 14 are separate. The word decomposition, all-denominator
+bound and decision with short certificates are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

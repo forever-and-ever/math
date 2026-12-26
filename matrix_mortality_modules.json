@@ -707,6 +707,21 @@
       "relations": []
     },
     {
+      "id": "mm/trit-sieve",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Exceptional List for All Sources",
+      "summary": "For reduced slopes 3/q and 2q/3 at distinct centres with q > 3 twice an odd number, decide all sources and count tests off O(H^(7/5)) projective targets up to height H, with a sublinear list for q ≥ 22.",
+      "href": "/math/matrix_mortality/trit_sieve/#result",
+      "requires": [
+        "mm/forced-trit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1440,6 +1455,7 @@
         "mm/twin-addresses",
         "mm/dyadic-toll",
         "mm/forced-trit",
+        "mm/trit-sieve",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

@@ -568,6 +568,7 @@ file owns the mathematical stock.
 | [`D2-D50`](#d2-d50-cheap-blocks) | decidable stratum | a finite local test for positive affine slopes; in particular p/2ᵐ and 2ᵐ⁺¹/p for p = 3, 5, 7 below unit first slope | formalized linear ceiling and path bound; audited | active |
 | [`D2-D51`](#d2-d51-twin-addresses) | decidable stratum | positive affine slopes 3/q and 2q/3 at every odd q > 3 prime to three | formalized word and insertion identities; finite checks and audited decision | active |
 | [`D2-D52`](#d2-d52-last-crossings) | decidable stratum | positive affine slopes p/(2ᵐQ) and 2ᵐ⁺¹Q/p for odd coprime Q > p > 1 and 2ᵐ > p | formalized last-step price and chain bound; audited | active |
+| [`D2-D53`](#d2-d53-one-list-for-all-sources) | generic decision | all sources with count tests off a power-saving list of projective targets for slopes 3/q and 2q/3 at reduced q twice an odd number | formalized grid and budget estimates; audited with exact weights | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25491,9 +25492,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   count level. Its real contribution bounds the total increase
   of binary depth, even when the real rate comparison fails.
 - Next: At p = 3 and m = 1, [D2-S51](#d2-s51-forced-trit)
-  forces the ternary reading for Q ≥ 11. Handle Q = 5, 7.
+  forces the ternary reading for Q ≥ 11. [D2-D53](#d2-d53-one-list-for-all-sources)
+  bounds the choices at Q = 5, 7.
 - Artifacts: [Proof](audits/dyadic-toll.md),
   [Lean](MatrixMortality/DyadicToll.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D53: One list for all sources
+
+- Kind: generic decision.
+- Evidence: formalized determinant and budget bounds and large-q
+  weights; audited with separate exact calculations.
+- Disposition: active.
+- Scope: Distinct affine centres, slopes 3/q and 2q/3, q > 3 twice
+  an odd number and prime to three. Every source and all count
+  tests off O(H^δ) projective targets of height at most H, with
+  δ = 7/5, 5/4, 24/25 at q = 10, 14, ≥ 22 respectively.
+- Use: At nine trits the two small denominators keep six and five
+  cut types. Testing six consecutive cuts makes the weighted sum
+  contract even when one cut increases the real width per trit.
+  Integer determinants count targets of all denominators together.
+- Next: Read back a surviving chain from the other prime. At
+  q = 14 can residues at seven force the previous cut?
+- Artifacts: [Proof and check](audits/trit-sieve.md),
+  [Lean](MatrixMortality/TritSieve.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
