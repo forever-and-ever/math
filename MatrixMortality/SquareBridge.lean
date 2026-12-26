@@ -27,23 +27,6 @@ def SquareSieve : Prop :=
 
 variable {M R b j s : ℕ} {d e x y : ℤ}
 
-theorem coprimeOfMod (mod : x ≡ y [ZMOD d]) (unit : IsCoprime x d) :
-    IsCoprime y d := by
-  obtain ⟨k, hk⟩ := Int.modEq_iff_add_fac.mp mod
-  rw [hk]
-  exact unit.add_mul_left_left k
-
-theorem merge (cop : IsCoprime d e) (hd : x ≡ y [ZMOD d]) (he : x ≡ y [ZMOD e]) :
-    x ≡ y [ZMOD d * e] :=
-  Int.modEq_iff_dvd.mpr (cop.mul_dvd (Int.modEq_iff_dvd.mp hd) (Int.modEq_iff_dvd.mp he))
-
-theorem crt (cop : IsCoprime d e) (x y : ℤ) :
-    ∃ z : ℤ, z ≡ x [ZMOD d] ∧ z ≡ y [ZMOD e] := by
-  obtain ⟨i, k, h⟩ := cop
-  refine ⟨x + d * (i * (y - x)), Int.modEq_add_fac_self, ?_⟩
-  refine Int.modEq_iff_add_fac.mpr ⟨k * (y - x), ?_⟩
-  linear_combination (x - y) * h
-
 theorem primeAvoids {p : ℕ} (prime : p.Prime) (nz : x ≠ 0) (large : x.natAbs < p) :
     IsCoprime x (p : ℤ) := by
   have clean := prime.coprime_iff_not_dvd.mpr
@@ -144,7 +127,9 @@ theorem transfer (sieve : SquareSieve) (level : 0 < M)
     unfold F
     positivity
   obtain ⟨L, lp, avoid, select⟩ := packet sieve level _ live
-  obtain ⟨D, dp, ld, away, liftD⟩ := powerWindow base step lp avoid j
+  have cop : L.Coprime (b * (2 * F)) := by simpa only [mul_left_comm, mul_assoc] using avoid
+  obtain ⟨D, dp, ld, clear, liftD⟩ := powerWindow base step lp cop j
+  have away : D.Coprime (2 * b * F) := by simpa only [mul_left_comm, mul_assoc] using clear
   have free : IsCoprime (D : ℤ) (2 * (b : ℤ) * (M * (R : ℤ) * (u*v) * (v * (b : ℤ)^j - u))) := by
     simpa [Int.isCoprime_iff_nat_coprime, Int.natAbs_mul, F] using away
   have dMR := free.of_mul_right_right.of_mul_right_left.of_mul_right_left

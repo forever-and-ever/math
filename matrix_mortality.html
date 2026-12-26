@@ -182,6 +182,7 @@
           <p>When <a href="/math/matrix_mortality/affine_words/#result">two forward words</a> act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in one rational coordinate, the decision extends to the entire pair. If either letter moves infinity, both inverses are themselves forward words.</p>
           <p>With <math><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> the orbit of zero is <a href="/math/matrix_mortality/negative_half/#result">exactly the dyadic rationals</a>. A ternary descent tree gives a logarithmic bound on integer walks. A <a href="/math/matrix_mortality/signed_cover/#result">two-ended diagram cover</a> gives the return from every integer and a decision on all rational endpoints, also available for the <a href="/math/matrix_mortality/negative_half/#endpoints">stretched pairs</a>.</p>
           <p>For independent slopes <math><mi>a</mi></math> and <math><mn>1</mn><mo>/</mo><mi>b</mi></math> with signed integer <math><mi>a</mi><mo>,</mo><mi>b</mi></math> of absolute value greater than one, <a href="/math/matrix_mortality/mixed_slopes/#result">a mixed word of slope <math><mo>±</mo><mn>1</mn><mo>/</mo><mn>2</mn></math></a> suffices. Larger bases work when the available digits cover the residues.</p>
+          <p>Allow arbitrary rational slopes, one contracting and one expanding in absolute value. With a negative letter, <a href="/math/matrix_mortality/turning_digits/#result">a mixed word of absolute slope two or one half</a> suffices. For instance, <math><mn>5</mn><mi>x</mi><mo>/</mo><mn>6</mn></math> and <math><mn>1</mn><mo>−</mo><mn>12</mn><mi>x</mi><mo>/</mo><mn>5</mn></math> join every pair in <math><mi>ℤ</mi><mo>[</mo><mn>1</mn><mo>/</mo><mn>30</mn><mo>]</mo></math>.</p>
           <p>In <a href="/math/matrix_mortality/digit_crossing/#result">squarefree bases above two</a>, digit words <math><mi>x</mi><mo>↦</mo><mi>q</mi><mi>x</mi><mo>−</mo><mi>d</mi></math> meeting every residue and one image of infinity in a computable interval force both inverses. Other bases admit an additional finite prime test.</p>
           <p>Even with <a href="/math/matrix_mortality/digit_debt/#result">one missing digit</a>, a block test decides the slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>p</mi><msup><mi>n</mi><mrow><mi>p</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>)</mo></math> for a density-one set of integers <math><mi>n</mi><mo>≡</mo><mn>1</mn></math> modulo any fixed prime <math><mi>p</mi><mo>≥</mo><mn>17</mn></math>.</p>
           <p>For coprime signed integers <math><mi>n</mi><mo>,</mo><mi>r</mi></math> of absolute value above one, <a href="/math/matrix_mortality/digit_band/#result">all endpoints are decidable</a> for slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>r</mi><msup><mi>n</mi><mi>e</mi></msup><mo>)</mo></math> once <math><mi>e</mi></math> exceeds a bound depending only on <math><mo>|</mo><mi>r</mi><mo>|</mo></math>. In prime base a matrix Fourier argument lowers the bound. The <a href="/math/matrix_mortality/rational_bands/#ternary">ternary reserve argument</a> covers exponent two outside six residue classes of the unit part of <math><mi>n</mi><mo>+</mo><mn>1</mn></math> at high powers of three. For <math><mn>1</mn><mo>&lt;</mo><mo>|</mo><mi>n</mi><mo>|</mo><mo>≤</mo><mn>32</mn></math> prime to three, <a href="/math/matrix_mortality/rational_bands/#landing">exponent one suffices</a> in either signed ternary base.</p>
@@ -1044,7 +1045,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/signed_cover/#result">Negative Halving from Every Integer</a></dd>
+                    <dd><a href="/math/matrix_mortality/signed_cover/#result">Negative Halving from Every Integer</a>, <a href="/math/matrix_mortality/turning_digits/#result">Turning the Digits Backwards</a></dd>
                   </div>
                 </dl>
               </li>
@@ -1079,6 +1080,21 @@
                   <div>
                     <dt>Used by</dt>
                     <dd><a href="/math/matrix_mortality/digit_crossing/#result">Complete Digits and a Crossing</a>, <a href="/math/matrix_mortality/digit_debt/#result">Borrowing Missing Digits</a>, <a href="/math/matrix_mortality/digit_band/#result">A Band in Every Admissible Class</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/turning-digits">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/turning_digits/#result"><b>Turning the Digits Backwards</b></a>
+                </p>
+                <p class="module-summary">For independent rational affine slopes of opposite real growth, one negative, a mixed word of absolute slope two or one half suffices. A binary pair moving infinity with these returns is a group for either sign.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/reversible_orbit/#windows">A Window of Ordinary Hits</a></dd>
                   </div>
                 </dl>
               </li>

@@ -487,6 +487,16 @@ calculation unnecessary. For independent slopes a and 1/b with
 integer a,b, a mixed word of slope ±1/2 suffices, with no restriction
 to primes two and three. In other bases even digits with large gaps
 suffice if they cover the residues.
+[D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
+independent rational slopes of opposite real growth with at
+least one negative, still with mixed absolute slope two or
+one half. For positive slopes normalize the contracting centre
+to zero and the expanding centre to one. At radix two the
+remaining direction is x ≤ 1, y < 0. Can a path there visit
+arbitrarily deep denominators at a prime dividing the contraction
+numerator and still return to bounded real size? For general
+radices try a second digit block to impose the input and output
+integrality conditions separately.
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

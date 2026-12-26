@@ -617,6 +617,21 @@
       "relations": []
     },
     {
+      "id": "mm/turning-digits",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Turning the Digits Backwards",
+      "summary": "For independent rational affine slopes of opposite real growth, one negative, a mixed word of absolute slope two or one half suffices. A binary pair moving infinity with these returns is a group for either sign.",
+      "href": "/math/matrix_mortality/turning_digits/#result",
+      "requires": [
+        "mm/ordinary-windows"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1344,6 +1359,7 @@
         "mm/ordinary-windows",
         "mm/signed-cover",
         "mm/mixed-slopes",
+        "mm/turning-digits",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

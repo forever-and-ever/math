@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Turning the Digits Backwards">
+  <meta property="og:type" content="article">
+  <title>Turning the Digits Backwards | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Turning the Digits Backwards</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Multiply by five sixths, or multiply by negative twelve fifths and add one.</strong>
+      <p>These two moves join every pair of rationals whose denominators use only two, three and five. The moves can even occur as often as desired in any prescribed count classes. Neither inverse can be written as a word.</p>
+      <p>For independent rational affine slopes, one expanding, one contracting and at least one negative, a mixed word of absolute slope two or one half suffices for an all-endpoint decision. The fixed points must be distinct. With two positive slopes the same construction covers one side of the line. If the maps occur as words in a binary pair moving infinity, either sign gives a group and a decision for planar mortality.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#digits">Two words with the same slope</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The reachability test</a></li>
+        <li><a href="#length">Length is a second control</a></li>
+        <li><a href="#handoff">A denominator pays for a preimage</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/reversible_orbit/#windows">a window of ordinary hits</a> for the passage to projective letters.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="digits">Two words with the same slope<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>Our question is whether some composition of two given maps sends one specified rational point to another. We allow the empty word. For the example, write</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mn>6</mn></mfrac><mo>,</mo><mspace width="1em"/><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>12</mn><mi>x</mi></mrow><mn>5</mn></mfrac><mo>.</mo></math></div>
+          <p>Apply one of each. In either order the slope is negative two. The two answers differ by one sixth. Change the unit and the origin by writing <math><mi>z</mi><mo>=</mo><mn>6</mn><mi>x</mi><mo>−</mo><mn>5</mn><mo>/</mo><mn>3</mn></math>. The two orders become</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mo>−</mo><mn>2</mn><mi>z</mi><mo>,</mo><mspace width="2em"/><mi>z</mi><mo>↦</mo><mo>−</mo><mn>2</mn><mi>z</mi><mo>+</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>Pair these digits. The multiplier is four and the offsets are four consecutive integers. Repeat: at multiplier <math><msup><mn>4</mn><mi>k</mi></msup></math> we get a whole interval of consecutive offsets. This is the trick behind <a href="/math/matrix_mortality/mixed_slopes/#result">mixed integer and reciprocal-integer slopes</a>.</p>
+          <p>There is a catch here. Every such block preserves the exact powers of three and five in the reduced denominator. What if the two points have different denominators?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The reachability test<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Let two rational affine maps have distinct finite fixed points and multiplicatively independent absolute slopes, one below one and the other above. Suppose a word using both has absolute slope two. For one half, reverse the question and invert both maps.</p>
+          <ul><li>With at least one negative slope, reachability is decidable for all rational endpoints, including lower bounds and congruences on both counts.</li><li>With two positive slopes the test works from any point beyond the expanding fixed point, away from the contracting one. Put the contracting centre at zero and the expanding one at one. Only <math><mi>x</mi><mo>≤</mo><mn>1</mn><mo>,</mo><mspace width="0.3em"/><mi>y</mi><mo>&lt;</mo><mn>0</mn></math> remains here.</li><li>If the maps are words in two projectivities and one of the original letters moves infinity, the original pair generates a group for either sign. Ordinary reachability is decidable for all rational projective endpoints. This handles any third matrix of rank one: test its image against its kernel.</li></ul>
+          <p>Here is the finite test when one slope has a factor of two upstairs and the other downstairs. Keep the two count residues and the class of each point modulo rationals whose denominators use only primes of the two slopes. Both moves act by permutations on a finite set of classes. On the indicated source range, a path in this finite graph is enough. The actual word can have arbitrarily large counts.</p>
+          <p>In the opening example the whole ring <math><mi>ℤ</mi><mo>[</mo><mn>1</mn><mo>/</mo><mn>30</mn><mo>]</mo></math> has just one class. In contrast, a word equal to the identity would need slope one. Independence forbids that for every nonempty word.</p>
+          <p>If one slope is a unit at two, test an additional finite set of residues at the target. Missing that set bounds the count of the other letter.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="length">Length is a second control<a class="fragment-link" href="#length" aria-label="Link to this section">#</a></h3>
+          <p>Take a point <math><mi>z</mi></math> strictly between zero and one half in the digit coordinate. To hit a target <math><mi>w</mi></math>, the amount the digits must subtract is</p>
+          <div class="formula"><math display="block"><mi>h</mi><mo>=</mo><msup><mn>4</mn><mi>k</mi></msup><mi>z</mi><mo>−</mo><mi>w</mi><mo>.</mo></math></div>
+          <p>For large <math><mi>k</mi></math> that amount lies in the right interval. All we have to do is make it an integer. Suppose the target has odd denominator. The power of four eventually clears any twos on the left. At three and five there is another trick.</p>
+          <p>Vary the length. Powers of four starting sufficiently close to one can match any desired number of further digits at three and five simultaneously. At each prime, raising to that prime exposes one more digit. The two periods are powers of different primes, so the two choices of length combine by the Chinese remainder theorem.</p>
+          <p>Thus we need only match the denominator depths and a fixed number of leading digits at the deep primes. We can still insist that the length be divisible by any fixed period by matching a few more digits at the start.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="handoff">A denominator pays for a preimage<a class="fragment-link" href="#handoff" aria-label="Link to this section">#</a></h3>
+          <p>Work backwards. A large odd denominator gives us many possible numerators for a preimage in the real interval. Matching a fixed number of leading digits still leaves enough room to prescribe a residue modulo four. Choose the residue that lets us undo one <math><mi>B</mi></math> and keep the denominator odd.</p>
+          <p>This is where the two primes exchange roles. First undo many copies of <math><mi>A</mi></math> to build up fives in the denominator. Then alternate a backwards digit block with a backwards <math><mi>B</mi></math>. The block chooses the residue. Undoing <math><mi>B</mi></math> spends a five and builds a three. By the time we run out of fives there are enough threes to keep choosing the residue indefinitely.</p>
+          <p>From the source, long runs of <math><mi>A</mi></math> build threes at exactly the required rate. A fixed word sets their leading digits. Another long run, this time of <math><mi>B</mi></math> before those moves, sets the real scale without spoiling the leading digits. One final digit block joins the two points.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/turning-digits.md">proof</a> treats the fixed points, finite labels and all placements of the denominator primes. It works for an integer base with an interval of consecutive offsets whenever the two slope valuations are in the same ratio at all primes of the base.</p>
+          <p>Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PowerWindow.lean">simultaneous lifting</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TurningDigits.lean">the arithmetic of landing and choosing a preimage</a>. The orbit construction and the decision procedure are on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

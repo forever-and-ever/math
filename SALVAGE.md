@@ -563,6 +563,7 @@ file owns the mathematical stock.
 | [`D2-D46`](#d2-d46-opposite-shears) | decidable stratum | opposite shears have both inverses and exact orbit classes at all denominators above one through numerator four, and almost all at any fixed numerator | formalized paths and fourth numerator; audited | active |
 | [`D2-D47`](#d2-d47-same-sign-shears) | decidable stratum | signs and residues decide all small endpoints for positive shears at almost every denominator; every hit takes at most 2p+5 runs | formalized divisor path; audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
+| [`D2-D48`](#d2-d48-turning-digits) | decidable stratum | independent rational slopes on opposite sides of one in magnitude, one negative: a mixed word of absolute slope two or one half suffices | formalized digit steering; audited | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25382,6 +25383,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   the two parity classes by interchanging the generators.
 - Artifacts: [Proof](audits/same-sign.md),
   [Lean](MatrixMortality/ShearLane.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D48: Turning digits
+
+- Kind: decidable stratum.
+- Evidence: formalized simultaneous power lifting, landing and
+  backward steering; audited.
+- Disposition: active.
+- Scope: Independent rational affine slopes of opposite real
+  growth with distinct centres. A mixed integer digit band with
+  proportional valuation rows on its support suffices if one
+  slope is negative. Includes mixed absolute slope two or, in
+  reverse, one half. With two positive slopes take sources beyond
+  the expanding centre. A binary alphabet moving infinity with
+  these returns is a group for either sign.
+- Use: The block length sets the trailing digits at every
+  off-base prime. One deep denominator pays for prescribing a
+  preimage at every base prime, even while the deep prime changes.
+- Next: In the positive case order the centres α < β, expanding
+  about β. Treat x ≤ β, y < α. For rational radices impose
+  integrality at numerator and denominator primes on opposite sides.
+- Artifacts: [Proof](audits/turning-digits.md),
+  [Lean](MatrixMortality/TurningDigits.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

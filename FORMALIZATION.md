@@ -334,8 +334,8 @@ uses an [exact finite calculation](tools/certify_ternary_transit.py).
 Astra 6.3, elicited by @eternalism_4eva.
 
 For [sparse generation](audits/power-slices.md),
-[PowerWindow](MatrixMortality/PowerWindow.lean) proves lifting at an
-odd packet of primes. [SquareBridge](MatrixMortality/SquareBridge.lean)
+[PowerWindow](MatrixMortality/PowerWindow.lean) proves lifting at a
+finite packet of primes. [SquareBridge](MatrixMortality/SquareBridge.lean)
 uses the explicit hypothesis `SquareSieve`: three fixed prime bases
 represent all nonzero squares at arbitrarily large primes in the
 stated progressions. [SliceSigns](MatrixMortality/SliceSigns.lean)
@@ -565,6 +565,16 @@ case of that interval and constructs words in the original pair under
 the normalized action, interval, alignment and sign hypotheses. The
 general difference property, arithmetic preparations and decision
 procedure are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
+For [turning digits](audits/turning-digits.md),
+[PowerWindow](MatrixMortality/PowerWindow.lean) includes simultaneous
+lifting at two. [TurningDigits](MatrixMortality/TurningDigits.lean)
+checks the fixed precision for all denominator depths, landing by
+a block of arbitrarily large exponent divisible by the specified
+period, and backward steering with a prescribed base-prime ball.
+The band, orbit preparations, change of denominator primes and
+decision theorem are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
 For [borrowing missing digits](audits/digit-debt.md),

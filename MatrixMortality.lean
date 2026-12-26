@@ -183,6 +183,7 @@ import MatrixMortality.CuspLoop
 import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
 import MatrixMortality.ShearLane
+import MatrixMortality.TurningDigits
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

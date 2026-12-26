@@ -124,6 +124,11 @@
     },
     {
       "kind": "result",
+      "source": "turning_digits.html",
+      "route": "matrix_mortality/turning_digits"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },
