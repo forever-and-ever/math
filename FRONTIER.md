@@ -349,8 +349,16 @@ reach such a window without first producing affine returns?
 reversibility on points from reversibility of matrices. They
 coincide as soon as **one** moved rational point has equal forward
 and backward orbits and a nonabelian stabilizer in the generated
-group. Can a cyclic parabolic stabilizer retain a one-way shift
-despite equal orbits?
+group.
+[D2-S57](SALVAGE.md#d2-s57-finite-frames) handles every discrete
+group with a parabolic and no finite orbit. Even finitely many
+forward orbits cannot cover one group orbit without inverse words.
+A single forward conjugator gives simultaneous misses on both
+tails of the powers of a prescribed parabolic. For rational
+matrices, using Wang IV in the nondiscrete branch, one reversible
+rational orbit suffices whenever the group contains a parabolic
+and has no common fixed point. What if the point stabilizer
+fixes two rational lines and there is no parabolic?
 
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter

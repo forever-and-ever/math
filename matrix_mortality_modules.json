@@ -584,6 +584,21 @@
       "relations": []
     },
     {
+      "id": "mm/cusp-cut",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Finite Frames for Escaping a Forward Orbit",
+      "summary": "In a discrete projective group with a parabolic and no finite orbit, a proper forward monoid misses both tails of a parabolic after a change of frame, simultaneously for any finite sets of points.",
+      "href": "/math/matrix_mortality/cusp_cut/#result",
+      "requires": [
+        "mm/reversible-orbit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1538,6 +1553,7 @@
         "mm/same-sign",
         "mm/parity-shears",
         "mm/reversible-orbit",
+        "mm/cusp-cut",
         "mm/ordinary-windows",
         "mm/signed-cover",
         "mm/mixed-slopes",

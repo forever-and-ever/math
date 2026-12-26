@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Finite Frames for Escaping a Forward Orbit">
+  <meta property="og:type" content="article">
+  <title>Finite Frames for Escaping a Forward Orbit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Finite Frames for Escaping a Forward Orbit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can every matrix inverse be replaced by a forward word if the same points are reachable in both directions?</strong>
+      <p>For a discrete group of real projectivities containing a parabolic and having no finite orbit, even reaching the whole group orbit from one point suffices. Otherwise finitely many changes of coordinates expose simultaneous misses for all but finitely many group elements.</p>
+      <p>For rational matrices with a parabolic and no common fixed point, one reversible rational orbit forces inverse words even without discreteness, using Wang’s two-parabolic theorem in the nondiscrete case.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#words">Words and frames</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One word for a whole tail</a></li>
+        <li><a href="#finite">The frames come first</a></li>
+        <li><a href="#cut">Why a finite cut matters</a></li>
+        <li><a href="#kernel">The kernel is the other constraint</a></li>
+        <li><a href="#rational">Without discreteness over the rationals</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and scope</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> in the nondiscrete case.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="words">Words and frames<a class="fragment-link" href="#words" aria-label="Link to this section">#</a></h3>
+          <p>A finite alphabet of invertible two by two real matrices acts on projective lines. Identify scalar multiples. Write <math><mi>M</mi></math> for all products including the empty word and <math><mi>G</mi></math> for the group they generate. A <i>parabolic</i> is a nonidentity projectivity with just one fixed line over the complex numbers. In suitable coordinates it adds one.</p>
+          <p>A frame <math><mi>f</mi></math> is a forward word. The action of <math><mi>g</mi></math> in that frame is <math><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>g</mi><mi>f</mi></math>. We ask whether some forward word agrees with it at a given point. Changing coordinates does not add any inverse letters.</p>
+          <p>The forward and backward orbits of <math><mi>p</mi></math> are <math><mi>M</mi><mi>p</mi></math> and <math><msup><mi>M</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>p</mi></math>. If equal, they are both <math><mi>G</mi><mi>p</mi></math>: the common set is invariant under the letters and their inverses.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One word for a whole tail<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose <math><mi>G</mi></math> is discrete, has no finite orbit on the real projective line and contains a parabolic <math><mi>U</mi></math>. Suppose some generator has no forward inverse.</p>
+          <p><strong>Choose any finite sets of points <math><mi>X</mi><mo>,</mo><mi>Y</mi></math>.</strong> There is a single forward word <math><mi>f</mi></math> such that</p>
+          <div class="formula"><math display="block"><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>U</mi><mrow><mi>n</mi></mrow></msup><mi>f</mi><mo>)</mo><mi>Y</mi><mo>∩</mo><mi>M</mi><mi>X</mi><mo>=</mo><mo>∅</mo></math></div>
+          <p>for every sufficiently large <math><mo>|</mo><mi>n</mi><mo>|</mo></math>, positive or negative. In other words, in that frame a long translation moves all the points of <math><mi>Y</mi></math> out of reach of every point of <math><mi>X</mi></math>.</p>
+          <p>Consequently no finite union of forward orbits contains a group orbit. In particular <math><mi>M</mi><mi>p</mi><mo>=</mo><mi>G</mi><mi>p</mi></math> for even one point forces <math><mi>M</mi><mo>=</mo><mi>G</mi></math>. No backward coverage is required.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="finite">The frames come first<a class="fragment-link" href="#finite" aria-label="Link to this section">#</a></h3>
+          <p>For each <math><mi>k</mi><mo>≥</mo><mn>1</mn></math> there is a <strong>finite</strong> set of frames <math><mi>F</mi></math> with this property. Take any finite <math><mi>X</mi></math> and any <math><mi>Y</mi></math> with <math><mo>|</mo><mi>Y</mi><mo>|</mo><mo>≤</mo><mi>k</mi></math>. For all but finitely many elements <math><mi>g</mi></math> of the group, some <math><mi>f</mi><mo>∈</mo><mi>F</mi></math> gives</p>
+          <div class="formula"><math display="block"><mo>(</mo><msup><mi>f</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>g</mi><mi>f</mi><mo>)</mo><mi>Y</mi><mo>∩</mo><mi>M</mi><mi>X</mi><mo>=</mo><mo>∅</mo></math></div>
+          <p>The exceptional group elements may depend on both sets of points. The frames do not. This assertion still holds with a proper limit set instead of a parabolic.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cut">Why a finite cut matters<a class="fragment-link" href="#cut" aria-label="Link to this section">#</a></h3>
+          <p>Normalize matrices to determinant of absolute value one. Divergent sequences in a discrete group have rank-one limits after a further normalization to norm one and passage to subsequences. Call their image lines <i>limit directions</i>.</p>
+          <p>Cut the circle at two parabolic fixed points. Colour a product by the sign of the dot product of its two rows, in coordinates taking those points to zero and infinity. Only finitely many right edges of the generators change colour. At a change, the product of the two row lengths is bounded. Neither row can become short: conjugating the corresponding parabolic would approach the identity.</p>
+          <p>One can avoid any finite set by taking a prefix and all its right extensions. Otherwise choose an element of the set in <math><mi>M</mi></math> with minimal right ideal. Appending a generator without a forward inverse makes that ideal strictly smaller, a contradiction. So there is a whole right ideal of one colour.</p>
+          <p>To exclude a desired limit direction, cut between it and one of its distinct inverse images. The ideal excludes at least one of the two. Left multiplication moves the excluded direction to the one we wanted. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/cusp-cut.md#2-finite-cuts">cut argument</a> also allows endpoints outside the limit set.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="kernel">The kernel is the other constraint<a class="fragment-link" href="#kernel" aria-label="Link to this section">#</a></h3>
+          <p>Suppose infinitely many distinct elements <math><mi>g</mi></math> evade the tests. Take a limiting matrix with image <math><mi>a</mi></math> and kernel <math><mi>b</mi></math>. In each frame <math><mi>f</mi></math>, a hit gives an equality</p>
+          <div class="formula"><math display="block"><mi>g</mi><mi>f</mi><mi>t</mi><mo>=</mo><mi>f</mi><mi>m</mi></math></div>
+          <p>where <math><mi>m</mi><mo>∈</mo><mi>M</mi></math> and <math><mi>t</mi></math> takes some point of <math><mi>X</mi></math> to some point of <math><mi>Y</mi></math>. There are at most <math><mn>2</mn><mi>k</mi></math> possible limit directions for all these <math><mi>t</mi></math>. A point stabilizer in a discrete group has at most two, and a fixed right factor does not change them.</p>
+          <p>Choose the frame so that <math><mi>f</mi><mi>M</mi></math> excludes the direction <math><mi>a</mi></math>. Extend it on the right so that <math><mi>f</mi></math> sends none of the marked directions to <math><mi>b</mi></math>. This is possible because the inverse orbit of <math><mi>b</mi></math> is infinite. Then the limiting product on the left is nonzero with image <math><mi>a</mi></math>, impossible on the right.</p>
+          <p>Both exclusions are open conditions on the two directions and the <math><mn>2</mn><mi>k</mi></math> marks. Compactness gives a finite list of frames. For the powers of one parabolic both tails have the same limiting image and kernel, so one frame suffices.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rational">Without discreteness over the rationals<a class="fragment-link" href="#rational" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the group of rational projectivities contains a parabolic and has no common fixed point. <strong>Using <a href="https://hexagonmath.org/pdf/2612.02352v1#page=3">Wang IV, Theorem 1.1</a>, one reversible rational orbit is equivalent to <math><mi>M</mi><mo>=</mo><mi>G</mi></math>.</strong></p>
+          <p>Only the nondiscrete case needs that theorem. Take a parabolic to translation by one. A conjugate by a group element close to the identity moving infinity supplies, after recentering, a lower shear of nonzero rational parameter of absolute value below one. Wang’s group theorem gives a dilation in the stabilizer of infinity. Together with translation this allows the <a href="/math/matrix_mortality/reversible_orbit/#result">nonabelian stabilizer argument</a> at every rational point. It is the orbit hypothesis that supplies positive inverses.</p>
+          <p>The fixed point exclusion matters. For <math><mn>5</mn><mi>x</mi><mo>/</mo><mn>6</mn></math> and <math><mn>1</mn><mo>−</mo><mn>12</mn><mi>x</mi><mo>/</mo><mn>5</mn></math> the orbit of zero is <a href="/math/matrix_mortality/turning_digits/#result">reversible</a> but neither inverse is a forward word. Both maps fix infinity.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and scope<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/cusp-cut.md">full proof</a> gives the row bound, limiting argument and the reduction to two parabolics. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CuspCut.lean">Lean verifies</a> escape from finite cuts, the dot product inequality and the compact choice of frames under the stated geometric conditions.</p>
+          <p>The nondiscrete corollary invokes Ziheng Wang’s <a href="https://hexagonmath.org/2612.02352v1">arithmeticity preprint</a>. Its reported formalization has not been independently checked here. The finite frame theorem does not use it.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

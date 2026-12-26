@@ -603,6 +603,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S57`](#d2-s57-finite-frames) | structure theorem | finite changes of frame force simultaneous misses in proper forward monoids of discrete groups with a cusp | formalized cuts and compact selection; audited | active |
 | [`D2-S56`](#d2-s56-two-forced-endings) | structure theorem | at 3/10, exactly two first returns of every prescribed length above thirty on isolated targets; arbitrary strings of protected blocks | formalized isolation and forced blocks; audited address argument | active |
 | [`D2-S55`](#d2-s55-common-multiples) | structure theorem | common multiples and rational forks at mixed absolute slope two or three, with an exact local test for endings | formalized displacement, transfer and denominator lemmas; audited | active |
 | [`D2-S54`](#d2-s54-marked-pump) | structure theorem | exact test for context-free families of hits with infinite trace; regular or every prefix at reduced 3/q except ten | formalized trace criterion and pump inference; audited | active |
@@ -26275,6 +26276,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-S57: Finite frames
+
+- Kind: structure theorem.
+- Evidence: audited; cut escape, row bound and frame selection formalized.
+- Disposition: active.
+- Scope: Discrete real projective groups with no finite orbit and a
+  parabolic or a proper limit set. For a proper forward monoid, at
+  each fixed target cardinality finitely many forward conjugators
+  suffice to move the targets out of reach of any finite source set
+  by all but finitely many group elements in suitable frames. For
+  a parabolic one frame handles both tails. With Wang IV, one
+  reversible rational orbit forces inverse words in any rational
+  group containing a parabolic without a common fixed point.
+- Use: Good rows define cuts with finitely many crossing edges.
+  An entire right ideal omits a chosen direction. A suffix keeps
+  the possible limiting images of transporters away from the kernel.
+- Next: Can the reversible orbit test survive a split cyclic
+  stabilizer without a parabolic or a discrete group?
+- Artifacts: [Proof](audits/cusp-cut.md),
+  [Lean](MatrixMortality/CuspCut.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-S56: Two forced endings
 
 - Kind: structure theorem.
@@ -26465,7 +26488,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   Two products differing by a swap put a fixed point in the right
   orbit. Repeating its loop gives all reciprocal slopes. A tail
   of translations then forces shifts of both signs.
-- Next: What happens for an infinite cyclic stabilizer of translations?
+- Next: [D2-S57](#d2-s57-finite-frames) covers the parabolic
+  case using Wang IV in the nondiscrete branch. Remove that input.
 - Artifacts: [Proof](audits/reversible-orbit.md),
   [Lean](MatrixMortality/CuspLoop.lean).
   Astra 6.3, elicited by @eternalism_4eva.

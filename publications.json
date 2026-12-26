@@ -189,6 +189,11 @@
     },
     {
       "kind": "result",
+      "source": "cusp_cut.html",
+      "route": "matrix_mortality/cusp_cut"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

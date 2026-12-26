@@ -512,6 +512,16 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [finite frames](audits/cusp-cut.md),
+[CuspCut](MatrixMortality/CuspCut.lean) proves that a nonunit
+gives a whole right ideal avoiding all changes of colour across
+a finite cut. It checks the row inequality at a sign change
+and the compact choice of frames for closed nested sets omitting
+each direction with infinite inverse orbits. The matrix limits,
+stabilizers and rational application are on paper. Only the
+nondiscrete application uses Wang IV.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one reversible orbit](audits/reversible-orbit.md),
 [CuspLoop](MatrixMortality/CuspLoop.lean) proves generation by
 positive loops from two-sided coset visits, inversion from

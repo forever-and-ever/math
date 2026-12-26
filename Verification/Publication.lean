@@ -58,6 +58,7 @@ import MatrixMortality.TwinCuts
 import MatrixMortality.SignedCover
 import MatrixMortality.SignedLanding
 import MatrixMortality.CuspLoop
+import MatrixMortality.CuspCut
 import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
 import MatrixMortality.ShearLane
