@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Reverse Peaks for Positive Affine Slopes">
+  <meta property="og:type" content="article">
+  <title>Reverse Peaks for Positive Affine Slopes | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Reverse Peaks for Positive Affine Slopes</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Multiply by three quarters, or multiply by eight thirds and add one. Can a given rational number reach another?</strong>
+      <p>There is an algorithm for every pair of endpoints. The example belongs to a family of positive affine maps where one mixed word doubles distances. Compare the real rates with the rates at which primes enter denominators.</p>
+      <p>The proof uses a set of real scales that covers almost everything. By itself that would say nothing about a specified rational target. The rate comparison forces an unbounded search to meet the set. This gives a decision for planar matrix mortality with such an affine pair and a third matrix of rank one.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#rays">Where the search can run away</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A comparison of three numbers</a></li>
+        <li><a href="#scales">Two blocks fill almost every scale</a></li>
+        <li><a href="#peaks">Why a single search must meet the cover</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/turning_digits/#result">turning the digits backwards</a> for the other side of the line and the local tests.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="rays">Where the search can run away<a class="fragment-link" href="#rays" aria-label="Link to this section">#</a></h3>
+          <p>Take two affine maps with distinct rational fixed points. In a suitable rational coordinate the maps and their inverses are</p>
+          <div class="formula"><math display="block"><mtable><mtr><mtd><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi></mtd><mtd><mi>B</mi><mi>z</mi><mo>=</mo><mi>b</mi><mi>z</mi><mo>+</mo><mn>1</mn></mtd></mtr><mtr><mtd><mi>U</mi><mi>z</mi><mo>=</mo><mi>z</mi><mo>/</mo><mi>a</mi></mtd><mtd><mi>V</mi><mi>z</mi><mo>=</mo><mo>(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mi>b</mi></mtd></mtr></mtable></math></div>
+          <p>Assume <math><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>1</mn><mo>&lt;</mo><mi>b</mi></math> are rational and multiplicatively independent. Suppose <math><msup><mi>a</mi><mi>i</mi></msup><msup><mi>b</mi><mi>j</mi></msup><mo>=</mo><mn>2</mn></math> for positive integers <math><mi>i</mi><mo>,</mo><mi>j</mi></math>. Two orders of these letters give two binary digits after a change of scale.</p>
+          <p>The <a href="/math/matrix_mortality/turning_digits/#result">one-sided test</a> handles starts to the left of the fixed point of <math><mi>B</mi></math>. From there to zero both moves go right or stay put. The remaining danger is on the positive ray. Work backwards from the target. Undoing the contraction makes the point bigger. How can we know when to stop?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A comparison of three numbers<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Use the real rate <math><mi>L</mi><mo>=</mo><mi>log</mi><mi>b</mi><mo>/</mo><mi>log</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>a</mi><mo>)</mo></math>. At each prime of <math><mi>a</mi></math> take the ratio</p>
+          <div class="formula"><math display="block"><mo>−</mo><mfrac><mrow><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mrow><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>Here the valuation counts factors of the prime upstairs positively and downstairs negatively. Let <math><mi>r</mi></math> be the largest ratio among the numerator primes of <math><mi>a</mi></math> and <math><mi>s</mi></math> the largest among its denominator primes. Include zero in both maxima.</p>
+          <p><strong>If <math><mi>L</mi><mo>&gt;</mo><mi>r</mi><mo>+</mo><mi>s</mi></math>, reachability is decidable for all rational endpoints.</strong> One may prescribe count residues and lower bounds on both letters.</p>
+          <p>In the opening example, three gives one and two gives three halves. The real rate exceeds their sum because <math><msup><mrow><mo>(</mo><mn>8</mn><mo>/</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>&gt;</mo><msup><mrow><mo>(</mo><mn>4</mn><mo>/</mo><mn>3</mn><mo>)</mo></mrow><mn>5</mn></msup></math>. Another family is <math><mi>a</mi><mo>=</mo><mn>2</mn><mo>/</mo><mi>q</mi><mo>,</mo><mspace width="0.3em"/><mi>b</mi><mo>=</mo><mi>q</mi></math> for every odd integer <math><mi>q</mi><mo>≥</mo><mn>3</mn></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scales">Two blocks fill almost every scale<a class="fragment-link" href="#scales" aria-label="Link to this section">#</a></h3>
+          <p>Fix a source. For targets of bounded denominator, keep the finite tests on labels and local residues. Can we reach the targets that pass?</p>
+          <p>Use a block of binary digits, a run of contractions, then a second block of digits. The first block sets the approximate size. Changing its length shifts the bits of the desired answer past the binary point. Almost every real fraction eventually presents whatever short string we need to meet the divisibility conditions. The second block pays the exact remainder.</p>
+          <p>The resulting open intervals cover almost every logarithmic scale. On a fixed denominator grid up to <math><mi>X</mi></math>, only <math><mi>O</mi><mo>(</mo><msup><mi>X</mi><mrow><mn>1</mn><mo>−</mo><mi>η</mi></mrow></msup><mo>)</mo></math> eligible positive targets can escape, for some <math><mi>η</mi><mo>&gt;</mo><mn>0</mn></math>. This part does not need the rate comparison.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="peaks">Why a single search must meet the cover<a class="fragment-link" href="#peaks" aria-label="Link to this section">#</a></h3>
+          <p>Track the logarithm of real size and two depths in the denominator. The first depth uses primes from the numerator of <math><mi>a</mi></math>, the second primes from its denominator. Normalize them so that undoing a contraction changes each active depth by one. The score is real height plus a little more than one times the second depth minus the same multiple of the first.</p>
+          <p>Above the rate threshold the score falls uniformly except where both depths are small. Call such a point a gate. A long climb needs many gates. At a high gate the cover would finish the job unless the point has an exceptional scale.</p>
+          <p>Mark each visit by the number of <math><mi>U</mi></math> steps minus <math><mi>i</mi><mo>/</mo><mi>j</mi></math> times the number of <math><mi>V</mi></math> steps. Between two visits with the same mark, real size goes down. Charging each distinct mark twice pays even for arbitrarily many revisits.</p>
+          <p>At large real size the subtraction of one has very little effect on the logarithm. On a fixed long stretch the distinct marks therefore put the logarithms near the positions of an irrational rotation, up to finitely many shifts. Too few of those positions can lie near the exceptional scales to pay for a climb.</p>
+          <p>A forward bound from the source now turns the score ceiling into bounds on real size and denominators. On a no instance the backwards graph is finite. Search it while also enumerating forward words. Neither search needs to know the ceiling in advance.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/reverse-peaks.md">proof</a> includes the extension to integer digit bands, the count of exceptions and the irrational rotation argument. The comparison alone does not handle slopes <math><mn>3</mn><mo>/</mo><mn>8</mn></math> and <math><mn>16</mn><mo>/</mo><mn>3</mn></math>.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReversePeaks.lean">Lean</a> checks preservation of the forward bound, the score estimate for a finite walk with repeated marks, and the conversion of a score bound to bounds on the three coordinates.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

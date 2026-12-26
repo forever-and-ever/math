@@ -632,6 +632,21 @@
       "relations": []
     },
     {
+      "id": "mm/reverse-peaks",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Reverse Peaks for Positive Affine Slopes",
+      "summary": "For positive slopes with a mixed slope two, a rate comparison forces a decision at every endpoint. Without it a pair of digit blocks covers almost every logarithmic scale.",
+      "href": "/math/matrix_mortality/reverse_peaks/#result",
+      "requires": [
+        "mm/turning-digits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1360,6 +1375,7 @@
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",
+        "mm/reverse-peaks",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

@@ -564,6 +564,7 @@ file owns the mathematical stock.
 | [`D2-D47`](#d2-d47-same-sign-shears) | decidable stratum | signs and residues decide all small endpoints for positive shears at almost every denominator; every hit takes at most 2p+5 runs | formalized divisor path; audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-D48`](#d2-d48-turning-digits) | decidable stratum | independent rational slopes on opposite sides of one in magnitude, one negative: a mixed word of absolute slope two or one half suffices | formalized digit steering; audited | active |
+| [`D2-D49`](#d2-d49-reverse-peaks) | decidable stratum | a mixed slope two with positive slopes: a real rate comparison gives all endpoints; without it the finite tests suffice with power-saving exceptions on a fixed grid | formalized guard and peak estimate; audited | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25406,6 +25407,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   integrality at numerator and denominator primes on opposite sides.
 - Artifacts: [Proof](audits/turning-digits.md),
   [Lean](MatrixMortality/TurningDigits.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D49: Reverse peaks
+
+- Kind: decidable stratum.
+- Evidence: formalized forward guard, distinct-mark charge and
+  conditional ceiling; audited.
+- Disposition: active.
+- Scope: Independent positive rational slopes a < 1 < b with
+  distinct centres. Given a mixed slope two, or an integer band
+  with proportional valuation rows on its support, decide all
+  endpoints if log b / log(1/a) exceeds the sum of the largest
+  opposite valuation ratios on the two sides. Without this test,
+  all but O(X^(1−η)) eligible targets through X on any fixed
+  denominator grid in the positive ray have logarithmic hits.
+- Use: Two digit blocks separated by a contraction cover almost
+  every logarithmic phase. Any large reverse peak needs many
+  different marks, forcing a phase inside the cover.
+- Next: Below the rate threshold, can backward words uniformly
+  read the numerator primes while expanding real size? Start
+  with slopes 3/8 and 16/3.
+- Artifacts: [Proof](audits/reverse-peaks.md),
+  [Lean](MatrixMortality/ReversePeaks.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

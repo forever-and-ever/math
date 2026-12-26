@@ -490,13 +490,14 @@ suffice if they cover the residues.
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or
-one half. For positive slopes normalize the contracting centre
-to zero and the expanding centre to one. At radix two the
-remaining direction is x ≤ 1, y < 0. Can a path there visit
-arbitrarily deep denominators at a prime dividing the contraction
-numerator and still return to bounded real size? For general
-radices try a second digit block to impose the input and output
-integrality conditions separately.
+one half. For positive slopes [D2-D49](SALVAGE.md#d2-d49-reverse-peaks)
+covers almost every logarithmic scale on the remaining ray using
+two blocks and an intervening contraction. A comparison of real
+growth with two valuation ratios forces an arbitrarily large
+reverse peak to meet the cover. This decides 3/4 and 8/3,
+5/6 and 12/5, and 2/q and q for odd q ≥ 3. At 3/8 and 16/3 can
+we replace the comparison by a finite set of backwards words
+reading all residues at three while raising the real height?
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

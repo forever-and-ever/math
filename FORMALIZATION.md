@@ -577,6 +577,14 @@ The band, orbit preparations, change of denominator primes and
 decision theorem are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [positive affine slopes](audits/reverse-peaks.md),
+[ReversePeaks](MatrixMortality/ReversePeaks.lean) verifies forward
+preservation of the guard, the backwards score loss in terms of
+distinct marks, and the height and depth cutoffs under a score
+ceiling. The application to rational points, coverage of real
+scales, exceptional count and rotation argument are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

@@ -129,6 +129,11 @@
     },
     {
       "kind": "result",
+      "source": "reverse_peaks.html",
+      "route": "matrix_mortality/reverse_peaks"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },
