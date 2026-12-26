@@ -504,11 +504,15 @@ two depths and avoid all large points of bounded denominator?
 [D2-D51](SALVAGE.md#d2-d51-twin-addresses) decides 3/q and 2q/3
 for every odd q > 3 prime to three. Near either sign at two,
 failure of a short address forces a slope and bit pattern that
-can be stretched in two rows. For q even with odd part above
-three, binary depth can grow on backwards paths of bounded real
-size. Can the search stay there at unbounded depth? Start at
-q = 10, 14. For a larger odd numerator try to classify failed
-addresses by the same two-row method.
+can be stretched in two rows. For a larger odd numerator try
+to classify failed addresses by the same method.
+[D2-D52](SALVAGE.md#d2-d52-last-crossings) handles q divisible
+by four. A bound on binary depth comes from the last translation
+at each count level. For 3/q with q twice an odd number, try
+parsing the path at these same levels. At large q the height-zero
+slots of a bounded reading should be forced by a single trit.
+Can the resulting rational trajectory stay in the bounded region
+at unbounded dyadic depth? At small q start with q = 10, 14.
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

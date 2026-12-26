@@ -567,6 +567,7 @@ file owns the mathematical stock.
 | [`D2-D49`](#d2-d49-reverse-peaks) | decidable stratum | a mixed slope two with positive slopes: a real rate comparison gives all endpoints; without it the finite tests suffice with power-saving exceptions on a fixed grid | formalized guard and peak estimate; audited | active |
 | [`D2-D50`](#d2-d50-cheap-blocks) | decidable stratum | a finite local test for positive affine slopes; in particular p/2ᵐ and 2ᵐ⁺¹/p for p = 3, 5, 7 below unit first slope | formalized linear ceiling and path bound; audited | active |
 | [`D2-D51`](#d2-d51-twin-addresses) | decidable stratum | positive affine slopes 3/q and 2q/3 at every odd q > 3 prime to three | formalized word and insertion identities; finite checks and audited decision | active |
+| [`D2-D52`](#d2-d52-last-crossings) | decidable stratum | positive affine slopes p/(2ᵐQ) and 2ᵐ⁺¹Q/p for odd coprime Q > p > 1 and 2ᵐ > p | formalized last-step price and chain bound; audited | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25448,8 +25449,9 @@ Astra 6.3, elicited by @eternalism_4eva.
   second depth. At first depth zero the resulting linear ceiling
   controls the entire search via the forward guard.
 - Next: [D2-D51](#d2-d51-twin-addresses) handles the extra unit
-  condition at 3/q for odd q. For even q with an odd part larger
-  than the numerator, try a separate price for binary depth.
+  condition at 3/q for odd q. [D2-D52](#d2-d52-last-crossings)
+  separates the binary depth when the odd part is larger than
+  the numerator and the power of two is also larger.
 - Artifacts: [Proof and finite calculation](audits/cheap-blocks.md),
   [Lean](MatrixMortality/CheapBlocks.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25473,6 +25475,24 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [Proof](audits/twin-addresses.md),
   [Lean](MatrixMortality/TwinAddresses.lean),
   [checker](tools/certify_twin_addresses.rs).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D52: Last crossings
+
+- Kind: decidable stratum.
+- Evidence: formalized last-step price and chain bound; audited.
+- Disposition: active.
+- Scope: All projective endpoints with count tests for rational
+  affine maps of distinct finite centres and slopes p/(2ᵐQ),
+  2ᵐ⁺¹Q/p, for odd coprime Q > p > 1 and 2ᵐ > p.
+- Use: Equal-length binary addresses force a real cap at integral
+  visits on a no instance. Cut at the last low translation per
+  count level. Its real contribution bounds the total increase
+  of binary depth, even when the real rate comparison fails.
+- Next: At p = 3 and m = 1, can a long path avoid the cap test
+  by following a forced ternary digit sequence?
+- Artifacts: [Proof](audits/dyadic-toll.md),
+  [Lean](MatrixMortality/DyadicToll.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Binary Price at the Last Crossing">
+  <meta property="og:type" content="article">
+  <title>A Binary Price at the Last Crossing | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Binary Price at the Last Crossing</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can one rational reach another by multiplying by three twentieths or by multiplying by forty thirds and adding one?</strong>
+      <p>There is an algorithm for every pair of endpoints. In the backwards search, even points in a bounded real interval might seem able to accumulate more and more twos in their denominators. The last translated step at each count level tells us how many they can afford.</p>
+      <p>For affine maps with distinct centres and slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math>, this gives a decision for every reduced denominator divisible by four. Together with <a href="/math/matrix_mortality/twin_addresses/#result">the odd case</a> it leaves only denominators twice an odd number in this family.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#problem">Why real size alone is not enough</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two large factors in the denominator</a></li>
+        <li><a href="#ceiling">The point where we would have a hit</a></li>
+        <li><a href="#crossing">Where to cut</a></li>
+        <li><a href="#credit">At most m extra bits</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/reverse_peaks/#scales">large-target cover</a> and the forward inequality for a backwards search.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="problem">Why real size alone is not enough<a class="fragment-link" href="#problem" aria-label="Link to this section">#</a></h3>
+          <p>Work with positive slopes multiplying to two. In a suitable rational coordinate the forward moves are</p>
+          <div class="formula"><math display="block"><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi><mo>,</mo><mspace width="2em"/><mi>B</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>z</mi><mo>/</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>The remaining search goes backwards through positive points. Write U for undoing A, V for undoing B. Suppose the denominator of a contains exactly m factors of two. A U step removes m of them from a deep denominator; V can add <math><mi>m</mi><mo>+</mo><mn>1</mn></math>.</p>
+          <p>It is possible to balance the two moves in real size without balancing those changes. A <a href="/math/matrix_mortality/reverse_peaks/#result">comparison of rates</a> no longer suffices.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two large factors in the denominator<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>Q</mi><mo>&gt;</mo><mi>p</mi><mo>&gt;</mo><mn>1</mn></math> be coprime odd integers, <math><mi>M</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup><mo>&gt;</mo><mi>p</mi></math>, and take</p>
+          <div class="formula"><math display="block"><mi>a</mi><mo>=</mo><mi>p</mi><mo>/</mo><mo>(</mo><mi>M</mi><mi>Q</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>For two rational affine maps with slopes <math><mi>a</mi></math> and <math><mn>2</mn><mo>/</mo><mi>a</mi></math> and distinct finite centres, reachability is decidable for all rational projective endpoints, including with congruences and lower bounds on the counts. This decides planar matrix mortality with such a pair and a rank-one third matrix.</p>
+          <p>Take <math><mi>p</mi><mo>=</mo><mn>3</mn></math>. The power of two cases follow from <a href="/math/matrix_mortality/cheap_blocks/#result">short residue covers</a>. Otherwise the theorem applies whenever four divides the denominator, since the odd part is then at least five.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="ceiling">The point where we would have a hit<a class="fragment-link" href="#ceiling" aria-label="Link to this section">#</a></h3>
+          <p>Call a rational point clean if its denominator is prime to p. Suppose the finite label test has passed, but there is no hit. Every clean point in the backwards search has a real ceiling.</p>
+          <p>To see why, spell the residue of a clean point in m bits. The two words using one A and one B multiply by two and add either a or one. Choose the smaller offset for a zero bit and the larger for a one. A final A on the input side makes the block</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mo>ρ</mo><mi>z</mi><mo>+</mo><mi>w</mi><mo>,</mo><mspace width="2em"/><mo>ρ</mo><mo>=</mo><mi>p</mi><mo>/</mo><mi>Q</mi><mo>,</mo><mspace width="2em"/><mn>0</mn><mo>≤</mo><mi>w</mi><mo>≤</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>The chosen offset matches the residue modulo p. Undoing the block leaves another clean point. Above <math><mo>(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mo>ρ</mo><mo>)</mo></math> we can repeat this forever, growing in real size with bounded denominators. The logarithms then visit the large-target cover, giving a hit after all.</p>
+          <p>The forward inequality now bounds real size everywhere. The odd parts of the denominators are bounded too. We still have to handle two.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="crossing">Where to cut<a class="fragment-link" href="#crossing" aria-label="Link to this section">#</a></h3>
+          <p>Keep a running count: add one for U, subtract one for V. Look at a segment that ends many levels higher. Find the last V taken at level zero or below. Cut just after climbing back to level one. If there is no such V, cut after the first U.</p>
+          <p>Why go to the last crossing? It makes every later offset integral at p when measured from the cut. Enough levels remain to clear the final denominator at p as well. The cut point is clean, so its real ceiling applies. Restart the count there and repeat.</p>
+          <p>If a piece from X to Y contains d translated steps and d is positive, its last V contributes at least <math><msup><mn>2</mn><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup></math>. Thus</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>≥</mo><msup><mn>2</mn><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mn>2</mn><mrow><mi>d</mi></mrow></msup><mi>a</mi><mi>Y</mi><mo>.</mo></math></div>
+          <p>The larger the binary bill, the larger the point has to be.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="credit">At most m extra bits<a class="fragment-link" href="#credit" aria-label="Link to this section">#</a></h3>
+          <p>Read the cut pieces back from the end. A piece with d translated steps costs <math><mi>d</mi><mo>−</mo><mi>m</mi></math> bits. Start with credit zero. Add the cost, rounding negative credit up to zero.</p>
+          <p>Put <math><mi>T</mi><mo>=</mo><mi>M</mi><mo>/</mo><mo>(</mo><mn>2</mn><mo>(</mo><mn>1</mn><mo>−</mo><mo>ρ</mo><mo>)</mo><mo>)</mo></math>. The inequality at the last crossing implies that positive credit j at X requires <math><mi>T</mi><msup><mn>2</mn><mrow><mi>j</mi></mrow></msup><mo>≤</mo><mi>M</mi><mi>X</mi></math>. Yet every clean X is below <math><mn>2</mn><mi>T</mi></math>. So the credit never exceeds m.</p>
+          <p>This controls every segment, not just the whole path. In particular it controls the suffix after the last time the binary denominator was cleared. Only finitely many rational points remain in a search with no hit.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/dyadic-toll.md">proof</a> includes the treatment of the two end pieces and the use of the logarithmic cover.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DyadicToll.lean">Lean</a> checks the last-step inequality, the credit rule and the resulting bound on a chain of pieces.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

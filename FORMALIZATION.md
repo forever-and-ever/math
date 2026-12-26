@@ -601,6 +601,13 @@ and range reductions are on paper. The
 [finite checks](tools/certify_twin_addresses.rs) run externally.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [last crossings](audits/dyadic-toll.md),
+[DyadicToll](MatrixMortality/DyadicToll.lean) verifies the price
+of the last translated step, credit transfer and the resulting
+bound on a chain. The residue construction, real ceiling, cut
+selection and termination argument are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

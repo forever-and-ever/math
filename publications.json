@@ -144,6 +144,11 @@
     },
     {
       "kind": "result",
+      "source": "dyadic_toll.html",
+      "route": "matrix_mortality/dyadic_toll"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

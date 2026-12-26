@@ -677,6 +677,21 @@
       "relations": []
     },
     {
+      "id": "mm/dyadic-toll",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Binary Price at the Last Crossing",
+      "summary": "For affine maps with distinct centres and slope product two, the first slope may be p/(2ᵐQ) with odd coprime Q > p > 1 and 2ᵐ > p. This includes every reduced 3/q with q divisible by four and odd part above three.",
+      "href": "/math/matrix_mortality/dyadic_toll/#result",
+      "requires": [
+        "mm/reverse-peaks"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1408,6 +1423,7 @@
         "mm/reverse-peaks",
         "mm/cheap-blocks",
         "mm/twin-addresses",
+        "mm/dyadic-toll",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",
