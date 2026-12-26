@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Six Runs Do Not Suffice">
+  <meta property="og:type" content="article">
+  <title>Six Runs Do Not Suffice | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Six Runs Do Not Suffice</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can two different words in two rational shears give the same matrix?</strong>
+      <p>For the upper shear of step <math><mi>t</mi></math> and its transpose, yes at <math><mfrac><mn>14</mn><mn>19</mn></mfrac></math>, <math><mfrac><mn>15</mn><mn>19</mn></mfrac></math> and <math><mfrac><mn>16</mn><mn>19</mn></mfrac></math>. But at <math><mfrac><mn>10</mn><mn>11</mn></mfrac></math> there is no collision with at most six runs on each side. Eight suffice. A run may be arbitrarily long.</p>
+      <p>This answers two questions of Jandhyala. More generally, any prescribed number of parabolic runs permits an exact description of every solution, for both matrix equalities and projective hits. The method does not bound the number of runs.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#shears">Two ways to spell a matrix</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Four collisions</a></li>
+        <li><a href="#cut">Why six can fail</a></li>
+        <li><a href="#flats">All hits with a given run bound</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Related</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="shears">Two ways to spell a matrix<a class="fragment-link" href="#shears" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>A</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mi>t</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></math> and <math><mi>B</mi><mo>=</mo><msup><mi>A</mi><mi>⊤</mi></msup></math>. Each adds a multiple of one coordinate to the other. A run of a million copies just multiplies the step by a million. Count runs instead of letters.</p>
+          <p><a href="https://hexagonmath.org/2612.06185v1">Jandhyala</a> proved that four runs per word cannot suffice at <math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow><mi>q</mi></mfrac></math> for any prime <math><mi>q</mi><mo>≥</mo><mn>7</mn></math>. Section 8 asks whether six always suffice there, and separately asks for relations at three fractions with denominator nineteen.</p>
+          <p>There is a shortcut for finding examples. Reflection in the anti-diagonal fixes both letters and reverses products. If the two diagonal entries agree, reading the word backwards gives the same matrix. With an even number of runs, the first letters differ.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Four collisions<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Start each word with <math><mi>A</mi></math>, alternate, and use the numbers as run lengths. Its partner is the same word backwards.</p>
+          <ul><li><math><mfrac><mn>14</mn><mn>19</mn></mfrac></math>: <code>1, 2, 9, 4, 160771, 175658427904, 42447045, 167929395, 1297, 1</code>.</li><li><math><mfrac><mn>15</mn><mn>19</mn></mfrac></math>: <code>1, 6, 6944177, 1900, 114, 48, 6, 1</code>.</li><li><math><mfrac><mn>16</mn><mn>19</mn></mfrac></math>: <code>1, 4, 722, 21370, 33, 1</code>.</li><li><math><mfrac><mn>10</mn><mn>11</mn></mfrac></math>: <code>1, 7, 102882801, 12450814211, 760, 1, 37, 1</code>.</li></ul>
+          <p>To find large powers, leave two successive runs blank. Write <math><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>t</mi><mi>x</mi></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>]</mo></math>. Each <math><mi>F</mi></math> includes a coordinate swap, so an even list multiplies to the desired word. Equality of the diagonals means trace zero after multiplying by the diagonal matrix with entries one and minus one.</p>
+          <p>Rotate everything except the two blanks into one matrix <math><mi>M</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>]</mo></math> inside the trace. If <math><mi>a</mi><mo>≠</mo><mn>0</mn></math>, the two missing run lengths solve</p>
+          <div class="formula"><math display="block"><mrow><mo>(</mo><mi>t</mi><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>t</mi><mi>a</mi><mi>y</mi><mo>+</mo><mi>c</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>det</mi><mi>M</mi><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo>.</mo></mrow></math></div>
+          <p>Clear denominators. When the right side is nonzero the blanks can be filled by testing divisors, even if the word would take billions of letters to print.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cut">Why six can fail<a class="fragment-link" href="#cut" aria-label="Link to this section">#</a></h3>
+          <p>At <math><mfrac><mn>10</mn><mn>11</mn></mfrac></math> the first and last runs are forced. Cancel common ends. Both words must use both letters: a pure power has a zero entry and a mixed word has none. The two words start with opposite letters. The ratio of the first column’s entries is larger than the first upper shift but at most the reciprocal of the first lower shift. Their product is less than one, forcing both initial exponents to be one. Transposition gives the last two.</p>
+          <p>We must exclude <em>all</em> collisions, not just reversals. Cut both words in half. The change of coordinates between the two left halves must agree with the transpose of the change read from the right in the opposite order. With three runs on each half, one matrix entry sees only the second exponents. The diagonal entries still see the middle exponents, but only linearly.</p>
+          <p>If one second exponent is at least 600, the other word is forced to begin with runs of lengths one, five and one. Matching the other end either fails immediately or forces a middle exponent strictly between two and three. This leaves 1,656 ordered pairs of end digits. The determinant bounds the smaller diagonal entry in absolute value. Group the resulting 7,311 possible prefixes by that entry and match them against the other end. No pair survives. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/six-runs.md">cut equations and exhaustion</a> include unequal run counts and odd lengths.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="flats">All hits with a given run bound<a class="fragment-link" href="#flats" aria-label="Link to this section">#</a></h3>
+          <p>A rational parabolic acts in a suitable basis as a translation. Write a product as translations interleaved with fixed rational matrices. A prescribed entry, a trace or a point hit is a linear test on the product. The set of integer solutions is a computable finite union of affine flats, each given by linear equations alone.</p>
+          <p>Write the test as a trace by including one extra matrix. For instance a column and a target row give their outer product. Expand in the translation lengths. The coefficient of the product of all lengths is the product of the lower left entries of the intervening matrices, cyclically.</p>
+          <p>If that coefficient vanishes, a triangular matrix separates two translations. They collapse to one with an affine argument. Otherwise the leading term dominates when all arguments are large in absolute value. Some argument is bounded and lies in a discrete rational lattice. Try its finitely many values, record one linear equation and absorb that translation into the neighbouring matrices. Each step removes a variable factor.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/parabolic-flats.md">full argument</a> allows singular intervening matrices and repeated variables. For positive words intersect with the positive orthant. A point hit only asks where a single line goes. Even deciding every bounded-run problem leaves the unbounded one open.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShearCut.lean">Lean proofs</a> check the four word collisions, the changes of frame, the cut equations and the large-digit bound. The reduction to those equations is on paper. The final enumeration uses a separate <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_shear_wall.py">integer checker</a>.</p>
+          <p>Source of the questions and the end comparison: Vamshi Jandhyala, <a href="https://hexagonmath.org/2612.06185v1"><cite>Rational shears that do not generate free semigroups</cite></a>, §§7–8.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

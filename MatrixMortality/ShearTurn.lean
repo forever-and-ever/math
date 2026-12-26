@@ -28,12 +28,13 @@ structure Spelt (S : Submonoid Plate) (A : Plate) : Prop where
 
 variable {S : Submonoid Plate} {A B W : Plate}
 
-theorem Spelt.mul (a : Spelt S A) (b : Spelt S B) : Spelt S (A * B) := by
-  have eq : flip (A * B) = flip B * flip A := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [flip, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-  exact ⟨S.mul_mem a.forward b.forward, eq ▸ S.mul_mem b.reverse a.reverse,
+theorem flip_mul (A B : Plate) : flip (A * B) = flip B * flip A := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [flip, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+theorem Spelt.mul (a : Spelt S A) (b : Spelt S B) : Spelt S (A * B) :=
+  ⟨S.mul_mem a.forward b.forward, by rw [flip_mul]; exact S.mul_mem b.reverse a.reverse,
     by rw [Matrix.det_mul, a.det, b.det, mul_one]⟩
 
 theorem Spelt.lower {x : ℚ} (h : lowerShear x ∈ S) : Spelt S (lowerShear x) :=

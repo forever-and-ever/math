@@ -180,6 +180,7 @@ import MatrixMortality.TwinCuts
 import MatrixMortality.SignedCover
 import MatrixMortality.SignedLanding
 import MatrixMortality.CuspLoop
+import MatrixMortality.ShearCut
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

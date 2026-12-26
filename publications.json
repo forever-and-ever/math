@@ -94,6 +94,11 @@
     },
     {
       "kind": "result",
+      "source": "six_runs.html",
+      "route": "matrix_mortality/six_runs"
+    },
+    {
+      "kind": "result",
       "source": "reversible_orbit.html",
       "route": "matrix_mortality/reversible_orbit"
     },

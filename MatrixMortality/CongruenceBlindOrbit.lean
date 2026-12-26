@@ -160,7 +160,7 @@ def modularShearGenerator {R : Type*} [CommRing R] (letter : Bool) : Square₂ R
 def positiveModularSyllable (modulus : ℕ) (syllable : Bool × ℤ) : List Bool :=
   List.replicate (syllable.2 : ZMod modulus).val syllable.1
 
-private theorem upperShear_pow
+theorem upperShear_pow
     {R : Type*} [CommRing R] (shift : R) (exponent : ℕ) :
     upperShear shift ^ exponent = upperShear (exponent * shift) := by
   induction exponent with
@@ -173,7 +173,7 @@ private theorem upperShear_pow
       push_cast
       ring
 
-private theorem lowerShear_pow
+theorem lowerShear_pow
     {R : Type*} [CommRing R] (shift : R) (exponent : ℕ) :
     lowerShear shift ^ exponent = lowerShear (exponent * shift) := by
   induction exponent with

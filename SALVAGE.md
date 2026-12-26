@@ -559,6 +559,7 @@ file owns the mathematical stock.
 | [`D2-D42`](#d2-d42-ternary-landing) | decidable stratum | ternary exponent one through absolute base 32 and the exact threshold for a contracting band | formalized block transfer; finite check and audited decision | active |
 | [`D2-D43`](#d2-d43-two-ended-cuts) | decidable stratum | every integer reaches the class 1 modulo 3 by tripling plus one and legal negative halving; slopes −2 and 1/3 as words decide the binary pair | formalized from two finite checks; audited decision | active |
 | [`D2-D44`](#d2-d44-ordinary-windows) | decidable stratum | a box of ordinary hits gives a finite test for projective alphabets with real rotation and expansion, or two affine returns and local compact words | formalized decision from joins; audited | active |
+| [`D2-D45`](#d2-d45-parabolic-flats) | decidable stratum | all integer solutions to a linear test on a prescribed list of rational unipotent powers are a computable finite union of affine flats | audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -592,6 +593,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S49`](#d2-s49-six-runs) | structure theorem | all three open nineteenth fractions have positive shear relations; at 10/11 six runs on either side do not suffice | formalized relations and cuts; audited and checked exhaustion | active |
 | [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
@@ -25319,6 +25321,23 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/ResidueOrbit.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D45: Parabolic flats
+
+- Kind: decidable stratum.
+- Evidence: audited.
+- Disposition: active.
+- Scope: Rational planar unipotents, arbitrary rational connectors,
+  a linear test against a fixed value and integer exponents, even
+  with shared variables. All solutions form a computable finite
+  union of affine flats on the integer lattice. This gives uniform
+  bounded-run projective incidence for parabolic alphabets.
+- Use: A nonzero leading coefficient bounds one of the arguments.
+  If it vanishes, a triangular connector merges two arguments.
+- Next: Can a computable run bound be extracted from the endpoints
+  for a pair of positive shears?
+- Artifacts: [Proof](audits/parabolic-flats.md).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -26025,6 +26044,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S49: Six runs
+
+- Kind: structure theorem.
+- Evidence: formalized collisions, frame identities, cut equations
+  and end bound; audited reduction and external exact enumeration.
+- Disposition: active.
+- Scope: The two rational shears of equal positive step collide at
+  14/19, 15/19 and 16/19. At 10/11 no two distinct positive words
+  of at most six runs each collide, but eight suffice. This answers
+  [Jandhyala](references/jandhyala-2026-rational-shears.md), §8 (2)–(3).
+- Use: Match a change of frame with the transpose at the other end.
+  The determinant bounds one diagonal entry before the middle
+  exponents are known.
+- Next: For opposite shears, can one join frames to spell inverses
+  rather than equate two positive words?
+- Artifacts: [Proof](audits/six-runs.md),
+  [Lean](MatrixMortality/ShearCut.lean),
+  [checker](tools/certify_shear_wall.py).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S48: One reversible orbit

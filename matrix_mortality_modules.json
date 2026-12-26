@@ -502,6 +502,34 @@
       "relations": []
     },
     {
+      "id": "mm/parabolic-flats",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Integer Flats in Parabolic Powers",
+      "summary": "For a given run bound, all hits by rational parabolic powers are obtained by intersecting finitely many affine flats with the allowed integer exponents.",
+      "href": "/math/matrix_mortality/six_runs/#flats",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
+      "id": "mm/six-runs",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Six Runs Do Not Suffice",
+      "summary": "Rational shears collide at 14/19, 15/19 and 16/19. At 10/11 eight runs suffice but no collision uses at most six runs on each side.",
+      "href": "/math/matrix_mortality/six_runs/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1280,6 +1308,8 @@
         "mm/collatz-cover",
         "mm/affine-words",
         "mm/negative-half",
+        "mm/parabolic-flats",
+        "mm/six-runs",
         "mm/reversible-orbit",
         "mm/ordinary-windows",
         "mm/signed-cover",

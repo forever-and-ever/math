@@ -522,6 +522,16 @@ and arithmetic applications, the sign argument and
 [window transfer](audits/ordinary-windows.md) are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [six runs](audits/six-runs.md),
+[ShearCut](MatrixMortality/ShearCut.lean) proves literal word
+collisions at 14/19, 15/19, 16/19 and 10/11. It checks the prefix
+formula, both cut identities and the bound excluding a second
+digit of 600 or more from the cut conditions at 10/11. The
+reduction to these conditions is on paper and
+[the finite check](tools/certify_shear_wall.py) is external.
+The [parabolic flats theorem](audits/parabolic-flats.md) is on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

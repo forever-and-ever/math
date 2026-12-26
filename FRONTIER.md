@@ -217,6 +217,14 @@ Can a rational target have such a path?
 expression in semisimple clocks in P for variable endpoints, even
 with variable connectors. The constants are ineffective. The mixed
 planar argument leaves parabolics interspersed with split clocks.
+[D2-D45](SALVAGE.md#d2-d45-parabolic-flats) computes every
+integer solution for a list of parabolic clocks of input length:
+a finite union of flats. [D2-S49](SALVAGE.md#d2-s49-six-runs)
+cuts positive shear words from both ends. This gives relations
+at the three open nineteenth fractions and a six-run obstruction
+at 10/11. Can a similar cut produce a negative translation for
+**opposite** shears, or bound the runs needed for a point hit?
+
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families
 **without** bounding runs: addition of one and ax/(1−cx) for a = 2
