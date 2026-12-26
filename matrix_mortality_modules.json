@@ -502,6 +502,21 @@
       "relations": []
     },
     {
+      "id": "mm/signed-cover",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Negative Halving from Every Integer",
+      "summary": "Tripling plus one and negative halving of evens reach every integer congruent to one modulo three from any integer. Two projective words of slopes −2 and 1/3 with distinct finite centres in one affine chart suffice for decision on the whole pair.",
+      "href": "/math/matrix_mortality/signed_cover/#result",
+      "requires": [
+        "mm/rational-bands"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mixed-slopes",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1236,6 +1251,7 @@
         "mm/collatz-cover",
         "mm/affine-words",
         "mm/negative-half",
+        "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/digit-crossing",
         "mm/digit-debt",

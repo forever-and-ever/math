@@ -94,6 +94,11 @@
     },
     {
       "kind": "result",
+      "source": "signed_cover.html",
+      "route": "matrix_mortality/signed_cover"
+    },
+    {
+      "kind": "result",
       "source": "mixed_slopes.html",
       "route": "matrix_mortality/mixed_slopes"
     },

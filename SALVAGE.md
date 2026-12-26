@@ -557,6 +557,7 @@ file owns the mathematical stock.
 | [`D2-D40`](#d2-d40-ternary-reserve) | decidable stratum | ternary exponent two outside six high-delay unit classes, including words in a binary alphabet | formalized table transfer; finite check and audited decision | active |
 | [`D2-D41`](#d2-d41-subexponential-hits) | decidable stratum | subexponential shortest-hit search under the height criterion and separation or directedness | audited | active |
 | [`D2-D42`](#d2-d42-ternary-landing) | decidable stratum | ternary exponent one through absolute base 32 and the exact threshold for a contracting band | formalized block transfer; finite check and audited decision | active |
+| [`D2-D43`](#d2-d43-two-ended-cuts) | decidable stratum | every integer reaches the class 1 modulo 3 by tripling plus one and legal negative halving; slopes −2 and 1/3 as words decide the binary pair | formalized from two finite checks; audited decision | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -588,6 +589,7 @@ file owns the mathematical stock.
 | [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
 | [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | first powers of finitely many primes dividing q−h force H(q) ⊇ Γ₁(N) for q ≠ h coprime to N, any fixed h ≠ 0 | formalized reduction; audited input | active |
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
+| [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | active |
 | [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
@@ -25050,7 +25052,8 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: A ternary descent tree covers both signs. The rational orbit
   decides a three-matrix family and closes a reciprocal word to an
   identity in suitable binary projective pairs.
-- Next: Determine which integer starts return to zero for k = 0.
+- Next: [D2-D43](#d2-d43-two-ended-cuts) gives all returns at k = 0.
+  Can the return to zero be made logarithmic in the input?
 - Artifacts: [Proof](audits/negative-half.md),
   [checker](MatrixMortality/NegativeHalf.lean),
   [certificate](MatrixMortality/NegativeCertificate.lean),
@@ -25265,6 +25268,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   [check](tools/certify_ternary_landing.rs),
   [packing](MatrixMortality/TernaryClose.lean),
   [block transfer](MatrixMortality/TernaryLanding.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D43: Two-ended cuts
+
+- Kind: decidable stratum.
+- Evidence: formalized word and integer theorems conditional on
+  two external integer checks; audited rational and binary decisions.
+- Disposition: active.
+- Scope: Under tripling plus one and negative halving of evens,
+  every integer reaches every integer congruent to 1 modulo 3.
+  Noncommuting affine words of slopes −2 and 1/3 in one rational
+  chart decide arbitrary rational orbit queries on the whole pair.
+- Use: Cut rows and columns together. Their digit conditions are
+  independent and the combined real remainder is linear in the
+  reciprocal coordinates. The same proof tolerates both signs of
+  the intermediate weights.
+- Next: For other coprime bases, find which congruence conditions
+  survive cutting and whether the central cone is still solid.
+- Artifacts: [Proof](audits/signed-cover.md),
+  [checker](tools/certify_signed_cover.rs),
+  [word](MatrixMortality/TwinCuts.lean),
+  [cover](MatrixMortality/SignedCover.lean),
+  [landing](MatrixMortality/SignedLanding.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
@@ -25973,6 +25999,23 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S47: Incidence windows
+
+- Kind: structure theorem.
+- Evidence: audited.
+- Disposition: active.
+- Scope: Nonaffine binary pairs spelling sx and (x−1)/t for
+  coprime signed bases. A real and local window of affine point
+  hits with both counts arbitrarily large gives a group and
+  principal congruence coverage.
+- Use: Rescale each formal crossing independently. Replacing a
+  translation at one point changes the derivative at infinity
+  by a known slope. No common count ratio is needed.
+- Next: Can ordinary hits, without unbounded counts, suffice?
+- Artifacts: [Proof](audits/affine-window.md),
+  [application](audits/signed-cover.md#7-the-whole-alphabet).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S46: Two letters or three

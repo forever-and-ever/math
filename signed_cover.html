@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Negative Halving from Every Integer">
+  <meta property="og:type" content="article">
+  <title>Negative Halving from Every Integer | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Negative Halving from Every Integer</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Start at any integer. You can always go to <math><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>, and on an even input you can instead go to <math><mo>−</mo><mi>x</mi><mo>/</mo><mn>2</mn></math>. Every integer congruent to <math><mn>1</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>3</mn></math> is reachable, with both moves used as often as desired.</strong>
+      <p>Without the parity guard, reachability is decidable between arbitrary rational points. For planar matrix mortality, it suffices even to have these two maps as words in a pair of invertible matrices. The third matrix can be any rank-one input.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#reverse">Reading the walk backwards</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The way back</a></li>
+        <li><a href="#order">What the order costs</a></li>
+        <li><a href="#cone">A diagram for every small difference</a></li>
+        <li><a href="#pair">From integers to matrix pairs</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/rational_bands/#result">two-gap theorem</a> for the projective extension.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="reverse">Reading the walk backwards<a class="fragment-link" href="#reverse" aria-label="Link to this section">#</a></h3>
+          <p>A walk from <math><mi>y</mi></math> to <math><mi>x</mi></math> can be read from the other end. The reverse moves are <math><mo>−</mo><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mn>3</mn></mfrac></math>. If a division by three leaves a three in the denominator, neither move can clear it. So an integer endpoint certifies all the divisions along the way.</p>
+          <p>The <a href="/math/matrix_mortality/negative_half/#descent">ternary descent tree</a> gives a short route from <math><mn>1</mn></math> to every integer congruent to <math><mn>1</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>3</mn></math>. It finds predecessors of the target. To go the other way we need control of the start too.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The way back<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>From any integer we can reach <math><mn>1</mn></math>. For instance, here is the return from <math><mn>7</mn></math>:</p>
+          <div class="formula"><math display="block"><mn>7</mn><mo>→</mo><mn>22</mn><mo>→</mo><mo>−</mo><mn>11</mn><mo>→</mo><mo>−</mo><mn>32</mn><mo>→</mo><mn>16</mn><mo>→</mo><mo>−</mo><mn>8</mn><mo>→</mo><mn>4</mn><mo>→</mo><mo>−</mo><mn>2</mn><mo>→</mo><mn>1</mn></math></div>
+          <p>The proof works directly for every target congruent to <math><mn>1</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>3</mn></math>. Instead of moving one step closer, choose how many times to use each move. Those counts set the sides of a rectangle. What remains is to put the steps in the right order.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="order">What the order costs<a class="fragment-link" href="#order" aria-label="Link to this section">#</a></h3>
+          <p>Draw one column for each negative doubling and one row for each division by three, in the reverse walk. For each division, fill in as many squares as there are doublings <em>still to come</em>. The rows can only get shorter. Reading the drops in row length recovers the word.</p>
+          <p>Number columns and rows from zero. A square at <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>r</mi><mo>)</mo></math> weighs <math><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>c</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>r</mi></mrow></msup></math>. Multiply the sum by six and add one to get <math><mi>M</mi></math>. Clearing denominators shows that a diagram in <math><mi>i</mi></math> columns and <math><mi>j</mi></math> rows takes <math><mi>x</mi></math> to <math><mi>y</mi></math> exactly when</p>
+          <div class="formula"><math display="block"><mi>M</mi><mo>=</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>x</mi><mo>+</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>j</mi></mrow></msup><mo>(</mo><mn>2</mn><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo></math></div>
+          <p>Choose the parity of <math><mi>i</mi></math> so that the two terms have opposite signs. Powers of two divided by powers of three come arbitrarily close to any positive ratio, even with that parity fixed. Make the difference positive and tiny <em>relative to both powers</em>. It is automatically one modulo six. The next theorem says this is enough.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cone">A diagram for every small difference<a class="fragment-link" href="#cone" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>P</mi></math> and <math><mi>Q</mi></math> be the width and height bounds plus one, with <math><mi>P</mi></math> even. Every positive <math><mi>M</mi></math> congruent to one modulo six occurs if</p>
+          <div class="formula"><math display="block"><mn>4</mn><mi>M</mi><mo>≤</mo><mn>3</mn><mo>·</mo><msup><mrow><mn>2</mn></mrow><mrow><mi>P</mi></mrow></msup><mo>,</mo><mspace width="1.5em"></mspace><mn>40</mn><mi>M</mi><mo>≤</mo><mn>9</mn><mo>·</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>Q</mi></mrow></msup></math></div>
+          <p>Use the even member of <math><mi>i</mi><mo>,</mo><mi>i</mi><mo>+</mo><mn>1</mn></math> for <math><mi>P</mi></math>. Empty rows and columns can always be added.</p>
+          <p>Here is the trick. Take off several top rows <em>and</em> several left columns. The rows must pay for the low ternary digits. The columns must pay for the low binary digits. These two checks are independent, but the two strips contribute to the same remaining weight. One can compensate for an overshoot by the other.</p>
+          <p>Shrink the empty margins first. Then <math><msup><mrow><mn>2</mn></mrow><mrow><mi>P</mi></mrow></msup><mo>/</mo><mi>M</mi></math> and <math><msup><mrow><mn>3</mn></mrow><mrow><mi>Q</mi></mrow></msup><mo>/</mo><mi>M</mi></math> lie in fixed intervals. In these coordinates the conditions on a proposed pair of strips are linear. Check four corners, and a whole rectangle works. When the choice depends on another digit, split the corresponding residue class instead.</p>
+          <p>A cover by 25,221 tiles leaves a smaller rectangle satisfying the same two bounds. Direct calculation handles values through <math><msup><mrow><mn>2</mn></mrow><mrow><mn>20</mn></mrow></msup></math>. Induction on <math><mi>P</mi><mo>+</mo><mi>Q</mi></math> proves the theorem.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="pair">From integers to matrix pairs<a class="fragment-link" href="#pair" aria-label="Link to this section">#</a></h3>
+          <p>For rational inputs, the denominator away from two and three is fixed. Once the source is one modulo three and the target is integral at two in the reverse walk, a residue test and the signs determine when the same cancellation works. Otherwise one count is bounded. A path that needs to change sides must visit a bounded interval, where only finitely many denominators are possible. This gives an all-endpoint test, even with lower bounds and congruences on both counts.</p>
+          <p>If two rational projectivities spell <math><mo>−</mo><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mn>3</mn></mfrac></math> in one coordinate, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/signed-cover.md#7-the-whole-alphabet">decision extends to the whole pair</a>. When either letter moves infinity, <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-window.md">a window of point-to-point hits</a> suffices to obtain both inverse matrices projectively. The words need not have a common slope.</p>
+          <p>For a third, rank-one matrix, ask whether a word takes its image line to its kernel. This leaves arbitrary invertible pairs in the planar three-matrix problem open.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/signed-cover.md">proof</a> gives the cut equations, the rational algorithm and instructions for the <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_signed_cover.rs">integer checker</a>. The checker runs outside Lean.</p>
+          <p>Lean proves <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TwinCuts.lean">word reconstruction</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SignedCover.lean">diagram theorem</a> from the two finite checks and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SignedLanding.lean">passage to integer walks</a>. The full rational decision and projective extension are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

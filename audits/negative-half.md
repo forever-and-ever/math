@@ -51,6 +51,9 @@ nor an external arithmetic result is a premise: Lean evaluates the
 certificate in the kernel and proves the descent, length and orbit
 theorems from it.
 
+For the return from any integer to 1 see the
+[two-ended cover](signed-cover.md).
+
 ## 2. Unrestricted rational words
 
 With x = 3z+1 the moves become

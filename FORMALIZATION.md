@@ -499,6 +499,19 @@ denominators supported on two and three. The binary group implication
 is a paper deduction.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [two-ended cover](audits/signed-cover.md),
+[TwinCuts](MatrixMortality/TwinCuts.lean) restores the two strips
+as a word, including the integral reverse walk.
+[SignedCover](MatrixMortality/SignedCover.lean) proves the solid
+cone assuming the bottom and tile checks.
+[SignedLanding](MatrixMortality/SignedLanding.lean) proves rational
+landing on compatible progressions and integer communication under
+that same hypothesis. The [checker](tools/certify_signed_cover.rs)
+verifies both obligations outside Lean. The rational algorithm,
+binary transfer and [incidence window theorem](audits/affine-window.md)
+are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

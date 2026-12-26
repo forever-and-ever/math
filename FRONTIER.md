@@ -306,6 +306,13 @@ Consecutive digits give a band exactly from max(a,2b) digits on.
 The order-six fold at 4/3 gives only two: can the other products
 make up the difference?
 
+[D2-S47](SALVAGE.md#d2-s47-incidence-windows) needs only a
+window of point hits, not a band of maps. When the bases are
+coprime, moving the crossings separately lets the affine words
+have unrelated slopes. Each link needs both counts arbitrarily
+large to pay for the changes of scale. Can one dispense with
+this requirement?
+
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.
@@ -435,8 +442,11 @@ from zero. A word taking infinity to zero with dyadic pole
 then supplies both inverse letters. With H replaced by H T⁻ᵏ,
 k ≥ 1, two negative binary digits and a finite interval cover
 [decide all endpoints](audits/negative-half.md#5-all-endpoints-for-the-stretched-pair).
-Can all integer sources reach zero for k = 0, where the second
-digit is missing?
+[D2-D43](SALVAGE.md#d2-d43-two-ended-cuts) settles k = 0.
+Every integer gets back to zero. The decision holds for the whole
+binary alphabet when the maps occur as words. Taking both ends off
+a signed diagram makes their real errors compensate without mixing
+the prime tests. Does this work with a negative tripling step?
 [D2-D32](SALVAGE.md#d2-d32-mixed-slopes) makes the interval
 calculation unnecessary. For independent slopes a and 1/b with
 integer a,b, a mixed word of slope ±1/2 suffices, with no restriction

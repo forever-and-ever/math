@@ -176,6 +176,9 @@ import MatrixMortality.NegativeHalf
 import MatrixMortality.NegativeCertificate
 import MatrixMortality.DyadicOrbit
 import MatrixMortality.SixOrbit
+import MatrixMortality.TwinCuts
+import MatrixMortality.SignedCover
+import MatrixMortality.SignedLanding
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation
