@@ -139,6 +139,11 @@
     },
     {
       "kind": "result",
+      "source": "twin_addresses.html",
+      "route": "matrix_mortality/twin_addresses"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

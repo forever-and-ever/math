@@ -592,6 +592,15 @@ path bound from the ceiling at first depth zero. The local cover
 test, affine application and binary address calculations are on
 paper. Astra 6.3, elicited by @eternalism_4eva.
 
+For [odd denominators](audits/twin-addresses.md),
+[TwinAddresses](MatrixMortality/TwinAddresses.lean) realizes both
+addresses by one word with the prescribed counts, including a
+reserve, and proves insertion at a stationary carry over a ring
+where two has finite multiplicative order. Delayed row alignment
+and range reductions are on paper. The
+[finite checks](tools/certify_twin_addresses.rs) run externally.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

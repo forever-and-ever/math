@@ -566,6 +566,7 @@ file owns the mathematical stock.
 | [`D2-D48`](#d2-d48-turning-digits) | decidable stratum | independent rational slopes on opposite sides of one in magnitude, one negative: a mixed word of absolute slope two or one half suffices | formalized digit steering; audited | active |
 | [`D2-D49`](#d2-d49-reverse-peaks) | decidable stratum | a mixed slope two with positive slopes: a real rate comparison gives all endpoints; without it the finite tests suffice with power-saving exceptions on a fixed grid | formalized guard and peak estimate; audited | active |
 | [`D2-D50`](#d2-d50-cheap-blocks) | decidable stratum | a finite local test for positive affine slopes; in particular p/2ᵐ and 2ᵐ⁺¹/p for p = 3, 5, 7 below unit first slope | formalized linear ceiling and path bound; audited | active |
+| [`D2-D51`](#d2-d51-twin-addresses) | decidable stratum | positive affine slopes 3/q and 2q/3 at every odd q > 3 prime to three | formalized word and insertion identities; finite checks and audited decision | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25446,10 +25447,32 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Backward blocks can lose real size if they clear enough
   second depth. At first depth zero the resulting linear ceiling
   controls the entire search via the forward guard.
-- Next: Can the local cover also read digits at a prime where a
-  slope is a unit? For odd q start with 3/q and 2q/3.
+- Next: [D2-D51](#d2-d51-twin-addresses) handles the extra unit
+  condition at 3/q for odd q. For even q with an odd part larger
+  than the numerator, try a separate price for binary depth.
 - Artifacts: [Proof and finite calculation](audits/cheap-blocks.md),
   [Lean](MatrixMortality/CheapBlocks.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D51: Twin addresses
+
+- Kind: decidable stratum.
+- Evidence: formalized word and insertion identities; external
+  finite checks; audited.
+- Disposition: active.
+- Scope: Rational affine maps of distinct finite centres and slopes
+  3/q and 2q/3 for every odd q > 3 prime to three. All rational
+  projective endpoints; both counts may have lower bounds and
+  congruences.
+- Use: A height string reads both a ternary and a binary address.
+  At large binary delay a missed trit leaves four possible
+  perturbations. Read a second trit to pay for the remaining bits.
+  Stationary carries in two coupled rows bound the finite tests.
+- Next: At 5/q can the surviving perturbations still be classified
+  by finitely many residues with variable precision?
+- Artifacts: [Proof](audits/twin-addresses.md),
+  [Lean](MatrixMortality/TwinAddresses.lean),
+  [checker](tools/certify_twin_addresses.rs).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

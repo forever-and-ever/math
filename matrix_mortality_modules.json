@@ -662,6 +662,21 @@
       "relations": []
     },
     {
+      "id": "mm/twin-addresses",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Twin Addresses for an Odd Denominator",
+      "summary": "Two coupled rows of bits reduce unbounded denominators to finite checks. Positive affine slopes 3/q and 2q/3 with distinct centres are decidable at all rational endpoints for every odd q > 3 prime to three.",
+      "href": "/math/matrix_mortality/twin_addresses/#result",
+      "requires": [
+        "mm/cheap-blocks"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1392,6 +1407,7 @@
         "mm/turning-digits",
         "mm/reverse-peaks",
         "mm/cheap-blocks",
+        "mm/twin-addresses",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

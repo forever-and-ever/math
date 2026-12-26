@@ -501,8 +501,14 @@ shrink in exchange for clearing denominators. At slopes p/2ᵐ < 1
 and 2ᵐ⁺¹/p this covers p = 3, 5, 7 for every m. At 9/16 and
 32/9 can an individual unbounded search keep trading off the
 two depths and avoid all large points of bounded denominator?
-For slopes 3/q and 2q/3 with q odd try reading a residue at
-three simultaneously with a string of binary digits.
+[D2-D51](SALVAGE.md#d2-d51-twin-addresses) decides 3/q and 2q/3
+for every odd q > 3 prime to three. Near either sign at two,
+failure of a short address forces a slope and bit pattern that
+can be stretched in two rows. For q even with odd part above
+three, binary depth can grow on backwards paths of bounded real
+size. Can the search stay there at unbounded depth? Start at
+q = 10, 14. For a larger odd numerator try to classify failed
+addresses by the same two-row method.
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

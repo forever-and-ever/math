@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Twin Addresses for an Odd Denominator">
+  <meta property="og:type" content="article">
+  <title>Twin Addresses for an Odd Denominator | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Twin Addresses for an Odd Denominator</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>One move multiplies by three sevenths. The other multiplies by fourteen thirds and adds one. Can you get from one given rational to another?</strong>
+      <p>There is a decision algorithm, and seven can be replaced by any odd denominator greater than three and prime to it. The catch is that every choice made to clear the denominator at three has to match a binary string at the same time.</p>
+      <p>When a short reading fails, the slope and the string both have to take special forms. Two rows of bits let us shorten the hard cases until a finite calculation finishes the proof. This gives a decision for planar matrix mortality with this affine pair and one rank-one matrix.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#price">What a block must pay for</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">All odd denominators</a></li>
+        <li><a href="#addresses">One choice writes in two bases</a></li>
+        <li><a href="#coupling">Two rows of bits</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/cheap_blocks/#result">trading real size for denominator depth</a> to turn finite residue covers into a decision.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="price">What a block must pay for<a class="fragment-link" href="#price" aria-label="Link to this section">#</a></h3>
+          <p>Use the two moves</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>↦</mo><mi>a</mi><mi>X</mi><mo>,</mo><mspace width="2em"/><mi>X</mi><mo>↦</mo><mn>2</mn><mi>X</mi><mo>/</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"/><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mi>q</mi><mo>.</mo></math></div>
+          <p>The <a href="/math/matrix_mortality/cheap_blocks/#result">block test</a> works backwards. Undo the second move v times and the first move <math><mi>k</mi><mo>+</mo><mi>v</mi></math> times, in any order. For positive k we can afford</p>
+          <div class="formula"><math display="block"><mi>v</mi><mo>&lt;</mo><mi>k</mi><msub><mi>log</mi><mn>2</mn></msub><mo>(</mo><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn><mo>)</mo><mo>.</mo></math></div>
+          <p>Which order should we choose? The block starts with a point satisfying two local conditions. It must end with both conditions still true. We can use a different order for each input, provided the list of blocks is finite.</p>
+          <p>The first condition says the denominator of X is prime to three. The second says the denominator of <math><mi>Y</mi><mo>=</mo><mo>(</mo><mi>X</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mo>(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo>)</mo></math> is odd. The extra condition appears because multiplication by a preserves the power of two in a denominator.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">All odd denominators<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>For every odd integer <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> prime to three, reachability under the two moves is decidable for all rational projective endpoints. The empty word is allowed. Both letter counts may have congruences and lower bounds. The same holds for any two rational affine maps with these slopes and distinct finite centres, by a change of coordinate.</p>
+          <p>The proof constructs a finite list passing the block test. The first thing to notice is how much a second trit buys. If reading a residue modulo three needs more binary places than the budget allows, try reading a residue modulo nine instead. That doubles the budget, at the cost of satisfying one more ternary digit.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="addresses">One choice writes in two bases<a class="fragment-link" href="#addresses" aria-label="Link to this section">#</a></h3>
+          <p>While undoing the moves, keep the excess of first moves over second moves. Just before undoing the second move, record that excess as a height h. The heights can rise freely but can fall by at most one each time. The last height can be at most <math><mi>k</mi><mo>+</mo><mn>1</mn></math>.</p>
+          <p>Number the records from zero. The record at position j contributes</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mrow><mi>j</mi></mrow></msup><msup><mi>a</mi><mrow><mi>h</mi></mrow></msup><mtext> to the first sum,</mtext><mspace width="2em"/><msup><mn>2</mn><mrow><mi>j</mi></mrow></msup><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo><mtext> to the second.</mtext></math></div>
+          <p>Here <math><msub><mi>G</mi><mi>h</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mo>(</mo><msup><mi>a</mi><mrow><mi>h</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mo>(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>. The first sum must match X modulo <math><msup><mn>3</mn><mrow><mi>k</mi></mrow></msup></math>, the second Y modulo <math><msup><mn>2</mn><mrow><mi>v</mi></mrow></msup></math>. These are two descriptions of the offset of the same word.</p>
+          <p>At seven, allowing a height of minus one helps. Multiply the first address by a and replace the second by <math><mi>a</mi><mi>Y</mi><mo>−</mo><mn>1</mn></math>. This raises the heights by one. The calculation leaves 85 pairs of addresses uncovered after ten trits and none after eleven.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="coupling">Two rows of bits<a class="fragment-link" href="#coupling" aria-label="Link to this section">#</a></h3>
+          <p>The hard case is when a looks like a sign for a long time at two. Write</p>
+          <div class="formula"><math display="block"><mi>a</mi><mo>=</mo><mo>ε</mo><mo>+</mo><msup><mn>2</mn><mrow><mi>n</mi></mrow></msup><mi>u</mi><mo>,</mo><mspace width="2em"/><mo>ε</mo><mo>=</mo><mo>±</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>u</mi><mtext> odd.</mtext></math></div>
+          <p>The first n bits see just the sign. When the sign is negative each geometric sum is either zero or one in that first row. But a choice at position j also has an effect n places later. Its first correction comes from the derivative of the geometric sum at the sign.</p>
+          <p>The proof shows that a failed one-trit reading with enough extra bits forces one of only four patterns. At the positive sign, u must look like minus one. At the negative sign the possibilities are minus one, one and three. The input bits are constant or have only a few changes.</p>
+          <p>Put bit j above bit <math><mi>j</mi><mo>+</mo><mi>n</mi></math>. In a sufficiently long run of identical pairs, there is a place where neither carry changes. We can repeat those two columns together. Six extra copies cost nothing modulo nine because the six successive powers of two sum to 63. And the repeated derivative still lands in the right place.</p>
+          <p>This lets us shorten a putative failure. If the shortened string had a reading, we could stretch it back. We need only check bounded runs, even though the denominator can be arbitrarily large.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/twin-addresses.md">proof</a> gives the four patterns with their precisions, the carry bounds, the second-trit argument and the finite ranges.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TwinAddresses.lean">Lean</a> checks the word identities with a height reserve and insertion at a stationary carry. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_twin_addresses.rs">finite checker</a> verifies the residue covers and the bounds on runs without a stationary position.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
