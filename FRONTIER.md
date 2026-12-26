@@ -222,8 +222,17 @@ integer solution for a list of parabolic clocks of input length:
 a finite union of flats. [D2-S49](SALVAGE.md#d2-s49-six-runs)
 cuts positive shear words from both ends. This gives relations
 at the three open nineteenth fractions and a six-run obstruction
-at 10/11. Can a similar cut produce a negative translation for
-**opposite** shears, or bound the runs needed for a point hit?
+at 10/11. Can the endpoints bound the runs needed for a hit?
+
+For **opposite** shears of steps 1 and −p/q,
+[D2-D46](SALVAGE.md#d2-d46-opposite-shears) produces inverse words
+and an exact residue test for almost every q at each fixed p.
+A single reachable repetition in the divisor walk suffices. For
+p ≥ 4 [D2-O32](SALVAGE.md#d2-o32-winding) precludes a finite
+menu of polynomial run lengths even on the successful primes.
+Can we force a repetition for **every** q > p/4, starting at
+p = 4? For the same sign, can divisor walks join endpoints
+directly without an inverse word?
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

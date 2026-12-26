@@ -532,6 +532,16 @@ reduction to these conditions is on paper and
 The [parabolic flats theorem](audits/parabolic-flats.md) is on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [opposite shears](audits/opposite-shears.md),
+[ShearPath](MatrixMortality/ShearPath.lean) proves the direct
+return from two divisor tests, the negative translation and both
+inverse words, and the finite cover implication through a reached
+eigenline with eigenvalue (−1/q)ᵏ for positive k. The transfer
+from this cycle, the group identification, the
+[denominator count](audits/shear-sieve.md) and the winding
+obstruction are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

@@ -530,6 +530,21 @@
       "relations": []
     },
     {
+      "id": "mm/opposite-shears",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "When Two Shears Run Backwards",
+      "summary": "Divisor cycles give inverse words and exact rational orbits for opposite shears at almost every denominator for each fixed numerator. Beyond three no finite menu of polynomial formulas suffices.",
+      "href": "/math/matrix_mortality/opposite_shears/#result",
+      "requires": [
+        "mm/one-cycle"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1310,6 +1325,7 @@
         "mm/negative-half",
         "mm/parabolic-flats",
         "mm/six-runs",
+        "mm/opposite-shears",
         "mm/reversible-orbit",
         "mm/ordinary-windows",
         "mm/signed-cover",

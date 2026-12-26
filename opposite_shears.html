@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="When Two Shears Run Backwards">
+  <meta property="og:type" content="article">
+  <title>When Two Shears Run Backwards | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>When Two Shears Run Backwards</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Push right, then push down. Can you undo either move using only those two pushes?</strong>
+      <p>Push right by the height of the point, or down by <math><mi>p</mi><mo>/</mo><mi>q</mi></math> times its horizontal coordinate. Work in lowest terms. Fix the numerator and the answer is yes for almost every denominator, even among primes. A cycle of divisors certifies it. When the test passes, a finite calculation also decides which rational lines can reach which others.</p>
+      <p>Yet from numerator four onwards no finite menu of polynomial formulas for the run lengths works, even just on the primes that pass.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#moves">Why an inverse matters</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A test with divisors</a></li>
+        <li><a href="#walk">A divisor becomes a move</a></li>
+        <li><a href="#orbits">Exactly which lines?</a></li>
+        <li><a href="#frequency">How often does a cycle appear?</a></li>
+        <li><a href="#winding">Why one formula cannot do it</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/one_cycle/#general">the expanding cycle theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="moves">Why an inverse matters<a class="fragment-link" href="#moves" aria-label="Link to this section">#</a></h3>
+          <p>The two moves on column vectors are</p>
+          <div class="formula"><math display="block"><mi>U</mi><mo>:</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>,</mo><mspace width="1.5em"></mspace><mi>V</mi><mo>:</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>−</mo><mfrac><mi>p</mi><mi>q</mi></mfrac><mi>x</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Two different words can <a href="/math/matrix_mortality/six_runs/#result">give the same matrix</a> without giving a way back. We want words that undo the generators themselves. Then every calculation using inverses can be carried out by forward moves.</p>
+          <p>For <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">matrix mortality</a>, the question is whether we can take the image line of a third, rank-one matrix to its kernel. We can clear the denominators of each generator separately: scaling a matrix never changes its action on lines.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A test with divisors<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take positive coprime <math><mi>p</mi><mo>,</mo><mi>q</mi></math> with <math><mn>1</mn><mo>&lt;</mo><mi>q</mi></math> and <math><mi>p</mi><mo>&lt;</mo><mn>4</mn><mi>q</mi></math>. Start with this test: do the divisors of <math><mi>q</mi><mo>+</mo><mn>1</mn></math> represent every invertible class modulo <math><mi>p</mi></math>? If so, both inverses are forward words.</p>
+          <p>For a stronger test, draw a graph on any finite set of positive integers coprime to <math><mi>q</mi></math>. Draw an arrow <math><mi>h</mi><mo>→</mo><mi>k</mi></math> if the two are coprime and the divisors of <math><mi>q</mi><mi>h</mi><mo>+</mo><mi>k</mi></math> represent every invertible class modulo <math><mi>p</mi><mi>h</mi></math>. <strong>One directed cycle suffices.</strong> The first test is the loop at one. We can also pool divisors across destinations, provided every vertex in the pool supplies every required class using destinations inside the pool.</p>
+          <p>For example take <math><mi>p</mi><mo>/</mo><mi>q</mi><mo>=</mo><mn>5</mn><mo>/</mo><mn>13</mn></math>. At one, the divisors of 14 miss the class of three modulo five. Add the vertex two and we can use the divisors of 15 as well. At two the divisors of 27 alone supply all four units modulo ten. This closes the pool.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/opposite-shears.md">proof</a> also allows a test at a divisor of the denominator.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="walk">A divisor becomes a move<a class="fragment-link" href="#walk" aria-label="Link to this section">#</a></h3>
+          <p>Keep a pair of integers <math><mo>(</mo><mi>r</mi><mo>,</mo><mi>h</mi><mo>)</mo></math> for the line through <math><mo>(</mo><mi>r</mi><mo>,</mo><mo>−</mo><mi>p</mi><mi>h</mi><mo>/</mo><mi>q</mi><mo>)</mo></math>. From the horizontal axis we can start with <math><mi>r</mi><mo>=</mo><mn>1</mn></math> at any height: just use that many lower moves.</p>
+          <p>Choose a divisor <math><mi>u</mi></math> of <math><mi>q</mi><mi>h</mi><mo>+</mo><mi>k</mi></math> congruent to <math><mo>−</mo><mi>q</mi><mi>r</mi></math> modulo <math><mi>p</mi><mi>h</mi></math>. Use this many upper moves and then this many lower moves:</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mi>q</mi><mi>r</mi><mo>+</mo><mi>u</mi></mrow><mrow><mi>p</mi><mi>h</mi></mrow></mfrac><mo>,</mo><mspace width="1.5em"></mspace><mfrac><mrow><mi>q</mi><mi>h</mi><mo>+</mo><mi>k</mi></mrow><mi>u</mi></mfrac><mo>.</mo></math></div>
+          <p>The output is the column for <math><mo>(</mo><mi>u</mi><mo>,</mo><mi>k</mi><mo>)</mo></math> multiplied by <math><mo>−</mo><mn>1</mn><mo>/</mo><mi>q</mi></math>. The divisor is coprime to <math><mi>p</mi><mi>k</mi></math>, so we can do it again. Only finitely many divisors are in play. Some pair repeats.</p>
+          <p>Each lap shrinks the column but preserves area. That makes the line repelling: after <math><mi>j</mi></math> steps the multiplier is <math><msup><mi>q</mi><mrow><mn>2</mn><mi>j</mi></mrow></msup></math>. The <a href="/math/matrix_mortality/one_cycle/#general">expanding cycle theorem</a> turns this into communication between all sufficiently congruent lines. Here that forces the two inverses.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="orbits">Exactly which lines?<a class="fragment-link" href="#orbits" aria-label="Link to this section">#</a></h3>
+          <p>When the test passes, the forward products are exactly the determinant-one matrices over <math><mi>ℤ</mi><mo>[</mo><mn>1</mn><mo>/</mo><mi>q</mi><mo>]</mo></math> with diagonal entries one and lower left entry zero modulo <math><mi>p</mi></math>.</p>
+          <p>Take primitive integer columns for the two lines. Reduce them modulo <math><mi>p</mi></math>. Starting with the first, add a multiple of its bottom entry to its top entry. Multiply both entries by a product of signs and prime divisors of <math><mi>q</mi></math>. The hit exists exactly when one of these finitely many residue outcomes is the second column.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="frequency">How often does a cycle appear?<a class="fragment-link" href="#frequency" aria-label="Link to this section">#</a></h3>
+          <p>For fixed numerator, the number of exceptional denominators through <math><mi>X</mi></math> is at most</p>
+          <div class="formula"><math display="block"><msub><mi>O</mi><mi>p</mi></msub><mo>(</mo><mi>X</mi><mi>exp</mi><mo>(</mo><mo>−</mo><msup><mrow><mo>(</mo><mi>log</mi><mi>X</mi><mo>)</mo></mrow><mn>0.64</mn></msup><mo>)</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>With exponent <math><mn>0.04</mn></math> instead, the same bound holds simultaneously for all coprime numerators up to <math><msup><mrow><mo>(</mo><mi>log</mi><mi>X</mi><mo>)</mo></mrow><mn>0.79</mn></msup></math>.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/shear-sieve.md">count</a> puts a label on each medium-sized prime that divides one of the candidate numbers. The label says which arrow it could supply. With small prime vertices, one prime cannot have two labels. With enough primes sharing a label, their subset products usually fill all the required classes. The useful event is a cycle: even individually rare arrows suffice, because any graph without a cycle has an ordering with every arrow pointing forwards.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="winding">Why one formula cannot do it<a class="fragment-link" href="#winding" aria-label="Link to this section">#</a></h3>
+          <p>For numerators one, two and three a finite list of polynomial formulas for the run lengths gives both inverses at every admissible denominator. From four on, <strong>every such list misses a whole progression of successful primes</strong>, apart from finitely many terms.</p>
+          <p>Suppose one recipe takes the horizontal axis back to itself at infinitely many primes. Polynomial identity makes it a return for every positive real denominator, allowing signed lengths. Trace the vector through the shears. Its total change of angle is continuous and always a multiple of a half turn, so it is constant. At a successful prime every move is clockwise or stationary, and at least one moves.</p>
+          <p>Choose the primes in advance so that at denominator one all the lengths specialize to integers. There the shears are strong enough that an alternating word of nonzero integer powers using the lower shear cannot return the axis. Cancelling adjacent powers leaves only horizontal motion, which fixes the starting vector. The angle change must be zero. This rules out a finite menu, not a bound on the number of runs: a single divisor choice need not be polynomial.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShearPath.lean">Lean proofs</a> verify the repeated line and its eigenvalue, and construct both inverses directly under a two-divisor-set condition. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/opposite-shears.md">group and winding arguments</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/shear-sieve.md">count</a> are on paper.</p>
+          <p>The prime-label method draws on Vamshi Jandhyala, <a href="https://hexagonmath.org/2612.06185v1"><cite>Rational shears that do not generate free semigroups</cite></a>, §6.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

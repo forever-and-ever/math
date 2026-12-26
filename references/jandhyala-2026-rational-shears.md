@@ -10,7 +10,7 @@ semigroups*, Hexagon 2612.06185v1, 22 December 2026.
 - Retrieved: 2026-12-26
 - SHA-256: `54fad7ddc40776b980a80f582d4930ecc5325764e3d2b1676133852fd1b4f9ad`
 - Access and retention: CC BY 4.0; unmodified PDF
-- Synopsis basis: §§1–4, 7–8 and selected passages in §5
+- Synopsis basis: §§1–4, 6–8 and selected passages in §5
 
 ## Synopsis
 
@@ -33,6 +33,9 @@ not reachability of a single projective point.
 The submission declares no human verification. It reports Lean proofs
 of Theorems A and D and several auxiliary statements. The
 [code and certificates](https://github.com/jvvk/mathematics/tree/rational-shears-v1/rational-shears)
-([archive](https://doi.org/10.5281/zenodo.25526784)) and the analytic
-estimates have not been independently checked here. Only the elementary
-matrix identities and end-run comparison are used, with proofs.
+([archive](https://doi.org/10.5281/zenodo.25526784)) were not replayed.
+The end-run comparison and matrix identities are rederived. Section 6
+supplies the labelled-prime method for counting failed divisor tests:
+Poissonize independent residue labels and transfer a bounded-degree
+expansion back to integers. The application here gives its own estimates
+and does not assume Theorem C.

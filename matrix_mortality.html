@@ -176,6 +176,7 @@
           <p>A <a href="/math/matrix_mortality/collatz_cover/#result">finite cover of diagrams</a> proves Le and Smith’s cycle conjecture. In the loosened graph, every positive integer reaches every positive integer prime to three. The reverse pair <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> has a decision procedure on all rational endpoints.</p>
           <p>A <a href="/math/matrix_mortality/rational_bands/#translation">nonzero translation and a dilation</a> among the words in a common rational chart suffice for all-endpoint decision. The dilation may have any rational slope other than <math><mn>0</mn><mo>,</mo><mo>±</mo><mn>1</mn></math>. Neither word has to be a single letter.</p>
           <p>With a given run bound, all hits by rational parabolic powers lie on <a href="/math/matrix_mortality/six_runs/#flats">computable affine flats</a>. For equal-step shears, <a href="/math/matrix_mortality/six_runs/#result">six runs can fail</a> to witness a matrix collision where eight suffice.</p>
+          <p>For opposite shears of steps <math><mn>1</mn></math> and <math><mo>−</mo><mi>p</mi><mo>/</mo><mi>q</mi></math>, <a href="/math/matrix_mortality/opposite_shears/#result">a cycle of divisors</a> gives both inverses and a finite test for every pair of endpoints. At fixed numerator this works for almost every denominator.</p>
           <p>At a rational point moved by the generated group with nonabelian stabilizer, <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> forces every inverse to be a forward word. With opposing affine returns and the local compactness tests, a <a href="/math/matrix_mortality/reversible_orbit/#windows">window of ordinary hits</a> suffices.</p>
           <p>When <a href="/math/matrix_mortality/affine_words/#result">two forward words</a> act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in one rational coordinate, the decision extends to the entire pair. If either letter moves infinity, both inverses are themselves forward words.</p>
           <p>With <math><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> the orbit of zero is <a href="/math/matrix_mortality/negative_half/#result">exactly the dyadic rationals</a>. A ternary descent tree gives a logarithmic bound on integer walks. A <a href="/math/matrix_mortality/signed_cover/#result">two-ended diagram cover</a> gives the return from every integer and a decision on all rational endpoints, also available for the <a href="/math/matrix_mortality/negative_half/#endpoints">stretched pairs</a>.</p>
@@ -871,6 +872,10 @@
                     <dt>Requires</dt>
                     <dd><a href="/math/matrix_mortality/cusp_transfer/#result">Two words decide the whole pair</a>, <a href="/math/matrix_mortality/prime_transit/#result">Twenty-six runs or exponential alternation</a></dd>
                   </div>
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/opposite_shears/#result">When Two Shears Run Backwards</a></dd>
+                  </div>
                 </dl>
               </li>
               <li class="module-node" data-node-id="mm/binary-digits">
@@ -983,6 +988,21 @@
                   <a href="/math/matrix_mortality/six_runs/#result"><b>Six Runs Do Not Suffice</b></a>
                 </p>
                 <p class="module-summary">Rational shears collide at 14/19, 15/19 and 16/19. At 10/11 eight runs suffice but no collision uses at most six runs on each side.</p>
+              </li>
+              <li class="module-node" data-node-id="mm/opposite-shears">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/opposite_shears/#result"><b>When Two Shears Run Backwards</b></a>
+                </p>
+                <p class="module-summary">Divisor cycles give inverse words and exact rational orbits for opposite shears at almost every denominator for each fixed numerator. Beyond three no finite menu of polynomial formulas suffices.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/one_cycle/#result">One cycle decides all endpoints</a></dd>
+                  </div>
+                </dl>
               </li>
               <li class="module-node" data-node-id="mm/reversible-orbit">
                 <p class="module-kind">

@@ -560,6 +560,7 @@ file owns the mathematical stock.
 | [`D2-D43`](#d2-d43-two-ended-cuts) | decidable stratum | every integer reaches the class 1 modulo 3 by tripling plus one and legal negative halving; slopes −2 and 1/3 as words decide the binary pair | formalized from two finite checks; audited decision | active |
 | [`D2-D44`](#d2-d44-ordinary-windows) | decidable stratum | a box of ordinary hits gives a finite test for projective alphabets with real rotation and expansion, or two affine returns and local compact words | formalized decision from joins; audited | active |
 | [`D2-D45`](#d2-d45-parabolic-flats) | decidable stratum | all integer solutions to a linear test on a prescribed list of rational unipotent powers are a computable finite union of affine flats | audited | active |
+| [`D2-D46`](#d2-d46-opposite-shears) | decidable stratum | divisor cycles yield both inverses and exact orbit classes for opposite shears at almost every denominator for fixed numerator | formalized paths; audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -576,6 +577,7 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-O32`](#d2-o32-winding) | obstruction | for opposite shears no finite menu of polynomial run lengths covers the successful primes beyond numerator three | audited | active |
 | [`D2-O31`](#d2-o31-unchecked-clocks) | obstruction | a semilinear relation between checked paths and quadratically short unchecked hits, even with unrelated bases | formalized diagonal case; audited | active |
 | [`D2-O30`](#d2-o30-affine-repetitions) | obstruction | bounded nested-power syntax visits only finitely many integer cycle vertices in an affine alphabet with no unit-slope product | audited | active |
 | [`D2-O21`](#d2-o21-one-clock-and-all-finite-primes) | obstruction | a fork and a drop free all denominator primes in the one-clock orbit closure | audited; exact miss formalized | active |
@@ -25338,6 +25340,25 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [Proof](audits/parabolic-flats.md).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D46: Opposite shears
+
+- Kind: decidable stratum.
+- Evidence: formalized paths and finite cover; audited.
+- Disposition: active.
+- Scope: Upper step 1, lower step −p/q in lowest terms, q > 1.
+  A divisor cycle for p < 4q gives the full group Γ₁(p,ℤ[1/q])
+  by forward words and hence a finite orbit test. For p fixed
+  there are Oₚ(X exp(−(log X)^0.64)) exceptions through X;
+  exponent 0.04 works simultaneously for p ≤ (log X)^0.79.
+- Use: A repeated mark gives the expanding cycle of D2-D27.
+  One can also use any successful divisor of the denominator.
+- Next: Force a cycle on the exceptional set, or replace it by
+  a point-to-point path when the shears have the same sign.
+- Artifacts: [Proof](audits/opposite-shears.md),
+  [count](audits/shear-sieve.md),
+  [Lean](MatrixMortality/ShearPath.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -25594,6 +25615,23 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/height-peaks.md#two-explicit-pairs),
   [unique hit](MatrixMortality/PeakWord.lean),
   [height excursion](MatrixMortality/PeakForced.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O32: Winding
+
+- Kind: obstruction.
+- Evidence: audited.
+- Disposition: active.
+- Scope: In D2-D46 a finite menu of polynomial run lengths in q
+  supplies inverse words for all admissible prime q exactly for
+  p ≤ 3. For p ≥ 4 every menu misses a reduced progression of
+  successful primes, even allowing integer quotient and gcd.
+- Use: A return has constant angular displacement under real
+  specialization. At q = 1 integral runs force zero displacement
+  by ping-pong. Positive runs using the lower shear force motion.
+- Next: Does the number of runs itself have to grow? Selecting
+  a divisor is not covered by this obstruction.
+- Artifacts: [Proof](audits/opposite-shears.md#no-finite-polynomial-menu-beyond-three).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O31: Unchecked clocks
