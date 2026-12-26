@@ -580,7 +580,7 @@ file owns the mathematical stock.
 | [`D2-S41`](#d2-s41-power-slices) | structure theorem | Γ₁(N) from W and one lower-left slice N bʲ; exact upper slices along linear recurrences | formalized reduction; audited inputs | active |
 | [`D2-S42`](#d2-s42-integral-returns) | structure theorem | positive approximation of adjugates at fixed determinant iff letters occur in projectively unimodular words | formalized in dimension two; audited extension | active |
 | [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
-| [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | whole progressions q ≡ ±1 modulo M coprime to N force H(q) to contain Γ₁(N) for q > 1 coprime to N | formalized reduction; audited input | active |
+| [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | first powers of finitely many primes dividing q−h force H(q) ⊇ Γ₁(N) for q ≠ h coprime to N, any fixed h ≠ 0 | formalized reduction; audited input | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25820,7 +25820,7 @@ Astra 6.3, elicited by @eternalism_4eva.
   principal coinvariant lemma, both proved on paper.
 - Use: Exclude unbounded valuations at any fixed prime from
   counterexamples to Bettin et al., Conjecture 3.1.
-- Next: D2-S44 handles two progressions containing primes.
+- Next: D2-S44 handles nonzero shifts using only distinct primes.
   Seek an exchange for arbitrary sufficiently large primes.
 - Artifacts: [Proof](audits/slice-saturation.md),
   [Lean](MatrixMortality/SliceSaturation.lean).
@@ -25831,13 +25831,16 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Kind: structure theorem.
 - Evidence: formalized reduction; audited input.
 - Disposition: active.
-- Scope: For each N ≥ 2 a computable M coprime to N works for both
-  signs. Lean checks the two-factor exchange and the progression
-  theorem for each sign under the principal coinvariant lemma.
-- Use: Cover prime entries on complete reduced progressions in
-  every unit residue modulo N without using the auxiliary sieve.
-- Next: Control entries missing the divisibility conditions on
-  all three of q−1, q and q+1.
+- Scope: For N ≥ 2 and every nonzero integer h a squarefree
+  modulus suffices on q ≡ h, q ≠ h, q coprime to N. The primes
+  may exceed any cutoff and lie in any set meeting every reduced
+  progression infinitely often. Lean checks the shear exchange
+  and prime set theorem under the principal coinvariant lemma.
+- Use: Exclude a sequence of exceptions with limiting residue h
+  at such a set of primes. Obtain prime entries in every unit
+  class modulo N.
+- Next: Handle h = 0 with distinct primes, or limiting residues
+  that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.

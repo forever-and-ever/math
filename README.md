@@ -142,7 +142,8 @@ conjecture this for every sufficiently large q.
   suffices: fix b ≥ 2 coprime to N. Every multiple of bᵉ coprime to N
   works for an effective e depending only on N and b.
 * [Whole progressions](https://eternalist.moe/math/congruence_subgroups/slice_offset/)
-  work, including infinitely many primes in each unit class modulo N.
+  work around any fixed nonzero integer h, apart from h itself.
+  The modulus can be squarefree with arbitrarily large prime factors.
 * [Linear recurrences](https://eternalist.moe/math/congruence_subgroups/power_slices/)
   supply both upper-left and lower-left entries. Just two lower-left
   values suffice to generate Γ₁(N): N and a higher power of N.

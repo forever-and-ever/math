@@ -355,10 +355,12 @@ ordinary proofs. Astra 6.3, elicited by @eternalism_4eva.
 For [displaced divisors](audits/slice-offset.md),
 [SliceSaturation](MatrixMortality/SliceSaturation.lean) gives
 the exchange criterion on filters, [SliceShift](MatrixMortality/SliceShift.lean)
-splits q−1 or q+1 with complementary residues and
-[SliceOffset](MatrixMortality/SliceOffset.lean) proves generation
-on a punctured progression for each sign under `PrincipalCenter N`
-alone. Effectivity and the prime corollary are ordinary proofs.
+splits q−h for every nonzero integer h using first powers of
+primes, and [SliceOffset](MatrixMortality/SliceOffset.lean) gives
+a finite set of prime tests sufficient away from h itself, under
+`PrincipalCenter N` alone. The primes may be taken above any cutoff
+or from any set meeting every reduced progression infinitely often.
+Effectivity and the corollaries are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
 For [integer-slope transit](audits/prime-transit.md),
