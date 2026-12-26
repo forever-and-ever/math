@@ -125,7 +125,9 @@ suffice for decision on the **whole pair**.
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
 all walks. A finite sufficient test gives [polynomial-time search](audits/quadratic-hits.md)
-for each fixed pair passing it. A single rational target can still force
+for each fixed pair passing it. With primitive products the height
+criterion alone gives [subexponential search](https://eternalist.moe/math/matrix_mortality/extremal_words/)
+via an entropy formula for extremal words. A single rational target can still force
 a unique word of quadratic length in the input bits.
 Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)
 can force a unique word with an exponential rise and fall in height.

@@ -555,6 +555,7 @@ file owns the mathematical stock.
 | [`D2-D38`](#d2-d38-quadratic-hits) | decidable stratum | bit-polynomial search under finite block comparisons; quadratic length is sharp | formalized witness; audited algorithm | active |
 | [`D2-D39`](#d2-d39-rational-bands) | decidable stratum | two-gap dichotomy and rational bands; one translation word and one genuine dilation suffice | formalized recurrence, digit strip and simulation; audited decision | active |
 | [`D2-D40`](#d2-d40-ternary-reserve) | decidable stratum | ternary exponent two outside six high-delay unit classes, including words in a binary alphabet | formalized table transfer; finite check and audited decision | active |
+| [`D2-D41`](#d2-d41-subexponential-hits) | decidable stratum | subexponential shortest-hit search under the height criterion and separation or directedness | audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -584,6 +585,7 @@ file owns the mathematical stock.
 | [`D2-S42`](#d2-s42-integral-returns) | structure theorem | positive approximation of adjugates at fixed determinant iff letters occur in projectively unimodular words | formalized in dimension two; audited extension | active |
 | [`D2-S43`](#d2-s43-power-divisors) | structure theorem | a sufficiently high power of any fixed base coprime to N dividing q forces H(q) to contain Γ₁(N) | formalized reduction; audited inputs | active |
 | [`D2-S44`](#d2-s44-displaced-divisors) | structure theorem | first powers of finitely many primes dividing q−h force H(q) ⊇ Γ₁(N) for q ≠ h coprime to N, any fixed h ≠ 0 | formalized reduction; audited input | active |
+| [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
 | [`D2-O16`](#d2-o16-one-place-closure-of-the-order-six-fold) | obstruction | every single-place closure of the order-six fold is the closure of the generated group | audited | active |
 | [`D2-S29`](#d2-s29-reflected-affine-return) | binary realization | a fractional reflection supplies the second affine control in four letters and preserves a strict real interval | formalized core | active |
@@ -25222,6 +25224,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   [table transfer](MatrixMortality/TernaryTable.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-D41: Subexponential hits
+
+- Kind: decidable stratum.
+- Evidence: audited, using the formalized steps of D2-S45.
+- Disposition: active.
+- Scope: Fixed strictly positive rational pairs without a common
+  eigenline under the uniform height criterion. Require real
+  separation or a directed prime for each letter. Covers all
+  primitive products under the criterion.
+- Use: Shortest accepted hit and decision in exp(o(B)) times a
+  polynomial in automaton size for endpoint bit length B. No
+  finite block certificate or entropy convergence rate is needed.
+- Next: Analyze real overlap with one letter compact at every
+  directed prime. Outside the promise, control height on one hit
+  rather than every hit.
+- Artifacts: [Proof](audits/quiet-hits.md),
+  [exposition](https://eternalist.moe/math/matrix_mortality/extremal_words/#search).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O19: Simultaneous prime tests
 
 **Kind:** obstruction
@@ -25908,6 +25929,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S45: Entropy of extremal words
+
+- Kind: structure theorem.
+- Evidence: formalized information estimates and reconstruction;
+  audited dynamical argument.
+- Disposition: active.
+- Scope: For a real algebraic two-dimensional invertible alphabet,
+  maximizing entropy comes from repeated spellings of one matrix
+  or optimizing periods sharing a line. The minimizing result
+  assumes domination. Exponential separation of different products
+  within each count class along a subsequence suffices.
+- Use: Bound the number of blocks in walks with little height
+  change, even when the real images overlap. Generic zero entropy
+  under domination extends to fixed letter frequencies.
+- Next: Obtain quantitative bounds for the number of such blocks.
+  Test whether shared optimal lines support long arithmetic walks.
+- Artifacts: [Proof](audits/extremal-words.md),
+  [entropy and reconstruction](MatrixMortality/Counterflow.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O17: Two-counter splicing

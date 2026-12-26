@@ -163,6 +163,17 @@ can be quadratic in the endpoint bit length, even for a fixed target:
 reading backwards adds a tick at each pulse. Does consistency alone
 still force a linear number of switches?
 
+[D2-D41](SALVAGE.md#d2-d41-subexponential-hits) removes the
+finite certificate for subexponential search when every product
+is primitive. More generally it suffices to have real separation
+or a directed prime for each letter. Under consistency the remaining
+pairs have real overlap and a letter compact at every directed prime.
+Can many different backward readings persist in that overlap?
+[D2-S45](SALVAGE.md#d2-s45-entropy-of-extremal-words) identifies the
+two ways an extremal walk can carry positive entropy. Check for
+different spellings of the same matrix and for optimal periods
+with a shared line.
+
 Opposite signs force exponential peaks.
 [D2-O29](SALVAGE.md#d2-o29-forced-peak) gives a determinant-seven
 pair where even the **unique** hit has such a peak. A general height

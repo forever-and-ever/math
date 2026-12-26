@@ -119,6 +119,11 @@
     },
     {
       "kind": "result",
+      "source": "extremal_words.html",
+      "route": "matrix_mortality/extremal_words"
+    },
+    {
+      "kind": "result",
       "source": "two_reciprocals.html",
       "route": "matrix_mortality/two_reciprocals"
     },

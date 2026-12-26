@@ -154,6 +154,7 @@ import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.PeakLens
 import MatrixMortality.Ratchet
+import MatrixMortality.Counterflow
 import MatrixMortality.ShellGap
 import MatrixMortality.FerrersGap
 import MatrixMortality.FerrersCut

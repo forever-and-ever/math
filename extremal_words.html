@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Directions and the Entropy of Extremal Words">
+  <meta property="og:type" content="article">
+  <title>Two Directions and the Entropy of Extremal Words | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Directions and the Entropy of Extremal Words</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How many ways can a matrix product grow as fast as possible?</strong>
+      <p>For a finite alphabet of invertible two-by-two matrices with real algebraic entries, positive entropy requires an exact collision of words or a pair of maximizing periods sharing a line. The same holds for slowest growth under domination. The formula allows overlap of the real images.</p>
+      <p>For a fixed strictly positive rational pair with no common eigenline and a uniform height bound on every walk, this gives subexponential search for a shortest hit when every product is primitive. A local test covers further pairs. Conflicting growth rates remain open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#growth">Reading a word from both ends</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">What positive entropy costs</a></li>
+        <li><a href="#balance">Two descriptions with the same information</a></li>
+        <li><a href="#recover">Recovering the matrix</a></li>
+        <li><a href="#search">How long can a shortest hit be?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proofs and verification</a></li>
+        <li><a href="#sources">Prior work</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Application</b> to <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="growth">Reading a word from both ends<a class="fragment-link" href="#growth" aria-label="Link to this section">#</a></h3>
+          <p>Write a long string of letters, each an invertible real two-by-two matrix. Apply the matrices in the order written. The same letter can behave very differently depending on which direction it receives. A product with a large norm may send almost every direction into a very small interval.</p>
+          <p>For instance, take the two matrices</p>
+          <div class="formula"><math display="block"><mrow><mo>[</mo><mtable><mtr><mtd><mn>31</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>30</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="2em"></mspace><mrow><mo>[</mo><mtable><mtr><mtd><mn>30</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>31</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>.</mo></math></div>
+          <p>Their attracting slopes are the golden ratio and its reciprocal. Each matrix takes the interval between those numbers inside itself. Both images contain one in their interiors. A direction there could have come from either letter.</p>
+          <p>Take a stationary process on strings extending infinitely in both directions. Its top Lyapunov exponent is the limiting expected log norm per letter. Its entropy rate measures uncertainty per letter. A positive rate means the number of typical possibilities can grow exponentially.</p>
+          <p>Under <b>domination</b> there are two distinct moving lines. Across every block the expansion on the second divided by the expansion on the first decays exponentially in the block length, uniformly. The first line is determined by the past, the second by the future. Strictly positive matrices have this property.</p>
+          <p>Choose fastest or slowest growth. The corresponding <b>Mather set</b> consists of the supports of all stationary processes attaining that rate, taken together. <a href="https://arxiv.org/abs/1312.6718v3">Bochi and Rams</a> proved that for dominated families its entropy vanishes when both readings have disjoint images in suitable cones. They asked what could replace nonoverlap.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">What positive entropy costs<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Take real algebraic entries and the fastest rate. For the slowest rate assume domination. Count the length-<math><mi>n</mi></math> words occurring in the Mather set. Their exponential growth rate is exactly the larger of two rates:</p>
+          <ol><li>the rate for the biggest set of words giving one matrix;</li><li>the rate for the biggest set of optimal periods fixing one common real line.</li></ol>
+          <p>In each count take the upper limit of log count divided by length, counting at least one. A period is optimal if repeating it indefinitely gives the chosen growth rate.</p>
+          <p>So there are two ways to get positive entropy. A word in an optimal process might admit another spelling of the same length and product. Or two different periods of equal length might grow optimally on the same line, or on the quotient by that line. In the first case one may exchange spellings independently at disjoint occurrences. In the second, all concatenations of the two periods are optimal.</p>
+          <p>For the displayed example neither can happen. Reduce modulo 929. The two images have slopes 31 and 30; the two kernels have slopes <math><mo>−</mo><mn>30</mn></math> and <math><mo>−</mo><mn>31</mn></math>. A common fixed line would identify the same first or last letter even on repeated readings. Thus the entropy vanishes despite the overlap.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="balance">Two descriptions with the same information<a class="fragment-link" href="#balance" aria-label="Link to this section">#</a></h3>
+          <p>The surprising case is when neither moving direction has a point of positive probability. For dominated optimal processes, Bochi and Rams show that each direction determines the other except at countably many values. So they contain the same information. This does not mean that either one determines the word.</p>
+          <p>Record a direction by the first <math><mi>k</mi></math> binary places of its angle in half-turns. Choose a block long enough to gain <math><mi>m</mi></math> places of precision. Knowing the block and the initial record of the first direction gives its finer final record up to two choices. For the second direction the same estimate runs backwards.</p>
+          <p>Add these two costs. Describing the block given the directions at one end costs, in the limit, exactly as much as describing it given the directions at the other end in the opposite order. At each end the two descriptions contain the same information. Their contributions cancel.</p>
+          <p>Thus, at sufficiently high resolution, the cost of recording both directions rises by at most two bits plus a vanishing error for every <math><mi>m</mi></math> extra places. We may take <math><mi>m</mi></math> arbitrarily large. Recording both directions to <math><mi>n</mi></math> places costs <math><mi>o</mi><mo>(</mo><mi>n</mi><mo>)</mo></math> bits on average.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="recover">Recovering the matrix<a class="fragment-link" href="#recover" aria-label="Link to this section">#</a></h3>
+          <p>Give the two directions at each end of the block. Choose a unit for measuring the first direction in which every optimal step has the prescribed expansion. Give the letter counts too. They determine the determinant, so after the action on the first direction has been specified there is only one choice of scale left on the second, up to a sign.</p>
+          <p>For algebraic entries distinct products are separated by at least an exponentially small amount. A linear number of places therefore recovers the matrix exactly. The remaining uncertainty comes from different spellings.</p>
+          <p>If a direction instead has positive probability in an ergodic process, a long block will usually see it near both ends. The intervening word fixes that line and is an optimal period. This accounts for the second term.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/extremal-words.md">proof</a> gives the formula under a weaker separation condition and handles fastest growth even without domination. In the dominated case the zero-entropy conclusion holds for a residual set of tuples, and for almost every tuple of positive determinants in that case. These generic conclusions also hold with prescribed letter frequencies.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="search">How long can a shortest hit be?<a class="fragment-link" href="#search" aria-label="Link to this section">#</a></h3>
+          <p>Fix two strictly positive rational matrices with no common eigenline over the algebraic closure. Ask whether some word takes a given rational line to another. Use primitive integer columns, and let height be the sum of the absolute coordinates.</p>
+          <p>Suppose every walk stays below a constant times its larger endpoint height. A <a href="https://github.com/forever-and-ever/math/blob/main/audits/height-peaks.md">spectral criterion</a> characterizes this promise. A finite sufficient test gives <a href="https://github.com/forever-and-ever/math/blob/main/audits/quadratic-hits.md">polynomial search</a> but need not be supplied here.</p>
+          <p><b>Shortest-hit theorem.</b> Let <math><mi>B</mi></math> be the bit length of the larger endpoint height. We can find a shortest hit or reject in time <math><mi>exp</mi><mo>(</mo><mi>o</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>)</mo></math> if the two images of the limiting real interval are disjoint, or if each letter is hyperbolic at some directed prime. The primes can differ. Together these tests cover every pair for which products of the primitive integral matrices always have coprime entries.</p>
+          <p>At a prime a matrix is hyperbolic if its squared trace divided by its determinant has that prime downstairs in lowest terms. A directed prime stays hyperbolic on every word using both letters. The limiting interval is the hull of the directions obtained from infinite pasts.</p>
+          <p>A long hit breaks into at most linearly many pieces in which every shorter stretch has bounded height change in both directions. A finite graph records enough of the common factors removed from the columns to make these pieces extremal in the limit. A fixed line admits few return words, so the information argument bounds the number of different blocks. At length proportional to the input size a block already determines its final rational line within the height bound. A shortest hit cannot visit that line twice.</p>
+          <p>To get an actual search limit one can count much shorter blocks, of logarithmic length in <math><mi>B</mi></math>, and use their count repeatedly. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/quiet-hits.md">orbit proof</a> gives the algorithm, including regular restrictions. It does not require a convergence rate for entropy.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proofs and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/extremal-words.md">Extremal words</a> · <a href="https://github.com/forever-and-ever/math/blob/main/audits/quiet-hits.md">Subexponential search</a>.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Counterflow.lean">Lean</a> checks the finite entropy inequality, the sublinear limit from the two block estimates with matching conditional limits, and the reconstruction identity. The dynamical, arithmetic and algorithmic arguments are paper proofs.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sources">Prior work<a class="fragment-link" href="#sources" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://doi.org/10.3934/jmd.2016.10.255">Bochi and Rams</a> supply the geometry for dominated cocycles. <a href="https://doi.org/10.1093/imrn/rnz309">Solomyak and Takahashi</a> treat exponential separation in a strictly invariant simplicial cone. <a href="https://doi.org/10.1080/14689367.2025.2451821">Mohammadpour</a> considers maximizing measures under pinching, twisting and injectivity conditions.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

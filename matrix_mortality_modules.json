@@ -579,6 +579,35 @@
       "relations": []
     },
     {
+      "id": "mm/extremal-words",
+      "kind": "theorem",
+      "prominence": "load-bearing",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Directions and the Entropy of Extremal Words",
+      "summary": "For algebraic two-by-two matrices, two sources account for all maximizing entropy: repeated spellings and optimal periods sharing a line. Domination gives the minimizing case too.",
+      "href": "/math/matrix_mortality/extremal_words/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/quiet-hits",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Subexponential search without a block certificate",
+      "summary": "For a fixed positive pair under the height criterion, real separation or a directed prime for each letter gives subexponential search for a shortest hit.",
+      "href": "/math/matrix_mortality/extremal_words/#search",
+      "requires": [
+        "mm/projective-incidence",
+        "mm/extremal-words"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/mersenne-factors",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1212,6 +1241,8 @@
         "mm/digit-debt",
         "mm/digit-band",
         "mm/rational-bands",
+        "mm/extremal-words",
+        "mm/quiet-hits",
         "mm/mersenne-factors",
         "mm/two-reciprocals",
         "mm/m3-3",

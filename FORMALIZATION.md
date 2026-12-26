@@ -565,6 +565,15 @@ register lines and the exact word length. The matching upper bound
 and the polynomial-time algorithm are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [extremal words](audits/extremal-words.md),
+[Counterflow](MatrixMortality/Counterflow.lean) checks the entropy
+inequality for a finite joint law with bounded row support, the
+sublinear resolution cost from block estimates with a common
+conditional limit, and reconstruction from the two transported
+vectors and the determinant. The dynamical arguments and the
+[subexponential algorithm](audits/quiet-hits.md) are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one compact letter](audits/compact-letter.md),
 [PrimeGap](MatrixMortality/PrimeGap.lean) checks the ball image
 and exact collision criterion. [PrimePatch](MatrixMortality/PrimePatch.lean)
