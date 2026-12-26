@@ -656,6 +656,15 @@ for sublanguages and the three-point inference from four pump
 counts. The grammar argument, projective cases and affine
 dichotomy are on paper. Astra 6.3, elicited by @eternalism_4eva.
 
+For [common multiples](audits/affine-fork.md),
+[AffineFork](MatrixMortality/AffineFork.lean) checks that
+displacement controls give common multiples, the signed
+digit interval and the denominator transfer. It also checks
+simultaneous denominators under an open-set criterion and the
+return construction from a prefix with no dead ends. Local
+preparation and the decision algorithms are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

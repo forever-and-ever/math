@@ -603,6 +603,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S55`](#d2-s55-common-multiples) | structure theorem | common multiples and rational forks at mixed absolute slope two or three, with an exact local test for endings | formalized displacement, transfer and denominator lemmas; audited | active |
 | [`D2-S54`](#d2-s54-marked-pump) | structure theorem | exact test for context-free families of hits with infinite trace; regular or every prefix at reduced 3/q except ten | formalized trace criterion and pump inference; audited | active |
 | [`D2-S53`](#d2-s53-exact-counts) | structure theorem | exponential multiplicity at every eligible lattice point inside an affine count region up to bounded distance from the irrational edge | formalized strip and correction bounds; audited with exact cover | active |
 | [`D2-S52`](#d2-s52-opposite-reading) | structure theorem | the remaining reduced 3/q family is equivalent to a trit comparison and restricted visits, deterministic except at ten | formalized contraction and table separation; audited with exact residues | active |
@@ -26273,6 +26274,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-S55: Common multiples
+
+- Kind: structure theorem.
+- Evidence: formalized displacement controls, denominator transfer,
+  simultaneous denominators and return construction; audited.
+- Disposition: active.
+- Scope: Noncommuting rational affine maps with independent
+  absolute slopes straddling one, and a mixed word of absolute
+  slope two or three. All prescribed beginnings fit one map.
+  Endings have an exact local intersection test, automatic for
+  opposite valuations. Invert and reverse for reciprocal radix.
+- Use: Decide common images and common sources with count
+  restrictions. One prefix after which every continuation can
+  still succeed implies saturation throughout the group orbit.
+- Next: Does a full lattice of return differences force
+  saturation? At mixed slope five, when can more swaps supply
+  all the missing differences?
+- Artifacts: [Proof](audits/affine-fork.md),
+  [Lean](MatrixMortality/AffineFork.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-S54: Marked pump
 
 - Kind: structure theorem.
@@ -26312,8 +26334,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   every branch with bounded gaps. Two returns and a finite
   residue correction turn near-edge hits into exact counts.
 - Next: [D2-S54](#d2-s54-marked-pump) classifies the other side
-  at numerator three except at ten. How far does common
-  divisibility extend without a binary digit band?
+  at numerator three except at ten. [D2-S55](#d2-s55-common-multiples)
+  reaches ternary slopes without a full band.
 - Artifacts: [Proof and check](audits/count-fan.md),
   [Lean](MatrixMortality/CountFan.lean).
   Astra 6.3, elicited by @eternalism_4eva.

@@ -533,8 +533,15 @@ ever admit an infinite positive reading but no periodic tail?
 [D2-S53](SALVAGE.md#d2-s53-exact-counts) gives exponential
 multiplicity right up to a bounded distance from an irrational
 edge at saturated targets. The same map can be spelled with
-each of finitely many prescribed pairs of ends. Do common
-multiples survive without the full binary digits?
+each of finitely many prescribed pairs of ends.
+[D2-S55](SALVAGE.md#d2-s55-common-multiples) gets common
+multiples without complete digits at mixed absolute slope
+three. Prescribed beginnings always work; endings have an
+exact local test. If a single prefix has no dead ends, every
+source in the group orbit reaches the target, and return
+differences generate the entire label lattice. Is the
+lattice condition sufficient? At five, can more swaps give
+all the missing digit differences?
 [D2-S54](SALVAGE.md#d2-s54-marked-pump) gives regularity on
 the other side for positive endpoints at numerator three
 except ten. At twice an odd denominator from fourteen onwards,

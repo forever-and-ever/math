@@ -179,6 +179,11 @@
     },
     {
       "kind": "result",
+      "source": "affine_fork.html",
+      "route": "matrix_mortality/affine_fork"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

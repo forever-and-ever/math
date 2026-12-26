@@ -780,6 +780,21 @@
       "relations": []
     },
     {
+      "id": "mm/affine-fork",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "When Two Beginnings Give the Same Map",
+      "summary": "At mixed absolute slope two or three, independent noncommuting affine maps of opposite real growth allow arbitrary beginnings on one map. Endings have an exact local test. Common images and sources are decidable.",
+      "href": "/math/matrix_mortality/affine_fork/#result",
+      "requires": [
+        "mm/turning-digits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1518,6 +1533,7 @@
         "mm/counterread",
         "mm/count-fan",
         "mm/marked-pump",
+        "mm/affine-fork",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

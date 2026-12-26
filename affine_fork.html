@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="When Two Beginnings Give the Same Map">
+  <meta property="og:type" content="article">
+  <title>When Two Beginnings Give the Same Map | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>When Two Beginnings Give the Same Map</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Take a number. Either halve it or multiply it by six and add one.</strong> Start two calculations any way you like. You can finish them so that the results agree for <em>every</em> starting number.
+      <p>This holds for any two noncommuting rational affine maps with multiplicatively independent absolute slopes, one contracting and one expanding, if a word using both has absolute slope two or three. We give an exact test for prescribing endings too, and decide whether finitely many rational points can reach a common point or come from one.</p>
+      <p>Prescribing the common point itself would require ordinary reachability, which remains open in general.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#directions">Beginnings and endings</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The test for any finite list</a></li>
+        <li><a href="#gap">Why three behaves like two</a></li>
+        <li><a href="#fork">Letting one endpoint vary</a></li>
+        <li><a href="#cylinder">One beginning with no dead ends</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/turning_digits/#result">digit landing argument</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="directions">Beginnings and endings<a class="fragment-link" href="#directions" aria-label="Link to this section">#</a></h3>
+          <p>Write a calculation in time order. Let <math><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>/</mo><mn>2</mn></math> and <math><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>. Try <math><mtext>ABBAA</mtext></math> and <math><mtext>BAAAB</mtext></math>. Both give <math><mn>9</mn><mi>x</mi><mo>/</mo><mn>2</mn><mo>+</mo><mn>7</mn><mo>/</mo><mn>4</mn></math>. Although the very first steps differ, the rest of the calculation makes that difference disappear.</p>
+          <p>There is a contrast at the other end. Could the same map have one spelling ending in <math><mtext>B</mtext></math> and another ending in <math><mtext>BA</mtext></math>? Apply both to zero. No denominator ever picks up a factor of three. One result is one modulo three, the other is a half, so equality is impossible.</p>
+          <p>The <a href="/math/matrix_mortality/count_fan/#result">count theorem</a> gives common maps with prescribed beginnings and endings for a family of positive slopes with product two. Its proof uses two complete binary digits.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The test for any finite list<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Let the noncommuting rational affine maps have slopes <math><mi>α</mi><mo>,</mo><mi>β</mi></math> with <math><mn>0</mn><mo>&lt;</mo><mo>|</mo><mi>α</mi><mo>|</mo><mo>&lt;</mo><mn>1</mn><mo>&lt;</mo><mo>|</mo><mi>β</mi><mo>|</mo></math>. Suppose their absolute values are multiplicatively independent and for positive integers <math><mi>i</mi><mo>,</mo><mi>j</mi></math> we have</p>
+          <div class="formula"><math display="block"><msup><mrow><mo>|</mo><mi>α</mi><mo>|</mo></mrow><mi>i</mi></msup><msup><mrow><mo>|</mo><mi>β</mi><mo>|</mo></mrow><mi>j</mi></msup><mo>=</mo><mi>d</mi><mo>,</mo><mspace width="1em"/><mi>d</mi><mo>∈</mo><mo>{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>}</mo></math></div>
+          <p>Request any finite list of pairs consisting of a beginning and an ending. We want one map with a spelling for each pair. <strong>The beginnings are always free.</strong> Here is the whole test on the endings.</p>
+          <ul><li>If one slope has a factor of <math><mi>d</mi></math> upstairs and the other downstairs, every list works.</li><li>Otherwise one letter has slope a unit at <math><mi>d</mi></math>. Call the other letter <math><mi>V</mi></math>. Starting from its fixed point, close the forward orbit in the <math><mi>d</mi></math>-adic line to get <math><mi>C</mi></math>. Each requested ending maps this set to a finite union of balls. The list works exactly when all these images intersect.</li></ul>
+          <p>The proof gives a finite calculation for <math><mi>C</mi></math>. For a mixed absolute slope <math><mn>1</mn><mo>/</mo><mi>d</mi></math> invert the letters, reverse the words and exchange the roles of the ends.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gap">Why three behaves like two<a class="fragment-link" href="#gap" aria-label="Link to this section">#</a></h3>
+          <p>In the example, using both letters once gives a choice between <math><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>. That is only two choices, too few to write an arbitrary ternary number. But if we run two calculations side by side, we can add half to their difference, subtract half, or change neither offset.</p>
+          <p>In units of that half, the difference <math><mi>h</mi></math> therefore moves by</p>
+          <div class="formula"><math display="block"><mi>h</mi><mo>↦</mo><mn>3</mn><mi>h</mi><mo>+</mo><mi>ε</mi><mo>,</mo><mspace width="1em"/><mi>ε</mi><mo>∈</mo><mo>{</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math></div>
+          <p>These are all the balanced ternary digits. In general, two words differing by a swap of their last two letters do the same job after a change of scale.</p>
+          <p>Pad the prescribed beginnings to use equal counts. Their slopes now agree, so the gap between their outputs is independent of the input. It suffices to drive that one rational gap to zero. The hard part is changing its denominator. The proof moves one factor at a time, using a long block of signed digits to restore the same small numerator between moves.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="fork">Letting one endpoint vary<a class="fragment-link" href="#fork" aria-label="Link to this section">#</a></h3>
+          <p>Given finitely many rational points, we can decide whether they can reach a common point, and whether they can be reached from a common point. Each branch can use its own word with lower bounds and congruences on the two letter counts.</p>
+          <p>For a common destination one may even use inverses in the test. A forward solution exists exactly when a group solution exists. The common map construction clears the inverses on all branches at once. For a common source there can be an extra test in the balls above.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cylinder">One beginning with no dead ends<a class="fragment-link" href="#cylinder" aria-label="Link to this section">#</a></h3>
+          <p>Suppose some beginning has the following property: whatever further letters you choose, it is still possible to finish at a fixed rational target. Then <em>every</em> beginning has that property, even if you change the source to any point in the same group orbit. Lower bounds and group-compatible count residues can be imposed as well.</p>
+          <p>Indeed every such source can meet the point at the end of the good beginning. From that meeting point we can still finish. Conversely, if there is no good beginning, one continuation can make success impossible from any given finite list of current points: block them one at a time. A point with no way back stays that way.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/affine-fork.md">proof</a> gives the denominator argument and both algorithms. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/AffineFork.lean">Lean</a> checks the common multiples from displacement controls, the digit interval, the denominator transfer, the passage to simultaneous denominators and the return construction.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
