@@ -92,12 +92,17 @@ private theorem repay (f : Pair T C n r b e) (p : Path n r e s k a) :
       field_simp [f.live]
       ring
 
+/-- An initial reserve is paid for by exactly that many extra expansions. -/
+theorem spellFrom (f : Pair T C n r b e) {i : ℕ} (p : Path n r e i k a) :
+    ∃ W, Spell T C (k*e+i) k W ∧ ∀ z : ℚ, W z = ((T^i : Map) z+a)/r^k := by
+  obtain ⟨m,W,hm,word,act⟩ := repay f p
+  have eq : m = k*e+i := by exact_mod_cast hm
+  exact ⟨W, eq ▸ word, by simpa using act⟩
+
 /-- A settled path spells exactly its affine action, with prescribed
 counts, even when intermediate heights are negative. -/
 theorem spell (f : Pair T C n r b e) (p : Path n r e 0 k a) :
     ∃ W, Spell T C (k*e) k W ∧ ∀ z : ℚ, W z = (z+a)/r^k := by
-  obtain ⟨m,W,hm,word,act⟩ := repay f p
-  have eq : m = k*e := by exact_mod_cast (hm.trans (add_zero _))
-  exact ⟨W, eq ▸ word, fun z => by simpa using act z⟩
+  simpa using spellFrom f (i := 0) (by simpa using p : Path n r e (↑(0:ℕ)) k a)
 
 end MatrixMortality.DigitDebt

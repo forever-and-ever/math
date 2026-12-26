@@ -440,12 +440,20 @@ lowest residues to be complete. For any coprime signed integer
 bases n,r, the slopes n and 1/(r nᵉ) are decidable beyond a bound
 depending only on |r|. The matrix Fourier argument gives e ≥ 2p−3
 for primitive n modulo p = |r|. What is the least e? In particular,
-can a real band exist at n = 2, r = 3, e = 1?
+can a real band exist at n = 2, r = 3, e = 1 with no initial reserve?
 [D2-D40](SALVAGE.md#d2-d40-ternary-reserve) reaches e = 2 in
 signed base three for n prime to three except when ν = v₃(n+1) ≥ 6
 and the unit part lies in six classes modulo 729. The finite table
 forgets the middle signs. Can a second group of trits, beginning
 at position 2ν, handle n = 2·3^ν−1 uniformly in ν?
+[D2-D42](SALVAGE.md#d2-d42-ternary-landing) lets the reserve grow
+with the number of divisions. It decides e = 1 for |n| ≤ 32
+prime to three, for either sign of the radix and even for words
+in the original generators. For a contracting band the exact
+test is δ < log_{|n|} 3, with δ the worst optimal mean cost of
+[reading the trits](audits/ternary-landing.md#2-the-reader-and-its-cost).
+Is δ ever positive at e = 1? A single expensive greedy path does
+not suffice: all finite readings of a chosen input must lose.
 [D2-O30](SALVAGE.md#d2-o30-affine-repetitions) shows why a fixed
 number of nested powers cannot cover all cycles: on any such family
 only finitely many integer vertices occur. This is not an implication

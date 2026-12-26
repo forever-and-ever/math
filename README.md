@@ -90,7 +90,9 @@ single-step criterion always fails.
 For any coprime signed bases n,r of absolute value above one,
 [a band in every admissible class](https://eternalist.moe/math/matrix_mortality/digit_band/)
 decides the slopes n and 1/(r nᵉ) for every sufficiently large e,
-uniformly in n.
+uniformly in n. For r = ±3 and 1 < |n| ≤ 32 prime to three,
+[even e = 1 suffices](https://eternalist.moe/math/matrix_mortality/rational_bands/#landing),
+including when the two affine maps are noncommuting words.
 
 For every integer n ≥ 2 the pair x+1, nx/(1−cx) has an
 [all-endpoint decision](https://eternalist.moe/math/matrix_mortality/prime_transit/)

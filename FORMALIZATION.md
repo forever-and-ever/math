@@ -532,6 +532,17 @@ and endpoint transfer are paper proofs; the [table check](tools/certify_ternary_
 is an external finite calculation.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [ternary landing](audits/ternary-landing.md),
+[TernaryClose](MatrixMortality/TernaryClose.lean) packs finite
+sets of carries even when a read leaves a power of n downstairs.
+[TernaryLanding](MatrixMortality/TernaryLanding.lean) proves the
+interval of exact forward words from a block losing d levels
+per k digits with |n|ᵈ < 3ᵏ. The reduction to the finite recurrence,
+the sharpness argument and orbit decisions are ordinary proofs.
+The [finite check](tools/certify_ternary_landing.rs) covers signed
+bases through 32, prime to three.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

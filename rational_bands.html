@@ -29,6 +29,7 @@
         <li><a href="#translation">A translation hidden inside words</a></li>
         <li><a href="#prime">An expansion and a contraction</a></li>
         <li><a href="#ternary">Two steps in base three</a></li>
+        <li><a href="#landing">One step in base three</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proof">Proof and verification</a></li>
@@ -93,6 +94,14 @@
           <p>Think of each step as depositing two expansion letters into a reserve. A digit that cannot be read right away can borrow against that reserve. The cost of the next choice can depend on signs far ahead in the input. Instead of tabulating a long string of signs, count its sign changes and keep just the first few signs, the last sign and a few following ternary digits. Shifting the string removes one possible sign change and adds one. We can charge for both without seeing the middle.</p>
           <p>This reads the desired offset modulo arbitrarily high powers of three. There are only finitely many possible carries left over. Balanced ternary gives two paths with any requested difference, so one common extension can absorb all those carries and repay the reserve. The words hit the target exactly.</p>
         </section>
+        <section class="fragment-section">
+          <h3 id="landing">One step in base three<a class="fragment-link" href="#landing" aria-label="Link to this section">#</a></h3>
+          <p>At slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mo>±</mo><mn>3</mn><mi>n</mi><mo>)</mo></math> the same decision holds for every integer <math><mn>1</mn><mo>&lt;</mo><mo>|</mo><mi>n</mi><mo>|</mo><mo>≤</mo><mn>32</mn></math> prime to three. Again the two noncommuting affine maps can be words.</p>
+          <p>Take the slopes four and one twelfth. A contraction cancels one expansion and divides the scale by three. So to keep the scale about the same over nineteen divisions, we need about fifteen <em>extra</em> expansions. Their positions in the word are free. We can spend them on the missing digits.</p>
+          <div class="formula"><math display="block"><msup><mn>4</mn><mn>15</mn></msup><mo>&lt;</mo><msup><mn>3</mn><mn>19</mn></msup><mo>.</mo></math></div>
+          <p>A finite check shows that fifteen suffice for every block of nineteen digits. The strict inequality is what keeps the carries bounded: the effect of each earlier block shrinks by at least the same geometric factor. One common ending clears the remaining carries, even when the paths borrow so heavily that individual digits become fractions.</p>
+          <p>More generally let <math><mi>δ</mi></math> be the limiting worst cost per ternary digit, counting extra expansions. An interval of offsets in a fixed arithmetic progression exists at some exponentially contracting scale exactly when <math><mi>δ</mi><mo>&lt;</mo><msub><mi>log</mi><mrow><mo>|</mo><mi>n</mi><mo>|</mo></mrow></msub><mn>3</mn></math>. This is a threshold for the interval method.</p>
+        </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
@@ -100,6 +109,7 @@
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/rational-bands.md">Full proof</a>.</p>
           <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapFork.lean">gap recurrence</a> under the compactness and expansion hypotheses, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RationalStrip.lean">integer strip and minimum</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DigitLift.lean">rational simulation</a>. The circle geometry, limit arguments, local preparation, formal return and orbit deductions are paper proofs.</p>
           <p>For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/ternary-debt.md">ternary bound</a>, Lean proves that a <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TernaryTable.lean">valid reserve table gives exact words</a>. A separate <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_ternary_debt.py">finite check</a> verifies the table inequalities. The reduction to finitely many states and the decision argument are on paper.</p>
+          <p>For <a href="https://github.com/forever-and-ever/math/blob/main/audits/ternary-landing.md">exponent one</a>, Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TernaryLanding.lean">passage from one affordable block to a full interval</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_ternary_landing.rs">block calculation</a> uses exact integer arithmetic. The cost recurrence, converse and orbit decision are paper proofs.</p>
         </section>
       </details>
     </article></main>

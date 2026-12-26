@@ -115,6 +115,7 @@ import MatrixMortality.DigitPack
 import MatrixMortality.DigitBand
 import MatrixMortality.DigitDebt
 import MatrixMortality.TernaryTable
+import MatrixMortality.TernaryLanding
 import MatrixMortality.DigitFibre
 import MatrixMortality.GapFork
 import MatrixMortality.RationalStrip

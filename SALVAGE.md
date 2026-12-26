@@ -556,6 +556,7 @@ file owns the mathematical stock.
 | [`D2-D39`](#d2-d39-rational-bands) | decidable stratum | two-gap dichotomy and rational bands; one translation word and one genuine dilation suffice | formalized recurrence, digit strip and simulation; audited decision | active |
 | [`D2-D40`](#d2-d40-ternary-reserve) | decidable stratum | ternary exponent two outside six high-delay unit classes, including words in a binary alphabet | formalized table transfer; finite check and audited decision | active |
 | [`D2-D41`](#d2-d41-subexponential-hits) | decidable stratum | subexponential shortest-hit search under the height criterion and separation or directedness | audited | active |
+| [`D2-D42`](#d2-d42-ternary-landing) | decidable stratum | ternary exponent one through absolute base 32 and the exact threshold for a contracting band | formalized block transfer; finite check and audited decision | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25217,7 +25218,7 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Charge the sign changes hiding in the delay, clip excess
   height by six and pack legal carries by balanced differences.
 - Next: Cover the exceptional unit classes or find a failure of
-  bounded reserve. Lower the budget to one.
+  bounded reserve. For a growing reserve see D2-D42.
 - Artifacts: [Proof](audits/ternary-debt.md),
   [check](tools/certify_ternary_debt.py),
   [paths](MatrixMortality/TernaryDebt.lean),
@@ -25241,6 +25242,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   rather than every hit.
 - Artifacts: [Proof](audits/quiet-hits.md),
   [exposition](https://eternalist.moe/math/matrix_mortality/extremal_words/#search).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D42: Ternary landing
+
+- Kind: decidable stratum.
+- Evidence: formalized from a finite block to exact words;
+  external recurrence check and audited orbit decision.
+- Disposition: active.
+- Scope: Noncommuting affine words of slopes n and 1/(±3n)
+  for signed integers 1 < |n| ≤ 32 prime to three. Decides
+  arbitrary rational endpoints for the entire binary alphabet.
+- Use: Buy missing digits with the initial expansion. A worst
+  optimal mean loss below log_{|n|} 3 is necessary and sufficient
+  for a band in a progression at some exponentially contracting
+  scale, without a size bound on n.
+- Next: Bound the worst mean over unbounded n, or exhibit a
+  positive lower bound robust to all choices of the reader.
+- Artifacts: [Proof](audits/ternary-landing.md),
+  [check](tools/certify_ternary_landing.rs),
+  [packing](MatrixMortality/TernaryClose.lean),
+  [block transfer](MatrixMortality/TernaryLanding.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
