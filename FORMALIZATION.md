@@ -538,6 +538,13 @@ checks the binary covering estimate with both sets of weights.
 The lattice count, exceptional sets, and algorithms are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [quadratic hits](audits/quadratic-hits.md),
+[Ratchet](MatrixMortality/Ratchet.lean) proves both determinants,
+the primitive heights, the entire unrestricted hit language between
+register lines and the exact word length. The matching upper bound
+and the polynomial-time algorithm are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one compact letter](audits/compact-letter.md),
 [PrimeGap](MatrixMortality/PrimeGap.lean) checks the ball image
 and exact collision criterion. [PrimePatch](MatrixMortality/PrimePatch.lean)

@@ -121,7 +121,10 @@ primes add finite local tests.
 
 For [strictly positive pairs without a common eigenline](audits/height-peaks.md),
 a spectral criterion characterizes a uniform height bound for
-all walks. Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)
+all walks. A finite sufficient test gives [polynomial-time search](audits/quadratic-hits.md)
+for each fixed pair passing it. A single rational target can still force
+a unique word of quadratic length in the input bits.
+Two fixed [determinant-seven matrices](MatrixMortality/PeakForced.lean)
 can force a unique word with an exponential rise and fall in height.
 For that same pair a [count of reachable pairs](audits/rare-hits.md)
 shows that a bit-polynomial test decides all but an O(H^(−2/5))

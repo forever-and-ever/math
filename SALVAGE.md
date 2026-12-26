@@ -552,6 +552,7 @@ file owns the mathematical stock.
 | [`D2-D35`](#d2-d35-digit-bands) | decidable stratum | an exponent bound depending only on the size of r for slopes n and 1/(r nᵉ) in coprime bases | formalized packing and band; audited Fourier argument and algorithm | active |
 | [`D2-D36`](#d2-d36-a-census-of-peak-hits) | generic decision | a power-saving bound on exceptional pairs even among actual hits of the peak pair | formalized inequalities; audited census and algorithm | active |
 | [`D2-D37`](#d2-d37-grid-points-inside-the-shell) | generic decision | all sources at once for a density-one set of targets inside the affine benchmark shell | formalized inequalities; audited algorithm | active |
+| [`D2-D38`](#d2-d38-quadratic-hits) | decidable stratum | bit-polynomial search under finite block comparisons; quadratic length is sharp | formalized witness; audited algorithm | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25155,6 +25156,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   in the bounded interval integral at two.
 - Artifacts: [Proof](audits/rare-hits.md#6-two-contractions-at-the-same-end),
   [gap](MatrixMortality/ShellGap.lean), [cover](MatrixMortality/Pressure.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D38: Quadratic hits
+
+- Kind: decidable stratum.
+- Evidence: audited bound and algorithm; formalized sharp example.
+- Disposition: active.
+- Scope: Fixed strictly positive integral pair with primitive products,
+  no common eigenline and the block comparisons in the proof. A shortest
+  hit with s-state control has length O(B² + s) for B input bits in the
+  endpoints and can be found in polynomial time. Even without control
+  a fixed target can force quadratic length.
+- Use: Every phase charges one letter exponentially. Read from both ends
+  at a shared determinant prime, or on the real line if there is none.
+  A rational address need not be eventually periodic.
+- Next: Bound the number of switches under spectral consistency alone,
+  or construct a superquadratic hit.
+- Artifacts: [Proof](audits/quadratic-hits.md),
+  [forced language](MatrixMortality/Ratchet.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

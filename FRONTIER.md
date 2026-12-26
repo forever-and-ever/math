@@ -156,7 +156,14 @@ a common algebraic eigenline. Compare real eigenvalue growth against
 the two sides of each partition of the determinant primes. A consistent
 sign on all products gives a computable constant times the larger
 endpoint height. This decides reachability under that promise; deciding
-the promise is separate. Opposite signs force exponential peaks.
+the promise is separate.
+[D2-D38](SALVAGE.md#d2-d38-quadratic-hits) gives bit-polynomial
+search for the finite block certificate. Shortest unrestricted hits
+can be quadratic in the endpoint bit length, even for a fixed target:
+reading backwards adds a tick at each pulse. Does consistency alone
+still force a linear number of switches?
+
+Opposite signs force exponential peaks.
 [D2-O29](SALVAGE.md#d2-o29-forced-peak) gives a determinant-seven
 pair where even the **unique** hit has such a peak. A general height
 proof must permit more than a constant factor. The next target is
