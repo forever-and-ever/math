@@ -240,9 +240,13 @@ For **same-sign** shears,
 directly, without inverse words. A sign test and congruences
 are exact for all inputs with p times the endpoint height at
 most (log X)^(1/5) at almost all q ≤ X. The path uses at most
-2p+5 runs. Can we reach that box from every positive column
-and leave it for every positive target? Start with p = 2,
-where the only finite label is the parity of the bottom entry.
+2p+5 runs. [D2-D54](SALVAGE.md#d2-d54-parity-shears) removes the
+height restriction at p = 2 for q divisible by at least one of
+7, 9, 11, 13, 17, 19, 23, 25, 29, 31. The only finite label
+is denominator parity. After adjoining q/(2x), use a real
+interval descent to leave one and a congruence descent to
+reach it. Can both covers be made uniform at all large primes?
+At q = 5 the trip to one remains the obstacle.
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Positive Shears at All Heights">
+  <meta property="og:type" content="article">
+  <title>Two Positive Shears at All Heights | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Positive Shears at All Heights</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Start at <math><mn>3</mn><mo>/</mo><mn>4</mn></math>. You may add one or replace <math><mi>x</mi></math> by <math><mi>x</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi><mo>/</mo><mn>11</mn><mo>)</mo></math>. Can you reach <math><mn>2027</mn><mo>/</mo><mn>2026</mn></math>?</strong>
+      <p>Yes, and you can come back. But you cannot reach <math><mn>2</mn><mo>/</mo><mn>5</mn></math>. Among positive rationals the only thing that matters is whether the reduced denominator is even or odd.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#obstruction">Why parity survives</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One bit decides the trip</a></li>
+        <li><a href="#swap">Add a move, then remove it</a></li>
+        <li><a href="#out">From one to the target</a></li>
+        <li><a href="#back">From the source to one</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>See also</b> the <a href="/math/matrix_mortality/same_sign/#result">growing box theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="obstruction">Why parity survives<a class="fragment-link" href="#obstruction" aria-label="Link to this section">#</a></h3>
+          <p>Write a reduced fraction as a column <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>. Adding one leaves the denominator alone. The second operation sends the column to <math><mo>(</mo><mn>11</mn><mi>a</mi><mo>,</mo><mn>11</mn><mi>b</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>)</mo></math>. No factor of two can cancel: if the new bottom entry is even the top is odd. So the parity of the denominator survives.</p>
+          <p>The <a href="/math/matrix_mortality/same_sign/#result">growing box theorem</a> treats more general steps but restricts how big the two fractions can be. To remove that restriction we need routes in both directions between a small point and every positive fraction.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One bit decides the trip<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take any odd positive integer <math><mi>N</mi></math> divisible by at least one of</p>
+          <div class="formula"><math display="block"><mn>7</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>11</mn><mo>,</mo><mn>13</mn><mo>,</mo><mn>17</mn><mo>,</mo><mn>19</mn><mo>,</mo><mn>23</mn><mo>,</mo><mn>25</mn><mo>,</mo><mn>29</mn><mo>,</mo><mn>31</mn></math></div>
+          <p>Allow arbitrary words in</p>
+          <div class="formula"><math display="block"><mi>U</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>x</mi><mo>/</mo><mi>N</mi><mo>)</mo></math></div>
+          <p>Two positive rationals communicate exactly when their reduced denominators have the same parity. This also holds for two negative rationals. At zero and infinity, and between different signs, use the <a href="https://github.com/forever-and-ever/math/blob/main/audits/parity-shears.md#two-positive-shears-at-all-heights">full table</a>.</p>
+          <p>This gives a matrix mortality test for the two shears and any rank-one third matrix. Can its image line reach its kernel line? The empty intervening word counts.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="swap">Add a move, then remove it<a class="fragment-link" href="#swap" aria-label="Link to this section">#</a></h3>
+          <p>Use one listed divisor <math><mi>q</mi></math> of <math><mi>N</mi></math>. Repeating the second move <math><mi>N</mi><mo>/</mo><mi>q</mi></math> times gives the lower shear with denominator <math><mi>q</mi></math>. For the proof replace that shear by the reciprocal</p>
+          <div class="formula"><math display="block"><mi>I</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>q</mi><mo>/</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math></div>
+          <p>This switches denominator parity. Two reciprocals with translations between them act as copies of the lower shear. So a word between points of matching parity can dispense with the reciprocal. We prove the stronger statement that with the reciprocal available, every positive fraction communicates with one.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="out">From one to the target<a class="fragment-link" href="#out" aria-label="Link to this section">#</a></h3>
+          <p>Read backwards. Subtract whole units until the target lies between zero and one. Undo as many lower shears as keep it finite and positive. One real number in the interval <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>]</mo></math> records how close this brings us to infinity.</p>
+          <p>The greedy move is provisional. Sometimes it helps to undo a few fewer shears before the next subtraction. A finite list of intervals tells us how to lower an integer height in at most three rounds. At <math><mi>q</mi><mo>=</mo><mn>11</mn></math> the proof uses 28 open intervals and checks their internal endpoints separately.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="back">From the source to one<a class="fragment-link" href="#back" aria-label="Link to this section">#</a></h3>
+          <p>Now all moves must go forward. To make a column smaller, we need to arrange for big common factors to cancel. The first few digits modulo powers of <math><mi>q</mi></math> tell us which words can do this. Each candidate word gives a linear bound for the final height in terms of the two starting entries. Comparing these prices covers whole ranges of real ratios at once.</p>
+          <p>One stubborn case looks like minus one modulo a huge power of <math><mi>q</mi></math>. Add two. Now it looks like plus one. A word fixing one removes two powers of <math><mi>q</mi></math> from the difference of the coordinates each time, without raising their weighted sum.</p>
+          <p>Stop with four or five powers left. Several different words fixing one can remove four more. They agree at one but leave different residues nearby. The final check finds a cheap continuation for at least one of them, no matter how many powers we started with.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/parity-shears.md">proof</a> gives the two descents and the test for every pair of lines. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ParityShears.lean">Lean</a> checks the removal of the reciprocal and the reduction near minus one. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_parity_intervals.py">interval</a> and <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_parity_shears.rs">congruence</a> covers use separate exact checkers.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

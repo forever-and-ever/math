@@ -558,6 +558,19 @@
       "relations": []
     },
     {
+      "id": "mm/parity-shears",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Positive Shears at All Heights",
+      "summary": "For addition of one and a lower shear of step 2/N, parity of the denominator classifies positive orbits at odd multiples of ten specified bases. All endpoint signs are decided.",
+      "href": "/math/matrix_mortality/parity_shears/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1490,6 +1503,7 @@
         "mm/six-runs",
         "mm/opposite-shears",
         "mm/same-sign",
+        "mm/parity-shears",
         "mm/reversible-orbit",
         "mm/ordinary-windows",
         "mm/signed-cover",

@@ -23,6 +23,7 @@ readonly PYTHON_CHECKERS=(
   tools/audit_six_state_sandwich.py
   tools/certify_cubic_source_decoder.py
   tools/certify_positive_reciprocals.py
+  tools/certify_parity_intervals.py
   tools/certify_shear_wall.py
   tools/certify_mixed_prime_completion.py
   tools/certify_mixed_prime_context_cuts.py
@@ -60,6 +61,7 @@ uv run --script tools/audit_mixed_prime_fork.py thin 3 100
 uv run --script tools/audit_six_state_sandwich.py
 uv run --script tools/certify_cubic_source_decoder.py
 uv run --script tools/certify_positive_reciprocals.py
+uv run --script tools/certify_parity_intervals.py
 uv run --script tools/certify_shear_wall.py
 uv run --script tools/certify_mixed_prime_completion.py
 uv run --script tools/certify_mixed_prime_context_cuts.py
@@ -77,7 +79,8 @@ uv run --script tools/explore_setter_projective.py --audit --primes 3
 uv run --script tools/scour_source.py
 
 for certificate in certify_exceptional_reciprocals certify_loosened_collatz \
-  certify_signed_cover certify_ternary_landing certify_twin_addresses; do
+  certify_signed_cover certify_ternary_landing certify_twin_addresses \
+  certify_parity_shears; do
   rustfmt --edition 2021 --check "tools/$certificate.rs"
   rustc --edition 2021 -D warnings -C opt-level=2 -C overflow-checks=yes \
     "tools/$certificate.rs" -o "$SCRATCH/$certificate"

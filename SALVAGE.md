@@ -569,6 +569,7 @@ file owns the mathematical stock.
 | [`D2-D51`](#d2-d51-twin-addresses) | decidable stratum | positive affine slopes 3/q and 2q/3 at every odd q > 3 prime to three | formalized word and insertion identities; finite checks and audited decision | active |
 | [`D2-D52`](#d2-d52-last-crossings) | decidable stratum | positive affine slopes p/(2ᵐQ) and 2ᵐ⁺¹Q/p for odd coprime Q > p > 1 and 2ᵐ > p | formalized last-step price and chain bound; audited | active |
 | [`D2-D53`](#d2-d53-one-list-for-all-sources) | generic decision | all sources with count tests off a power-saving list of projective targets for slopes 3/q and 2q/3 at reduced q twice an odd number | formalized grid and budget estimates; audited with exact weights | active |
+| [`D2-D54`](#d2-d54-parity-shears) | decidable stratum | positive shears of steps 1 and 2/N at odd multiples of ten bases: signs and denominator parity decide all endpoints | formalized parity and deep reduction; audited with exact covers | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25387,9 +25388,9 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Work on negative columns. Large divisors of q realize
   the required scalar modulo p. Two sets of good choices overlap
   at the final height, where one divisor meets both ends.
-- Next: Descend to this box from arbitrary height, and in the
-  opposite direction from the target. For numerator two compare
-  the two parity classes by interchanging the generators.
+- Next: [D2-D54](#d2-d54-parity-shears) removes the height limit
+  at numerator two for ten families of denominators. Seek a
+  uniform descent for large primes.
 - Artifacts: [Proof](audits/same-sign.md),
   [Lean](MatrixMortality/ShearLane.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25519,6 +25520,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   at the other prime. Can the exceptional list be emptied?
 - Artifacts: [Proof and check](audits/trit-sieve.md),
   [Lean](MatrixMortality/TritSieve.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D54: Parity shears
+
+- Kind: decidable stratum.
+- Evidence: formalized removal of a reciprocal and reduction
+  near minus one; audited with two finite covers.
+- Disposition: active.
+- Scope: Addition of one and the lower shear of step 2/N.
+  For odd N divisible by any of 7, 9, 11, 13, 17, 19, 23, 25,
+  29, 31, signs and denominator parity decide all endpoints.
+  With N/(2x) instead of the lower shear, signs suffice,
+  grouping the axes together.
+- Use: Work with the reciprocal. Undo fewer lower shears to
+  descend on real intervals. In the other direction absorb a
+  deep congruence to minus one by adding two, then choose how
+  to leave a neighbourhood of one for a cheap continuation.
+- Next: Replace the covers by a uniform argument for large
+  prime denominators. Does every positive rational reach one
+  under addition and 5/(2x)?
+- Artifacts: [Proof](audits/parity-shears.md),
+  [Lean](MatrixMortality/ParityShears.lean),
+  [intervals](tools/certify_parity_intervals.py),
+  [prices](tools/certify_parity_shears.rs).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

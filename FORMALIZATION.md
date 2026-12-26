@@ -553,6 +553,15 @@ The sign table, selection of compatible heights, run bounds and
 exceptional count are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [positive shears at all heights](audits/parity-shears.md),
+[ParityShears](MatrixMortality/ParityShears.lean) proves the
+equivalence between shear reachability and reciprocal reachability
+with matching parity, and the exit-stage reduction near minus one.
+The [interval](tools/certify_parity_intervals.py) and
+[residue](tools/certify_parity_shears.rs) covers are checked outside
+Lean. The height inductions and sign table are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

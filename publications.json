@@ -109,6 +109,11 @@
     },
     {
       "kind": "result",
+      "source": "parity_shears.html",
+      "route": "matrix_mortality/parity_shears"
+    },
+    {
+      "kind": "result",
       "source": "reversible_orbit.html",
       "route": "matrix_mortality/reversible_orbit"
     },

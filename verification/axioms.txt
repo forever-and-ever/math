@@ -8381,6 +8381,8 @@
 'MatrixMortality.ShearLane.Paid.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearLane.Lane.join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearLane.Lane.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ParityShears.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ParityShears.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TurningDigits.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TurningDigits.land' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TurningDigits.steer' depends on axioms: [propext, Classical.choice, Quot.sound]
