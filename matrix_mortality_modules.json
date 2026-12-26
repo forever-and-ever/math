@@ -545,6 +545,19 @@
       "relations": []
     },
     {
+      "id": "mm/same-sign",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Positive Shears",
+      "summary": "For almost every denominator the signs and finite residues decide all rational hits in a growing box, even though neither generator has a forward inverse.",
+      "href": "/math/matrix_mortality/same_sign/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1326,6 +1339,7 @@
         "mm/parabolic-flats",
         "mm/six-runs",
         "mm/opposite-shears",
+        "mm/same-sign",
         "mm/reversible-orbit",
         "mm/ordinary-windows",
         "mm/signed-cover",

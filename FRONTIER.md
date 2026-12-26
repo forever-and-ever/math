@@ -233,8 +233,16 @@ This evades [D2-O32](SALVAGE.md#d2-o32-winding) by growing the
 number of runs. From p = 5 on, [D2-S50](SALVAGE.md#d2-s50-frozen-powers)
 excludes even nested polynomial repetitions on a progression of
 successful primes. Can divisor choices force a path at **every**
-denominator, starting at five? For the same sign, can they join
-endpoints directly without an inverse word?
+denominator, starting at five?
+
+For **same-sign** shears,
+[D2-D47](SALVAGE.md#d2-d47-same-sign-shears) joins endpoints
+directly, without inverse words. A sign test and congruences
+are exact for all inputs with p times the endpoint height at
+most (log X)^(1/5) at almost all q ≤ X. The path uses at most
+2p+5 runs. Can we reach that box from every positive column
+and leave it for every positive target? Start with p = 2,
+where the only finite label is the parity of the bottom entry.
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

@@ -60,6 +60,7 @@ import MatrixMortality.SignedLanding
 import MatrixMortality.CuspLoop
 import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
+import MatrixMortality.ShearLane
 import MatrixMortality.BinaryConnect
 import MatrixMortality.PowerSlice
 import MatrixMortality.SliceSaturation

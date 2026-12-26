@@ -561,6 +561,7 @@ file owns the mathematical stock.
 | [`D2-D44`](#d2-d44-ordinary-windows) | decidable stratum | a box of ordinary hits gives a finite test for projective alphabets with real rotation and expansion, or two affine returns and local compact words | formalized decision from joins; audited | active |
 | [`D2-D45`](#d2-d45-parabolic-flats) | decidable stratum | all integer solutions to a linear test on a prescribed list of rational unipotent powers are a computable finite union of affine flats | audited | active |
 | [`D2-D46`](#d2-d46-opposite-shears) | decidable stratum | opposite shears have both inverses and exact orbit classes at all denominators above one through numerator four, and almost all at any fixed numerator | formalized paths and fourth numerator; audited | active |
+| [`D2-D47`](#d2-d47-same-sign-shears) | decidable stratum | signs and residues decide all small endpoints for positive shears at almost every denominator; every hit takes at most 2p+5 runs | formalized divisor path; audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -25360,6 +25361,27 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [Proof](audits/opposite-shears.md),
   [count](audits/shear-sieve.md),
   [Lean](MatrixMortality/ShearPath.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D47: Same-sign shears
+
+- Kind: decidable stratum.
+- Evidence: formalized CRT and passage from a divisor path to an
+  exact product; audited.
+- Disposition: active.
+- Scope: Steps 1 and p/q, coprime and positive. Outside
+  O(X exp(−(log X)^0.13)) denominators q ≤ X the sign and residue
+  conditions are exact simultaneously for all p and endpoint
+  heights H with pH ≤ (log X)^(1/5). At most 2p+5 runs, each at
+  most q². A one-sided extension allows unbounded height.
+- Use: Work on negative columns. Large divisors of q realize
+  the required scalar modulo p. Two sets of good choices overlap
+  at the final height, where one divisor meets both ends.
+- Next: Descend to this box from arbitrary height, and in the
+  opposite direction from the target. For numerator two compare
+  the two parity classes by interchanging the generators.
+- Artifacts: [Proof](audits/same-sign.md),
+  [Lean](MatrixMortality/ShearLane.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

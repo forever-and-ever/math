@@ -104,6 +104,11 @@
     },
     {
       "kind": "result",
+      "source": "same_sign.html",
+      "route": "matrix_mortality/same_sign"
+    },
+    {
+      "kind": "result",
       "source": "reversible_orbit.html",
       "route": "matrix_mortality/reversible_orbit"
     },

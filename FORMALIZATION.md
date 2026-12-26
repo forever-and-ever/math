@@ -545,6 +545,14 @@ a cycle, the group identification, the
 obstructions are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [same-sign shears](audits/same-sign.md),
+[ShearLane](MatrixMortality/ShearLane.lean) verifies the simultaneous
+residues at the last step, the induction from divisor supplies
+and the exact matrix action with the product of the chosen scales.
+The sign table, selection of compatible heights, run bounds and
+exceptional count are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

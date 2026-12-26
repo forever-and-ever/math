@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Positive Shears">
+  <meta property="og:type" content="article">
+  <title>Two Positive Shears | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Positive Shears</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Push right or push up. Which rational lines can reach which others?</strong>
+      <p>One move adds the second coordinate to the first. The other adds <math><mi>p</mi><mo>/</mo><mi>q</mi></math> times the first coordinate to the second, with the fraction positive and reduced. Neither move can be undone as a matrix. Yet for almost every denominator, signs and a calculation modulo the numerator decide every hit in a growing box.</p>
+      <p>Through <math><mi>X</mi></math> the box allows the numerator times the larger endpoint height to be at most <math><msup><mrow><mo>(</mo><mi>log</mi><mi>X</mi><mo>)</mo></mrow><mfrac><mn>1</mn><mn>5</mn></mfrac></msup></math>. Height is the largest absolute entry of a primitive integer column. This leaves arbitrary heights open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#signs">The sign barrier</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The test</a></li>
+        <li><a href="#factor">Why use individual prime factors?</a></li>
+        <li><a href="#route">Joining the two ends</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Related</b> <a href="/math/matrix_mortality/opposite_shears/#frequency">the divisor count for opposite shears</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="signs">The sign barrier<a class="fragment-link" href="#signs" aria-label="Link to this section">#</a></h3>
+          <p>Represent a rational point by a column with positive bottom entry and no common factor, and infinity by <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math>. Read the point as the top entry divided by the bottom.</p>
+          <p>Both moves preserve strictly positive columns. From a negative point, moving right can make the column positive. Moving up can make it negative in both entries, also giving a positive point. Those crossings differ by a sign when we return to our convention for columns.</p>
+          <p>For <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">matrix mortality</a>, take the image line of a third, rank-one generator as the source and its kernel as the target. A hit is equivalent to a zero product.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The test<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Use the multiplicative group <math><mi>C</mi></math> generated modulo <math><mi>p</mi></math> by the prime factors of <math><mi>q</mi></math>. At numerator one there is a single class. Start by choosing which multipliers are allowed:</p>
+          <ul><li>Between two negative points or two positive points, use <math><mi>C</mi></math>.</li><li>From a negative point to zero use <math><mi>C</mi></math>; to infinity use <math><mo>−</mo><mi>C</mi></math>; to a positive point use either.</li><li>From either axis to a positive point use <math><mi>C</mi></math>. An axis can stay put but cannot reach the other axis.</li><li>No other changes of sign are possible.</li></ul>
+          <p>For source <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> and target <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math>, ask whether an allowed multiplier <math><mi>u</mi></math> satisfies</p>
+          <div class="formula"><math display="block"><mi>d</mi><mo>≡</mo><mi>u</mi><mi>b</mi><mspace width="0.4em"></mspace><mi>mod</mi><mspace width="0.4em"></mspace><mi>p</mi><mo>,</mo><mspace width="1.5em"></mspace><mi>c</mi><mo>≡</mo><mi>u</mi><mi>a</mi><mspace width="0.4em"></mspace><mi>mod</mi><mspace width="0.4em"></mspace><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>p</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Failure rules out a hit at any height. Modulo the numerator, the lower move does nothing and the upper move only adds multiples of the bottom entry. When reducing back to a primitive column we can remove only factors from the denominator and a possible sign.</p>
+          <p><strong>In the stated box, success also gives a word</strong> except at a set of denominators of size</p>
+          <div class="formula"><math display="block"><mi>O</mi><mo>(</mo><mi>X</mi><mi>exp</mi><mo>(</mo><mo>−</mo><msup><mrow><mo>(</mo><mi>log</mi><mi>X</mi><mo>)</mo></mrow><mn>0.13</mn></msup><mo>)</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>The bound is simultaneous for all the numerators and endpoints in the box. It saves enough to apply to almost all prime denominators as well. The word needs at most <math><mn>2</mn><mi>p</mi><mo>+</mo><mn>5</mn></math> runs of identical letters, each of length at most <math><msup><mi>q</mi><mn>2</mn></msup></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="factor">Why use individual prime factors?<a class="fragment-link" href="#factor" aria-label="Link to this section">#</a></h3>
+          <p>Take the lower step <math><mn>5</mn><mo>/</mo><mn>91</mn></math>. Can we go from <math><mo>−</mo><mn>2</mn><mo>/</mo><mn>5</mn></math> to <math><mo>−</mo><mn>1</mn><mo>/</mo><mn>5</mn></math>? The test asks for the multiplier three modulo five. The denominator itself is one modulo five, so none of its powers help. But its factor thirteen gives exactly three.</p>
+          <p>It works. Take 42 lower moves to reach <math><mo>−</mo><mn>26</mn><mo>/</mo><mn>5</mn></math>, then five upper moves. The output column is the target column divided by thirteen.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="route">Joining the two ends<a class="fragment-link" href="#route" aria-label="Link to this section">#</a></h3>
+          <p>Work first with negative points. Negating the coordinate turns each move into its inverse, so this also handles positive points by reversing the question. To change sign, make one crossing and finish on the positive side.</p>
+          <p>At each step choose a large divisor of the denominator as a scale. Use lower moves in multiples of the denominator divided by this scale. Then make upper moves. Multiplying the resulting column by the scale clears the fractions. This is why we can plan the residue multiplier as a product of scales.</p>
+          <p>Pick the intermediate bottom entries first. To make the lower run length integral, the current top entry in absolute value has to divide a difference: the scale times the current bottom entry minus the next bottom entry. To make the preceding upper run length integral, the same divisor has to lie in a given residue class.</p>
+          <p>Near the last step there is one extra residue to match at the target. The two conditions agree precisely where the test requires them to. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/same-sign.md#4-how-many-denominators-fail">count</a> shows that more than half the choices on a short list can continue from the source, and more than half can finish at the target. One choice does both.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/same-sign.md">proof</a> gives the sign table, the choice of scales, the count and an extension allowing unbounded height on one side of a column. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShearLane.lean">Lean proofs</a> verify the final residue match and convert divisor supplies along a path into a word with the exact multiplier.</p>
+          <p>The count adapts the <a href="https://github.com/forever-and-ever/math/blob/main/audits/shear-sieve.md">opposite-sign argument</a> using the prime labels of Vamshi Jandhyala, <a href="https://hexagonmath.org/2612.06185v1"><cite>Rational shears that do not generate free semigroups</cite></a>, §6.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
