@@ -184,6 +184,11 @@
     },
     {
       "kind": "result",
+      "source": "twin_seal.html",
+      "route": "matrix_mortality/twin_seal"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

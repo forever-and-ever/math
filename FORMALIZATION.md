@@ -665,6 +665,15 @@ return construction from a prefix with no dead ends. Local
 preparation and the decision algorithms are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the fork at ten](audits/twin-seal.md),
+[TwinSeal](MatrixMortality/TwinSeal.lean) proves the last
+crossing, the finite reverse sweeps, the exact two endings and
+the entire language from clean high sources to the fixed point
+at every positive delay. It also proves both forced blocks
+with inverse slope of valuation −1 at two. The address and
+regularity arguments for varying blocks are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.

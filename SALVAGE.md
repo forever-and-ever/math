@@ -603,6 +603,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S56`](#d2-s56-two-forced-endings) | structure theorem | at 3/10, exactly two first returns of every prescribed length above thirty on isolated targets; arbitrary strings of protected blocks | formalized isolation and forced blocks; audited address argument | active |
 | [`D2-S55`](#d2-s55-common-multiples) | structure theorem | common multiples and rational forks at mixed absolute slope two or three, with an exact local test for endings | formalized displacement, transfer and denominator lemmas; audited | active |
 | [`D2-S54`](#d2-s54-marked-pump) | structure theorem | exact test for context-free families of hits with infinite trace; regular or every prefix at reduced 3/q except ten | formalized trace criterion and pump inference; audited | active |
 | [`D2-S53`](#d2-s53-exact-counts) | structure theorem | exponential multiplicity at every eligible lattice point inside an affine count region up to bounded distance from the irrational edge | formalized strip and correction bounds; audited with exact cover | active |
@@ -26274,6 +26275,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/SliceOffset.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-S56: Two forced endings
+
+- Kind: structure theorem.
+- Evidence: formalized block isolation, including the finite
+  sweeps, and exact languages for single delays. Audited
+  consequences for varying blocks.
+- Disposition: active.
+- Scope: 3x/10 and 20x/3+1. For each n ≥ 1 a clean point
+  has exactly two first returns, both of length 30+n, and
+  no other clean source at least 48/5 can reach it. The fork
+  in [D2-S52](#d2-s52-opposite-reading) recurs indefinitely.
+- Use: A clean target up to ten can be protected by a prescribed
+  run and either of two endings. Finite addresses realize the
+  prefix order. On full clean backward addresses the positive
+  hit languages are regular, including two blocks with growing
+  dyadic denominator depth in reverse.
+- Next: Must all recurrent choices at ten preserve the ratio
+  of letter counts? Can a nonrepeating rational path sustain
+  repeated ambiguity?
+- Artifacts: [Proof](audits/twin-seal.md),
+  [Lean](MatrixMortality/TwinSeal.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-S55: Common multiples
 
 - Kind: structure theorem.
@@ -26289,7 +26313,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   restrictions. One prefix after which every continuation can
   still succeed implies saturation throughout the group orbit.
 - Next: Does a full lattice of return differences force
-  saturation? At mixed slope five, when can more swaps supply
+  saturation for positive targets in the normalized positive
+  pair? At mixed slope five, when can more swaps supply
   all the missing differences?
 - Artifacts: [Proof](audits/affine-fork.md),
   [Lean](MatrixMortality/AffineFork.lean).
@@ -26357,7 +26382,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   one translated slots. Both allow a nonempty slot list to
   exclude a spurious balanced piece.
 - Next: Determine whether a bounded rational reading can escape
-  every cycle. At ten can two choices persist on recurrent paths?
+  every cycle. [D2-S56](#d2-s56-two-forced-endings) gives
+  recurrent choices at ten.
 - Artifacts: [Proof and tables](audits/counterread.md),
   [Lean](MatrixMortality/Counterread.lean).
   Astra 6.3, elicited by @eternalism_4eva.

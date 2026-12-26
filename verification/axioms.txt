@@ -8419,6 +8419,14 @@
 'MatrixMortality.AffineFork.Radix.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.AffineFork.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.AffineFork.absorb' does not depend on any axioms
+'MatrixMortality.TwinSeal.count' does not depend on any axioms
+'MatrixMortality.TwinSeal.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwinSeal.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwinSeal.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwinSeal.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwinSeal.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwinSeal.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwinSeal.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeGap.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeGap.split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimePatch.variation' depends on axioms: [propext, Classical.choice, Quot.sound]

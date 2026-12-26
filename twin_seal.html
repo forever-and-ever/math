@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Forced Endings at Denominator Ten">
+  <meta property="og:type" content="article">
+  <title>Two Forced Endings at Denominator Ten | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Forced Endings at Denominator Ten</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Start at <math><mn>949287275</mn><mo>/</mo><mn>97479103</mn></math>. At each step choose <math><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>/</mo><mn>10</mn></math> or <math><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>20</mn><mi>x</mi><mo>/</mo><mn>3</mn><mo>+</mo><mn>1</mn></math>. How many ways are there to get back?</strong>
+      <p>Exactly <math><msup><mn>2</mn><mrow><mi>k</mi></mrow></msup></math> at length <math><mn>31</mn><mi>k</mi></math>, and none at other lengths. Every return is made of two 31-letter words. Yet no other rational at least <math><mn>48</mn><mo>/</mo><mn>5</mn></math> with denominator prime to three can get here.</p>
+      <p>This is one example in an infinite family. Lean checks both the construction and the exclusion of all other words. This resolves the question of recurrent ambiguity at denominator ten, not general reachability for the pair.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#fork">Why two returns matter</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The entire return language</a></li>
+        <li><a href="#forced">How to rule out every other word</a></li>
+        <li><a href="#tree">A tree of exactly prescribed paths</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Example for</b> the <a href="/math/matrix_mortality/counterread/#result">two directions of reading</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="fork">Why two returns matter<a class="fragment-link" href="#fork" aria-label="Link to this section">#</a></h3>
+          <p>Use <math><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>x</mi><mo>/</mo><mi>q</mi></math> and <math><mi>B</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>q</mi><mi>x</mi><mo>/</mo><mn>3</mn><mo>+</mo><mn>1</mn></math> for reduced <math><mn>3</mn><mo>/</mo><mi>q</mi></math> with <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> twice an odd number. Read a word in time order: <math><mtext>AB</mtext></math> applies <math><mi>A</mi></math> first.</p>
+          <p>From fourteen onwards, if two distinct words of the same length return a positive point to itself, <a href="/math/matrix_mortality/marked_pump/#returns">any beginning can be completed to a return</a>. At ten, reading residues at five leaves a choice between two moves. Can a path use both choices again and again without gaining that freedom?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The entire return language<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Yes. Call a rational <em>clean</em> if its reduced denominator is prime to three. Take these two words of length thirty:</p>
+          <div class="formula"><math display="block"><mi>R</mi><mo>=</mo><mtext>AABAAAABAAABAABBAAABAABBAAABBA</mtext></math></div>
+          <div class="formula"><math display="block"><mi>S</mi><mo>=</mo><mtext>AABAAAAAABBBABAAAAABBAAAABBAAB</mtext></math></div>
+          <p>Both implement the same map</p>
+          <div class="formula"><math display="block"><mi>F</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>b</mi><mo>+</mo><mi>r</mi><mi>t</mi><mo>,</mo><mspace width="1em"/><mi>b</mi><mo>=</mo><mn>37971491</mn><mo>/</mo><mn>3906250</mn><mo>,</mo><mspace width="1em"/><mi>r</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>3</mn><mo>/</mo><mn>5</mn><mo>)</mo></mrow><mn>10</mn></msup></math></div>
+          <p>Put <math><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mn>10</mn></math>. For every positive integer <math><mi>n</mi></math> start at</p>
+          <div class="formula"><math display="block"><msub><mi>y</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>b</mi><mrow><mn>1</mn><mo>−</mo><mi>r</mi><msup><mi>a</mi><mrow><mi>n</mi></mrow></msup></mrow></mfrac></math></div>
+          <p><strong>The first returns are exactly <math><msup><mi>A</mi><mrow><mi>n</mi></mrow></msup><mi>R</mi></math> and <math><msup><mi>A</mi><mrow><mi>n</mi></mrow></msup><mi>S</mi></math>.</strong> Choose either one at each lap. These are all the possibilities, however long the calculation. Even the single initial letter <math><mi>B</mi></math> makes a return impossible.</p>
+          <p>The starting point in the abstract takes <math><mi>n</mi><mo>=</mo><mn>1</mn></math>. In the whole family the only clean source at least <math><mn>48</mn><mo>/</mo><mn>5</mn></math> that can reach the point is the point itself.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="forced">How to rule out every other word<a class="fragment-link" href="#forced" aria-label="Link to this section">#</a></h3>
+          <p>Rather than check one point, leave the input of <math><mi>F</mi></math> free. For clean <math><mi>t</mi><mo>≤</mo><mn>3</mn></math>, any nonempty hit on <math><mi>F</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> from a clean source at least <math><mn>48</mn><mo>/</mo><mn>5</mn></math> <strong>must end in <math><mi>R</mi></math> or <math><mi>S</mi></math></strong>. Immediately before that ending the calculation must be at <math><mi>t</mi></math>.</p>
+          <p>Read from the output, counting one for <math><mi>A</mi></math> and subtracting one for <math><mi>B</mi></math>. We can cut off a piece with count difference one that leaves the remaining point clean. Each earlier translation doubles the contribution of the next one in this reading. We choose the cut so the last translation has height at most zero, meaning no net contraction discounts that contribution. With five translations it would already cost at least sixteen, while the target is below ten.</p>
+          <p>This leaves pieces of at most nine letters. Undo each possibility, keeping the current point as an affine function of <math><mi>t</mi></math>. Discard a branch only when it cannot be positive or cannot be clean. Ten cuts suffice. At each earlier cut the point is too small to be our source. At the end exactly the two words above survive and both leave <math><mi>t</mi></math>.</p>
+          <p>To recover a return, put <math><mi>t</mi><mo>=</mo><msup><mi>a</mi><mrow><mi>n</mi></mrow></msup><msub><mi>y</mi><mi>n</mi></msub></math>. This input is at most three. Its first <math><mi>n</mi></math> backward cuts are forced single contractions. We have peeled a complete lap, and the same argument applies again.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="tree">A tree of exactly prescribed paths<a class="fragment-link" href="#tree" aria-label="Link to this section">#</a></h3>
+          <p>Start at <math><mi>b</mi></math>. For each positive integer in a finite list, apply that many contractions and then either ending. The result is independent of the ending choices. One resulting point reaches another <strong>exactly when its list is a prefix of the other list</strong>. The reason is the same forced removal of one entry at a time, ending at <math><mi>b</mi><mo>=</mo><mi>F</mi><mo>(</mo><mn>0</mn><mo>)</mo></math>, which none of these points can reach by a nonempty word.</p>
+          <p>Repeating a primitive pattern of <math><mi>l</mi></math> delays instead gives a cycle with <math><msup><mn>2</mn><mrow><mi>l</mi></mrow></msup></math> first returns. There are also two 26-letter alternatives to a delay. Reading backwards, these can add factors of two to the denominator instead of removing them. The proof decides reachability from any positive rational source under one promise: the target can be read backwards forever using just those two alternative blocks, staying clean and in the interval from <math><mn>48</mn><mo>/</mo><mn>5</mn></math> to ten. The argument does not assume the reading repeats.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TwinSeal.lean">Lean</a> checks the cut argument, both finite searches, the forced blocks and the entire return language for each single delay. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/twin-seal.md">proof</a> includes the address construction and its decision under the stated promise.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

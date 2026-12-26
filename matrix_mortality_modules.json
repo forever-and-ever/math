@@ -795,6 +795,24 @@
       "relations": []
     },
     {
+      "id": "mm/twin-seal",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "formalized",
+      "status": "established",
+      "title": "Two Forced Endings at Denominator Ten",
+      "summary": "At 3x/10 and 20x/3+1 a point can have exactly two first returns of length 31 and no others, yet no other source at least 48/5 with denominator prime to three can reach it.",
+      "href": "/math/matrix_mortality/twin_seal/#result",
+      "requires": [],
+      "relations": [
+        {
+          "kind": "instantiates",
+          "target": "mm/counterread"
+        }
+      ]
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1534,6 +1552,7 @@
         "mm/count-fan",
         "mm/marked-pump",
         "mm/affine-fork",
+        "mm/twin-seal",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",
