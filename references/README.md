@@ -75,6 +75,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Gambhir26](gambhir-2026-word-equations-length-constraints.md) | arXiv v1 preprint | Two sparse quotient constraints suffice alongside existential addition, order and divisibility |
 | [Li26](li-2026-length-domains.md) | Zenodo preprint | Two reusable lengths in strict-regular equations; packs a tuple into two integer parameters |
 | [MMPS26](majumdar-2026-euclidean-reachability.md) | Zenodo preliminary draft | Contrasts subtractive-Euclid reachability on pairs with linked terminal tests on triples |
+| [Ax71](ax-1971-schanuels-conjectures.md) | peer-reviewed Annals of Mathematics 1971; metadata only | Differential Schanuel bound for logarithmic derivatives |
 | [Jandhyala26](jandhyala-2026-rational-shears.md) | Hexagon v1 preprint | Positive relations in two rational shears, continuants and a four-run obstruction |
 | [Wang26I](wang-2026-freeness-rational-unipotent.md) | Hexagon v1 preprint | Trace tests for rational group freeness and discreteness with one parabolic |
 | [Wang26II](wang-2026-uniform-relations-parabolics.md) | Hexagon v1 preprint | Uniform relations on square-zero pairs and length bounds for signed words in two parabolics |

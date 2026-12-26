@@ -560,7 +560,7 @@ file owns the mathematical stock.
 | [`D2-D43`](#d2-d43-two-ended-cuts) | decidable stratum | every integer reaches the class 1 modulo 3 by tripling plus one and legal negative halving; slopes −2 and 1/3 as words decide the binary pair | formalized from two finite checks; audited decision | active |
 | [`D2-D44`](#d2-d44-ordinary-windows) | decidable stratum | a box of ordinary hits gives a finite test for projective alphabets with real rotation and expansion, or two affine returns and local compact words | formalized decision from joins; audited | active |
 | [`D2-D45`](#d2-d45-parabolic-flats) | decidable stratum | all integer solutions to a linear test on a prescribed list of rational unipotent powers are a computable finite union of affine flats | audited | active |
-| [`D2-D46`](#d2-d46-opposite-shears) | decidable stratum | divisor cycles yield both inverses and exact orbit classes for opposite shears at almost every denominator for fixed numerator | formalized paths; audited | active |
+| [`D2-D46`](#d2-d46-opposite-shears) | decidable stratum | opposite shears have both inverses and exact orbit classes at all denominators above one through numerator four, and almost all at any fixed numerator | formalized paths and fourth numerator; audited | active |
 | [`D2-S28`](#d2-s28-rotation-fold) | exact reduction | a rotation of order four or six folds three controls into two with a choice of two initial points | formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
@@ -595,6 +595,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S50`](#d2-s50-frozen-powers) | structure theorem | polynomial powers of simple-spectrum matrices can be frozen in parametric identities even with arbitrary fixed nesting | audited | active |
 | [`D2-S49`](#d2-s49-six-runs) | structure theorem | all three open nineteenth fractions have positive shear relations; at 10/11 six runs on either side do not suffice | formalized relations and cuts; audited and checked exhaustion | active |
 | [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
 | [`D2-O17`](#d2-o17-two-counter-splicing) | obstruction | two independent increments by bounded lists of strictly positive powers also permit counter decreases | audited; formalized core | active |
@@ -25343,16 +25344,18 @@ Astra 6.3, elicited by @eternalism_4eva.
 ### D2-D46: Opposite shears
 
 - Kind: decidable stratum.
-- Evidence: formalized paths and finite cover; audited.
+- Evidence: formalized paths, finite cover and numerator four; audited.
 - Disposition: active.
 - Scope: Upper step 1, lower step −p/q in lowest terms, q > 1.
   A divisor cycle for p < 4q gives the full group Γ₁(p,ℤ[1/q])
-  by forward words and hence a finite orbit test. For p fixed
-  there are Oₚ(X exp(−(log X)^0.64)) exceptions through X;
+  by forward words and hence a finite orbit test. The same conclusion
+  holds unconditionally for p ≤ 4. For fixed p there are at most
+  Oₚ(X exp(−(log X)^0.64)) exceptions through X;
   exponent 0.04 works simultaneously for p ≤ (log X)^0.79.
 - Use: A repeated mark gives the expanding cycle of D2-D27.
   One can also use any successful divisor of the denominator.
-- Next: Force a cycle on the exceptional set, or replace it by
+  At four one can instead repeat two trace −2 blocks.
+- Next: At five force a cycle on the exceptional set, or replace it by
   a point-to-point path when the shears have the same sign.
 - Artifacts: [Proof](audits/opposite-shears.md),
   [count](audits/shear-sieve.md),
@@ -25626,6 +25629,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   supplies inverse words for all admissible prime q exactly for
   p ≤ 3. For p ≥ 4 every menu misses a reduced progression of
   successful primes, even allowing integer quotient and gcd.
+  Allowing polynomial repetition of whole words raises the
+  threshold to p ≤ 4, sharply, by D2-D46 and D2-S50.
 - Use: A return has constant angular displacement under real
   specialization. At q = 1 integral runs force zero displacement
   by ping-pong. Positive runs using the lower shear force motion.
@@ -26082,6 +26087,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S50: Frozen powers
+
+- Kind: structure theorem.
+- Evidence: audited.
+- Disposition: active.
+- Scope: A rational-function matrix expression with multiplication
+  and nested polynomial powers satisfies polynomial equalities at
+  infinitely many integer inputs, with simple spectrum at powered
+  bases and leaf values invertible over one fixed ℤℓ. Freezing all
+  exponents at any but finitely many of those inputs leaves rational
+  identities. For fixed alphabets with all nonempty products of
+  simple spectrum this gives a fixed word for a parametric hit.
+- Use: In D2-O32 pure runs stay variable. A first repeated mixed
+  base with a double eigenvalue would give a trace identity, which
+  winding excludes beyond numerator four. Freeze the rest.
+- Next: Replace polynomial powers by repeated choices of divisors
+  in a path. The freezing argument does not cover those choices.
+- Artifacts: [Proof](audits/frozen-powers.md),
+  [application](audits/opposite-shears.md#repeating-whole-words).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S49: Six runs

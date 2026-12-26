@@ -8374,6 +8374,8 @@
 'MatrixMortality.ShearPath.Path.spell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearPath.Path.back' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearPath.Path.inverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ShearPath.fourBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ShearPath.four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearPath.Walk.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearPath.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.PrimeGap.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]

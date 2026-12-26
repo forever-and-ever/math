@@ -536,10 +536,13 @@ For [opposite shears](audits/opposite-shears.md),
 [ShearPath](MatrixMortality/ShearPath.lean) proves the direct
 return from two divisor tests, the negative translation and both
 inverse words, and the finite cover implication through a reached
-eigenline with eigenvalue (−1/q)ᵏ for positive k. The transfer
-from this cycle, the group identification, the
-[denominator count](audits/shear-sieve.md) and the winding
-obstruction are on paper.
+eigenline with eigenvalue (−1/q)ᵏ for positive k. It also proves
+the repeated-block identity and both forward inverses for numerator
+four at every odd denominator greater than one. The transfer from
+a cycle, the group identification, the
+[denominator count](audits/shear-sieve.md),
+[freezing theorem](audits/frozen-powers.md) and winding
+obstructions are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
 For [mixed slopes](audits/mixed-slopes.md),

@@ -16,8 +16,8 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>Push right, then push down. Can you undo either move using only those two pushes?</strong>
-      <p>Push right by the height of the point, or down by <math><mi>p</mi><mo>/</mo><mi>q</mi></math> times its horizontal coordinate. Work in lowest terms. Fix the numerator and the answer is yes for almost every denominator, even among primes. A cycle of divisors certifies it. When the test passes, a finite calculation also decides which rational lines can reach which others.</p>
-      <p>Yet from numerator four onwards no finite menu of polynomial formulas for the run lengths works, even just on the primes that pass.</p>
+      <p>Push right by the height of the point, or down by <math><mi>p</mi><mo>/</mo><mi>q</mi></math> times its horizontal coordinate. Work in lowest terms. Fix the numerator and the answer is yes for almost every denominator, even among primes. For numerators one through four this holds at every denominator greater than one. In all these cases a finite calculation decides which rational lines can reach which others.</p>
+      <p>At four, repeating whole words succeeds where a finite menu of polynomial run lengths cannot. From five onwards even nesting those repeats fails on a progression of primes where inverse words exist. Whether inverse words always exist below the threshold <math><mi>p</mi><mo>/</mo><mi>q</mi><mo>=</mo><mn>4</mn></math> remains open.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -29,6 +29,8 @@
         <li><a href="#orbits">Exactly which lines?</a></li>
         <li><a href="#frequency">How often does a cycle appear?</a></li>
         <li><a href="#winding">Why one formula cannot do it</a></li>
+        <li><a href="#four">Every odd denominator at four</a></li>
+        <li><a href="#freeze">Why nesting stops at four</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proof">Proof and verification</a></li>
@@ -79,12 +81,27 @@
           <p>Suppose one recipe takes the horizontal axis back to itself at infinitely many primes. Polynomial identity makes it a return for every positive real denominator, allowing signed lengths. Trace the vector through the shears. Its total change of angle is continuous and always a multiple of a half turn, so it is constant. At a successful prime every move is clockwise or stationary, and at least one moves.</p>
           <p>Choose the primes in advance so that at denominator one all the lengths specialize to integers. There the shears are strong enough that an alternating word of nonzero integer powers using the lower shear cannot return the axis. Cancelling adjacent powers leaves only horizontal motion, which fixes the starting vector. The angle change must be zero. This rules out a finite menu, not a bound on the number of runs: a single divisor choice need not be polynomial.</p>
         </section>
+        <section class="fragment-section">
+          <h3 id="four">Every odd denominator at four<a class="fragment-link" href="#four" aria-label="Link to this section">#</a></h3>
+          <p>At numerator four we can evade the winding obstruction by repeating a pair of moves instead of keeping the number of runs fixed. Write <math><mi>q</mi><mo>=</mo><mn>4</mn><mi>k</mi><mo>+</mo><mn>1</mn></math>, with <math><mi>k</mi><mo>≥</mo><mn>1</mn></math>. Then</p>
+          <div class="formula"><math display="block"><msup><mrow><mo>(</mo><mi>V</mi><msup><mi>U</mi><mi>q</mi></msup><mo>)</mo></mrow><mi>k</mi></msup><msup><mi>V</mi><mrow><mn>2</mn><mi>k</mi></mrow></msup><msup><mrow><mo>(</mo><mi>U</mi><msup><mi>V</mi><mi>q</mi></msup><mo>)</mo></mrow><mi>k</mi></msup><mo>=</mo><msup><mi>U</mi><mrow><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msup><mo>.</mo></math></div>
+          <p>Both blocks have trace minus two. Negate each and it becomes the identity plus a matrix whose square is zero. Taking a power just multiplies that extra matrix by the exponent. The signs cancel, and multiplying the three factors gives the claimed negative upper step. Append enough upper moves to get back to minus one. Swapping the two letters gives the other inverse.</p>
+          <p>If the odd denominator is three modulo four, the divisors of <math><mi>q</mi><mo>+</mo><mn>1</mn></math> need not cover both units. Instead start with one lower move, take <math><mo>(</mo><mi>q</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>4</mn></math> upper moves and finish with <math><mi>q</mi></math> lower moves. This returns the horizontal axis. Following the word by its reversal gives a negative upper step.</p>
+          <p>Together with the direct returns for smaller numerators this gives the <a href="#orbits">exact orbit test</a> for every coprime denominator above one through numerator four.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="freeze">Why nesting stops at four<a class="fragment-link" href="#freeze" aria-label="Link to this section">#</a></h3>
+          <p>Could we do this again at five by repeating bigger blocks, or repeating repetitions? No finite list of formulas built from concatenation and polynomial powers works even on all the successful primes.</p>
+          <p>The reason is a <a href="https://github.com/forever-and-ever/math/blob/main/audits/frozen-powers.md">freezing theorem</a>. Start with rational functions as matrix entries and use multiplication and polynomial powers. Suppose an equality holds at infinitely many integer inputs, the initial matrices are invertible over the local integers at one common prime, and each block being raised has distinct eigenvalues. We can freeze all repetition counts at one successful input. The equality will then hold identically while the entries of the original matrices still vary. The proof uses the differential form of Schanuel’s conjecture proved by James Ax.</p>
+          <p>Keep single-letter runs variable as matrix entries. A mixed block with a double eigenvalue would have trace two or minus two. From numerator five on, minus two is impossible by reduction modulo the numerator. For trace two, take an innermost recurring example, freeze the repetitions inside it and apply the <a href="https://github.com/forever-and-ever/math/blob/main/audits/opposite-shears.md#five-and-above">angle argument</a> to a fixed vector. That leaves only blocks we can freeze. Expanding the constant powers would give a polynomial-run return integral at denominator one, which winding excludes.</p>
+          <p>This limits the form of the answer, not the existence of inverse words. A path chosen by factoring integers is still possible.</p>
+        </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
-          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShearPath.lean">Lean proofs</a> verify the repeated line and its eigenvalue, and construct both inverses directly under a two-divisor-set condition. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/opposite-shears.md">group and winding arguments</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/shear-sieve.md">count</a> are on paper.</p>
-          <p>The prime-label method draws on Vamshi Jandhyala, <a href="https://hexagonmath.org/2612.06185v1"><cite>Rational shears that do not generate free semigroups</cite></a>, §6.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShearPath.lean">Lean proofs</a> verify the repeated line and its eigenvalue, construct both inverses under a two-divisor-set condition, and prove the block identity and both inverses at numerator four. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/opposite-shears.md">group and winding arguments</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/shear-sieve.md">count</a> and freezing theorem are on paper.</p>
+          <p>The prime-label method draws on Vamshi Jandhyala, <a href="https://hexagonmath.org/2612.06185v1"><cite>Rational shears that do not generate free semigroups</cite></a>, §6. The freezing proof includes the needed case of James Ax, <a href="https://doi.org/10.2307/1970774"><cite>On Schanuel’s conjectures</cite></a>.</p>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
         </section>
       </details>

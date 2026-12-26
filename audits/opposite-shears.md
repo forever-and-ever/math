@@ -1,6 +1,6 @@
 # Divisors that reverse two parabolics
 
-**Astra 6.3, elicited by @eternalism_4eva · 26 December 2026 · D2-D46, D2-O32**
+**Astra 6.3, elicited by @eternalism_4eva · 26 December 2026 · D2-D46, D2-O32, D2-S50**
 
 Let p,q be relatively prime positive integers. Write R = ℤ[1/q] and
 
@@ -17,7 +17,10 @@ The [count](shear-sieve.md) shows that for fixed p these tests
 succeed outside Oₚ(X exp(−(log X)^0.64)) denominators q ≤ X,
 including when restricting to prime denominators. Yet for p ≥ 4
 no finite set of polynomial formulas for the runs works even just
-on the primes where the tests succeed.
+on the primes where the tests succeed. At p = 4 we instead
+[repeat whole words](#repeating-whole-words) to get (1) at every
+odd denominator greater than one. For p ≥ 5 even arbitrary fixed
+nesting of polynomial repetitions cannot cover those primes.
 
 This is the opposite sign from [positive shear collisions](six-runs.md).
 A relation between two positive words is weaker than positive words
@@ -282,10 +285,124 @@ of two zero polynomials is immediate.
 This concerns opposite shears and a return, not the polynomial
 collision question for the same sign in [Jandhyala §8](../references/jandhyala-2026-rational-shears.md).
 
+## Repeating whole words
+
+Now allow a recipe to concatenate and take powers in **any**
+fixed finite expression tree. Each exponent is still a polynomial
+in q over ℚ, required to be a positive integer at the input used.
+A power may repeat a whole word containing further powers.
+
+**Theorem.** With this syntax a finite menu for both inverses on
+all coprime q > 1 with p < 4q exists exactly for p ≤ 4. For p ≥ 5
+every menu fails on all sufficiently large primes in some reduced
+progression where (1) holds. This remains true for a menu asked
+only to fix infinity using V.
+
+For p ≤ 4 the exact monoid equality (1) and orbit test (2) hold
+for **every** coprime q > 1.
+
+### Four
+
+The case p ≤ 3 follows from the direct returns above, which also
+give (1) by the same shear argument. For p = 4 and q ≡ −1 modulo
+four the path (1,1) → (1,0) works in exactly the same way.
+For q = 4k+1, k ≥ 1, the identity is
+
+    (V U^q)^k V^(2k) (U V^q)^k = U^(−2k).                         (4)
+
+Indeed both repeated blocks have trace −2. After negating each,
+the difference from I has square zero. Hence
+
+    (−V U^q)^k = [1−2k     −kq],     (−U V^q)^k = [1+2k  −k  ].
+                 [4k/q    1+2k]                    [  4k  1−2k]
+
+Insert the middle lower step −8k/q and multiply, using 4k+1 = q.
+The two signs cancel. Append 2k−1 upper moves for U⁻¹ and swap
+letters for V⁻¹. Unlike the direct returns from (3), this word
+can have arbitrarily many runs even though the formula is fixed.
+Its length before appending is 2k(q+2).
+
+For (1), the signed group of U and V^q already contains Γ₁(4,ℤ).
+Reduce a primitive first column (a,c) with a ≡ 1 and c ≡ 0 modulo
+four. Subtract a multiple of 4a from c to leave |c| < 2|a|:
+equality is excluded modulo four. If c is nonzero, adding a multiple
+of c to a reduces its absolute value to at most |c|/2. Thus we
+reach (1,0), and an integral upper shear finishes the reduction.
+Use the local argument for Q dividing q above, starting instead
+with Q = 1 and Γ₁(4,ℤ). This proves the equality over R.
+
+### Five and above
+
+For p ≥ 5 we first exclude a polynomial-run word in both letters
+having trace 2 identically in q, with integer exponents at q = 1
+and positive exponents at some q > 0. As before, specialize the
+upper and lower powers by their actual shear entries.
+
+At each real q > 0 choose a unit eigenvector of eigenvalue one
+and follow its angle along the word. The total is a multiple
+of 2π independent of the choice: either the two choices are
+opposite or the matrix is I, when connectedness of the circle
+suffices. It varies continuously with q by compactness: along
+any convergent parameter sequence a subsequence of the chosen
+vectors converges to an allowed vector at the limit. Thus the
+total is constant. It is strictly negative at the positive input
+since no line is fixed by both letters.
+
+At q = 1 cyclically reduce the signed word. Ordinary reductions
+preserve the angle as above; cyclic reduction preserves the total
+at the fixed vector because the conjugating path is retraced.
+A cyclically reduced mixed word is hyperbolic. Indeed, after the
+same diagonal scaling as before, nonzero lower powers map the
+closed outside interval |x| ≥ 1 strictly into |x| < 1, and
+upper powers do the reverse, since √p > 2. Start with a lower
+power and finish with an upper one. The word maps the closed
+outside interval into its interior and the inverse does the same
+for the closed inside interval. There is a fixed point in each
+interior. This is impossible at trace two for a nonidentity
+matrix, and the strict inclusions exclude the identity. A remaining
+single power or empty word gives zero displacement on its fixed
+vector, a contradiction.
+
+Now choose the successful progression q ≡ 1 modulo D as in the
+polynomial obstruction, with D divisible by p and the coefficient
+denominators of **every** polynomial exponent. If a recipe works
+at infinitely many of these primes, every exponent at q = 1 is
+integral, since it differs from its value at any of those primes
+by an integer. Collapse powers using just one letter to single
+runs: their lengths use only sums and products of these polynomials.
+Write such runs as rational matrix functions, so the remaining
+power nodes all repeat mixed words.
+
+No mixed base of a remaining power can have repeated eigenvalues
+at infinitely many successful inputs. Otherwise choose an innermost
+such base and restrict to these inputs. Its trace is 2, since it
+is ±2 and all traces are 2 modulo p in R. Discard finitely many
+inputs so that all power nodes inside this base have simple
+spectrum. Apply the [freezing theorem](frozen-powers.md) to the
+trace equality for this base, taking any prime ℓ dividing p.
+The single runs have invertible integral values over ℤℓ because
+the exponents are integers and q is a unit there. Freezing at
+one successful input gives a polynomial-run word of trace 2
+identically, by expanding the now constant repetitions. Its runs
+are integral at one and positive at the freezing input. This is
+exactly what the angle argument ruled out.
+
+Thus all mixed bases have simple spectrum except at finitely
+many successful inputs. Freeze the entire recipe, testing just
+the vanishing lower left entry. This gives an ordinary polynomial-run
+return with a lower move, again integral at one and positive at
+the freezing input. The original winding argument excludes it.
+
+The same proof permits rational functions or the integer operations
+above for the exponents, by passing to a finite menu of polynomials.
+It does not exclude arbitrary divisor choices or a growing number
+of different subwords.
+
 ## Verification
 
 [ShearPath.lean](../MatrixMortality/ShearPath.lean) proves the
 two-test path, the direct inverse construction and the finite
 cover implication through a reached eigenline and its exact
-eigenvalue. The transfer from a cycle, identification of the group,
-count and winding obstruction are ordinary proofs.
+eigenvalue. It also proves (4) and the forward inverses at numerator
+four. The transfer from a cycle, identification of the group, count,
+freezing theorem and winding obstructions are ordinary proofs.

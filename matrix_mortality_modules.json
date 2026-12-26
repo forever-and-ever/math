@@ -537,7 +537,7 @@
       "assurance": "audited",
       "status": "established",
       "title": "When Two Shears Run Backwards",
-      "summary": "Divisor cycles give inverse words and exact rational orbits for opposite shears at almost every denominator for each fixed numerator. Beyond three no finite menu of polynomial formulas suffices.",
+      "summary": "Opposite shears have forward inverses at almost every denominator for each fixed numerator and every coprime denominator above one through numerator four. Even nested polynomial powers fail beyond four.",
       "href": "/math/matrix_mortality/opposite_shears/#result",
       "requires": [
         "mm/one-cycle"

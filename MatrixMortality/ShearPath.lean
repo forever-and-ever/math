@@ -7,7 +7,8 @@ import Mathlib.FieldTheory.Finite.Basic
 For upper step 1 and lower step −p/q a path alternates multiples of the two
 shears. Changing the sign of the first coordinate at every upper move makes
 the translation in the return strictly negative. A divisor from each required
-residue class of qh+1 and q+h supplies such a path.
+residue class of qh+1 and q+h supplies such a path. At numerator four two
+trace −2 blocks yield inverse words for every admissible denominator.
 -/
 
 namespace MatrixMortality.ShearPath
@@ -209,8 +210,8 @@ private def swap (t : ℚ) (nz : t ≠ 0) : Plate →* Plate where
     · field_simp
       ring
 
-/-- Both inverses belong to any monoid containing the two forward steps. -/
-theorem Path.inverses (path : Path p q 1 0) (hp : 0 < p) (hq : 0 < q)
+private theorem pair (hp : 0 < p) (hq : 0 < q)
+    (back : ∀ {P : Submonoid Plate}, U (1 : ℚ) ∈ P → L (-(p : ℚ)/q) ∈ P → U (-1 : ℚ) ∈ P)
     (up : U (1 : ℚ) ∈ S) (down : L (-(p : ℚ)/q) ∈ S) :
     U (-1 : ℚ) ∈ S ∧ L ((p : ℚ)/q) ∈ S := by
   let t := -(p : ℚ)/q
@@ -229,8 +230,90 @@ theorem Path.inverses (path : Path p q 1 0) (hp : 0 < p) (hq : 0 < q)
     fin_cases i <;> fin_cases j <;> simp [f, swap, upperShear, lowerShear, t, neg_div]
   have first : U (1 : ℚ) ∈ S.comap f := show f (U 1) ∈ S from one.symm ▸ down
   have second : L t ∈ S.comap f := show f (L t) ∈ S from two.symm ▸ up
-  have back : f (U (-1)) ∈ S := path.back hq first second
-  exact ⟨path.back hq up down, inv ▸ back⟩
+  have other : f (U (-1)) ∈ S := back first second
+  exact ⟨back up down, inv ▸ other⟩
+
+/-- Both inverses belong to any monoid containing the two forward steps. -/
+theorem Path.inverses (path : Path p q 1 0) (hp : 0 < p) (hq : 0 < q)
+    (up : U (1 : ℚ) ∈ S) (down : L (-(p : ℚ)/q) ∈ S) :
+    U (-1 : ℚ) ∈ S ∧ L ((p : ℚ)/q) ∈ S := by
+  exact pair hp hq (fun a b => path.back hq a b) up down
+
+/- At numerator four two different products have trace −2. Removing
+the signs lets us take their arbitrary powers by adding parameters. -/
+private def blade (x t : ℚ) : Plate :=
+  !![1 - 2*t, -x*t; 4*t/x, 1 + 2*t]
+
+private theorem blade_pow {x : ℚ} (nz : x ≠ 0) (t : ℚ) (k : ℕ) :
+    blade x t ^ k = blade x (k*t) := by
+  induction k with
+  | zero =>
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [blade]
+  | succ k ih =>
+    rw [pow_succ, ih]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [blade, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+
+private theorem cancel (A B C : Plate) (k : ℕ) :
+    A^k * C * B^k = (-A)^k * C * (-B)^k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have step (X Y : Plate) : X^(k+1) * C * Y^(k+1) = X * (X^k * C * Y^k) * Y := by
+      rw [pow_succ' X, pow_succ Y]
+      simp only [mul_assoc]
+    rw [step, step (-A), ih, neg_mul, neg_mul, mul_neg, neg_neg]
+
+/-- Two blocks, each repeated k times, give a negative upper step when q = 4k+1. -/
+theorem fourBlock (k : ℕ) (eq : q = 4*k + 1) :
+    (L (-4/(q : ℚ)) * U (1 : ℚ)^q)^k * L (-4/(q : ℚ))^(2*k) *
+      (U (1 : ℚ) * L (-4/(q : ℚ))^q)^k = U (-2*(k : ℚ)) := by
+  have size : (q : ℚ) = 4*(k : ℚ) + 1 := by exact_mod_cast eq
+  have nz : (q : ℚ) ≠ 0 := by rw [size]; positivity
+  have left : -(L (-4/(q : ℚ)) * U (1 : ℚ)^q) = blade q 1 := by
+    rw [upperShear_pow, mul_one]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [blade, lowerShear, upperShear] <;>
+      field_simp <;> ring
+  have right : -(U (1 : ℚ) * L (-4/(q : ℚ))^q) = blade (-1) (-1) := by
+    rw [lowerShear_pow, mul_div_cancel₀ _ nz]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [blade, lowerShear, upperShear, Matrix.mul_apply, Fin.sum_univ_two]
+  rw [cancel, left, right, blade_pow nz, blade_pow (by norm_num : (-1 : ℚ) ≠ 0),
+    lowerShear_pow, size]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [blade, lowerShear, upperShear, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    field_simp <;> ring
+
+private theorem fourBack (large : 1 < q) (odd : Odd q)
+    (up : U (1 : ℚ) ∈ S) (down : L (-4/(q : ℚ)) ∈ S) : U (-1 : ℚ) ∈ S := by
+  have split : q = 4*(q/4) + 1 ∨ 4 ∣ q + 1 := by
+    obtain ⟨k, h⟩ := odd
+    omega
+  rcases split with eq | div
+  · have word := S.mul_mem
+      (S.mul_mem (S.pow_mem (S.mul_mem down (S.pow_mem up q)) (q/4))
+        (S.pow_mem down (2*(q/4)))) (S.pow_mem (S.mul_mem up (S.pow_mem down q)) (q/4))
+    have neg : -2*((q/4 : ℕ) : ℚ) < 0 :=
+      mul_neg_of_neg_of_pos (by norm_num) (by exact_mod_cast (show 0 < q/4 by omega))
+    exact opposite up ((fourBlock _ eq) ▸ word) neg
+  · have path : Path 4 q 1 0 :=
+      .step (.start 1 Nat.one_pos) Nat.one_pos (by simpa using div) (one_dvd _)
+    exact path.back (by omega) up (by simpa using down)
+
+/-- Both opposite shears have forward inverses at numerator four, for every
+odd denominator greater than one. -/
+theorem four (large : 1 < q) (odd : Odd q)
+    (up : U (1 : ℚ) ∈ S) (down : L (-4/(q : ℚ)) ∈ S) :
+    U (-1 : ℚ) ∈ S ∧ L (4/(q : ℚ)) ∈ S := by
+  have back {P : Submonoid Plate} (a : U (1 : ℚ) ∈ P) (b : L (-((4 : ℕ) : ℚ)/q) ∈ P) :
+      U (-1 : ℚ) ∈ P := fourBack large odd a (by simpa using b)
+  simpa using pair (p := 4) (q := q) (by decide) (by omega) back up (by simpa using down)
 
 /-- A finite system of marks. Each mark has one selected outgoing move. -/
 structure Walk (p q : ℕ) (ι : Type*) where
