@@ -692,6 +692,21 @@
       "relations": []
     },
     {
+      "id": "mm/forced-trit",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Three Forced Inverse Branches",
+      "summary": "For distinct centres and slopes 3/q and 2q/3, q ≥ 22 twice an odd number and prime to three, reachability is equivalent to point visits and upper exit on one rational orbit.",
+      "href": "/math/matrix_mortality/forced_trit/#result",
+      "requires": [
+        "mm/dyadic-toll"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/digit-crossing",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1424,6 +1439,7 @@
         "mm/cheap-blocks",
         "mm/twin-addresses",
         "mm/dyadic-toll",
+        "mm/forced-trit",
         "mm/digit-crossing",
         "mm/digit-debt",
         "mm/digit-band",

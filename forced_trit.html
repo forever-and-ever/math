@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Three Forced Inverse Branches">
+  <meta property="og:type" content="article">
+  <title>Three Forced Inverse Branches | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Three Forced Inverse Branches</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a choice between two rational affine maps be replaced by a single deterministic rule?</strong>
+      <p>Take slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math> with distinct centres, for <math><mi>q</mi><mo>≥</mo><mn>22</mn></math> twice an odd number and prime to three. Reachability at arbitrary rational endpoints is equivalent to following one orbit on an interval. Each step is prescribed by a residue modulo three. The questions are whether we visit a specified point and whether we leave at the upper end.</p>
+      <p>This is a reduction, not a decision. A rational orbit that never exits or repeats would give a counterexample to a periodic address question for rational fractals.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#problem">The letters</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Read a trit and undo a word</a></li>
+        <li><a href="#why">Where the choice disappears</a></li>
+        <li><a href="#exit">Why an upper exit answers a word question</a></li>
+        <li><a href="#address">A rational point in a fractal</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/dyadic_toll/#crossing">last crossing</a> and the <a href="/math/matrix_mortality/reverse_peaks/#scales">large-target cover</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="problem">The letters<a class="fragment-link" href="#problem" aria-label="Link to this section">#</a></h3>
+          <p>Normalize the two maps by moving one centre to zero and choosing the unit of length. Then</p>
+          <div class="formula"><math display="block"><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi><mo>,</mo><mspace width="2em"/><mi>B</mi><mi>z</mi><mo>=</mo><mn>2</mn><mi>z</mi><mo>/</mo><mi>a</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"/><mi>a</mi><mo>=</mo><mn>3</mn><mo>/</mo><mi>q</mi></math></div>
+          <p>With <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> prime to three the <a href="/math/matrix_mortality/twin_addresses/#result">odd denominators</a> and <a href="/math/matrix_mortality/dyadic_toll/#result">multiples of four</a> already have algorithms. We consider the case of just one factor of two.</p>
+          <p>A rank-one third matrix turns this question into matrix mortality. We need a word taking its image line to its kernel line. The two invertible matrices can be scaled to clear denominators.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Read a trit and undo a word<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>q</mi><mo>≥</mo><mn>22</mn></math> twice an odd number and prime to three. Write down three forward words, acting rightmost first:</p>
+          <div class="formula"><math display="block"><msub><mi>f</mi><mn>0</mn></msub><mi>z</mi><mo>=</mo><mi>A</mi><mi>z</mi><mo>=</mo><mi>a</mi><mi>z</mi></math></div>
+          <div class="formula"><math display="block"><msub><mi>f</mi><mn>1</mn></msub><mi>z</mi><mo>=</mo><mi>B</mi><msup><mi>A</mi><mrow><mn>2</mn></mrow></msup><mi>z</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>a</mi><mi>z</mi></math></div>
+          <div class="formula"><math display="block"><msub><mi>f</mi><mn>2</mn></msub><mi>z</mi><mo>=</mo><mi>A</mi><msup><mi>B</mi><mrow><mn>2</mn></mrow></msup><msup><mi>A</mi><mrow><mn>2</mn></mrow></msup><mi>z</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>a</mi><mo>+</mo><mn>4</mn><mi>a</mi><mi>z</mi></math></div>
+          <p>Call a rational clean if its reduced denominator is prime to three. Start at any clean point in the interval</p>
+          <div class="formula"><math display="block"><mn>0</mn><mo>≤</mo><mi>z</mi><mo>≤</mo><mi>C</mi><mo>=</mo><mo>(</mo><mn>2</mn><mo>+</mo><mi>a</mi><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mn>4</mn><mi>a</mi><mo>)</mo></math></div>
+          <p>Read <math><mi>i</mi><mo>=</mo><mi>z</mi><mi>mod</mi><mn>3</mn></math> as zero, one or two. Undo <math><msub><mi>f</mi><mi>i</mi></msub></math> and repeat. The answer is always clean. Stop on leaving the interval.</p>
+          <p><strong>These two questions together are Turing equivalent to reachability for the original pair:</strong></p>
+          <ol><li>Do we visit a specified clean point of the interval, possibly at time zero?</li><li>Do we leave above C?</li></ol>
+          <p>This holds for each q and uniformly. It still holds if we allow congruences and lower bounds on the two letter counts in the word problem.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="why">Where the choice disappears<a class="fragment-link" href="#why" aria-label="Link to this section">#</a></h3>
+          <p>Suppose we undo a long word. Keep score, adding one for undoing A and subtracting one for undoing B. A cut at the <a href="/math/matrix_mortality/dyadic_toll/#crossing">last crossing</a> gives a clean point when there is enough score left to clear the final denominator at three.</p>
+          <p>Number the B steps of the cut piece from zero. Step j contributes <math><msup><mn>2</mn><mrow><mi>j</mi></mrow></msup><msup><mi>a</mi><mrow><mi>h</mi></mrow></msup></math> to the forward offset, where h is the score just before it. The last B, if any, has nonpositive score.</p>
+          <p>Suppose the prescribed orbit does not exit above C. At a point with trit i we have</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>≤</mo><msub><mi>f</mi><mi>i</mi></msub><mo>(</mo><mi>C</mi><mo>)</mo><mo>&lt;</mo><mi>i</mi><mo>+</mo><mn>3</mn></math></div>
+          <p>A negative score at any B would cost more than five. The contributions at score zero make a binary integer: bit j is one exactly when B number j was taken at zero. This integer is at most z and is congruent to i modulo three. It must be i itself.</p>
+          <p>The last bit is one if there are any bits. Score drops by at most one between B steps. Thus trit two, for instance, forces just two B steps with scores one and zero. There is no other cut.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="exit">Why an upper exit answers a word question<a class="fragment-link" href="#exit" aria-label="Link to this section">#</a></h3>
+          <p>A clean point above C can grow without bound under the same rule. At sufficiently large size a different choice of blocks lets it keep growing with bounded denominators. A finite calculation through sixteen trits supplies the blocks. The large-target cover then supplies a forward word, provided the finite label test passes.</p>
+          <p>Conversely, to test upper exit at z choose a positive integer n so that</p>
+          <div class="formula"><math display="block"><mi>R</mi><mo>=</mo><mi>z</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mi>n</mi><mo>&gt;</mo><mi>C</mi></math></div>
+          <p>This preserves the label. Ask just once whether R can reach z. Without upper exit every possible word would peel apart into prescribed branches until its remaining slope was at least one. Such a remainder cannot take R back into the interval.</p>
+          <p>For general endpoints the proof bounds the unforced pieces on both ends. They leave finitely many points to test on the deterministic orbit.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="address">A rational point in a fractal<a class="fragment-link" href="#address" aria-label="Link to this section">#</a></h3>
+          <p>Each of the three words contracts the interval into itself. Choose an infinite sequence of them and nest their images, first choice outermost. They shrink to a single point. The sequence is its address. For <math><mi>q</mi><mo>≥</mo><mn>26</mn></math> the three images are disjoint.</p>
+          <p><a href="https://arxiv.org/pdf/1812.10689v4#page=11">Schleischitz asks</a> whether every rational point of a rational affine attractor has an ultimately periodic address. A positive answer just for these maps would decide our problem by iterating to an exit or a repeat.</p>
+          <p>Why would <em>some</em> periodic address be enough? A repeating tail specifies the fixed point of a rational map. It gives the same rational number in real arithmetic and in arithmetic at three. At three the first digit is forced by the residue, and so is every subsequent one. Thus the address must be the one we actually read.</p>
+          <p>Any nonrepeating orbit trapped in the interval would therefore give a rational point with no ultimately periodic address. It would have to accumulate more and more factors of two downstairs.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/forced-trit.md">proof</a> gives both oracle algorithms and the exact finite residue calculation. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ForcedTrit.lean">Lean</a> checks the numerical thresholds and the forced list of scores from the cut, offset and residue conditions.</p>
+          <p>Johannes Schleischitz, <a href="https://doi.org/10.1017/etds.2020.7">On intrinsic and extrinsic rational approximation to Cantor sets</a>, <i>Ergodic Theory and Dynamical Systems</i> 41 (2021), 1560–1589. We only need the periodicity part of Problem 3 as a question.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

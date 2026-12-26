@@ -508,11 +508,15 @@ can be stretched in two rows. For a larger odd numerator try
 to classify failed addresses by the same method.
 [D2-D52](SALVAGE.md#d2-d52-last-crossings) handles q divisible
 by four. A bound on binary depth comes from the last translation
-at each count level. For 3/q with q twice an odd number, try
-parsing the path at these same levels. At large q the height-zero
-slots of a bounded reading should be forced by a single trit.
-Can the resulting rational trajectory stay in the bounded region
-at unbounded dyadic depth? At small q start with q = 10, 14.
+at each count level.
+[D2-S51](SALVAGE.md#d2-s51-forced-trit) treats 3/q with q twice
+an odd number and q ≥ 22. The word problem is equivalent to two
+questions about a single orbit: point visits and upper exit.
+A rational survivor without a repeat would answer the periodic
+address question negatively for a rational affine attractor.
+Can the accumulated excess of twos over zeros tend to infinity
+on such an orbit? At q = 10, 14 look for alternate cuts that
+force a smaller real ceiling.
 [D2-D34](SALVAGE.md#d2-d34-borrowing-digits) borrows expansion
 steps across a block. For n ≡ 1 modulo p and e = p−2, every
 one-step test misses a digit. From p = 17 onwards the block test

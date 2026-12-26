@@ -601,6 +601,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S51`](#d2-s51-forced-trit) | structure theorem | for slopes 3/q and 2q/3 with q ≥ 22 twice an odd number and prime to three, word reachability is equivalent to the trit orbit and exit problems | formalized parser; audited and checked cover | active |
 | [`D2-S50`](#d2-s50-frozen-powers) | structure theorem | polynomial powers of simple-spectrum matrices can be frozen in parametric identities even with arbitrary fixed nesting | audited | active |
 | [`D2-S49`](#d2-s49-six-runs) | structure theorem | all three open nineteenth fractions have positive shear relations; at 10/11 six runs on either side do not suffice | formalized relations and cuts; audited and checked exhaustion | active |
 | [`D2-S45`](#d2-s45-entropy-of-extremal-words) | structure theorem | two exact sources of entropy for extremal matrix products with overlap | formalized steps; audited | active |
@@ -25489,8 +25490,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   visits on a no instance. Cut at the last low translation per
   count level. Its real contribution bounds the total increase
   of binary depth, even when the real rate comparison fails.
-- Next: At p = 3 and m = 1, can a long path avoid the cap test
-  by following a forced ternary digit sequence?
+- Next: At p = 3 and m = 1, [D2-S51](#d2-s51-forced-trit)
+  forces the ternary reading for Q ≥ 11. Handle Q = 5, 7.
 - Artifacts: [Proof](audits/dyadic-toll.md),
   [Lean](MatrixMortality/DyadicToll.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -26220,6 +26221,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S51: Forced trit
+
+- Kind: structure theorem.
+- Evidence: formalized parser and thresholds; audited reduction
+  and checked finite cover.
+- Disposition: active.
+- Scope: Rational affine maps with distinct finite centres and
+  slopes 3/q and 2q/3, q ≥ 22 twice an odd number and prime to
+  three. Plain reachability, reachability with count tests and
+  the trit problem are uniformly Turing equivalent.
+- Use: An unrestricted word oracle decides whether a prescribed
+  orbit exits above the interval in one query. Conversely the
+  only infinite search after testing for upper exit is a finite
+  set of point targets on that orbit.
+- Next: Decide whether a rational orbit can survive without
+  repeating. It would have unbounded dyadic depth and no
+  ultimately periodic address in the real attractor.
+- Artifacts: [Proof and check](audits/forced-trit.md),
+  [Lean](MatrixMortality/ForcedTrit.lean),
+  [periodicity question](references/schleischitz-2021-cantor-approximation.md).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S50: Frozen powers

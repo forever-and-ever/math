@@ -149,6 +149,11 @@
     },
     {
       "kind": "result",
+      "source": "forced_trit.html",
+      "route": "matrix_mortality/forced_trit"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

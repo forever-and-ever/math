@@ -608,6 +608,14 @@ bound on a chain. The residue construction, real ceiling, cut
 selection and termination argument are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For the [trit problem](audits/forced-trit.md),
+[ForcedTrit](MatrixMortality/ForcedTrit.lean) proves the three
+branch bounds and recovers the height list from the drop and
+last-height conditions, real offset bound and residue. The
+bounded cover is checked separately in Python. The two oracle
+reductions and rational address argument are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [borrowing missing digits](audits/digit-debt.md),
 [DigitDebt](MatrixMortality/DigitDebt.lean) checks the affine action
 and counts of a path with possibly negative intermediate heights.
