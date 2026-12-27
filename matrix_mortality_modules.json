@@ -349,6 +349,21 @@
       "relations": []
     },
     {
+      "id": "mm/clock-echo",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Six Delays and a Numerator Prime",
+      "summary": "The six growing intervals of the four-row trade require reduced numerator one, even with arbitrary fixed words. More generally each numerator prime bounds a product of the delay count and a register-degree bound from below in a one-clock simulation.",
+      "href": "/math/matrix_mortality/clock_echo/#result",
+      "requires": [
+        "mm/clock-glint"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-volley",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1702,6 +1717,7 @@
       "nodes": [
         "mm/fuse-budget",
         "mm/clock-glint",
+        "mm/clock-echo",
         "mm/clock-volley",
         "mm/convex-clock",
         "mm/binary-rational-subset",

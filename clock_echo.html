@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Six Delays and a Numerator Prime">
+  <meta property="og:type" content="article">
+  <title>Six Delays and a Numerator Prime | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Six Delays and a Numerator Prime</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can two positive shears multiply a stored exponent by <math><mn>3</mn><mo>/</mo><mn>2</mn></math>?</strong>
+      <p>At <math><mn>1</mn><mo>/</mo><mn>480</mn></math> six runs of a single word do it. Keep the timing but replace every fixed word, even the clock itself. The operation still fails for every reduced shear step with numerator above one. More generally a large prime in the numerator forces any one-clock simulation to use many delays or complicated registers. This leaves unrestricted three-matrix mortality open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#clock">The operation</a></li>
+        <li><a href="#checks">Checked computations</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Changing every fixed word</a></li>
+        <li><a href="#prime">Why a prime gets a vote</a></li>
+        <li><a href="#size">How many delays?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/clock_glint/#result">the reduced row test for a clock</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="clock">The operation<a class="fragment-link" href="#clock" aria-label="Link to this section">#</a></h3>
+          <p>Take the moves</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1.5em"/><mi>x</mi><mo>↦</mo><mi>x</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>m</mi><mi>x</mi><mo>/</mo><mi>n</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Here <math><mi>m</mi><mo>/</mo><mi>n</mi></math> is positive and in lowest terms. Repeat a word containing both moves. It has an attracting fixed point and a repelling one. In coordinates putting them at zero and infinity respectively, one repetition acts by <math><mi>z</mi><mo>↦</mo><mi>q</mi><mi>z</mi></math> with <math><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mn>1</mn></math>. The point <math><mi>z</mi><msup><mi>q</mi><mrow><mi>i</mi></mrow></msup></math> stores the index <math><mi>i</mi></math> for a fixed nonzero finite <math><mi>z</mi></math>.</p>
+          <p>The <a href="/math/matrix_mortality/clock_volley/#result">construction with forbidden substrings</a> needs a way to change two units of index into three. Four rows do this at <math><mn>1</mn><mo>/</mo><mn>480</mn></math>. One row has a stamp halfway along it. Another has a stamp two-thirds of the way along. Split there and ignore bounded parts: the six remaining lengths grow in the proportions</p>
+          <div class="formula"><math display="block"><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>The desired output must be exact, not just near the next mark. This is what makes the six numbers matter.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="checks">Checked computations<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>A finite graph can store the index differently at each vertex: take a contracting base and apply a nonconstant rational function to its powers. All data are algebraic and the register points are in the closed nonnegative projective quadrant. A move uses a fixed sequence of words and powers of the clock. The vector of exponents is chosen from a semilinear set, a finite union of translates of finitely generated additive monoids.</p>
+          <p>A checked path lands on a register point at every vertex. To simulate an undecidable problem by such paths, the relation between the initial and final indices must escape every semilinear description. The <a href="/math/matrix_mortality/clock_glint/#shears">earlier test</a> forces the two fixed points of the clock to coincide on reduction modulo each numerator prime. How much computation survives that collision?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Changing every fixed word<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> Insert the six runs between seven arbitrary fixed words. Let their lengths be the displayed numbers times <math><mi>h</mi><mi>t</mi></math>, plus separate fixed integer offsets, with <math><mi>h</mi></math> a fixed positive integer. If this sends index <math><mn>2</mn><mi>h</mi><mi>t</mi><mo>+</mo><mi>a</mi></math> to <math><mn>3</mn><mi>h</mi><mi>t</mi><mo>+</mo><mi>b</mi></math> for infinitely many positive integers <math><mi>t</mi></math>, with fixed integer offsets <math><mi>a</mi><mo>,</mo><mi>b</mi></math>, then <math><mi>m</mi><mo>=</mo><mn>1</mn></math>.</p>
+          <p>Absorb the offsets into the fixed words and put <math><mi>X</mi><mo>=</mo><msup><mi>q</mi><mrow><mi>h</mi><mi>t</mi></mrow></msup></math>. Write a point as a pair of polynomials, top over bottom. The six delays multiply the top by powers of <math><mi>X</mi></math>. The fixed words mix the two rows by constant matrices. They cannot send the attracting point to the repelling one, so each delay leaves the bottom constant term nonzero. No common factor appears. We are asking for the identity</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>z</mi><msup><mi>X</mi><mrow><mn>2</mn></mrow></msup><mo>,</mo><mn>1</mn><mo>)</mo><mo>↦</mo><mo>(</mo><mi>z</mi><msup><mi>X</mi><mrow><mn>3</mn></mrow></msup><mo>,</mo><mn>1</mn><mo>)</mo><mo>.</mo></math></div>
+          <p>Scale each matrix to leave the bottom constant term equal to one. The larger of the two degrees can never fall. It has only one chance to rise. If the first word leaves a leading term on top, the second must move it entirely to the bottom. Otherwise the first word has already made that move.</p>
+          <p>Read backwards from the right. The last two words must fix zero. After undoing the next word and its delays, the two rows span the same space as</p>
+          <div class="formula"><math display="block"><mn>1</mn><mo>+</mo><mi>x</mi><mi>X</mi><mo>,</mo><mspace width="1.5em"/><mn>1</mn><mo>+</mo><mi>E</mi><msup><mi>X</mi><mrow><mn>2</mn></mrow></msup><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mi>X</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Here the exceptional cases of a missing constant or linear term in the first polynomial fail by degree comparison. Matching the first three delays forces <math><mi>E</mi><mo>=</mo><mo>−</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></math>. This ties the leading terms to a single number.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="prime">Why a prime gets a vote<a class="fragment-link" href="#prime" aria-label="Link to this section">#</a></h3>
+          <p>Take a prime <math><mi>ℓ</mi></math> dividing <math><mi>m</mi></math>. Before changing coordinates, the two moves reduce to translations. After changing to the two fixed directions, some entries may have denominators divisible by <math><mi>ℓ</mi></math>. With a suitable scaling, either all four entries have the same negative valuation, or the matrix reduces to a map</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>f</mi><mo>,</mo><mi>g</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>f</mi><mo>+</mo><mi>t</mi><mo>(</mo><mi>f</mi><mo>−</mo><mi>g</mi><mo>)</mo><mo>,</mo><mi>g</mi><mo>+</mo><mi>t</mi><mo>(</mo><mi>f</mi><mo>−</mo><mi>g</mi><mo>)</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>In the second case a zero upper left entry forces the lower right to reduce to <math><mn>2</mn></math>. So the prime two needs its own accounting. There is also a global constraint. At <math><mi>X</mi><mo>=</mo><mn>1</mn></math> the unscaled product fixes the mark. Its eigenvalue is the product of the lower right entries removed during normalization. The physical product and its inverse are integral at the prime. That eigenvalue is therefore a unit: the valuations must sum to zero.</p>
+          <p>For example, suppose the first word kept the leading term on top. Matching the middle forces the product of the two off-diagonal entries of the fourth word to be <math><mo>−</mo><mn>2</mn></math>. The diagonal product is then <math><mo>−</mo><mn>1</mn></math>. At two both off-diagonal entries would have to be even. At an odd prime the fifth word must have negative valuation in all four entries. The middle identity then makes <math><mi>x</mi></math> a unit and neither of the other words can pay the deficit. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/six-delays.md#three-contradictions">three balance calculations</a> exhaust the possibilities.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="size">How many delays?<a class="fragment-link" href="#size" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> Allow at most <math><mi>r</mi><mo>≥</mo><mn>1</mn></math> variable clock powers per move and let <math><mi>s</mi></math> be the sum of the degrees of all the register functions. Put <math><mi>R</mi><mo>=</mo><mi>r</mi><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>. If every register is a monomial in clock coordinates, take just <math><mi>R</mi><mo>=</mo><mi>r</mi><mo>+</mo><mn>1</mn></math>. Checked reachability is semilinear for each fixed program whenever some prime dividing the numerator satisfies</p>
+          <div class="formula"><math display="block"><mi>ℓ</mi><mo>&gt;</mo><msup><mi>R</mi><mrow><mi>R</mi><mo>/</mo><mn>2</mn></mrow></msup><mo>.</mo></math></div>
+          <p>The proof follows a closed walk on which the stored indices grow at a strictly larger rate on return. Without such a walk the one-counter argument already gives semilinearity. If all intervening matrices are integral in the clock chart, the earlier reduced row argument still works. Otherwise reduce the polynomial rows at their largest coefficient size. Between two matrices with denominators at the prime, look where this size peaks relative to the physical value at one. The large entries on either side force the reduced rows to agree at both ends.</p>
+          <p>Start with the pair <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>. The shifts multiply one row by positive powers of a variable. The intervening matrices add the same polynomial to both rows. If the rows agree again, the sum of the shift lengths must vanish modulo the prime: simply differentiate their difference at one. Each shift contributes its length since both rows still evaluate to one.</p>
+          <p>In fact the same holds for any new weights that preserve all equalities between subset sums. Every term comes from a subset of shifts. In the final difference all coefficients of equal degree sum to zero, so weighting the terms by the new sums gives zero as well.</p>
+          <p>Shorten the return at repeated register values. A register of degree <math><mi>d</mi></math> has at most <math><mi>d</mi></math> residues giving the required value, unless it is constant after reduction and we can already cut there. This leaves at most <math><mi>R</mi></math> shifts. For monomials one extra shift can replace everything up to the last register.</p>
+          <p>The differences of incidence vectors of tied subsets now span the all-ones vector modulo the prime. They cannot do so over the rationals: each is perpendicular to the positive vector of lengths. Appending the ones row therefore gives a nonzero integer minor divisible by the prime. Hadamard’s inequality gives the bound.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/six-delays.md">Six delays</a> derives the coefficient systems. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SixDelays.lean">Lean</a> proves their valuation contradictions.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-echo.md">A return at a numerator prime</a> gives the size bound and the test on actual lengths. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClockChorus.lean">Lean</a> checks the change of chart, the large-entry estimate and the weighted return identity. The cycle argument, shortening and applications are on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

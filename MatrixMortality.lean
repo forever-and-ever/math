@@ -136,6 +136,8 @@ import MatrixMortality.ClockVolley
 import MatrixMortality.ClockMint
 import MatrixMortality.ClockLoss
 import MatrixMortality.ClockGlint
+import MatrixMortality.ClockChorus
+import MatrixMortality.SixDelays
 import MatrixMortality.ClockTame
 import MatrixMortality.ClockToll
 import MatrixMortality.ClockSwitch

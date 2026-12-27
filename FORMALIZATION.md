@@ -254,6 +254,13 @@ over the residue field, with arbitrary first occupied position
 and coprime rational stretch. It checks the two shear formulas.
 Passage to the residue field, assembly of the program theorem and
 valuation bounds are paper proofs.
+[ClockChorus](MatrixMortality/ClockChorus.lean) checks the change
+of chart, large-entry estimate and weighted polynomial return for
+[coincident axes](audits/clock-echo.md). The reduction of a program
+to a short return and the determinant bound are paper arguments.
+[SixDelays](MatrixMortality/SixDelays.lean) checks all three
+valuation contradictions for the [four-row timing](audits/six-delays.md);
+the derivation of the systems by coefficient comparison is on paper.
 [ClockTame.reverse](MatrixMortality/ClockTame.lean) proves the
 opposite collision from the commutator order.
 [ClockToll](MatrixMortality/ClockToll.lean) checks the pole cost,

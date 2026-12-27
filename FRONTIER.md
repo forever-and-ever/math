@@ -503,9 +503,17 @@ after reduction whenever the factors are unimodular and the two
 axes of each clock stay distinct. For shears of steps 1 and m/n,
 a single clock would need coinciding axes in **all** charts
 at each numerator prime. At 3/16, the clocks with attractor 16
-and repellers −4 and −1 both fail together. Can a collision
-really help? Blowing it up separates the axes but can turn
-the intervening bridges into rank-one maps on reduction.
+and repellers −4 and −1 both fail together.
+
+For coinciding axes [D2-O35](SALVAGE.md#d2-o35-equal-rows) finds
+a short return to equal rows modulo each numerator prime. The
+sum of the delays must vanish even after any reweighting preserving
+all subset-sum ties. At two or three the test can pass, but
+[D2-O36](SALVAGE.md#d2-o36-six-delays) excludes the entire
+four-row timing of D2-S58 at **every** numerator above one,
+even replacing all fixed words. Can alternative timings lift
+a return to an actual trade from two to three? The degree can
+increase only once; repetitions before or after it are the freedom.
 
 [D2-S39](SALVAGE.md#d2-s39-count-mask) pays the size mismatch
 as a compulsory run of additions. At a fixed pair of integer

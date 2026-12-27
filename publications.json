@@ -234,6 +234,11 @@
     },
     {
       "kind": "result",
+      "source": "clock_echo.html",
+      "route": "matrix_mortality/clock_echo"
+    },
+    {
+      "kind": "result",
       "source": "fuse_budget.html",
       "route": "matrix_mortality/fuse_budget"
     },
