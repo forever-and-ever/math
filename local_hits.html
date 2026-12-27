@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="From Almost All Local Hits to Every Global Hit">
+  <meta property="og:type" content="article">
+  <title>From Almost All Local Hits to Every Global Hit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>From Almost All Local Hits to Every Global Hit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a single missing trip hide among the exceptions to a density theorem?</strong>
+      <p>For two rational Möbius maps, with a fixed determinant bound and one trip back across the test window, it cannot. Every compatible trip is possible globally, or a positive proportion of compatible trips fail in the window. In the first case inverse words exist and a finite test decides point reachability.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#windows">The test window</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One trip back</a></li>
+        <li><a href="#close">A loop through many tests</a></li>
+        <li><a href="#cancel">Make the loops pay for each other</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/cusp_cut/#result">finite cuts</a> and the <a href="/math/matrix_mortality/rational_bands/#result">translation theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="windows">The test window<a class="fragment-link" href="#windows" aria-label="Link to this section">#</a></h3>
+          <p>Take any two invertible rational matrices of size two. Each acts on fractions by multiplying the column of numerator and denominator. Allow infinity. A <i>hit</i> is a sequence of these moves taking one fraction to another. The empty sequence counts.</p>
+          <p>Reduce a fraction to lowest terms. Its height is the larger absolute coordinate. At level <math><mi>m</mi></math> two points are compatible if both coordinates agree modulo <math><mi>m</mi></math>, allowing a simultaneous change of sign. At level one all pairs are compatible.</p>
+          <p>Reduce a matrix too: clear its denominators and remove the greatest common divisor of the four entries. Take the absolute determinant of that matrix. The bound in this result concerns only this number for the finished product. Word length, entries and intermediate fractions can be arbitrarily large.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One trip back<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Choose two open arcs on the real projective line, one for departures and one for arrivals. Ask that some word send some point of the arrival arc into the departure arc. If the arcs overlap, the empty word will do.</p>
+          <p>Fix a level and a determinant bound. Count compatible pairs in the two arcs with both heights at most <math><mi>H</mi></math>. Suppose the fraction without a hit meeting the bound tends to zero, even just along a subsequence of height cutoffs tending to infinity.</p>
+          <p><strong>Every compatible pair on the whole rational projective line has a hit under the same bound.</strong> Both generators have inverse words. The finite residue test at the original level decides ordinary hits even for incompatible pairs.</p>
+          <p>Without a trip back the conclusion fails. The two moves adding one to a fraction or to its reciprocal can take any negative rational to any positive rational with determinant one. They cannot take a positive rational back.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="close">A loop through many tests<a class="fragment-link" href="#close" aria-label="Link to this section">#</a></h3>
+          <p>To see why the exceptional set cannot hide a trip, first try the case where all pairs are compatible. Prescribe a word that goes back across the window, and give it many possible starting points. Do the same for a second word. There are two gaps left to make a round trip.</p>
+          <p>Each gap sees two independent choices. The arrival from the first word determines its starting point uniquely. So every missing pair spoils at most one choice of the two starting points. Most choices work for both gaps.</p>
+          <p>Use one shared leg in a whole collection of round trips. The same counting argument gets them all through the same point. At higher levels, follow a path of colours back before closing each trip.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cancel">Make the loops pay for each other<a class="fragment-link" href="#cancel" aria-label="Link to this section">#</a></h3>
+          <p>At the common point choose coordinates putting it at infinity. Now every round trip is an affine map. Its slope is a rational number. Record the exponents of the primes in it, negative for factors downstairs. Following one trip by another adds their lists.</p>
+          <p>At a prime where powers of a move stretch one direction more than the other, there are two ways to pass through: start very near one axis or very near the other. They give large exponents of opposite signs. We can choose the axes independently at different primes. The expense of closing each trip stays bounded because the gaps use hits with bounded determinant.</p>
+          <p>Keep a running total of the exponents. Pick a trip that pushes hardest against a largest coordinate and does not cost too much elsewhere. Write <math><mi>x</mi></math> for the total, <math><mi>y</mi></math> for the next trip and <math><mi>L</mi></math> for an upper bound on the squared lengths of the available trips. We can arrange</p>
+          <div class="formula"><math display="block"><msup><mrow><mo>‖</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>‖</mo></mrow><mn>2</mn></msup><mo>≤</mo><msup><mrow><mo>‖</mo><mi>x</mi><mo>‖</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>L</mi><mo>−</mo><mn>2</mn><msub><mi>max</mi><mi>i</mi></msub><mo>|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>|</mo><mo>.</mo></math></div>
+          <p>The squared length decreases whenever a coordinate gets too large. Eventually a list repeats. The intervening trips have slope one or minus one.</p>
+          <p>Repeat once to get a translation. If it is zero, the words already give inverses. Otherwise the translation and an earlier trip of slope different from plus or minus one force inverses. A further step produces enough integral matrices that <em>any</em> exceptional pair would yield a positive proportion of exceptions.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/local-hits.md">proof</a> separates the determinant bound from a weaker restriction on multipliers that already forces a group. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/LocalHits.lean">Lean checks</a> simultaneous gap selection, the common frame, cancellation of valuation vectors and a finite-index argument. The prime and height arguments and the global conclusion are on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

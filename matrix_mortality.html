@@ -180,7 +180,7 @@
           <p>For <a href="/math/matrix_mortality/same_sign/#result">two positive shears</a> the signs matter. Along with a finite residue test they decide every hit in a growing box at almost every denominator. Neither inverse is a forward word.</p>
           <p>For steps <math><mn>1</mn></math> and <math><mn>2</mn><mo>/</mo><mi>N</mi></math> at odd multiples of ten specified bases, <a href="/math/matrix_mortality/parity_shears/#result">denominator parity</a> alone decides communication between positive rationals, with no height limit.</p>
           <p>At <a href="/math/matrix_mortality/prime_depth/#result">any numerator</a>, choose a prime not dividing it. Once the denominator contains a sufficiently high power of that prime, signs and residues decide every trip at every height. We can also construct <a href="/math/matrix_mortality/squarefree_shears/#result">squarefree denominators</a> using only primes above any prescribed cutoff. In fact, for each fixed numerator the all-height decision holds at <a href="/math/matrix_mortality/divisor_ratios/#result">almost every coprime denominator</a>.</p>
-          <p>At a rational point moved by the generated group with nonabelian stabilizer, <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> forces every inverse to be a forward word. In discrete groups with a parabolic and no finite orbit, even <a href="/math/matrix_mortality/cusp_cut/#result">one-sided coverage</a> of a group orbit suffices. With opposing affine returns and the local compactness tests, a <a href="/math/matrix_mortality/reversible_orbit/#windows">window of ordinary hits</a> suffices.</p>
+          <p>At a rational point moved by the generated group with nonabelian stabilizer, <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> forces every inverse to be a forward word. In discrete groups with a parabolic and no finite orbit, even <a href="/math/matrix_mortality/cusp_cut/#result">one-sided coverage</a> of a group orbit suffices. With opposing affine returns and the local compactness tests, a <a href="/math/matrix_mortality/reversible_orbit/#windows">window of ordinary hits</a> suffices. With bounded primitive determinant, <a href="/math/matrix_mortality/local_hits/#result">almost all compatible hits in two arcs</a> and one trip back force every compatible trip globally.</p>
           <p>When <a href="/math/matrix_mortality/affine_words/#result">two forward words</a> act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in one rational coordinate, the decision extends to the entire pair. If either letter moves infinity, both inverses are themselves forward words.</p>
           <p>With <math><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> the orbit of zero is <a href="/math/matrix_mortality/negative_half/#result">exactly the dyadic rationals</a>. A ternary descent tree gives a logarithmic bound on integer walks. A <a href="/math/matrix_mortality/signed_cover/#result">two-ended diagram cover</a> gives the return from every integer and a decision on all rational endpoints, also available for the <a href="/math/matrix_mortality/negative_half/#endpoints">stretched pairs</a>.</p>
           <p>For independent slopes <math><mi>a</mi></math> and <math><mn>1</mn><mo>/</mo><mi>b</mi></math> with signed integer <math><mi>a</mi><mo>,</mo><mi>b</mi></math> of absolute value greater than one, <a href="/math/matrix_mortality/mixed_slopes/#result">a mixed word of slope <math><mo>±</mo><mn>1</mn><mo>/</mo><mn>2</mn></math></a> suffices. Larger bases work when the available digits cover the residues.</p>
@@ -1153,6 +1153,10 @@
                     <dt>Requires</dt>
                     <dd><a href="/math/matrix_mortality/reversible_orbit/#result">One Reversible Orbit</a></dd>
                   </div>
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/local_hits/#result">From Almost All Local Hits to Every Global Hit</a></dd>
+                  </div>
                 </dl>
               </li>
               <li class="module-node" data-node-id="mm/ordinary-windows">
@@ -1171,6 +1175,21 @@
                   <div>
                     <dt>Used by</dt>
                     <dd><a href="/math/matrix_mortality/signed_cover/#result">Negative Halving from Every Integer</a>, <a href="/math/matrix_mortality/turning_digits/#result">Turning the Digits Backwards</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/local-hits">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/local_hits/#result"><b>From Almost All Local Hits to Every Global Hit</b></a>
+                </p>
+                <p class="module-summary">With bounded primitive determinant and one word back across the window, a vanishing exceptional proportion forces every compatible trip everywhere, and a finite test decides all ordinary hits.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/cusp_cut/#result">Finite Frames for Escaping a Forward Orbit</a>, <a href="/math/matrix_mortality/rational_bands/#result">Two Gaps and Rational Digit Bands</a></dd>
                   </div>
                 </dl>
               </li>
@@ -1503,7 +1522,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/reversible_orbit/#windows">A Window of Ordinary Hits</a></dd>
+                    <dd><a href="/math/matrix_mortality/local_hits/#result">From Almost All Local Hits to Every Global Hit</a>, <a href="/math/matrix_mortality/reversible_orbit/#windows">A Window of Ordinary Hits</a></dd>
                   </div>
                 </dl>
               </li>

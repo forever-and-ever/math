@@ -687,6 +687,22 @@
       "relations": []
     },
     {
+      "id": "mm/local-hits",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "From Almost All Local Hits to Every Global Hit",
+      "summary": "With bounded primitive determinant and one word back across the window, a vanishing exceptional proportion forces every compatible trip everywhere, and a finite test decides all ordinary hits.",
+      "href": "/math/matrix_mortality/local_hits/#result",
+      "requires": [
+        "mm/cusp-cut",
+        "mm/rational-bands"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1664,6 +1680,7 @@
         "mm/reversible-orbit",
         "mm/cusp-cut",
         "mm/ordinary-windows",
+        "mm/local-hits",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

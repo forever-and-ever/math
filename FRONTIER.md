@@ -369,6 +369,16 @@ window suffices with an infinite rotation and a hyperbolic word,
 given at least two primes in the allowed denominators. Can we
 reach such a window without first producing affine returns?
 
+[D2-D59](SALVAGE.md#d2-d59-almost-all-local-hits) needs neither
+affine returns nor a rotation. Almost all compatible pairs in two
+real arcs and one trip back suffice if the hits have bounded
+primitive determinant. The very same bound then works globally.
+For inverses only the multiplier (determinant divided by squared
+content on the input) must range over a finite list. Does a group
+with **full valuation rank** at a rational point and almost all
+local hits have to contain a parabolic? For arbitrary hits, can
+we bound the multiplier cost of gaps closing a circuit?
+
 [D2-S48](SALVAGE.md#d2-s48-one-reversible-orbit) separates
 reversibility on points from reversibility of matrices. They
 coincide as soon as **one** moved rational point has equal forward

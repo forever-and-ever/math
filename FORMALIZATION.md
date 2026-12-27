@@ -541,6 +541,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [almost all local hits](audits/local-hits.md),
+[LocalHits](MatrixMortality/LocalHits.lean) checks simultaneous
+selection across exceptional gaps, the common triangular frame,
+the finite-index cut argument, the dot-product bound and the
+bounded walk producing a nonempty cancellation. The density
+arguments, choice and assembly of the loops, group conclusion
+and global decision are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [finite frames](audits/cusp-cut.md),
 [CuspCut](MatrixMortality/CuspCut.lean) proves that a nonunit
 gives a whole right ideal avoiding all changes of colour across

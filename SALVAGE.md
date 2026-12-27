@@ -574,6 +574,7 @@ file owns the mathematical stock.
 | [`D2-D56`](#d2-d56-squarefree-grids) | decidable stratum | every numerator admits squarefree denominators above any prime cutoff with a finite test at all heights, inherited by multiples | formalized congruences and factorizations; audited | active |
 | [`D2-D57`](#d2-d57-two-boundaries) | decidable stratum | price test using two denominator boundaries; contracting slope p/2ᵐ and product two decided for every odd p through nineteen | formalized bounds and 9/16; audited with finite covers | active |
 | [`D2-D58`](#d2-d58-divisor-ratios) | decidable stratum | signs and residues decide all endpoints at once for two positive shears at almost every denominator for each fixed numerator | audited; collision sum, factorization and descent calculations formalized | active |
+| [`D2-D59`](#d2-d59-almost-all-local-hits) | decidable stratum | almost all compatible local hits with bounded primitive determinant and one crossing force every global compatible hit under the same bound | audited; gap selection, common frame, walk and coset cut formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25637,6 +25638,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   a shifted divisor replace the ratio?
 - Artifacts: [Proof](audits/divisor-ratios.md),
   [Lean](MatrixMortality/DivisorRatios.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D59: Almost all local hits
+
+- Kind: decidable stratum.
+- Evidence: audited; simultaneous gap selection, frame, valuation
+  balance and finite-index cut argument formalized.
+- Disposition: active.
+- Scope: Any two rational projectivities. On compatible pairs in
+  two open real arcs assume a fixed bound on the absolute primitive
+  determinant of a hit, with vanishing exceptional proportion on
+  a subsequence, and one word back across the arcs. This forces
+  inverses, the same bound globally on compatible pairs and exact
+  unrestricted decision at the original level.
+- Use: A common basepoint for finitely many circuits lets the
+  prime exponents cancel. Even a fixed finite list of normalized
+  multipliers suffices for inverses. For decision, bound the
+  determinant valuation also at one unbounded prime if any.
+- Next: Can the bound at the last prime be dropped? Can the
+  multiplier cost of closing a circuit be charged to the point
+  instead of the path?
+- Artifacts: [Proof](audits/local-hits.md),
+  [Lean](MatrixMortality/LocalHits.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

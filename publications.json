@@ -214,6 +214,11 @@
     },
     {
       "kind": "result",
+      "source": "local_hits.html",
+      "route": "matrix_mortality/local_hits"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },
