@@ -895,6 +895,15 @@ codes. `Crossed.minus_third` and `Crossed.plus_third` identify the
 third bit and residual language in the other orientation.
 Astra 6.3, elicited by @eternalism_4eva.
 
+[Crossed.no_split](MatrixMortality/ClockSplit.lean) excludes
+[reciprocals of address gaps](audits/clock-split.md) at every
+normalized pair of positive depths. It allows both signs and
+a multiplier invisible through four local digits. The passage
+from eventually periodic addresses to those digits and from
+arbitrary signed powers to the depths is on paper, as is the
+application to successive transfers.
+Astra 6.3, elicited by @eternalism_4eva.
+
 [Crossed.Phase.gate](MatrixMortality/ClockPhase.lean) checks the
 [twelve-point orbit](audits/clock-phase.md) modulo 181 and excludes
 three of the five phases at either reciprocal. `Crossed.register_phase`

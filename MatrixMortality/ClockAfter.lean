@@ -15,16 +15,16 @@ open Place Jet
 variable {t h : ℚ} {b : Bool} {n i j : ℕ} {w : List Bool}
 
 private theorem floor_at (a : Return t h b n i j w) (m k v : ℕ) {c : ℚ}
-    (small : c < tri rate^2*(span rate^m/rate^k)) (hn : m ≤ n) (hv : v ≤ k+3*(n-m)) :
+    (small : c*(21/20) < tri rate^2*(span rate^m/rate^k)) (hn : m ≤ n) (hv : v ≤ k+3*(n-m)) :
     c < tri rate^2*span rate^n/(rate^v*h) := by
   have lo := mul_le_mul_of_nonneg_left (above m k hn hv) (sq_nonneg (tri rate))
   rw [← mul_div_assoc _ (span rate^n)] at lo
   have hr := rate_pos
   have hs : 0 < span rate := by norm_num [span, tri, rate]
   have hh := a.mark.range.1
-  exact (small.trans_le lo).trans_le
-    (div_le_div_of_nonneg_left (by positivity) (by positivity)
-      (mul_le_of_le_one_right (by positivity) a.mark.range.2))
+  rw [div_mul_eq_div_div]
+  exact ((lt_div_iff₀ (by norm_num : (0 : ℚ) < 21/20)).mpr (small.trans_le lo)).trans_le
+    (div_le_div_of_nonneg_left (by positivity) hh a.mark.range.2)
 
 private theorem close (a : Return t h b n i j w) (hn : 1 ≤ n) (small : i = 2 ∨ j = 2) :
     4/5 < orbit rate w ∧ orbit rate w < 6/5 := by
@@ -53,9 +53,9 @@ private theorem stop_right (a : Return t h true n 0 j (true :: false :: w)) (hn 
     (e : Initial west.key (scan west.key (dual (true :: false :: w))).e j
       (-polarity (!true))) : False := by
   have hs := a.sum
-  have lo := a.floor_at 2 8 j (c := 39/4*tri rate) (by norm_num [tri, span, rate]) hn (by omega)
+  have lo := a.floor_at 2 8 j (c := 6*tri rate) (by norm_num [tri, span, rate]) hn (by omega)
   have hr := rate_pos
-  have jump : 39/4*tri rate*rate^j < tri rate^2*span rate^n/h := by
+  have jump : 6*tri rate*rate^j < tri rate^2*span rate^n/h := by
     rw [div_mul_eq_div_div,div_right_comm] at lo
     exact (lt_div_iff₀ (by positivity)).mp lo
   have eq : 1/orbit rate w = (tri rate^2*span rate^n/h-rate*(t+rate^2))/tri rate := by
@@ -64,11 +64,17 @@ private theorem stop_right (a : Return t h true n 0 j (true :: false :: w)) (hn 
     rw [address, pow_one, div_mul_eq_div_div, div_right_comm, mul_assoc, mul_div_assoc] at hit
     exact hit
   have ht := a.range
-  have limit : 39/4*rate^j-13/4 < 1/orbit rate w := by
+  have limit : 6*rate^j-13/4 < 1/orbit rate w := by
     rw [eq,lt_div_iff₀ (by norm_num [tri, rate])]
     norm_num [tri, rate] at jump ⊢
     linarith
-  obtain ⟨z,rfl⟩ := force_volley limit
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show j ≠ 0 by omega)
+  have adjusted : 39/4*rate^k-13/4 < 1/orbit rate w := by
+    have hk : 0 < rate^k := pow_pos hr _
+    rw [pow_succ] at limit
+    unfold rate at limit hk ⊢
+    linarith
+  obtain ⟨z,rfl⟩ := force_volley adjusted
   have swap (k : ℕ) : dual (volley false k z) = volley true k (dual z) := by
     induction k with
     | zero => rfl
@@ -78,7 +84,7 @@ private theorem stop_right (a : Return t h true n 0 j (true :: false :: w)) (hn 
       rfl
   change Initial _ (scan _ (false :: true :: dual _)).e _ _ at e
   rw [swap] at e
-  exact Nat.not_succ_le_self j (e.lower west.sharp (plunge _ _ _) (west.sharp.sign _))
+  exact Nat.not_succ_le_self (k+1) (e.lower west.sharp (plunge _ _ _) (west.sharp.sign _))
 
 section
 

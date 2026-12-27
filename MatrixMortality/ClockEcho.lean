@@ -92,19 +92,11 @@ theorem Mark.seals (a : Mark b h) :
     ∃ (x : east.ring) (y : west.ring), (x : ℚ) = h ∧ (y : ℚ) = h ∧
       (east.key^2 ∣ x-1 ∨ east.key^2 ∣ x-(1-east.key)) ∧
       (west.key^2 ∣ y-1 ∨ west.key^2 ∣ y-(1-west.key)) := by
-  obtain ⟨x,y,c,hx,hy,d⟩ := a.ink
+  obtain ⟨x,y,hx,hy,d⟩ := a.ink
   refine ⟨x,y,hx,hy,?_⟩
   cases b
-  · change Flank east.key x c ∧ Rim west.key y c at d
-    refine ⟨?_,.inl d.2.flat⟩
-    cases c
-    · exact .inl (by simpa using d.1.slope)
-    · exact .inr (by simpa using d.1.slope)
-  · change Flank west.key y c ∧ Rim east.key x c at d
-    refine ⟨.inl d.2.flat,?_⟩
-    cases c
-    · exact .inl (by simpa using d.1.slope)
-    · exact .inr (by simpa using d.1.slope)
+  · exact Ink.slopes d
+  · exact (Ink.slopes d).symm
 
 private theorem sealed_unit {R : Type} [CommRing R] {r x : R}
     (a : r^2 ∣ x-1 ∨ r^2 ∣ x-(1-r)) : r ∣ x-1 := by

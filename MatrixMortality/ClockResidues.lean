@@ -142,7 +142,7 @@ private theorem penultimate (f : Sharp r) (s : r ∣ t)
   simp only [v, scan, fall]
   stripTerms
 
-private theorem last_tail (f : Sharp r) (s : r ∣ t) (hm : m = 2 ∨ m = 3)
+private theorem last_tail (f : Sharp r) (s : r ∣ t) (hm : m = 2 ∨ m = 3 ∨ m = 4)
     (a : r^4 ∣ h-(1-r+2*r^2-m*r^3))
     (g : Echo r (false :: false :: false :: false :: w) false 0 2 t h) : False := by
   have h₀ : r^2 ∣ (scan r w).e-(1+r*(m-5))*(scan r w).d := by
@@ -151,12 +151,14 @@ private theorem last_tail (f : Sharp r) (s : r ∣ t) (hm : m = 2 ∨ m = 3)
     simp only [scan, fall]
     stripTerms
   rcases hot_test f _ h₀ with c | c
-  · rcases hm with rfl | rfl
+  · rcases hm with rfl | rfl | rfl
     · exact f.three (by convert dvd_neg.mpr c using 1; ring)
     · exact f.two (by convert dvd_neg.mpr c using 1; ring)
-  · rcases hm with rfl | rfl
+    · exact f.negOne (by convert c using 1; ring)
+  · rcases hm with rfl | rfl | rfl
     · exact f.four (by convert dvd_neg.mpr c using 1; ring)
     · exact f.three (by convert dvd_neg.mpr c using 1; ring)
+    · exact f.two (by convert dvd_neg.mpr c using 1; ring)
 
 private theorem dark (f : Sharp r) (s : r ∣ t) (a : r^2 ∣ h-1)
     (g : Echo r (true :: w) true 0 0 t h) : False := by
@@ -194,7 +196,7 @@ private theorem flare (s : r^2 ∣ t-1) (a : r^3 ∣ h-(1-m*r^2))
 def Flank (r h : R) (c : Bool) : Prop :=
   if c then
     r^3 ∣ h-(1-r+r^2) ∨
-    ∃ m, (m = 2 ∨ m = 3) ∧ r^4 ∣ h-(1-r+2*r^2-m*r^3)
+    ∃ m, (m = 2 ∨ m = 3 ∨ m = 4) ∧ r^4 ∣ h-(1-r+2*r^2-m*r^3)
   else r^3 ∣ h-1
 
 /-- The corresponding displacement at the shallower observer. -/
@@ -242,6 +244,55 @@ theorem Echo.clash {T : Type} [CommRing T] [IsDomain T] {s u k : T} {c : Bool}
       · exact even_tail f i e x
       · exact last_tail f i hm e x
   · exact dark g j d.flat y
+
+private theorem tilt (f : Sharp r) (bit : r ∣ t ∨ r ∣ t-1)
+    (slope : r^2 ∣ h-(1-r)) (g : Echo r w true 0 0 t h) : False := by
+  have digit : ∃ d, (d = 0 ∨ d = 1) ∧ r ∣ t-d := by
+    rcases bit with a | a
+    · exact ⟨0,.inl rfl,by simpa using a⟩
+    · exact ⟨1,.inr rfl,a⟩
+  obtain ⟨d,hd,x,hx⟩ := digit
+  obtain ⟨y,hy⟩ := slope
+  have low : r^2 ∣ (scan r w).e-(1+r*(d-2))*(scan r w).d := by
+    refine remove f 2 0 (2-d) _ ?_
+    unfold Echo at g
+    refine lift_add g ?_
+    simp only [polarity, ↓reduceIte, eq_add_of_sub_eq hx, eq_add_of_sub_eq hy, pow_zero]
+    stripTerms
+  rcases hot_test f _ low with e | e
+  · rcases hd with rfl | rfl
+    · exact f.two (by convert dvd_neg.mpr e using 1; ring)
+    · exact f.negOne (by convert e using 1; ring)
+  · rcases hd with rfl | rfl
+    · exact f.three (by convert dvd_neg.mpr e using 1; ring)
+    · exact f.two (by convert dvd_neg.mpr e using 1; ring)
+
+variable {T : Type} [CommRing T] {s k : T}
+
+/-- A linear term at the shallow observer already bars a return.
+With no such term the next two digits must match the deep reading. -/
+def Ink (r h : R) (s k : T) : Prop :=
+  (∃ c, Flank r h c ∧ Rim s k c) ∨
+    ((r^2 ∣ h-1 ∨ r^2 ∣ h-(1-r)) ∧ s^2 ∣ k-(1-s))
+
+omit [IsDomain R] in
+theorem Ink.slopes (a : Ink r h s k) :
+    (r^2 ∣ h-1 ∨ r^2 ∣ h-(1-r)) ∧ (s^2 ∣ k-1 ∨ s^2 ∣ k-(1-s)) := by
+  rcases a with ⟨b,f,d⟩ | ⟨f,d⟩
+  · refine ⟨?_,.inl d.flat⟩
+    cases b
+    · exact .inl (by simpa using f.slope)
+    · exact .inr (by simpa using f.slope)
+  · exact ⟨f,.inr d⟩
+
+theorem Ink.clash [IsDomain T] {u : T} (f : Sharp r) (g : Sharp s)
+    (a : Ink r h s k) (ink : (r ∣ t ∧ s^2 ∣ u-1) ∨ s ∣ u)
+    (x : Echo r (false :: w) false 0 2 t h)
+    (y : Echo s (true :: dual w) true 0 0 u k) : False := by
+  rcases a with ⟨_,l,m⟩ | ⟨_,d⟩
+  · exact Echo.clash f g l m ink x y
+  · exact tilt g (ink.elim (fun i => .inr ((dvd_pow_self _ (by decide : 2 ≠ 0)).trans i.2))
+      Or.inl) d y
 
 omit [IsDomain R] in
 private theorem outside (f : Sharp r) {x y z : R}

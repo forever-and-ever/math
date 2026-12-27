@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Reciprocal with No Successor">
+  <meta property="og:type" content="article">
+  <title>A Reciprocal with No Successor | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Reciprocal with No Successor</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Two matrices can count, write a number and take a reciprocal. Can they do it twice?</strong>
+      <p>An infinite family of words hands the answer to the center of a prescribed repeating sequence. For these words no next transfer is possible, even with its output left free. Two primes detect the failure before any error can be corrected.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#blocks">Counting backwards</a></li>
+        <li><a href="#transfer">Passing a number on</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">No next pole</a></li>
+        <li><a href="#family">A family that nearly works</a></li>
+        <li><a href="#why">Why four digits</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="blocks">Counting backwards<a class="fragment-link" href="#blocks" aria-label="Link to this section">#</a></h3>
+          <p>Take the <a href="https://github.com/forever-and-ever/math/blob/main/audits/crossed-clocks.md">two-count pair</a> at <math><mi>ℓ</mi><mo>=</mo><mn>31</mn><mo>/</mo><mn>19</mn></math>. From <math><mi>x</mi><mo>=</mo><mn>1</mn></math> make any sequence of moves</p>
+          <div class="formula"><math display="block"><mn>0</mn><mo>:</mo><mi>x</mi><mo>↦</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>ℓ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>ℓ</mi><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>ℓ</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mi>x</mi></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><mn>1</mn><mo>:</mo><mi>x</mi><mo>↦</mo><mfrac><mrow><msup><mi>ℓ</mi><mrow><mn>2</mn></mrow></msup><mi>x</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>ℓ</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msup><mi>ℓ</mi><mrow><mn>2</mn></mrow></msup><mo>)</mo><mi>x</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Write the last move on the left. To decide whether we can reach a target, undo moves from left to right. Use a coordinate <math><mi>w</mi></math> in which the starting point is infinity:</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>w</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>ℓ</mi></mrow><mrow><mi>w</mi><mo>+</mo><msup><mi>ℓ</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><mi>S</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>ℓ</mi><mo>+</mo><msup><mi>ℓ</mi><mrow><mn>2</mn></mrow></msup><mo>,</mo><mspace width="1.5em"/><mi>K</mi><mo>=</mo><mi>S</mi><mo>+</mo><msup><mi>ℓ</mi><mrow><mn>3</mn></mrow></msup><mo>.</mo></math></div>
+          <p>Undoing <code>001</code> and <code>110</code> gives two contractions</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>α</mi><mi>w</mi><mo>,</mo><mspace width="1.5em"/><mi>B</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><mi>β</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mo>,</mo><mspace width="1.5em"/><mi>α</mi><mo>=</mo><msup><mi>ℓ</mi><mrow><mn>2</mn></mrow></msup><mo>/</mo><mi>K</mi><mo>,</mo><mspace width="1.5em"/><mi>β</mi><mo>=</mo><mi>ℓ</mi><mo>/</mo><mi>K</mi><mo>.</mo></math></div>
+          <p>Some targets force the exact counts of these two blocks. The order writes a number. Call the fixed point of any nonempty sequence of blocks a center. Applying finitely many blocks to any center gives a point with an eventually periodic address. This includes <math><mn>0</mn></math> and <math><mn>1</mn></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="transfer">Passing a number on<a class="fragment-link" href="#transfer" aria-label="Link to this section">#</a></h3>
+          <p>Suppose a word, acting backwards, has the form <math><mi>P</mi><mo>(</mo><mi>w</mi><mo>)</mo><mo>=</mo><mi>e</mi><mo>+</mo><mi>R</mi><mo>/</mo><mo>(</mo><mi>w</mi><mo>−</mo><mi>h</mi><mo>)</mo></math>. Feed it <math><mi>h</mi><mo>+</mo><mi>Δ</mi><mi>X</mi></math>, where <math><mi>Δ</mi></math> is the nonzero difference of two points with addresses. Out comes</p>
+          <div class="formula"><math display="block"><mi>e</mi><mo>+</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mi>Δ</mi><mi>X</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>To <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-gaps.md">pass the coefficient on</a>, the next word needs a pole at <math><mi>θ</mi><mo>+</mo><mi>μ</mi><mi>R</mi><mo>/</mo><mi>Δ</mi></math>, where <math><mi>θ</mi></math> has an address and <math><mi>μ</mi></math> is any signed product of powers of the two slopes. The next word must take that pole to infinity. In the original direction, <em>some word must reach the pole</em>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">No next pole<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Put <math><mi>κ</mi><mo>=</mo><msup><mi>S</mi><mrow><mn>2</mn></mrow></msup><mo>/</mo><msup><mi>ℓ</mi><mrow><mn>3</mn></mrow></msup></math>. Take any positive rational <math><mi>D</mi><mo>≤</mo><mn>21</mn><mo>/</mo><mn>20</mn></math> congruent to one modulo both <math><msup><mn>31</mn><mrow><mn>4</mn></mrow></msup></math> and <math><msup><mn>19</mn><mrow><mn>4</mn></mrow></msup></math>. For arbitrary points <math><mi>θ</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi></math> with addresses, <strong>no word reaches</strong></p>
+          <div class="formula"><math display="block"><mi>θ</mi><mo>±</mo><mfrac><mrow><mi>κ</mi><msup><mi>α</mi><mrow><mi>i</mi></mrow></msup><msup><mi>β</mi><mrow><mi>j</mi></mrow></msup></mrow><mrow><mi>D</mi><mo>(</mo><mi>A</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>−</mo><mi>B</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>The exponents are arbitrary integers. Every nonzero address difference is <math><mi>A</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>−</mo><mi>B</mi><mo>(</mo><mi>v</mi><mo>)</mo></math> times a signed product of powers of the slopes: remove the common outer blocks until the two addresses separate. Consequently any operation with <math><mi>R</mi><mo>=</mo><mo>±</mo><mi>κ</mi><msup><mi>α</mi><mrow><mi>i</mi></mrow></msup><msup><mi>β</mi><mrow><mi>j</mi></mrow></msup><mo>/</mo><mi>D</mi></math> prevents even the next transfer.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="family">A family that nearly works<a class="fragment-link" href="#family" aria-label="Link to this section">#</a></h3>
+          <p>Put <math><mi>γ</mi><mo>=</mo><mi>α</mi><mi>β</mi></math>. For any <math><mi>k</mi><mo>≥</mo><mn>1</mn></math> take <code>0001</code>, then <math><mi>k</mi><mo>−</mo><mn>1</mn></math> copies of <code>001110</code>, then <code>001101</code>. The middle block multiplies by <math><mi>γ</mi></math> and the last piece takes <math><mi>w</mi></math> to <math><mn>1</mn><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mi>w</mi><mo>)</mo></math>. The resulting operation has</p>
+          <div class="formula"><math display="block"><mi>e</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><mi>α</mi><msup><mi>γ</mi><mrow><mi>k</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><mi>R</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi>κ</mi><msup><mi>γ</mi><mrow><mi>k</mi></mrow></msup></mrow><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>α</mi><msup><mi>γ</mi><mrow><mi>k</mi></mrow></msup><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>The output bias is exactly the center of <math><mi>A</mi><mo>∘</mo><msup><mrow><mo>(</mo><mi>B</mi><mo>∘</mo><mi>A</mi><mo>)</mo></mrow><mi>k</mi></msup></math>. But the square in the denominator passes the test on <math><mi>D</mi></math>. So does the square of one minus the slope of any mixed period of length at least three. The test concerns the coefficient; we have not classified all words giving such a center.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="why">Why four digits<a class="fragment-link" href="#why" aria-label="Link to this section">#</a></h3>
+          <p>At 31 and 19 the reachable points have restricted first digits. While the target is close to the source at both primes, it has to give up a complete block. The real interval rules out stopping early. At the last step one prime forces repeated applications of a letter. The other sees the opposite letter just as many times. Undoing these letters would leave an impossible residue.</p>
+          <p>The extra term from separating two general addresses can change the fourth digit in this calculation. It gives one additional candidate. The fourth forced letter rules that one out too.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proof and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-split.md">The proof</a> gives the two local readings and the transfer calculation. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClockSplit.lean">Lean</a> excludes every binary word after normalization to positive depths. The passage from addresses and signed powers to the digit and depth conditions is on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

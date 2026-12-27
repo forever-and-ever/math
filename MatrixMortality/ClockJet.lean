@@ -264,9 +264,11 @@ private theorem approach (r : R) (w : List Bool) (n : ℕ) :
     linear_combination (1+r+r^2+r^3)*r*hz
 
 theorem plunge (r : R) (w : List Bool) (n : ℕ) :
-    r^n ∣ (scan r (false :: true :: volley true n w)).e := by
-  simp only [scan, forward_pair]
-  exact dvd_mul_of_dvd_right (approach r w n) _
+    r^(n+1) ∣ (scan r (false :: true :: volley true n w)).e := by
+  obtain ⟨z,hz⟩ := approach r w n
+  simp only [scan, forward_pair, pow_succ]
+  refine ⟨-(1+r+r^2+r^3)*z,?_⟩
+  linear_combination -(1+r+r^2+r^3)*r*hz
 
 variable [IsDomain R]
 

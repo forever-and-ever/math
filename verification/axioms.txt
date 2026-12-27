@@ -8188,6 +8188,7 @@
 'MatrixMortality.Crossed.plus_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Crossed.minus_third' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Crossed.plus_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.Crossed.no_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Crossed.Phase.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Crossed.register_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Crossed.near_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]

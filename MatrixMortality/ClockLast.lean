@@ -67,7 +67,7 @@ theorem terminal (a : Return z h b 0 i j w) (d : Dye 0 i j z) : False := by
   obtain ⟨p,q⟩ := d.clear
   obtain ⟨e,f⟩ := a.first p q
   obtain ⟨x,y,hx,hy,_,_,ink⟩ := d.resolve_right (by omega)
-  obtain ⟨u,v,c,hu,hv,m⟩ := a.mark.ink
+  obtain ⟨u,v,hu,hv,m⟩ := a.mark.ink
   have s : 0 < (u : ℚ) := hu.symm ▸ a.mark.range.1
   have t : 0 < (v : ℚ) := hv.symm ▸ a.mark.range.1
   have l : Echo east.key w b 0 i x u :=
@@ -76,18 +76,16 @@ theorem terminal (a : Return z h b 0 i j w) (d : Dye 0 i j z) : False := by
     Place.echo t (by rw [hy,hv]; exact a.mirror)
   cases b
   · obtain ⟨rfl,rfl,t,rfl⟩ := axes east.sharp west.sharp e f a.sum
-    change Flank east.key u c ∧ Rim west.key v c at m
-    exact Echo.clash east.sharp west.sharp m.1 m.2
+    exact Ink.clash east.sharp west.sharp m
       ((ink rfl).imp_right And.left) l r
   · have e' : Initial east.key (scan east.key (dual (dual w))).e i (-polarity true) := by
       rw [dual_dual]
       exact e
     obtain ⟨rfl,rfl,t,ht⟩ := axes (w := dual w) west.sharp east.sharp f e'
       ((Nat.add_comm j i).trans a.sum)
-    change Flank west.key v c ∧ Rim east.key u c at m
     rw [← dual_dual w,ht] at l
     rw [ht] at r
-    exact Echo.clash west.sharp east.sharp m.1 m.2
+    exact Ink.clash west.sharp east.sharp m
       ((ink rfl).symm.imp_right And.left) r l
 
 theorem premature (a : Return z h true 1 0 j (true :: false :: w))

@@ -593,6 +593,7 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-O37`](#d2-o37-a-reciprocal-with-no-successor) | obstruction | on the two-count pair a whole class of coefficients forbids even one further reciprocal transfer | normalized exclusion formalized; audited | active |
 | [`D2-O36`](#d2-o36-six-delays) | obstruction | the six-delay trade from two to three forces reduced shear numerator one even with arbitrary bridges | formalized valuation contradictions; audited | active |
 | [`D2-O35`](#d2-o35-equal-rows) | obstruction | for one clock on shears, numerator primes bound a simulation’s delay count and register complexity via tied subset sums | formalized peak estimate and weighted return; audited | active |
 | [`D2-O34`](#d2-o34-invisible-forks) | obstruction | a fork must survive every good reduction; a single shear clock must have coinciding eigenlines in all the numerator-prime charts | formalized residue circuit and shear identities; audited | active |
@@ -25904,8 +25905,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   period has equal block counts.
 - Use: independent of word and period length, including clocks
   scalar modulo 181.
-- Next: change the gaps on successive visits or construct binary
-  letters with other local heights.
+- Next: D2-O37 tests changing gaps for signed monomial multipliers.
+  For other multipliers, compare local heights along a longer cycle.
 - Artifacts: [proof](audits/clock-gaps.md),
   [pole and gap bounds](MatrixMortality/ClockToll.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25986,6 +25987,25 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/height-peaks.md#two-explicit-pairs),
   [unique hit](MatrixMortality/PeakWord.lean),
   [height excursion](MatrixMortality/PeakForced.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O37: A reciprocal with no successor
+
+- Kind: obstruction.
+- Evidence: audited; normalized exclusion formalized.
+- Disposition: active.
+- Scope: D2-S33, D2-O25 transfers with eventually periodic
+  addresses and signed slope monomials as multipliers. A
+  reciprocal coefficient S²/l³ times a signed slope monomial
+  divided by 0 < D ≤ 21/20 with D ≡ 1 modulo 31⁴ and 19⁴
+  forbids even the next transfer. Includes an explicit family
+  exiting at centers of mixed periods of counts k+1,k.
+- Use: No gap needs to recur. Removing a common prefix reduces
+  an arbitrary address difference to a single interval gap.
+- Next: Classify the coefficients of words exiting at periodic
+  centers. Can a mixed center avoid this condition?
+- Artifacts: [Proof](audits/clock-split.md),
+  [Lean](MatrixMortality/ClockSplit.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O36: Six delays

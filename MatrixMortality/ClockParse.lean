@@ -185,7 +185,7 @@ theorem finish_right (h : Demand t b n u v (true :: false :: w)) :
         (Jet.scan west.key (dual (true :: false :: Jet.volley false (3*(k+3)+2) z))).e := by
       change _ ∣ (Jet.scan west.key (false :: true :: dual _)).e
       rw [swap]
-      exact Jet.plunge _ _ _
+      exact (pow_dvd_pow _ (Nat.le_succ _)).trans (Jet.plunge _ _ _)
     have bound := (d.first west.sharp).lower west.sharp g (west.sharp.sign _)
     omega
 

@@ -466,9 +466,12 @@ chosen digits but changes which other gaps are available.
 two-row transfer on D2-S33 even for periods invisible modulo 181.
 With eventually pure seeds three successive transfers cannot
 return to the first gap. Allowing eventually alternating seeds
-still forces every mixed period to have equal counts. A longer
-cycle with different gaps, or a different binary pair, could
-escape this restriction.
+still forces every mixed period to have equal counts. For signed slope
+monomials as multipliers, [D2-O37](audits/clock-split.md)
+excludes even the next transfer after a whole class of
+reciprocals, including explicit exits at mixed centers of
+counts k+1,k. It allows both gaps to change freely. Which
+other coefficients can reach a periodic center?
 
 [D2-S38](SALVAGE.md#d2-s38-two-position-switch) forces a
 choice of two positions **and transfers the unused position**

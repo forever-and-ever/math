@@ -334,6 +334,21 @@
       "relations": []
     },
     {
+      "id": "mm/clock-split",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Reciprocal with No Successor",
+      "summary": "On a pair forcing two independent counts, a family of words exits at mixed periodic centers but leaves a coefficient that forbids the next transfer. The exclusion holds for arbitrary eventually periodic address gaps and all signed slope monomials.",
+      "href": "/math/matrix_mortality/clock_split/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-glint",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1716,6 +1731,7 @@
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
         "mm/fuse-budget",
+        "mm/clock-split",
         "mm/clock-glint",
         "mm/clock-echo",
         "mm/clock-volley",
