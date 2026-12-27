@@ -109,6 +109,11 @@
     },
     {
       "kind": "result",
+      "source": "prime_depth.html",
+      "route": "matrix_mortality/prime_depth"
+    },
+    {
+      "kind": "result",
       "source": "parity_shears.html",
       "route": "matrix_mortality/parity_shears"
     },

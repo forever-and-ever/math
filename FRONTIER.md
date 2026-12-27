@@ -245,8 +245,17 @@ height restriction at p = 2 for q divisible by at least one of
 7, 9, 11, 13, 17, 19, 23, 25, 29, 31. The only finite label
 is denominator parity. After adjoining q/(2x), use a real
 interval descent to leave one and a congruence descent to
-reach it. Can both covers be made uniform at all large primes?
-At q = 5 the trip to one remains the obstacle.
+reach it. At q = 5 the trip to one remains the obstacle.
+
+[D2-D55](SALVAGE.md#d2-d55-prime-depth) works at **every**
+numerator and all heights when the denominator contains a
+sufficiently high power of any fixed prime not dividing the
+numerator. Use a winding-one identity to transport paths in
+the localized group to the positive quadrant. Descent reads
+the two digit streams in opposite directions and compactness
+bounds the required precision. Can a squarefree denominator
+with many prime factors replace one deep prime? At one large
+prime, can one bound the necessary digit depth by one?
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

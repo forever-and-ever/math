@@ -616,6 +616,19 @@
       "relations": []
     },
     {
+      "id": "mm/prime-depth",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Positive Shears at Prime Depth",
+      "summary": "For any numerator and any prime not dividing it, a computable power of the prime as a denominator factor suffices for signs and residues to decide all rational hits.",
+      "href": "/math/matrix_mortality/prime_depth/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1600,6 +1613,7 @@
         "mm/opposite-shears",
         "mm/same-sign",
         "mm/parity-shears",
+        "mm/prime-depth",
         "mm/reversible-orbit",
         "mm/cusp-cut",
         "mm/ordinary-windows",

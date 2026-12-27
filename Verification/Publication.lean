@@ -66,6 +66,7 @@ import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
 import MatrixMortality.ShearLane
 import MatrixMortality.ParityShears
+import MatrixMortality.PrimeDepth
 import MatrixMortality.TurningDigits
 import MatrixMortality.ReversePeaks
 import MatrixMortality.CheapBlocks

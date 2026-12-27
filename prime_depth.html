@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Positive Shears at Prime Depth">
+  <meta property="og:type" content="article">
+  <title>Two Positive Shears at Prime Depth | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Positive Shears at Prime Depth</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Take a positive fraction. Add one to it, or add <math><mi>m</mi><mo>/</mo><mi>q</mi></math> to its reciprocal and invert back. Which fractions can you reach?</strong>
+      <p>Fix any numerator and any prime not dividing it. Once the denominator contains a sufficiently high power of that prime, two congruences decide every trip. There is no limit on the size of the starting or ending fraction.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#necessary">The color of a fraction</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One power works at every height</a></li>
+        <li><a href="#grid">Let the grid vary</a></li>
+        <li><a href="#digits">Read the digits both ways</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>See also</b> the <a href="/math/matrix_mortality/same_sign/#result">growing box theorem</a> and the <a href="/math/matrix_mortality/parity_shears/#result">parity test</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="necessary">The color of a fraction<a class="fragment-link" href="#necessary" aria-label="Link to this section">#</a></h3>
+          <p>Write each positive fraction as a reduced column <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>. The two moves on columns are</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>+</mo><mi>m</mi><mi>a</mi><mo>/</mo><mi>q</mi><mo>)</mo></math></div>
+          <p>Before reducing, the bottom stays fixed modulo <math><mi>m</mi></math>, and the top can change by multiples of the bottom. Only primes dividing <math><mi>q</mi></math> can appear when we clear denominators and reduce. The resulting color is an obstruction. We need to know if anything else can stop a trip.</p>
+          <p>The <a href="/math/matrix_mortality/same_sign/#result">growing box theorem</a> answers this for almost every denominator with a size restriction on the inputs. A <a href="/math/matrix_mortality/parity_shears/#result">finite search</a> removes that restriction for numerator two and ten specific divisors.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One power works at every height<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix <math><mi>m</mi><mo>≥</mo><mn>1</mn></math> and a prime <math><mi>p</mi></math> not dividing it. There is a computable exponent <math><mi>e</mi></math> with the following property. Take any positive <math><mi>q</mi></math> coprime to <math><mi>m</mi></math> and divisible by <math><msup><mi>p</mi><mrow><mi>e</mi></mrow></msup></math>. Let <math><mi>G</mi></math> be the group generated modulo <math><mi>m</mi></math> by the primes dividing <math><mi>q</mi></math>.</p>
+          <p>The positive fraction <math><mi>a</mi><mo>/</mo><mi>b</mi></math> reaches the positive fraction <math><mi>c</mi><mo>/</mo><mi>d</mi></math>, both reduced, exactly when some <math><mi>u</mi><mo>∈</mo><mi>G</mi></math> gives</p>
+          <div class="formula"><math display="block"><mi>d</mi><mo>≡</mo><mi>u</mi><mi>b</mi><mspace width="0.35em"/><mo>mod</mo><mi>m</mi><mo>,</mo><mspace width="1em"/><mi>c</mi><mo>≡</mo><mi>u</mi><mi>a</mi><mspace width="0.35em"/><mo>mod</mo><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>m</mi><mo>)</mo></math></div>
+          <p>For example, take <math><mi>m</mi><mo>=</mo><mn>5</mn></math> and <math><mi>q</mi></math> a large enough power of two. All four nonzero residues occur as multipliers. Two positive fractions communicate exactly when their denominators are both divisible by five or both indivisible by five.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-depth.md">full test</a> includes negative points, zero and infinity. It decides mortality with any third matrix of rank one: ask whether its image reaches its kernel, allowing the empty word.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="grid">Let the grid vary<a class="fragment-link" href="#grid" aria-label="Link to this section">#</a></h3>
+          <p>Imagine first that we can add any positive multiple of <math><mfrac><mn>1</mn><msup><mi>p</mi><mrow><mi>h</mi></mrow></msup></mfrac></math> to the fraction, or any positive multiple of <math><mfrac><mi>m</mi><msup><mi>p</mi><mrow><mi>h</mi></mrow></msup></mfrac></math> to the reciprocal, choosing a new depth <math><mi>h</mi></math> every time. With signed additions the group is known. It connects every pair of matching colors, using only powers of <math><mi>p</mi></math> as multipliers.</p>
+          <p>Can we keep the path in the positive quadrant? A large shift moves a whole step to the right of the vertical axis. This identifies the path components on either side, but going around all four quadrants might permute them. We construct a word that goes once around the origin and acts as the identity matrix. That forces the permutation to be trivial.</p>
+          <p>Inside the quadrant, replace each subtraction by two additions. Overshoot the desired top entry by a large power of <math><mi>p</mi></math>, then multiply the bottom by the same power. Choose the exponent by ordinary modular arithmetic. We are at the right fraction, but the grid might depend on the two endpoints.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="digits">Read the digits both ways<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>Height means the sum of the two reduced entries. Work backwards from the target and try to lower its height. Separately, work forwards from the source and try to lower its height. Each successful list of moves works on a neighborhood, so compactness can give a finite menu. The two directions need different neighborhoods.</p>
+          <p>Backwards, choose the shifts to leave a small positive remainder. The real slope decides whether it is small enough. Forwards, both entries can only grow. We win by making both divisible by a still larger power of <math><mi>p</mi></math>. The low digits of the column decide that.</p>
+          <p>The two searches read the same kind of sequence in opposite directions. On the real side multiply the slope repeatedly by <math><mi>p</mi></math> and discard the integer part. On the other side take the first <math><mi>h</mi></math> low digits of a residue and divide by <math><msup><mi>p</mi><mrow><mi>h</mi></mrow></msup></math>. Multiplication by <math><mi>p</mi></math> takes this second sequence to its <em>previous</em> term modulo one.</p>
+          <p>For irrational directions a second, independent multiplier makes the digits visit the required interval, by Furstenberg’s theorem. At rational directions use two loops through the same fraction. One lowers height on its left and the other on its right. A finite cover leaves only finitely many exact exceptions to join.</p>
+          <p>Now one depth <math><mi>h</mi></math> suffices. Rescaling the fraction by <math><msup><mi>p</mi><mrow><mi>h</mi></mrow></msup></math> changes the two grid steps to one and <math><mfrac><mi>m</mi><msup><mi>p</mi><mrow><mn>2</mn><mi>h</mi></mrow></msup></mfrac></math>. Extra primes in the denominator supply exactly the extra color multipliers.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-depth.md">proof</a> constructs the paths and the two covers. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PrimeDepth.lean">Lean checks</a> the uniform depth argument from local descent, the three-shift formulas, the last integer cut and both loop identities. The construction of the covers and the application to rational points are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

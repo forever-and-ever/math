@@ -592,6 +592,15 @@ The [interval](tools/certify_parity_intervals.py) and
 Lean. The height inductions and sign table are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [two positive shears at prime depth](audits/prime-depth.md),
+[PrimeDepth.uniform](MatrixMortality/PrimeDepth.lean) obtains a
+uniform depth from local descent on compact spaces in two directions
+and reversibility in the union. The same file checks both three-shift
+calculations, the last integer subtraction, and the normalized loop
+and inverse. Quadrant transport, digit recurrence, construction of
+the covers and the final application are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second
