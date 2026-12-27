@@ -444,8 +444,18 @@ firing, every map is increasing and convex. That forces pure
 dilations on any active cycle changing growth rates, even with
 both a fork and a drop available. One concave connector suffices
 for a fixed undecidable program with two synchronized runs per
-step. Can the binary word force the synchronization? On the
-switch pair try the mixed increment or an unmatched firing.
+step. On the switch pair try the mixed increment or an unmatched
+firing.
+
+[D2-S58](SALVAGE.md#d2-s58-forbidden-factors) removes both the
+synchronization and the distinguished ends. On the positive
+shears at 1/480 it suffices to forbid finitely many substrings
+of one length. Three spellings of a double tick encode the graph.
+Every suffix is legal, even the countdown on its own. To exclude
+premature starts, pull the input marks into a gap in the directions
+of sparse sums of powers of four. Without the list these shears
+are transitive on positive rationals. Can a different pair force
+the local exclusions while preserving the independent trades?
 
 [D2-S39](SALVAGE.md#d2-s39-count-mask) pays the size mismatch
 as a compulsory run of additions. At a fixed pair of integer

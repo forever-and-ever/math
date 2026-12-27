@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Shears with Forbidden Factors">
+  <meta property="og:type" content="article">
+  <title>Two Shears with Forbidden Factors | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Shears with Forbidden Factors</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Point reachability for <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>x</mi><mo>↦</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>x</mi><mo>/</mo><mn>480</mn></mrow></mfrac></math></strong>
+      <p>Without restrictions every positive rational reaches every other. Forbid a fixed finite list of substrings of one length and reaching a single fixed positive rational becomes undecidable. There is no rule about where to start or stop. Every fragment of a legal word is itself legal.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#moves">Two additions</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A list with no boundary rules</a></li>
+        <li><a href="#compare">How to check a guess</a></li>
+        <li><a href="#machine">What the two fractions buy</a></li>
+        <li><a href="#spellings">Three ways to do nothing extra</a></li>
+        <li><a href="#ends">Making shortcuts miss</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Problem</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a> with local restrictions.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="moves">Two additions<a class="fragment-link" href="#moves" aria-label="Link to this section">#</a></h3>
+          <p>On a pair of positive numbers, add the second to the first, or add one four-hundred-and-eightieth of the first to the second. Watch only their ratio. The two letters act on it by</p>
+          <div class="formula"><math display="block"><mi>U</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>x</mi><mo>/</mo><mn>480</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>Read from left to right. A <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-reciprocals.md">descent argument</a> gives a word between any two positive rational ratios. And a <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-trades.md">finite automaton on a different pair</a> can make point reachability undecidable by choosing which words to allow.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A list with no boundary rules<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix a window width. Slide the window along the word and reject it if the letters in any window appear on a blacklist.</p>
+          <p><strong>Theorem.</strong> There are a width, a finite blacklist and a positive rational target for which it is undecidable whether a given positive rational can reach the target by a surviving word.</p>
+          <p>If we asked for an exact pair rather than a ratio, the sum would give a length bound: it grows by at least the smaller starting entry divided by <math><mn>480</mn></math> per step. The same argument decides membership for a given matrix. The freedom to rescale at the end matters.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="compare">How to check a guess<a class="fragment-link" href="#compare" aria-label="Link to this section">#</a></h3>
+          <p>Store an integer as a tiny number <math><msup><mi>q</mi><mrow><mi>n</mi></mrow></msup></math>, with <math><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><mn>1</mn><mo>/</mo><mn>64</mn></math>. Call these numbers marks. A row starts by sending <math><mi>z</mi></math> to <math><mi>q</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo>)</mo></math>. Each tick after that multiplies by <math><mi>q</mi></math> and can also stamp the denominator. With one stamp and total duration <math><mi>u</mi></math>, the row gives</p>
+          <div class="formula"><math display="block"><mfrac><mrow><msup><mi>q</mi><mrow><mi>u</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>z</mi><mo>+</mo><msup><mi>q</mi><mrow><mi>j</mi></mrow></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>The stamp position chooses <math><mi>j</mi></math>. The denominator is too close to one to be any other power of <math><mi>q</mi></math>. So landing on a mark forces <math><mi>z</mi><mo>=</mo><msup><mi>q</mi><mrow><mi>j</mi></mrow></msup></math>: a successful finish checks the guess.</p>
+          <p>With several stamps and several rows the denominator remembers more than one guess. Compare the largest remaining terms, using residues modulo eleven to distinguish their sources. Four rows force multiplication of <math><mi>n</mi><mo>+</mo><mn>3</mn></math> by <math><mn>3</mn><mo>/</mo><mn>2</mn></math>. Six rows and five ticks force multiplication by <math><mn>8</mn><mo>/</mo><mn>3</mn></math>. Only the final point is tested. No two runs need a rule equating their lengths.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="machine">What the two fractions buy<a class="fragment-link" href="#machine" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>n</mi><mo>+</mo><mn>3</mn><mo>=</mo><mn>66</mn><mo>·</mo><msup><mn>2</mn><mrow><mi>A</mi></mrow></msup><msup><mn>3</mn><mrow><mi>B</mi></mrow></msup></math>. One trade spends one <math><mi>A</mi></math> for one <math><mi>B</mi></math>. The other spends one <math><mi>B</mi></math> for three <math><mi>A</mi></math>’s. Positivity of the balances is visible in small residues of the proposed input.</p>
+          <p>A round trip turns one unit into three. By repeating round trips on a single unit, we can deliver any odd number of units per unit spent. Moving the entire balance in groups lets finite control multiply, divide or test divisibility. Store the two machine counters as the exponents of five and seven in <math><mi>A</mi></math>. An extra factor of <math><mn>33</mn></math> per instruction pays for the transfers without disturbing either counter.</p>
+          <p>Only after halt does the graph let the machine count down to a fixed mark. Here is the difficulty: <em>the entire countdown is a legal substring</em>. Why not start there?</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="spellings">Three ways to do nothing extra<a class="fragment-link" href="#spellings" aria-label="Link to this section">#</a></h3>
+          <p>Change coordinates by <math><mi>x</mi><mo>=</mo><mfrac><mrow><mn>21</mn><mi>z</mi><mo>+</mo><mn>12</mn></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mi>z</mi></mrow></mfrac></math>. In this coordinate each of the following spells exactly the same map <math><mi>z</mi><mo>↦</mo><mi>z</mi><mo>/</mo><mn>16</mn></math>:</p>
+          <div class="formula"><math display="block"><mtable><mtr><mtd><msup><mi>V</mi><mrow><mn>5</mn></mrow></msup></mtd><mtd><msup><mi>U</mi><mrow><mn>16</mn></mrow></msup></mtd><mtd><msup><mi>V</mi><mrow><mn>30</mn></mrow></msup></mtd><mtd><msup><mi>U</mi><mrow><mn>13</mn></mrow></msup></mtd></mtr><mtr><mtd><msup><mi>V</mi><mrow><mn>8</mn></mrow></msup></mtd><mtd><msup><mi>U</mi><mrow><mn>20</mn></mrow></msup></mtd><mtd><msup><mi>V</mi><mrow><mn>24</mn></mrow></msup></mtd><mtd><msup><mi>U</mi><mrow><mn>11</mn></mrow></msup></mtd></mtr><mtr><mtd><msup><mi>V</mi><mrow><mn>10</mn></mrow></msup></mtd><mtd><msup><mi>U</mi><mrow><mn>24</mn></mrow></msup></mtd><mtd><msup><mi>V</mi><mrow><mn>20</mn></mrow></msup></mtd><mtd><msup><mi>U</mi><mrow><mn>9</mn></mrow></msup></mtd></mtr></mtable></math></div>
+          <p>Use the first spelling as a delimiter and the other two as bits. Inside each long tick run, write the name of the graph edge. A window containing a delimiter and its bits can tell exactly where it is in the edge. Overlapping windows agree on how to join the path.</p>
+          <p>That enforces the transitions. It still allows both ends to be cut off.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="ends">Making shortcuts miss<a class="fragment-link" href="#ends" aria-label="Link to this section">#</a></h3>
+          <p>Start with the easier cut. Append a long run of <math><mi>V</mi></math> to put every positive input below one, then a uniquely long run of <math><mi>U</mi></math>. Put the target so high that reaching it forces this entire ending on any long successful word.</p>
+          <p>At the other end, ask which points could work if we started anywhere inside the graph. Reading backwards from success forces an exact mark no later than the end of the first complete block. Getting to that mark from an arbitrary cut crosses only a bounded number of rows. The runs may be long, but there are few of them.</p>
+          <p>So the possible starting points are ratios of two sums of boundedly many powers of four with bounded integer coefficients. Such ratios have gaps. Group nearby exponents together. After exact cancellations the leading group determines the direction up to exponentially small error, while the number of possible leading patterns grows only polynomially.</p>
+          <p>Choose a rational in a gap. Prepend a shortest word taking it to the limit of the input marks. Pull the actual marks back through that word: the new inputs lie in the gap, so no suffix starting inside the graph can work. A proper suffix of the prepended word misses the limit by shortestness. An entrance row checks for an actual mark. This forces the beginning too, apart from finitely many inputs.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-volley.md">proof</a> gives both stamp schedules, the machine, the shear code and the argument for arbitrary cuts. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClockVolley.lean">Lean verifies</a> the row identity, the two comparisons from normalized equations, and all six shear spellings. The simulation and local restriction theorem are paper proofs.</p>
+          <p>The construction uses <a href="/math/matrix_mortality/convex_clock/#sharpness">one concave map</a> alongside the clock and the reciprocal. Without the blacklist these two shears cannot give an undecidability reduction on positive inputs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

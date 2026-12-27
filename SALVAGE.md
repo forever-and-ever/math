@@ -604,6 +604,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S58`](#d2-s58-forbidden-factors) | structure theorem | a finite list of forbidden factors of one length makes fixed-target point reachability undecidable for the positive shears at 1/480 | formalized row comparisons and shear code; audited | active |
 | [`D2-S57`](#d2-s57-finite-frames) | structure theorem | finite changes of frame force simultaneous misses in proper forward monoids of discrete groups with a cusp | formalized cuts and compact selection; audited | active |
 | [`D2-S56`](#d2-s56-two-forced-endings) | structure theorem | at 3/10, exactly two first returns of every prescribed length above thirty on isolated targets; arbitrary strings of protected blocks | formalized isolation and forced blocks; audited address argument | active |
 | [`D2-S55`](#d2-s55-common-multiples) | structure theorem | common multiples and rational forks at mixed absolute slope two or three, with an exact local test for endings | formalized displacement, transfer and denominator lemmas; audited | active |
@@ -25824,8 +25825,9 @@ Astra 6.3, elicited by @eternalism_4eva.
   precisely this convex model for shots and extra ticks. Solve
   for the old bottom entry, normalize the growing powers on a
   cycle and use finite support to exclude both off-diagonal terms.
-- Next: Break convexity without sacrificing the forced prefix,
-  or force the comparison of the two runs by a binary word.
+- Next: Break convexity without sacrificing the forced prefix.
+  [D2-S58](#d2-s58-forbidden-factors) removes synchronization
+  with one concave exit and local bans.
 - Artifacts: [Proof](audits/convex-clock.md),
   [Lean](MatrixMortality/ConvexClock.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -26298,6 +26300,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S58: Forbidden factors
+
+- Kind: structure theorem.
+- Evidence: audited; row identity, normalized trades and six
+  shear spellings formalized.
+- Disposition: active.
+- Scope: U(x) = x+1 and V(x) = x/(1+x/480), positive rational input
+  and one fixed target. Undecidable with a fixed finite list of
+  banned substrings of equal length, even though every substring
+  of a legal word is legal. Without the list all positive points
+  communicate by D2-D12.
+- Use: One concave exit gives 3/2 and 8/3 with independent runs.
+  Three spellings of the same dilation encode the edges. Inverting
+  a bounded number of rows yields sparse sums whose directions
+  miss an interval. Start there to rule out every premature suffix.
+- Next: Force local exclusions by the dynamics of a different pair,
+  retaining both trades and the bounded number of runs to the first
+  mandatory reading.
+- Artifacts: [Proof](audits/clock-volley.md),
+  [Lean](MatrixMortality/ClockVolley.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S57: Finite frames

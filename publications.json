@@ -194,6 +194,11 @@
     },
     {
       "kind": "result",
+      "source": "clock_volley.html",
+      "route": "matrix_mortality/clock_volley"
+    },
+    {
+      "kind": "result",
       "source": "convex_clock.html",
       "route": "matrix_mortality/convex_clock"
     },

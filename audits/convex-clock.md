@@ -321,8 +321,11 @@ shift the positive register index by one.
 
 Thus for this fixed program, asking whether a given input mark reaches
 one fixed terminal mark is undecidable, even without internal checks.
-The timing restriction is essential: without the graph and those
-restrictions, the countdown alone succeeds on all simulated inputs.
+Ignoring the graph and timing restrictions admits the countdown
+alone on all simulated inputs. [Two shears with forbidden
+factors](clock-volley.md) gives another construction with one
+concave connector and independent runs. A finite list of forbidden
+substrings suffices even after reducing to two letters.
 
 ## Verification
 

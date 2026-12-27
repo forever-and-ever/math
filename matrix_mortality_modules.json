@@ -319,6 +319,21 @@
       "relations": []
     },
     {
+      "id": "mm/clock-volley",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Shears with Forbidden Factors",
+      "summary": "For addition by one and the lower shear at 1/480, avoiding a fixed finite list of substrings of one length makes point reachability to a fixed target undecidable on positive rationals.",
+      "href": "/math/matrix_mortality/clock_volley/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/convex-clock",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1550,6 +1565,7 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/clock-volley",
         "mm/convex-clock",
         "mm/binary-rational-subset",
         "mm/collatz-group",

@@ -221,6 +221,13 @@ rows have support at one and zero respectively in the normalized
 finite coefficient system. It checks the exact mark test with one
 concave exit. The program reduction to those equations, application
 to the switch, path argument and machine simulation are paper proofs.
+[ClockVolley](MatrixMortality/ClockVolley.lean) proves the row
+identity for arbitrary stamp words, the two comparisons for the
+independent 3/2 and 8/3 schedules from their normalized equations,
+the three shear implementations and the three spellings of a
+double tick. The [forbidden factors proof](audits/clock-volley.md)
+includes the normalization, successful schedules, simulation and
+exclusion of shortcuts by a finite list, all on paper.
 [ClockMint](MatrixMortality/ClockMint.lean) verifies both
 [variable-base trades and the countdown](audits/clock-mint.md)
 on the three affine letters. The component classification,
