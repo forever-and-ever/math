@@ -585,6 +585,7 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-O34`](#d2-o34-invisible-forks) | obstruction | a fork must survive every good reduction; a single shear clock must have coinciding eigenlines in all the numerator-prime charts | formalized residue circuit and shear identities; audited | active |
 | [`D2-O33`](#d2-o33-convex-clocks) | obstruction | increasing convex connectors force pure dilations on every active clock cycle changing exponent rates | formalized coefficient rigidity and concave exit; audited | active |
 | [`D2-O32`](#d2-o32-winding) | obstruction | for opposite shears no finite menu of polynomial run lengths covers the successful primes beyond numerator three | audited | active |
 | [`D2-O31`](#d2-o31-unchecked-clocks) | obstruction | a semilinear relation between checked paths and quadratically short unchecked hits, even with unrelated bases | formalized diagonal case; audited | active |
@@ -25807,6 +25808,27 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/height-peaks.md#two-explicit-pairs),
   [unique hit](MatrixMortality/PeakWord.lean),
   [height excursion](MatrixMortality/PeakForced.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O34: Invisible forks
+
+- Kind: obstruction.
+- Evidence: audited; reduced coefficient circuit and example
+  family identities formalized.
+- Disposition: active.
+- Scope: D2-O31 with one integral unimodular reduction, two distinct
+  reduced axes per clock, and no fork in the reduced group. Gives
+  the same semilinear bounds and, for commensurate clocks or bases,
+  semilinear checked reachability. This applies to both clocks at
+  3/16 even though the drop test of D2-O24 fails at three.
+- Use: Reduce the largest coefficients. If the bottom alone starts,
+  propagate spacing. Otherwise propagate width backwards. Either
+  excludes an actual drop on the accelerating cycle.
+- Next: At a numerator prime of a shear pair a single clock needs
+  coinciding axes in every stable shear chart. In an eigenbasis
+  study the resulting bridges with nonintegral entries.
+- Artifacts: [Proof](audits/clock-glint.md),
+  [Lean](MatrixMortality/ClockGlint.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O33: Convex clocks

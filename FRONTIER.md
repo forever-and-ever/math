@@ -457,6 +457,15 @@ of sparse sums of powers of four. Without the list these shears
 are transitive on positive rationals. Can a different pair force
 the local exclusions while preserving the independent trades?
 
+[D2-O34](SALVAGE.md#d2-o34-invisible-forks) requires a fork even
+after reduction whenever the factors are unimodular and the two
+axes of each clock stay distinct. For shears of steps 1 and m/n,
+a single clock would need coinciding axes in **all** charts
+at each numerator prime. At 3/16, the clocks with attractor 16
+and repellers −4 and −1 both fail together. Can a collision
+really help? Blowing it up separates the axes but can turn
+the intervening bridges into rank-one maps on reduction.
+
 [D2-S39](SALVAGE.md#d2-s39-count-mask) pays the size mismatch
 as a compulsory run of additions. At a fixed pair of integer
 matrices, an arbitrary ultimately periodic set of pair counts can

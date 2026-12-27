@@ -319,6 +319,21 @@
       "relations": []
     },
     {
+      "id": "mm/clock-glint",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "When a Fork Disappears Modulo a Prime",
+      "summary": "If a prime preserves each pair of clock axes but erases every fork, a semilinear relation separates checked hits from unchecked misses. For shears this forces coinciding axes at numerator primes in any single-clock simulation.",
+      "href": "/math/matrix_mortality/clock_glint/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-volley",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1565,6 +1580,7 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/clock-glint",
         "mm/clock-volley",
         "mm/convex-clock",
         "mm/binary-rational-subset",

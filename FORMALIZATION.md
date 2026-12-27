@@ -248,6 +248,12 @@ Astra 6.3, elicited by @eternalism_4eva.
 [ClockLoss](MatrixMortality/ClockLoss.lean) checks preservation
 of the coefficient maximum and the change of relative constant
 term in the [finite-place test](audits/clock-reduction.md).
+[ClockGlint](MatrixMortality/ClockGlint.lean) proves the full
+[no-drop argument](audits/clock-glint.md) on the surviving rows
+over the residue field, with arbitrary first occupied position
+and coprime rational stretch. It checks the two shear formulas.
+Passage to the residue field, assembly of the program theorem and
+valuation bounds are paper proofs.
 [ClockTame.reverse](MatrixMortality/ClockTame.lean) proves the
 opposite collision from the commutator order.
 [ClockToll](MatrixMortality/ClockToll.lean) checks the pole cost,

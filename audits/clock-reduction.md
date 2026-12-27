@@ -5,7 +5,8 @@
 A successful program can require a word that takes one clock's
 repelling line to the next clock's attracting line. At a prime, test
 the **other** two lines. A collision in that direction can disqualify
-the entire cycle even though the required word exists.
+the entire cycle even though the required word exists. A separate
+[test on forks](clock-glint.md) can apply even without this collision.
 
 ## The test
 

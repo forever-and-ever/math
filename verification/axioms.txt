@@ -8471,6 +8471,8 @@
 'MatrixMortality.ClockLoss.Bridge.width' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockLoss.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockLoss.contact' depends on axioms: [propext, Quot.sound]
+'MatrixMortality.ClockGlint.noDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ClockGlint.shears' depends on axioms: [propext, Quot.sound]
 'MatrixMortality.ClockTame.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockToll.pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ClockToll.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
