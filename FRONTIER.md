@@ -173,12 +173,24 @@ a common algebraic eigenline. Compare real eigenvalue growth against
 the two sides of each partition of the determinant primes. A consistent
 sign on all products gives a computable constant times the larger
 endpoint height. This decides reachability under that promise; deciding
-the promise is separate.
+the promise in general is separate.
 [D2-D38](SALVAGE.md#d2-d38-quadratic-hits) gives bit-polynomial
 search for the finite block certificate. Shortest unrestricted hits
 can be quadratic in the endpoint bit length, even for a fixed target:
 reading backwards adds a tick at each pulse. Does consistency alone
 still force a linear number of switches?
+
+[D2-D70](audits/trace-barrier.md) decides height control for
+nonnegative pairs without a finite orbit when both determinants
+use just one prime and all products have entries of gcd one.
+For arbitrary nonnegative nonsingular integer pairs we can decide
+both weak and both strict unit bounds on the smaller eigenvalue
+modulus of **every product**. A strict bound is uniform exponential.
+At equality, alternating words can be tight without any fixed-row
+certificate. For polynomial search isolate a tight block and
+look at the gain of a single interruption projected onto its
+Perron line. For other determinant partitions the integer trace
+gap may be much smaller than the determinant after scaling.
 
 [D2-D65](audits/closed-cones.md) extends the equivalence to
 closed multicones, and separately to a real irrational rotation

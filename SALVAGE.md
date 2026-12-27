@@ -585,6 +585,7 @@ file owns the mathematical stock.
 | [`D2-D67`](#d2-d67-reversing-gaps) | decidable stratum | at most three height tests for a translation and a reversing partner with prime-power reciprocal numerator | audited; real gains and recurrence formalized | active |
 | [`D2-D68`](#d2-d68-cheap-paths) | decidable stratum | bit-polynomial point reachability for a translation and shifted reciprocal at almost every numerator, allowing shared primes | audited; local steering and step bounds formalized | active |
 | [`D2-D69`](#d2-d69-deep-powers) | decidable stratum | bit-polynomial parabolic reachability with one deep unshared prime at fixed shared valuations | audited; crossing, digit and update arithmetic formalized | active |
+| [`D2-D70`](#d2-d70-second-eigenvalues) | decision theorem | both unit thresholds for every product of two nonnegative integer matrices of order two; one-prime height control | audited; repeat bounds, opposite orders and quadratic gains formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25880,6 +25881,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   [crossing](MatrixMortality/PrimeBridge.lean),
   [transport](MatrixMortality/PrimeTransport.lean),
   [states](MatrixMortality/DeepStates.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D70: Second eigenvalues
+
+- Kind: spectral decision theorem; height criterion.
+- Evidence: audited; trace bounds, cyclic order identity and
+  quadratic gains formalized.
+- Disposition: active.
+- Scope: nonnegative nonsingular integer pairs of order two.
+  All four unit comparisons for the smaller eigenvalue modulus
+  on all nonempty words are decidable. Either strict inequality
+  is uniform exponential. With one determinant prime, entries
+  of gcd one on all products and no common finite orbit, decide
+  height control and, on success, reachability.
+- Use: a shortest lower failure orders its two Perron directions
+  oppositely at different cuts. One double is absent. The two
+  substitutions force a common prefix or a long power. A whole
+  trace step stops the recursion.
+- Next: handle a tight periodic word without a fixed-row certificate
+  in the length bound of D2-D38.
+- Artifacts: [proof](audits/trace-barrier.md),
+  [trace bounds](MatrixMortality/TraceBarrier.lean),
+  [opposite orders](MatrixMortality/CyclicCuts.lean),
+  [reversing letter](MatrixMortality/ReversingRun.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

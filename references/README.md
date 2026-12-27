@@ -90,6 +90,8 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Bacik25](bacik-2025-order-four-skolem.md) | peer-reviewed TheoretiCS 2025; CC-BY | Decidability of the algebraic Skolem problem through order four; definitive low-order boundary used by the `M₃(2)` rank census |
 | [Michels14](michels-2014-zsigmondy-theorem.md) | revised author exposition; not peer reviewed | Elementary proof of Zsigmondy’s primitive-prime-divisor theorem, including the `2⁶−1` and power-of-two exceptions |
 | [HKPY24](hirvensalo-kawamura-potapov-yuyama-2024-linear-recurrence-automata.md) | peer-reviewed RP 2024; author accepted manuscript | Recurrence-controlled reachability vocabulary adjacent to the variable-index `Mₙ = VAⁿU` return problem |
+| [AD15](avila-delecroix-2015-pisot.md) | arXiv v1, CC BY 3.0 | Pisot matrices, fully subtractive and Brun monoids |
+| [Las25](laskawiec-2025-spectrum-maximizing.md) | peer-reviewed LAA 2025; metadata only | Spectrum maximizing products for real pairs of order two, including a Sturmian region |
 | [BR16](bochi-rams-2016-optimizing-entropy.md) | peer-reviewed JMD 2016; metadata only | Dominated two-dimensional cocycles, extremal functions and zero entropy under two nonoverlap hypotheses |
 | [ST21](solomyak-takahashi-2021-diophantine.md) | peer-reviewed IMRN 2021; metadata only | Strong Diophantine property in a strictly invariant simplicial cone; dimension of projective attractors |
 | [Moh25](mohammadpour-2025-maximizing-entropy.md) | peer-reviewed Dynamical Systems 2025; CC BY | Entropy of maximizing measures under pinching, twisting and direction injectivity |

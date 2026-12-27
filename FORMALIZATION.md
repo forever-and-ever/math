@@ -909,6 +909,16 @@ local norm estimate, the [closed multicone criterion](audits/closed-cones.md), t
 thresholds and the decision algorithms are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the second eigenvalue test](audits/trace-barrier.md),
+[TraceBarrier](MatrixMortality/TraceBarrier.lean) checks the cyclic
+trace recurrence, both repeat estimates and the rank-one contact
+induction. [CyclicCuts](MatrixMortality/CyclicCuts.lean) checks
+the opposite orders of the two rank-one parts given the spectral
+decompositions, and [ReversingRun](MatrixMortality/ReversingRun.lean)
+the two quadratic gains and recurrence stop. The spectral arguments,
+coding of cyclic words, termination and uniformity are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

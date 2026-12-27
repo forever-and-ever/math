@@ -259,6 +259,11 @@
     },
     {
       "kind": "result",
+      "source": "trace_barrier.html",
+      "route": "matrix_mortality/trace_barrier"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },

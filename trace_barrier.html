@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Second Eigenvalue of Every Binary Product">
+  <meta property="og:type" content="article">
+  <title>The Second Eigenvalue of Every Binary Product | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Second Eigenvalue of Every Binary Product</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Do all products have just one expanding direction?</strong>
+      <p>Given two nonnegative nonsingular integer matrices of order two, we can decide whether every nonempty product is Pisot. We can test either side of one for the smaller eigenvalue modulus, with or without equality. A strict bound on all products is uniform exponential. For planar matrix mortality this decides height control when the determinants have only one prime factor between them, all products have entries of gcd one and there is no common finite orbit. When the test fails the endpoint question can remain open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#problem">Which eigenvalue matters?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Four finite tests</a></li>
+        <li><a href="#example">The alternating word</a></li>
+        <li><a href="#orders">Cut a shortest failure twice</a></li>
+        <li><a href="#stop">Why the tree ends</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/closed_cones/#result">height criterion</a> for the mortality application.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="problem">Which eigenvalue matters?<a class="fragment-link" href="#problem" aria-label="Link to this section">#</a></h3>
+          <p>One way to make a zero matrix is to use a rank-one letter twice. Between the two uses, a word in the other letters has to take the image of that matrix to its kernel. With two invertible letters acting on lines in the plane this is precisely the remaining matrix mortality problem in dimension two.</p>
+          <p>Write each rational line as a column of coprime integers. Its height is the sum of their absolute values. In a long calculation, multiplying by a matrix can make both coordinates large. But if they acquire a common factor we can divide it out. To bound the height we need to know which effect wins.</p>
+          <p>For a nonnegative integer product W let D be the absolute determinant and ρ the larger eigenvalue modulus. Suppose just one prime divides the determinants, and the entries of every product have gcd one. The <a href="/math/matrix_mortality/closed_cones/#result">height criterion</a>, assuming no common finite orbit, asks if ρ stays on one side of D for all words. Why the second eigenvalue? Its modulus is exactly</p>
+          <div class="formula"><math display="block"><mi>σ</mi><mo>=</mo><mfrac><mi>D</mi><mi>ρ</mi></mfrac><mo>.</mo></math></div>
+          <p>So a question about an unbounded walk turns into a comparison with one. Finding two words on opposite sides would settle the test. What if there is no such pair?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Four finite tests<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Take any two nonnegative nonsingular integer matrices of order two.</strong> For each of these four inequalities one can decide whether it holds for every nonempty word W:</p>
+          <div class="formula"><math display="block"><mi>σ</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>&lt;</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>σ</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>≤</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>σ</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>&gt;</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>σ</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>≥</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>In the first case every product is <em>Pisot</em>: the dominant eigenvalue is simple and the other has modulus strictly less than one. If every word passes the first test, some fixed <math><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mn>1</mn></math> bounds the smaller modulus by <math><msup><mi>c</mi><mi>n</mi></msup></math> at every length n. The other strict inequality gives uniform exponential growth instead. These statements need no restrictions on prime factors.</p>
+          <p>In the one-prime setting above this decides whether a single constant times the larger endpoint height bounds every height on every path. If so, finite search decides the point question, even if we must obey a finite automaton. Either weak inequality suffices. The bound from above on σ is sufficient even with many primes and without the gcd condition. Failure of height control allows exponentially high peaks but does not exclude cheaper paths.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="example">The alternating word<a class="fragment-link" href="#example" aria-label="Link to this section">#</a></h3>
+          <p>Here is what a test on one letter at a time can miss. Take</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="2em"/><mi>B</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></math></div>
+          <p>Each is Pisot. But the eigenvalues of AB are nine and one. In fact one is the largest second modulus attained by any word. On nonnegative columns the quantity</p>
+          <div class="formula"><math display="block"><mi>min</mi><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo></math></div>
+          <p>at least triples at each step. This pays for the determinant three. Neither of the two linear functions alone would do, even if we grouped the letters into blocks of any fixed length. The alternating words starting in opposite phases need different rows.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="orders">Cut a shortest failure twice<a class="fragment-link" href="#orders" aria-label="Link to this section">#</a></h3>
+          <p>Divide each letter by its absolute determinant. Products pick up the same division. The Pisot test now asks if every spectral radius is strictly <em>above</em> one. First consider the weak lower bound and two strictly positive letters of positive determinant.</p>
+          <p>Imagine the shortest product below one written on a circle. At a cut, read the word starting just after the cut, in written matrix order. Record its dominant column and its dominant row, as two slopes. Now move the cut. One slope goes up exactly when the other goes down.</p>
+          <p>To see why, call the two pieces X and Y and rescale each separately to spectral radius one. Both pieces passed, so the rescaling can only make the whole product smaller. With a and b the new determinants, the determinant of the difference of the rotations factors:</p>
+          <div class="formula"><math display="block"><mi>det</mi><mo>(</mo><mi>X</mi><mi>Y</mi><mo>−</mo><mi>Y</mi><mi>X</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>a</mi><mi>b</mi><mo>−</mo><mi>t</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>t</mi><mo>=</mo><mi>tr</mi><mo>(</mo><mi>X</mi><mi>Y</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Both factors are positive. The first comes from multiplying the two positive projections onto the dominant lines, up to scale. The second is positive because the product failed. But subtract the same secondary eigenvalue from the diagonal of each rotation. We are taking the difference of two rank-one matrices. Its determinant is minus the oriented area of the two columns times that of the two rows. This gives the opposite orders.</p>
+          <p>In the recursive case the column slope reveals the first letter, and the row slope the last. We check separation on two intervals. If it fails, the images cover an interval, whereas the desired growth would force their total length to shrink to zero. Compare the cuts between unlike letters in both orders. The two interval tests must order the letters alike. But then cuts between two copies of A and between two copies of B would violate the opposite orders.</p>
+          <p>So one double is missing. If no two B’s are adjacent, pair each B with the A on its left. The same argument with A and B exchanged leaves just two new pairs to test:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>A</mi><mo>,</mo><mi>A</mi><mi>B</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><mo>(</mo><mi>B</mi><mo>,</mo><mi>B</mi><mi>A</mi><mo>)</mo><mo>.</mo></math></div>
+        </section>
+        <section class="fragment-section">
+          <h3 id="stop">Why the tree ends<a class="fragment-link" href="#stop" aria-label="Link to this section">#</a></h3>
+          <p>Suppose a normalized preserving letter M has spectral radius strictly above one. Its trace exceeds one plus its determinant. But the original entries were integers, so the trace has to clear that threshold by at least <em>another whole determinant</em>. This is the extra room we need.</p>
+          <p>On an infinite branch either one letter stays fixed and the other accumulates powers of it, or both words grow and share longer and longer beginnings. In the first case the dominant row of the fixed letter eventually certifies the lower bound on both letters. In the second all columns point nearly the same way. The spare determinant then lets us delete a repeated letter from a shortest failure, by the two-by-two characteristic equation. With no doubles only alternating words remain.</p>
+          <p>What if a letter is exactly at the threshold? In the nondegenerate preserving case it is a convex combination of the identity and a rank-one projector. Expand every copy. Between projectors all that matters is one number for each power of the other letter, and a recurrence settles the whole sequence. Negative determinants have their own shortcut: two consecutive copies of a reversing block reduce to a positive combination of shorter products when its trace is positive. With a single reversing letter a common indefinite quadratic form handles every intervening run.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/trace-barrier.md">full proof and algorithm</a> include the upper bound, zeros in the matrices, equality, uniform exponential rates and the mortality application.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TraceBarrier.lean">trace inequalities and contact recurrence</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CyclicCuts.lean">determinant and opposite orders</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReversingRun.lean">quadratic gains and run test</a>. The spectral reductions, coding of cyclic words, termination and uniformity are on paper.</p>
+          <p>For the Pisot terminology and continued-fraction examples see <a href="https://arxiv.org/abs/1506.03692v1">Avila and Delecroix</a>. For a classification of maximizing products in several regions of real matrix pairs and a related tree see <a href="https://arxiv.org/abs/2406.16680v2">Laskawiec</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
