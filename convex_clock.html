@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Sign Test for Projective Clocks">
+  <meta property="og:type" content="article">
+  <title>A Sign Test for Projective Clocks | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Sign Test for Projective Clocks</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a program compute on an integer stored as an exponent?</strong>
+      <p>Allow a clock that shrinks a number by a fixed factor on every tick. Between runs the program can apply increasing fractional linear maps, and it can even synchronize the lengths of different runs. If all those maps are convex in the clock coordinate, checked reachability in every fixed program is semilinear. A single concave map permits an undecidable program even without the intermediate checks.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#program">Programs on a line</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The convex case</a></li>
+        <li><a href="#sign">Why the sign matters</a></li>
+        <li><a href="#switch">The binary switch</a></li>
+        <li><a href="#sharpness">One concave exit</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Application</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a> with a prescribed switch pattern.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="program">Programs on a line<a class="fragment-link" href="#program" aria-label="Link to this section">#</a></h3>
+          <p>Represent the integer <math><mi>n</mi></math> by <math><mi>P</mi><mo>(</mo><msup><mi>q</mi><mrow><mi>n</mi></mrow></msup><mo>)</mo></math>, where <math><mi>P</mi></math> is a nonconstant rational function and <math><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mn>1</mn></math>. Each vertex of a fixed finite graph gets its own function and base. All points belong to the same interval <math><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>. All data are real algebraic.</p>
+          <p>An edge prescribes a fixed list of maps and runs of a clock <math><mi>x</mi><mo>↦</mo><mi>λ</mi><mi>x</mi></math>, <math><mn>0</mn><mo>&lt;</mo><mi>λ</mi><mo>&lt;</mo><mn>1</mn></math>. The run lengths may be correlated. Their allowed tuples form a semilinear set: a finite union of sets obtained by adding arbitrary nonnegative combinations of period vectors to a base vector.</p>
+          <p>A checked path has to land on a register point at every vertex. An unchecked path has to do so only at its two ends. Both still follow the graph and its timing rules.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The convex case<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the fixed maps are increasing convex projectivities taking the interval into itself. Between any two vertices the pairs of positive indices connected by checked paths form a semilinear set. This applies also with several clocks whose ratios are integer powers of one number. The register bases can be unrelated.</p>
+          <p>Even for unrelated clock ratios, some semilinear relation contains all the checked hits and implies actual unchecked hits. The unchecked witnesses for this relation have at most quadratic length in the sum of the indices. The argument does not compute the relation from the program.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sign">Why the sign matters<a class="fragment-link" href="#sign" aria-label="Link to this section">#</a></h3>
+          <p>Expand a step in the powers of the register bases and clock ratios. A standard unit equation theorem gives finitely many linear families of successful steps. The danger is a cycle of families that changes the rate of growth of the exponent.</p>
+          <p>Cut just after each growing delay. Write the column as <math><mo>(</mo><mi>R</mi><mo>,</mo><mi>Q</mi><mo>)</mo></math> and its value as <math><mi>R</mi><mo>/</mo><mi>Q</mi></math>. Between cuts a fixed map takes a column to another by a matrix with rows <math><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo></math> and <math><mo>(</mo><mi>C</mi><mo>,</mo><mi>D</mi><mo>)</mo></math>, with <math><mi>D</mi><mo>&gt;</mo><mn>0</mn></math>. Instead of sending both entries forward, solve for the old bottom entry using the new one.</p>
+          <div class="formula"><math display="block"><mi>R</mi><mo>′</mo><mo>=</mo><mfrac><mrow><mi>A</mi><mi>D</mi><mo>−</mo><mi>B</mi><mi>C</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mi>R</mi><mo>+</mo><mfrac><mrow><mi>B</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mi>Q</mi><mo>′</mo><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>C</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mi>R</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>D</mi></mrow></mfrac><mi>Q</mi><mo>′</mo></math></div>
+          <p>All four multipliers are nonnegative. In particular convexity gives <math><mi>C</mi><mo>≤</mo><mn>0</mn></math>. Around a cycle changing the rate, the proof normalizes exponents so that a clock moves a top exponent strictly closer to one. Below one the least exponent with a negative coefficient would require a negative coefficient still lower. So a positive top coefficient there would travel ever closer to one without cancellation. A polynomial cannot have that many terms.</p>
+          <p>This forces <math><mi>B</mi><mo>=</mo><mn>0</mn></math> and then <math><mi>C</mi><mo>=</mo><mn>0</mn></math>. The only cycles that can change rates use pure scalings throughout.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="switch">The binary switch<a class="fragment-link" href="#switch" aria-label="Link to this section">#</a></h3>
+          <p>One <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-switch.md">pair of matrices</a> can force a choice of two positions in a long run. Write <code>B = 0010</code>, <code>A = 1</code> and <code>P = 01010</code>. Each shot has one <code>A</code> among the ticks <code>B</code>, then <code>P</code> on the right.</p>
+          <p>In the switch coordinate <math><mi>z</mi><mo>=</mo><mi>V</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>V</mi><mo>)</mo></math>, reverse the sign only between <code>P</code> and <code>A</code>. Acting from right to left, <code>P</code> now divides <math><mn>1</mn><mo>+</mo><mi>z</mi></math> by <math><mi>r</mi><mo>(</mo><mi>r</mi><mo>+</mo><mn>3</mn><mo>)</mo></math>, a tick divides by <math><mi>r</mi><mo>+</mo><mn>3</mn></math>, and <code>A</code> sends <math><mi>z</mi></math> to <math><mi>z</mi><mo>/</mo><mo>(</mo><mi>r</mi><mo>−</mo><mi>z</mi><mo>)</mo></math>, with <math><mi>r</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>1</mn><mo>/</mo><mn>10009</mn></math>. These maps pass the convexity test.</p>
+          <p>No fixed program on this interval using bounded lists of shots and extra tick runs per edge can simulate an undecidable problem on its register indices, even with arbitrarily many edges per computation.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sharpness">One concave exit<a class="fragment-link" href="#sharpness" aria-label="Link to this section">#</a></h3>
+          <p>Work on <math><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>/</mo><mn>16</mn><mo>]</mo></math> and put <math><mi>q</mi><mo>=</mo><mn>1</mn><mo>/</mo><mn>4</mn></math>. Take the clock <math><mi>D</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>q</mi><mi>x</mi></math> and two connectors:</p>
+          <div class="formula"><math display="block"><mi>H</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>128</mn><mo>−</mo><mn>1024</mn><mi>x</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>G</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Only <math><mi>G</mi></math> is strictly concave. The three maps even admit strictly positive integer matrices of positive determinant in one basis. Now</p>
+          <div class="formula"><math display="block"><msup><mi>D</mi><mrow><mi>k</mi></mrow></msup><mi>G</mi><msup><mi>D</mi><mrow><mi>j</mi></mrow></msup><mi>H</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>q</mi><mrow><mi>j</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>4</mn></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>8</mn><msup><mi>q</mi><mrow><mi>j</mi><mo>+</mo><mn>5</mn></mrow></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>The denominator lies between one half and two. If the result is a power of four, the denominator must be one. Thus the input must be <math><msup><mi>q</mi><mrow><mi>j</mi><mo>+</mo><mn>5</mn></mrow></msup></math>. One final mark enforces every intermediate reading.</p>
+          <p>Store two counters in the powers of two and three dividing an index, reserving an initial factor of six. Multiply by two or three for an increment and by five halves or five thirds for a decrement. Synchronize the two runs to impose each update and test divisibility before withdrawals. Only the halt state may start the countdown to <math><msup><mi>q</mi><mrow><mn>4</mn></mrow></msup></math>. This is undecidable with the graph and timing rules. Without them the countdown works immediately.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/convex-clock.md">proof</a> includes the normalization around a cycle, the argument for arbitrary paths and the counter machine. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ConvexClock.lean">Lean verifies</a> the finite coefficient theorem and the exact mark test. The switch uses <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClockSwitch.lean">these binary words</a>.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -131,6 +131,7 @@ import MatrixMortality.SpindleMatrices
 import MatrixMortality.ClockLatch
 import MatrixMortality.ClockMesh
 import MatrixMortality.BlindClocks
+import MatrixMortality.ConvexClock
 import MatrixMortality.ClockMint
 import MatrixMortality.ClockLoss
 import MatrixMortality.ClockTame

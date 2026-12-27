@@ -436,9 +436,16 @@ The target can encode any finite chain of such switches.
 The pair also admits an exact increment on a mixed clock.
 The prefix theorem uses a run of the faster clock with only
 one slower step. For a mixed run, the real size may spend
-its budget before the prime does. To combine the two moves
-one needs control of that case or a way to grow on the fast
-clock alone.
+its budget before the prime does.
+[D2-O33](SALVAGE.md#d2-o33-convex-clocks) rules out feedback using
+only these shots and extra fast runs in a fixed exponent program
+on the switch interval. In a signed coordinate between pulse and
+firing, every map is increasing and convex. That forces pure
+dilations on any active cycle changing growth rates, even with
+both a fork and a drop available. One concave connector suffices
+for a fixed undecidable program with two synchronized runs per
+step. Can the binary word force the synchronization? On the
+switch pair try the mixed increment or an unmatched firing.
 
 [D2-S39](SALVAGE.md#d2-s39-count-mask) pays the size mismatch
 as a compulsory run of additions. At a fixed pair of integer

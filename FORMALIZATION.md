@@ -214,6 +214,13 @@ no-drop hypothesis and rigidity at spacing zero.
 with semilinear edge weights, bounds additive costs in a projection
 fibre and proves [semilinearity and short word realization](audits/blind-clocks.md)
 for the diagonal components without intermediate tests.
+For the [convexity test](audits/convex-clock.md),
+[ConvexClock](MatrixMortality/ConvexClock.lean) proves that
+both off-diagonal coefficients vanish and that the top and bottom
+rows have support at one and zero respectively in the normalized
+finite coefficient system. It checks the exact mark test with one
+concave exit. The program reduction to those equations, application
+to the switch, path argument and machine simulation are paper proofs.
 [ClockMint](MatrixMortality/ClockMint.lean) verifies both
 [variable-base trades and the countdown](audits/clock-mint.md)
 on the three affine letters. The component classification,

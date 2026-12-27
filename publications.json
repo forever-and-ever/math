@@ -194,6 +194,11 @@
     },
     {
       "kind": "result",
+      "source": "convex_clock.html",
+      "route": "matrix_mortality/convex_clock"
+    },
+    {
+      "kind": "result",
       "source": "digit_crossing.html",
       "route": "matrix_mortality/digit_crossing"
     },

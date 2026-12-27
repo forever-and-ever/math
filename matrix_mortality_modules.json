@@ -319,6 +319,21 @@
       "relations": []
     },
     {
+      "id": "mm/convex-clock",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Sign Test for Projective Clocks",
+      "summary": "With one contracting dilation and increasing convex connectors, checked reachability on exponent registers is semilinear. One concave connector permits an undecidable fixed program with synchronized delays.",
+      "href": "/math/matrix_mortality/convex_clock/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/binary-rational-subset",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1535,6 +1550,7 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/convex-clock",
         "mm/binary-rational-subset",
         "mm/collatz-group",
         "mm/binary-transit",

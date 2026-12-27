@@ -585,6 +585,7 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-O33`](#d2-o33-convex-clocks) | obstruction | increasing convex connectors force pure dilations on every active clock cycle changing exponent rates | formalized coefficient rigidity and concave exit; audited | active |
 | [`D2-O32`](#d2-o32-winding) | obstruction | for opposite shears no finite menu of polynomial run lengths covers the successful primes beyond numerator three | audited | active |
 | [`D2-O31`](#d2-o31-unchecked-clocks) | obstruction | a semilinear relation between checked paths and quadratically short unchecked hits, even with unrelated bases | formalized diagonal case; audited | active |
 | [`D2-O30`](#d2-o30-affine-repetitions) | obstruction | bounded nested-power syntax visits only finitely many integer cycle vertices in an affine alphabet with no unit-slope product | audited | active |
@@ -25807,6 +25808,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   [height excursion](MatrixMortality/PeakForced.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
+### D2-O33: Convex clocks
+
+- Kind: obstruction.
+- Evidence: audited; normalized coefficient theorem and sharpness
+  identity formalized.
+- Disposition: active.
+- Scope: Algebraic exponent registers with unrelated positive bases,
+  positive contracting dilations and increasing convex projectivities
+  on a common [0,L]. Checked reachability is semilinear for
+  commensurable delays; arbitrary delay bases give the sandwich
+  of D2-O31. One concave connector allows an undecidable fixed
+  program using two synchronized runs per edge and no internal tests.
+- Use: The sign change between pulse and firing in D2-S38 gives
+  precisely this convex model for shots and extra ticks. Solve
+  for the old bottom entry, normalize the growing powers on a
+  cycle and use finite support to exclude both off-diagonal terms.
+- Next: Break convexity without sacrificing the forced prefix,
+  or force the comparison of the two runs by a binary word.
+- Artifacts: [Proof](audits/convex-clock.md),
+  [Lean](MatrixMortality/ConvexClock.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
 ### D2-O32: Winding
 
 - Kind: obstruction.
@@ -26146,8 +26169,9 @@ only.
 **Use:** conditional transfer of an index with no external
 automaton or intermediate membership test.
 
-**Next:** enforce the mixed-clock increment and connect it to
-the switch, or obtain a variable ratio on the fast clock.
+**Next:** enforce the mixed-clock increment. [D2-O33](#d2-o33-convex-clocks)
+rules out feedback using only the fast runs and complete shots
+in a fixed exponent program on the switch interval.
 
 **Artifacts:** [proof](audits/clock-switch.md),
 [finite checks](tools/certify_clock_switch.py),
