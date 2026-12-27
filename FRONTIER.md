@@ -493,9 +493,15 @@ on one index. All successful words in the three blocks use only
 correct guesses and plain ticks. [D2-O39](SALVAGE.md#d2-o39-minimum-lag)
 proves uniqueness at minimum lag even for arbitrary binary
 pulses. A correct guess does no more than three plain ticks.
-Can a pole at a mixed center pass on a **different** rate?
-The target ratios already occur with zero, one, three and four
-short returns per long one.
+The target ratios occur with zero, one, three and four short
+returns per long one. But [D2-O40](audits/four-neighbors.md)
+excludes cycling through different ratios by direct reciprocal
+transfers on **all** periods with one long return, even with
+inverses in the pulses. Try periods with nonuniform spacings.
+Check the four neighboring denominators first. Even then with
+pure seeds some connectors must depart from both addresses.
+Increasing p for better separation forces the lengths of the
+periods to grow, regardless of the arrangement of the blocks.
 
 [D2-O25](SALVAGE.md#d2-o25-reciprocal-gaps) blocks the direct
 two-row transfer on D2-S33 even for periods invisible modulo 181.

@@ -379,6 +379,15 @@ The sharp lag and the parsing of all successful words in the
 three blocks are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the four neighbors](audits/four-neighbors.md),
+[DialShadow](MatrixMortality/DialShadow.lean) checks the local
+bound on the squared height of a seed, the obstruction to covering
+a denominator with four small overlaps, and the choice of short
+exponents for all directions at least seven. The denominator
+estimates, cycle contradiction and bound on the connectors are
+ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [binary transit](audits/binary-transit.md),
 [BinaryWindow](MatrixMortality/BinaryWindow.lean) proves that every
 nonzero doubling orbit at odd denominator meets one of three windows.

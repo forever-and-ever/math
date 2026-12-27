@@ -16,7 +16,7 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>How can a word check a number and leave it available for another check?</strong>
-      <p>For translation by one and a family of shifted reciprocals, every return to one is a concatenation of two blocks with independent rates. A third block can test an unbounded position and pass it on. With one use of the second return per comparison, the minimum lag is three ticks. We classify every pulse at that lag among arbitrary binary words. We also recognize every successful sequence of the three specified blocks. For matrix mortality with three planar generators, forcing a change of rate in unrestricted words remains open.</p>
+      <p>For translation by one and a family of shifted reciprocals, every return to one is a concatenation of two blocks with independent rates. A third block can test an unbounded position and pass it on. With one use of the second return per comparison, the minimum lag is three ticks. We classify every pulse at that lag among arbitrary binary words. We also recognize every successful sequence of the three specified blocks. The direct reciprocal comparison cannot change rate direction around a cycle of periods with one long block. For matrix mortality with three planar generators, enforcing a computation in unrestricted words remains open.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -26,6 +26,7 @@
         <li><a href="#result">The ruler and the pulse</a></li>
         <li><a href="#repeat">Why a second guess cannot repair the first</a></li>
         <li><a href="#minimum">Why 161 additions?</a></li>
+        <li><a href="#neighbors">Why two rates do not yet give a machine</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proofs">Proofs and verification</a></li>
@@ -72,11 +73,21 @@
           <p>The minimum is three. Only parameter two works at that lag, and all solutions are the displayed pulse followed by extra ticks, with the starting mark shifted accordingly.</p>
           <p>The key is to run the pulse backwards at two points at once. The infinitely many correct comparisons prescribe a constant plus a reciprocal. That fixes both its pole and its zero. Reverse the gap list and apply the negative reciprocal scaled by <math><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mi>p</mi></mfrac></math> to turn the inverse steps back into forward ones. One of the two readings stays positive and constrains every gap. When the other reaches zero, the return language leaves just four possible offsets. Twelve integer divisibility tests have a single survivor, and subtracting its offset gives the gap 161.</p>
         </section>
+        <section class="fragment-section">
+          <h3 id="neighbors">Why two rates do not yet give a machine<a class="fragment-link" href="#neighbors" aria-label="Link to this section">#</a></h3>
+          <p>The two returns have independent rates. For example, at parameter two the inverse rates are <math><mo>−</mo><mn>2</mn><mo>/</mo><mn>15</mn></math> and <math><mn>4</mn><mo>/</mo><mn>25</mn></math>. Counting factors of two detects total cost, and a pair of ticks differs from one longer return by a factor of nine. Periods with one long return and different numbers of ticks already give the ratios needed for <a href="https://github.com/forever-and-ever/math/blob/main/audits/continued-fraction-digits.md">two machine instructions</a>.</p>
+          <p>Here is what goes wrong with passing the new rate on. Read the word backwards. Use one repeated block to spend some of the index and another to spend the rest. The first run starts with the register displaced from the fixed point of its block, the <em>seed</em>. The second runs about a different fixed point. A reciprocal should turn the small gap that survives into the new index at the next seed.</p>
+          <p><strong>In any cycle of such transfers</strong> using periods made of one long return and any number of ticks, the proportions of ticks must all be the same. Pure ticks, rotations and powers are allowed too. The pulses may even use inverses of the generators.</p>
+          <p>To see the obstruction, put one at infinity using <math><mi>z</mi><mo>=</mo><mi>x</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></math>. Ignore primes dividing the determinants. A pulse is a constant plus a reciprocal. The denominator of its constant, squared, measures the size of the reciprocal coefficient at each remaining prime. That coefficient is the product of the incoming gap and the offset passed to the next comparison.</p>
+          <p>This leaves only four places to supply the denominator of a seed: the two adjacent seeds and the two intervening fixed points. Choose a seed with the highest fraction of ticks, just after one with a smaller fraction. If the rates change, both intervening fractions must be smaller by weighted averaging. A neighbor repeating the maximum pays for at most one copy of the squared denominator. Each smaller fraction shares less than the fourth root of the denominator. Even together they cannot pay for one copy.</p>
+          <p>For periods with several long returns in different positions this fourth-root estimate need not apply. But with pure seeds a separate product bound still requires extra returns that depart from both periodic readings. And even with arbitrary period words, making the parameter large forces the periods to grow. As a function of the parameter each direction has a pole of its own. Integer resultants bound how much of that pole can disappear at a particular parameter.</p>
+        </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
           <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/three-tick.md">full proof</a> gives the divisibility tests and the argument for arbitrary sequences of the three blocks. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ParabolicDial.lean">full return language</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DialLatch.lean">exact comparison on the original matrices</a>.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/four-neighbors.md">four-neighbor obstruction</a> gives the precise transfer equations, denominator estimates and product bound. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DialShadow.lean">local inequality, covering test and choice of short exponents</a>.</p>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
         </section>
       </details>

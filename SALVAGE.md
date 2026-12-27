@@ -600,6 +600,7 @@ file owns the mathematical stock.
 | [`D2-S60`](#d2-s60-a-real-bridge) | structure theorem | an attractor-to-repeller passage forces a group, dense real orbits or a dilation and a shifted reciprocal | audited; circuit and parabolic estimates formalized | active |
 | [`D2-S61`](#d2-s61-three-ticks) | structure theorem | two independent returns and a repeatable comparison on a translation and a reciprocal | audited; return language and shot formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
+| [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O38`](#d2-o38-the-extra-turn) | obstruction | balanced binary walks have semilinear hit counts or allow arbitrary ends in simultaneous local tests, for either orientation | audited; compact labels and local carrying formalized | active |
 | [`D2-O37`](#d2-o37-a-reciprocal-with-no-successor) | obstruction | on the two-count pair a whole class of coefficients forbids even one further reciprocal transfer | normalized exclusion formalized; audited | active |
 | [`D2-O36`](#d2-o36-six-delays) | obstruction | the six-delay trade from two to three forces reduced shear numerator one even with arbitrary bridges | formalized valuation contradictions; audited | active |
@@ -26138,6 +26139,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   positive reading controlling a second, signed one.
 - Next: apply the paired test with a pole at a mixed center.
 - Artifacts: [proof](audits/three-tick.md#reading-a-pulse-backwards).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O40: Four neighbors
+
+- Kind: obstruction.
+- Evidence: audited; local height bound, covering obstruction
+  and exponent choice formalized.
+- Disposition: active.
+- Scope: direct reciprocal transfers on D2-S61, even with
+  group elements as pulses. With periods made of pure ticks or
+  one long return and any number of ticks, including rotations
+  and powers, a cycle cannot change direction. With pure seeds
+  and arbitrary mixed second periods a product bound requires
+  genuine departures by the connectors. Even with arbitrary
+  periods of length at most m a change needs p ≤ 2^(42m).
+- Use: the square of each seed denominator away from the
+  determinants must divide the product of two neighboring
+  least common multiples. The largest direction in a trade
+  shares less than a fourth root with each smaller one.
+- Next: nonuniform gaps between several long returns, testing
+  the neighboring denominators before searching for pulses.
+- Artifacts: [proof](audits/four-neighbors.md),
+  [local and integer tests](MatrixMortality/DialShadow.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O37: A reciprocal with no successor

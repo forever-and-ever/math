@@ -46,6 +46,7 @@ import MatrixMortality.GapStretch
 import MatrixMortality.Tripling
 import MatrixMortality.ParabolicDial
 import MatrixMortality.DialLatch
+import MatrixMortality.DialShadow
 import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.PeakLens
