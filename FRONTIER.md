@@ -253,9 +253,15 @@ sufficiently high power of any fixed prime not dividing the
 numerator. Use a winding-one identity to transport paths in
 the localized group to the positive quadrant. Descent reads
 the two digit streams in opposite directions and compactness
-bounds the required precision. Can a squarefree denominator
-with many prime factors replace one deep prime? At one large
-prime, can one bound the necessary digit depth by one?
+bounds the required precision.
+
+[D2-D56](SALVAGE.md#d2-d56-squarefree-grids) constructs successful
+**squarefree** denominators avoiding any primes with finite
+reciprocal sum. A modular hyperbola at the square of one prime
+controls the third digit. The supply of upper denominators in
+this proof has positive density before extracting a finite set.
+Can one use the sparse divisors of a typical denominator instead?
+Can a single large prime suffice?
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

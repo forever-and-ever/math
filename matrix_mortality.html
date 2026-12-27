@@ -179,7 +179,7 @@
           <p>For opposite shears of steps <math><mn>1</mn></math> and <math><mo>−</mo><mi>p</mi><mo>/</mo><mi>q</mi></math>, <a href="/math/matrix_mortality/opposite_shears/#result">a cycle of divisors</a> gives both inverses and a finite test for every pair of endpoints. This conclusion holds for almost every denominator at each fixed numerator, and for <a href="/math/matrix_mortality/opposite_shears/#four">every coprime denominator above one</a> through numerator four.</p>
           <p>For <a href="/math/matrix_mortality/same_sign/#result">two positive shears</a> the signs matter. Along with a finite residue test they decide every hit in a growing box at almost every denominator. Neither inverse is a forward word.</p>
           <p>For steps <math><mn>1</mn></math> and <math><mn>2</mn><mo>/</mo><mi>N</mi></math> at odd multiples of ten specified bases, <a href="/math/matrix_mortality/parity_shears/#result">denominator parity</a> alone decides communication between positive rationals, with no height limit.</p>
-          <p>At <a href="/math/matrix_mortality/prime_depth/#result">any numerator</a>, choose a prime not dividing it. Once the denominator contains a sufficiently high power of that prime, signs and residues decide every trip at every height.</p>
+          <p>At <a href="/math/matrix_mortality/prime_depth/#result">any numerator</a>, choose a prime not dividing it. Once the denominator contains a sufficiently high power of that prime, signs and residues decide every trip at every height. We can also construct <a href="/math/matrix_mortality/squarefree_shears/#result">squarefree denominators</a> using only primes above any prescribed cutoff.</p>
           <p>At a rational point moved by the generated group with nonabelian stabilizer, <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> forces every inverse to be a forward word. In discrete groups with a parabolic and no finite orbit, even <a href="/math/matrix_mortality/cusp_cut/#result">one-sided coverage</a> of a group orbit suffices. With opposing affine returns and the local compactness tests, a <a href="/math/matrix_mortality/reversible_orbit/#windows">window of ordinary hits</a> suffices.</p>
           <p>When <a href="/math/matrix_mortality/affine_words/#result">two forward words</a> act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in one rational coordinate, the decision extends to the entire pair. If either letter moves infinity, both inverses are themselves forward words.</p>
           <p>With <math><mn>3</mn><mi>z</mi><mo>+</mo><mn>1</mn></math> and <math><mo>−</mo><mfrac><mrow><mo>(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> the orbit of zero is <a href="/math/matrix_mortality/negative_half/#result">exactly the dyadic rationals</a>. A ternary descent tree gives a logarithmic bound on integer walks. A <a href="/math/matrix_mortality/signed_cover/#result">two-ended diagram cover</a> gives the return from every integer and a decision on all rational endpoints, also available for the <a href="/math/matrix_mortality/negative_half/#endpoints">stretched pairs</a>.</p>
@@ -1084,6 +1084,27 @@
                   <a href="/math/matrix_mortality/prime_depth/#result"><b>Two Positive Shears at Prime Depth</b></a>
                 </p>
                 <p class="module-summary">For any numerator and any prime not dividing it, a computable power of the prime as a denominator factor suffices for signs and residues to decide all rational hits.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/squarefree_shears/#result">Two Positive Shears Without Repeated Primes</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/squarefree-shears">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/squarefree_shears/#result"><b>Two Positive Shears Without Repeated Primes</b></a>
+                </p>
+                <p class="module-summary">For any numerator and prime cutoff, build a squarefree denominator from larger primes so that two arithmetic checks decide all positive trips. Multiples coprime to the numerator inherit the test.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/prime_depth/#result">Two Positive Shears at Prime Depth</a></dd>
+                  </div>
+                </dl>
               </li>
               <li class="module-node" data-node-id="mm/reversible-orbit">
                 <p class="module-kind">

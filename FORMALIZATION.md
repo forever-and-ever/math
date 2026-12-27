@@ -601,6 +601,14 @@ and inverse. Quadrant transport, digit recurrence, construction of
 the covers and the final application are paper proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [squarefree shear grids](audits/squarefree-shears.md),
+[SquarefreeShears](MatrixMortality/SquarefreeShears.lean) checks
+the unit progression, two-shift normalization, matched-digit
+arithmetic, determination of an unordered pair in the fourth
+moment, the forbidden landing congruence and its factorization.
+The counting, descents and application of uniformity are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

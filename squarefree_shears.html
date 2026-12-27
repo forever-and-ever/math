@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Positive Shears Without Repeated Primes">
+  <meta property="og:type" content="article">
+  <title>Two Positive Shears Without Repeated Primes | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Positive Shears Without Repeated Primes</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can we get a finite test for all rational trips even if the denominator has no repeated prime factor?</strong>
+      <p>Yes. Pick the numerator first. Forbid every prime up to a billion, or up to any cutoff. We can construct a squarefree denominator from the remaining primes for which two arithmetic checks decide every trip. The same checks work at every multiple coprime to the numerator.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#depth">Adding to a number or to its reciprocal</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Choosing different primes</a></li>
+        <li><a href="#grids">Give each move its own primes</a></li>
+        <li><a href="#digits">Why look at three digits?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/prime_depth/#result">uniform depth argument</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="depth">Adding to a number or to its reciprocal<a class="fragment-link" href="#depth" aria-label="Link to this section">#</a></h3>
+          <p>Pick two coprime positive integers <math><mi>m</mi><mo>,</mo><mi>q</mi></math>. Add one to a fraction, or add <math><mi>m</mi><mo>/</mo><mi>q</mi></math> to its reciprocal and invert back. Use these moves as often as you like in any order.</p>
+          <p>The <a href="/math/matrix_mortality/prime_depth/#result">prime-depth theorem</a> gives a decision procedure for all rational endpoints when <math><mi>q</mi></math> contains a large enough power of a fixed prime. If <math><mi>q</mi></math> is squarefree, the only power of any prime available in it is the first.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Choosing different primes<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>For every <math><mi>m</mi></math> and every cutoff we can compute a squarefree <math><mi>q</mi></math> coprime to <math><mi>m</mi></math> with all its primes above that cutoff for which the following test is exact. Every multiple still coprime to <math><mi>m</mi></math> inherits the result.</p>
+          <p>Write two positive fractions in lowest terms as <math><mi>a</mi><mo>/</mo><mi>b</mi></math> and <math><mi>c</mi><mo>/</mo><mi>d</mi></math>. They communicate if and only if</p>
+          <div class="formula"><math display="block"><mi>g</mi><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>d</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>,</mo></math></div>
+          <div class="formula"><math display="block"><mi>a</mi><mo>(</mo><mi>d</mi><mo>/</mo><mi>g</mi><mo>)</mo><mo>≡</mo><mi>c</mi><mo>(</mo><mi>b</mi><mo>/</mo><mi>g</mi><mo>)</mo><mspace width="0.35em"/><mo>mod</mo><mi>gcd</mi><mo>(</mo><mi>g</mi><mo>,</mo><mi>m</mi><mo>/</mo><mi>g</mi><mo>)</mo></math></div>
+          <p>For a squarefree numerator, the second check is automatic. At numerator <math><mn>25</mn></math> it matters. For example <math><mn>1</mn><mo>/</mo><mn>5</mn></math> can reach <math><mn>6</mn><mo>/</mo><mn>5</mn></math> but not <math><mn>2</mn><mo>/</mo><mn>5</mn></math>.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/squarefree-shears.md">full theorem</a> covers all signs, zero and infinity. We can even forbid any set of primes whose reciprocals have finite sum.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="grids">Give each move its own primes<a class="fragment-link" href="#grids" aria-label="Link to this section">#</a></h3>
+          <p>In a different coordinate system the first move can add small fractions whose denominators use one set of primes. The second can add small fractions to the reciprocal using a disjoint set. At the end a change of scale puts both sets into a single squarefree denominator.</p>
+          <p>With an infinite supply of primes, two pairs of moves can already connect any two points passing the test. To cut the supply down to a finite set, we make the sum of numerator and denominator decrease. Do this forwards from the source and backwards from the target. There will be just finitely many exceptions to join.</p>
+          <p>Working backwards we can subtract. For irrational slopes, the available denominators have positive density and give uniformly distributed fractional parts. At rational slopes two loops, using one prime each, cover opposite sides of the slope.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="digits">Why look at three digits?<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>Going forwards we can only add. Choose a prime <math><mi>P</mi></math> from the second set. Add <math><mi>d</mi><mo>/</mo><mi>Q</mi></math> to the fraction with <math><mi>Q</mi></math> from the first set of denominators. Then add <math><mi>m</mi><mi>r</mi><mo>/</mo><mi>P</mi></math> to the reciprocal. The aim is to make both entries below integral and small:</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>=</mo><mo>(</mo><mi>Q</mi><mi>a</mi><mo>+</mo><mi>d</mi><mi>b</mi><mo>)</mo><mo>/</mo><mi>P</mi><mo>,</mo><mspace width="1em"/><mi>Y</mi><mo>=</mo><mo>(</mo><mi>Q</mi><mi>b</mi><mo>+</mo><mi>m</mi><mi>r</mi><mi>X</mi><mo>)</mo><mo>/</mo><mi>P</mi></math></div>
+          <p>For most starting residues there are plenty of small choices. The difficult case is a fraction agreeing modulo <math><mi>P</mi></math> with a small fraction between zero and one. The next digit tells us whether a loop through that small fraction works or we need to choose the two shifts together.</p>
+          <p>In the latter case many choices still work. But they might land on a residue where we cannot start the descent again. Since we divided twice by <math><mi>P</mi></math>, checking that danger takes the third digit. Every bad landing forces the two choices onto a modular hyperbola modulo <math><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></math>.</p>
+          <p>Straighten that counting problem by multiplying the equation until its two linear coefficients are small modulo <math><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></math>. Now there are few possible integer values. For each one, the equation factors into a product of two integers equal to a fixed nonzero number. Its list of divisors is too short to spoil every choice.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/squarefree-shears.md">proof</a> gives the counting argument and an effective criterion in terms of the missing primes. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SquarefreeShears.lean">Lean checks</a> the joining congruences, word arithmetic, the pair calculation in the fourth moment, the bad-landing equation and its factorization. The estimates and construction of the finite grids are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -114,6 +114,11 @@
     },
     {
       "kind": "result",
+      "source": "squarefree_shears.html",
+      "route": "matrix_mortality/squarefree_shears"
+    },
+    {
+      "kind": "result",
       "source": "parity_shears.html",
       "route": "matrix_mortality/parity_shears"
     },

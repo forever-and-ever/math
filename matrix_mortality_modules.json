@@ -629,6 +629,21 @@
       "relations": []
     },
     {
+      "id": "mm/squarefree-shears",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Positive Shears Without Repeated Primes",
+      "summary": "For any numerator and prime cutoff, build a squarefree denominator from larger primes so that two arithmetic checks decide all positive trips. Multiples coprime to the numerator inherit the test.",
+      "href": "/math/matrix_mortality/squarefree_shears/#result",
+      "requires": [
+        "mm/prime-depth"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1614,6 +1629,7 @@
         "mm/same-sign",
         "mm/parity-shears",
         "mm/prime-depth",
+        "mm/squarefree-shears",
         "mm/reversible-orbit",
         "mm/cusp-cut",
         "mm/ordinary-windows",

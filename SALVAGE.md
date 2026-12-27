@@ -571,6 +571,7 @@ file owns the mathematical stock.
 | [`D2-D53`](#d2-d53-one-list-for-all-sources) | generic decision | all sources with count tests off a power-saving list of projective targets for slopes 3/q and 2q/3 at reduced q twice an odd number | formalized grid and budget estimates; audited with exact weights | active |
 | [`D2-D54`](#d2-d54-parity-shears) | decidable stratum | positive shears of steps 1 and 2/N at odd multiples of ten bases: signs and denominator parity decide all endpoints | formalized parity and deep reduction; audited with exact covers | active |
 | [`D2-D55`](#d2-d55-prime-depth) | decidable stratum | at any numerator m, a computable power of any prime not dividing m suffices as a denominator factor for signs and residues to decide every endpoint | formalized uniformity and word identities; audited | active |
+| [`D2-D56`](#d2-d56-squarefree-grids) | decidable stratum | every numerator admits squarefree denominators above any prime cutoff with a finite test at all heights, inherited by multiples | formalized congruences and factorizations; audited | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25568,10 +25569,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   overshooting. Obtain uniform grids by reading real digits
   backwards from the target and p-adic digits forwards from the
   source, with two different loops at a rational direction.
-- Next: Replace repeated powers of one prime by many distinct
-  factors, or get a cover at depth one for large primes.
+- Next: [D2-D56](#d2-d56-squarefree-grids) permits distinct
+  factors. Seek a cover at depth one for a single large prime.
 - Artifacts: [Proof](audits/prime-depth.md),
   [Lean](MatrixMortality/PrimeDepth.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D56: Squarefree grids
+
+- Kind: decidable stratum.
+- Evidence: audited; joining progression, descent identities
+  and key counting reductions formalized.
+- Disposition: active.
+- Scope: For any m and B compute L so the D2-D47 test with all
+  units decides every height if the primes up to L prime to m
+  but missing from the denominator have reciprocal sum at most B.
+  In particular no small or repeated prime is necessary.
+- Use: Separate upper and lower grids. In the forward direction
+  divide twice by one prime P. Small rational directions require
+  three digits: off a loop, exclude bad landings by lifting a
+  modular hyperbola to a short list of integer factorizations.
+- Next: For typical denominators the available divisors are
+  sparse. Can longer words give enough choices in the two boxes?
+- Artifacts: [Proof](audits/squarefree-shears.md),
+  [Lean](MatrixMortality/SquarefreeShears.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
