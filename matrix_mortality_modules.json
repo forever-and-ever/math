@@ -395,6 +395,19 @@
       "relations": []
     },
     {
+      "id": "mm/dyadic-escape",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Way Back to One at Powers of Two",
+      "summary": "For translation by two and the shifted reciprocal at every two-power from eight on, one reaches every positive rational. Two finite covers give bit-polynomial search for all endpoints at 8, 16, 32 and 64.",
+      "href": "/math/matrix_mortality/dyadic_escape/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
       "id": "mm/cheap-paths",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1844,6 +1857,7 @@
         "mm/trace-barrier",
         "mm/algebraic-thresholds",
         "mm/cheap-paths",
+        "mm/dyadic-escape",
         "mm/tripling",
         "mm/three-tick",
         "mm/clock-split",

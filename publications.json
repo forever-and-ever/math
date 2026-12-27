@@ -269,6 +269,11 @@
     },
     {
       "kind": "result",
+      "source": "dyadic_escape.html",
+      "route": "matrix_mortality/dyadic_escape"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },

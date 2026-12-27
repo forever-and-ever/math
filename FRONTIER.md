@@ -232,6 +232,16 @@ exceptional set be bounded for h,k,L fixed? If N has only
 primes of h there is no free denominator prime. The real map
 can overlap while each such prime forces a long one-sided run.
 
+[D2-D72](audits/dyadic-escape.md) treats exactly that case for
+x+2, N/(x+1). At every power of two N ≥ 8, one reaches every
+positive rational. At 8, 16, 32 and 64 the reverse direction
+on positive odd-over-odd fractions closes too, giving a
+bit-polynomial search for all endpoints. A turn preserving
+a+N b removes one digit from the difference. Can the outer
+test and annulus test be proved at once for all N = 2ⁿ, n ≥ 3?
+At four the positive predecessors of one close on seven points;
+look instead for a large component and a decision on its fringe.
+
 For the dilation and shifted reciprocal in D2-S60 the
 [exact test](audits/bridge-cost.md) needs the numerator of the
 dilation to be a power of a single prime, also large in the

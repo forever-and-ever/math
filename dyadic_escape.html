@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Way Back to One at Powers of Two">
+  <meta property="og:type" content="article">
+  <title>A Way Back to One at Powers of Two | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Way Back to One at Powers of Two</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Why do eight extra translations make the next turn cheaper?</strong>
+      <p>Consider rational point reachability by <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>2</mn></math> and <math><mi>x</mi><mo>↦</mo><mfrac><mi>N</mi><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>. At every power of two N from eight on, 1 reaches every positive rational. For <math><mi>N</mi><mo>∈</mo><mo>{</mo><mn>8</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>32</mn><mo>,</mo><mn>64</mn><mo>}</mo></math>, every odd-over-odd rational does too, and all endpoint queries on the rational projective line are decidable in bit-polynomial time. This decides planar matrix mortality for each of these pairs with an arbitrary rank-one letter. The return to one at higher powers remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#parity">The three kinds of point</a></li>
+        <li><a href="#peaks">What goes wrong with a height bound?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One point reaches them all</a></li>
+        <li><a href="#reverse">Reflect the large remainder</a></li>
+        <li><a href="#detour">Why take eight extra steps?</a></li>
+        <li><a href="#hold">A free turn removes one digit</a></li>
+        <li><a href="#ends">The endpoints outside the component</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Related:</b> <a href="/math/matrix_mortality/cheap_paths/#result">cheap paths when another prime is available</a> and <a href="/math/matrix_mortality/closed_cones/#result">height control on every walk</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="parity">The three kinds of point<a class="fragment-link" href="#parity" aria-label="Link to this section">#</a></h3>
+          <p>Call the translation X and the shifted reciprocal Y. Write a rational as a column, numerator over denominator, with common factors removed. There are three possibilities: odd over odd, even over odd, and odd over even. Infinity belongs to the last class.</p>
+          <p>X keeps the class. When N is a power of two greater than one, Y sends both of the last two classes into even over odd. So to get from one odd-over-odd fraction to another we have to stay in that class the whole way.</p>
+          <p>A gap j means taking <math><mfrac><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math> translations and then Y. For positive odd entries the rule for staying in the class is</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>↦</mo><mrow><mo>(</mo><mi>b</mi><mo>,</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>j</mi><mi>b</mi></mrow><mi>N</mi></mfrac><mo>)</mo></mrow><mo>,</mo></math></div>
+          <p>where the division must give an odd integer. That locks j into one residue class modulo <math><mn>2</mn><mi>N</mi></math>. We can add as many whole periods as we want.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="peaks">What goes wrong with a height bound?<a class="fragment-link" href="#peaks" aria-label="Link to this section">#</a></h3>
+          <p>At these parameters the first gap already fails the <a href="/math/matrix_mortality/closed_cones/#reversing">reversing test</a>. A walk can be forced up to an exponentially larger height than either endpoint if we insist on following that word. Can we get there by a different word?</p>
+          <p>The <a href="/math/matrix_mortality/cheap_paths/#power">deep prime argument</a> makes a detour using a high prime power in N whose prime does not divide the translation step. Here the only prime in N is two, and two <em>is</em> the step.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One point reaches them all<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Every power of two from eight on.</strong> Starting at 1, one can get to every positive rational. In the odd-over-odd class this even works for every even N from sixteen on, whether a power of two or not.</p>
+          <p><strong>At 8, 16, 32 and 64</strong> one can also get back to 1 from any positive odd-over-odd point. These points form one strongly connected component. Any negative odd-over-odd starting point can enter it by adding twos.</p>
+          <p>For these four numerators there is a decision algorithm for arbitrary endpoints. If the answer is yes it finds a word of length <math><mi>O</mi><mo>(</mo><mi>H</mi><mo>)</mo></math> with at most <math><mi>O</mi><mo>(</mo><msup><mi>log</mi><mn>2</mn></msup><mo>(</mo><mn>2</mn><mo>+</mo><mi>H</mi><mo>)</mo><mo>)</mo></math> turns and only linear height along the way. Here H is the larger endpoint height, the sum of absolute coordinates. Report runs of X by their counts.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reverse">Reflect the large remainder<a class="fragment-link" href="#reverse" aria-label="Link to this section">#</a></h3>
+          <p>First work backwards from a positive odd-over-odd target no larger than one. Undoing a gap means finding</p>
+          <div class="formula"><math display="block"><mi>c</mi><mo>=</mo><mi>N</mi><mi>b</mi><mo>−</mo><mi>j</mi><mi>a</mi><mo>,</mo><mspace width="1em"/><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mn>2</mn><mi>a</mi><mo>.</mo></math></div>
+          <p>There is a unique odd choice of j. The predecessor is c over a. If c is smaller than a, repeat. If they agree, we have reached one.</p>
+          <p>And if c is larger? Decrease the gap by <math><mi>N</mi><mo>−</mo><mn>2</mn></math>. The new remainder is much bigger. Now undo a gap of one. The numerator becomes</p>
+          <div class="formula"><math display="block"><mi>N</mi><mi>a</mi><mo>−</mo><mo>(</mo><mi>c</mi><mo>+</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>2</mn><mo>)</mo><mi>a</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>c</mi><mo>.</mo></math></div>
+          <p>This is the small remainder we wanted. Above one, subtract twos and undo at most four turns to enter the unit interval. At a positive target in either other class, reduce into <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>]</mo></math> and undo Y. Until this enters odd over odd, either the primitive height falls or we pass through odd over even and enter odd over odd on the next round.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="detour">Why take eight extra steps?<a class="fragment-link" href="#detour" aria-label="Link to this section">#</a></h3>
+          <p>To get back to one, try to decrease the price <math><mi>P</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>N</mi><mi>b</mi></math>. For example take eight as the numerator and start at seven fifths. Using the least permitted gap twice gives</p>
+          <div class="formula"><math display="block"><mo>(</mo><mn>7</mn><mo>,</mo><mn>5</mn><mo>)</mo><mover><mo>⟶</mo><mn>13</mn></mover><mo>(</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>)</mo><mover><mo>⟶</mo><mn>11</mn></mover><mo>(</mo><mn>9</mn><mo>,</mo><mn>13</mn><mo>)</mo><mo>.</mo></math></div>
+          <p>The price goes from 47 to 113. Instead, add eight more twos before the first turn:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mn>7</mn><mo>,</mo><mn>5</mn><mo>)</mo><mover><mo>⟶</mo><mn>29</mn></mover><mo>(</mo><mn>5</mn><mo>,</mo><mn>19</mn><mo>)</mo><mover><mo>⟶</mo><mn>1</mn></mover><mo>(</mo><mn>19</mn><mo>,</mo><mn>3</mn><mo>)</mo><mo>.</mo></math></div>
+          <p>The first step is even worse. But the next gap can be one and the final price is 43. The question is whether such detours can be found with a bounded search. There is one obstruction: near certain negative integers in the 2-adic sense, the first price decrease can take arbitrarily many turns.</p>
+          <p>Take one over <math><mn>2</mn><msup><mi>N</mi><mi>d</mi></msup><mo>−</mo><mn>1</mn></math>. Its ratio is congruent to minus one modulo twice the d-th power of N. Any first d turns that stay odd over odd must work on minus one as well, since dividing by N loses only one digit each time. The first such turn takes the column for minus one to a positive odd column. Comparing prices shows that none of those d turns can get below the starting price.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="hold">A free turn removes one digit<a class="fragment-link" href="#hold" aria-label="Link to this section">#</a></h3>
+          <p>The gap <math><mi>N</mi><mo>−</mo><mn>1</mn></math> preserves the price. It takes the difference of the two entries to</p>
+          <div class="formula"><math display="block"><mo>−</mo><mfrac><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><mi>N</mi></mfrac><mo>.</mo></math></div>
+          <p>Whenever the difference is divisible by twice N we can use this turn. Unless we are at 1, we can therefore strip the excess precision until the difference is even but no longer divisible by twice N.</p>
+          <p>Now a finite table gives a cheaper word, except possibly when <math><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></math> is divisible by <math><mi>N</mi><mi>m</mi></math> for some small positive odd i below <math><mn>3</mn><mi>N</mi></math>. Here m is a fixed power of two. Take the gap <math><mi>N</mi><mo>+</mo><mi>i</mi></math>. The second entry becomes</p>
+          <div class="formula"><math display="block"><mi>c</mi><mo>=</mo><mi>b</mi><mo>+</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>i</mi><mi>b</mi></mrow><mi>N</mi></mfrac><mo>.</mo></math></div>
+          <p>The new difference is a nonzero multiple of m. Use the free turn again until the difference is divisible by m but not by <math><mi>N</mi><mi>m</mi></math>. The larger entry cannot increase during this process. A second computation on just this one layer brings the price strictly below <math><mi>N</mi><mi>c</mi><mo>/</mo><mn>4</mn></math>, less than the original price. This proves descent from arbitrary precision.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="ends">The endpoints outside the component<a class="fragment-link" href="#ends" aria-label="Link to this section">#</a></h3>
+          <p>Reflection in minus one half exchanges forward and backward walks. That leaves one main search: a positive source not in the odd-over-odd class and a positive even-over-odd target. Test shifts alone first.</p>
+          <p>The last Y must land strictly between zero and N, with numerator divisible by N. Subtracting twos from the target gives <em>at most one</em> such point. Undo Y and repeat. Every two turns run backwards within the even-over-odd class decrease primitive height by at least a factor N.</p>
+          <p>With a third matrix of rank one, start on its image line and ask whether the two invertible letters can take that line to its kernel. The empty intervening word is allowed.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/dyadic-escape.md">proof and algorithm</a> give the initial steps of reverse division, all endpoint classes, the bit bounds and the two precise finite tests. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DyadicEscape.lean">Lean proof</a> verifies reverse division on odd columns and the descent given those tests.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_dyadic_escape.rs">exact checker</a> covers odd residues, refining only the classes where it has yet to find a cheap word. It verifies inequalities for whole classes, not a sample of fractions. The computation, its interpretation and the endpoint algorithm are outside Lean.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -909,6 +909,15 @@ local norm estimate, the [closed multicone criterion](audits/closed-cones.md), t
 thresholds and the decision algorithms are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [dyadic escape](audits/dyadic-escape.md),
+[DyadicEscape](MatrixMortality/DyadicEscape.lean) proves that one
+reaches every positive odd-over-odd rational for N = 8 or even
+N ≥ 16. It proves descent to one under two explicit cover
+hypotheses, including the neutral turn and escape from arbitrary
+precision. The [checker](tools/certify_dyadic_escape.rs) verifies
+the finite inequalities at N = 8, 16, 32, 64. Their interpretation,
+the remaining endpoint classes and the complexity are paper proofs.
+
 For [algebraic thresholds](audits/algebraic-thresholds.md),
 [GapBalance](MatrixMortality/GapBalance.lean) checks the transfer
 of the Hessian weight, the difference across two separators and
