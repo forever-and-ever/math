@@ -24,6 +24,7 @@ readonly PYTHON_CHECKERS=(
   tools/certify_cubic_source_decoder.py
   tools/certify_positive_reciprocals.py
   tools/certify_parity_intervals.py
+  tools/certify_tripling.py
   tools/certify_shear_wall.py
   tools/certify_mixed_prime_completion.py
   tools/certify_mixed_prime_context_cuts.py
@@ -62,6 +63,7 @@ uv run --script tools/audit_six_state_sandwich.py
 uv run --script tools/certify_cubic_source_decoder.py
 uv run --script tools/certify_positive_reciprocals.py
 uv run --script tools/certify_parity_intervals.py
+uv run --script tools/certify_tripling.py
 uv run --script tools/certify_shear_wall.py
 uv run --script tools/certify_mixed_prime_completion.py
 uv run --script tools/certify_mixed_prime_context_cuts.py

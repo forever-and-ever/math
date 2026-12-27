@@ -840,6 +840,23 @@ The [finite check](tools/certify_ternary_landing.rs) covers signed
 bases through 32, prime to three.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the dilation test](audits/bridge-cost.md),
+[BridgeCost](MatrixMortality/BridgeCost.lean) proves the
+shift invariance, diagonal and reciprocal bounds on weighted
+content, and the two real growth inequalities. For
+[tripling](audits/tripling.md),
+[Tripling.transitive](MatrixMortality/Tripling.lean) proves
+positive transitivity from the forward price and backward
+interval statements, including the neutral cycle and the
+unbounded pole run. The [finite checks](tools/certify_tripling.py)
+are separate. For [parabolic gaps](audits/parabolic-peaks.md),
+[GapStretch.product](MatrixMortality/GapStretch.lean) multiplies
+the real quadratic gains for arbitrary lists of companion matrices
+of the same positive determinant with real roots. The
+[closed multicone criterion](audits/closed-cones.md), the sharp
+thresholds and the decision algorithms are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [height peaks](audits/height-peaks.md), [Peak](MatrixMortality/Peak.lean)
 proves coprimality of cancellations when the two-block product is
 primitive and the one-cut height bound from the divisor test.

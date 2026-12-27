@@ -349,6 +349,36 @@
       "relations": []
     },
     {
+      "id": "mm/closed-cones",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Height Peaks and the Edge of an Interval",
+      "summary": "A spectral criterion for height control on closed multicones, with exact finite tests for a dilation with a shifted reciprocal and a parabolic with an orientation-preserving partner.",
+      "href": "/math/matrix_mortality/closed_cones/#result",
+      "requires": [
+        "mm/turn-gap"
+      ],
+      "relations": []
+    },
+    {
+      "id": "mm/tripling",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Tripling and the Shifted Reciprocal",
+      "summary": "Doubling or tripling with the shifted reciprocal connects every pair of positive rational numbers. For tripling a factor of three closes the backward descent and a neutral loop handles the forward one.",
+      "href": "/math/matrix_mortality/tripling/#result",
+      "requires": [
+        "mm/closed-cones"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-split",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1747,6 +1777,8 @@
       "nodes": [
         "mm/fuse-budget",
         "mm/turn-gap",
+        "mm/closed-cones",
+        "mm/tripling",
         "mm/clock-split",
         "mm/clock-glint",
         "mm/clock-echo",

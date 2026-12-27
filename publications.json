@@ -249,6 +249,16 @@
     },
     {
       "kind": "result",
+      "source": "closed_cones.html",
+      "route": "matrix_mortality/closed_cones"
+    },
+    {
+      "kind": "result",
+      "source": "tripling.html",
+      "route": "matrix_mortality/tripling"
+    },
+    {
+      "kind": "result",
       "source": "fuse_budget.html",
       "route": "matrix_mortality/fuse_budget"
     },

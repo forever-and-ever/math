@@ -578,6 +578,10 @@ file owns the mathematical stock.
 | [`D2-D60`](#d2-d60-the-reciprocal-five-halves) | decidable stratum | addition and the reciprocal five halves connect every pair of positive rationals; signs and parity decide the shears at odd multiples of five | audited; price rules, stops and forward induction formalized | active |
 | [`D2-D61`](#d2-d61-a-global-gap-budget) | decidable stratum | a single final score bounds all heights in the count-mask pair, even with arbitrary gaps on credit | audited; local inequalities and two-exponent cut formalized | active |
 | [`D2-D62`](#d2-d62-moving-the-translations) | decidable stratum | word-level affine price test; dyadic contractions through odd numerator 37 at slope product two | audited with exact covers; edit inequalities and path bound formalized | active |
+| [`D2-D63`](#d2-d63-the-exceptional-pair) | decidable stratum | exact peak test for a positive dilation and a shifted reciprocal | audited; local bounds formalized | active |
+| [`D2-D64`](#d2-d64-tripling) | decidable stratum | tripling and the shifted reciprocal connect every pair of positive rationals | audited with finite covers; induction formalized | active |
+| [`D2-D65`](#d2-d65-closed-multicones) | decidable stratum | spectral characterization of height control for closed multicones or an infinite elliptic word without a mixed identity | audited | active |
+| [`D2-D66`](#d2-d66-a-parabolic-height-test) | decidable stratum | finite uniform height test for a parabolic and an orientation-preserving partner moving the fixed point | audited; quadratic gains formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25731,6 +25735,76 @@ Astra 6.3, elicited by @eternalism_4eva.
   another numerator residue while reducing the depth further?
 - Artifacts: [Proof and checks](audits/clipped-address.md),
   [Lean](MatrixMortality/ClippedAddress.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D63: The exceptional pair
+
+- Kind: decidable stratum.
+- Evidence: audited; weighted content and real inequalities formalized.
+- Disposition: active.
+- Scope: X(t) = (r/s)t, Y(t) = n/(d(1+t)) with r > s and both
+  fractions positive and reduced. All paths have a uniform peak
+  bound exactly for r a power of one prime p and n = P m with
+  P its p-part and P ≥ m+√d. Otherwise two powers give exponential
+  peaks.
+- Use: the prime selects the direction from each cut. Dividing
+  the height by √gcd(da²,b²) pays for the other denominator primes.
+- Next: control one hit when the first numerator has two primes.
+- Artifacts: [proof](audits/bridge-cost.md),
+  [Lean](MatrixMortality/BridgeCost.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D64: Tripling
+
+- Kind: decidable stratum.
+- Evidence: audited with two exact finite covers; transitivity
+  from those cover hypotheses formalized for three.
+- Disposition: active.
+- Scope: D2-D63 with multiplier two or three, and reciprocal
+  coefficient any integral power of the multiplier. At nonpositive
+  exponents the communicating classes are the negative rationals,
+  infinity, zero and the positive rationals, in this order.
+- Use: one factor of three in the denominator closes a real
+  cover. A neutral loop at two restores forward descent.
+- Next: can two powers of two be consumed at a time for four?
+- Artifacts: [proof](audits/tripling.md),
+  [checks](tools/certify_tripling.py),
+  [Lean](MatrixMortality/Tripling.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D65: Closed multicones
+
+- Kind: decidable stratum.
+- Evidence: audited.
+- Disposition: active.
+- Scope: binary rational projectivities without a finite common
+  orbit over the algebraic closure. The D2-D20 spectral criterion
+  is exact for a closed invariant multicone, also for an infinite
+  real elliptic word without a mixed identity. Under consistency,
+  regularly constrained reachability is decidable.
+- Use: move all endpoints except those on neutral paths. On the
+  boundary both primitive determinant and derivative stay bounded.
+  The only exceptional turn is D2-D63.
+- Next: when do pairs of either orientation with no mixed elliptic
+  or mixed identity necessarily preserve a closed multicone?
+- Artifact: [proof](audits/closed-cones.md).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D66: A parabolic height test
+
+- Kind: decidable stratum.
+- Evidence: audited; common quadratic gain formalized.
+- Disposition: active.
+- Scope: a rational parabolic and an orientation-preserving
+  rational projectivity moving its fixed point. Decide uniform
+  height control by inspecting finitely many individual gaps.
+- Use: in companion coordinates the real gains on a single
+  quadratic form multiply; the local costs are submultiplicative.
+  For a finite-order second letter a single extremal power suffices.
+- Next: a reversing second letter changes the signature. Test
+  adjacent pairs, retaining cancellations of local costs.
+- Artifacts: [proof](audits/parabolic-peaks.md),
+  [Lean](MatrixMortality/GapStretch.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

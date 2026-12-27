@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Height Peaks and the Edge of an Interval">
+  <meta property="og:type" content="article">
+  <title>Height Peaks and the Edge of an Interval | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Height Peaks and the Edge of an Interval</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How high must a search for zero products look?</strong>
+      <p>For two rational projectivities preserving a finite union of closed intervals, one spectral criterion characterizes a height bound on every path, assuming no common finite invariant set over the algebraic closure. The bound makes point reachability decidable. Two families have finite tests: a dilation with a shifted reciprocal, and a parabolic with an orientation-preserving partner. On failure some walks have exponentially high peaks; cheaper alternatives may still exist.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#cut">Why a height bound would help</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">What happens at the boundary</a></li>
+        <li><a href="#bridge">The dilation test</a></li>
+        <li><a href="#gaps">The parabolic test</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/turn_gap/#turn">classification of the extra turn</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="cut">Why a height bound would help<a class="fragment-link" href="#cut" aria-label="Link to this section">#</a></h3>
+          <p>Take two invertible rational matrices and a third of rank one. A product can vanish precisely when a word in the invertible matrices takes the image line of the third matrix to its kernel. The word can be empty. The rational lines have a natural notion of size: for a primitive column use</p>
+          <div class="formula"><math display="block"><mi>H</mi><mo>(</mo><mi>a</mi><mo>:</mo><mi>b</mi><mo>)</mo><mo>=</mo><mo>|</mo><mi>a</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>b</mi><mo>|</mo><mo>.</mo></math></div>
+          <p>If all paths between two lines stay below a computable height, search the finite graph up to that height. One can even restrict the words by a finite automaton. The hard part is that the height can rise and fall: multiplying by an integral matrix grows the entries, but a common factor may let us divide them both back down.</p>
+          <p>For <a href="https://github.com/forever-and-ever/math/blob/main/audits/height-peaks.md">strictly positive pairs</a> a comparison between growth over the reals and at the primes detects exactly when every peak is bounded by a constant times the larger endpoint height.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">What happens at the boundary<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take a pair with no common nonempty finite invariant set over the algebraic closure. Allow either orientation. Suppose the maps preserve a nonempty finite union of disjoint proper closed arcs of positive length on the real projective line. They need not take the endpoints strictly inside.</p>
+          <p><strong>The same spectral criterion is exact.</strong> For a word matrix <math><mi>W</mi></math>, compare its squared spectral radius divided by its determinant modulus to the local factors</p>
+          <div class="formula"><math display="block"><msub><mi>L</mi><mi>p</mi></msub><mo>(</mo><mi>W</mi><mo>)</mo><mo>=</mo><mi>max</mi><mo>(</mo><mn>1</mn><mo>,</mo><msub><mrow><mo>|</mo><mfrac><msup><mrow><mi>tr</mi><mo>(</mo><mi>W</mi><mo>)</mo></mrow><mn>2</mn></msup><mrow><mi>det</mi><mo>(</mo><mi>W</mi><mo>)</mo></mrow></mfrac><mo>|</mo></mrow><mi>p</mi></msub><mo>)</mo><mo>.</mo></math></div>
+          <p>Split the determinant primes into two sets. Multiply the real quantity by the factors on one side and divide by those on the other. For each split, the results must all be at least one or all at most one. Opposite strict signs force exponential peaks on powers of just two words. With consistent signs, one can compute the height bound. Recognizing consistency in general remains a separate question.</p>
+          <p>The proof moves the endpoints a little until the only circuits on the boundary are neutral. On a neutral circuit the real derivative has modulus one and the arithmetic cancellations are bounded. The one obstruction to moving the endpoints is the pair below.</p>
+          <p>The criterion is also exact if a word acts as an irrational rotation in suitable coordinates and no word using both letters acts as the identity. Here the rotation rules out needing any real interval estimate.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="bridge">The dilation test<a class="fragment-link" href="#bridge" aria-label="Link to this section">#</a></h3>
+          <p>Write both positive fractions in lowest terms, with the first greater than one:</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>r</mi><mi>s</mi></mfrac><mi>t</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>n</mi><mrow><mi>d</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>There is a uniform height bound exactly when <math><mi>r</mi></math> is a power of a single prime and the entire power <math><mi>P</mi></math> of that prime dividing <math><mi>n</mi></math> satisfies</p>
+          <div class="formula"><math display="block"><mi>P</mi><mo>≥</mo><mfrac><mi>n</mi><mi>P</mi></mfrac><mo>+</mo><msqrt><mi>d</mi></msqrt><mo>.</mo></math></div>
+          <p>At any intermediate point one direction of travel avoids cancellation at the distinguished prime. Divide a weighted height by the square root of <math><mi>gcd</mi><mo>(</mo><mi>d</mi><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><msup><mi>b</mi><mn>2</mn></msup><mo>)</mo></math>. In that direction the quotient never decreases.</p>
+          <p>A failure of this test need not obstruct a decision. For <a href="/math/matrix_mortality/tripling/#result">tripling and the shifted reciprocal</a> a different descent gives every positive trip.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gaps">The parabolic test<a class="fragment-link" href="#gaps" aria-label="Link to this section">#</a></h3>
+          <p>A parabolic has one repeated eigenline. Suppose the other letter preserves orientation and moves that line. In suitable rational coordinates the letters are</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>z</mi><mo>+</mo><mi>s</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>t</mi><mo>−</mo><mfrac><mi>D</mi><mi>z</mi></mfrac><mo>,</mo></math></div>
+          <p>with integral parameters and <math><mi>s</mi><mo>,</mo><mi>D</mi><mo>&gt;</mo><mn>0</mn></math>. If the second letter has infinite order, test just the individual gaps <math><msup><mi>X</mi><mi>i</mi></msup><mi>Y</mi></math> with <math><mi>i</mi><mo>≥</mo><mn>0</mn></math> and <math><mo>|</mo><mi>t</mi><mo>+</mo><mi>i</mi><mi>s</mi><mo>|</mo><mo>&lt;</mo><mi>D</mi><mo>+</mo><mn>1</mn></math>. Each must have real eigenlines and the real factor must be at least the product of all the local factors.</p>
+          <p>Why just individual gaps? All the companion matrices expand the same quadratic form <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>D</mi><msup><mi>y</mi><mn>2</mn></msup></math> by at least the squared spectral radius on its positive cone. These gains multiply. At each prime the possible losses satisfy the reverse inequality. For a finite-order second letter there is <a href="https://github.com/forever-and-ever/math/blob/main/audits/parabolic-peaks.md#4-a-finite-order-second-letter">one test</a> using a chosen power.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/closed-cones.md">Closed multicones and rotations</a> is an ordinary proof. For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/bridge-cost.md">dilation criterion</a> Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BridgeCost.lean">weighted content and real growth</a>. For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/parabolic-peaks.md">parabolic criterion</a> Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapStretch.lean">multiplication of the quadratic gains</a>.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

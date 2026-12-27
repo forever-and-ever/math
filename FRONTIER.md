@@ -180,6 +180,25 @@ can be quadratic in the endpoint bit length, even for a fixed target:
 reading backwards adds a tick at each pulse. Does consistency alone
 still force a linear number of switches?
 
+[D2-D65](audits/closed-cones.md) extends the equivalence to
+closed multicones, and separately to a real irrational rotation
+word without a mixed identity. [D2-D66](audits/parabolic-peaks.md)
+decides the bound itself for a parabolic with an orientation-preserving
+partner moving the fixed point. A single bad gap suffices for
+infinite-order partners. With determinant of the opposite sign,
+successive gaps interact: try pairing real gains and recording
+which adjacent factors cancel at each prime.
+
+For the dilation and shifted reciprocal in D2-S60 the
+[exact test](audits/bridge-cost.md) needs the numerator of the
+dilation to be a power of a single prime, also large in the
+reciprocal numerator. Even with exponential peaks,
+[doubling or tripling](audits/tripling.md) and the shifted
+reciprocal with coefficient one connect all positive rationals.
+The backward descent uses one digit of divisibility in a real
+interval cover. For quadrupling try prices at the stops where
+the next sum is divisible by four.
+
 [D2-D41](SALVAGE.md#d2-d41-subexponential-hits) removes the
 finite certificate for subexponential search when every product
 is primitive. More generally it suffices to have real separation

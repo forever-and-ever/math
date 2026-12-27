@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Tripling and the Shifted Reciprocal">
+  <meta property="og:type" content="article">
+  <title>Tripling and the Shifted Reciprocal | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Tripling and the Shifted Reciprocal</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can two forward moves connect every pair of positive rational numbers?</strong>
+      <p>Tripling and taking the reciprocal after adding one suffice. So do doubling and the same reciprocal. For either multiplier the exact sign test survives scaling the reciprocal by any nonpositive integral power of the multiplier. Positive exponents give a finite height search instead.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#setup">A pair with large detours</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One is a junction</a></li>
+        <li><a href="#back">Going out from one</a></li>
+        <li><a href="#forward">Getting back to one</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/closed_cones/#bridge">dilation test</a> for positive exponents.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="setup">A pair with large detours<a class="fragment-link" href="#setup" aria-label="Link to this section">#</a></h3>
+          <p>Allow any word in two operations, including doing nothing:</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>3</mn><mi>t</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>These are an exception in a <a href="/math/matrix_mortality/turn_gap/#turn">real dynamics problem</a>. The reciprocal takes the attracting fixed point of tripling straight to its repelling one, yet both moves preserve the nonnegative interval. The <a href="/math/matrix_mortality/closed_cones/#bridge">height test</a> shows that some paths climb exponentially high between low endpoints.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One is a junction<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Every positive rational can reach every other.</strong> It is enough to reach one from anywhere and to go anywhere from one. For example, starting at two, apply the reciprocal move and then triple. To get back, apply the reciprocal move twice and then triple:</p>
+          <div class="formula"><math display="block"><mn>2</mn><mo>→</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>→</mo><mn>1</mn><mo>→</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>→</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>→</mo><mn>2</mn><mo>.</mo></math></div>
+          <p>The same theorem holds with doubling. For either choice, multiply the reciprocal by any nonpositive integral power of the multiplier and subsequent dilations can undo the change. Conjugating by the negative reciprocal with the same scale reverses both moves. So all negative rationals communicate too. The complete order of reachability is</p>
+          <div class="formula"><math display="block"><mtext>negative rationals</mtext><mo>→</mo><mi>∞</mi><mo>→</mo><mn>0</mn><mo>→</mo><mtext>positive rationals</mtext><mo>.</mo></math></div>
+          <p>For positive exponents the dilation test bounds every height instead. This decides mortality for these pairs with an arbitrary rank-one third matrix, by testing its image against its kernel.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="back">Going out from one<a class="fragment-link" href="#back" aria-label="Link to this section">#</a></h3>
+          <p>Work backwards from a positive fraction at most one. Larger fractions can first be divided by three. To undo the reciprocal move on <math><mi>a</mi><mo>/</mo><mi>b</mi><mo>&lt;</mo><mn>1</mn></math>, replace it by <math><mo>(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>/</mo><mi>a</mi></math>. If this is at most one, the denominator just fell.</p>
+          <p>Otherwise divide by three until the fraction is at most one again. Its numerator is still smaller than the original denominator. We want to turn that saving into a smaller denominator. Above one half a single inverse reciprocal move suffices, unless already at one. The remaining case is</p>
+          <div class="formula"><math display="block"><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>&lt;</mo><mfrac><mi>x</mi><mi>y</mi></mfrac><mo>&lt;</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"></mspace><mn>3</mn><mo>∣</mo><mi>y</mi><mo>.</mo></math></div>
+          <p>Keep that last factor of three. On each of 33 open intervals one can undo a fixed word and cancel a guaranteed common divisor to leave a fraction at most one with denominator at most <math><mi>x</mi></math>. The division points have witnesses too. This proves descent.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="forward">Getting back to one<a class="fragment-link" href="#forward" aria-label="Link to this section">#</a></h3>
+          <p>In the other direction stop at positive columns whose sum is divisible by three but whose bottom entry is not. At such a stop the reciprocal gives a denominator divisible by three, so tripling can shrink it. We charge the column the height <math><mi>a</mi><mo>+</mo><mn>3</mn><mi>b</mi></math>. A finite calculation on residue classes gives strict descent except near two and near the pole, measured in powers of three.</p>
+          <p>The little loop at two does more than return to two. Whenever <math><mi>a</mi><mo>≡</mo><mn>2</mn><mi>b</mi><mo>(</mo><mi>mod</mi><mspace width="0.3em"></mspace><mn>27</mn><mo>)</mo></math>, do the same five moves as in the example. The height stays fixed but the signed error <math><mi>a</mi><mo>−</mo><mn>2</mn><mi>b</mi></math> is divided by minus nine. At the pole the remedy is different: cancel the entire available power of three, however large it is, and do at most one more reciprocal move.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/tripling.md">The proof</a> gives both descents. For tripling, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Tripling.lean">Lean</a> proves transitivity from two finite covers. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_tripling.py">exact checker</a> verifies the intervals and 157,464 residue classes outside the ball of two. The doubling proof and sign test are on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

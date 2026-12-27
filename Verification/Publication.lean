@@ -41,6 +41,9 @@ import MatrixMortality.MarkRows
 import MatrixMortality.TurnGap
 import MatrixMortality.EndLabels
 import MatrixMortality.StripCarry
+import MatrixMortality.BridgeCost
+import MatrixMortality.GapStretch
+import MatrixMortality.Tripling
 import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.PeakLens
