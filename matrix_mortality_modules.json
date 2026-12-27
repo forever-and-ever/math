@@ -644,6 +644,21 @@
       "relations": []
     },
     {
+      "id": "mm/divisor-ratios",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Positive Shears at Almost Every Denominator",
+      "summary": "Fix the numerator. At almost every coprime denominator, signs and residues decide all rational endpoints simultaneously. A ratio of two divisors supplies the middle shift in a matrix factorization.",
+      "href": "/math/matrix_mortality/divisor_ratios/#result",
+      "requires": [
+        "mm/squarefree-shears"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/reversible-orbit",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1645,6 +1660,7 @@
         "mm/parity-shears",
         "mm/prime-depth",
         "mm/squarefree-shears",
+        "mm/divisor-ratios",
         "mm/reversible-orbit",
         "mm/cusp-cut",
         "mm/ordinary-windows",

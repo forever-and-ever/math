@@ -258,10 +258,14 @@ bounds the required precision.
 [D2-D56](SALVAGE.md#d2-d56-squarefree-grids) constructs successful
 **squarefree** denominators avoiding any primes with finite
 reciprocal sum. A modular hyperbola at the square of one prime
-controls the third digit. The supply of upper denominators in
-this proof has positive density before extracting a finite set.
-Can one use the sparse divisors of a typical denominator instead?
-Can a single large prime suffice?
+controls the third digit. [D2-D58](SALVAGE.md#d2-d58-divisor-ratios)
+uses **ratios** of disjoint divisors and decides **all heights
+at almost every denominator** for each fixed numerator. The extra
+choice for each prime makes the collision estimate work. A ratio
+with the right residue spells a positive matrix exactly. Can
+one finite alphabet spell all the nonnegative integral matrices
+of the congruence subgroup after scaling? For a single prime
+denominator try divisors of a shift instead.
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

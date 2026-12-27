@@ -190,6 +190,7 @@ import MatrixMortality.ShearLane
 import MatrixMortality.ParityShears
 import MatrixMortality.PrimeDepth
 import MatrixMortality.SquarefreeShears
+import MatrixMortality.DivisorRatios
 import MatrixMortality.TurningDigits
 import MatrixMortality.ReversePeaks
 import MatrixMortality.CheapBlocks

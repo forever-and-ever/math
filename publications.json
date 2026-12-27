@@ -119,6 +119,11 @@
     },
     {
       "kind": "result",
+      "source": "divisor_ratios.html",
+      "route": "matrix_mortality/divisor_ratios"
+    },
+    {
+      "kind": "result",
       "source": "parity_shears.html",
       "route": "matrix_mortality/parity_shears"
     },

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Positive Shears at Almost Every Denominator">
+  <meta property="og:type" content="article">
+  <title>Two Positive Shears at Almost Every Denominator | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Positive Shears at Almost Every Denominator</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Keep adding one to a fraction or adding <math><mi>m</mi><mo>/</mo><mi>q</mi></math> to its reciprocal. Which fractions can you reach?</strong>
+      <p>Fix the positive numerator. At almost every coprime denominator, signs and two congruence checks decide the answer for every pair of rational points at once. The same holds among squarefree denominators. No bound on the size of the fractions is needed.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#box">Two ways of saying almost all</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The whole table</a></li>
+        <li><a href="#choices">Why three choices beat two</a></li>
+        <li><a href="#drop">Make a fraction smaller by going forwards</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/squarefree_shears/#grids">two sets of primes</a> for positive shears.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="box">Two ways of saying almost all<a class="fragment-link" href="#box" aria-label="Link to this section">#</a></h3>
+          <p>Imagine writing down a table for each positive denominator <math><mi>q</mi></math> prime to <math><mi>m</mi></math>. The rows are starting points, the columns are targets, and every entry says yes or no. The moves are</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>x</mi><mo>↦</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><mi>m</mi><mi>x</mi><mo>/</mo><mi>q</mi></mrow></mfrac></math></div>
+          <p>The <a href="/math/matrix_mortality/same_sign/#result">growing-box result</a> tells us how to fill in a finite corner of almost every table. The corner grows as we consider more tables. But for each table we could still be missing answers farther out.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The whole table<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>There is a computable set of denominators of relative density one for which we can fill in <em>every entry</em>. Take the proportion among coprime denominators up to a bound and let that bound tend to infinity. It tends to one, even if we count only squarefree denominators.</p>
+          <p>At numerator five, for example, you can get from one positive fraction to another exactly when their reduced denominators are either both divisible by five or both indivisible by five.</p>
+          <p>In general write the two points as primitive columns <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> and <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>)</mo></math> with positive bottom entries, using <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> for infinity. Require</p>
+          <div class="formula"><math display="block"><mi>g</mi><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>m</mi><mo>)</mo><mo>=</mo><mi>gcd</mi><mo>(</mo><mi>d</mi><mo>,</mo><mi>m</mi><mo>)</mo></math></div>
+          <div class="formula"><math display="block"><mi>a</mi><mo>(</mo><mi>d</mi><mo>/</mo><mi>g</mi><mo>)</mo><mo>≡</mo><mi>c</mi><mo>(</mo><mi>b</mi><mo>/</mo><mi>g</mi><mo>)</mo><mspace width="1em"/><mo>mod</mo><mi>gcd</mi><mo>(</mo><mi>g</mi><mo>,</mo><mi>m</mi><mo>/</mo><mi>g</mi><mo>)</mo></math></div>
+          <p>Then a negative source can reach any target. A positive source can reach just the positive targets. Zero and infinity each reach themselves and all positive targets. Allow the empty word. For mortality with any third matrix of rank one, start at its image and aim at its kernel.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="choices">Why three choices beat two<a class="fragment-link" href="#choices" aria-label="Link to this section">#</a></h3>
+          <p>We want a word that acts like a specified matrix. There is a way to do this in five runs if two divisors of <math><mi>q</mi></math> with no common prime have their ratio in a certain interval and in the right residue class. After changing scale, one divisor supplies the horizontal steps and the other supplies the vertical steps.</p>
+          <p>To choose one divisor, you can take each prime or leave it. To choose a ratio, you can put each prime on top, put it underneath, or leave it out. This changes the count just enough. At logarithmic scale <math><mi>T</mi></math> there are typically about <math><mi>log</mi><mi>T</mi></math> primes available. The two counts have very different sizes:</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mrow><mi>log</mi><mi>T</mi></mrow></msup><mo>&lt;</mo><mi>T</mi><mo>&lt;</mo><msup><mn>3</mn><mrow><mi>log</mi><mi>T</mi></mrow></msup></math></div>
+          <p>Counting alone could be misleading if the ratios bunch together. Compare two choices at the largest prime where they disagree. Once we fix everything else, making their logarithms close forces that prime into a short interval. Summing over the position of the first disagreement gives the collision bound.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="drop">Make a fraction smaller by going forwards<a class="fragment-link" href="#drop" aria-label="Link to this section">#</a></h3>
+          <p>The fractions we want to simplify can be arbitrarily large in both numerator and denominator. Working backwards we can subtract. Going forwards, how can adding positive quantities ever help?</p>
+          <p>Choose a large prime <math><mi>P</mi></math>. Look for two rows of integers whose dot products with the input column are both divisible by <math><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></math>. The rows form a matrix. If its entries are small compared with that square, dividing out the common factor makes the column smaller.</p>
+          <p>We find the two rows together as a basis of a lattice. Their determinant is exactly the square we need. When the lattice contains a very short row, switch to a matrix fixing a nearby rational direction. We can tilt it to favor the side we are on.</p>
+          <p>This leads to a finite set of fractions. A second descent runs backwards from the target. Only finitely many trips between the two sets need to be arranged. This is why one finite supply of primes works for all heights.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/divisor-ratios.md">proof</a> gives the probability argument, exact matrix construction and two descents. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DivisorRatios.lean">Lean checks</a> the collision sum and moment inequality, factorization and sign test, and arithmetic of the descents. The estimates for primes, geometric constructions and final decision are paper proofs. A single prime denominator is outside this density argument.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

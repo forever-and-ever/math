@@ -573,6 +573,7 @@ file owns the mathematical stock.
 | [`D2-D55`](#d2-d55-prime-depth) | decidable stratum | at any numerator m, a computable power of any prime not dividing m suffices as a denominator factor for signs and residues to decide every endpoint | formalized uniformity and word identities; audited | active |
 | [`D2-D56`](#d2-d56-squarefree-grids) | decidable stratum | every numerator admits squarefree denominators above any prime cutoff with a finite test at all heights, inherited by multiples | formalized congruences and factorizations; audited | active |
 | [`D2-D57`](#d2-d57-two-boundaries) | decidable stratum | price test using two denominator boundaries; contracting slope p/2ᵐ and product two decided for every odd p through nineteen | formalized bounds and 9/16; audited with finite covers | active |
+| [`D2-D58`](#d2-d58-divisor-ratios) | decidable stratum | signs and residues decide all endpoints at once for two positive shears at almost every denominator for each fixed numerator | audited; collision sum, factorization and descent calculations formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25590,8 +25591,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   divide twice by one prime P. Small rational directions require
   three digits: off a loop, exclude bad landings by lifting a
   modular hyperbola to a short list of integer factorizations.
-- Next: For typical denominators the available divisors are
-  sparse. Can longer words give enough choices in the two boxes?
+- Next: [D2-D58](#d2-d58-divisor-ratios) uses divisor ratios
+  instead. Can the two boxes work with just one large prime?
 - Artifacts: [Proof](audits/squarefree-shears.md),
   [Lean](MatrixMortality/SquarefreeShears.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25613,6 +25614,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   transfer between depths, or rule out the transfer.
 - Artifacts: [Proof and checks](audits/cross-charge.md),
   [Lean](MatrixMortality/CrossCharge.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D58: Divisor ratios
+
+- Kind: decidable stratum.
+- Evidence: audited; formalized collision sum, moment inequality,
+  exact factorization, sign and descent calculations.
+- Disposition: active.
+- Scope: For each fixed m, a computable set of relative density
+  one among q prime to m has the D2-D56 decision for every
+  rational source and target. Also at relative density one
+  among squarefree q prime to m.
+- Use: Disjoint divisor products can have their ratio in any
+  prescribed interval and unit class. Use this to spell positive
+  determinant-one matrices with strict diagonals and squarefree
+  upper denominators. At one upper prime use a positive basis
+  of the lattice annihilating the source modulo the prime squared.
+- Next: Can a finite selection spell the whole positive integral
+  part of the congruence subgroup in one chart? At a prime
+  denominator, can a shifted divisor replace the ratio?
+- Artifacts: [Proof](audits/divisor-ratios.md),
+  [Lean](MatrixMortality/DivisorRatios.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

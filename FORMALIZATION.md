@@ -609,6 +609,15 @@ moment, the forbidden landing congruence and its factorization.
 The counting, descents and application of uniformity are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [positive shears at almost every denominator](audits/divisor-ratios.md),
+[DivisorRatios](MatrixMortality/DivisorRatios.lean) checks the
+ternary collision sum, second-moment inequality, matrix factorization
+and sign test, lattice complement bounds, loop identities at both
+places, subtraction at a forbidden direction and the final
+inverse estimate. The prime estimates, probability argument,
+matrix choices and assembly of the descents are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second
