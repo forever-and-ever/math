@@ -259,6 +259,11 @@
     },
     {
       "kind": "result",
+      "source": "cheap_paths.html",
+      "route": "matrix_mortality/cheap_paths"
+    },
+    {
+      "kind": "result",
       "source": "tripling.html",
       "route": "matrix_mortality/tripling"
     },

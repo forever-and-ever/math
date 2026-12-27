@@ -364,6 +364,22 @@
       "relations": []
     },
     {
+      "id": "mm/cheap-paths",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Cheap Paths through a Parabolic Pair",
+      "summary": "At almost every reciprocal numerator, with the translation, pole, sign and denominator fixed, a bit-polynomial algorithm finds a path of linear height whenever any forward path exists.",
+      "href": "/math/matrix_mortality/cheap_paths/#result",
+      "requires": [
+        "mm/closed-cones",
+        "mm/divisor-ratios"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/tripling",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1793,6 +1809,7 @@
         "mm/fuse-budget",
         "mm/turn-gap",
         "mm/closed-cones",
+        "mm/cheap-paths",
         "mm/tripling",
         "mm/three-tick",
         "mm/clock-split",

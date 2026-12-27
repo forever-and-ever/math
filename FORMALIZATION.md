@@ -700,6 +700,17 @@ inverse estimate. The prime estimates, probability argument,
 matrix choices and assembly of the descents are on paper.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [cheap paths](audits/cheap-paths.md),
+[PacketSteering](MatrixMortality/PacketSteering.lean) checks
+the paired gap, fixed-point displacements, the local three-entry
+solution and negative sign test.
+[PacketProjection](MatrixMortality/PacketProjection.lean) checks
+the local divisions, simultaneous choice of exponent and gain
+at a change. [PacketBudget](MatrixMortality/PacketBudget.lean)
+checks the two return identities and abstract duration bound.
+The spelling, descents, finite certificates, density and algorithm
+are on paper. Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

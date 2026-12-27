@@ -208,6 +208,9 @@ import MatrixMortality.FiveHalves
 import MatrixMortality.PrimeDepth
 import MatrixMortality.SquarefreeShears
 import MatrixMortality.DivisorRatios
+import MatrixMortality.PacketSteering
+import MatrixMortality.PacketProjection
+import MatrixMortality.PacketBudget
 import MatrixMortality.TurningDigits
 import MatrixMortality.ReversePeaks
 import MatrixMortality.CheapBlocks

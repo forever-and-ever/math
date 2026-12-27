@@ -193,6 +193,18 @@ When the two nearest gaps lose different primes, can a longer
 block play the role of B? At N = 48, k = 8, h = 19, L = 1,
 check two copies of each gap together.
 
+The bound on *one* path is different. The pair x+5, 2+8/x
+forces exponential peaks even on unique hits. But for
+x+h, ±N/(L(x+k)) with h,k,L fixed, [D2-D68](audits/cheap-paths.md)
+gives a bit-polynomial algorithm at almost every N. A common
+prime of h,N forces a projection; aim its kernel at the actual
+input, not the small direction used for descent. Can a single
+unshared prime to high order replace the supply of divisor
+ratios, as in [prime depth](audits/prime-depth.md) for shears?
+The obstruction is spelling with prescribed shifts and either
+sign, while the determinant at every shared prime grows with
+the length.
+
 For the dilation and shifted reciprocal in D2-S60 the
 [exact test](audits/bridge-cost.md) needs the numerator of the
 dilation to be a power of a single prime, also large in the

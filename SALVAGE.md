@@ -583,6 +583,7 @@ file owns the mathematical stock.
 | [`D2-D65`](#d2-d65-closed-multicones) | decidable stratum | spectral characterization of height control for closed multicones or an infinite elliptic word without a mixed identity | audited | active |
 | [`D2-D66`](#d2-d66-a-parabolic-height-test) | decidable stratum | finite uniform height test for a parabolic and an orientation-preserving partner moving the fixed point | audited; quadratic gains formalized | active |
 | [`D2-D67`](#d2-d67-reversing-gaps) | decidable stratum | at most three height tests for a translation and a reversing partner with prime-power reciprocal numerator | audited; real gains and recurrence formalized | active |
+| [`D2-D68`](#d2-d68-cheap-paths) | decidable stratum | bit-polynomial point reachability for a translation and shifted reciprocal at almost every numerator, allowing shared primes | audited; local steering and step bounds formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25830,6 +25831,30 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Next: allow the two nearest indices to lose different primes.
 - Artifacts: [proof](audits/reversing-gaps.md),
   [Lean](MatrixMortality/ReversingGap.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D68: Cheap paths
+
+- Kind: decidable stratum.
+- Evidence: audited; steering, local divisions, choice of exponent,
+  return identities and abstract step bound formalized.
+- Disposition: active.
+- Scope: x+h, ±N/(L(x+k)) at fixed coprime integers h,k and
+  fixed positive L, h positive. A computable density-one set
+  of N prime to L admits linear height witnesses, constructible
+  in bit-polynomial time at each fixed pair. Holds even with
+  valuations prescribed at all primes of h. Unrestricted words.
+- Use: spell alternating shears at forced residues; separately
+  control the actual line and the auxiliary direction used
+  for descent at a shared prime. Opposite transverse gains pay
+  for the two readings of a near return.
+- Next: replace random factors by depth at one unshared prime.
+- Artifacts: [theorem](audits/cheap-paths.md),
+  [spelling](audits/split-packets.md),
+  [descent](audits/packet-descent.md),
+  [steering](MatrixMortality/PacketSteering.lean),
+  [projection](MatrixMortality/PacketProjection.lean),
+  [budget](MatrixMortality/PacketBudget.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Cheap Paths through a Parabolic Pair">
+  <meta property="og:type" content="article">
+  <title>Cheap Paths through a Parabolic Pair | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Cheap Paths through a Parabolic Pair</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a successful walk avoid the enormous peaks?</strong>
+      <p>For planar matrix mortality, fix a translation and the pole, sign and denominator of a reciprocal. At a computable set of numerators of relative density one, every reachable pair of rational lines has a path of height at most a constant times the larger endpoint height. For each such fixed pair of maps, one can find a compressed path in polynomial time in the endpoint bit length. The result includes shared primes and both orientations. It concerns unrestricted words and leaves exceptional parameters open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#paths">Which path has to be short?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One path suffices</a></li>
+        <li><a href="#forced">When there is no shortcut</a></li>
+        <li><a href="#steering">How to replace a walk</a></li>
+        <li><a href="#count">Why slow returns do not add up</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/divisor_ratios/#result">ratios of divisors</a> and the <a href="/math/matrix_mortality/closed_cones/#result">test for high peaks</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="paths">Which path has to be short?<a class="fragment-link" href="#paths" aria-label="Link to this section">#</a></h3>
+          <p>One of three planar integer matrices has rank one. The other two are invertible. To make zero we must get from the image of the rank-one matrix to its kernel, using only the invertible letters. We may use either letter any number of times, including zero. Think of a rational number as a line through a primitive integer column. Include infinity, represented by the horizontal axis.</p>
+          <p>Call the sum of the absolute values of the two entries the <em>height</em>. At bounded height there are only finitely many lines. So one way to decide a hit is to bound every height on every path between the two endpoints. But that asks for too much. Imagine one word taking a huge detour and another going straight there. We only need the second.</p>
+          <p>Suppose the first map is parabolic: it has just one fixed point and is not the identity. If the second moves that point, put the fixed point at infinity and its image at zero. Scale the coordinate. The two maps become</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>z</mi><mo>+</mo><mi>h</mi><mo>,</mo><mspace width="2em"/><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>ε</mi><mi>N</mi></mrow><mrow><mi>L</mi><mo>(</mo><mi>z</mi><mo>+</mo><mi>k</mi><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>Here ε is a sign, h and k are coprime integers, h is positive, and N and L are coprime positive integers. Conjugacy changes heights by at most a fixed factor.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One path suffices<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Fix h, k, L and the sign.</strong> A computable set of N of relative natural density one among those prime to L has the following property. It holds even at relative density one among squarefree choices, or after fixing the order of N at every prime dividing h.</p>
+          <p>Write H for the larger endpoint height. If a hit is possible then we can find one with</p>
+          <ul>
+          <li>maximum height and total length both <math><mi>O</mi><mo>(</mo><mi>H</mi><mo>)</mo></math>,</li>
+          <li>at most <math><mi>O</mi><mo>(</mo><msup><mi>log</mi><mn>2</mn></msup><mo>(</mo><mn>2</mn><mo>+</mo><mi>H</mi><mo>)</mo><mo>)</mo></math> copies of Y.</li>
+          </ul>
+          <p>For fixed maps we can decide the question and produce the word in polynomial time in the endpoint bit length, writing each run of translations as a count. The constants depend on the maps. The same algorithm works for every rank-one third letter.</p>
+          <p>For all sufficiently large N there <em>are</em> walks with exponential height peaks. A short fixed gap between reciprocals lets a large common factor disappear. A sufficiently long gap pays more in real growth than any cancellation can save. The <a href="/math/matrix_mortality/closed_cones/#result">two opposite comparisons</a> give the peaks. The theorem replaces walks; it does not bound bad choices or preserve a prescribed language.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="forced">When there is no shortcut<a class="fragment-link" href="#forced" aria-label="Link to this section">#</a></h3>
+          <p>Take the two maps</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mi>z</mi><mo>+</mo><mn>5</mn><mo>,</mo><mspace width="2em"/><mi>z</mi><mo>↦</mo><mn>2</mn><mo>+</mo><mfrac><mn>8</mn><mi>z</mi></mfrac><mo>.</mo></math></div>
+          <p>On the interval from two to infinity their images are disjoint. Start strictly between six and seven. Each target reveals the last letter, and the start has no predecessor. Every hit is unique.</p>
+          <p>Let <math><msub><mi>G</mi><mi>i</mi></msub></math> mean the reciprocal map followed by i translations. Use n copies of <math><msub><mi>G</mi><mn>3</mn></msub></math>, then n copies of the product</p>
+          <div class="formula"><math display="block"><msub><mi>G</mi><mn>1</mn></msub><msub><mi>G</mi><mn>0</mn></msub><mo>∼</mo><mo>[</mo><mtable><mtr><mtd><mn>11</mn></mtd><mtd><mn>28</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></math></div>
+          <p>Each early step grows the numerator by at least seventeen before losing at most a factor of eight. The late matrix has determinant sixteen but both eigenvalues have modulus below sixteen. Choose the middle column so its image under the late block is divisible by <math><msup><mn>16</mn><mi>n</mi></msup></math>. The bottom left entry of the power is odd, so we can impose this with a column primitive at two. Round far out on a ray inside the image of the starting interval and remove odd content. The middle height beats both endpoint heights by an exponential factor. This forces a peak even on the only witness.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="steering">How to replace a walk<a class="fragment-link" href="#steering" aria-label="Link to this section">#</a></h3>
+          <p>We build a finite collection of words with two jobs. At the source, use divisibility at a large prime to shrink the column. At the target, go backwards, using the real slope to shrink it. Both processes stop on short lists of lines. A final collection of words joins those lists, and we read the backward part forwards.</p>
+          <p>Why should a fixed pair of maps supply all those words? Take two reciprocals at a time, each preceded by a run of translations. After rescaling, the product is a lower shear times an upper shear. The two run lengths choose the shifts independently, but each shift must lie in a prescribed progression. Split factors of N between the two shifts. At almost every N the <a href="/math/matrix_mortality/divisor_ratios/#result">ratios of divisors</a> give enough freedom to spell the finite collection exactly. Four central shears take care of the real signs; three adjustable parameters at the ends handle shared primes.</p>
+          <p>At a prime dividing both h and N the two fixed points of Y occupy different residue classes. Translation cannot move a point out of a sufficiently wide ball around either one. Each Y moves towards one ball and away from the other. Thus either the target lies on the attracting side, the source lies on the repelling side, or only a bounded number of turns is possible.</p>
+          <p>This is the delicate case. Each longer word is more singular at the prime. To stay on the repelling side, its kernel has to point very accurately at the input. But the descent may be trying to fix a <em>different</em> line: for example, a small column that looks like the input at the large prime. Aim the kernel at the actual input. If the small column is close enough, both return. Otherwise the actual input earns more division than the small column. The difference pays to send the small column to a bounded representative instead. A single length can make this choice work at all shared primes.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="count">Why slow returns do not add up<a class="fragment-link" href="#count" aria-label="Link to this section">#</a></h3>
+          <p>Most steps cut height by a fixed fraction. The exceptions are near a fixed line. A run of slow steps cannot change that line, since the neighborhoods are disjoint. Measure the absolute determinant of the current primitive column with the fixed primitive column. This is a nonzero integer, bounded by a constant times H.</p>
+          <p>On a slow step the determinant at least halves going forwards, or at least doubles going backwards. Either way a slow run has logarithmic length. There are at most logarithmically many fixed-fraction drops, giving the quadratic bound in bits.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p>See the <a href="https://github.com/forever-and-ever/math/blob/main/audits/cheap-paths.md">theorem, algorithm and density argument</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/split-packets.md">factorization with prescribed shifts</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/packet-descent.md">two descents with projections</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PacketSteering.lean">paired gaps and local steering</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PacketProjection.lean">simultaneous choice of length and local gains</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PacketBudget.lean">return identities and step bound</a>. The existence of the finite lists, their use in the algorithm and the density conclusion are proved on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
