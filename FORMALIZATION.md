@@ -278,6 +278,14 @@ prefix and exclusion arguments use an ordinary proof and the
 [exact finite cover](tools/certify_clock_switch.py).
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [a global budget for reciprocal gaps](audits/fuse-budget.md),
+[FuseBudget](MatrixMortality/FuseBudget.lean) checks the potential
+bounds, normalized gap, tile and pulse inequalities, the two
+exponents, multiplication and the peak bound at any cut. The
+matrix and gcd calculations, assembly of the charges, search
+and count-mask consequences are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For the [count mask](audits/count-mask.md),
 [Fuse.language](MatrixMortality/FuseLanguage.lean) checks both
 directions on arbitrary binary words, including the early exit.
@@ -599,6 +607,16 @@ residues at the last step, the induction from divisor supplies
 and the exact matrix action with the product of the chosen scales.
 The sign table, selection of compatible heights, run bounds and
 exceptional count are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
+For [the reciprocal five halves](audits/five-halves.md),
+[FiveHalves](MatrixMortality/FiveHalves.lean) proves the price
+rules including mixing and rounding, strict descent near one on
+both sides, and the entire trip to one from the cover hypothesis.
+The [congruence cover](tools/certify_five_halves.rs) supplies that
+hypothesis outside Lean. The reverse trip uses the
+[interval cover](tools/certify_parity_intervals.py) and paper
+induction of the next entry.
 Astra 6.3, elicited by @eternalism_4eva.
 
 For [positive shears at all heights](audits/parity-shears.md),

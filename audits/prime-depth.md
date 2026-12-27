@@ -36,7 +36,8 @@ This is the test of [Two positive shears: signs and residues](same-sign.md),
 there proved for a growing box at almost every denominator. For m = 2
 it needs only denominator parity and signs. [Parity shears](parity-shears.md)
 proves that case at all heights for ten specific divisors, using
-finite searches. Here the exponent can be very large; the theorem
+finite searches. [The reciprocal five halves](five-halves.md)
+allows five in place of 25. Here the exponent can be very large; the theorem
 does not require a supply of different primes, even at m = 5 or
 higher. Nor does it give a test at all sufficiently large **prime**
 denominators.

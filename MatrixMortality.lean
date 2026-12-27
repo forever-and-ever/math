@@ -140,6 +140,7 @@ import MatrixMortality.ClockTame
 import MatrixMortality.ClockToll
 import MatrixMortality.ClockSwitch
 import MatrixMortality.FuseWord
+import MatrixMortality.FuseBudget
 import MatrixMortality.ClockPath
 import MatrixMortality.ClockTariff
 import MatrixMortality.ClockTrade
@@ -189,6 +190,7 @@ import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
 import MatrixMortality.ShearLane
 import MatrixMortality.ParityShears
+import MatrixMortality.FiveHalves
 import MatrixMortality.PrimeDepth
 import MatrixMortality.SquarefreeShears
 import MatrixMortality.DivisorRatios

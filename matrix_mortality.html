@@ -178,7 +178,7 @@
           <p>With a given run bound, all hits by rational parabolic powers lie on <a href="/math/matrix_mortality/six_runs/#flats">computable affine flats</a>. For equal-step shears, <a href="/math/matrix_mortality/six_runs/#result">six runs can fail</a> to witness a matrix collision where eight suffice.</p>
           <p>For opposite shears of steps <math><mn>1</mn></math> and <math><mo>−</mo><mi>p</mi><mo>/</mo><mi>q</mi></math>, <a href="/math/matrix_mortality/opposite_shears/#result">a cycle of divisors</a> gives both inverses and a finite test for every pair of endpoints. This conclusion holds for almost every denominator at each fixed numerator, and for <a href="/math/matrix_mortality/opposite_shears/#four">every coprime denominator above one</a> through numerator four.</p>
           <p>For <a href="/math/matrix_mortality/same_sign/#result">two positive shears</a> the signs matter. Along with a finite residue test they decide every hit in a growing box at almost every denominator. Neither inverse is a forward word.</p>
-          <p>For steps <math><mn>1</mn></math> and <math><mn>2</mn><mo>/</mo><mi>N</mi></math> at odd multiples of ten specified bases, <a href="/math/matrix_mortality/parity_shears/#result">denominator parity</a> alone decides communication between positive rationals, with no height limit.</p>
+          <p>For steps <math><mn>1</mn></math> and <math><mn>2</mn><mo>/</mo><mi>N</mi></math> at odd multiples of <a href="/math/matrix_mortality/five_halves/#result">five</a>, nine or any prime from seven through 31, <a href="/math/matrix_mortality/parity_shears/#result">denominator parity</a> alone decides communication between positive rationals, with no height limit.</p>
           <p>At <a href="/math/matrix_mortality/prime_depth/#result">any numerator</a>, choose a prime not dividing it. Once the denominator contains a sufficiently high power of that prime, signs and residues decide every trip at every height. We can also construct <a href="/math/matrix_mortality/squarefree_shears/#result">squarefree denominators</a> using only primes above any prescribed cutoff. In fact, for each fixed numerator the all-height decision holds at <a href="/math/matrix_mortality/divisor_ratios/#result">almost every coprime denominator</a>.</p>
           <p>At a rational point moved by the generated group with nonabelian stabilizer, <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a> forces every inverse to be a forward word. In discrete groups with a parabolic and no finite orbit, even <a href="/math/matrix_mortality/cusp_cut/#result">one-sided coverage</a> of a group orbit suffices. With opposing affine returns and the local compactness tests, a <a href="/math/matrix_mortality/reversible_orbit/#windows">window of ordinary hits</a> suffices. With bounded primitive determinant, <a href="/math/matrix_mortality/local_hits/#result">almost all compatible hits in two arcs</a> and one trip back force every compatible trip globally.</p>
           <p>When <a href="/math/matrix_mortality/affine_words/#result">two forward words</a> act as <math><mn>2</mn><mi>x</mi></math> and <math><mfrac><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></math> in one rational coordinate, the decision extends to the entire pair. If either letter moves infinity, both inverses are themselves forward words.</p>
@@ -196,6 +196,7 @@
           <p>For two positive shears it is enough to <a href="/math/matrix_mortality/clock_volley/#result">forbid finitely many substrings of one length</a>. Every part of a legal word is legal, but the starting point rules out shortcuts. Without the bans every positive rational reaches every other for this pair. At a prime dividing the numerator of a general shear step, a single clock would have to <a href="/math/matrix_mortality/clock_glint/#shears">hide its two fixed points</a> in the same residue class.</p>
           <p>Without an automaton, two fixed nonnegative matrices can still <a href="https://github.com/forever-and-ever/math/blob/main/audits/crossed-clocks.md">force two independent counts</a>. The return words at one line are exactly the concatenations of <code>001</code> and <code>110</code>. Changing the target can prescribe the count of each block before a required <code>01</code> or <code>10</code>. Reading backwards from the target, the order of the blocks writes a number and the next two letters take a reciprocal up to affine terms. The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClockLanguage.lean">Lean theorem</a> gives the exact target for the remaining word. When the starting number is itself a block code, the last block can <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-poles.md">force an exact pole</a>: no suffix can correct even an arbitrarily small nonzero error. A <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-phase.md">twelve-point orbit modulo 181</a> rules out three of the five possible count differences modulo five. Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
           <p>For this pair, the same prime rules out <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-reduction.md">universal programs of repeated blocks</a> when the periods have unequal counts modulo five. With equal counts modulo five a different test applies: the <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-gaps.md">product of two gaps</a> rules out alternating two reciprocal transfers between the fixed points of <code>001</code> and <code>110</code>. Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+          <p>A <a href="/math/matrix_mortality/fuse_budget/#reader">count mask</a> can test a count and pass data to another reading without external control. But the cost of that test <a href="/math/matrix_mortality/fuse_budget/#result">bounds all intermediate heights</a> even with an allowance for arbitrary additional gaps.</p>
           <p>A different pair enforces a <a href="https://github.com/forever-and-ever/math/blob/main/audits/clock-switch.md">choice of two positions</a>. Insert one <code>1</code> anywhere in a run of <code>0010</code> blocks. The target designates two positions. Every solution places the letter at one of them, and the unused position determines the scale for the next reading. The switches can be linked in a single word. But complete shots and extra ticks satisfy a <a href="/math/matrix_mortality/convex_clock/#switch">convexity test</a> that forces semilinear checked reachability in fixed exponent programs on the switch interval. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClockSwitch.lean">Lean checks the matrix identities</a>; the exclusion of other words uses exact interval and residue computations. Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
           <p>Two other fixed strictly positive integer matrices give an <a href="https://github.com/forever-and-ever/math/blob/main/audits/spindle.md">exact grid</a>. On lines indexed by pairs of natural numbers, one word increments the first coordinate and another increments the second. No word can decrease either coordinate. On stacks of pairs a word can also push new pairs, but cannot pop or change buried data. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SpindleMatrices.lean">Lean verifies both directions</a>. Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
           <p>With a finite automaton controlling addition of one, halving and reciprocation, <a href="/math/matrix_mortality/two_reciprocals/#result">one reciprocal is decidable and two suffice for undecidability</a>. All three matrices are nonnegative. The second reciprocal forces two independently chosen digit strings to be factors of the same Mersenne number.</p>
@@ -279,7 +280,7 @@
                 <dl class="module-relations">
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/clock_glint/#result">When a Fork Disappears Modulo a Prime</a>, <a href="/math/matrix_mortality/clock_volley/#result">Two Shears with Forbidden Factors</a>, <a href="/math/matrix_mortality/convex_clock/#result">A Sign Test for Projective Clocks</a>, <a href="/math/matrix_mortality/binary_rational_subset/#result">Undecidable membership in a fixed rational subset</a>, <a href="/math/matrix_mortality/collatz_group/#result">An undecidable rational subset in the group of Collatz predecessors</a>, <a href="/math/matrix_mortality/binary_transit/#result">Communication at odd denominator</a>, <a href="/math/matrix_mortality/prime_transit/#result">Twenty-six runs or exponential alternation</a>, <a href="/math/matrix_mortality/loosened_collatz/#result">Weighted diagrams for the loosened Collatz graph</a>, <a href="/math/matrix_mortality/negative_half/#result">A Full Dyadic Orbit</a>, <a href="/math/matrix_mortality/six_runs/#flats">Integer Flats in Parabolic Powers</a>, <a href="/math/matrix_mortality/mixed_slopes/#result">Mixed Slopes and Complete Digits</a>, <a href="/math/matrix_mortality/extremal_words/#search">Subexponential search without a block certificate</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#result">Shortcut-Collatz incidence</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#mortality-compiler">Rank-two incidence compiler</a></dd>
+                    <dd><a href="/math/matrix_mortality/fuse_budget/#result">A Global Budget for Reciprocal Gaps</a>, <a href="/math/matrix_mortality/clock_glint/#result">When a Fork Disappears Modulo a Prime</a>, <a href="/math/matrix_mortality/clock_volley/#result">Two Shears with Forbidden Factors</a>, <a href="/math/matrix_mortality/convex_clock/#result">A Sign Test for Projective Clocks</a>, <a href="/math/matrix_mortality/binary_rational_subset/#result">Undecidable membership in a fixed rational subset</a>, <a href="/math/matrix_mortality/collatz_group/#result">An undecidable rational subset in the group of Collatz predecessors</a>, <a href="/math/matrix_mortality/binary_transit/#result">Communication at odd denominator</a>, <a href="/math/matrix_mortality/prime_transit/#result">Twenty-six runs or exponential alternation</a>, <a href="/math/matrix_mortality/loosened_collatz/#result">Weighted diagrams for the loosened Collatz graph</a>, <a href="/math/matrix_mortality/negative_half/#result">A Full Dyadic Orbit</a>, <a href="/math/matrix_mortality/six_runs/#flats">Integer Flats in Parabolic Powers</a>, <a href="/math/matrix_mortality/mixed_slopes/#result">Mixed Slopes and Complete Digits</a>, <a href="/math/matrix_mortality/extremal_words/#search">Subexponential search without a block certificate</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#result">Shortcut-Collatz incidence</a>, <a href="/math/matrix_mortality/shortcut_collatz_incidence/#mortality-compiler">Rank-two incidence compiler</a></dd>
                   </div>
                 </dl>
               </li>
@@ -770,6 +771,21 @@
               <h3 id="theorems">Other Theorems and Earlier Bounds<a class="fragment-link" href="#theorems" aria-label="Link to this section">#</a></h3>
               <p>The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.</p>
               <ol class="module-grid">
+              <li class="module-node" data-node-id="mm/fuse-budget">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/fuse_budget/#result"><b>A Global Budget for Reciprocal Gaps</b></a>
+                </p>
+                <p class="module-summary">For the two count-mask letters, a single lower bound on the final score makes reachability decidable on positive fractions from an odd denominator. Each mask pays for extra gaps anywhere in the word.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">Two-generator projective incidence</a></dd>
+                  </div>
+                </dl>
+              </li>
               <li class="module-node" data-node-id="mm/clock-glint">
                 <p class="module-kind">
                   <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
@@ -1075,6 +1091,27 @@
                   <a href="/math/matrix_mortality/parity_shears/#result"><b>Two Positive Shears at All Heights</b></a>
                 </p>
                 <p class="module-summary">For addition of one and a lower shear of step 2/N, parity of the denominator classifies positive orbits at odd multiples of ten specified bases. All endpoint signs are decided.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/five_halves/#result">The Reciprocal Five Halves</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/five-halves">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/five_halves/#result"><b>The Reciprocal Five Halves</b></a>
+                </p>
+                <p class="module-summary">Adding one and dividing five halves by the input connect all positive rationals. For shears with steps 1 and 2/N the parity test holds at every odd multiple of five.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/parity_shears/#result">Two Positive Shears at All Heights</a></dd>
+                  </div>
+                </dl>
               </li>
               <li class="module-node" data-node-id="mm/prime-depth">
                 <p class="module-kind">

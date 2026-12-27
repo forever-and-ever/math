@@ -245,7 +245,12 @@ height restriction at p = 2 for q divisible by at least one of
 7, 9, 11, 13, 17, 19, 23, 25, 29, 31. The only finite label
 is denominator parity. After adjoining q/(2x), use a real
 interval descent to leave one and a congruence descent to
-reach it. At q = 5 the trip to one remains the obstacle.
+reach it. [D2-D60](SALVAGE.md#d2-d60-the-reciprocal-five-halves)
+also settles q divisible by **five**, by keeping a whole ball
+out of the induction and taking convex combinations of prices.
+At large prime q, try making a column divisible after one cheap
+positive word in the integral shears of steps 1 and 2. Can
+all but boundedly many directions be covered this way?
 
 [D2-D55](SALVAGE.md#d2-d55-prime-depth) works at **every**
 numerator and all heights when the denominator contains a
@@ -268,9 +273,11 @@ denominator try divisors of a shift instead.
 nonnegative integral matrices of Γ₁(m) in one chart, even
 though the monoid needs infinitely many internal generators
 for m ≥ 2. A test of integrality alone can enforce any fixed
-number of independent count equalities. If a binary monoid
-contains the positive part of a principal subgroup, does one
-crossing of the cone force both inverse letters?
+number of independent count equalities. By
+[D2-D59](SALVAGE.md#d2-d59-almost-all-local-hits), if a binary
+monoid contains the strictly positive part of a principal
+subgroup, one trip from the positive to the negative ray
+forces both inverse letters.
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families
@@ -505,9 +512,13 @@ as a compulsory run of additions. At a fixed pair of integer
 matrices, an arbitrary ultimately periodic set of pair counts can
 pass the run. The order of the singles and pairs survives as an
 affine bias. One endpoint can even force a prescribed order, with
-no other word or duration hitting. The unresolved step is to feed
-the remaining point back as a reading of unbounded duration: a
-mask tests an existing count but does not create a larger one.
+no other word or duration hitting. But
+[D2-D61](SALVAGE.md#d2-d61-a-global-gap-budget) rules out simply
+feeding the residue into the next mask. A pulse pays even for
+2k+2 extra arbitrary gaps per k-pair mask, pooled globally.
+An unrestricted simulation would have to force a deficit beyond
+every computable budget on the best witness. Can cheap gaps
+recover that much height without failing at the other end?
 
 In reverse, 3/2 and 4/3 move the exponents of two and three at different
 rates. Store both counters in one exponent. Transfer the load in groups

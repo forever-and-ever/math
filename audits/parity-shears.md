@@ -35,6 +35,9 @@ either pair and **any** third letter of rank one give a decidable
 mortality problem. Test the image of that letter against its
 kernel. Include the empty intervening word.
 
+[The reciprocal five halves](five-halves.md) extends both tests
+from odd multiples of 25 to all odd multiples of five.
+
 The [growing box theorem](same-sign.md) works with arbitrary
 numerator but controls endpoint heights. Here a descent using
 real intervals and another using congruences meet at one.

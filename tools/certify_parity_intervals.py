@@ -74,7 +74,7 @@ def sweep(q: int, left: Fraction, slope: int) -> Fraction:
                 if k >= 1 and depth > 1 and cap > best:
                     search(t, u, min(k - 1, q // 2), cap, depth - 1)
 
-    for depth in range(1, 4):
+    for depth in range(1, 9):
         search(a0, b0, q // 2, bound, depth)
         if best > 0:
             return left + best / a0[0]
@@ -93,5 +93,5 @@ def cover(q: int) -> int:
 
 
 if __name__ == "__main__":
-    for base in (7, 9, 11, 13, 17, 19, 23, 25, 29, 31):
+    for base in (5, 7, 9, 11, 13, 17, 19, 23, 25, 29, 31):
         print(f"{base}: {cover(base)} open intervals")

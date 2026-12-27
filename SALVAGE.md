@@ -575,6 +575,8 @@ file owns the mathematical stock.
 | [`D2-D57`](#d2-d57-two-boundaries) | decidable stratum | price test using two denominator boundaries; contracting slope p/2ᵐ and product two decided for every odd p through nineteen | formalized bounds and 9/16; audited with finite covers | active |
 | [`D2-D58`](#d2-d58-divisor-ratios) | decidable stratum | signs and residues decide all endpoints at once for two positive shears at almost every denominator for each fixed numerator | audited; collision sum, factorization and descent calculations formalized | active |
 | [`D2-D59`](#d2-d59-almost-all-local-hits) | decidable stratum | almost all compatible local hits with bounded primitive determinant and one crossing force every global compatible hit under the same bound | audited; gap selection, common frame, walk and coset cut formalized | active |
+| [`D2-D60`](#d2-d60-the-reciprocal-five-halves) | decidable stratum | addition and the reciprocal five halves connect every pair of positive rationals; signs and parity decide the shears at odd multiples of five | audited; price rules, stops and forward induction formalized | active |
+| [`D2-D61`](#d2-d61-a-global-gap-budget) | decidable stratum | a single final score bounds all heights in the count-mask pair, even with arbitrary gaps on credit | audited; local inequalities and two-exponent cut formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25550,8 +25552,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   deep congruence to minus one by adding two, then choose how
   to leave a neighbourhood of one for a cheap continuation.
 - Next: Replace the covers by a uniform argument for large
-  prime denominators. Does every positive rational reach one
-  under addition and 5/(2x)?
+  prime denominators. [D2-D60](#d2-d60-the-reciprocal-five-halves)
+  settles five by changing which points count as stops.
 - Artifacts: [Proof](audits/parity-shears.md),
   [Lean](MatrixMortality/ParityShears.lean),
   [intervals](tools/certify_parity_intervals.py),
@@ -25661,6 +25663,48 @@ Astra 6.3, elicited by @eternalism_4eva.
   instead of the path?
 - Artifacts: [Proof](audits/local-hits.md),
   [Lean](MatrixMortality/LocalHits.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D60: The reciprocal five halves
+
+- Kind: decidable stratum.
+- Evidence: audited; price rules, exact loops and induction
+  from a cover formalized. Both covers checked outside Lean.
+- Disposition: active.
+- Scope: Every positive rational communicates with one under
+  addition of one and 5/(2x). The full orbit tests of D2-D54
+  hold at every odd multiple of five.
+- Use: Avoid a difficult residue class by not permitting any
+  stops in it. At one, choose a loop according to the real
+  side. Price a strategy rather than one word: then the price
+  sets are convex, making intersection after digit loss viable.
+- Next: Seek a uniform supply of short shear words for all
+  prime denominators, or put the method to work at three.
+- Artifacts: [Proof](audits/five-halves.md),
+  [Lean](MatrixMortality/FiveHalves.lean),
+  [intervals](tools/certify_parity_intervals.py),
+  [prices](tools/certify_five_halves.rs).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D61: A global gap budget
+
+- Kind: decidable stratum.
+- Evidence: audited; normalized inequalities and two-exponent
+  cut formalized.
+- Disposition: active.
+- Scope: Addition of one and 13545/(41+64x), positive rational
+  source with odd denominator, positive target. A lower bound
+  on the final product of gap prices suffices for a finite
+  search, even with a regular restriction. The bound need not
+  hold on any proper prefix.
+- Use: Each count mask of D2-S39 with k pairs pays for 2k+2
+  extra arbitrary gaps, pooled across readings. No reduction
+  to unrestricted hits can have even one such witness on every
+  yes input, even with a further computable budget.
+- Next: Can a long string of cheap gaps avoid dyadic rejection
+  and the odd-prime cancellations at the opposite end?
+- Artifacts: [Proof](audits/fuse-budget.md),
+  [Lean](MatrixMortality/FuseBudget.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
@@ -26334,8 +26378,9 @@ it need not make every permitted count reach the source.
 **Use:** simultaneous duration, multiplicity and order tests
 with no external word constraint.
 
-**Next:** turn the residual bias into a growing clock input
-without a separately supplied list of future readings.
+**Next:** [D2-D61](#d2-d61-a-global-gap-budget) rules out
+feedback through the same masks alone. A simulation must also
+profit from gaps outside them.
 
 **Artifacts:** [argument](audits/count-mask.md),
 [language](MatrixMortality/FuseLanguage.lean),

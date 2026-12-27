@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Global Budget for Reciprocal Gaps">
+  <meta property="og:type" content="article">
+  <title>A Global Budget for Reciprocal Gaps | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Global Budget for Reciprocal Gaps</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Two matrices can check a count and hand a rational number to the next check. Why not keep going until a simulated machine halts?</strong>
+      <p>For the count mask, the long run that enforces a test also bounds the size of the next input. Even with arbitrary intervening moves, one inequality on the entire word guarantees a finite search.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#reader">Reading a count</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A decision with one final test</a></li>
+        <li><a href="#feedback">How far the payment reaches</a></li>
+        <li><a href="#peak">Why a final score bounds every peak</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="reader">Reading a count<a class="fragment-link" href="#reader" aria-label="Link to this section">#</a></h3>
+          <p>Take the two moves</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"/><mi>F</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>13545</mn><mrow><mn>41</mn><mo>+</mo><mn>64</mn><mi>x</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Write <math><mo>[</mo><mi>j</mi><mo>]</mo><mo>=</mo><mi>F</mi><msup><mi>T</mi><mrow><mi>j</mi></mrow></msup></math>. In a matrix product this means add <math><mi>j</mi></math> first and then apply <math><mi>F</mi></math>. Any product consists of some of these gaps, with a possible run of additions at the left.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/count-mask.md">count mask</a> uses two tiles. One occupies a single gap of length 210. The other occupies two gaps, 82 and zero. You can ask that the tiles occupy a given number of gaps in total and that the number of double tiles be in a prescribed ultimately periodic set. The target forces the test even though every binary word is allowed.</p>
+          <p>The test works by requiring a very long run of additions. Each double tile multiplies the scale of that run by 16641. Once the run has been read, a further rational target remembers the order of the tiles.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A decision with one final test<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Start at a positive fraction with odd denominator. Give each piece of a gap string a price. A tile has price one. A pair <math><mo>[</mo><mn>211</mn><mo>]</mo><mo>[</mo><mi>j</mi><mo>]</mo></math> has price <math><mn>105</mn><mo>+</mo><mn>64</mn><mi>j</mi></math>. Any other gap, or any gap you prefer to price separately, gets the following price:</p>
+          <div class="formula"><math display="block"><mi>c</mi><mo>=</mo><mo>(</mo><mn>105</mn><mo>+</mo><mn>64</mn><mi>j</mi><mo>)</mo><mo>/</mo><mn>13545</mn><mo>,</mo><mspace width="1.5em"/><mi>s</mi><mo>=</mo><mo>{</mo><mtable><mtr><mtd><mi>c</mi></mtd><mtd><mi>c</mi><mo>≤</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn><mo>+</mo><mo>(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>4</mn></mtd><mtd><mi>c</mi><mo>≥</mo><mn>1</mn></mtd></mtr></mtable></math></div>
+          <p>Multiply the prices. Ignore any leftover additions at the left. Given a positive rational target, we can decide whether some word gets there with a score of at least one. We can also use <em>any positive rational threshold at most one</em> and impose a finite automaton.</p>
+          <p>Only the final score matters. An arbitrarily low intermediate score is allowed.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="feedback">How far the payment reaches<a class="fragment-link" href="#feedback" aria-label="Link to this section">#</a></h3>
+          <p>A mask with <math><mi>k</mi></math> double tiles ends in <math><mo>[</mo><mn>211</mn><mo>]</mo><mo>[</mo><mi>J</mi><mo>]</mo><mo>[</mo><mn>4</mn><mo>]</mo></math>, where <math><mi>J</mi><mo>≥</mo><mn>10000</mn><mo>·</mo><msup><mn>16641</mn><mrow><mi>k</mi></mrow></msup></math>. Reading it backwards from the target reduces the denominator by more than a factor of 16000, even for <math><mi>k</mi><mo>=</mo><mn>0</mn></math>.</p>
+          <p>It also earns enough to cover <math><mn>2</mn><mi>k</mi><mo>+</mo><mn>2</mn></math> extra gaps of <em>any</em> lengths. These can be spent anywhere between intact pieces, even in other tests. If every yes instance of an unrestricted simulation had even one witness within that allowance, the simulation would be decidable.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="peak">Why a final score bounds every peak<a class="fragment-link" href="#peak" aria-label="Link to this section">#</a></h3>
+          <p>Measure a fraction with a height close to its denominator. A small change of slope at one is important: inexpensive moves leave a little more height than their price promises. That gives two estimates with slightly different exponents.</p>
+          <p>Cut a successful word anywhere between pieces. Let <math><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi></math> be the heights at the start, cut and finish in time order, and <math><mi>s</mi></math> the score up to the cut. At threshold one we get</p>
+          <div class="formula"><math display="block"><msup><mi>X</mi><mrow><mn>3600</mn></mrow></msup><msup><mi>s</mi><mrow><mn>3599</mn></mrow></msup><mo>≤</mo><msup><mi>Y</mi><mrow><mn>3600</mn></mrow></msup><mo>≤</mo><msup><mi>Z</mi><mrow><mn>3600</mn></mrow></msup><msup><mi>s</mi><mrow><mn>3598</mn></mrow></msup><mo>.</mo></math></div>
+          <p>The exponents on the two sides differ by just one. Cancel the common power to bound <math><mi>s</mi></math>. Put that bound back on the right and it bounds the height at the cut. The remaining search is finite.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/fuse-budget.md">proof</a> gives the potential, algorithm and scope of the obstruction. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/FuseBudget.lean">Lean checks</a> the normalized inequalities and the bound at a cut. The arithmetic of cancellation and the finite search are on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

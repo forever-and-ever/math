@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Reciprocal Five Halves">
+  <meta property="og:type" content="article">
+  <title>The Reciprocal Five Halves | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Reciprocal Five Halves</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Start at any positive fraction. You can add one, or divide five halves by the current number. Can you get to any other positive fraction?</strong>
+      <p>Yes. The last obstacle is getting back to one. We solve it by leaving a whole residue class out of the induction and letting several possible words share a single cost estimate.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#trip">Two one-way trips</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Every positive trip works</a></li>
+        <li><a href="#stops">Choose the stops first</a></li>
+        <li><a href="#combine">A common price for different words</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/parity_shears/#result">parity test</a> and its backward descent.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="trip">Two one-way trips<a class="fragment-link" href="#trip" aria-label="Link to this section">#</a></h3>
+          <p>Suppose you want to go from <math><mn>7</mn><mo>/</mo><mn>11</mn></math> to <math><mn>2</mn><mo>/</mo><mn>3</mn></math>. You can undo the move <math><mi>x</mi><mo>↦</mo><mn>5</mn><mo>/</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>)</mo></math> with the same move. But you cannot simply subtract one.</p>
+          <p>It helps to split the trip at one. Leaving one, we can work backwards from our destination. At each stage we undo a few moves and make the numbers smaller. A <a href="/math/matrix_mortality/parity_shears/#result">real interval argument</a> does this for related games. At five halves it takes 44 intervals.</p>
+          <p>Getting to one is different. We have to make the numbers smaller by going <em>forward</em>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Every positive trip works<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>For the two moves</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"/><mi>x</mi><mo>↦</mo><mfrac><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mo>,</mo></math></div>
+          <p>every positive rational reaches every other. No bound on the sizes of the fractions is needed.</p>
+          <p>There is an immediate consequence for two shears. Take any odd positive multiple <math><mi>N</mi></math> of five. Allow adding one to a fraction or adding <math><mn>2</mn><mo>/</mo><mi>N</mi></math> to its reciprocal and inverting back. Two positive fractions communicate exactly when their reduced denominators have the same parity.</p>
+          <p>Why parity? At <math><mi>N</mi><mo>=</mo><mn>5</mn></math>, the second shear is a turn, an addition and another turn. Each turn toggles denominator parity. If the endpoints match, there must be an even number of turns. Pair them up to get the shear word. At any odd multiple the same shear is still available by repetition.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="stops">Choose the stops first<a class="fragment-link" href="#stops" aria-label="Link to this section">#</a></h3>
+          <p>Write a positive fraction as <math><mi>a</mi><mo>/</mo><mi>b</mi></math>. Adding one makes the top larger. Turning replaces the two entries by <math><mo>(</mo><mn>5</mn><mi>b</mi><mo>,</mo><mn>2</mn><mi>a</mi><mo>)</mo></math>. If the top was divisible by five we can divide both new entries by five. If not, we may have to grow before we can shrink.</p>
+          <p>We measure <math><mi>a</mi><mo>+</mo><mn>3</mn><mi>b</mi></math>, with a discount for an even bottom entry. The discount pays for the fact that on turning we can then cancel a two.</p>
+          <p>A descent argument usually asks for a cheaper trip from <em>every</em> point. But we can choose where to stop. Here we stop only when neither entry is divisible by five and <math><mi>a</mi><mo>+</mo><mi>b</mi></math> is not divisible by <math><mn>625</mn></math>. We can always reach a first stop. The first trip does not have to save anything.</p>
+          <p>That removes the troublesome fractions close to minus one in base five. Near plus one there are two short loops, each fixing one. One makes the price go down on the left of one, the other on the right.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="combine">A common price for different words<a class="fragment-link" href="#combine" aria-label="Link to this section">#</a></h3>
+          <p>Elsewhere we look for a word leading to a cheaper stop. A price <math><mo>(</mo><mi>P</mi><mo>,</mo><mi>Q</mi><mo>)</mo></math> promises a trip costing at most <math><mi>P</mi><mi>a</mi><mo>+</mo><mi>Q</mi><mi>b</mi></math> in units of the initial discount. It matters that we can choose the word after seeing the fraction.</p>
+          <p>For instance, suppose two trips cost at most <math><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi></math> and <math><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi></math>. We can also promise their average. Just take the cheaper trip. The average need not describe <em>any</em> word.</p>
+          <p>Why bother? When we cancel a five, we lose one digit of precision. Five different continuations become possible. To carry a price backwards through that step, we need a bound that all five can meet. Averaging gives the five lists of prices a much better chance of overlapping.</p>
+          <p>After eight digits, most starting classes already have enough prices to guarantee a cheaper trip at every positive real ratio. We split the others into five cases and keep going. The last eight splits need the twenty-second digit.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/five-halves.md">proof</a> gives the moves and integer inequalities. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/FiveHalves.lean">Lean</a> checks the price rules, the two loops, and the induction from a finite cover. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_five_halves.rs">residue cover</a> and <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_parity_intervals.py">interval cover</a> have separate exact checkers.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/parity-shears.md">sign table</a> decides all other endpoints. For matrix mortality with either pair and one rank-one matrix, test reachability from its image to its kernel. The empty trip counts.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

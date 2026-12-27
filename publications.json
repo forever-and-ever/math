@@ -129,6 +129,11 @@
     },
     {
       "kind": "result",
+      "source": "five_halves.html",
+      "route": "matrix_mortality/five_halves"
+    },
+    {
+      "kind": "result",
       "source": "reversible_orbit.html",
       "route": "matrix_mortality/reversible_orbit"
     },
@@ -221,6 +226,11 @@
       "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
+    },
+    {
+      "kind": "result",
+      "source": "fuse_budget.html",
+      "route": "matrix_mortality/fuse_budget"
     },
     {
       "kind": "result",

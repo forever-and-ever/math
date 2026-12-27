@@ -319,6 +319,21 @@
       "relations": []
     },
     {
+      "id": "mm/fuse-budget",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Global Budget for Reciprocal Gaps",
+      "summary": "For the two count-mask letters, a single lower bound on the final score makes reachability decidable on positive fractions from an odd denominator. Each mask pays for extra gaps anywhere in the word.",
+      "href": "/math/matrix_mortality/fuse_budget/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-glint",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -613,6 +628,21 @@
       "summary": "For addition of one and a lower shear of step 2/N, parity of the denominator classifies positive orbits at odd multiples of ten specified bases. All endpoint signs are decided.",
       "href": "/math/matrix_mortality/parity_shears/#result",
       "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/five-halves",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "The Reciprocal Five Halves",
+      "summary": "Adding one and dividing five halves by the input connect all positive rationals. For shears with steps 1 and 2/N the parity test holds at every odd multiple of five.",
+      "href": "/math/matrix_mortality/five_halves/#result",
+      "requires": [
+        "mm/parity-shears"
+      ],
       "relations": []
     },
     {
@@ -1654,6 +1684,7 @@
       "title": "Other Theorems and Earlier Bounds",
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
+        "mm/fuse-budget",
         "mm/clock-glint",
         "mm/clock-volley",
         "mm/convex-clock",
@@ -1674,6 +1705,7 @@
         "mm/opposite-shears",
         "mm/same-sign",
         "mm/parity-shears",
+        "mm/five-halves",
         "mm/prime-depth",
         "mm/squarefree-shears",
         "mm/divisor-ratios",

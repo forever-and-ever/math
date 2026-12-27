@@ -80,7 +80,7 @@ uv run --script tools/scour_source.py
 
 for certificate in certify_exceptional_reciprocals certify_loosened_collatz \
   certify_signed_cover certify_ternary_landing certify_twin_addresses \
-  certify_parity_shears; do
+  certify_parity_shears certify_five_halves; do
   rustfmt --edition 2021 --check "tools/$certificate.rs"
   rustc --edition 2021 -D warnings -C opt-level=2 -C overflow-checks=yes \
     "tools/$certificate.rs" -o "$SCRATCH/$certificate"

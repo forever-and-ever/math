@@ -11,6 +11,9 @@ the order of the tiles is still available as a rational number.
 In the single-count case an endpoint can prescribe their entire
 order: exactly one word hits, at exactly one duration.
 
+[A global budget](fuse-budget.md) bounds the height at every
+reading, even with additional gaps between tests.
+
 ## Language
 
 Use the maps
