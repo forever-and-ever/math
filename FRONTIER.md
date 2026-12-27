@@ -157,11 +157,15 @@ an effective Presburger test. A point hit need not give that bound.
 [D2-O28](SALVAGE.md#d2-o28-binary-walks) blocks a different way
 of importing the marked walk: balanced legal paths are decidable at
 a directed prime by sorting the marks on either side of a single turn.
-Without one, any ending can approximate an exact hit simultaneously
-at any finite set of primes. Thus a binary adaptation cannot rely
-both on sitewise cancellation and on local rejection of every
-forbidden suffix. Exact, nonlocal rejection or numerical carries
-would escape this argument.
+[D2-S60](audits/turn-gap.md) isolates the extra real turn allowed
+by a reversing letter: a dilation repeated on either side of a
+shifted reciprocal. [D2-O38](SALVAGE.md#d2-o38-the-extra-turn)
+handles that detour with local carrying. Either compute all legal
+hit counts as a semilinear set or approximate every raw hit with
+arbitrary beginnings and endings, even observing the real place,
+finitely many primes and a compact group label together. To escape,
+try exact nonlocal rejection or carries that cannot be attached
+to the original marks by a bounded list of local changes.
 
 [D2-D20](SALVAGE.md#d2-d20-spectral-height) characterizes a uniform
 height bound on **all walks** for a strictly positive pair without

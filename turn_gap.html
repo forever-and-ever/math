@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Extra Turn in a Binary Walk">
+  <meta property="og:type" content="article">
+  <title>The Extra Turn in a Binary Walk | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Extra Turn in a Binary Walk</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can two matrices enforce a computation by cancelling marks?</strong>
+      <p>For a graph of affine moves on two rational projectivities, suppose every successful path cancels its marks site by site. We can either compute all successful edge counts or prove that no choice of the two ends of a word spoils local approximation to a hit. The tests can use the real line, finitely many primes and a compact group label together. Reversing orientation gives one exceptional way to turn back. Rational carrying handles it.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#marks">How a walk checks itself</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Counts or arbitrary ends</a></li>
+        <li><a href="#turn">The only extra turn</a></li>
+        <li><a href="#carry">Three marks replace two runs</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/rational_bands/#result">two-gap argument</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="marks">How a walk checks itself<a class="fragment-link" href="#marks" aria-label="Link to this section">#</a></h3>
+          <p>In the <a href="/math/matrix_mortality/collatz_group/#result">group of Collatz predecessors</a>, a finite graph can direct a walk that writes and erases marks. The need to cancel every mark in its own place can enforce an undecidable computation. The question here is whether two matrices could also enforce the graph.</p>
+          <p>Take two invertible rational projectivities with no common finite nonempty invariant set over the algebraic closure. Each graph edge spells a word on them. Choose coordinates at each vertex so that every edge acts as</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mi>μ</mi><mo>(</mo><mi>d</mi><mo>)</mo><mi>z</mi><mo>+</mo><mi>b</mi><mo>.</mo></math></div>
+          <p>Here <math><mi>d</mi></math> gives a displacement on an integer lattice. The map <math><mi>μ</mi></math> converts addition of displacements to multiplication of positive rational scales. At the new site <math><mi>s</mi></math> write the mark <math><mi>b</mi></math>. Its numerical contribution is <math><mi>b</mi><mo>/</mo><mi>μ</mi><mo>(</mo><mi>s</mi><mo>)</mo></math>. We may instead place a finite pattern with the same value nearby. Each occurrence may choose from a fixed finite menu.</p>
+          <p>Include the input at the start and minus the target at the end, both finite in their charts. The word hits just when the total value is zero. We require that on every legal hit some marking <em>cancels at every site</em>. This is a promise on the graph, not a rule for the unrestricted words.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Counts or arbitrary ends<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>An algorithm gives at least one of these conclusions:</p>
+          <ol><li>The vectors counting the uses of each edge on legal hits form a computable finite union of translates of finitely generated additive monoids.</li><li>For any raw word and any rational starting point, prescribe an arbitrary beginning and ending instead. Some word between these ends gives as close an approximation as desired to the original image, simultaneously over the reals and at any finite list of primes. Even the product of labels on the letters in a compact group can be approximated at the same time. In a finite group it can be kept exactly.</li></ol>
+          <p>In the first case we can decide whether a legal path hits. In the second, rejecting even one prescribed pair of ends by these local observations is impossible on a hit. So the marked walk cannot establish undecidability by this method. Exact rejection with no local witness is a different question.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="turn">The only extra turn<a class="fragment-link" href="#turn" aria-label="Link to this section">#</a></h3>
+          <p>Track the point at infinity of each chart. The hard case is a path carrying the attracting fixed point of a loop to the repelling fixed point of another. Either end may also be a parabolic fixed point, but not both.</p>
+          <p><strong>Real bridge theorem.</strong> For two real projectivities without a finite nonempty invariant set, such a bridge implies that the monoid is a group, every forward orbit is dense, or the letters in suitable coordinates are</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>↦</mo><mi>λ</mi><mi>x</mi><mo>,</mo><mspace width="1.5em"/><mi>x</mi><mo>↦</mo><mi>c</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo><mo>,</mo><mspace width="1.5em"/><mi>λ</mi><mo>&gt;</mo><mn>1</mn><mo>,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>Indeed, in a proper minimal closed set mark the two loops and the bridge. Reading backwards must offer a choice: a deterministic return cannot change the sign of the mean log derivative. Two separate gaps could then be kept apart indefinitely. Recurrence would give a word trapping two disjoint closed arcs, which is impossible for the infinite-order moves used here. There must be a common invariant arc. Following its endpoints forces the displayed pair.</p>
+          <p>Here the dilation attracts at infinity and repels at zero. The other letter takes infinity straight to zero. We can repeat the dilation before and after this turn.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="carry">Three marks replace two runs<a class="fragment-link" href="#carry" aria-label="Link to this section">#</a></h3>
+          <p>Without the detour there are two lists of marks, one read from either end. A height decreases on every cycle of each reading. Finite queues suffice to sort the lists by height, and a match requires equal displacements between consecutive surviving marks.</p>
+          <p>The extra turn puts two unbounded runs between the lists. In the chart at zero use the reciprocal coordinate. Divide the translation of the middle by its slope: only three terms survive. Replacing the two runs by these three marks may spoil cancellation, but only along a strip of bounded width around one line of scales.</p>
+          <p>Move the strip onto its axis. Its total value is zero in a rational base <math><mi>P</mi><mo>/</mo><mi>Q</mi><mo>&gt;</mo><mn>1</mn></math> in lowest terms. After clearing a common denominator, the digits are bounded integers. Carrying replaces <math><mi>P</mi></math> units here by <math><mi>Q</mi></math> units one step up. The carries are integral and bounded, and a carry shrinks strictly across a zero. Thus every transfer sits near an actual mark. Offer each mark a finite list of such corrections and the two-list test works again.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/turn-gap.md">The extra turn</a> proves both results, using the <a href="https://github.com/forever-and-ever/math/blob/main/audits/binary-walks.md">prime and sorting arguments</a>. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TurnGap.lean">cycle comparison and parabolic estimate</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/EndLabels.lean">compact labels for minimal actions</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/StripCarry.lean">local carry equivalence</a>. The real classification and algorithms are on paper.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -356,6 +356,19 @@ The Presburger algorithms, sign ordering, application to arbitrary
 finite sets of primes and control obstruction are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the extra turn](audits/turn-gap.md),
+[TurnGap](MatrixMortality/TurnGap.lean) compares log derivative
+sums on forced circuits and gives the parabolic escape estimate.
+[EndLabels.both_ends](MatrixMortality/EndLabels.lean) preserves
+joint approximation with a compact group label under arbitrary
+prescribed end factors for a compact minimal action by continuous
+surjections. [StripCarry.local_iff](MatrixMortality/StripCarry.lean)
+characterizes numerical cancellation in a rational radix greater
+than one by bounded integer carries placed near nonzero digits.
+The reduction to these lemmas, the real classification and the
+semilinear count algorithm are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [binary transit](audits/binary-transit.md),
 [BinaryWindow](MatrixMortality/BinaryWindow.lean) proves that every
 nonzero doubling orbit at odd denominator meets one of three windows.

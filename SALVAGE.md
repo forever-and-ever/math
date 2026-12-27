@@ -593,6 +593,8 @@ file owns the mathematical stock.
 | [`D2-O27`](#d2-o27-real-separation) | obstruction | separation at the compact period rules out clock programs even if the first real images overlap | audited; formalized core | active |
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
+| [`D2-S60`](#d2-s60-a-real-bridge) | structure theorem | an attractor-to-repeller passage forces a group, dense real orbits or a dilation and a shifted reciprocal | audited; circuit and parabolic estimates formalized | active |
+| [`D2-O38`](#d2-o38-the-extra-turn) | obstruction | balanced binary walks have semilinear hit counts or allow arbitrary ends in simultaneous local tests, for either orientation | audited; compact labels and local carrying formalized | active |
 | [`D2-O37`](#d2-o37-a-reciprocal-with-no-successor) | obstruction | on the two-count pair a whole class of coefficients forbids even one further reciprocal transfer | normalized exclusion formalized; audited | active |
 | [`D2-O36`](#d2-o36-six-delays) | obstruction | the six-delay trade from two to three forces reduced shear numerator one even with arbitrary bridges | formalized valuation contradictions; audited | active |
 | [`D2-O35`](#d2-o35-equal-rows) | obstruction | for one clock on shears, numerator primes bound a simulation’s delay count and register complexity via tied subset sums | formalized peak estimate and weighted return; audited | active |
@@ -25963,8 +25965,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   case every ending survives local tests on a yes instance for a
   nonelementary pair. This prevents a direct binary compression of
   the marked walk, not arbitrary binary computations.
-- Next: exploit numerical carries in a legal walk, or replace local
-  rejection by a global exact test.
+- Next: D2-O38 also covers bounded corrections per occurrence and
+  the real place in either orientation. Try a global exact test.
 - Artifacts: [proof and hypotheses](audits/binary-walks.md),
   [bridge](MatrixMortality/PrimeReturn.lean),
   [ordered displacement test](MatrixMortality/MarkRows.lean),
@@ -25987,6 +25989,44 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/height-peaks.md#two-explicit-pairs),
   [unique hit](MatrixMortality/PeakWord.lean),
   [height excursion](MatrixMortality/PeakForced.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S60: A real bridge
+
+- Kind: structure theorem.
+- Evidence: audited; circuit and parabolic estimates formalized.
+- Disposition: active.
+- Scope: two real projectivities without a finite invariant set.
+  A word from an attracting to a repelling fixed point of infinite
+  order words (one may be parabolic instead) implies a group,
+  all real orbits dense, or the pair λx, c/(1+x) for λ > 1, c > 0.
+- Use: every exceptional passage has only one reversing step.
+  In inverse order a branch can keep gaps separated; parabolic
+  iteration suffices for the separation.
+- Next: at the exceptional pair compare exact positive hits with
+  the full arc in every real orbit closure.
+- Artifacts: [proof](audits/turn-gap.md),
+  [Lean](MatrixMortality/TurnGap.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O38: The extra turn
+
+- Kind: obstruction.
+- Evidence: audited; compact label and carry theorems formalized.
+- Disposition: active.
+- Scope: nonelementary rational binary marked walks of either
+  orientation, allowing finite choices of equivalent mark patterns
+  at each step. Compute all legal hit counts as a semilinear set
+  or force arbitrary ends in the joint closure at the real place,
+  finitely many primes and a compact group of word labels.
+- Use: one reversing step can insert two extra runs between
+  sorted streams. Replace the runs by three marks and clear the
+  remaining line of imbalance with bounded local transfers.
+- Next: can numerical cancellations spread through two independent
+  scales in a binary realization without allowing false hits?
+- Artifacts: [proof](audits/turn-gap.md),
+  [compact labels](MatrixMortality/EndLabels.lean),
+  [local carrying](MatrixMortality/StripCarry.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O37: A reciprocal with no successor

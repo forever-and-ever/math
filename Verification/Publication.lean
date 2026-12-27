@@ -38,6 +38,9 @@ import MatrixMortality.PrimeEscape
 import MatrixMortality.PrimeReturn
 import MatrixMortality.PowerGaps
 import MatrixMortality.MarkRows
+import MatrixMortality.TurnGap
+import MatrixMortality.EndLabels
+import MatrixMortality.StripCarry
 import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.PeakLens

@@ -244,6 +244,11 @@
     },
     {
       "kind": "result",
+      "source": "turn_gap.html",
+      "route": "matrix_mortality/turn_gap"
+    },
+    {
+      "kind": "result",
       "source": "fuse_budget.html",
       "route": "matrix_mortality/fuse_budget"
     },

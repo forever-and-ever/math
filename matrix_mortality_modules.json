@@ -334,6 +334,21 @@
       "relations": []
     },
     {
+      "id": "mm/turn-gap",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "The Extra Turn in a Binary Walk",
+      "summary": "A bridge from attraction to repulsion forces a group, dense real orbits or one exceptional pair. A graph of balanced affine marks on a nonelementary binary pair admits semilinear hit counts or arbitrary ends in simultaneous local approximation.",
+      "href": "/math/matrix_mortality/turn_gap/#result",
+      "requires": [
+        "mm/rational-bands"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-split",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1731,6 +1746,7 @@
       "summary": "The scalar and corner results have their own hypotheses. Earlier mortality proofs remain useful for the restrictions they impose on the matrices.",
       "nodes": [
         "mm/fuse-budget",
+        "mm/turn-gap",
         "mm/clock-split",
         "mm/clock-glint",
         "mm/clock-echo",
