@@ -878,8 +878,13 @@ unbounded pole run. The [finite checks](tools/certify_tripling.py)
 are separate. For [parabolic gaps](audits/parabolic-peaks.md),
 [GapStretch.product](MatrixMortality/GapStretch.lean) multiplies
 the real quadratic gains for arbitrary lists of companion matrices
-of the same positive determinant with real roots. The
-[closed multicone criterion](audits/closed-cones.md), the sharp
+of the same positive determinant with real roots. For
+[reversing gaps](audits/reversing-gaps.md),
+[ReversingGap](MatrixMortality/ReversingGap.lean) proves the
+real trace squeeze, the quadratic identity and its product
+bound for arbitrary symmetric factors with the stated signs,
+and the two trace inductions for the prime-power case. The
+local norm estimate, the [closed multicone criterion](audits/closed-cones.md), the sharp
 thresholds and the decision algorithms are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 

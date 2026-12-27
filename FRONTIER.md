@@ -185,9 +185,13 @@ closed multicones, and separately to a real irrational rotation
 word without a mixed identity. [D2-D66](audits/parabolic-peaks.md)
 decides the bound itself for a parabolic with an orientation-preserving
 partner moving the fixed point. A single bad gap suffices for
-infinite-order partners. With determinant of the opposite sign,
-successive gaps interact: try pairing real gains and recording
-which adjacent factors cancel at each prime.
+infinite-order partners. For a reversing partner
+[D2-D67](audits/reversing-gaps.md) decides the bound with at
+most three tests at a prime power. One full gap B still works
+with several primes: check BAⁿ for every n by a recurrence.
+When the two nearest gaps lose different primes, can a longer
+block play the role of B? At N = 48, k = 8, h = 19, L = 1,
+check two copies of each gap together.
 
 For the dilation and shifted reciprocal in D2-S60 the
 [exact test](audits/bridge-cost.md) needs the numerator of the

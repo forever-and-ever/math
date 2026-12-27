@@ -16,7 +16,7 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>How high must a search for zero products look?</strong>
-      <p>For two rational projectivities preserving a finite union of closed intervals, one spectral criterion characterizes a height bound on every path, assuming no common finite invariant set over the algebraic closure. The bound makes point reachability decidable. Two families have finite tests: a dilation with a shifted reciprocal, and a parabolic with an orientation-preserving partner. On failure some walks have exponentially high peaks; cheaper alternatives may still exist.</p>
+      <p>For two rational projectivities preserving a finite union of closed intervals, one spectral criterion characterizes a height bound on every path, assuming no common finite invariant set over the algebraic closure. The bound makes point reachability decidable. There are finite tests for a dilation with a shifted reciprocal, and for a parabolic with a partner moving its fixed point. For a reversing partner the test requires a coprimality condition, automatic at a prime power. On failure some walks have exponentially high peaks; cheaper alternatives may still exist.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -26,6 +26,7 @@
         <li><a href="#result">What happens at the boundary</a></li>
         <li><a href="#bridge">The dilation test</a></li>
         <li><a href="#gaps">The parabolic test</a></li>
+        <li><a href="#reversing">When the second letter reverses orientation</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proofs">Proofs and verification</a></li>
@@ -68,11 +69,22 @@
           <p>with integral parameters and <math><mi>s</mi><mo>,</mo><mi>D</mi><mo>&gt;</mo><mn>0</mn></math>. If the second letter has infinite order, test just the individual gaps <math><msup><mi>X</mi><mi>i</mi></msup><mi>Y</mi></math> with <math><mi>i</mi><mo>≥</mo><mn>0</mn></math> and <math><mo>|</mo><mi>t</mi><mo>+</mo><mi>i</mi><mi>s</mi><mo>|</mo><mo>&lt;</mo><mi>D</mi><mo>+</mo><mn>1</mn></math>. Each must have real eigenlines and the real factor must be at least the product of all the local factors.</p>
           <p>Why just individual gaps? All the companion matrices expand the same quadratic form <math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>D</mi><msup><mi>y</mi><mn>2</mn></msup></math> by at least the squared spectral radius on its positive cone. These gains multiply. At each prime the possible losses satisfy the reverse inequality. For a finite-order second letter there is <a href="https://github.com/forever-and-ever/math/blob/main/audits/parabolic-peaks.md#4-a-finite-order-second-letter">one test</a> using a chosen power.</p>
         </section>
+        <section class="fragment-section">
+          <h3 id="reversing">When the second letter reverses orientation<a class="fragment-link" href="#reversing" aria-label="Link to this section">#</a></h3>
+          <p>One gap can pass on its own and still cause trouble beside another. For example take translation by five and <math><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>8</mn><mo>/</mo><mi>z</mi></math>. Both <math><mi>Y</mi></math> and <math><mi>X</mi><mi>Y</mi></math> pass with equality. Their product fails, so some walks have exponential peaks.</p>
+          <p>In general choose rational coordinates giving</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>z</mi><mo>+</mo><mi>h</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>k</mi><mo>+</mo><mfrac><mi>N</mi><mrow><mi>L</mi><mi>z</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Take coprime integers <math><mi>h</mi><mo>,</mo><mi>k</mi></math> with <math><mi>h</mi><mo>&gt;</mo><mn>0</mn></math> and a reduced positive fraction <math><mi>N</mi><mo>/</mo><mi>L</mi></math>. <strong>For a prime power numerator or one, at most three tests decide the height bound.</strong></p>
+          <p>Index the gaps <math><msup><mi>X</mi><mi>i</mi></msup><mi>Y</mi></math> by <math><mi>k</mi><mo>+</mo><mi>i</mi><mi>h</mi></math> for nonnegative exponents. An index zero at a positive exponent gives a mixed identity by squaring, hence failure. Ignore a zero at exponent zero. If both signs occur, take the closest index to zero on either side. Otherwise take the first two positive indices.</p>
+          <p>Test those two gaps and their product. Each must have real eigenlines and squared spectral radius at least the determinant modulus times the reduced denominator of trace squared over determinant.</p>
+          <p>Why does that suffice? One selected index is coprime to the numerator. Keep the other gap fixed and replace every remaining gap by the coprime one. This can only lower real growth. Between replacements the fixed gap can repeat arbitrarily often, but two consecutive trace bounds propagate to every repetition. At the prime, a change of basis captures even the cancellation between the gaps.</p>
+          <p>With several primes the <a href="https://github.com/forever-and-ever/math/blob/main/audits/reversing-gaps.md#5-how-many-powers">longer test</a> still terminates if one selected index is coprime to the numerator.</p>
+        </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
-          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/closed-cones.md">Closed multicones and rotations</a> is an ordinary proof. For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/bridge-cost.md">dilation criterion</a> Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BridgeCost.lean">weighted content and real growth</a>. For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/parabolic-peaks.md">parabolic criterion</a> Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapStretch.lean">multiplication of the quadratic gains</a>.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/closed-cones.md">Closed multicones and rotations</a> is an ordinary proof. For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/bridge-cost.md">dilation criterion</a> Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BridgeCost.lean">weighted content and real growth</a>. For the <a href="https://github.com/forever-and-ever/math/blob/main/audits/parabolic-peaks.md">parabolic criterion</a> Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapStretch.lean">multiplication of the quadratic gains</a>. For <a href="https://github.com/forever-and-ever/math/blob/main/audits/reversing-gaps.md">reversing gaps</a> Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReversingGap.lean">real inequalities and trace inductions</a>.</p>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
         </section>
       </details>

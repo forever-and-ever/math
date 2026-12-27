@@ -356,7 +356,7 @@
       "assurance": "audited",
       "status": "established",
       "title": "Height Peaks and the Edge of an Interval",
-      "summary": "A spectral criterion for height control on closed multicones, with exact finite tests for a dilation with a shifted reciprocal and a parabolic with an orientation-preserving partner.",
+      "summary": "A spectral criterion for height control on closed multicones. Finite tests cover a dilation with a shifted reciprocal and a parabolic with a partner moving its fixed point, subject to a coprimality condition in the reversing case.",
       "href": "/math/matrix_mortality/closed_cones/#result",
       "requires": [
         "mm/turn-gap"

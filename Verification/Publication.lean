@@ -43,6 +43,7 @@ import MatrixMortality.EndLabels
 import MatrixMortality.StripCarry
 import MatrixMortality.BridgeCost
 import MatrixMortality.GapStretch
+import MatrixMortality.ReversingGap
 import MatrixMortality.Tripling
 import MatrixMortality.ParabolicDial
 import MatrixMortality.DialLatch

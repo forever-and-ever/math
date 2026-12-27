@@ -582,6 +582,7 @@ file owns the mathematical stock.
 | [`D2-D64`](#d2-d64-tripling) | decidable stratum | tripling and the shifted reciprocal connect every pair of positive rationals | audited with finite covers; induction formalized | active |
 | [`D2-D65`](#d2-d65-closed-multicones) | decidable stratum | spectral characterization of height control for closed multicones or an infinite elliptic word without a mixed identity | audited | active |
 | [`D2-D66`](#d2-d66-a-parabolic-height-test) | decidable stratum | finite uniform height test for a parabolic and an orientation-preserving partner moving the fixed point | audited; quadratic gains formalized | active |
+| [`D2-D67`](#d2-d67-reversing-gaps) | decidable stratum | at most three height tests for a translation and a reversing partner with prime-power reciprocal numerator | audited; real gains and recurrence formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25805,10 +25806,30 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: in companion coordinates the real gains on a single
   quadratic form multiply; the local costs are submultiplicative.
   For a finite-order second letter a single extremal power suffices.
-- Next: a reversing second letter changes the signature. Test
-  adjacent pairs, retaining cancellations of local costs.
+- Next: D2-D67 treats reversing partners with one full gap.
 - Artifacts: [proof](audits/parabolic-peaks.md),
   [Lean](MatrixMortality/GapStretch.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D67: Reversing gaps
+
+- Kind: decidable stratum.
+- Evidence: audited; real replacement inequality, quadratic
+  gains and recurrence bounds formalized.
+- Disposition: active.
+- Scope: translation by h and z ↦ k + (N/L)/z with coprime
+  integers h,k and reduced N/L, h,L,N positive. At N a prime
+  power or one, at most three spectral tests decide uniform
+  height control. With several primes a finite test still
+  works if one selected index is prime to N. Success decides
+  regularly constrained reachability.
+- Use: replace every gap other than A by one full gap B.
+  In a fixed basis the local norm of each block is bounded
+  by the local spectral radius of BAⁿ. Over the reals a
+  common indefinite form gives the reverse inequality.
+- Next: allow the two nearest indices to lose different primes.
+- Artifacts: [proof](audits/reversing-gaps.md),
+  [Lean](MatrixMortality/ReversingGap.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
