@@ -392,6 +392,15 @@ or from any set meeting every reduced progression infinitely often.
 Effectivity and the corollaries are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the nonnegative part](audits/positive-part.md),
+[PositivePart](MatrixMortality/PositivePart.lean) checks the
+indecomposable family and factor test, finite digit induction
+for unbounded runs, telescoping through the changes of frame,
+the rank-one formula and the two count identities. The real
+and congruence choices of frames, application of divisor ratios,
+length and language arguments are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [integer-slope transit](audits/prime-transit.md),
 [TransitColor](MatrixMortality/TransitColor.lean) proves the exact
 stationary test for the split n = ab with a > 1 and coefficient n,

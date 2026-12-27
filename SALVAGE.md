@@ -609,6 +609,7 @@ file owns the mathematical stock.
 | [`D2-S46`](#d2-s46-two-letters-or-three) | structure theorem | without drops, checked real programs are in NP on two letters and can be undecidable on three | formalized trades; audited | active |
 | [`D2-S47`](#d2-s47-incidence-windows) | structure theorem | for coprime signed bases a local family of point hits with unbounded counts can replace a band of maps in the group test | audited | closed |
 | [`D2-S48`](#d2-s48-one-reversible-orbit) | structure theorem | equality of one forward and backward orbit gives inverse words at a moved rational point with nonabelian stabilizer | formalized steps; audited | active |
+| [`D2-S59`](#d2-s59-the-nonnegative-part) | structure theorem | the nonnegative part of Γ₁(m) as exactly the integral products of two rational shears; logarithmic runs and simultaneous count tests | formalized factor test and digit induction; audited | active |
 | [`D2-S58`](#d2-s58-forbidden-factors) | structure theorem | a finite list of forbidden factors of one length makes fixed-target point reachability undecidable for the positive shears at 1/480 | formalized row comparisons and shear code; audited | active |
 | [`D2-S57`](#d2-s57-finite-frames) | structure theorem | finite changes of frame force simultaneous misses in proper forward monoids of discrete groups with a cusp | formalized cuts and compact selection; audited | active |
 | [`D2-S56`](#d2-s56-two-forced-endings) | structure theorem | at 3/10, exactly two first returns of every prescribed length above thirty on isolated targets; arbitrary strings of protected blocks | formalized isolation and forced blocks; audited address argument | active |
@@ -25631,9 +25632,9 @@ Astra 6.3, elicited by @eternalism_4eva.
   determinant-one matrices with strict diagonals and squarefree
   upper denominators. At one upper prime use a positive basis
   of the lattice annihilating the source modulo the prime squared.
-- Next: Can a finite selection spell the whole positive integral
-  part of the congruence subgroup in one chart? At a prime
-  denominator, can a shifted divisor replace the ratio?
+- Next: [D2-S59](#d2-s59-the-nonnegative-part) spells the whole
+  nonnegative part in one chart. At a prime denominator, can
+  a shifted divisor replace the ratio?
 - Artifacts: [Proof](audits/divisor-ratios.md),
   [Lean](MatrixMortality/DivisorRatios.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -26408,6 +26409,28 @@ Astra 6.3, elicited by @eternalism_4eva.
   that vary with the prime.
 - Artifacts: [Proof](audits/slice-offset.md),
   [Lean](MatrixMortality/SliceOffset.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S59: The nonnegative part
+
+- Kind: structure theorem.
+- Evidence: audited; formalized indecomposables, digit induction
+  through change of frame, telescoping and count identities.
+- Disposition: active.
+- Scope: For each m and almost every coprime q, split q = r s so
+  U(1/r), L(m/s) have exactly the nonnegative part of Γ₁(m)
+  as their integral products, with logarithmically many runs.
+  At m ≥ 2 this part is not finitely generated. Integrality can
+  test any fixed number of simultaneous count equalities by
+  choosing the pair accordingly.
+- Use: Insert rational changes of frame between Euclidean runs.
+  Two factors on opposite sides multiply the middle exponent
+  by a prime square and write one digit.
+- Next: If a binary monoid contains the positive part of a
+  principal subgroup, does one crossing of the positive cone
+  force the whole monoid to be a group?
+- Artifacts: [Proof](audits/positive-part.md),
+  [Lean](MatrixMortality/PositivePart.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-S58: Forbidden factors

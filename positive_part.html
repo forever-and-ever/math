@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Rational Shears for the Nonnegative Part">
+  <meta property="og:type" content="article">
+  <title>Two Rational Shears for the Nonnegative Part | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Rational Shears for the Nonnegative Part</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>The nonnegative part of <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>m</mi><mo>)</mo></math> needs infinitely many generators at every level above one. Allow fractions on the way, and two generators suffice.</strong>
+      <p>We give two rational shears whose integral products are exactly those matrices, with no inverses allowed. The number of runs needed grows at most logarithmically in the largest entry. The language of words with integral product need not be context-free.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#whole">Peeling off one letter</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#atoms">Infinitely many indispensable matrices</a></li>
+        <li><a href="#result">Keep the integral products</a></li>
+        <li><a href="#digits">How to write a long run</a></li>
+        <li><a href="#equality">What integrality can remember</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="https://github.com/forever-and-ever/math/blob/main/audits/divisor-ratios.md#2-spelling-a-positive-matrix">factorization by ratios of divisors</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="whole">Peeling off one letter<a class="fragment-link" href="#whole" aria-label="Link to this section">#</a></h3>
+          <p>Start with the two matrices</p>
+          <div class="formula"><math display="block"><mi>T</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>X</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></math></div>
+          <p>Every nonnegative integer matrix of determinant one is a product of these, in just one way. Except at the identity, one row is at least as large as the other in both entries. Subtract the smaller row from the larger. If you changed the top row, you just removed a <math><mi>T</mi></math> from the left. If you changed the bottom row, you removed an <math><mi>X</mi></math>. Repeat.</p>
+          <p>Now insist on staying in <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>m</mi><mo>)</mo></math>. The diagonals must be one modulo <math><mi>m</mi></math> and the lower left must be zero modulo <math><mi>m</mi></math>. For instance at level two, the lower left must be even. Subtracting a single row may break that rule.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="atoms">Infinitely many indispensable matrices<a class="fragment-link" href="#atoms" aria-label="Link to this section">#</a></h3>
+          <p>Take this family at level two, with <math><mi>j</mi><mo>≥</mo><mn>1</mn></math>:</p>
+          <div class="formula"><math display="block"><mi>X</mi><msup><mi>T</mi><mrow><mn>2</mn><mi>j</mi></mrow></msup><mi>X</mi><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mtd><mtd><mn>2</mn><mi>j</mi></mtd></mtr><mtr><mtd><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mtd><mtd><mn>2</mn><mi>j</mi><mo>+</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></math></div>
+          <p>Stop anywhere before the last letter, after at least one letter. The lower left is still one. So there is no way to cut this product into two shorter products in the monoid. Each member of the family has to be a generator.</p>
+          <p>At any level <math><mi>m</mi><mo>≥</mo><mn>2</mn></math> the same argument works for <math><mi>X</mi><msup><mi>T</mi><mrow><mi>j</mi><mi>m</mi></mrow></msup><msup><mi>X</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="result">Keep the integral products<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix a positive level <math><mi>m</mi></math>. For almost every positive integer <math><mi>q</mi></math> coprime to it, there is a factorization <math><mi>q</mi><mo>=</mo><mi>r</mi><mi>s</mi></math> such that these two matrices suffice:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn><mo>/</mo><mi>r</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo><mo>,</mo><mspace width="1em"/><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mi>m</mi><mo>/</mo><mi>s</mi></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></math></div>
+          <p>Take all their products, including the empty product. Keep just those with integral entries. What remains is exactly the nonnegative part of <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>m</mi><mo>)</mo></math>. This works on a computable set of relative density one, even among squarefree choices of <math><mi>q</mi></math>.</p>
+          <p>The theorem is about the matrices themselves. No rescaling is allowed.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="digits">How to write a long run<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/divisor-ratios.md#2-spelling-a-positive-matrix">factorization lemma</a> lets us make any finite list of matrices meeting its conditions. The trouble is that the indispensable family is infinite.</p>
+          <p>Cut the ordinary spelling into runs of identical letters. At each cut, insert a change of coordinates and its inverse. In the new coordinates, each inner run becomes a matrix with strictly positive entries and both diagonals above one. This is precisely where the factorization lemma works.</p>
+          <p>A run of length <math><mi>x</mi></math> in these coordinates has a matrix <math><mi>M</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>. For a suitable prime <math><mi>P</mi></math> and positive spacing <math><mi>h</mi></math> we can put two more matrices around it to write a digit:</p>
+          <div class="formula"><math display="block"><msub><mi>F</mi><mi>i</mi></msub><mi>M</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>K</mi><mo>=</mo><mi>M</mi><mo>(</mo><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup><mi>x</mi><mo>+</mo><mi>h</mi><mi>i</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><msup><mi>P</mi><mrow><mn>2</mn></mrow></msup></math></div>
+          <p>Read this backwards. Choosing the right digit leaves a shorter run in the same arithmetic progression. So we need only the digit matrices and finitely many short runs. When we put the runs back together the changes of coordinates cancel.</p>
+          <p>The resulting spelling needs at most logarithmically many runs in the largest entry of the target matrix. All but the two end runs have bounded length.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="equality">What integrality can remember<a class="fragment-link" href="#equality" aria-label="Link to this section">#</a></h3>
+          <p>Choose four blocks of letters and a separator block. We can make it so that, when we repeat each block some number of times and use the separator once in the middle, the product has integral entries exactly when the third count matches the first and the fourth matches the second.</p>
+          <p>The first two blocks multiply a parameter by two different primes. After the separator the same blocks build a second parameter. Two diagonal entries, after an integral change at either end, are the quotient and its reciprocal. Both must be integers. That forces equality down to each prime exponent.</p>
+          <p>So the language of integral products can fail to be context-free. The construction works for any fixed number of pairs of counts.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-part.md">proof</a> gives the frame construction and the arithmetic of the digits. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PositivePart.lean">Lean checks</a> indecomposability, the finite digit induction, cancellation at the cuts and the identities comparing counts. Selection of the frames and auxiliary matrices, the length bound, density and language arguments are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

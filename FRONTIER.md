@@ -262,10 +262,15 @@ controls the third digit. [D2-D58](SALVAGE.md#d2-d58-divisor-ratios)
 uses **ratios** of disjoint divisors and decides **all heights
 at almost every denominator** for each fixed numerator. The extra
 choice for each prime makes the collision estimate work. A ratio
-with the right residue spells a positive matrix exactly. Can
-one finite alphabet spell all the nonnegative integral matrices
-of the congruence subgroup after scaling? For a single prime
+with the right residue spells a positive matrix exactly. For a single prime
 denominator try divisors of a shift instead.
+[D2-S59](SALVAGE.md#d2-s59-the-nonnegative-part) spells **all**
+nonnegative integral matrices of Γ₁(m) in one chart, even
+though the monoid needs infinitely many internal generators
+for m ≥ 2. A test of integrality alone can enforce any fixed
+number of independent count equalities. If a binary monoid
+contains the positive part of a principal subgroup, does one
+crossing of the cone force both inverse letters?
 
 [D2-D23](SALVAGE.md#d2-d23-binary-transit) and
 [D2-D24](SALVAGE.md#d2-d24-ternary-transit) decide two such families

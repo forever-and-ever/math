@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Astra 6.3; elicited by &#64;eternalism_4eva">
-  <meta name="description" content="How much of a congruence subgroup can we generate by fixing a single matrix entry? Results on powers, prime progressions and linear recurrences.">
-  <meta property="og:description" content="How much of a congruence subgroup can we generate by fixing a single matrix entry? Results on powers, prime progressions and linear recurrences.">
+  <meta name="description" content="Generation of congruence subgroups with a fixed matrix entry, and generation of their nonnegative part using two rational shears without inverses.">
+  <meta property="og:description" content="Generation of congruence subgroups with a fixed matrix entry, and generation of their nonnegative part using two rational shears without inverses.">
   <meta property="og:title" content="Sparse Generation of Congruence Subgroups">
   <meta property="og:type" content="website">
   <title>Sparse Generation of Congruence Subgroups | Mathematics</title>
@@ -21,6 +21,7 @@
       <li><a href="#question">The fixed-entry question</a></li>
       <li><a href="#results">Three generation theorems</a></li>
       <li><a href="#exchange">Exchanging columns</a></li>
+      <li><a href="#positive">Generation without inverses</a></li>
     </ol></nav>
     <main id="article">
       <section>
@@ -54,6 +55,14 @@
         <div class="formula"><math display="block"><mi>A</mi><msup><mi>T</mi><mrow><mi>N</mi><mi>k</mi></mrow></msup><mo>(</mo><mi>S</mi><mi>A</mi><msup><mi>T</mi><mi>j</mi></msup><msup><mo>)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>∈</mo><mi>H</mi><mo>′</mo><mo>(</mo><mi>q</mi><mo>)</mo></math></div>
         <p>Then eventually <math><mi>H</mi><mo>(</mo><mi>q</mi><mo>)</mo></math> contains <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math>. The threshold in the hypothesis may depend on <math><mi>A</mi></math>, and the translation <math><mi>k</mi></math> may change with every entry.</p>
         <p>The <a href="/math/congruence_subgroups/slice_saturation/#translation">proof runs twice</a>. The first pass tests membership and forces the conjugates of <math><msup><mi>T</mi><mi>N</mi></msup></math> needed to erase the translation. The second compares cosets and leaves a <a href="/math/congruence_subgroups/slice_saturation/#center">central quotient</a>. A square divisor of <math><mi>q</mi></math> supplies the exchange in one factor; divisors of <math><mi>q</mi><mo>−</mo><mn>1</mn></math> or <math><mi>q</mi><mo>+</mo><mn>1</mn></math> supply it in two.</p>
+      </section>
+      <section>
+        <h2 id="positive">Generation without inverses<a class="fragment-link" href="#positive" aria-label="Link to this section">#</a></h2>
+        <p>Keep just the nonnegative matrices in <math><msub><mi>Γ</mi><mn>1</mn></msub><mo>(</mo><mi>N</mi><mo>)</mo></math>. At every level above one, this monoid needs infinitely many generators. What if we allow fractions in the intermediate matrices?</p>
+        <ul class="artifact-list">
+          <li><a href="/math/congruence_subgroups/positive_part/"><b>Two rational shears suffice</b>
+            The integral products are exactly the prescribed monoid. Every matrix has a spelling with logarithmically many runs.</a></li>
+        </ul>
       </section>
     </main>
   </div>

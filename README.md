@@ -158,6 +158,11 @@ conjecture this for every sufficiently large q.
   supply both upper-left and lower-left entries. Just two lower-left
   values suffice to generate Γ₁(N): N and a higher power of N.
 
+Without inverses, the nonnegative part of Γ₁(N) is not finitely
+generated for N ≥ 2. But [two rational shears](https://eternalist.moe/math/congruence_subgroups/positive_part/)
+have precisely that monoid as their integral products. The proof
+uses [ratios of divisors](audits/divisor-ratios.md).
+
 ## Verification
 
 [One Lean theorem](planar/Planar/RelayTable.lean) verifies the table for all
