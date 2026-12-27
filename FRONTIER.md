@@ -189,8 +189,22 @@ modulus of **every product**. A strict bound is uniform exponential.
 At equality, alternating words can be tight without any fixed-row
 certificate. For polynomial search isolate a tight block and
 look at the gain of a single interruption projected onto its
-Perron line. For other determinant partitions the integer trace
-gap may be much smaller than the determinant after scaling.
+Perron line. For other determinant partitions use the
+arithmetic argument below.
+
+[D2-D71](audits/algebraic-thresholds.md) decides **strict stability**
+for two nonnegative matrices of order two with algebraic entries.
+It compares both extreme rates with algebraic thresholds when no
+line is shared. A mixed second derivative balances the gaps.
+Along a hypothetical infinite branch the Subspace Theorem makes
+the traces polynomial. Reading the polynomials at infinity forces
+a term below their bottom degree. This decides height control
+with **arbitrary determinant primes** for primitive products on
+a closed interval, absent a common finite orbit. The test also works for
+additive local lengths, a decidable hypothesis. Can nonadditive
+local lengths in D2-D20 be absorbed
+into the gap argument? A compact letter can charge according to
+a gap's residue rather than its length.
 
 [D2-D65](audits/closed-cones.md) extends the equivalence to
 closed multicones, and separately to a real irrational rotation

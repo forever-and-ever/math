@@ -909,6 +909,16 @@ local norm estimate, the [closed multicone criterion](audits/closed-cones.md), t
 thresholds and the decision algorithms are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [algebraic thresholds](audits/algebraic-thresholds.md),
+[GapBalance](MatrixMortality/GapBalance.lean) checks the transfer
+of the Hessian weight, the difference across two separators and
+the gap dichotomy given the strict lattice inequality.
+[CyclicCuts](MatrixMortality/CyclicCuts.lean) checks the Fricke
+identity. [TraceTail](MatrixMortality/TraceTail.lean) checks
+commutator scaling and backward propagation of trace agreement to
+a prescribed precision from limits and determinant estimates.
+The spectral and arithmetic arguments are paper proofs.
+
 For [the second eigenvalue test](audits/trace-barrier.md),
 [TraceBarrier](MatrixMortality/TraceBarrier.lean) checks the cyclic
 trace recurrence, both repeat estimates and the rank-one contact

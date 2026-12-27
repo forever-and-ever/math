@@ -264,6 +264,11 @@
     },
     {
       "kind": "result",
+      "source": "algebraic_thresholds.html",
+      "route": "matrix_mortality/algebraic_thresholds"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Algebraic Thresholds for Two Nonnegative Matrices">
+  <meta property="og:type" content="article">
+  <title>Algebraic Thresholds for Two Nonnegative Matrices | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Algebraic Thresholds for Two Nonnegative Matrices</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can switching come arbitrarily close to instability without a single unstable cycle?</strong>
+      <p>For any two nonnegative matrices of order two with real algebraic entries, we can decide strict stability and compare the joint spectral radius with any positive algebraic number. An algebraic joint radius is attained by a finite product. We also decide the lower spectral comparison for pairs with no common eigenline and for strictly positive pairs. This decides height control on a closed projective interval for primitive products with no common finite orbit, with any determinant primes. Failure of height control leaves the endpoint question open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#rates">Two ways of choosing a word</a></li>
+        <li><a href="#precedents">What is known about the order of the letters?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The algebraic threshold theorem</a></li>
+        <li><a href="#overlap">A minimum hidden in the overlap</a></li>
+        <li><a href="#balance">Why the gaps balance</a></li>
+        <li><a href="#arithmetic">Why the tree stops</a></li>
+        <li><a href="#infinity">Read the answer backwards</a></li>
+        <li><a href="#mortality">Height control with several primes</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and scope</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/trace_barrier/#result">reversing-letter argument</a> and the <a href="/math/matrix_mortality/closed_cones/#result">closed interval criterion</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="rates">Two ways of choosing a word<a class="fragment-link" href="#rates" aria-label="Link to this section">#</a></h3>
+          <p>Start with two matrices. At each tick choose one and multiply by it. Test a schedule by repeating it forever. If its product is W, the exponential growth per tick is</p>
+          <div class="formula"><math display="block"><msup><mrow><mi>ρ</mi><mo>(</mo><mi>W</mi><mo>)</mo></mrow><mfrac><mn>1</mn><mrow><mo>|</mo><mi>W</mi><mo>|</mo></mrow></mfrac></msup><mo>,</mo></math></div>
+          <p>where ρ is the largest eigenvalue modulus and the denominator in the exponent is the number of letters. The supremum over nonempty words is the <em>joint spectral radius</em>. The infimum is the <em>lower spectral radius</em>. Equivalently one can take the largest or smallest norm at each length and then the limit of its length roots.</p>
+          <p>Suppose every periodic schedule decays. A search for an unstable period will run forever. One can also try to find a length at which <em>all</em> the products contract. What if longer and longer periods approach growth one from below? Neither search would succeed.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="precedents">What is known about the order of the letters?<a class="fragment-link" href="#precedents" aria-label="Link to this section">#</a></h3>
+          <p>For maximizing growth, there are settings in which the best order at prescribed counts is to space one letter as evenly as possible. See Jørgensen and Smith and <a href="https://arxiv.org/abs/2512.07340v2">Gao, Theorem 3.2</a>. <a href="https://arxiv.org/abs/2406.16680v2">Laskawiec</a> studies several classes of maximizing products and a tree of balanced words.</p>
+          <p>The difficulty is that evenly spaced words can converge to a nonperiodic schedule. Also, <em>minimizing</em> the growth matters for rational lines: a common divisor of the two output coordinates can offset the real growth.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The algebraic threshold theorem<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Two nonnegative matrices of order two, with real algebraic entries.</strong> We can tell whether the joint radius is below, at or above any positive algebraic threshold. The joint radius is algebraic if and only if a finite product attains it.</p>
+          <p>So in this setting the two searches for strict stability suffice. If no periodic schedule is unstable, some finite block length certifies uniform exponential decay. The theorem does not require the radius itself to be algebraic.</p>
+          <p>For the lower radius we have the same comparison algorithm if there is no common complex eigenline or if both matrices are strictly positive. In this range an algebraic lower radius is attained except in a single form, up to exchanging letters and coordinates:</p>
+          <div class="formula"><math display="block"><mo>[</mo><mtable><mtr><mtd><mi>α</mi></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>β</mi></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="1em"/><mo>[</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mi>c</mi></mtd></mtr><mtr><mtd><mi>d</mi></mtd><mtd><mi>e</mi></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="1em"/><mi>α</mi><mo>&gt;</mo><mi>β</mi><mo>&gt;</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>Nonattainment occurs precisely when <math><mi>c</mi><mi>d</mi><mo>&gt;</mo><mi>α</mi><mi>β</mi></math>, or the two products are equal and <math><mi>e</mi><mo>&gt;</mo><mn>0</mn></math>. Then longer and longer runs of the diagonal letter followed by one reversal approach the geometric mean of α and β.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="overlap">A minimum hidden in the overlap<a class="fragment-link" href="#overlap" aria-label="Link to this section">#</a></h3>
+          <p>Take</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>10</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>9</mn></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="2em"/><mi>Y</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>9</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>10</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></math></div>
+          <p>Both matrices can produce the direction of equal coordinates from between their two attracting directions. The output direction need not reveal the last letter. Still, the least possible growth is easy to see. On a positive column use the geometric mean of the two entries:</p>
+          <div class="formula"><math display="block"><msqrt><mrow><mo>(</mo><mn>10</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>9</mn><mi>y</mi><mo>)</mo></mrow></msqrt><mo>≥</mo><mo>(</mo><mn>1</mn><mo>+</mo><mn>3</mn><msqrt><mn>10</mn></msqrt><mo>)</mo><msqrt><mrow><mi>x</mi><mi>y</mi></mrow></msqrt><mo>.</mo></math></div>
+          <p>This is the arithmetic–geometric mean inequality applied to the two square terms. For Y exchange the coordinates. Equality for X puts the output on the equality line for Y and conversely. Alternation attains the lower radius. Either letter alone grows faster.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="balance">Why the gaps balance<a class="fragment-link" href="#balance" aria-label="Link to this section">#</a></h3>
+          <p>Here is the argument for two strictly positive letters of positive determinant with no common eigenline. Picture a necklace with the copies of Y as separators. A gap is the number of X’s between consecutive separators. Move one separator: the gap on one side grows while the next shrinks.</p>
+          <p>Allow fractional moves by taking real powers of X. For a suitable sign of the log radius, <em>moving any one separator to the right makes it cheaper to move any other to the right</em>. The mixed derivative is strictly negative. Its sign follows from tracking one column direction and one row direction around the necklace. The two calculations give the same weight at each edge. Subtracting across each moving separator contributes a factor of one minus a logarithmic derivative, always positive.</p>
+          <p>Two best integer placements cannot cross. Otherwise, taking their coordinatewise minimum and maximum would lower the total cost. Compare a best placement with its own cyclic shifts and integer translates. Totals in equally many consecutive gaps can differ by at most one.</p>
+          <p>Thus either there are no adjacent Y’s, or there are no adjacent X’s. Pair off every isolated letter with its predecessor. This leaves two pairs of blocks to check:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>X</mi><mo>,</mo><mi>X</mi><mi>Y</mi><mo>)</mo><mspace width="2em"/><mtext>or</mtext><mspace width="2em"/><mo>(</mo><mi>Y</mi><mo>,</mo><mi>Y</mi><mi>X</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>The determinant of the additive commutator selects the sign: positive means balance for the minimum, negative for the maximum. The other extreme comes from a single letter.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="arithmetic">Why the tree stops<a class="fragment-link" href="#arithmetic" aria-label="Link to this section">#</a></h3>
+          <p>Scale the threshold to one. A word on the wrong side gives an immediate answer. On the right side, whole levels of uniformly growing or decaying blocks give finite certificates. A letter with radius exactly one leads to a separate test. Suppose a path in the tree still escapes every certificate.</p>
+          <p>Along that path the log radius of the product is almost the sum of the log radii of its parents. The error is controlled by one invariant:</p>
+          <div class="formula"><math display="block"><mi>K</mi><mo>=</mo><mfrac><mrow><mi>det</mi><mo>(</mo><mi>X</mi><mi>Y</mi><mo>−</mo><mi>Y</mi><mi>X</mi><mo>)</mo></mrow><mrow><mi>det</mi><mo>(</mo><mi>X</mi><mo>)</mo><mi>det</mi><mo>(</mo><mi>Y</mi><mo>)</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>There have to be descendants growing arbitrarily close to the threshold per letter. So the letter we keep, which occupies at least half of each, must itself be very close. For algebraic entries the discrepancy, unless zero, has an exponential lower bound in the word length. This bounds how many times the same letter can be kept in succession.</p>
+          <p>Both determinants become exponentially small. Look along a sequence of deeper starting points whose next choices stabilize, one choice at a time. Knowing two child traces lets us recover the missing parent trace from the invariant. This gives power series in the two small determinants, to any fixed accuracy.</p>
+          <p>Now the arithmetic matters. Each determinant uses only a fixed finite set of primes. The traces are integral outside a fixed set. The Subspace Theorem turns a sufficiently accurate approximation into an exact polynomial. The degree bound is the same all the way down the limiting path.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="infinity">Read the answer backwards<a class="fragment-link" href="#infinity" aria-label="Link to this section">#</a></h3>
+          <p>The trace relations hold as polynomial identities. So instead of plugging in two tiny determinants, plug in two huge ones. Divide each trace by the square root of its determinant. A polynomial that began with one plus the determinant now has terms</p>
+          <div class="formula"><math display="block"><msup><mi>t</mi><mrow><mo>−</mo><mi>m</mi></mrow></msup><mo>+</mo><msup><mi>t</mi><mi>m</mi></msup><mo>+</mo><mtext>higher powers</mtext><mo>.</mo></math></div>
+          <p>Far down the path all the powers are widely separated. The leading terms multiply at each new join. Normalize again, this time by the leading term. The same trace identity that gave the small-determinant approximation forces a matching term at the <em>reciprocal</em> of the leading power.</p>
+          <p>But if there were any higher power at all, its reciprocal would sit below the bottom of the polynomial. So the first two terms are all there is. Substitution forces K to vanish, contradicting the absence of a common eigenline.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="mortality">Height control with several primes<a class="fragment-link" href="#mortality" aria-label="Link to this section">#</a></h3>
+          <p>Suppose two nonsingular integer matrices preserve a proper closed projective interval of positive length, have no common finite orbit over the algebraic closure, and every product has entries of gcd one. For each subset of determinant primes, divide each letter by the part of its absolute determinant supported there. Test whether the product radii all lie on one weak side of one, allowing the side to depend on the subset.</p>
+          <p>By the <a href="/math/matrix_mortality/closed_cones/#result">height criterion</a>, this decides whether every rational path has intermediate heights bounded by a fixed multiple of the larger endpoint height. On success we can decide every endpoint query, even with a regular restriction. For a third matrix of rank one, ask whether a word takes its image line to its kernel. If the height test fails, there are paths with exponential peaks, but a specific endpoint query may still have a cheap solution.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and scope<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/algebraic-thresholds.md">proof and algorithm</a> include zero entries, singular and reversing letters, the precise exception for the lower radius and the backward calculation at infinity. The proof uses the ordinary <a href="https://arxiv.org/abs/1902.09109v2">Subspace Theorem</a>, with no effective estimate of the tree depth.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapBalance.lean">weight transport and gap inequalities</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CyclicCuts.lean">trace identity</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TraceTail.lean">backward propagation of precision</a>. The spectral, analytic and number-theoretic arguments are on paper.</p>
+          <p>For higher-dimensional contrasts, see the recent preprints of <a href="https://clopen.solutions/submissions/transcendental-joint-spectral-radii-and-rational-counterexamples-to-the-finiteness-conjecture/v2/">Li</a> on transcendence, <a href="https://hexagonmath.org/2612.02259v1">Du</a> on nonattainment at one and <a href="https://hexagonmath.org/2612.06421v1">Liu</a> on undecidability of strict stability. None is needed here.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -47,6 +47,8 @@ import MatrixMortality.ReversingGap
 import MatrixMortality.TraceBarrier
 import MatrixMortality.CyclicCuts
 import MatrixMortality.ReversingRun
+import MatrixMortality.GapBalance
+import MatrixMortality.TraceTail
 import MatrixMortality.Tripling
 import MatrixMortality.ParabolicDial
 import MatrixMortality.DialLatch

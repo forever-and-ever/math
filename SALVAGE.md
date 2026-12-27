@@ -586,6 +586,7 @@ file owns the mathematical stock.
 | [`D2-D68`](#d2-d68-cheap-paths) | decidable stratum | bit-polynomial point reachability for a translation and shifted reciprocal at almost every numerator, allowing shared primes | audited; local steering and step bounds formalized | active |
 | [`D2-D69`](#d2-d69-deep-powers) | decidable stratum | bit-polynomial parabolic reachability with one deep unshared prime at fixed shared valuations | audited; crossing, digit and update arithmetic formalized | active |
 | [`D2-D70`](#d2-d70-second-eigenvalues) | decision theorem | both unit thresholds for every product of two nonnegative integer matrices of order two; one-prime height control | audited; repeat bounds, opposite orders and quadratic gains formalized | active |
+| [`D2-D71`](#d2-d71-algebraic-thresholds) | spectral decision theorem | strict stability for nonnegative algebraic pairs of order two; all determinant primes in the primitive interval test | audited; transport and backward trace estimates formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25905,6 +25906,31 @@ Astra 6.3, elicited by @eternalism_4eva.
   [trace bounds](MatrixMortality/TraceBarrier.lean),
   [opposite orders](MatrixMortality/CyclicCuts.lean),
   [reversing letter](MatrixMortality/ReversingRun.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D71: Algebraic thresholds
+
+- Kind: joint and lower spectral radius decision theorem.
+- Evidence: audited; weight transport, Fricke identity, quotient
+  invariance and backward propagation of trace precision formalized.
+- Disposition: active.
+- Scope: two nonnegative matrices of order two with algebraic
+  entries. Compare the joint radius with any positive algebraic
+  threshold. Compare the lower radius too if there is no common
+  eigenline or both matrices are strictly positive. An algebraic
+  rate is attained except for the stated diagonal and reversing
+  lower-rate case.
+- Use: decides height control on an invariant closed interval,
+  with no finite orbit, when the products are primitive or the
+  local factors are multiplicative (also decidable). There can be
+  arbitrarily many primes. Opposite comparisons still only
+  produce some paths with large peaks.
+- Next: incorporate residue-dependent gap charges from directed
+  primes with one compact letter.
+- Artifacts: [proof](audits/algebraic-thresholds.md),
+  [balancing](MatrixMortality/GapBalance.lean),
+  [trace identity](MatrixMortality/CyclicCuts.lean),
+  [propagation](MatrixMortality/TraceTail.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

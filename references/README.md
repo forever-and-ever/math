@@ -91,6 +91,11 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Michels14](michels-2014-zsigmondy-theorem.md) | revised author exposition; not peer reviewed | Elementary proof of Zsigmondy’s primitive-prime-divisor theorem, including the `2⁶−1` and power-of-two exceptions |
 | [HKPY24](hirvensalo-kawamura-potapov-yuyama-2024-linear-recurrence-automata.md) | peer-reviewed RP 2024; author accepted manuscript | Recurrence-controlled reachability vocabulary adjacent to the variable-index `Mₙ = VAⁿU` return problem |
 | [AD15](avila-delecroix-2015-pisot.md) | arXiv v1, CC BY 3.0 | Pisot matrices, fully subtractive and Brun monoids |
+| [JS90](jorgensen-smith-1990-hyperbolic-isometries.md) | peer-reviewed Duke Math. J.; indirect, metadata only | Hyperbolic predecessor of fixed-count trace maximization, cited via Gao §3 |
+| [Gao25](gao-2025-balanced-pairs.md) | arXiv v2; CC BY | Unique Sturmian maximizing measure for balanced pairs and trace maximization at fixed counts |
+| [Du26](du-2026-finiteness.md) | Hexagon v1; CC BY | Proposed nonattainment of joint radius one by a strictly positive rational pair of large order |
+| [Li26r](li-2026-transcendental-radii.md) | Clopen preprint v2; CC BY | Claimed transcendental joint spectral radius for two positive unimodular integer matrices of large order |
+| [Liu26s](liu-2026-strict-stability.md) | Hexagon v1; CC BY | Reported undecidability of strict stability for two positive rational matrices in every sufficiently large fixed dimension |
 | [Las25](laskawiec-2025-spectrum-maximizing.md) | peer-reviewed LAA 2025; metadata only | Spectrum maximizing products for real pairs of order two, including a Sturmian region |
 | [BR16](bochi-rams-2016-optimizing-entropy.md) | peer-reviewed JMD 2016; metadata only | Dominated two-dimensional cocycles, extremal functions and zero entropy under two nonoverlap hypotheses |
 | [ST21](solomyak-takahashi-2021-diophantine.md) | peer-reviewed IMRN 2021; metadata only | Strong Diophantine property in a strictly invariant simplicial cone; dimension of projective attractors |

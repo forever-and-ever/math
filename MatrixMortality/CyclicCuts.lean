@@ -18,7 +18,8 @@ local notation "Ray" => Fin 2 → ℝ
 
 variable (X Y : Plane)
 
-private theorem fricke :
+/-- Fricke's trace identity for the determinant of the additive commutator. -/
+theorem fricke :
     (X * Y - Y * X).det = X.trace * Y.trace * (X * Y).trace - (X * Y).trace^2 -
       X.trace^2 * Y.det - Y.trace^2 * X.det + 4 * X.det * Y.det := by
   simp only [det_fin_two, trace_fin_two, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two]
