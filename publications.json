@@ -164,6 +164,11 @@
     },
     {
       "kind": "result",
+      "source": "clipped_address.html",
+      "route": "matrix_mortality/clipped_address"
+    },
+    {
+      "kind": "result",
       "source": "cheap_blocks.html",
       "route": "matrix_mortality/cheap_blocks"
     },

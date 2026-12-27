@@ -186,7 +186,7 @@
           <p>For independent slopes <math><mi>a</mi></math> and <math><mn>1</mn><mo>/</mo><mi>b</mi></math> with signed integer <math><mi>a</mi><mo>,</mo><mi>b</mi></math> of absolute value greater than one, <a href="/math/matrix_mortality/mixed_slopes/#result">a mixed word of slope <math><mo>±</mo><mn>1</mn><mo>/</mo><mn>2</mn></math></a> suffices. Larger bases work when the available digits cover the residues.</p>
           <p>Allow arbitrary rational slopes, one contracting and one expanding in absolute value. With a negative letter, <a href="/math/matrix_mortality/turning_digits/#result">a mixed word of absolute slope two or one half</a> suffices. For instance, <math><mn>5</mn><mi>x</mi><mo>/</mo><mn>6</mn></math> and <math><mn>1</mn><mo>−</mo><mn>12</mn><mi>x</mi><mo>/</mo><mn>5</mn></math> join every pair in <math><mi>ℤ</mi><mo>[</mo><mn>1</mn><mo>/</mo><mn>30</mn><mo>]</mo></math>.</p>
           <p>With two positive slopes, a <a href="/math/matrix_mortality/reverse_peaks/#result">comparison of real growth and denominator depths</a> decides every endpoint in families including <math><mn>3</mn><mo>/</mo><mn>4</mn></math> and <math><mn>8</mn><mo>/</mo><mn>3</mn></math>. The search goes backwards. A long climb would have to pass through a point already reachable from the source.</p>
-          <p>If a backwards move <a href="/math/matrix_mortality/cheap_blocks/#result">clears enough of the denominator</a>, even a loss in real size is affordable. <a href="/math/matrix_mortality/cross_charge/#scores">Two simultaneous bounds</a> decide all pairs of affine maps with distinct centres, slope product two and contracting slope <math><mi>p</mi><mo>/</mo><msup><mn>2</mn><mi>m</mi></msup></math> for odd <math><mn>3</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>19</mn></math>.</p>
+          <p>If a backwards move <a href="/math/matrix_mortality/cheap_blocks/#result">clears enough of the denominator</a>, even a loss in real size is affordable. <a href="/math/matrix_mortality/cross_charge/#scores">Two simultaneous bounds</a> and a <a href="/math/matrix_mortality/clipped_address/#edit">change to the word</a> decide all pairs of affine maps with distinct centres, slope product two and contracting slope <math><mi>p</mi><mo>/</mo><msup><mn>2</mn><mi>m</mi></msup></math> for odd <math><mn>3</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>37</mn></math>.</p>
           <p>For slopes <math><mn>3</mn><mo>/</mo><mi>q</mi></math> and <math><mn>2</mn><mi>q</mi><mo>/</mo><mn>3</mn></math>, <a href="/math/matrix_mortality/twin_addresses/#result">one word reads two addresses</a>. This decides all endpoints for odd denominators. A <a href="/math/matrix_mortality/dyadic_toll/#result">price at the last crossing</a> also settles denominators divisible by four. Here <math><mi>q</mi><mo>&gt;</mo><mn>3</mn></math> is prime to three. For the remaining denominators from twenty-two onwards the problem is <a href="/math/matrix_mortality/forced_trit/#result">equivalent to following one orbit</a>, with exit at the upper end allowed as a target. Even at ten and fourteen there is <a href="/math/matrix_mortality/trit_sieve/#result">one small exceptional list</a> of targets outside which every source is decided. At fourteen <a href="/math/matrix_mortality/counterread/#reader">three digits at seven</a> select the next move when reading from the other end.</p>
           <p>At saturated targets <a href="/math/matrix_mortality/count_fan/#result">exponentially many words</a> can have the same exact counts, all the way to a bounded distance from an irrational edge. One map can even accommodate prescribed pairs of ends. A <a href="/math/matrix_mortality/marked_pump/#result">marked letter in a grammar</a> detects when successful words can visit infinitely many points. At denominator ten, <a href="/math/matrix_mortality/twin_seal/#result">two forced endings</a> give exponentially many returns on an isolated cycle. At mixed absolute slope two or three, <a href="/math/matrix_mortality/affine_fork/#result">subtracting two spellings</a> gives a test for which ends fit one map.</p>
           <p>In <a href="/math/matrix_mortality/digit_crossing/#result">squarefree bases above two</a>, digit words <math><mi>x</mi><mo>↦</mo><mi>q</mi><mi>x</mi><mo>−</mo><mi>d</mi></math> meeting every residue and one image of infinity in a computable interval force both inverses. Other bases admit an additional finite prime test.</p>
@@ -1334,6 +1334,25 @@
                     <dt>Requires</dt>
                     <dd><a href="/math/matrix_mortality/cheap_blocks/#result">Trading Real Size for Denominator Depth</a></dd>
                   </div>
+                  <div>
+                    <dt>Used by</dt>
+                    <dd><a href="/math/matrix_mortality/clipped_address/#result">Moving the Translations of an Affine Word</a></dd>
+                  </div>
+                </dl>
+              </li>
+              <li class="module-node" data-node-id="mm/clipped-address">
+                <p class="module-kind">
+                  <span class="module-kind-symbol" aria-hidden="true">∎</span>Theorem
+                </p>
+                <p class="module-node-head">
+                  <a href="/math/matrix_mortality/clipped_address/#result"><b>Moving the Translations of an Affine Word</b></a>
+                </p>
+                <p class="module-summary">For slope product two, reordering moves decides all dyadic contractions through odd numerator 37. For a c-bit odd numerator above one, any denominator divisible by two to the power 2c−1 works.</p>
+                <dl class="module-relations">
+                  <div>
+                    <dt>Requires</dt>
+                    <dd><a href="/math/matrix_mortality/cross_charge/#result">Two Bounds for an Affine Excursion</a>, <a href="/math/matrix_mortality/dyadic_toll/#result">A Binary Price at the Last Crossing</a></dd>
+                  </div>
                 </dl>
               </li>
               <li class="module-node" data-node-id="mm/twin-addresses">
@@ -1366,7 +1385,7 @@
                   </div>
                   <div>
                     <dt>Used by</dt>
-                    <dd><a href="/math/matrix_mortality/forced_trit/#result">Three Forced Inverse Branches</a></dd>
+                    <dd><a href="/math/matrix_mortality/clipped_address/#result">Moving the Translations of an Affine Word</a>, <a href="/math/matrix_mortality/forced_trit/#result">Three Forced Inverse Branches</a></dd>
                   </div>
                 </dl>
               </li>

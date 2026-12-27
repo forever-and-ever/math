@@ -839,6 +839,22 @@
       "relations": []
     },
     {
+      "id": "mm/clipped-address",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Moving the Translations of an Affine Word",
+      "summary": "For slope product two, reordering moves decides all dyadic contractions through odd numerator 37. For a c-bit odd numerator above one, any denominator divisible by two to the power 2c−1 works.",
+      "href": "/math/matrix_mortality/clipped_address/#result",
+      "requires": [
+        "mm/cross-charge",
+        "mm/dyadic-toll"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/twin-addresses",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1719,6 +1735,7 @@
         "mm/reverse-peaks",
         "mm/cheap-blocks",
         "mm/cross-charge",
+        "mm/clipped-address",
         "mm/twin-addresses",
         "mm/dyadic-toll",
         "mm/forced-trit",

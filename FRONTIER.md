@@ -585,9 +585,13 @@ and 2ᵐ⁺¹/p this covers p = 3, 5, 7 for every m.
 [D2-D57](SALVAGE.md#d2-d57-two-boundaries) reaches **every odd
 numerator through nineteen**, including 9/16 and 32/9. Two
 scores cover each other's exceptional steps. The price limit
-is sharp for the step inequalities at r = 1. Can a genuine
-rational path realize a long transfer between the two depths
-without offering cheaper blocks? At 21/64 try a longer cover.
+is sharp for the step inequalities at r = 1.
+[D2-D62](SALVAGE.md#d2-d62-moving-the-translations) goes past
+that limit by editing the whole word. This reaches **every
+odd numerator through 37** and all denominators divisible by
+2^(2c−1) for a c-bit odd numerator. Can consecutive edited
+positions pay for one more odd digit? For p = 2ᶜ−1 and
+q = 2^(2c−2), try reading three c-bit rows in parallel.
 [D2-D51](SALVAGE.md#d2-d51-twin-addresses) decides 3/q and 2q/3
 for every odd q > 3 prime to three. Near either sign at two,
 failure of a short address forces a slope and bit pattern that

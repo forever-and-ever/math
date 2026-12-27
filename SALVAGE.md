@@ -577,6 +577,7 @@ file owns the mathematical stock.
 | [`D2-D59`](#d2-d59-almost-all-local-hits) | decidable stratum | almost all compatible local hits with bounded primitive determinant and one crossing force every global compatible hit under the same bound | audited; gap selection, common frame, walk and coset cut formalized | active |
 | [`D2-D60`](#d2-d60-the-reciprocal-five-halves) | decidable stratum | addition and the reciprocal five halves connect every pair of positive rationals; signs and parity decide the shears at odd multiples of five | audited; price rules, stops and forward induction formalized | active |
 | [`D2-D61`](#d2-d61-a-global-gap-budget) | decidable stratum | a single final score bounds all heights in the count-mask pair, even with arbitrary gaps on credit | audited; local inequalities and two-exponent cut formalized | active |
+| [`D2-D62`](#d2-d62-moving-the-translations) | decidable stratum | word-level affine price test; dyadic contractions through odd numerator 37 at slope product two | audited with exact covers; edit inequalities and path bound formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25614,8 +25615,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   the linear ceiling and H+E−cD. The latter can rise only at
   zero final second depth, where the guard closes the bounds.
 - Next: At r = 1 the strict price limit is sharp for these step
-  inequalities. Beyond it use the residues that force a long
-  transfer between depths, or rule out the transfer.
+  inequalities. [D2-D62](#d2-d62-moving-the-translations) uses
+  the offset instead. Can this handle a unit at the radix prime?
 - Artifacts: [Proof and checks](audits/cross-charge.md),
   [Lean](MatrixMortality/CrossCharge.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25705,6 +25706,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   and the odd-prime cancellations at the opposite end?
 - Artifacts: [Proof](audits/fuse-budget.md),
   [Lean](MatrixMortality/FuseBudget.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D62: Moving the translations
+
+- Kind: decidable stratum.
+- Evidence: audited with exact residue covers; edit inequalities
+  and path bound formalized.
+- Disposition: active.
+- Scope: D2-D50 with strictly opposed valuations and minimum
+  numerator ratio d. Allow tr(s−d) < (L−r)(L−d). Includes
+  p/q and 2q/p for odd 1 < p ≤ 37 over any power of two q > p.
+  For all odd p > 1 with c binary digits, any q divisible by
+  2^(2c−1) works in lowest terms.
+- Use: At a large clean endpoint, raise the remaining rise
+  count to at least ⌊dn⌋ with n translations left. The new
+  depth is priced by the distance below the original peak.
+- Next: Can a whole interval of high translations encode
+  another numerator residue while reducing the depth further?
+- Artifacts: [Proof and checks](audits/clipped-address.md),
+  [Lean](MatrixMortality/ClippedAddress.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

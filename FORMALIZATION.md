@@ -701,6 +701,13 @@ ratio and the complete residue cover at 9/16. The application,
 sharpness example and larger covers are outside Lean.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [moving the translations](audits/clipped-address.md),
+[ClippedAddress](MatrixMortality/ClippedAddress.lean) checks
+the edited counts, the numerator and denominator inequalities
+and the path bound from the edited-term witness. The affine
+application is on paper, with exact finite covers outside Lean.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [odd denominators](audits/twin-addresses.md),
 [TwinAddresses](MatrixMortality/TwinAddresses.lean) realizes both
 addresses by one word with the prescribed counts, including a

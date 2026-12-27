@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Moving the Translations of an Affine Word">
+  <meta property="og:type" content="article">
+  <title>Moving the Translations of an Affine Word | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Moving the Translations of an Affine Word</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Starting at one fraction, can you reach another using multiplication by <math><mn>21</mn><mo>/</mo><mn>64</mn></math> and the move <math><mi>z</mi><mo>↦</mo><mn>128</mn><mi>z</mi><mo>/</mo><mn>21</mn><mo>+</mo><mn>1</mn></math>?</strong>
+      <p>There is a decision algorithm. It works for every dyadic contraction with odd numerator from three through thirty-seven when the other slope makes their product two. A change to the order of the moves limits the powers of two in a denominator without spoiling the tests at odd primes.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#depth">Two ways to acquire a denominator</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two families with a decision</a></li>
+        <li><a href="#edit">Changing a path already taken</a></li>
+        <li><a href="#check">Why six places suffice for 31/64</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/cross_charge/#scores">two bounds for an affine excursion</a> and <a href="/math/matrix_mortality/dyadic_toll/#result">the last crossing</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="depth">Two ways to acquire a denominator<a class="fragment-link" href="#depth" aria-label="Link to this section">#</a></h3>
+          <p>Take an odd number <math><mi>p</mi><mo>&gt;</mo><mn>1</mn></math> and a larger even number <math><mi>q</mi></math> in lowest terms with it. Put <math><mi>a</mi><mo>=</mo><mi>p</mi><mo>/</mo><mi>q</mi></math> and <math><mi>b</mi><mo>=</mo><mn>2</mn><mi>q</mi><mo>/</mo><mi>p</mi></math>. The moves are</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mi>a</mi><mi>z</mi><mo>,</mo><mspace width="2em"/><mi>z</mi><mo>↦</mo><mi>b</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>A search backwards from the target undoes these moves. The first inverse multiplies by <math><mi>q</mi><mo>/</mo><mi>p</mi></math>. That can put factors of <math><mi>p</mi></math> in the denominator. The other inverse subtracts one and multiplies by <math><mi>p</mi><mo>/</mo><mo>(</mo><mn>2</mn><mi>q</mi><mo>)</mo></math>. It can clear those factors, at the cost of new factors of <math><mi>q</mi></math>.</p>
+          <p>Call a fraction <i>clean</i> when its reduced denominator has no factor in common with <math><mi>p</mi></math>. We look for a <a href="/math/matrix_mortality/cheap_blocks/#result">finite list of blocks</a> that brings every clean fraction back to the clean set while reducing large powers of <math><mi>q</mi></math>. The risk is that each block shrinks the fraction too much in the process.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two families with a decision<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Decide reachability by arbitrary words between any two rational projective points in either case:</p>
+          <ul><li><math><mi>q</mi></math> is a power of two and <math><mi>p</mi><mo>≤</mo><mn>37</mn></math>.</li><li><math><mi>q</mi></math> is divisible by <math><msup><mn>2</mn><mrow><mn>2</mn><mi>c</mi><mo>−</mo><mn>1</mn></mrow></msup></math>, where <math><mi>c</mi></math> is the number of binary digits of <math><mi>p</mi></math>. The odd part is arbitrary.</li></ul>
+          <p>The decision allows the empty word, lower bounds and congruences on both counts. Changing coordinates gives the same result for any distinct finite centres. With these two letters and a third of rank one, test mortality by asking whether the image line of the third can reach its kernel.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="edit">Changing a path already taken<a class="fragment-link" href="#edit" aria-label="Link to this section">#</a></h3>
+          <p>Take a backward path ending at a large clean fraction. Call the first inverse a rise and the other a translation. Count translations from the end. At the one with <math><mi>n</mi></math> translations left, including itself, suppose there are <math><mi>x</mi></math> rises still to come.</p>
+          <p>The first inverse multiplies by <math><mn>1</mn><mo>/</mo><mi>a</mi></math>; the second divides by <math><mi>b</mi></math> after subtracting one. So this particular subtraction reduces the final answer by</p>
+          <div class="formula"><math display="block"><mfrac><mn>1</mn><mrow><msup><mi>a</mi><mrow><mi>x</mi></mrow></msup><msup><mi>b</mi><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>Whenever <math><mi>x</mi><mo>&lt;</mo><mi>n</mi></math>, give the translation exactly <math><mi>n</mi></math> rises after it instead. We are only moving letters, not adding them: the remaining rise counts stay ordered, and a path that ends larger than it started already has more rises than translations.</p>
+          <p>Every subtraction we change was integral at the primes of <math><mi>p</mi></math>. Now it costs exactly <math><msup><mn>2</mn><mrow><mo>−</mo><mi>n</mi></mrow></msup></math>. Even changing all of them costs less than one altogether. The new endpoint is still large and clean.</p>
+          <p>The saving in powers of two depends on how far below the highest point we finish. Near the top there cannot be much debt left: a large uncancelled power of two would put the original translation above the highest point. This gives enough room for blocks that lose more real size than the earlier estimates allowed.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="check">Why six places suffice for 31/64<a class="fragment-link" href="#check" aria-label="Link to this section">#</a></h3>
+          <p>For the slope <math><mn>31</mn><mo>/</mo><mn>64</mn></math>, look for blocks that work on whole residue classes. At one place, eight of the thirty-one residues have a block within budget. Lift the remaining twenty-three classes to the next place and try longer blocks. The numbers left after each place are</p>
+          <div class="formula"><math display="block"><mn>23</mn><mo>,</mo><mspace width="0.45em"/><mn>583</mn><mo>,</mo><mspace width="0.45em"/><mn>6088</mn><mo>,</mo><mspace width="0.45em"/><mn>45006</mn><mo>,</mo><mspace width="0.45em"/><mn>75</mn><mo>,</mo><mspace width="0.45em"/><mn>0</mn><mo>.</mo></math></div>
+          <p>The last blocks use at most twenty translations and six more rises than translations. Every class now has a way back to the clean set.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/clipped-address.md">proof and finite calculation</a> give the price test for independent positive slopes with an integer band and opposed prime valuations. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ClippedAddress.lean">Lean checks</a> the order of the new positions, the valuation inequalities and the path bound from an edited term. The affine application is on paper. The exact residue calculation is outside Lean.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
