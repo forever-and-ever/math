@@ -485,6 +485,18 @@ tests. In an unrestricted binary realization the extra words must
 not give false transfers. Clearing denominators preserves the
 chosen digits but changes which other gaps are available.
 
+[D2-S61](audits/three-tick.md) has exactly two first returns
+at one, with independent rates, for a translation and a shifted
+reciprocal. Every period with one long return has an explicit
+exit. At parameter two the pulse with gap 161 checks and passes
+on one index. All successful words in the three blocks use only
+correct guesses and plain ticks. [D2-O39](SALVAGE.md#d2-o39-minimum-lag)
+proves uniqueness at minimum lag even for arbitrary binary
+pulses. A correct guess does no more than three plain ticks.
+Can a pole at a mixed center pass on a **different** rate?
+The target ratios already occur with zero, one, three and four
+short returns per long one.
+
 [D2-O25](SALVAGE.md#d2-o25-reciprocal-gaps) blocks the direct
 two-row transfer on D2-S33 even for periods invisible modulo 181.
 With eventually pure seeds three successive transfers cannot

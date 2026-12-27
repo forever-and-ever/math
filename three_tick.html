@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Three Ticks for a Repeatable Comparison">
+  <meta property="og:type" content="article">
+  <title>Three Ticks for a Repeatable Comparison | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Three Ticks for a Repeatable Comparison</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How can a word check a number and leave it available for another check?</strong>
+      <p>For translation by one and a family of shifted reciprocals, every return to one is a concatenation of two blocks with independent rates. A third block can test an unbounded position and pass it on. With one use of the second return per comparison, the minimum lag is three ticks. We classify every pulse at that lag among arbitrary binary words. We also recognize every successful sequence of the three specified blocks. For matrix mortality with three planar generators, forcing a change of rate in unrestricted words remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#marks">What a word has to remember</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The ruler and the pulse</a></li>
+        <li><a href="#repeat">Why a second guess cannot repair the first</a></li>
+        <li><a href="#minimum">Why 161 additions?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">projective reachability problem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="marks">What a word has to remember<a class="fragment-link" href="#marks" aria-label="Link to this section">#</a></h3>
+          <p>In the hard case of planar matrix mortality one generator has rank one. A word in the other two must take its image line to its kernel line. A line is a single point on a projective line. Can that one point store and check an unbounded computation?</p>
+          <p>Think of marks on a ruler. A tick moves a point to the next mark. To compare its position with a guess, first reflect the scale: a large position becomes a tiny displacement. Tick until the displacement ought to be one. Subtract one. If the guess was right, only the background motion of the ruler survives. We want that motion to put us back on the original scale, at a known distance from the starting mark.</p>
+          <p>Products act from right to left. A pulse is a fixed word to be used before the guessed run. The lag counts how many positions the comparison gains, not the number of letters it uses.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The ruler and the pulse<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take these two maps and write <math><msub><mi>F</mi><mi>k</mi></msub><mo>=</mo><mi>Y</mi><msup><mi>X</mi><mi>k</mi></msup></math> for a gap of any nonnegative length followed by a reciprocal.</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>Y</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>15</mn><mrow><mn>3</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow></mfrac></math></div>
+          <p>The two returns to one are a tick and a longer block. The pulse uses a run of 161 additions.</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>=</mo><msub><mi>F</mi><mn>5</mn></msub><mo>,</mo><mspace width="1em"/><mi>B</mi><mo>=</mo><msub><mi>F</mi><mn>3</mn></msub><msub><mi>F</mi><mn>0</mn></msub><mo>,</mo><mspace width="1em"/><mi>P</mi><mo>=</mo><mi>X</mi><msub><mi>F</mi><mn>161</mn></msub><msub><mi>F</mi><mn>0</mn></msub><msub><mi>F</mi><mn>1</mn></msub></math></div>
+          <p>Put one at infinity by changing coordinates. Mark position zero at ten twenty-sevenths in the new coordinate, then mark off powers of the tick multiplier.</p>
+          <div class="formula"><math display="block"><mi>w</mi><mo>=</mo><mfrac><mrow><mn>15</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow><mrow><mn>15</mn><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>Q</mi><mo>=</mo><mo>−</mo><mfrac><mn>15</mn><mn>2</mn></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>T</mi><mi>m</mi></msub><mo>=</mo><mfrac><mn>10</mn><mn>27</mn></mfrac><msup><mi>Q</mi><mi>m</mi></msup></math></div>
+          <p>In this coordinate the maps become</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>:</mo><mi>w</mi><mo>↦</mo><mi>Q</mi><mi>w</mi><mo>,</mo><mspace width="1em"/><mi>B</mi><mo>:</mo><mi>w</mi><mo>↦</mo><mfrac><mn>25</mn><mn>4</mn></mfrac><mi>w</mi><mo>−</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>P</mi><mo>:</mo><mi>w</mi><mo>↦</mo><mo>−</mo><mn>25</mn><mo>+</mo><mfrac><mn>8</mn><mrow><mn>135</mn><mi>w</mi></mrow></mfrac></math></div>
+          <p>Pulse, guess a number of ticks and apply the longer block. The result is</p>
+          <div class="formula"><math display="block"><mi>B</mi><msup><mi>A</mi><mi>j</mi></msup><mi>P</mi><mo>(</mo><msub><mi>T</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><msub><mi>T</mi><mrow><mi>j</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>+</mo><msup><mi>Q</mi><mrow><mi>j</mi><mo>−</mo><mi>m</mi></mrow></msup><mo>−</mo><mn>1</mn></math></div>
+          <p>The last two terms cancel exactly for a correct guess. Could a miss land on another mark? Divide through by the guessed power. The error is then at most two, and the only mark even that close to position three is position three itself. The same argument works with any number of extra ticks.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="repeat">Why a second guess cannot repair the first<a class="fragment-link" href="#repeat" aria-label="Link to this section">#</a></h3>
+          <p>Start at any mark. Use the three blocks in any order. If the endpoint is a mark, then <em>every</em> pulse was followed by a correct count and the longer block. All other letters in the block alphabet were plain ticks.</p>
+          <p>Here is how to recover the last comparison. The absolute value never falls below the size of mark zero. The exponent of two in the reduced fraction never exceeds one. A pulse always resets this exponent to zero, and brings the coordinate to within four twenty-fifths of minus twenty-five. A tick costs one factor of two, the longer block two factors.</p>
+          <p>So the final mark tells us the cost since the last pulse. Undo those blocks. Each longer block, compared with undoing two ticks, multiplies the scale by nine. All the translations together contribute less than one fifth, by a geometric series. With no longer block the recovered main term would be minus twenty-five ninths. To recover minus twenty-five we need <em>exactly one</em> longer block. Invertibility now forces the pulse to have read precisely the guessed mark. Repeat. If there was no pulse, the same factor of nine rules out even one longer block.</p>
+          <p>Three plain ticks can still do what a successful comparison does. To force a computation one would need to change the ratio of positions and exclude false hits in the full two-letter alphabet.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="minimum">Why 161 additions?<a class="fragment-link" href="#minimum" aria-label="Link to this section">#</a></h3>
+          <p>The family is indexed by any integer <math><mi>p</mi><mo>≥</mo><mn>2</mn></math>. Put <math><mi>n</mi><mo>=</mo><mi>p</mi><mo>+</mo><mn>1</mn></math> and <math><mi>R</mi><mo>=</mo><mn>2</mn><mi>p</mi><mo>+</mo><mn>1</mn></math>. Keep translation and take</p>
+          <div class="formula"><math display="block"><mi>Y</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mrow><mi>n</mi><mo>+</mo><mi>p</mi><mi>x</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>A</mi><mo>=</mo><msub><mi>F</mi><mi>R</mi></msub><mo>,</mo><mspace width="1em"/><mi>B</mi><mo>=</mo><msub><mi>F</mi><mi>n</mi></msub><msub><mi>F</mi><mn>0</mn></msub></math></div>
+          <p>Every return to one is a concatenation of these two blocks. Removing the outermost reciprocal leaves an integer. After subtracting a gap the residual must lie strictly between zero and <math><mi>R</mi></math> and be one modulo <math><mi>p</mi></math>. Only one and <math><mi>n</mi></math> survive. They peel off exactly the two returns.</p>
+          <p>Use the coordinate sending one to infinity, the other fixed point of the tick to zero and zero to one. Allow <em>any</em> nonzero starting mark in this coordinate, and any binary word as pulse. Ask that on infinitely many positions, applying the pulse, ticking as many times as the position and using one longer block sends the mark forward by a fixed nonnegative lag.</p>
+          <p>The minimum is three. Only parameter two works at that lag, and all solutions are the displayed pulse followed by extra ticks, with the starting mark shifted accordingly.</p>
+          <p>The key is to run the pulse backwards at two points at once. The infinitely many correct comparisons prescribe a constant plus a reciprocal. That fixes both its pole and its zero. Reverse the gap list and apply the negative reciprocal scaled by <math><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mi>p</mi></mfrac></math> to turn the inverse steps back into forward ones. One of the two readings stays positive and constrains every gap. When the other reaches zero, the return language leaves just four possible offsets. Twelve integer divisibility tests have a single survivor, and subtracting its offset gives the gap 161.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/three-tick.md">full proof</a> gives the divisibility tests and the argument for arbitrary sequences of the three blocks. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ParabolicDial.lean">full return language</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DialLatch.lean">exact comparison on the original matrices</a>.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

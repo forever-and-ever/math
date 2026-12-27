@@ -369,6 +369,16 @@ The reduction to these lemmas, the real classification and the
 semilinear count algorithm are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the three-tick comparison](audits/three-tick.md),
+[ParabolicDial.returns](MatrixMortality/ParabolicDial.lean)
+characterizes every return to one on the unrestricted pair,
+for all integer parameters at least two.
+[DialLatch.transfer](MatrixMortality/DialLatch.lean) checks
+the one-shot equivalence at parameter two by column incidence.
+The sharp lag and the parsing of all successful words in the
+three blocks are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [binary transit](audits/binary-transit.md),
 [BinaryWindow](MatrixMortality/BinaryWindow.lean) proves that every
 nonzero doubling orbit at odd denominator meets one of three windows.

@@ -44,6 +44,8 @@ import MatrixMortality.StripCarry
 import MatrixMortality.BridgeCost
 import MatrixMortality.GapStretch
 import MatrixMortality.Tripling
+import MatrixMortality.ParabolicDial
+import MatrixMortality.DialLatch
 import MatrixMortality.PeakForced
 import MatrixMortality.PeakRepeat
 import MatrixMortality.PeakLens

@@ -379,6 +379,21 @@
       "relations": []
     },
     {
+      "id": "mm/three-tick",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Three Ticks for a Repeatable Comparison",
+      "summary": "A translation and a shifted reciprocal have two independent returns. With a third block every successful comparison passes on the index. At the minimum lag the pulse is unique up to ticks.",
+      "href": "/math/matrix_mortality/three_tick/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/clock-split",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1779,6 +1794,7 @@
         "mm/turn-gap",
         "mm/closed-cones",
         "mm/tripling",
+        "mm/three-tick",
         "mm/clock-split",
         "mm/clock-glint",
         "mm/clock-echo",

@@ -239,6 +239,11 @@
     },
     {
       "kind": "result",
+      "source": "three_tick.html",
+      "route": "matrix_mortality/three_tick"
+    },
+    {
+      "kind": "result",
       "source": "clock_split.html",
       "route": "matrix_mortality/clock_split"
     },

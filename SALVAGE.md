@@ -598,6 +598,8 @@ file owns the mathematical stock.
 | [`D2-O28`](#d2-o28-binary-walks) | obstruction | two letters cannot implement a universal balanced affine walk with local rejection of forbidden endings | audited; formalized core | active |
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
 | [`D2-S60`](#d2-s60-a-real-bridge) | structure theorem | an attractor-to-repeller passage forces a group, dense real orbits or a dilation and a shifted reciprocal | audited; circuit and parabolic estimates formalized | active |
+| [`D2-S61`](#d2-s61-three-ticks) | structure theorem | two independent returns and a repeatable comparison on a translation and a reciprocal | audited; return language and shot formalized | active |
+| [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O38`](#d2-o38-the-extra-turn) | obstruction | balanced binary walks have semilinear hit counts or allow arbitrary ends in simultaneous local tests, for either orientation | audited; compact labels and local carrying formalized | active |
 | [`D2-O37`](#d2-o37-a-reciprocal-with-no-successor) | obstruction | on the two-count pair a whole class of coefficients forbids even one further reciprocal transfer | normalized exclusion formalized; audited | active |
 | [`D2-O36`](#d2-o36-six-delays) | obstruction | the six-delay trade from two to three forces reduced shear numerator one even with arbitrary bridges | formalized valuation contradictions; audited | active |
@@ -26101,6 +26103,41 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/turn-gap.md),
   [compact labels](MatrixMortality/EndLabels.lean),
   [local carrying](MatrixMortality/StripCarry.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S61: Three ticks
+
+- Kind: structure theorem.
+- Evidence: audited; return language and single comparison formalized.
+- Disposition: active.
+- Scope: translation by one and x ↦ (p+1)(2p+1)/(p+1+px)
+  for any integer p ≥ 2. Exactly two first returns at one,
+  independent rates and exits at every period with one long block.
+  At p = 2, a pulse with gap 161 checks a position and passes it
+  on. Every mark-to-mark word in the three blocks factors into
+  plain ticks and correctly guessed comparisons.
+- Use: a single final incidence checks arbitrarily many guesses.
+- Next: pass a changed scale through a pulse. Plain ticks can
+  bypass a correct comparison at unchanged scale.
+- Artifacts: [proof](audits/three-tick.md),
+  [language](MatrixMortality/ParabolicDial.lean),
+  [incidence](MatrixMortality/DialLatch.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O39: Minimum lag
+
+- Kind: obstruction.
+- Evidence: audited.
+- Disposition: active.
+- Scope: D2-S61 with a geometric register based at the short
+  return. A pulse, the guessed number of ticks and one long
+  return move infinitely many correct inputs forward by a fixed
+  lag at most three only at lag three. All binary pulses are
+  then the one in D2-S61 followed by ticks.
+- Use: reversing the gaps turns two prescribed images into a
+  positive reading controlling a second, signed one.
+- Next: apply the paired test with a pole at a mixed center.
+- Artifacts: [proof](audits/three-tick.md#reading-a-pulse-backwards).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O37: A reciprocal with no successor
