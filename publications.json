@@ -149,6 +149,11 @@
     },
     {
       "kind": "result",
+      "source": "cross_charge.html",
+      "route": "matrix_mortality/cross_charge"
+    },
+    {
+      "kind": "result",
       "source": "cheap_blocks.html",
       "route": "matrix_mortality/cheap_blocks"
     },

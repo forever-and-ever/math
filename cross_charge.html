@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Bounds for an Affine Excursion">
+  <meta property="og:type" content="article">
+  <title>Two Bounds for an Affine Excursion | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Bounds for an Affine Excursion</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Multiply a fraction by <math><mn>9</mn><mo>/</mo><mn>16</mn></math>, or multiply it by <math><mn>32</mn><mo>/</mo><mn>9</mn></math> and add one. Can you reach a given target?</strong>
+      <p>There is an algorithm for every pair of rational endpoints. It works with every odd numerator from three through nineteen over any power of two giving a contraction, with the other multiplier chosen to make the product two.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#guard">Why the search can run away</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">All dyadic contractions through numerator nineteen</a></li>
+        <li><a href="#scores">One bound for each boundary</a></li>
+        <li><a href="#nine">Just one missing digit</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/cheap_blocks/#result">linear height ceiling</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="guard">Why the search can run away<a class="fragment-link" href="#guard" aria-label="Link to this section">#</a></h3>
+          <p>The forward search tries longer and longer words. It will eventually find a yes. In parallel, start at the target, undo either move, and remember each new fraction. Can we make this second search stop on a no?</p>
+          <p>On the positive ray the danger is that fractions might become enormous or their denominators might acquire ever higher powers of two and three. For <math><mn>9</mn><mo>/</mo><mn>16</mn></math> write <math><mi>H</mi></math> for logarithmic size, <math><mi>D</mi></math> for half the number of threes in the denominator, and <math><mi>E</mi></math> for a quarter of the number of twos. Undoing the first move raises <math><mi>H</mi></math> by one. The other costs at least <math><mi>L</mi></math>, a little over two.</p>
+          <p>The <a href="/math/matrix_mortality/reverse_peaks/#result">forward guard</a> bounds <math><mi>D</mi></math> in terms of size along any genuine path. A second bound works when <math><mi>D</mi><mo>=</mo><mn>0</mn></math>. If we can clear the powers of two without losing too much real size, then</p>
+          <div class="formula"><math display="block"><mi>H</mi><mo>≤</mo><mi>T</mi><mo>+</mo><mi>t</mi><mi>E</mi></math></div>
+          <p>on a no instance, for some constant <math><mi>T</mi></math>. The <a href="/math/matrix_mortality/cheap_blocks/#result">price</a> <math><mi>t</mi></math> measures the real loss per unit cleared. How high a price can we afford?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">All dyadic contractions through numerator nineteen<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take affine maps with distinct rational centers and slopes</p>
+          <div class="formula"><math display="block"><mfrac><mi>p</mi><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup></mfrac><mo>,</mo><mspace width="1em"/><mfrac><msup><mn>2</mn><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>p</mi></mfrac></math></div>
+          <p>where <math><mi>p</mi></math> is odd, <math><mn>3</mn><mo>≤</mo><mi>p</mi><mo>≤</mo><mn>19</mn></math> and <math><mi>p</mi><mo>&lt;</mo><msup><mn>2</mn><mrow><mi>m</mi></mrow></msup></math>. We can decide reachability on the rational projective line. We can even specify lower bounds and congruences on the two letter counts.</p>
+          <p>This decides mortality after adding any third matrix of rank one. Start at its image, aim at its kernel, and include the empty intervening word.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scores">One bound for each boundary<a class="fragment-link" href="#scores" aria-label="Link to this section">#</a></h3>
+          <p>For <math><mn>9</mn><mo>/</mo><mn>16</mn></math> the old argument could afford a price just over one. We can pay eleven. Instead of keeping one expression small on every move, bound two:</p>
+          <div class="formula"><math display="block"><mi>G</mi><mo>=</mo><mi>H</mi><mo>−</mo><mi>D</mi><mo>,</mo><mspace width="1em"/><mi>F</mi><mo>=</mo><mi>H</mi><mo>+</mo><mi>E</mi><mo>−</mo><mfrac><mn>19</mn><mn>20</mn></mfrac><mi>D</mi></math></div>
+          <p>Neither increases when undoing the second move. When undoing the first, <math><mi>G</mi></math> can increase only if there are no threes to begin with. Then the price bound applies. Combine it with the bound on <math><mi>F</mi></math> to leave one unit of room.</p>
+          <p>Meanwhile <math><mi>F</mi></math> can increase only if there are no twos left at the end. Then the forward guard and the bound just obtained on <math><mi>G</mi></math> control it. The two bounds close together. This keeps the backward search finite on a no.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="nine">Just one missing digit<a class="fragment-link" href="#nine" aria-label="Link to this section">#</a></h3>
+          <p>With no threes in the denominator, look at the current fraction modulo nine. Three binary digits cover the residues zero through seven. Only eight is missing.</p>
+          <p>Read one more place in base nine. Each of the nine possible lifts has a short list of instructions. For instance, for <math><mn>17</mn></math> modulo <math><mn>81</mn></math> use the successive heights one, one, one, zero. Height here counts how many more first moves than second moves we have undone. At those heights undo the second move; insert first moves as needed and finish at height two.</p>
+          <p>The offset of the forward word is</p>
+          <div class="formula"><math display="block"><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>)</mo><mo>⋅</mo><mn>9</mn><mo>/</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>≡</mo><mn>17</mn><mspace width="0.35em"/><mo>mod</mo><mn>81</mn></math></div>
+          <p>so the backward block leaves no threes downstairs. All nine lists fit the price. The larger numerators use the same test with longer lists.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/cross-charge.md">proof</a> gives the general price criterion, a sharpness example for the step inequalities, and code reproducing the finite covers. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CrossCharge.lean">Lean verifies</a> the two bounds from the guard and ceiling, the price inequalities at <math><mn>9</mn><mo>/</mo><mn>16</mn></math> and both levels of its residue cover. The affine application is a paper proof and the larger covers are checked separately.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -551,9 +551,13 @@ reverse peak to meet the cover. This decides 3/4 and 8/3,
 5/6 and 12/5, and 2/q and q for odd q ≥ 3.
 [D2-D50](SALVAGE.md#d2-d50-cheap-blocks) allows real size to
 shrink in exchange for clearing denominators. At slopes p/2ᵐ < 1
-and 2ᵐ⁺¹/p this covers p = 3, 5, 7 for every m. At 9/16 and
-32/9 can an individual unbounded search keep trading off the
-two depths and avoid all large points of bounded denominator?
+and 2ᵐ⁺¹/p this covers p = 3, 5, 7 for every m.
+[D2-D57](SALVAGE.md#d2-d57-two-boundaries) reaches **every odd
+numerator through nineteen**, including 9/16 and 32/9. Two
+scores cover each other's exceptional steps. The price limit
+is sharp for the step inequalities at r = 1. Can a genuine
+rational path realize a long transfer between the two depths
+without offering cheaper blocks? At 21/64 try a longer cover.
 [D2-D51](SALVAGE.md#d2-d51-twin-addresses) decides 3/q and 2q/3
 for every odd q > 3 prime to three. Near either sign at two,
 failure of a short address forces a slope and bit pattern that

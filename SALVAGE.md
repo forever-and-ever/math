@@ -572,6 +572,7 @@ file owns the mathematical stock.
 | [`D2-D54`](#d2-d54-parity-shears) | decidable stratum | positive shears of steps 1 and 2/N at odd multiples of ten bases: signs and denominator parity decide all endpoints | formalized parity and deep reduction; audited with exact covers | active |
 | [`D2-D55`](#d2-d55-prime-depth) | decidable stratum | at any numerator m, a computable power of any prime not dividing m suffices as a denominator factor for signs and residues to decide every endpoint | formalized uniformity and word identities; audited | active |
 | [`D2-D56`](#d2-d56-squarefree-grids) | decidable stratum | every numerator admits squarefree denominators above any prime cutoff with a finite test at all heights, inherited by multiples | formalized congruences and factorizations; audited | active |
+| [`D2-D57`](#d2-d57-two-boundaries) | decidable stratum | price test using two denominator boundaries; contracting slope p/2ᵐ and product two decided for every odd p through nineteen | formalized bounds and 9/16; audited with finite covers | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25593,6 +25594,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   sparse. Can longer words give enough choices in the two boxes?
 - Artifacts: [Proof](audits/squarefree-shears.md),
   [Lean](MatrixMortality/SquarefreeShears.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D57: Two boundaries
+
+- Kind: decidable stratum.
+- Evidence: formalized two-score bound and 9/16 residue and price
+  checks; audited with finite covers.
+- Disposition: active.
+- Scope: D2-D50 with block price t, 0 ≤ c ≤ 1, s+cr ≤ L and
+  t(1−c)r < L−r. Includes all contracting slopes p/2ᵐ with odd
+  1 < p ≤ 19 and expanding slope 2ᵐ⁺¹/p.
+- Use: H−D can rise only from zero first depth. Bound it using
+  the linear ceiling and H+E−cD. The latter can rise only at
+  zero final second depth, where the guard closes the bounds.
+- Next: At r = 1 the strict price limit is sharp for these step
+  inequalities. Beyond it use the residues that force a long
+  transfer between depths, or rule out the transfer.
+- Artifacts: [Proof and checks](audits/cross-charge.md),
+  [Lean](MatrixMortality/CrossCharge.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

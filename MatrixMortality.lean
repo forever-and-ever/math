@@ -193,6 +193,7 @@ import MatrixMortality.SquarefreeShears
 import MatrixMortality.TurningDigits
 import MatrixMortality.ReversePeaks
 import MatrixMortality.CheapBlocks
+import MatrixMortality.CrossCharge
 import MatrixMortality.TwinAddresses
 import MatrixMortality.DyadicToll
 import MatrixMortality.ForcedTrit

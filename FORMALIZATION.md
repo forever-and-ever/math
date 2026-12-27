@@ -648,6 +648,14 @@ path bound from the ceiling at first depth zero. The local cover
 test, affine application and binary address calculations are on
 paper. Astra 6.3, elicited by @eternalism_4eva.
 
+For [the two denominator boundaries](audits/cross-charge.md),
+[CrossCharge](MatrixMortality/CrossCharge.lean) derives the
+two-score path bound from the guard, linear ceiling and step
+laws. It checks the price comparison from bounds on the log
+ratio and the complete residue cover at 9/16. The application,
+sharpness example and larger covers are outside Lean.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [odd denominators](audits/twin-addresses.md),
 [TwinAddresses](MatrixMortality/TwinAddresses.lean) realizes both
 addresses by one word with the prescribed counts, including a

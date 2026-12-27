@@ -763,6 +763,21 @@
       "relations": []
     },
     {
+      "id": "mm/cross-charge",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Bounds for an Affine Excursion",
+      "summary": "With slope product two, dyadic contractions of odd numerator three through nineteen admit a decision at all rational endpoints. Two simultaneous bounds separate the two denominator costs.",
+      "href": "/math/matrix_mortality/cross_charge/#result",
+      "requires": [
+        "mm/cheap-blocks"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/twin-addresses",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1638,6 +1653,7 @@
         "mm/turning-digits",
         "mm/reverse-peaks",
         "mm/cheap-blocks",
+        "mm/cross-charge",
         "mm/twin-addresses",
         "mm/dyadic-toll",
         "mm/forced-trit",
