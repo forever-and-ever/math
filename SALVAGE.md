@@ -601,6 +601,7 @@ file owns the mathematical stock.
 | [`D2-S61`](#d2-s61-three-ticks) | structure theorem | two independent returns and a repeatable comparison on a translation and a reciprocal | audited; return language and shot formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
+| [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
 | [`D2-O38`](#d2-o38-the-extra-turn) | obstruction | balanced binary walks have semilinear hit counts or allow arbitrary ends in simultaneous local tests, for either orientation | audited; compact labels and local carrying formalized | active |
 | [`D2-O37`](#d2-o37-a-reciprocal-with-no-successor) | obstruction | on the two-count pair a whole class of coefficients forbids even one further reciprocal transfer | normalized exclusion formalized; audited | active |
 | [`D2-O36`](#d2-o36-six-delays) | obstruction | the six-delay trade from two to three forces reduced shear numerator one even with arbitrary bridges | formalized valuation contradictions; audited | active |
@@ -26162,6 +26163,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   the neighboring denominators before searching for pulses.
 - Artifacts: [proof](audits/four-neighbors.md),
   [local and integer tests](MatrixMortality/DialShadow.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O41: Products of rates
+
+- Kind: obstruction.
+- Evidence: audited; two-address grid lemma formalized.
+- Disposition: active.
+- Scope: a comparison on D2-S61 with one long block, arbitrary
+  binary pulse, signed products of the two rates as both register
+  coefficients and any integer lag. No output class can be the
+  input of a second such comparison.
+- Use: trim both ends by reversal. Orders at the parameter and
+  the reciprocal numerator constrain opposite ends of the word.
+  This separates genuine transfers at gap 4821 from the repeatable
+  one at 161.
+- Next: require a mechanism excluding the plain-tick bypass
+  before extending the search beyond the two rate factors.
+- Artifacts: [proof](audits/monomial-pulse.md),
+  [grid](MatrixMortality/DialResidue.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O37: A reciprocal with no successor

@@ -8253,6 +8253,7 @@
 'MatrixMortality.DialShadow.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.DialShadow.uncovered' depends on axioms: [propext, Quot.sound]
 'MatrixMortality.DialShadow.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.DialResidue.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Peak.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Peak.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Peak.forced' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,7 +16,7 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>How can a word check a number and leave it available for another check?</strong>
-      <p>For translation by one and a family of shifted reciprocals, every return to one is a concatenation of two blocks with independent rates. A third block can test an unbounded position and pass it on. With one use of the second return per comparison, the minimum lag is three ticks. We classify every pulse at that lag among arbitrary binary words. We also recognize every successful sequence of the three specified blocks. The direct reciprocal comparison cannot change rate direction around a cycle of periods with one long block. For matrix mortality with three planar generators, enforcing a computation in unrestricted words remains open.</p>
+      <p>For translation by one and a family of shifted reciprocals, every return to one is a concatenation of two blocks with independent rates. A third block can test an unbounded position and pass it on. With one use of the second return per comparison, the minimum lag is three ticks. We classify every pulse at that lag among arbitrary binary words. We also recognize every successful sequence of the three specified blocks. If both register coefficients are signed products of the rates, a comparison with one longer block cannot feed another at any lag. The direct reciprocal comparison cannot change rate direction around a cycle of periods with one long block. For matrix mortality with three planar generators, enforcing a computation in unrestricted words remains open.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -26,6 +26,7 @@
         <li><a href="#result">The ruler and the pulse</a></li>
         <li><a href="#repeat">Why a second guess cannot repair the first</a></li>
         <li><a href="#minimum">Why 161 additions?</a></li>
+        <li><a href="#rates">When a second comparison is impossible</a></li>
         <li><a href="#neighbors">Why two rates do not yet give a machine</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
@@ -74,6 +75,15 @@
           <p>The key is to run the pulse backwards at two points at once. The infinitely many correct comparisons prescribe a constant plus a reciprocal. That fixes both its pole and its zero. Reverse the gap list and apply the negative reciprocal scaled by <math><mfrac><mrow><mi>n</mi><mi>R</mi></mrow><mi>p</mi></mfrac></math> to turn the inverse steps back into forward ones. One of the two readings stays positive and constrains every gap. When the other reaches zero, the return language leaves just four possible offsets. Twelve integer divisibility tests have a single survivor, and subtracting its offset gives the gap 161.</p>
         </section>
         <section class="fragment-section">
+          <h3 id="rates">When a second comparison is impossible<a class="fragment-link" href="#rates" aria-label="Link to this section">#</a></h3>
+          <p>How special is the multiplier ten twenty-sevenths in the marks? It cannot be replaced on both sides of a repeatable comparison by signed products of the two rates. This holds throughout the family, at any lag, even using a different pulse and different coefficients at each step.</p>
+          <p>Write the inverse rates as <math><mi>q</mi></math> for a tick and <math><mi>g</mi><mo>=</mo><msup><mi>n</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup></math> for the longer block. Allow any integer powers in the product. Ignore powers of the tick, which simply change the numbering of the marks. A coefficient is then specified by a sign and an exponent:</p>
+          <div class="formula"><math display="block"><mo>±</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>j</mi></mrow></msup></math></div>
+          <p>For a pulse followed by the guessed run and one longer block, every possible input has the minus sign and exponent index from minus two to zero. Every output has either the plus sign or exponent index at least two. So the output cannot be the next input.</p>
+          <p>To see where the separation comes from, strip off returns from both ends of the pulse, reversing the gaps to work at the other end. At primes of the parameter, the coefficient forces an exact count of factors cancelled in the first two steps. At primes of the longer return’s denominator the same coefficient requires almost every step to cancel. This leaves just a few possible forms for the middle. The two stripped ends each write a translation. On the surviving families the sum of these translations has to lie on a coarse rational grid. A real bound and a congruence together force each end to use at most one longer block.</p>
+          <p>At parameter two a gap of 4,821 really does give a transfer from exponent index minus one to two. The gap of 161 escapes the obstruction because its reciprocal coefficient includes an additional factor of 25.</p>
+        </section>
+        <section class="fragment-section">
           <h3 id="neighbors">Why two rates do not yet give a machine<a class="fragment-link" href="#neighbors" aria-label="Link to this section">#</a></h3>
           <p>The two returns have independent rates. For example, at parameter two the inverse rates are <math><mo>−</mo><mn>2</mn><mo>/</mo><mn>15</mn></math> and <math><mn>4</mn><mo>/</mo><mn>25</mn></math>. Counting factors of two detects total cost, and a pair of ticks differs from one longer return by a factor of nine. Periods with one long return and different numbers of ticks already give the ratios needed for <a href="https://github.com/forever-and-ever/math/blob/main/audits/continued-fraction-digits.md">two machine instructions</a>.</p>
           <p>Here is what goes wrong with passing the new rate on. Read the word backwards. Use one repeated block to spend some of the index and another to spend the rest. The first run starts with the register displaced from the fixed point of its block, the <em>seed</em>. The second runs about a different fixed point. A reciprocal should turn the small gap that survives into the new index at the next seed.</p>
@@ -87,6 +97,7 @@
         <section class="fragment-section">
           <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
           <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/three-tick.md">full proof</a> gives the divisibility tests and the argument for arbitrary sequences of the three blocks. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ParabolicDial.lean">full return language</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DialLatch.lean">exact comparison on the original matrices</a>.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/monomial-pulse.md">coefficient test</a> classifies the pulses at all lags. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DialResidue.lean">two-translation grid lemma</a>.</p>
           <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/four-neighbors.md">four-neighbor obstruction</a> gives the precise transfer equations, denominator estimates and product bound. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DialShadow.lean">local inequality, covering test and choice of short exponents</a>.</p>
           <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
         </section>

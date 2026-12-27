@@ -497,11 +497,16 @@ The target ratios occur with zero, one, three and four short
 returns per long one. But [D2-O40](audits/four-neighbors.md)
 excludes cycling through different ratios by direct reciprocal
 transfers on **all** periods with one long return, even with
-inverses in the pulses. Try periods with nonuniform spacings.
-Check the four neighboring denominators first. Even then with
-pure seeds some connectors must depart from both addresses.
-Increasing p for better separation forces the lengths of the
-periods to grow, regardless of the arrangement of the blocks.
+inverses in the pulses. With nonuniform spacings check the
+four neighboring denominators first. Even then with pure seeds
+some connectors must depart from both addresses. Increasing p
+forces period lengths to grow.
+[D2-O41](audits/monomial-pulse.md) separates the input and output
+coefficients of one-long-block comparisons when both coefficients
+are signed products of the rates, at **every lag**. The gap 4821
+has such a transfer; 161 uses an extra factor of 25. Defer more
+pulse searches until there is a mechanism forcing a comparison
+instead of letting plain ticks do its job.
 
 [D2-O25](SALVAGE.md#d2-o25-reciprocal-gaps) blocks the direct
 two-row transfer on D2-S33 even for periods invisible modulo 181.

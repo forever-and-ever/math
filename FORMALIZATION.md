@@ -388,6 +388,13 @@ estimates, cycle contradiction and bound on the connectors are
 ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [products of the two rates](audits/monomial-pulse.md),
+[DialResidue.grid](MatrixMortality/DialResidue.lean) checks
+the grid obstruction for two arbitrary finite addresses over
+every parameter p ≥ 2. The trimming and classification of
+binary pulses are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [binary transit](audits/binary-transit.md),
 [BinaryWindow](MatrixMortality/BinaryWindow.lean) proves that every
 nonzero doubling orbit at odd denominator meets one of three windows.
