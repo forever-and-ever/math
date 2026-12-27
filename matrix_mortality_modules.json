@@ -371,11 +371,12 @@
       "assurance": "audited",
       "status": "established",
       "title": "Cheap Paths through a Parabolic Pair",
-      "summary": "At almost every reciprocal numerator, with the translation, pole, sign and denominator fixed, a bit-polynomial algorithm finds a path of linear height whenever any forward path exists.",
+      "summary": "Bit-polynomial search gives linear height witnesses for a parabolic pair at almost every reciprocal numerator, and with one sufficiently deep prime outside the translation and denominator at fixed shared valuations.",
       "href": "/math/matrix_mortality/cheap_paths/#result",
       "requires": [
         "mm/closed-cones",
-        "mm/divisor-ratios"
+        "mm/divisor-ratios",
+        "mm/prime-depth"
       ],
       "relations": []
     },

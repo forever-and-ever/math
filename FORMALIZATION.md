@@ -711,6 +711,16 @@ checks the two return identities and abstract duration bound.
 The spelling, descents, finite certificates, density and algorithm
 are on paper. Astra 6.3, elicited by @eternalism_4eva.
 
+For [deep powers in a parabolic pencil](audits/deep-pencils.md),
+[PrimeBridge](MatrixMortality/PrimeBridge.lean) proves the coupled
+congruences given the anchor, sign conditions and square sieve.
+[PrimeTransport](MatrixMortality/PrimeTransport.lean) checks the
+four shifts, transverse and suffix formulas and digit identities.
+[DeepStates](MatrixMortality/DeepStates.lean) checks the content,
+complement, signed updates and lift arithmetic. The prime choices,
+descent, finite graph argument and algorithm are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [mixed slopes](audits/mixed-slopes.md),
 [PositiveBasis](MatrixMortality/PositiveBasis.lean) checks the change
 of generators, including the count columns and the reversed second

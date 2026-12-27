@@ -16,7 +16,7 @@
   <div class="shell">
     <section class="abstract" aria-label="Abstract">
       <strong>Can a successful walk avoid the enormous peaks?</strong>
-      <p>For planar matrix mortality, fix a translation and the pole, sign and denominator of a reciprocal. At a computable set of numerators of relative density one, every reachable pair of rational lines has a path of height at most a constant times the larger endpoint height. For each such fixed pair of maps, one can find a compressed path in polynomial time in the endpoint bit length. The result includes shared primes and both orientations. It concerns unrestricted words and leaves exceptional parameters open.</p>
+      <p>For planar matrix mortality, fix a translation and the pole, sign and denominator of a reciprocal. At a computable set of numerators of relative density one, every reachable pair of rational lines has a path of height at most a constant times the larger endpoint height. For each such fixed pair of maps, one can find a compressed path in polynomial time in the endpoint bit length. The same holds for a sufficiently high power of one fixed prime dividing the numerator, with the part shared with the translation fixed. Both orientations are allowed. It concerns unrestricted words and leaves exceptional parameters open.</p>
     </section>
     <nav class="contents" aria-label="Contents"><ol>
       <li><a href="#known-stuff">Known Stuff</a><ol>
@@ -27,13 +27,15 @@
         <li><a href="#forced">When there is no shortcut</a></li>
         <li><a href="#steering">How to replace a walk</a></li>
         <li><a href="#count">Why slow returns do not add up</a></li>
+        <li><a href="#power">One prime can suffice</a></li>
       </ol></li>
       <li><a href="#bookkeeping">Bookkeeping</a><ol>
         <li><a href="#proofs">Proofs and verification</a></li>
+        <li><a href="#prime-proof">The one-prime argument</a></li>
       </ol></li>
     </ol></nav>
     <main id="article"><article>
-      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/divisor_ratios/#result">ratios of divisors</a> and the <a href="/math/matrix_mortality/closed_cones/#result">test for high peaks</a>.</p></nav>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/divisor_ratios/#result">ratios of divisors</a>, <a href="/math/matrix_mortality/prime_depth/#result">prime depth</a> and the <a href="/math/matrix_mortality/closed_cones/#result">test for high peaks</a>.</p></nav>
       <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="paths">Which path has to be short?<a class="fragment-link" href="#paths" aria-label="Link to this section">#</a></h3>
@@ -77,12 +79,27 @@
           <p>Most steps cut height by a fixed fraction. The exceptions are near a fixed line. A run of slow steps cannot change that line, since the neighborhoods are disjoint. Measure the absolute determinant of the current primitive column with the fixed primitive column. This is a nonzero integer, bounded by a constant times H.</p>
           <p>On a slow step the determinant at least halves going forwards, or at least doubles going backwards. Either way a slow run has logarithmic length. There are at most logarithmically many fixed-fraction drops, giving the quadratic bound in bits.</p>
         </section>
+        <section class="fragment-section">
+          <h3 id="power">One prime can suffice<a class="fragment-link" href="#power" aria-label="Link to this section">#</a></h3>
+          <p>The density result could miss every power of two. Can a single prime play the role of all those distinct divisors?</p>
+          <p><strong>Yes, with a restriction on which prime.</strong> Keep h, k, L and the sign fixed. Fix also the part of N supported on the primes of h. For any fixed prime p not dividing <math><mi>h</mi><mi>L</mi></math> there is a computable E such that the same height, length and time bounds hold whenever <math><msup><mi>p</mi><mi>E</mi></msup><mo>∣</mo><mi>N</mi></math>. The other factors of N are unrestricted apart from the stated conditions. In particular every sufficiently high pure power of such a prime works. The exponent may depend on p.</p>
+          <p>The trick is to prescribe only what a matrix does to <em>one column</em>. If u and v represent the starting and finishing lines, we can ask for u to go to a very large multiple of v. We still have freedom to control the cost of the move at other points. Over the reals we want both columns of the matrix to point almost along v, with nearly equal sizes. At p we want the inverse not to introduce too much denominator.</p>
+          <p>In the scaled coordinate a pair of reciprocal turns gives two shifts. One changes the top entry of a column, the other the bottom. At the centre of the construction just four shifts do the following:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>H</mi><mo>,</mo><msub><mi>D</mi><mn>0</mn></msub><mo>)</mo><mo>→</mo><mo>(</mo><mi>H</mi><mo>,</mo><mi>D</mi><mo>)</mo><mo>→</mo><mo>(</mo><mi>P</mi><mi>A</mi><mo>,</mo><mi>D</mi><mo>)</mo><mo>→</mo><mo>(</mo><mi>P</mi><mi>A</mi><mo>,</mo><mi>P</mi><mi>B</mi><mo>)</mo><mo>→</mo><mi>P</mi><mo>(</mo><msub><mi>A</mi><mn>0</mn></msub><mo>,</mo><mi>B</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Make D large, A tiny, then choose the scale P, a power of p, last. The obstacle is divisibility: each change must be a legal multiple of the coordinate left alone. A sieve supplies an auxiliary prime where three other primes can multiply to any nonzero square. These primes go into the <em>coordinates</em>, not the denominator of a shift. The first shift controls the limiting row over the reals. The final column calculation pays for the inverse at p.</p>
+          <p>A construction for one pair of lines could demand more and more digits as the endpoints grow. Two descents and a compactness argument instead select a finite list of words. The largest denominator required by this list gives one threshold for all endpoints.</p>
+        </section>
       </details>
       <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
         <section class="fragment-section">
           <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
           <p>See the <a href="https://github.com/forever-and-ever/math/blob/main/audits/cheap-paths.md">theorem, algorithm and density argument</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/split-packets.md">factorization with prescribed shifts</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/packet-descent.md">two descents with projections</a>.</p>
           <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PacketSteering.lean">paired gaps and local steering</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PacketProjection.lean">simultaneous choice of length and local gains</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PacketBudget.lean">return identities and step bound</a>. The existence of the finite lists, their use in the algorithm and the density conclusion are proved on paper.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="prime-proof">The one-prime argument<a class="fragment-link" href="#prime-proof" aria-label="Link to this section">#</a></h3>
+          <p>See <a href="https://github.com/forever-and-ever/math/blob/main/audits/deep-pencils.md">the signed endpoint test</a>, <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-bridge.md">the four shifts</a> and <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-descent.md">the finite selection</a>. The sieve input is <a href="https://github.com/forever-and-ever/math/blob/main/references/zannier-2003-skolem.md">Heath-Brown’s lemma as stated by Zannier</a>.</p>
+          <p>Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PrimeBridge.lean">the coupled congruences</a> given the anchor, character and sieve hypotheses, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PrimeTransport.lean">the column and digit formulas</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DeepStates.lean">the signed update arithmetic</a>. The prime choices and the construction of the algorithm are on paper.</p>
         </section>
       </details>
     </article></main>

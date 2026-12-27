@@ -198,12 +198,13 @@ forces exponential peaks even on unique hits. But for
 x+h, ±N/(L(x+k)) with h,k,L fixed, [D2-D68](audits/cheap-paths.md)
 gives a bit-polynomial algorithm at almost every N. A common
 prime of h,N forces a projection; aim its kernel at the actual
-input, not the small direction used for descent. Can a single
-unshared prime to high order replace the supply of divisor
-ratios, as in [prime depth](audits/prime-depth.md) for shears?
-The obstruction is spelling with prescribed shifts and either
-sign, while the determinant at every shared prime grows with
-the length.
+input, not the small direction used for descent. [D2-D69](audits/deep-pencils.md)
+also handles a high power of any fixed prime outside hL, fixing
+the part of N supported on h. Four shifts move one column exactly,
+leaving the second free for two height estimates. Can the
+exceptional set be bounded for h,k,L fixed? If N has only
+primes of h there is no free denominator prime. The real map
+can overlap while each such prime forces a long one-sided run.
 
 For the dilation and shifted reciprocal in D2-S60 the
 [exact test](audits/bridge-cost.md) needs the numerator of the

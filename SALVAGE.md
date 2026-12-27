@@ -584,6 +584,7 @@ file owns the mathematical stock.
 | [`D2-D66`](#d2-d66-a-parabolic-height-test) | decidable stratum | finite uniform height test for a parabolic and an orientation-preserving partner moving the fixed point | audited; quadratic gains formalized | active |
 | [`D2-D67`](#d2-d67-reversing-gaps) | decidable stratum | at most three height tests for a translation and a reversing partner with prime-power reciprocal numerator | audited; real gains and recurrence formalized | active |
 | [`D2-D68`](#d2-d68-cheap-paths) | decidable stratum | bit-polynomial point reachability for a translation and shifted reciprocal at almost every numerator, allowing shared primes | audited; local steering and step bounds formalized | active |
+| [`D2-D69`](#d2-d69-deep-powers) | decidable stratum | bit-polynomial parabolic reachability with one deep unshared prime at fixed shared valuations | audited; crossing, digit and update arithmetic formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25848,13 +25849,37 @@ Astra 6.3, elicited by @eternalism_4eva.
   control the actual line and the auxiliary direction used
   for descent at a shared prime. Opposite transverse gains pay
   for the two readings of a near return.
-- Next: replace random factors by depth at one unshared prime.
+- Next: [D2-D69](#d2-d69-deep-powers) replaces the supply by
+  depth at one unshared prime.
 - Artifacts: [theorem](audits/cheap-paths.md),
   [spelling](audits/split-packets.md),
   [descent](audits/packet-descent.md),
   [steering](MatrixMortality/PacketSteering.lean),
   [projection](MatrixMortality/PacketProjection.lean),
   [budget](MatrixMortality/PacketBudget.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D69: Deep powers
+
+- Kind: decidable stratum.
+- Evidence: audited; two coupled congruences conditional on
+  anchor, character and sieve inputs, transport identities,
+  digit formulas and signed update arithmetic formalized.
+- Disposition: active.
+- Scope: D2-D68 with the part of N on h fixed. For each prime
+  p outside hL one computable power dividing N gives the same
+  height, length and bit-time conclusions. Other factors free.
+- Use: move one column instead of prescribing both. An odd
+  order at p controls reciprocity. The real estimate uses
+  the first shifts, the p-adic estimate the last shift.
+  Track signed vectors to account for scalar losses.
+- Next: determine what is possible when all primes are shared.
+- Artifacts: [theorem](audits/deep-pencils.md),
+  [column transport](audits/prime-bridge.md),
+  [descent](audits/prime-descent.md),
+  [crossing](MatrixMortality/PrimeBridge.lean),
+  [transport](MatrixMortality/PrimeTransport.lean),
+  [states](MatrixMortality/DeepStates.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -211,6 +211,9 @@ import MatrixMortality.DivisorRatios
 import MatrixMortality.PacketSteering
 import MatrixMortality.PacketProjection
 import MatrixMortality.PacketBudget
+import MatrixMortality.PrimeBridge
+import MatrixMortality.PrimeTransport
+import MatrixMortality.DeepStates
 import MatrixMortality.TurningDigits
 import MatrixMortality.ReversePeaks
 import MatrixMortality.CheapBlocks
