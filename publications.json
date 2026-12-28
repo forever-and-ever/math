@@ -254,6 +254,11 @@
     },
     {
       "kind": "result",
+      "source": "two_peaks.html",
+      "route": "matrix_mortality/two_peaks"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

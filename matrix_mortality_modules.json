@@ -1009,6 +1009,22 @@
       "relations": []
     },
     {
+      "id": "mm/two-peaks",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Peaks on a Tree",
+      "summary": "In a virtually free group opposite spectral comparisons can force a height peak even with arbitrary detours. For orders two and three, an exact gap test gives bit-polynomial point reachability outside the gap for fixed letters.",
+      "href": "/math/matrix_mortality/two_peaks/#result",
+      "requires": [
+        "mm/finite-gaps",
+        "mm/end-cover"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2055,6 +2071,7 @@
         "mm/shared-cut",
         "mm/finite-gaps",
         "mm/end-cover",
+        "mm/two-peaks",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

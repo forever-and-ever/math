@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [two peaks on a tree](audits/two-peaks.md),
+[TwoPeaks](MatrixMortality/TwoPeaks.lean) verifies the bound
+on one of two commuting translations when the lifted detours
+avoid both cut balls. It also checks cone invariance and the
+extra gain from changing turns in the real order-two and
+order-three model. The height obstruction, gap criterion
+and polynomial algorithms are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [a finite group and one more matrix](audits/end-cover.md),
 [EndCover](MatrixMortality/EndCover.lean) verifies that a level
 dividing both end determinants divides the lcm of the two

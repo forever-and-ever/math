@@ -523,10 +523,19 @@ of the determinant.
 even when no single prime dominates. Consistency on a group
 gives a bounded-height witness whenever any witness exists.
 With a discrete prime this works for all regular constraints
-and one stack recognizes every hit. What if the comparisons
-switch sides even for two generators of finite order? Try
-orders two and three: their finite lengths are proportional,
-but the real length depends on the choice of turn.
+and one stack recognizes every hit.
+
+[D2-D83](audits/two-peaks.md) shows the cost of the **best**
+path has a sharp test whenever the generated group is virtually
+free: consistency on forward words. Even inverse letters cannot
+always bypass two peaks. For orders two and three (also three
+and three) the test is a finite comparison of integers and
+the good cases have bit-polynomial decision for fixed letters,
+even with regular control. Try X = [2,14; −31,−2] and
+Y = [0,−1; 1,1]. The ratio 43/10 is inside the gap for five
+against two. Both prime readings and the real reading are
+forced from their respective ends. Can two opposing readings
+with variable height drift run indefinitely without a repeat?
 
 [D2-S48](SALVAGE.md#d2-s48-one-reversible-orbit) separates
 reversibility on points from reversibility of matrices. They

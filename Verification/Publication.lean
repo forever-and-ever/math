@@ -94,6 +94,7 @@ import MatrixMortality.OrbitStack
 import MatrixMortality.SharedCut
 import MatrixMortality.WanderingGap
 import MatrixMortality.EndCover
+import MatrixMortality.TwoPeaks
 import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
 import MatrixMortality.ShearLane

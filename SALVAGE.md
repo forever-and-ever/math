@@ -598,6 +598,7 @@ file owns the mathematical stock.
 | [`D2-D80`](#d2-d80-one-cut-for-all-discrete-places) | decidable stratum | consistent rational group orbits; deterministic context-free hit languages at a discrete finite prime | audited; shared cut and height inequalities formalized | active |
 | [`D2-D81`](#d2-d81-a-finite-set-of-gaps) | decidable stratum | closed multicones and uniform growth for either orientation; consistency suffices for rational hits without a finite complex orbit | audited; distance divergence formalized | active |
 | [`D2-D82`](#d2-d82-a-finite-group-and-one-more-matrix) | decidable stratum | finite group plus a density-one set of single letters; bit-polynomial for all endpoints and automata | audited; end cover and split formalized | active |
+| [`D2-D83`](#d2-d83-two-peaks-on-a-tree) | decidable stratum | cheap paths in virtually free groups; exact gap and bit algorithm for orders two and three | audited; tree obstruction and two-turn gain formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26171,6 +26172,29 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/end-cover.md),
   [Lean](MatrixMortality/EndCover.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/end_cover/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D83: Two peaks on a tree
+
+- Kind: best-path obstruction and polynomial decision.
+- Evidence: audited; tree detour inequality and two-step gain
+  formalized.
+- Disposition: active.
+- Scope: any finite alphabet generating a virtually free group.
+  Inconsistent forward comparisons force a superlinear height
+  peak even with inverses. For two letters without a finite
+  complex orbit consistency is also sufficient for cheap paths.
+- Use: repeat the ascent and descent. Two shortcuts correcting
+  their endpoints by commuting translations cannot both avoid
+  the peaks. For orders two and three, also three and three,
+  test by a coprime split and a strict interval. Outside the
+  interval, bit-polynomial reachability for fixed letters even
+  under a regular restriction.
+- Next: decide the conflicting split at 43/10 or show how to
+  transport information along an unbounded reading there.
+- Artifacts: [proof](audits/two-peaks.md),
+  [Lean](MatrixMortality/TwoPeaks.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/two_peaks/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

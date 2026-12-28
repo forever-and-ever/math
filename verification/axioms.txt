@@ -8467,6 +8467,9 @@
 'MatrixMortality.EndCover.resolves' depends on axioms: [propext, Quot.sound]
 'MatrixMortality.EndCover.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.EndCover.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwoPeaks.Tree' does not depend on any axioms
+'MatrixMortality.TwoPeaks.blockade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.TwoPeaks.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
