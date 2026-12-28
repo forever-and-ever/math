@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Can Two Quantum Channels Reset a System?">
+  <meta property="og:type" content="article">
+  <title>Can Two Quantum Channels Reset a System? | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Can Two Quantum Channels Reset a System?</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a finite sequence of two given operations erase every trace of the initial state?</strong>
+      <p>For a common pure output, exact synchronization is decidable through Hilbert dimension three and undecidable from four on. Allow a mixed output and even two unital qubit channels suffice for undecidability. The decision algorithm takes algebraic data. The hard examples have rational real and imaginary Kraus entries and converge exponentially under every schedule.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#target">Which output counts?</a></li>
+        <li><a href="#source">The matrix question</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two different boundaries</a></li>
+        <li><a href="#planes">Pure output: why three dimensions are decidable</a></li>
+        <li><a href="#orbit">When a plane survives</a></li>
+        <li><a href="#sink">Pure output: one extra level for a sink</a></li>
+        <li><a href="#buttons">More buttons on a qutrit</a></li>
+        <li><a href="#rotations">Mixed output: three coordinates on one qubit</a></li>
+        <li><a href="#reachable">Even from one fixed pure start</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#scope">What the decision theorem covers</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/m3_2/#result">mortality of two order-three matrices</a>. The same twelve rotations implement <a href="/math/exact_mixing/groups/#tetrahedron">a random walk on the tetrahedron</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="target">Which output counts?<a class="fragment-link" href="#target" aria-label="Link to this section">#</a></h3>
+          <p>Imagine two buttons on a device. You must choose the entire sequence of presses without seeing the state. A reset word sends <em>every</em> initial density matrix to one common state. Does any nonempty finite reset word exist?</p>
+          <p><a href="https://doi.org/10.1088/1367-2630/ae16ca">Grudka et al., Problem 1</a> require that state to be pure and neither button to work on its own, even repeatedly. <a href="https://arxiv.org/abs/2603.00861v1">Kjos-Hanssen and Lakshmanan</a> also study synchronization allowing a mixed state. The distinction moves the decision boundary. The length of the word is not bounded in advance.</p>
+          <p>A channel is specified by a finite list of algebraic Kraus matrices. Equivalently we can factor its algebraic Choi matrix. For a state with support <math><mi>S</mi></math>, the support after one step is the span below: positive summands cannot cancel.</p>
+          <div class="formula"><math display="block"><mi>Φ</mi><mo>(</mo><mi>ρ</mi><mo>)</mo><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>K</mi><mi>j</mi></msub><mi>ρ</mi><msubsup><mi>K</mi><mi>j</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="1em"/><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>K</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>K</mi><mi>j</mi></msub><mo>=</mo><mi>I</mi></math></div>
+          <div class="formula"><math display="block"><mi>Φ</mi><mo>[</mo><mi>S</mi><mo>]</mo><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>K</mi><mi>j</mi></msub><mi>S</mi></math></div>
+          <p>Trace preservation excludes a common nonzero kernel. Start at the whole Hilbert space <math><mi>H</mi></math>, the support of the maximally mixed input. Reaching a line is equivalent to pure reset: every other output is supported on that line too.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="source">The matrix question<a class="fragment-link" href="#source" aria-label="Link to this section">#</a></h3>
+          <p>Matrix mortality asks whether some nonempty product of the given matrices is zero. <a href="/math/matrix_mortality/m3_2/#result">Two integer matrices of order three</a> already give an undecidable problem. Two of order two give a decidable one, also over the rationals by clearing denominators. Multiplying individual letters by nonzero scalars preserves all zero products.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two different boundaries<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <div class="table-scroll"><table>
+            <caption>Existence of a finite reset from a given menu</caption>
+            <thead><tr><th scope="col">Output and dimension</th><th scope="col">Two buttons</th><th scope="col">Three buttons</th><th scope="col">Four or more</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pure, qubit</th><td>Decidable</td><td>Decidable</td><td>Decidable</td></tr>
+              <tr><th scope="row">Pure, qutrit</th><td>Decidable</td><td><a href="#buttons">At least as hard as <math><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mn>3</mn><mo>)</mo></math></a></td><td>Undecidable</td></tr>
+              <tr><th scope="row">Pure, dimension four or more</th><td>Undecidable</td><td>Undecidable</td><td>Undecidable</td></tr>
+              <tr><th scope="row">Pure or mixed, dimension two or more</th><td>Undecidable</td><td>Undecidable</td><td>Undecidable</td></tr>
+            </tbody>
+          </table></div>
+          <p>Dimension one is trivial. A hard pair can fill a larger menu by repeating letters. The pure-output boundary holds with or without the promise on single buttons. For the mixed-output row in higher dimensions, first compress to the qubit by a channel that fixes that subspace and transfers the remaining population to a fixed qubit state. Apply the chosen qubit channel next. Restriction to the qubit gives necessity; the common compression gives sufficiency.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="planes">Pure output: why three dimensions are decidable<a class="fragment-link" href="#planes" aria-label="Link to this section">#</a></h3>
+          <p>On a qubit, a letter either takes the whole space to a line or keeps it full. For a qutrit, check the two letters for immediate success. If both preserve full support, stop. If both have output planes, a nonsuccessful step always leaves exactly the plane of the last button. This gives a finite test.</p>
+          <p>The interesting case has one letter <math><mi>E</mi></math> with <math><mi>E</mi><mo>[</mo><mi>H</mi><mo>]</mo><mo>=</mo><mi>P</mi></math> a plane, and another <math><mi>B</mi></math> with <math><mi>B</mi><mo>[</mo><mi>H</mi><mo>]</mo><mo>=</mo><mi>H</mi></math>. Each use of <math><mi>E</mi></math> succeeds or returns to <math><mi>P</mi></math>. A return to full support forgets the whole attempt. We need only follow the single excursion from <math><mi>P</mi></math> under powers of <math><mi>B</mi></math>, checking whether <math><mi>B</mi></math> or <math><mi>E</mi></math> can take it to a line.</p>
+          <div class="theorem"><p>At most two planes collapse under <math><mi>E</mi></math>.</p></div>
+          <p>Regard its Kraus maps <math><msub><mi>K</mi><mi>j</mi></msub></math> as maps into <math><mi>P</mi></math>. For a nonzero row <math><mi>λ</mi></math> on <math><mi>P</mi></math> stack the rows <math><mi>λ</mi><msub><mi>K</mi><mi>j</mi></msub></math> to form <math><mi>L</mi><mo>(</mo><mi>λ</mi><mo>)</mo></math>. The stack never vanishes because the images span <math><mi>P</mi></math>. A plane collapses precisely when it is the kernel of a rank-one stack.</p>
+          <p>The two-row minors are homogeneous quadratics in two variables. If they all vanished identically, the pencil would have a common image line or a common row line. Indeed the sum of two rank-one matrices with independent columns and independent rows has rank two; comparison with a fixed member forces one of the two lines throughout. A common row line gives a joint kernel. A common image line makes all Kraus maps proportional to one map from three dimensions to two, again giving a joint kernel. Thus a nonzero quadratic supplies at most two projective candidates. Test both exactly.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="orbit">When a plane survives<a class="fragment-link" href="#orbit" aria-label="Link to this section">#</a></h3>
+          <p>Test <math><mi>E</mi><mo>[</mo><mi>P</mi><mo>]</mo></math> and <math><mi>B</mi><mo>[</mo><mi>P</mi><mo>]</mo></math>. A line finishes the search; if <math><mi>B</mi><mo>[</mo><mi>P</mi><mo>]</mo><mo>=</mo><mi>H</mi></math> and <math><mi>E</mi></math> failed, no excursion works. Otherwise <math><mi>B</mi><mo>[</mo><mi>P</mi><mo>]</mo></math> is another plane, possibly <math><mi>P</mi></math> itself.</p>
+          <div class="theorem"><p>In this last case some linear combination <math><mi>C</mi></math> of the Kraus matrices <math><msub><mi>B</mi><mi>j</mi></msub></math> is invertible.</p></div>
+          <p>Use separate bases adapted to the input and output planes. The matrices are block upper triangular, with planar blocks <math><msub><mi>D</mi><mi>j</mi></msub></math> and scalar blocks <math><msub><mi>d</mi><mi>j</mi></msub></math>. Some <math><msub><mi>d</mi><mi>j</mi></msub></math> is nonzero since <math><mi>B</mi><mo>[</mo><mi>H</mi><mo>]</mo><mo>=</mo><mi>H</mi></math>. If every combination were singular,</p>
+          <div class="formula"><math display="block"><mi>det</mi><mo>(</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>z</mi><mi>j</mi></msub><msub><mi>D</mi><mi>j</mi></msub><mo>)</mo><mo>(</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>z</mi><mi>j</mi></msub><msub><mi>d</mi><mi>j</mi></msub><mo>)</mo><mo>≡</mo><mn>0</mn></math></div>
+          <p>would force the first polynomial to vanish identically. The rank-one argument would give a common kernel on <math><mi>P</mi></math> or a common image line there, both impossible. Enumerate integer coefficients until an invertible <math><mi>C</mi></math> is found.</p>
+          <p>Every support image <math><mi>B</mi><mo>[</mo><mi>Q</mi><mo>]</mo></math> contains <math><mi>C</mi><mi>Q</mi></math>. So <math><mi>B</mi></math> can no longer shrink a plane to a line. Until it grows to full support the plane is <math><msup><mi>C</mi><mi>n</mi></msup><mi>P</mi></math>. If <math><mi>P</mi><mo>=</mo><mi>ker</mi><mi>λ</mi></math>, the next step stays planar exactly when, for every <math><mi>j</mi></math>,</p>
+          <div class="formula"><math display="block"><mi>λ</mi><msup><mi>C</mi><mrow><mo>−</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>B</mi><mi>j</mi></msub><msup><mi>C</mi><mi>n</mi></msup><msub><mo>|</mo><mi>P</mi></msub><mo>=</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>Conjugation <math><mi>Z</mi><mo>↦</mo><msup><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>Z</mi><mi>C</mi></math> acts in dimension nine. By Cayley–Hamilton it suffices to test <math><mi>n</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>8</mn></math>. If there is a first failure, test <math><mi>E</mi></math> on all planes through that index inclusive. Otherwise ask if a power ever takes <math><mi>P</mi></math> to either target.</p>
+          <p>Work over a common number field and restrict scalars to the rationals. Equality of the resulting rational subspaces is equivalent to equality of the original algebraic planes. Taking their top exterior powers turns equality into a target-line test for a rational matrix power; invertibility prevents a zero wedge. The <a href="https://doi.org/10.1145/2857050">one-dimensional Orbit Problem</a> is decidable. This completes the algorithm.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sink">Pure output: one extra level for a sink<a class="fragment-link" href="#sink" aria-label="Link to this section">#</a></h3>
+          <p>Start with a hard pair of order three. We can assume neither letter is nilpotent: if one is, replace this known yes-instance by a cyclic coordinate permutation and the projection onto the first two axes. Alternating the two eventually kills every axis, but neither letter alone does.</p>
+          <p>Shrink each matrix to a strict contraction <math><mi>T</mi></math> by a positive rational factor. Add a single absorbing level. Keep only the surviving active block and put all lost probability in the sink:</p>
+          <div class="formula"><math display="block"><msub><mi>Φ</mi><mi>T</mi></msub><mo>(</mo><mi>ρ</mi><mo>)</mo><mo>=</mo><mi>diag</mi><mo>(</mo><mi>T</mi><msub><mi>ρ</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><msup><mi>T</mi><mo>*</mo></msup><mo>,</mo><mspace width="1em"/><mi>tr</mi><mo>(</mo><mi>ρ</mi><mo>)</mo><mo>−</mo><mi>tr</mi><mo>(</mo><mi>T</mi><msub><mi>ρ</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><msup><mi>T</mi><mo>*</mo></msup><mo>)</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>Use <math><mi>T</mi></math> on the active block, the sink projector and active-to-sink rows whose outer products sum to <math><mi>I</mi><mo>−</mo><msup><mi>T</mi><mo>*</mo></msup><mi>T</mi></math>. Rational triangular factorization and four rational squares for each positive diagonal entry give real rational Kraus matrices. Extra dimensions can go straight to the sink.</p>
+          <p>The sink is fixed, so no other common output is possible. The surviving block is <math><msub><mi>T</mi><mi>w</mi></msub><msub><mi>ρ</mi><mrow><mi>a</mi><mi>a</mi></mrow></msub><msubsup><mi>T</mi><mi>w</mi><mo>*</mo></msubsup></math>. It vanishes for all inputs exactly at a zero product. Every schedule tends uniformly exponentially to the sink, yet finite arrival is undecidable. This uses one absorbing level in the spirit of <a href="https://arxiv.org/pdf/1406.6146v2#page=7">Ying and Ying’s reachability construction</a>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="buttons">More buttons on a qutrit<a class="fragment-link" href="#buttons" aria-label="Link to this section">#</a></h3>
+          <p>On a qubit the full-support test works for any finite alphabet. On a qutrit take two active coordinates and one sink. Any menu of planar matrices then embeds in pure reset, preserving the number of letters. The <a href="/math/matrix_mortality/planar_mortality/#result">four-matrix result</a> gives undecidability from four buttons on. Three buttons are at least as hard as the <a href="/math/matrix_mortality/#open-cells">open planar triple</a>. This reduction gives no converse for arbitrary three-button channels.</p>
+          <p>The promise about individual buttons can again be imposed. If a planar letter is nilpotent, the original instance is already a yes. Substitute a coordinate swap and the projection onto the first axis, repeating letters to fill the menu. Projecting, swapping and projecting kills the plane, but neither matrix is nilpotent.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rotations">Mixed output: three coordinates on one qubit<a class="fragment-link" href="#rotations" aria-label="Link to this section">#</a></h3>
+          <p>Write a state as <math><mo>(</mo><mi>I</mi><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>σ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><msub><mi>σ</mi><mn>2</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><msub><mi>σ</mi><mn>3</mn></msub><mo>)</mo><mo>/</mo><mn>2</mn></math> in the Pauli basis. The Bloch vector <math><mi>x</mi></math> fills the unit ball. A unital channel fixes its center, so reset means killing all three coordinates. A sufficiently small multiple of <em>any</em> integer matrix <math><mi>M</mi></math> can be implemented by randomizing over twelve fixed rotations.</p>
+          <p>Let <math><mi>P</mi></math> cycle the three axes. Take <math><msub><mi>R</mi><mrow><mi>l</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mi>diag</mi><mo>(</mo><mi>s</mi><mo>)</mo><msup><mi>P</mi><mi>l</mi></msup></math> for <math><mi>l</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></math> and signs with <math><msub><mi>s</mi><mn>1</mn></msub><msub><mi>s</mi><mn>2</mn></msub><msub><mi>s</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></math>. Pauli half-turns flip two signs. The cycle lifts to a unit quaternion with entries of magnitude one half. Thus all the conjugating unitaries can have entries in <math><mi>ℚ</mi><mo>(</mo><mi>i</mi><mo>)</mo></math>.</p>
+          <p>Give the three values of <math><mi>l</mi></math> masses <math><msub><mi>b</mi><mn>0</mn></msub><mo>,</mo><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub></math> equal to one half, one quarter and one quarter. If <math><msub><mi>j</mi><mi>l</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo></math> is the occupied column in row <math><mi>i</mi></math> of <math><msup><mi>P</mi><mi>l</mi></msup></math>, use probabilities</p>
+          <div class="formula"><math display="block"><msub><mi>p</mi><mrow><mi>l</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>(</mo><msub><mi>b</mi><mi>l</mi></msub><mo>+</mo><mi>ε</mi><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></msubsup><msub><mi>s</mi><mi>i</mi></msub><msub><mi>M</mi><mrow><mi>i</mi><mo>,</mo><msub><mi>j</mi><mi>l</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msub><mo>)</mo><mo>.</mo></math></div>
+          <p>The sign columns have zero sum and are mutually orthogonal with squared length four. The mean rotation is exactly <math><mi>ε</mi><mi>M</mi></math>. Choose a positive dyadic <math><mi>ε</mi></math> so that all probabilities are positive and <math><mo>‖</mo><mi>ε</mi><mi>M</mi><mo>‖</mo><mo>&lt;</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>. Splitting each probability into four rational squares gives Kraus entries in <math><mi>ℚ</mi><mo>(</mo><mi>i</mi><mo>)</mo></math>.</p>
+          <p>Apply this to the two order-three letters. The outputs converge rapidly to the center for every schedule. A finite reset exists precisely when a matrix product is zero. Consequently even on yes-instances there is no computable upper bound on shortest length in terms of input bit length: such a bound would let us search exhaustively.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reachable">Even from one fixed pure start<a class="fragment-link" href="#reachable" aria-label="Link to this section">#</a></h3>
+          <p>Use the reachable-set convention of <a href="https://arxiv.org/pdf/2609.40154v1#page=2">Lee, Lee and Kjos-Hanssen, Definition 1.1</a>. Require constancy just on the states reachable from the north pole, including the start. If a coordinate vector has full cyclic span under the input matrices, relabel coordinates so it is that pole. Scaling preserves the linear span. The origin lies in the orbit closure by contraction, so the affine span is also full. Constancy there forces global reset.</p>
+          <p>Otherwise compute the three invariant cyclic spaces by closure under both letters. Each has dimension at most two. Decide mortality on each separately; successful words concatenate because the spaces are invariant, and together they span. Replace the decided case by a fixed cyclic yes-pair or no-pair: use the cyclic permutation with a plane projection or with the identity, respectively. This gives the same undecidability for the reachable set.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="scope">What the decision theorem covers<a class="fragment-link" href="#scope" aria-label="Link to this section">#</a></h3>
+          <p>The reductions and the support algorithm are paper proofs. The <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/RelayMortality.lean">hard pair</a> and <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/RelayTable.lean">small decidable cases</a> are Lean results. <a href="https://arxiv.org/pdf/2609.40154v1#page=2">Lee, Lee and Kjos-Hanssen, Proposition 2.1 and Lemma 2.3</a> give the linearization and small-perturbation principle. Asking for a given word to be uniquely shortest changes the quantifiers.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Bounded Products Near Averaging">
+  <meta property="og:type" content="article">
+  <title>Bounded Products Near Averaging | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Bounded Products Near Averaging</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can we decide whether one extra rank-one matrix makes the products of a fixed family unbounded?</strong>
+      <p>Product boundedness and the test that the joint spectral radius is at most one are undecidable for four positive rational matrices of order five, or three of order eight. Only the rank-one matrix varies. Every letter may lie arbitrarily close to uniform averaging. This does not decide the strict stability problem.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#tests">Two ways to measure growth</a></li>
+        <li><a href="#source">A positive machine</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One repeatable gain</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof status</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/exact_mixing/automata/#result">strict cutpoint automata</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="tests">Two ways to measure growth<a class="fragment-link" href="#tests" aria-label="Link to this section">#</a></h3>
+          <p>A family is product bounded if a single constant bounds the norms of all its finite products. The joint spectral radius measures exponential growth:</p>
+          <div class="formula"><math display="block"><mi>ρ</mi><mo>=</mo><mi>l</mi><mi>i</mi><msub><mi>m</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></msub><mo>(</mo><mi>m</mi><mi>a</mi><msub><mi>x</mi><mrow><mo>|</mo><mi>w</mi><mo>|</mo><mo>=</mo><mi>n</mi></mrow></msub><mo>‖</mo><msub><mi>A</mi><mi>w</mi></msub><mo>‖</mo><msup><mo>)</mo><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mo>.</mo></math></div>
+          <p>Boundedness implies <math><mi>ρ</mi><mo>≤</mo><mn>1</mn></math>. The converse can fail: powers of a nontrivial unipotent Jordan block grow polynomially. <a href="https://doi.org/10.1016/S0167-6911(00)00049-9">Blondel and Tsitsiklis</a> proved undecidability even for a pair, by a reduction from probabilistic automata. Their Theorem 2 does not specify a fixed order. Here we trade the two-letter constraint for small explicit orders, strict positivity and a single variable matrix.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="source">A positive machine<a class="fragment-link" href="#source" aria-label="Link to this section">#</a></h3>
+          <p>Fix a rational probabilistic automaton with <math><mi>D</mi></math> states, one accepting state and strictly positive doubly stochastic transitions <math><msub><mi>P</mi><mi>i</mi></msub></math>. It is undecidable, given just a positive rational starting row <math><mi>π</mi></math>, whether some word satisfies</p>
+          <div class="formula"><math display="block"><mi>π</mi><msub><mi>P</mi><mi>w</mi></msub><msub><mi>e</mi><mn>1</mn></msub><mo>&gt;</mo><mn>1</mn><mo>/</mo><mi>D</mi><mo>.</mo></math></div>
+          <p>Three letters suffice at <math><mi>D</mi><mo>=</mo><mn>5</mn></math>, two at <math><mi>D</mi><mo>=</mo><mn>8</mn></math>. The <a href="/math/exact_mixing/automata/#uniform">construction</a> permits all transitions to be arbitrarily close to uniform averaging <math><mi>J</mi></math>, with starts uniformly as close as desired to the uniform row.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One repeatable gain<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix a small rational <math><mn>0</mn><mo>&lt;</mo><mi>h</mi><mo>&lt;</mo><mn>1</mn></math>. Tilt the uniform column slightly toward the accepting state and add a single matrix <math><mi>R</mi></math> to the alphabet:</p>
+          <div class="formula"><math display="block"><mi>f</mi><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo>)</mo><mi>𝟙</mi><mo>/</mo><mi>D</mi><mo>+</mo><mi>h</mi><msub><mi>e</mi><mn>1</mn></msub><mo>,</mo><mspace width="1em"/><mi>R</mi><mo>=</mo><mi>D</mi><mi>f</mi><mi>π</mi><mo>.</mo></math></div>
+          <p>This is positive and rank one. Taking the tilt and the starting deviations small puts the entire family in any prescribed neighborhood of <math><mi>J</mi></math>. The new matrix need not be stochastic.</p>
+          <p>Every gap between copies of <math><mi>R</mi></math> has a scalar gain, including the empty gap:</p>
+          <div class="formula"><math display="block"><mi>R</mi><msub><mi>P</mi><mi>w</mi></msub><mi>R</mi><mo>=</mo><msub><mi>g</mi><mi>w</mi></msub><mi>R</mi><mo>,</mo><mspace width="1em"/><msub><mi>g</mi><mi>w</mi></msub><mo>=</mo><mi>D</mi><mi>π</mi><msub><mi>P</mi><mi>w</mi></msub><mi>f</mi><mo>,</mo></math></div>
+          <div class="formula"><math display="block"><msub><mi>g</mi><mi>w</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>D</mi><mi>h</mi><mo>(</mo><mi>π</mi><msub><mi>P</mi><mi>w</mi></msub><msub><mi>e</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn><mo>/</mo><mi>D</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>If any gain exceeds one, <math><mi>R</mi><msub><mi>P</mi><mi>w</mi></msub></math> has eigenvector <math><mi>f</mi></math> with that eigenvalue. Repetition gives exponential growth. Otherwise every product containing <math><mi>R</mi></math> reduces to a scalar in <math><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math> times <math><msub><mi>P</mi><mi>v</mi></msub><mi>R</mi><msub><mi>P</mi><mi>z</mi></msub></math>. These are uniformly bounded in the maximum row-sum norm since stochastic matrices have norm one. Products without <math><mi>R</mi></math> have norm one as well.</p>
+          <div class="theorem"><p>It is undecidable whether all products are bounded, and also whether <math><mi>ρ</mi><mo>≤</mo><mn>1</mn></math>, for four such letters of order five or three of order eight. In each family only <math><mi>R</mi></math> varies.</p></div>
+          <p>For these inputs the two tests agree. The fixed stochastic letters already force <math><mi>ρ</mi><mo>≥</mo><mn>1</mn></math>, so the construction never reaches the strictly stable side.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof status<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>This is a paper reduction from the <a href="/math/exact_mixing/automata/#proof">fixed scalar machines</a>. The direction is worth noting: strict acceptance gives a <em>no</em> answer to both boundedness and the non-strict radius test.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

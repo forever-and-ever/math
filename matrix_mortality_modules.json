@@ -1738,6 +1738,22 @@
       "relations": []
     },
     {
+      "id": "mm/fixed-scalar-tests",
+      "kind": "reduction",
+      "prominence": "supporting",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Fixed matrices, one variable test",
+      "summary": "Only the testing row varies. Three planar controls also keep every inverse image of the target inside one closed interval.",
+      "href": "/math/matrix_mortality/fixed_scalar_tests/#result",
+      "requires": [
+        "mm/m2-4",
+        "mm/z3-2"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/m3-3",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1836,7 +1852,8 @@
         "mm/shared-partial-binary-compiler",
         "mm/protected-rational-digits",
         "mm/rational-stroke-certificates",
-        "mm/signed-queue"
+        "mm/signed-queue",
+        "mm/fixed-scalar-tests"
       ]
     },
     {

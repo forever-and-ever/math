@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Exact Mixing on Finite Groups">
+  <meta property="og:type" content="article">
+  <title>Exact Mixing on Finite Groups | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Exact Mixing on Finite Groups</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a finite schedule of given random steps make a product exactly uniform?</strong>
+      <p>On a fixed finite group the decision problem for two rational laws is undecidable precisely when some rational law first becomes uniform on its third step. For four or more choices, replace third by second. The smallest examples are the tetrahedral group and the group of permutations of three objects, respectively. With three laws the latter group gives exactly the open planar mortality problem.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#menu">A walk with a schedule</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The decision boundary</a></li>
+        <li><a href="#algebra">Subtract the uniform law</a></li>
+        <li><a href="#planes">The two-letter algorithm</a></li>
+        <li><a href="#smallest">Six elements and three choices</a></li>
+        <li><a href="#tetrahedron">Twelve rotations and two choices</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof status</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/m3_2/#result">the binary</a> and <a href="/math/matrix_mortality/planar_mortality/#result">the planar mortality theorems</a>. Compare <a href="/math/exact_mixing/consensus/">finite-time consensus</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="menu">A walk with a schedule<a class="fragment-link" href="#menu" aria-label="Link to this section">#</a></h3>
+          <p>Start at the identity. Before making any draws, write down a nonempty finite word in a menu of <math><mi>k</mi></math> rational probability laws on a fixed nontrivial finite group <math><mi>G</mi></math>. Draw independently from the indicated law at each step and multiply the results in order. A letter may be used many times. Are there <em>any</em> instructions that give every group element exactly the same probability?</p>
+          <p>Even if every step is almost a fresh uniform draw, approximation does not settle equality. A different experiment lets us design all the steps but restricts each to two outcomes: see <a href="https://doi.org/10.1002/rsa.70037">Amir et al. on mixability</a>. Here the full laws are part of the input.</p>
+          <p>Write <math><mi>U</mi></math> for the uniform law and multiply laws by convolution. Call <math><mi>μ</mi></math> a root of <em>index</em> <math><mi>j</mi></math> if <math><msup><mi>μ</mi><mi>j</mi></msup><mo>=</mo><mi>U</mi></math> for the first time at that step. Compare <a href="https://doi.org/10.1090/S0002-9939-1986-0854044-9">Diaconis and Shahshahani’s square-root question</a>. We require rational weights throughout.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The decision boundary<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>The root test refers to the <em>group</em>. A law witnessing it need not occur in the input menu. The following conclusions hold even if every menu law has full support and lies in any prescribed neighborhood of uniform.</p>
+          <div class="table-scroll"><table>
+            <caption>Existence of a schedule giving exact uniformity</caption>
+            <thead><tr><th scope="col">Rational roots available</th><th scope="col">Two choices</th><th scope="col">Three choices</th><th scope="col">Four or more</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No index two</th><td>Decidable</td><td>Decidable</td><td>Decidable</td></tr>
+              <tr><th scope="row">Index two but not three</th><td>Decidable</td><td>Planar blocks</td><td>Undecidable</td></tr>
+              <tr><th scope="row">Index three</th><td>Undecidable</td><td>Undecidable</td><td>Undecidable</td></tr>
+            </tbody>
+          </table></div>
+          <p>One choice is always decidable. “Planar blocks” means order-two matrix mortality over rational division algebras, described below. For <math><msub><mi>S</mi><mn>3</mn></msub></math> this is exactly the rational planar triple problem. In an undecidable case no computable function of input bit length can bound the shortest successful schedule on yes-instances.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="algebra">Subtract the uniform law<a class="fragment-link" href="#algebra" aria-label="Link to this section">#</a></h3>
+          <p>In the rational group algebra, write each law as <math><mi>U</mi><mo>+</mo><mi>x</mi></math> with coefficients of <math><mi>x</mi></math> summing to zero. Uniform measure is idempotent and annihilates every such deviation on both sides. All the cross terms vanish:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>U</mi><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><mo>)</mo><mo>⋯</mo><mo>(</mo><mi>U</mi><mo>+</mo><msub><mi>x</mi><mi>m</mi></msub><mo>)</mo><mo>=</mo><mi>U</mi><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub><mo>⋯</mo><msub><mi>x</mi><mi>m</mi></msub><mo>.</mo></math></div>
+          <p>Conversely multiply any rational deviation by a sufficiently small positive rational scalar and add <math><mi>U</mi></math>. This gives a strictly positive law. Independent scalings change no zero product.</p>
+          <p>By Maschke and Artin–Wedderburn the augmentation ideal of deviations is a direct product of blocks <math><msub><mi>M</mi><mi>r</mi></msub><mo>(</mo><mi>D</mi><mo>)</mo></math>, with <math><mi>D</mi></math> a finite-dimensional division algebra over <math><mi>ℚ</mi></math>. For a fixed group we can fix rational coordinates and multiplication tables once. Let <math><mi>R</mi></math> be the largest block size <math><mi>r</mi></math>, not the rational dimension of the block.</p>
+          <p>A single word vanishes in all blocks if and only if each block admits some zero word: concatenate their witnesses, since zero is absorbing. A hard instance in one block embeds with all other blocks set to zero. Ordinary rational matrices embed in a corner using central scalars.</p>
+          <p>A nilpotent matrix on a right vector space over <math><mi>D</mi></math> loses image dimension at every step until zero. Conversely the ordinary Jordan shifts realize each possible index. Thus for <math><mi>j</mi><mo>≥</mo><mn>2</mn></math> a rational law of index <math><mi>j</mi></math> exists precisely when <math><mi>R</mi><mo>≥</mo><mi>j</mi></math>. One law needs only <math><mi>R</mi></math> steps of testing. For <math><mi>R</mi><mo>=</mo><mn>1</mn></math> each block merely needs a zero letter.</p>
+          <p>For <math><mi>R</mi><mo>≥</mo><mn>3</mn></math> two letters suffice by order-three mortality. For <math><mi>R</mi><mo>≥</mo><mn>2</mn></math> four suffice by planar mortality, with only one law varying. Extra choices may repeat a letter or rescale the same deviation. This proves every undecidability entry.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="planes">The two-letter algorithm<a class="fragment-link" href="#planes" aria-label="Link to this section">#</a></h3>
+          <p>It remains to handle two letters in <math><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mi>D</mi><mo>)</mo></math>. A zero letter succeeds. Two invertibles fail. If both have rank one, check the four adjacent pairs. Any nonzero passage from one image line to the next fills that line, so a first failure must already occur in a pair.</p>
+          <p>For an invertible <math><mi>A</mi></math> and a rank-one <math><mi>B</mi></math>, only gaps between successive copies of <math><mi>B</mi></math> can kill a product. The question is</p>
+          <div class="formula"><math display="block"><msup><mi>A</mi><mi>n</mi></msup><mo>(</mo><mi>im</mi><mi>B</mi><mo>)</mo><mo>=</mo><mi>ker</mi><mi>B</mi><mspace width="1em"/><mtext>for some</mtext><mspace width="0.25em"/><mi>n</mi><mo>≥</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>These right lines are rational subspaces of dimension <math><mi>m</mi><mo>=</mo><mi>d</mi><mi>i</mi><msub><mi>m</mi><mi>ℚ</mi></msub><mi>D</mi></math>. Left multiplication by <math><mi>A</mi></math> is rational and invertible. Its <math><mi>m</mi></math>-th exterior power carries the wedge of a basis of the first subspace into the line of the second exactly when the subspaces coincide after that power. Apply the <a href="https://doi.org/10.1145/2857050">rational target-line Orbit Problem</a>. This does not require commutative coefficients.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="smallest">Six elements and three choices<a class="fragment-link" href="#smallest" aria-label="Link to this section">#</a></h3>
+          <p>Groups smaller than six are abelian. For <math><msub><mi>S</mi><mn>3</mn></msub></math> the trivial, sign and standard representations give</p>
+          <div class="formula"><math display="block"><mi>ℚ</mi><mo>[</mo><msub><mi>S</mi><mn>3</mn></msub><mo>]</mo><mo>≅</mo><mi>ℚ</mi><mo>⊕</mo><mi>ℚ</mi><mo>⊕</mo><msub><mi>M</mi><mn>2</mn></msub><mo>(</mo><mi>ℚ</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Remove the trivial component. Check that some letter has zero sign component, then ask whether the three standard matrices have a zero product. Conversely put any three rational planar matrices in the last block, zero out the sign component and scale back to laws. Clearing denominators letter by letter preserves mortality. Thus the unresolved three-law cell is equivalent in both directions to three integer matrices of order two.</p>
+          <p>Two contrasting examples explain the block-size test. On <math><msub><mi>S</mi><mi>n</mi></msub></math> with <math><mi>n</mi><mo>≥</mo><mn>4</mn></math>, two shuffling laws already suffice. The permutation representation on the zero-sum space gives the full block <math><msub><mi>M</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>ℚ</mi><mo>)</mo></math>: subtract a transposition from the identity to get an outer product of a coordinate difference with itself. Left and right permutations give all pairs of differences, which span the required space of matrices.</p>
+          <p>Noncommutativity alone is not enough. For the quaternion group <math><msub><mi>Q</mi><mn>8</mn></msub></math> the four linear characters give four rational scalar blocks. Sending the generators to the quaternion units gives the remaining four-dimensional rational quaternion division algebra, since a nonzero quaternion has positive norm. All block sizes are one. Every finite menu is decidable.</p>
+          <p>A size-three block needs at least nine rational dimensions in addition to the trivial one. Order eleven is cyclic. At order ten the only nonabelian group is dihedral and its two linear characters leave just eight dimensions. Order twelve works by the following explicit experiment.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="tetrahedron">Twelve rotations and two choices<a class="fragment-link" href="#tetrahedron" aria-label="Link to this section">#</a></h3>
+          <p>The rotations of a tetrahedron form <math><msub><mi>A</mi><mn>4</mn></msub></math>. Put its four vertices at the sign triples of product one. Its rotations are <math><mi>diag</mi><mo>(</mo><mi>s</mi><mo>)</mo><msup><mi>P</mi><mi>l</mi></msup></math> where <math><mi>P</mi></math> cycles the axes, <math><mi>l</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></math>, and <math><mi>s</mi></math> ranges over those four triples. For any integer matrix <math><mi>M</mi></math> of order three, give each rotation weight</p>
+          <div class="formula"><math display="block"><msub><mi>p</mi><mrow><mi>l</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>ε</mi></mrow><mrow><mn>4</mn></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></msubsup><msub><mi>s</mi><mi>i</mi></msub><msub><mi>M</mi><mrow><mi>i</mi><mo>,</mo><msub><mi>j</mi><mi>l</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msub><mo>.</mo></math></div>
+          <p>Here <math><msub><mi>j</mi><mi>l</mi></msub><mo>(</mo><mi>i</mi><mo>)</mo></math> is the column occupied in row <math><mi>i</mi></math> of <math><msup><mi>P</mi><mi>l</mi></msup></math>. Small positive rational <math><mi>ε</mi></math> makes all weights positive. The four sign triples, written as rows and augmented with a column of ones, have orthogonal columns of squared length four. Thus each value of <math><mi>l</mi></math> has probability one third and the mean rotation is <math><mi>ε</mi><mi>M</mi></math>.</p>
+          <p>Independence multiplies the means. The cyclic quotient stays uniform. Within each of its three fibers, total mass and three sign moments recover all four probabilities by the same orthogonality. Those nine moments are exactly the nine entries of the mean, since the three permutation patterns are disjoint. Hence the walk is uniform <em>if and only if</em> its mean matrix vanishes. Two given laws now implement the hard matrix pair directly.</p>
+          <p>The same rotations act on the <a href="/math/quantum_channels/reset/#rotations">Bloch ball of a qubit</a>. There we need only a zero mean action, so even the masses of the three fibers can change.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof status<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>These are paper deductions from the <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/RelayTable.lean">Lean mortality table</a> and <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/ShuttleEnd.lean">the fixed planar family</a>. The block decomposition is over the rationals; a classification of roots over the reals would not by itself suffice.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

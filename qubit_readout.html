@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Final Qubit Test">
+  <meta property="og:type" content="article">
+  <title>One Final Qubit Test | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Final Qubit Test</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a sequence of fixed channels make a final coin toss fair?</strong>
+      <p>With a rational initial qubit state as the only input, equality to one half in a fixed final Pauli measurement is undecidable for two fixed channels. Reaching at least one half is undecidable for three. The channels are unital mixtures of fixed rotations and all schedules converge to the maximally mixed state.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#experiment">Control first, measure once</a></li>
+        <li><a href="#scores">What fits in three coordinates</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two fixed experiments</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#scope">Proof and distinction</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/exact_mixing/automata/#scalar">fixed scalar tests</a> and <a href="/math/quantum_channels/reset/#rotations">twelve qubit rotations</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="experiment">Control first, measure once<a class="fragment-link" href="#experiment" aria-label="Link to this section">#</a></h3>
+          <p>Choose any finite word of buttons and apply the corresponding channels in succession. Only then measure the first Pauli coordinate. For a Bloch vector <math><mi>x</mi></math> the probability of the positive result is</p>
+          <div class="formula"><math display="block"><mi>p</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>There is no feedback and no postselection. In the unitary measure-once model, <a href="https://doi.org/10.1137/S0097539703425861">Blondel, Jeandel, Koiran and Portier</a> distinguish decidable strict cutpoints from undecidable non-strict tests. Here we fix the controls, work on just one qubit, and allow channels that mix rotations rather than a single unitary per letter. In <a href="/math/quantum_channels/occurrence/">measurement occurrence</a> a whole string of observations is tested for probability zero. Here the word names controls, not observations.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scores">What fits in three coordinates<a class="fragment-link" href="#scores" aria-label="Link to this section">#</a></h3>
+          <p>There are fixed integer machines with a score <math><mi>s</mi><mo>=</mo><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><msub><mi>A</mi><mi>w</mi></msub><mi>u</mi></math> whose zero is undecidable over finite words. For two letters the score itself has dimension three. For three letters it has dimension two, so the nonpositive score <math><mo>−</mo><msup><mi>s</mi><mn>2</mn></msup></math> fits in three coordinates by lifting <math><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></math> to <math><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mi>x</mi><mi>y</mi><mo>,</mo><msup><mi>y</mi><mn>2</mn></msup><mo>)</mo></math>. Both resulting scores have the form <math><msub><mi>a</mi><mi>n</mi></msub><msub><mi>T</mi><mi>w</mi></msub><mi>b</mi></math> with only the row <math><msub><mi>a</mi><mi>n</mi></msub></math> varying.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two fixed experiments<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>In either machine make <math><mi>b</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub></math> by a rational basis change. Prepare the initial Bloch column <math><msub><mi>δ</mi><mi>n</mi></msub><msubsup><mi>a</mi><mi>n</mi><mi>T</mi></msubsup></math> with a computably small positive rational <math><msub><mi>δ</mi><mi>n</mi></msub></math> so the state has full rank. Button <math><mi>i</mi></math> acts on columns by <math><mi>ε</mi><msubsup><mi>T</mi><mi>i</mi><mi>T</mi></msubsup></math>. A common sufficiently small positive rational <math><mi>ε</mi></math> realizes each such action by a random unitary channel with operator norm below one half on Bloch vectors.</p>
+          <p>The construction averages signed cyclic permutations of the three axes. Clear denominators in the finite list of desired matrices, then use the <a href="/math/quantum_channels/reset/#rotations">explicit weights</a> on twelve rotations. Splitting the rational probabilities into sums of four squares gives Kraus entries with rational real and imaginary parts.</p>
+          <p>The first button acts first, hence the transposes occur in reverse order. The final bias is</p>
+          <div class="formula"><math display="block"><mn>2</mn><mi>p</mi><mo>−</mo><mn>1</mn><mo>=</mo><msub><mi>δ</mi><mi>n</mi></msub><msup><mi>ε</mi><mrow><mo>|</mo><mi>w</mi><mo>|</mo></mrow></msup><msub><mi>a</mi><mi>n</mi></msub><msub><mi>T</mi><mi>w</mi></msub><msub><mi>e</mi><mn>1</mn></msub><mo>.</mo></math></div>
+          <p>For two buttons this vanishes exactly at a hit. For three it is nonnegative exactly at a hit, and never positive. Thus the three-button experiment always has supremum one half. It is undecidable whether that value occurs after finitely many steps, even though every schedule approaches it exponentially.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="scope">Proof and distinction<a class="fragment-link" href="#scope" aria-label="Link to this section">#</a></h3>
+          <p>These are paper reductions using the <a href="/math/matrix_mortality/fixed_scalar_tests/#sources">Lean sources of the fixed machines</a>. The pair for equality and the triple for weak inequality are separate devices. The measurement and channels of each device are independent of the input. No assertion about a strict inequality follows.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

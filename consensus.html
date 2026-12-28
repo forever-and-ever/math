@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Exact Finite-Time Consensus">
+  <meta property="og:type" content="article">
+  <title>Exact Finite-Time Consensus | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Exact Finite-Time Consensus</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can everyone reach the average in finitely many rounds?</strong>
+      <p>For a menu of rational doubly stochastic updates on <math><mi>D</mi></math> agents, exact finite-time averaging is equivalent to mortality of the same number of matrices of order <math><mi>D</mi><mo>−</mo><mn>1</mn></math>. The reverse construction works with strictly positive updates arbitrarily close to uniform averaging. On three agents, three choices are exactly the unresolved planar triple.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#problem">One schedule for every starting vector</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The table shifts by one</a></li>
+        <li><a href="#restriction">Remove the average</a></li>
+        <li><a href="#extension">Restore the average</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Scope of the table</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/#frontier">matrix mortality table</a>. Compare <a href="/math/exact_mixing/groups/">random walks on finite groups</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="problem">One schedule for every starting vector<a class="fragment-link" href="#problem" aria-label="Link to this section">#</a></h3>
+          <p>Each agent holds a real number. In a round the group chooses one matrix <math><mi>P</mi></math> and replaces the column <math><mi>x</mi></math> of current values by <math><mi>P</mi><mi>x</mi></math>. Nonnegative rows of sum one make these averages. Column sums one preserve the total.</p>
+          <p>The question is whether one nonempty finite schedule works for <em>all</em> starting values. Agreement must then be at the initial average, so the product has to be the uniform matrix</p>
+          <div class="formula"><math display="block"><mi>J</mi><mo>=</mo><mfrac><mrow><mi>𝟙</mi><msup><mi>𝟙</mi><mi>T</mi></msup></mrow><mrow><mi>D</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>The column <math><mi>𝟙</mi></math> consists of ones. This differs from the decidable <a href="https://doi.org/10.1137/12086594X">asymptotic consensus question of Blondel and Olshevsky</a>: does <em>every</em> infinite schedule converge to agreement for all starts? Here we need just <em>one</em> schedule, but the agreement must be exact and finite.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The table shifts by one<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <div class="table-scroll"><table>
+            <caption>Deciding exact averaging from a rational menu</caption>
+            <thead><tr><th scope="col">Agents</th><th scope="col">One update</th><th scope="col">Two</th><th scope="col">Three</th><th scope="col">Four or more</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">One or two</th><td>Decidable</td><td>Decidable</td><td>Decidable</td><td>Decidable</td></tr>
+              <tr><th scope="row">Three</th><td>Decidable</td><td>Decidable</td><td>Open</td><td>Undecidable</td></tr>
+              <tr><th scope="row">Four or more</th><td>Decidable</td><td>Undecidable</td><td>Undecidable</td><td>Undecidable</td></tr>
+            </tbody>
+          </table></div>
+          <p>These classifications are unchanged if every update has strictly positive entries and is required to lie arbitrarily close to <math><mi>J</mi></math>. In the hard examples <em>every</em> infinite schedule converges exponentially. The question concerns the last nonzero disagreement, no matter how small.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="restriction">Remove the average<a class="fragment-link" href="#restriction" aria-label="Link to this section">#</a></h3>
+          <p>A doubly stochastic matrix fixes constants and preserves their zero-sum complement <math><mi>H</mi></math>. In a rational basis of <math><mi>H</mi></math> each update is a rational matrix of order <math><mi>D</mi><mo>−</mo><mn>1</mn></math>. The full product equals <math><mi>J</mi></math> precisely when this restricted product vanishes. Clear denominators independently in the restricted letters. One agent needs no reduction.</p>
+          <p>If we drop the column-sum condition and ask for agreement at any value, take the quotient by the constant line instead. A row-stochastic product induces zero on that quotient exactly when all outputs are constant vectors. The same table follows since the hard instances below are already doubly stochastic.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="extension">Restore the average<a class="fragment-link" href="#extension" aria-label="Link to this section">#</a></h3>
+          <p>Conversely start with arbitrary integer matrices <math><msub><mi>A</mi><mi>i</mi></msub></math> of order <math><mi>D</mi><mo>−</mo><mn>1</mn></math>. Choose a rational isomorphism <math><mi>S</mi></math> onto <math><mi>H</mi></math> and let <math><mi>L</mi></math> be its inverse there and zero on constants. Set</p>
+          <div class="formula"><math display="block"><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi>J</mi><mo>+</mo><mi>ε</mi><mi>S</mi><msub><mi>A</mi><mi>i</mi></msub><mi>L</mi><mo>.</mo></math></div>
+          <p>The added term has all row and column sums zero. Choose a common small positive rational <math><mi>ε</mi></math> so that entries are positive and every restriction has Euclidean norm less than one half. Since <math><mi>L</mi><mi>S</mi><mo>=</mo><mi>I</mi></math> and the cross terms with <math><mi>J</mi></math> vanish, for every nonempty product</p>
+          <div class="formula"><math display="block"><msub><mi>P</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub><mo>⋯</mo><msub><mi>P</mi><mrow><msub><mi>i</mi><mi>m</mi></msub></mrow></msub><mo>=</mo><mi>J</mi><mo>+</mo><msup><mi>ε</mi><mi>m</mi></msup><mi>S</mi><msub><mi>A</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub><mo>⋯</mo><msub><mi>A</mi><mrow><msub><mi>i</mi><mi>m</mi></msub></mrow></msub><mi>L</mi><mo>.</mo></math></div>
+          <p>Hence exact averaging is equivalent in both directions to matrix mortality. In particular it is undecidable for <a href="/math/matrix_mortality/planar_mortality/#result">four updates on three agents</a> and <a href="/math/matrix_mortality/m3_2/#result">two updates on four agents</a>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Scope of the table<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The dimension shift is a paper proof from the <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/RelayTable.lean">Lean table</a>. The open entry denotes equivalence to a specific unresolved problem, not a separate conjecture about consensus. The <a href="/math/exact_mixing/automata/#uniform">single-state acceptance test</a> uses the same decomposition but observes only one coordinate.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

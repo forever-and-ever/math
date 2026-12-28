@@ -60,6 +60,8 @@ verify_environment Planar MatrixMortality
 #print axioms Planar.Shuttle.effective
 #print axioms Planar.Shuttle.rank
 #print axioms Planar.Shuttle.reachable
+#print axioms Planar.Shuttle.inverse_interval
+#print axioms Planar.Shuttle.initial_miss
 #print axioms Planar.Shuttle.positive_reachable
 #print axioms Planar.Shuttle.mortal_iff
 #print axioms Planar.Shuttle.planar_4

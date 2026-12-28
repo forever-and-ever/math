@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Cutpoints for Fixed Automata">
+  <meta property="og:type" content="article">
+  <title>Cutpoints for Fixed Automata | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Cutpoints for Fixed Automata</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can the starting distribution alone encode an undecidable question?</strong>
+      <p>For a fixed probabilistic automaton with one accepting state and two letters, four states suffice for equality to the uniform cutpoint, seven for weak inequality and eight for strict inequality. With three letters the counts are three, four and five. All transitions can be positive, doubly stochastic, nonsingular and arbitrarily close to averaging. In the weak test the supremum is known; only its attainment is undecidable.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#question">A machine with one accepting state</a></li>
+        <li><a href="#scalar">Two fixed integer machines</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Six fixed machines</a></li>
+        <li><a href="#score">Turn a zero into a sign</a></li>
+        <li><a href="#uniform">Put the score next to uniform averaging</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Source of the fixed parameters</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Applications</b> to <a href="/math/matrix_dynamics/boundedness/">bounded products</a> and <a href="/math/quantum_channels/readout/">one final qubit measurement</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="question">A machine with one accepting state<a class="fragment-link" href="#question" aria-label="Link to this section">#</a></h3>
+          <p>A word selects a product <math><msub><mi>P</mi><mi>w</mi></msub><mo>=</mo><msub><mi>P</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub><mo>⋯</mo><msub><mi>P</mi><mrow><msub><mi>i</mi><mi>l</mi></msub></mrow></msub></math> of stochastic transition matrices. Starting from a row distribution <math><mi>π</mi></math>, the probability of finishing at state one is <math><mi>π</mi><msub><mi>P</mi><mi>w</mi></msub><msub><mi>e</mi><mn>1</mn></msub></math>. Can some word make it equal to, at least, or strictly greater than the uniform value <math><mn>1</mn><mo>/</mo><mi>D</mi></math> on <math><mi>D</mi></math> states? Each choice of comparison gives a separate emptiness problem.</p>
+          <p>The matrices and accepting state stay fixed. Only <math><mi>π</mi></math> varies. For the two inequalities, <a href="https://doi.org/10.4230/LIPIcs.MFCS.2025.86">Rote, Table 1 and Theorem 1(b,d)</a> proves undecidability with six fixed letters on seven states, or two on twenty-eight.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scalar">Two fixed integer machines<a class="fragment-link" href="#scalar" aria-label="Link to this section">#</a></h3>
+          <p>Use the <a href="/math/matrix_mortality/fixed_scalar_tests/#result">two fixed scalar tests</a>. Each has fixed nonsingular integer matrices <math><msub><mi>A</mi><mi>i</mi></msub></math>, a fixed nonzero integer column <math><mi>u</mi></math> and an input-dependent computable integer column <math><msub><mi>g</mi><mi>n</mi></msub></math>. In each row of the next table it is undecidable in <math><mi>n</mi></math> whether some word makes the integer score vanish:</p>
+          <div class="formula"><math display="block"><mi>s</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>=</mo><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><msub><mi>A</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub><mo>⋯</mo><msub><mi>A</mi><mrow><msub><mi>i</mi><mi>l</mi></msub></mrow></msub><mi>u</mi><mo>.</mo></math></div>
+          <div class="table-scroll"><table>
+            <caption>Zero tests with only the row varying</caption>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Letters</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2</th><td>3</td><td><a href="/math/matrix_mortality/planar_mortality/#result">A target line in the plane</a></td></tr>
+              <tr><th scope="row">3</th><td>2</td><td><a href="/math/matrix_mortality/m3_3/#result">Two triangular controls</a></td></tr>
+            </tbody>
+          </table></div>
+          <p>In the plane take <math><mi>u</mi></math> at the starting line and <math><msub><mi>g</mi><mi>n</mi></msub></math> perpendicular to the target. In dimension three the original variable is a column: transpose the matrices and reverse the word. Reversal permutes all words. In both cases the empty product is never a hit.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Six fixed machines<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <div class="theorem"><p>For each cell there is a fixed rational probabilistic finite automaton for which the indicated test is undecidable on strictly positive rational starting distributions. The columns give sufficient state counts, not lower bounds.</p></div>
+          <div class="table-scroll"><table>
+            <caption>States needed by the constructions</caption>
+            <thead><tr><th scope="col">Fixed letters</th><th scope="col"><math><mo>=</mo><mn>1</mn><mo>/</mo><mi>D</mi></math></th><th scope="col"><math><mo>≥</mo><mn>1</mn><mo>/</mo><mi>D</mi></math></th><th scope="col"><math><mo>&gt;</mo><mn>1</mn><mo>/</mo><mi>D</mi></math></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Three</th><td>3</td><td>4</td><td>5</td></tr>
+              <tr><th scope="row">Two</th><td>4</td><td>7</td><td>8</td></tr>
+            </tbody>
+          </table></div>
+          <p>All transitions are strictly positive, doubly stochastic and invertible. They may be fixed in advance as close as desired to uniform averaging. The key is that mixing can shrink a deviation without changing its sign or making it exactly zero.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="score">Turn a zero into a sign<a class="fragment-link" href="#score" aria-label="Link to this section">#</a></h3>
+          <p>Start with a scalar machine of dimension <math><mi>d</mi></math>. Encode the desired comparison with zero by one of these scores:</p>
+          <div class="table-scroll"><table>
+            <caption>Linear representations before adding the uniform state direction</caption>
+            <thead><tr><th scope="col">Comparison</th><th scope="col">Score</th><th scope="col">Dimension <math><mi>m</mi></math></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Equality</th><td><math><mi>s</mi></math></td><td><math><mi>d</mi></math></td></tr>
+              <tr><th scope="row">Weak inequality</th><td><math><mo>−</mo><msup><mi>s</mi><mn>2</mn></msup></math></td><td><math><mi>d</mi><mo>(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></math></td></tr>
+              <tr><th scope="row">Strict inequality</th><td><math><mn>1</mn><mo>−</mo><mn>2</mn><msup><mi>s</mi><mn>2</mn></msup></math></td><td><math><mn>1</mn><mo>+</mo><mi>d</mi><mo>(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></math></td></tr>
+            </tbody>
+          </table></div>
+          <p>In the strict test integrality matters. A miss has <math><mo>|</mo><mi>s</mi><mo>|</mo><mo>≥</mo><mn>1</mn></math> and therefore a negative score. Squaring only needs the monomials <math><msub><mi>x</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub></math> for <math><mi>i</mi><mo>≤</mo><mi>j</mi></math>. Substitution <math><mi>x</mi><mo>↦</mo><msub><mi>A</mi><mi>i</mi></msub><mi>x</mi></math> acts invertibly and linearly on that list, and <math><mo>(</mo><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math> is a linear functional of it. For the constant add an identity block of size one.</p>
+          <p>Thus the score is <math><msub><mi>a</mi><mi>n</mi></msub><msub><mi>T</mi><mi>w</mi></msub><mi>b</mi></math> for fixed nonsingular rational matrices <math><msub><mi>T</mi><mi>i</mi></msub></math> and fixed nonzero column <math><mi>b</mi></math>. The input appears only in the row <math><msub><mi>a</mi><mi>n</mi></msub></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="uniform">Put the score next to uniform averaging<a class="fragment-link" href="#uniform" aria-label="Link to this section">#</a></h3>
+          <p>Set <math><mi>D</mi><mo>=</mo><mi>m</mi><mo>+</mo><mn>1</mn></math>. Let <math><mi>𝟙</mi></math> be the column of ones and <math><mi>J</mi><mo>=</mo><mi>𝟙</mi><msup><mi>𝟙</mi><mi>T</mi></msup><mo>/</mo><mi>D</mi></math>. Use the <a href="/math/exact_mixing/consensus/#extension">zero-sum construction</a> with a choice of basis adapted to the accepting state. Choose a rational isomorphism <math><mi>S</mi></math> onto the zero-sum hyperplane with <math><mi>S</mi><mi>b</mi><mo>=</mo><msub><mi>e</mi><mn>1</mn></msub><mo>−</mo><mi>𝟙</mi><mo>/</mo><mi>D</mi></math>. Let <math><mi>L</mi></math> be its inverse there and zero on constants. Put</p>
+          <div class="formula"><math display="block"><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mi>J</mi><mo>+</mo><mi>ε</mi><mi>S</mi><msub><mi>T</mi><mi>i</mi></msub><mi>L</mi><mo>,</mo><mspace width="1em"/><msub><mi>π</mi><mi>n</mi></msub><mo>=</mo><msup><mi>𝟙</mi><mi>T</mi></msup><mo>/</mo><mi>D</mi><mo>+</mo><msub><mi>δ</mi><mi>n</mi></msub><msub><mi>a</mi><mi>n</mi></msub><mi>L</mi><mo>.</mo></math></div>
+          <p>The perturbations have zero row sums and the matrix perturbations also have zero column sums. Choose a common small positive rational <math><mi>ε</mi></math> for strict positivity and contraction on the zero-sum space. The constant line and this space are invariant and the actions on both are invertible. Choose a computably small positive rational <math><msub><mi>δ</mi><mi>n</mi></msub></math> for a strictly positive start.</p>
+          <p>The identities <math><mi>L</mi><mi>S</mi><mo>=</mo><mi>I</mi></math> and <math><mi>SL</mi><mo>=</mo><mi>I</mi><mo>−</mo><mi>J</mi></math> make every intermediate change of basis cancel. Even for the empty word,</p>
+          <div class="formula"><math display="block"><msub><mi>π</mi><mi>n</mi></msub><msub><mi>P</mi><mi>w</mi></msub><msub><mi>e</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>D</mi></mrow></mfrac><mo>+</mo><msub><mi>δ</mi><mi>n</mi></msub><msup><mi>ε</mi><mrow><mo>|</mo><mi>w</mi><mo>|</mo></mrow></msup><msub><mi>a</mi><mi>n</mi></msub><msub><mi>T</mi><mi>w</mi></msub><mi>b</mi><mo>.</mo></math></div>
+          <p>The final factor carries the whole comparison. For the weak test no probability exceeds the cutpoint, and contraction makes every sufficiently long word come arbitrarily close. The supremum is therefore exactly <math><mn>1</mn><mo>/</mo><mi>D</mi></math> on every input. Deciding whether a finite word attains it is still impossible.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Source of the fixed parameters<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The stochastic conversion is a paper argument from <a href="/math/matrix_mortality/fixed_scalar_tests/#sources">the two Lean source constructions</a>. No isolated cutpoint is used.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

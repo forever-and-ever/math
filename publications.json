@@ -405,6 +405,11 @@
       "route": "matrix_mortality/m3_2_return_guard"
     },
     {
+      "kind": "module",
+      "source": "fixed_scalar_tests.html",
+      "route": "matrix_mortality/fixed_scalar_tests"
+    },
+    {
       "kind": "collection",
       "source": "congruence_subgroups.html",
       "route": "congruence_subgroups"
@@ -428,6 +433,66 @@
       "kind": "result",
       "source": "positive_part.html",
       "route": "congruence_subgroups/positive_part"
+    },
+    {
+      "kind": "collection",
+      "source": "quantum_channels.html",
+      "route": "quantum_channels"
+    },
+    {
+      "kind": "result",
+      "source": "quantum_reset.html",
+      "route": "quantum_channels/reset"
+    },
+    {
+      "kind": "result",
+      "source": "qubit_occurrence.html",
+      "route": "quantum_channels/occurrence"
+    },
+    {
+      "kind": "result",
+      "source": "qubit_readout.html",
+      "route": "quantum_channels/readout"
+    },
+    {
+      "kind": "collection",
+      "source": "exact_mixing.html",
+      "route": "exact_mixing"
+    },
+    {
+      "kind": "result",
+      "source": "group_mixing.html",
+      "route": "exact_mixing/groups"
+    },
+    {
+      "kind": "result",
+      "source": "consensus.html",
+      "route": "exact_mixing/consensus"
+    },
+    {
+      "kind": "result",
+      "source": "fixed_automata.html",
+      "route": "exact_mixing/automata"
+    },
+    {
+      "kind": "collection",
+      "source": "matrix_dynamics.html",
+      "route": "matrix_dynamics"
+    },
+    {
+      "kind": "result",
+      "source": "mechanical_measures.html",
+      "route": "matrix_dynamics/staircase"
+    },
+    {
+      "kind": "result",
+      "source": "maximizing_entropy.html",
+      "route": "matrix_dynamics/entropy"
+    },
+    {
+      "kind": "result",
+      "source": "positive_boundedness.html",
+      "route": "matrix_dynamics/boundedness"
     }
   ],
   "redirects": [
