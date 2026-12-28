@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Staggered Swaps">
+  <meta property="og:type" content="article">
+  <title>Staggered Swaps | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Staggered Swaps</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>What can you write by swapping two letters?</strong>
+      <p>In planar three-matrix mortality, two affine words can supply enough digits to decide the entire projective problem. A test on their slopes works at rational scales, using different copies of a word to write different digits. It settles the sixfold rotation with both absolute affine slopes between <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> and one and no prime factors outside two and three. Even when counting rules out this approach, a single hit among five marked points can force both inverses.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#grid">The grid that matters</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Four digits instead of six</a></li>
+        <li><a href="#delay">Send each bit at its own time</a></li>
+        <li><a href="#cost">A test on the slopes</a></li>
+        <li><a href="#marks">Five marks and a rotation</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> the <a href="/math/matrix_mortality/rational_bands/#group">rational band test</a> and the <a href="/math/matrix_mortality/mixed_slopes/#result">integer digit argument</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="grid">The grid that matters<a class="fragment-link" href="#grid" aria-label="Link to this section">#</a></h3>
+          <p>Say that we can perform two affine operations. We never use an inverse. The two orders of the operations always have the same slope, but their offsets can differ. Put a pair of these operations into a long word. Switching their order changes the offset of the whole word by a known amount. In matrix order that amount is multiplied by the slopes to the left of the pair. Disjoint pairs can be switched independently.</p>
+          <p>We want a whole interval of offsets. Here is the exact target for a positive scale <math><mfrac><mrow><mi>A</mi></mrow><mrow><mi>B</mi></mrow></mfrac><mo>&gt;</mo><mn>1</mn></math> in lowest terms:</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mfrac><mrow><msup><mrow><mi>A</mi></mrow><mrow><mi>n</mi></mrow></msup><mi>z</mi><mo>−</mo><mi>t</mi></mrow><mrow><msup><mrow><mi>B</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mfrac><mrow><mi>t</mi></mrow><mrow><msup><mrow><mi>A</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mi>I</mi><mo>.</mo></math></div>
+          <p>Fix one open interval <math><mi>I</mi></math> of positive length. Supply the displayed map for every qualifying integer <math><mi>t</mi></math> at all large lengths <math><mi>n</mi></math>, allowing restriction to multiples of a fixed positive integer. We call this a <b>band</b>. A change of rational coordinate is allowed once, at the start.</p>
+          <p>If these maps are words in two projectivities and one of the projectivities moves infinity, the <a href="/math/matrix_mortality/rational_bands/#group">group test</a> asks about a real interval and the primes of the scale. Success means every forward operation can be undone by forward operations. We then have a finite test for all point hits, including the hit from the image of a rank-one matrix to its kernel that decides mortality.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Four digits instead of six<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>For the maps <math><mi>z</mi><mo>↦</mo><mfrac><mrow><mi>A</mi><mi>z</mi><mo>−</mo><mi>d</mi></mrow><mrow><mi>B</mi></mrow></mfrac></math> it suffices that the integer digits <math><mi>d</mi></math> cover the residues modulo <math><mi>A</mi></math>. The denominator can come as close as it likes to the numerator.</p>
+          <p>For example, at <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>, the <a href="/math/matrix_mortality/rational_bands/#digits">original grid</a> needs six consecutive digits starting at zero. With just zero through three, divide the coordinate by nine. Here is why that works.</p>
+          <p>At length <math><mi>m</mi></math> the integer offsets cover every residue modulo <math><msup><mrow><mn>4</mn></mrow><mrow><mi>m</mi></mrow></msup></math>. We can read off one digit at a time because three is odd. Every offset lies between zero and <math><mn>3</mn><mo>·</mo><msup><mrow><mn>4</mn></mrow><mrow><mi>m</mi></mrow></msup></math>, excluding the upper end. So we can write any integer in the first third of that range, provided we can correct an overshoot of zero, one or two whole thirds.</p>
+          <p>Two more letters can do exactly that. Their offsets include zero, nine and eighteen. If the first part overshot by two thirds, use zero. If by one third, use nine. If on target, use eighteen. The first offset gets multiplied by nine and the correction by <math><msup><mrow><mn>4</mn></mrow><mrow><mi>m</mi></mrow></msup></math>. After the coordinate change we have every integer in</p>
+          <div class="formula"><math display="block"><mo>[</mo><mn>2</mn><mo>·</mo><msup><mrow><mn>4</mn></mrow><mrow><mi>m</mi></mrow></msup><mo>,</mo><mn>3</mn><mo>·</mo><msup><mrow><mn>4</mn></mrow><mrow><mi>m</mi></mrow></msup><mo>)</mo><mspace width="2em"></mspace><mtext>at length</mtext><mspace width="0.4em"/><mi>m</mi><mo>+</mo><mn>2</mn><mo>.</mo></math></div>
+          <p>In general a Fourier argument proves that every individual carry can be cleared. Once a pair has merged, extending the two words in the same way keeps them together. So we can clear the bounded list of possible carries one at a time, at a fixed cost independent of the length.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="delay">Send each bit at its own time<a class="fragment-link" href="#delay" aria-label="Link to this section">#</a></h3>
+          <p>Now repeat a word of slope <math><mi>q</mi></math>. Treat the first ordering of its pairs as zero by centring at its fixed point. A swap worth <math><mi>w</mi></math> in the first copy is worth <math><msup><mrow><mi>q</mi></mrow><mrow><mi>h</mi></mrow></msup><mi>w</mi></math> in copy <math><mi>h</mi></math>. Suppose we need that bit two positions earlier than another. Use it two copies earlier. Only the ends of the word need padding, and a fixed number of extra copies pays for every digit at once.</p>
+          <p>This lets us multiply each swap by its own integer power of the scale when testing residues. For instance take scale <math><mfrac><mrow><mn>40</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math> and six swaps worth the first six powers of <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>, starting at exponent zero. Divide all six by 64. The last three are integral at two, and up to a common factor they give <math><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></math> modulo five. Their subset sums write any residue there.</p>
+          <p>Multiply the first three by the scale twice, twice and once respectively. They now all vanish modulo five. The exact powers of two dividing them are one, four and two, so we can write three binary bits without spoiling the answer at five. We can clear any remaining denominators together since they are prime to forty.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cost">A test on the slopes<a class="fragment-link" href="#cost" aria-label="Link to this section">#</a></h3>
+          <p>Let the noncommuting affine words have slopes <math><mi>x</mi><mo>,</mo><mi>y</mi></math>. Choose positive counts <math><mi>i</mi><mo>,</mo><mi>j</mi></math> with <math><mo>|</mo><msup><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msup><msup><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msup><mo>|</mo><mo>&gt;</mo><mn>1</mn></math>. At each prime occurring in the slopes, reduce the two signed prime exponents to a primitive row <math><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></math> by dividing by their positive gcd. Group equal rows. Each group has a base <math><mi>D</mi></math>: multiply its primes raised to the respective gcds.</p>
+          <p>Let <math><mi>L</mi></math> count how many successive powers of <math><msup><mrow><mi>x</mi></mrow><mrow><mi>v</mi></mrow></msup><msup><mrow><mi>y</mi></mrow><mrow><mo>−</mo><mi>u</mi></mrow></msup></math>, starting at exponent zero, suffice for subset sums to cover all residues modulo <math><mi>D</mi></math>. At most <math><mi>D</mi><mo>−</mo><mn>1</mn></math> are needed. Each new power increases a nonempty set of sums unless it is already full. A band follows if</p>
+          <div class="formula"><math display="block"><mo>∑</mo><mi>L</mi><mi>max</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>i</mi><mi>u</mi><mo>+</mo><mi>j</mi><mi>v</mi><mo>)</mo><mo>≤</mo><mi>min</mi><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Only the ratio of the counts matters. The test reduces to finitely many linear comparisons. For coprime counts, laying the swaps along the diagonal of the count rectangle gives us consecutive powers of one rational number, up to the delays. Each group takes a consecutive run of swaps. Ordering the digits by their fractional position lets us write each one without disturbing the earlier ones.</p>
+          <p>The inequality also forces the prime tests to pass. Thus when one original letter moves infinity, the group test reduces to a single question: is there a common proper invariant closed arc of positive length? If not, the monoid is a group covering a congruence level.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="marks">Five marks and a rotation<a class="fragment-link" href="#marks" aria-label="Link to this section">#</a></h3>
+          <p>Consider the following two projectivities and write <math><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></math> for the new coordinate:</p>
+          <div class="formula"><math display="block"><mi>S</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>1</mn><mo>−</mo><mi>x</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>A</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>v</mi><mi>x</mi><mo>+</mo><mi>v</mi><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>The rotation <math><mi>S</mi></math> has order six. Besides the affine map <math><mi>a</mi></math> induced by <math><mi>A</mi></math>, we get a second affine map <math><mi>b</mi><mo>=</mo><msup><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msup><mi>a</mi><msup><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msup></math> for free:</p>
+          <div class="formula"><math display="block"><mi>a</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>v</mi><mo>(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mi>b</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn><mi>v</mi></mrow></mfrac><mo>(</mo><mi>y</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>.</mo></math></div>
+          <p>For any nonzero rational <math><mi>v</mi></math> the slope test suffices, in either direction, since the rotation rules out the arc. It passes at <math><mi>v</mi><mo>=</mo><mo>±</mo><mfrac><mrow><mn>10935</mn></mrow><mrow><mn>14336</mn></mrow></mfrac></math>: the inverse words with six copies of the first map and seven of the second give the six swaps above. Together with the unit cases, it settles all parameters supported on two and three with <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>≤</mo><mo>|</mo><mi>v</mi><mo>|</mo><mo>≤</mo><mn>1</mn></math>.</p>
+          <p>There is another way. Follow infinity around the rotation. The five finite marks are</p>
+          <div class="formula"><math display="block"><mo>−</mo><mn>3</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>.</mo></math></div>
+          <p>If a word with at least three of each affine letter takes one mark to another or back to itself, we get a group covering a level. Put a turn at each end of the word to get a second affine map. If the original hit took <math><mi>h</mi></math> to <math><mi>k</mi></math>, the product of the old and new slopes is</p>
+          <div class="formula"><math display="block"><mfrac><mrow><msup><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn></mrow><mrow><msup><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>The possible ratios are one, three, four, four thirds and their reciprocals. At three and four the three swaps write a full digit after suitable delays. At four thirds or its reciprocal, add or remove one pair to make the slope one. At one we do not even need the three swaps. A nonempty return suffices.</p>
+          <p>At <math><mi>v</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>, the three letters <math><mi>b</mi><mi>a</mi><mi>b</mi></math> fix the first mark. At the negative parameter <math><mi>v</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>, the word <math><msup><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></msup><msup><mrow><mi>S</mi></mrow><mrow><mn>3</mn></mrow></msup><mi>A</mi><msup><mrow><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>A</mi><msup><mrow><mi>S</mi></mrow><mrow><mn>4</mn></mrow></msup></math> has order six. Both examples give the full decision.</p>
+          <p>The two approaches differ even on infinite families. At the following parameters, for <math><mi>n</mi><mo>≥</mo><mn>2</mn></math>, the word <math><msup><mrow><mo>(</mo><mi>a</mi><mi>b</mi><mo>)</mo></mrow><mrow><mi>n</mi></mrow></msup><mi>a</mi></math> fixes the mark one:</p>
+          <div class="formula"><math display="block"><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mrow><mn>4</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><mrow><msup><mrow><mn>4</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>2</mn><mo>·</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>Yet the affine letters alone cannot supply a band. The slope fixes the counts. The number of ways to arrange those counts is a vanishing fraction of the grid size. One use of the rotation at each end is doing something that no number of affine swaps can achieve.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/staggered-swaps.md">Rational digits and the slope test</a> · <a href="https://github.com/forever-and-ever/math/blob/main/audits/sixfold-returns.md">The five marks and counting obstruction</a> · <a href="https://github.com/forever-and-ever/math/blob/main/audits/rotation-fold.md">The original fold</a>.</p>
+          <p>For the tiling argument behind the finite carry reset, compare Steiner and Thuswaldner, <a href="https://arxiv.org/pdf/1203.0758v2#page=27">Rational self-affine tiles, Lemma 6.8</a>.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RationalReset.lean">carry progression and root uniqueness</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/StaggeredSwaps.lean">swap placement, delays and priority inequality</a>, and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SixTurn.lean">marked turn and explicit returns</a>. The Fourier and group arguments and assembly of the digits are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

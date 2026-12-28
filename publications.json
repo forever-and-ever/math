@@ -264,6 +264,11 @@
     },
     {
       "kind": "result",
+      "source": "staggered_swaps.html",
+      "route": "matrix_mortality/staggered_swaps"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

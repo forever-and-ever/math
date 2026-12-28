@@ -595,6 +595,20 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [staggered swaps](audits/staggered-swaps.md),
+[RationalReset](MatrixMortality/RationalReset.lean) checks the
+progression given pairwise mergers and the uniqueness of an
+admissible root in a finite minimum set.
+[StaggeredSwaps](MatrixMortality/StaggeredSwaps.lean) checks
+the staircase and transverse indices, independent delays and
+protection of earlier digits. For the
+[sixfold rotation](audits/sixfold-returns.md),
+[SixTurn](MatrixMortality/SixTurn.lean) checks the turn formula,
+a family of periodic marks and the certificates at ±4/5.
+The Fourier argument, assembly of a band, counting obstruction
+and group consequences are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [reflected gaps](audits/reflected-gaps.md),
 [ReflectedGap](MatrixMortality/ReflectedGap.lean) checks
 transport of quadratic forms between symmetric pivots, the

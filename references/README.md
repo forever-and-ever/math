@@ -175,6 +175,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Rote24](rote-2024-fixed-pfa-emptiness-full-version.md) | arXiv full version | Longer version of Rote's terminal-pair repair and uniqueness discussion |
 | [Rote25](rote-2025-fixed-pfa-emptiness.md) | peer-reviewed MFCS 2025 | Fixed probabilistic automata bounds; diagnosis of Neary's terminal flaw and long-block proposal |
 | [FHS18](forster-heiter-smolka-2018-pcp-reductions-coq.md) | peer-reviewed ITP 2018; Coq artifact | Certified generic TM-to-PCP reduction chain and proof-engineering precedent; does not preserve a four-generator source bound |
+| [ST15](steiner-2015-rational-tiles.md) | Trans. AMS; arXiv v2, metadata only | Rational self-affine tilings and finite digit sets containing a common translate |
 
 ## Interval exchanges
 

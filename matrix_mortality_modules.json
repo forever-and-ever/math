@@ -1041,6 +1041,22 @@
       "relations": []
     },
     {
+      "id": "mm/staggered-swaps",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Staggered Swaps",
+      "summary": "At a rational expansion, digits covering the numerator suffice after a change of grid. A slope test constructs the digits by timed swaps. In the sixfold rotation a single hit among five marks can also force inverses.",
+      "href": "/math/matrix_mortality/staggered_swaps/#result",
+      "requires": [
+        "mm/rational-bands",
+        "mm/mixed-slopes"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2089,6 +2105,7 @@
         "mm/end-cover",
         "mm/two-peaks",
         "mm/reflected-gaps",
+        "mm/staggered-swaps",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

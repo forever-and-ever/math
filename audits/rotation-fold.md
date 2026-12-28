@@ -102,8 +102,8 @@ For every nonzero rational v use
 
 Here C has order three and R has order two. The affine slopes multiply
 to 3/4. For example v=−4/5 gives two strict real contractions, both
-integral at 3 and exactly one strictly contracting there. This does not
-give a digit reader: the unrestricted powers of C must also be handled.
+integral at 3 and exactly one strictly contracting there. The [marked return test](sixfold-returns.md)
+gives a group at this parameter and at its positive twin.
 
 ## Verification
 

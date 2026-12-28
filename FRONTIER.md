@@ -494,9 +494,12 @@ three offsets without a mixed compact word?
 [D2-D39](SALVAGE.md#d2-d39-rational-bands) replaces the real
 search by an arc test for either orientation and the complete digits
 by a band in one fixed progression at any rational radix a/b > 1.
-Consecutive digits give a band exactly from max(a,2b) digits on.
-The order-six fold at 4/3 gives only two: can the other products
-make up the difference?
+Consecutive digits on the original grid give a band exactly
+from max(a,2b) digits on. [D2-D85](audits/staggered-swaps.md)
+gives a band after a change of grid for any digits covering
+the numerator. A slope test makes the digits from disjoint
+swaps by ordering the writes at all primes together.
+Can overlapping swaps lower the cost, even for one prime?
 
 [D2-D44](SALVAGE.md#d2-d44-ordinary-windows) replaces the band
 by a window of ordinary point hits. The words may even be
@@ -967,6 +970,14 @@ the affine maps contract over the reals while one is a unit at 3 and the
 other contracts there. But [D2-O16](SALVAGE.md#d2-o16-one-place-closure-of-the-order-six-fold)
 rules out a one-way invariant set at any single place, and at the real
 place together with 3 for the positive slopes in this contraction range.
+[D2-D85](audits/sixfold-returns.md) gives a group at both signs
+of 4/5 and throughout the closed contraction range for parameters
+supported on two and three. An affine hit among the five finite
+marks with three of each letter suffices. For parameters that
+are units at three with numerator not a power of two in the
+strict contraction range, counting excludes **every** affine band.
+At 37/46 the word ababa still fixes 1. Look for a turn through
+an unmarked point when the affine controls have no such hit.
 [D2-S29](SALVAGE.md#d2-s29-reflected-affine-return) dispenses with
 torsion. Its two letters do have a common real interval that loses
 points. But [D2-O19](SALVAGE.md#d2-o19-simultaneous-prime-tests)

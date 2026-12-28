@@ -600,6 +600,7 @@ file owns the mathematical stock.
 | [`D2-D82`](#d2-d82-a-finite-group-and-one-more-matrix) | decidable stratum | finite group plus a density-one set of single letters; bit-polynomial for all endpoints and automata | audited; end cover and split formalized | active |
 | [`D2-D83`](#d2-d83-two-peaks-on-a-tree) | decidable stratum | cheap paths in virtually free groups; exact gap and bit algorithm for orders two and three | audited; tree obstruction and two-turn gain formalized | active |
 | [`D2-D84`](#d2-d84-reflecting-the-gaps) | decidable stratum | reversing gaps at two primes or with disjoint compact sets; ordered spectral thresholds | audited; reflection, run comparisons and arithmetic contact formalized | active |
+| [`D2-D85`](#d2-d85-staggered-swaps) | decidable stratum | rational bands by independently delayed swaps and group certificates for the order-six fold | audited; carry, delay and marked return calculations formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -24733,8 +24734,8 @@ all dyadic multiples of a nonzero translation.
 **Use:** exclude the whole order-four family, not just its torsion
 parameters, from a hardness search.
 
-**Next:** decide whether the order-six fold also forces a unit.
-Its two affine blocks have slope 3/4 rather than 2.
+**Next:** D2-D85 handles the order-six fold in the closed contraction
+range for parameters supported on two and three. Seek general returns.
 
 **Artifacts:** [proof](audits/rotation-fold.md#decision-for-the-order-four-family)
 and [Lean dilation](MatrixMortality/FourPeriod.lean).
@@ -24814,7 +24815,8 @@ triple of controls folds.
 finite rotation. The order-six family admits simultaneous real and
 3-adic contraction of one affine map with the other a 3-adic unit.
 
-**Next:** control every use of the rotation and both starting points.
+**Next:** distinguish extra returns in D2-D85 from parameters
+with just the forced mark transitions.
 
 **Artifacts:** [families and credits](audits/rotation-fold.md) and
 [Lean verification](MatrixMortality/TorsionFold.lean).
@@ -25269,7 +25271,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   image at primes of the denominator and the pole at primes of the
   numerator to realize the formal return. Consecutive digits fill
   a band exactly from max(a,2b) digits at reduced radix a/b > 1.
-- Next: Handle thinner alphabets, particularly two digits at 4/3.
+- Next: D2-D85 handles a complete numerator after changing the grid.
+  At 4/3 two digits still require extra words.
 - Artifacts: [Proof](audits/rational-bands.md),
   [recurrence](MatrixMortality/GapFork.lean),
   [strip](MatrixMortality/RationalStrip.lean),
@@ -26225,6 +26228,31 @@ Astra 6.3, elicited by @eternalism_4eva.
   [spectral proof](audits/ordered-products.md),
   [Lean](MatrixMortality/ReflectedGap.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/reflected_gaps/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D85: Staggered swaps
+
+- Kind: decidable stratum.
+- Evidence: audited; carry progression, unique roots, swap placement,
+  delay, priority inequality and marked return calculations formalized.
+- Disposition: active.
+- Scope: rational projectivities spelling two noncommuting affine words.
+  A piecewise linear cost in the counts suffices for a rational band.
+  When a letter moves infinity, only the real arc test remains for
+  being a group. In the order-six fold this gives all parameters
+  supported on two and three in the closed contraction range.
+  Any affine hit among the five marks with at least three copies
+  of each letter suffices separately.
+- Use: encode the digits of distinct prime powers in an order given
+  by intersecting lines. Clear all carries in a fixed number of
+  extra places. A marked return instead supplies a reciprocal
+  slope times a ratio of norms, even when counting rules out a band.
+- Next: test whether a return to infinity through a point outside the
+  six marks can force inverses without an affine hit among the marks.
+- Artifacts: [digits](audits/staggered-swaps.md),
+  [fold](audits/sixfold-returns.md),
+  [Lean](MatrixMortality/StaggeredSwaps.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/staggered_swaps/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
@@ -27583,8 +27611,8 @@ simultaneous compactness, or an inverse in the monoid itself.
 **Use:** an invariant real interval that loses points under a
 generator cannot provide this fold with a one-way reader.
 
-**Next:** seek a simultaneous obstruction across the remaining places
-or a positive identity.
+**Next:** D2-D85 gives positive identities from marked hits.
+Seek an obstruction when the affine word count forbids a band.
 
 **Credit:** Claude Fable 5.2, closure argument and positive-slope real
 test. Astra 6.3, uniform negative-slope and finite-place witnesses.
