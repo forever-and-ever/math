@@ -602,6 +602,7 @@ file owns the mathematical stock.
 | [`D2-D84`](#d2-d84-reflecting-the-gaps) | decidable stratum | reversing gaps at two primes or with disjoint compact sets; ordered spectral thresholds | audited; reflection, run comparisons and arithmetic contact formalized | active |
 | [`D2-D85`](#d2-d85-staggered-swaps) | decidable stratum | rational bands by independently delayed swaps and group certificates for the order-six fold | audited; carry, delay and marked return calculations formalized | active |
 | [`D2-D86`](#d2-d86-one-band-between-integer-powers) | decidable stratum | one rational band suffices for an integer expansion and reciprocal-integer contraction, including count residues | audited; simultaneous steering induction and real landing formalized | active |
+| [`D2-D87`](#d2-d87-a-spare-letter-in-every-bit-string) | decidable stratum | both signs at 1/(2·3ˢ), 3ˢ⁺¹ for every s ≥ 1; odd bases and extra factors at large exponents | audited; separation, delay and spelling formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26277,6 +26278,31 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/prime-sweep.md),
   [Lean](MatrixMortality/PrimeSweep.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/prime_sweep/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D87: A spare letter in every bit string
+
+- Kind: decidable stratum.
+- Evidence: audited; the uniform separation, pulse identity and
+  signed-height spelling are formalized. Small exponents use
+  exact finite residue checks.
+- Disposition: active.
+- Scope: noncommuting affine words of absolute slopes
+  1/(2b^(j−1)k), bʲk with b ≥ 3 odd and k prime to 2b.
+  Every j ≥ 2 at b = 3, k = 1; j ≥ A_b log²(2k) in general.
+  All rational endpoints for the binary alphabet, including count
+  restrictions in the affine case.
+- Use: in reverse, equal counts fill the bits but contract in
+  the real place. Lower a height increment far enough in advance
+  to earn back more than it costs. Hide an entire row of odd
+  digits under the same delay.
+- Next: if the first denominator has a second factor of two,
+  the other slope is no longer a unit there. Can the corresponding
+  return with unit slope still buy a net letter?
+- Artifacts: [proof](audits/bit-pulse.md),
+  [Lean](MatrixMortality/BitPulse.lean),
+  [checker](tools/certify_bit_pulse.py),
+  [exposition](https://eternalist.moe/math/matrix_mortality/bit_pulse/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

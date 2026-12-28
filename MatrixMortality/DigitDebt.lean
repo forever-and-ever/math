@@ -69,7 +69,8 @@ private theorem link (f : Pair T C n r b e) {t : ℤ} {j : ℕ}
   rw [eq, Equiv.Perm.mul_apply, f.divide, shift f, ← Equiv.Perm.mul_apply,
     ← zpow_add, show t+(s-t) = s by omega]
 
-private theorem repay (f : Pair T C n r b e) (p : Path n r e s k a) :
+/-- A signed starting height changes only the total expansion count. -/
+theorem spellSigned (f : Pair T C n r b e) (p : Path n r e s k a) :
     ∃ m : ℕ, ∃ W, (m:ℤ) = k*e+s ∧ Spell T C m k W ∧
       ∀ z : ℚ, W z = ((T^s : Map) z + a)/r^k := by
   induction p with
@@ -95,7 +96,7 @@ private theorem repay (f : Pair T C n r b e) (p : Path n r e s k a) :
 /-- An initial reserve is paid for by exactly that many extra expansions. -/
 theorem spellFrom (f : Pair T C n r b e) {i : ℕ} (p : Path n r e i k a) :
     ∃ W, Spell T C (k*e+i) k W ∧ ∀ z : ℚ, W z = ((T^i : Map) z+a)/r^k := by
-  obtain ⟨m,W,hm,word,act⟩ := repay f p
+  obtain ⟨m,W,hm,word,act⟩ := spellSigned f p
   have eq : m = k*e+i := by exact_mod_cast hm
   exact ⟨W, eq ▸ word, by simpa using act⟩
 

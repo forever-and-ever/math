@@ -274,6 +274,11 @@
     },
     {
       "kind": "result",
+      "source": "bit_pulse.html",
+      "route": "matrix_mortality/bit_pulse"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

@@ -223,6 +223,7 @@ import MatrixMortality.RationalReset
 import MatrixMortality.StaggeredSwaps
 import MatrixMortality.SixTurn
 import MatrixMortality.PrimeSweep
+import MatrixMortality.BitPulse
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

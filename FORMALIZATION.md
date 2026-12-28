@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [a spare letter in every bit string](audits/bit-pulse.md),
+[BitPulse](MatrixMortality/BitPulse.lean) proves the normalized
+reader's link to actual words, the exact change after a delayed
+pulse and the uniform local-field separation behind the cutoff.
+The greedy reading, scheduling, odd residues and decision procedure
+are ordinary proofs. The small powers of three use an
+[integer check](tools/certify_bit_pulse.py).
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one band between integer powers](audits/prime-sweep.md),
 [PrimeSweep](MatrixMortality/PrimeSweep.lean) checks the product
 induction from equal-rate density and the limiting actions, and

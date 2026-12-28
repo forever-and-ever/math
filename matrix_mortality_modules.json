@@ -1074,6 +1074,23 @@
       "relations": []
     },
     {
+      "id": "mm/bit-pulse",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Spare Letter in Every Bit String",
+      "summary": "At absolute slopes 1/(2·3ˢ) and 3ˢ⁺¹, every s ≥ 1 works with either sign on either letter. A delayed correction reads the binary digits while shortening the word.",
+      "href": "/math/matrix_mortality/bit_pulse/#result",
+      "requires": [
+        "mm/prime-sweep",
+        "mm/staggered-swaps",
+        "mm/digit-debt"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2124,6 +2141,7 @@
         "mm/reflected-gaps",
         "mm/staggered-swaps",
         "mm/prime-sweep",
+        "mm/bit-pulse",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

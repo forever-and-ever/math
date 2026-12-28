@@ -778,9 +778,14 @@ suffice if they cover the residues.
 in either direction for these integer and reciprocal-integer slopes.
 Balance the shared primes by rate, exposing a whole product of
 local fields even if no mixed word balances them all. The slope
-test covers 3/2 or 2/3 with two or more of each letter. At
-1/(2k) and 3k there is only one of each. Can the entire set
-of permutations write sufficiently many trits?
+test covers 3/2 or 2/3 with two or more of each letter.
+[D2-D87](audits/bit-pulse.md) covers **one of each** at
+1/(2·3ˢ), 3ˢ⁺¹ for every s ≥ 1, with all signs. Read in reverse,
+dropping a letter while keeping all the bits. At fixed odd b ≥ 3
+it works for 1/(2b^(j−1)k), bʲk when k is prime to 2b and
+j ≥ A_b log²(2k). Can one still omit a letter at 1/(4·3ˢ),
+2·3ˢ⁺¹? The first bit now costs two places; a mixed word can
+still act by a unit at two.
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or
