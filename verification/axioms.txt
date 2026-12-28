@@ -8470,6 +8470,10 @@
 'MatrixMortality.TwoPeaks.Tree' does not depend on any axioms
 'MatrixMortality.TwoPeaks.blockade' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TwoPeaks.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReflectedGap.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReflectedGap.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReflectedGap.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ReflectedGap.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Squareless.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.NineExchange.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.NineExchange.placement' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8481,6 +8485,7 @@
 'MatrixMortality.NineExchange.keane' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.NineExchange.square_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.SquareTrace.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.SquareTrace.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

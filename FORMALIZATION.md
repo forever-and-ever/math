@@ -595,6 +595,17 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [reflected gaps](audits/reflected-gaps.md),
+[ReflectedGap](MatrixMortality/ReflectedGap.lean) checks
+transport of quadratic forms between symmetric pivots, the
+discount on an odd run and the inequality for shortening
+strict squares. For the [spectral algorithm](audits/ordered-products.md),
+[SquareTrace](MatrixMortality/SquareTrace.lean) gives exact
+trace equality on a repeated block with small area, for either
+direction of the support inequalities. The reductions, spectral
+algorithm and local price estimates are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [two peaks on a tree](audits/two-peaks.md),
 [TwoPeaks](MatrixMortality/TwoPeaks.lean) verifies the bound
 on one of two commuting translations when the lifted detours

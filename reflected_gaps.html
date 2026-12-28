@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Reflecting the Gaps">
+  <meta property="og:type" content="article">
+  <title>Reflecting the Gaps | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Reflecting the Gaps</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>A gap can pass alone and in pairs, but fail when two gaps each repeat.</strong>
+      <p>For a positive integer translation and a map <math><mi>z</mi><mo>↦</mo><mi>k</mi><mo>+</mo><mi>N</mi><mo>/</mo><mo>(</mo><mi>L</mi><mi>z</mi><mo>)</mo></math>, with nonnegative integer shift coprime to the translation and positive reduced fraction, we decide whether every intermediate height stays within a constant times the larger endpoint height. Two distinct prime divisors of the numerator are allowed with arbitrary exponents. A separate divisibility test admits arbitrarily many primes. Success decides point reachability even with a regular restriction. Failure need not rule out a cheaper path.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#problem">What the gaps measure</a></li>
+        <li><a href="#order">When a repeated block is inevitable</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A test with two primes or separate losses</a></li>
+        <li><a href="#runs">Why pairs of copies survive</a></li>
+        <li><a href="#reflection">Go out and come back</a></li>
+        <li><a href="#products">An ordered spectral algorithm</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proofs and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><a href="/math/matrix_mortality/closed_cones/#reversing">The reversing gap test</a> · <a href="/math/matrix_mortality/extremal_words/#search">Nearly constant height</a> · <a href="/math/matrix_mortality/">Matrix mortality</a></p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="problem">What the gaps measure<a class="fragment-link" href="#problem" aria-label="Link to this section">#</a></h3>
+          <p>Take the letters</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>z</mi><mo>+</mo><mi>h</mi><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>k</mi><mo>+</mo><mfrac><mi>N</mi><mrow><mi>L</mi><mi>z</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>Between two uses of the reciprocal, the translation can repeat any number of times. Grouping translations with a reciprocal gives the gaps <math><msup><mi>X</mi><mi>i</mi></msup><mi>Y</mi></math>. Put <math><msub><mi>j</mi><mi>i</mi></msub><mo>=</mo><mi>k</mi><mo>+</mo><mi>i</mi><mi>h</mi></math>. In a common chart the gaps have matrices</p>
+          <div class="formula"><math display="block"><msub><mi>G</mi><mi>i</mi></msub><mo>=</mo><mo>[</mo><mtable><mtr><mtd><msub><mi>x</mi><mi>i</mi></msub></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="1em"></mspace><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><msub><mi>j</mi><mi>i</mi></msub><msqrt><mfrac><mi>L</mi><mi>N</mi></mfrac></msqrt><mo>.</mo></math></div>
+          <p>Height is the sum of the absolute values of the two coprime coordinates of a rational line. We want one constant bounding every intermediate height by that constant times the larger endpoint height.</p>
+          <p>For positive indices the <a href="/math/matrix_mortality/closed_cones/#result">spectral criterion</a> asks whether every product of gaps satisfies</p>
+          <div class="formula"><math display="block"><mi>ρ</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>≥</mo><munder><mo>∏</mo><mrow><mi>p</mi><mo>∣</mo><mi>N</mi></mrow></munder><mi>max</mi><mo>(</mo><mn>1</mn><mo>,</mo><msub><mrow><mo>|</mo><mi>tr</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>|</mo></mrow><mi>p</mi></msub><mo>)</mo><mo>.</mo></math></div>
+          <p>In words, real expansion must pay for expansion at all finite primes together. Each price is at most the product of the individual prices there. Cancellation can make it much less. The first gap whose index is coprime to the numerator has the largest possible prices. All later gaps dominate it entrywise over the reals.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="order">When a repeated block is inevitable<a class="fragment-link" href="#order" aria-label="Link to this section">#</a></h3>
+          <p>A square is two adjacent copies of the same nonempty word. Even <a href="/math/interval_exchanges/squares/#result">exchanging nine intervals</a> can avoid every square. But suppose two occurrences of a word have different letters on the left and different letters on the right. Whenever the first left letter is smaller, require its right letter to be larger. Include the empty intervening word.</p>
+          <p>This is the symmetric order condition. <a href="https://arxiv.org/pdf/2507.17370v2#page=12">Ferenczi and Zamboni</a> show that a return from one occurrence of a palindrome to the next, including both copies, must be a palindrome. In a recurrent sequence take longer and longer palindromes this way. Two must have the same long center. The <a href="https://arxiv.org/pdf/1103.4051v3#page=6">construction of Pelantová and Starosta</a> gives a square in the longer one, with the readings at its middle and end still agreeing for the length of that center.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A test with two primes or separate losses<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Theorem.</strong> Use the integer parameters in the abstract. Stop just before the first gap whose index is coprime to the numerator. We can decide the height bound if either of the following holds:</p>
+          <ul><li>The numerator has at most two distinct prime divisors.</li><li>For every prime power exactly dividing the numerator, at most one of the earlier indices has square divisible by that power.</li></ul>
+          <p>The second test permits arbitrarily long lists of early gaps. Success gives a finite search for a walk between rational points. To decide mortality after adding a rank-one matrix, ask if its image can reach its kernel. Include the empty word.</p>
+          <p>For example take <math><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>8</mn><mo>+</mo><mn>48</mn><mo>/</mo><mi>z</mi></math>. With translation by 19, the first two gaps pass alone and together. But <math><msubsup><mi>G</mi><mn>0</mn><mn>2</mn></msubsup><msubsup><mi>G</mi><mn>1</mn><mn>2</mn></msubsup></math> has trace <math><mn>2293</mn><mo>/</mo><mn>48</mn></math> and needs at least <math><mn>2305</mn><mo>/</mo><mn>48</mn></math>. With translation by 25, every word passes.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="runs">Why pairs of copies survive<a class="fragment-link" href="#runs" aria-label="Link to this section">#</a></h3>
+          <p>Divide each real matrix by its individual price. When a gap has parameter of absolute value less than one at a prime, the matrix reduces there to the swap of two coordinates. An even run restores the first coordinate. An odd run sends it to the wrong side, saving on the price of the surrounding product.</p>
+          <p>If all the other early gaps have parameter of absolute value greater than one at that prime, put weights on the two coordinates just before and after each run. The weights cancel around the word. They show a saving of at least a square root of the prime on odd runs. In the two-prime case an extra gap can interfere at the prime two. After replacing it, the saving on odd runs is still at least four thirds.</p>
+          <p>That much pays for making an odd run even. Evaluate one copy between the row produced by the word to its left and the column produced by the word to its right. With the saving included, the copy costs at least the cheaper of deleting or doubling it. This comparison uses only the interval containing the two slopes. The proof treats a small first parameter separately.</p>
+          <p>Strictly passing squares can be shortened: after the first square, each further copy increases the evaluation. If another prime can prevent the first square from receiving its full price, keep instead the first even power that gets it. An exact equality gives a choice between deletion and a rank-one limit. We are left with symmetric matrices of positive determinant, interspersed with reversing or rank-one matrices called pivots.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reflection">Go out and come back<a class="fragment-link" href="#reflection" aria-label="Link to this section">#</a></h3>
+          <p>Between consecutive pivots, follow the intervening word out and its transpose back. For a stretch from one pivot to the next the gain is</p>
+          <div class="formula"><math display="block"><msqrt><mrow><mi>ρ</mi><mo>(</mo><mi>H</mi><mi>W</mi><mi>K</mi><msup><mi>W</mi><mi>⊤</mi></msup><mo>)</mo></mrow></msqrt><mo>.</mo></math></div>
+          <p>Multiply these gains around the original word. The product is a <strong>lower bound</strong> on its radius. Indeed, scale the pivots to determinant minus one. Each has an indefinite quadratic form given by its inverse. The stretch takes the form at one end into the form at the other, gaining at least the square of the displayed quantity. Subtracting that multiple leaves a single square. The forms agree at the joins. Limits cover rank-one pivots.</p>
+          <p>We can therefore test reflected words instead of arbitrary strings of pivots. On the necessary tests each price is exact: the retained runs place a unit between the projections onto the first coordinate. We still need to handle all possible intervening words.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="products">An ordered spectral algorithm<a class="fragment-link" href="#products" aria-label="Link to this section">#</a></h3>
+          <p><strong>Separate theorem.</strong> Take any finite alphabet of strictly positive two-by-two real algebraic matrices of positive determinant. Require every inverse product to have integral trace and determinant. Suppose the matrices send a common interval of positive directions into disjoint subintervals of itself, and the transposes do likewise, with the same or reverse order. Then the joint and lower spectral radii can each be compared with one. Equality is attained by a finite word.</p>
+          <p>Here is the key step for the lower bound. Suppose all products have radius at least one. Mark the words of radius exactly one. If avoiding every finite list of marks can still prevent exponential growth, take a recurrent limit with bounded products and no marks.</p>
+          <p>The past at a cut determines a column, the future a row. Normalize so that the row takes value one on its own column and at least one on every other column. A two-by-two determinant puts the rows and columns in opposite orders. Because the images are disjoint, the order of two columns after the same stretch is fixed by the letters just before it. The row order is fixed by the letters just after it.</p>
+          <p>Thus either the recurrent limit is constant or we have the symmetric order condition. In the second case a square with a long continuation makes the trace of its root product extremely close to one plus its determinant. The error is smaller than the determinant itself. The inverse arithmetic forces equality. Either way we have found a mark, a contradiction.</p>
+          <p>Now search for a finite list and a block length certifying exponential growth off that list. Every marked matrix is a convex combination of the identity and its rank-one limit. Deleting the identity makes the word shorter. Rank one fixes the outgoing direction, so the stretches between rank-one factors can be priced separately on a finite graph. Exponential growth makes the minimum on each edge computable. For reflected stretches, the square root in the gain formula is concave in the intervening matrix, so the same expansion works there too.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proofs and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/reflected-gaps.md">The gap reduction</a> includes the exceptional first parameter, both examples and the reduction at two. <a href="https://github.com/forever-and-ever/math/blob/main/audits/ordered-products.md">The spectral algorithm</a> proves the two threshold tests, the finite list criterion and the reflection formula.</p>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReflectedGap.lean">quadratic gain and run comparisons</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SquareTrace.lean">rounding on a repeated block</a>. The algorithms and the local price estimates are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

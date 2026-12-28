@@ -182,6 +182,8 @@ above the formal target; that exact real wall is not a Lean theorem.
 | --- | --- | --- |
 | [Fer14](ferenczi-2014-self-dual.md) | peer-reviewed AIF; metadata only | Boshernitzan's repetition question, four intervals with alternate discontinuities |
 | [FZ23](ferenczi-zamboni-2023-clustering.md) | arXiv v1; CC BY | Clustering and squares on three letters |
+| [FZ25](ferenczi-zamboni-2025-order.md) | arXiv v2; CC BY | Symmetric order implies palindromic richness |
+| [PS13](pelantova-starosta-2012-overlaps.md) | Discrete Math.; arXiv v3, metadata only | Overlaps in recurrent words of finite defect |
 | [Hughes26](hughes-2026-badkobeh-ochem.md) | Hexagon v1 preprint; CC BY | Square-free five-letter refinement of a three-interval exchange |
 
 ## Quantum channels, mixing and matrix dynamics

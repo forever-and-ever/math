@@ -218,6 +218,7 @@ import MatrixMortality.SharedCut
 import MatrixMortality.WanderingGap
 import MatrixMortality.EndCover
 import MatrixMortality.TwoPeaks
+import MatrixMortality.ReflectedGap
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

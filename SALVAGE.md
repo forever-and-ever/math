@@ -599,6 +599,7 @@ file owns the mathematical stock.
 | [`D2-D81`](#d2-d81-a-finite-set-of-gaps) | decidable stratum | closed multicones and uniform growth for either orientation; consistency suffices for rational hits without a finite complex orbit | audited; distance divergence formalized | active |
 | [`D2-D82`](#d2-d82-a-finite-group-and-one-more-matrix) | decidable stratum | finite group plus a density-one set of single letters; bit-polynomial for all endpoints and automata | audited; end cover and split formalized | active |
 | [`D2-D83`](#d2-d83-two-peaks-on-a-tree) | decidable stratum | cheap paths in virtually free groups; exact gap and bit algorithm for orders two and three | audited; tree obstruction and two-turn gain formalized | active |
+| [`D2-D84`](#d2-d84-reflecting-the-gaps) | decidable stratum | reversing gaps at two primes or with disjoint compact sets; ordered spectral thresholds | audited; reflection, run comparisons and arithmetic contact formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25845,7 +25846,8 @@ Astra 6.3, elicited by @eternalism_4eva.
   In a fixed basis the local norm of each block is bounded
   by the local spectral radius of BAⁿ. Over the reals a
   common indefinite form gives the reverse inequality.
-- Next: allow the two nearest indices to lose different primes.
+- Next: D2-D84 handles two primes for nonnegative shift.
+  Test the same obstruction with indices on both sides of zero.
 - Artifacts: [proof](audits/reversing-gaps.md),
   [Lean](MatrixMortality/ReversingGap.lean).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -26196,6 +26198,33 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/two-peaks.md),
   [Lean](MatrixMortality/TwoPeaks.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/two_peaks/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D84: Reflecting the gaps
+
+- Kind: height criterion and spectral algorithm.
+- Evidence: audited; reflection, run comparisons and arithmetic
+  contact on repeated blocks formalized.
+- Disposition: active.
+- Scope: translation by h and z ↦ k + (N/L)/z with h,k
+  coprime, N/L reduced, h,N,L positive and k nonnegative.
+  Decide all-walk height control at two distinct prime divisors
+  of N or whenever each prime power exactly dividing N divides
+  the square of at most one index before the first full gap.
+  Success decides hits with regular control.
+- Use: replace discounted odd runs with even ones, then reflect
+  connectors between negative pivots. In the ordered alphabet of
+  squares a bounded recurrent path forces exact spectral contact.
+  A finite list of tight words leaves exponential growth off
+  the list and gives rank-one transitions on it. The spectral
+  algorithm also handles arbitrary finite positive alphabets of
+  positive determinant with the order and inverse hypotheses.
+- Next: handle two early compact gaps at the same prime without
+  charging both odd-run savings.
+- Artifacts: [gap proof](audits/reflected-gaps.md),
+  [spectral proof](audits/ordered-products.md),
+  [Lean](MatrixMortality/ReflectedGap.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/reflected_gaps/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

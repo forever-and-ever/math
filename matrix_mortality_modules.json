@@ -1025,6 +1025,22 @@
       "relations": []
     },
     {
+      "id": "mm/reflected-gaps",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Reflecting the Gaps",
+      "summary": "Decide the all-walk height test for a translation and a shifted reciprocal with nonnegative shift at two primes or disjoint compact gaps. A spectral algorithm uses long repetitions forced by the symmetric order condition.",
+      "href": "/math/matrix_mortality/reflected_gaps/#result",
+      "requires": [
+        "mm/closed-cones",
+        "mm/quiet-hits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2072,6 +2088,7 @@
         "mm/finite-gaps",
         "mm/end-cover",
         "mm/two-peaks",
+        "mm/reflected-gaps",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

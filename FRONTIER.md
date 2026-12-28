@@ -210,8 +210,12 @@ a gap's residue rather than its length.
 forces a unit root on a calibrated loop with integral inverse
 if two copies have enough common continuation. Ordering pasts
 against futures is not enough to force the repetition: a
-nine-interval exchange has none. For the nonadditive case try
-using the actual prime weights to restrict the orderings.
+nine-interval exchange has none. But the **symmetric** order
+condition forces a square with arbitrarily long continuation.
+[D2-D84](audits/ordered-products.md) uses this to decide
+spectral thresholds at integral inverse traces and determinants
+for ordered positive alphabets of positive determinant. Try to
+recover the same order on returns to one prime state.
 
 [D2-D65](audits/closed-cones.md) extends the equivalence to
 closed multicones, and separately to a real irrational rotation
@@ -231,9 +235,14 @@ infinite-order partners. For a reversing partner
 [D2-D67](audits/reversing-gaps.md) decides the bound with at
 most three tests at a prime power. One full gap B still works
 with several primes: check BAⁿ for every n by a recurrence.
-When the two nearest gaps lose different primes, can a longer
-block play the role of B? At N = 48, k = 8, h = 19, L = 1,
-check two copies of each gap together.
+[D2-D84](audits/reflected-gaps.md) resolves the two-prime
+case for nonnegative k. At N = 48, k = 8, h = 19, L = 1
+two copies of each gap together fail; at h = 25 everything
+passes. The test works for any number of primes if each
+is compact on at most one early gap. If two early indices
+are even and N is squarefree, cancellation at two sees
+the parity of an entire even-index stretch. Can one
+reflect at a return of that parity instead of a letter?
 
 The bound on *one* path is different. The pair x+5, 2+8/x
 forces exponential peaks even on unique hits. But for

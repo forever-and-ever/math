@@ -259,6 +259,11 @@
     },
     {
       "kind": "result",
+      "source": "reflected_gaps.html",
+      "route": "matrix_mortality/reflected_gaps"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },
