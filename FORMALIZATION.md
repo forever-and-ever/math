@@ -997,6 +997,19 @@ vectors and the determinant. The dynamical arguments and the
 [subexponential algorithm](audits/quiet-hits.md) are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [real overlap](audits/overlap-trace.md),
+[OverlapTrace](MatrixMortality/OverlapTrace.lean) proves the
+determinant change under shortening, the four-letter identity
+and the bounds at a preserving stop and a mixed balance point.
+The [finite elimination](tools/certify_overlap.py) is an exact
+computation. For [the return to the input](audits/overlap-return.md),
+[OverlapReturn](MatrixMortality/OverlapReturn.lean) checks the
+six-letter obstruction trace and the real payment inequality for
+all thirteen base steps at the two-prime stop. The reduction to
+eleven groups, the spectral decision and the length bounds are
+ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one compact letter](audits/compact-letter.md),
 [PrimeGap](MatrixMortality/PrimeGap.lean) checks the ball image
 and exact collision criterion. [PrimePatch](MatrixMortality/PrimePatch.lean)

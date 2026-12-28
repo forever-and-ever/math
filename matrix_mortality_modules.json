@@ -395,6 +395,23 @@
       "relations": []
     },
     {
+      "id": "mm/overlap-trace",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Real Overlap and the Length of a Hit",
+      "summary": "For strictly positive pairs without a common eigenline, height control gives subexponential length of shortest hits. On overlap the high comparison is decidable and leaves at most eleven groups.",
+      "href": "/math/matrix_mortality/overlap_trace/#result",
+      "requires": [
+        "mm/closed-cones",
+        "mm/trace-barrier",
+        "mm/quiet-hits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/dyadic-escape",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1886,6 +1903,7 @@
         "mm/closed-cones",
         "mm/trace-barrier",
         "mm/algebraic-thresholds",
+        "mm/overlap-trace",
         "mm/cheap-paths",
         "mm/dyadic-escape",
         "mm/tripling",

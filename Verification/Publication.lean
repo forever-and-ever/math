@@ -46,6 +46,8 @@ import MatrixMortality.GapStretch
 import MatrixMortality.ReversingGap
 import MatrixMortality.TraceBarrier
 import MatrixMortality.CyclicCuts
+import MatrixMortality.OverlapTrace
+import MatrixMortality.OverlapReturn
 import MatrixMortality.ReversingRun
 import MatrixMortality.GapBalance
 import MatrixMortality.TraceTail

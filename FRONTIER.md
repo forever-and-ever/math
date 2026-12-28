@@ -257,7 +257,16 @@ finite certificate for subexponential search when every product
 is primitive. More generally it suffices to have real separation
 or a directed prime for each letter. Under consistency the remaining
 pairs have real overlap and a letter compact at every directed prime.
-Can many different backward readings persist in that overlap?
+[D2-D75](audits/overlap-trace.md) and [D2-D76](audits/overlap-return.md)
+decide height control in this remaining case. Success confines
+the group to **eleven candidates** up to rational conjugacy.
+Only two and three can be unbounded primes. This closes the
+subexponential **length** question under consistency. For search
+can many different backward readings persist over several height
+scales? For a quadratic length bound look at P4: divide the
+second coordinate by three, then optionally apply [1,2;2,5].
+How often can long runs of exact divisions recur before the
+first coordinate doubles?
 [D2-S45](SALVAGE.md#d2-s45-entropy-of-extremal-words) identifies the
 two ways an extremal walk can carry positive entropy. Check for
 different spellings of the same matrix and for optimal periods

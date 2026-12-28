@@ -590,6 +590,8 @@ file owns the mathematical stock.
 | [`D2-D72`](#d2-d72-dyadic-escape) | endpoint decision theorem | a translation and shifted reciprocal at 8, 16, 32 and 64; universal source at every higher two-power | audited; inductions formalized; finite covers computed | active |
 | [`D2-D73`](#d2-d73-prime-denominators) | endpoint decision theorem | two positive shears at every fixed numerator and almost every prime denominator, all heights | audited; loop bounds formalized | active |
 | [`D2-D74`](#d2-d74-ternary-relay) | decidable stratum | signed ternary exponent two at n = −1 ± (1+r)r^ν, and a full class modulo 3^(2ν) at r = −3 | finite check; continuation and forced endings formalized | active |
+| [`D2-D75`](#d2-d75-real-overlap) | decidable stratum | thirteen groups at real overlap on the high side; spectral decision and quadratic witness length with a reversal | audited; finite elimination; trace bounds formalized | active |
+| [`D2-D76`](#d2-d76-undoing-the-cuts) | decidable stratum | high comparison decided under overlap; subexponential witness length for all strictly positive height-controlled pairs with no common eigenline | audited; two-prime base inequalities formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25298,9 +25300,9 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Shortest accepted hit and decision in exp(o(B)) times a
   polynomial in automaton size for endpoint bit length B. No
   finite block certificate or entropy convergence rate is needed.
-- Next: Analyze real overlap with one letter compact at every
-  directed prime. Outside the promise, control height on one hit
-  rather than every hit.
+- Next: [D2-D76](#d2-d76-undoing-the-cuts) closes the length
+  question. For search count genuinely different predecessors.
+  Outside the promise control height on one hit.
 - Artifacts: [Proof](audits/quiet-hits.md),
   [exposition](https://eternalist.moe/math/matrix_mortality/extremal_words/#search).
   Astra 6.3, elicited by @eternalism_4eva.
@@ -25994,6 +25996,53 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/ternary-relay.md),
   [checker](tools/certify_ternary_relay.rs),
   [Lean](MatrixMortality/TernaryRelay.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D75: Real overlap
+
+- Kind: decidable stratum.
+- Evidence: audited; exact elimination; trace descent bounds formalized.
+- Disposition: active.
+- Scope: Strictly positive rational pairs with no common eigenline
+  and overlapping images of the limiting interval. Domination of
+  every trace denominator by the real eigenvalue ratio leaves at
+  most thirteen groups. With a reversal, decide this condition;
+  on success shortest accepted hits have length O(B² + r) for
+  endpoint bits B and r automaton states.
+- Use: To test an earlier cut, the trace of A²B² needs only the
+  trace of AB and the commutator determinant at determinant one.
+  Under height control D2-D41 and this result leave seven groups
+  for the subexponential length question.
+- Next: [D2-D76](#d2-d76-undoing-the-cuts) handles the preserving
+  rows, deleting two. Can the overlap test be extended beyond
+  the high comparison when both letters are noncompact at the same directed prime?
+- Artifacts: [proof](audits/overlap-trace.md),
+  [elimination](tools/certify_overlap.py),
+  [Lean](MatrixMortality/OverlapTrace.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D76: Undoing the cuts
+
+- Kind: decidable stratum.
+- Evidence: audited; signed obstruction identity and the two-prime
+  payment inequality on thirteen base steps formalized.
+- Disposition: active.
+- Scope: Strictly positive rational pairs without a common eigenline.
+  Under overlap, decide domination of the reduced denominator of
+  the normalized trace square by the eigenvalue modulus ratio on
+  every forward product. Success leaves at most eleven groups,
+  with quadratic witness length except possibly for P4.
+- Use: This decides height control on overlap when one letter is
+  compact at every directed prime. With D2-D41 every pair in scope
+  with height control has subexponential length of shortest accepted
+  hits, times a polynomial in the automaton size.
+- Next: In P4 count interruptions of the diagonal block by the
+  matrix [3,2;6,5] using divisibility in addition to real gain.
+  For search determine how many distinct predecessors can recur
+  at different height scales.
+- Artifacts: [proof](audits/overlap-return.md),
+  [Lean](MatrixMortality/OverlapReturn.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/overlap_trace/#result).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

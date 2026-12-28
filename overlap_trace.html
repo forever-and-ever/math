@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Real Overlap and the Length of a Hit">
+  <meta property="og:type" content="article">
+  <title>Real Overlap and the Length of a Hit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Real Overlap and the Length of a Hit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can ambiguity about the last move force an exponentially long word?</strong>
+      <p>For two strictly positive invertible rational matrices of order two without a common eigenline, uniform height control implies subexponential length of shortest hits in the endpoint bit length. When the real images overlap we can decide whether the eigenvalue ratio of every product covers its normalized trace denominator. On success the group belongs to a list of eleven up to rational conjugacy. Ten give quadratic length. This tests planar matrix mortality on the successful pairs; a failed comparison does not decide a hit.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#condition">What an eigenvalue has to pay</a></li>
+        <li><a href="#overlap">When the last letter is ambiguous</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Eleven groups and two primes</a></li>
+        <li><a href="#cut">A word that remembers a lost cut</a></li>
+        <li><a href="#window">Why a finite list exists</a></li>
+        <li><a href="#gaps">Undoing the cuts with a reversal</a></li>
+        <li><a href="#switch">Why we can strike two rows</a></li>
+        <li><a href="#third">An interruption with no fixed price</a></li>
+        <li><a href="#length">No exceptions for subexponential length</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses:</b> <a href="/math/matrix_mortality/closed_cones/#result">height control</a> and <a href="/math/matrix_mortality/extremal_words/#search">two readings of a hit</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="condition">What an eigenvalue has to pay<a class="fragment-link" href="#condition" aria-label="Link to this section">#</a></h3>
+          <p>A matrix sends a rational line to a rational line. Write the line as a pair of coprime integers and measure its height by the sum of their absolute values. We want to know whether some forward word sends a given line to a target line. Try every point below a height bound, and this becomes a finite graph search. Where should we stop?</p>
+          <p>One <a href="/math/matrix_mortality/closed_cones/#result">sufficient condition</a> compares two numbers for every nonempty product <math><mi>W</mi></math>. Let λ be the ratio of the larger to the smaller eigenvalue modulus. Put</p>
+          <div class="formula"><math display="block"><mi>q</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>=</mo><mfrac><msup><mrow><mi>tr</mi><mo>(</mo><mi>W</mi><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>|</mo><mi>det</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>|</mo></mrow></mfrac><mo>.</mo></math></div>
+          <p>Call the comparison <b>high</b> if λ is always at least the denominator of q in lowest terms. Then no walk can climb above a computable constant times the higher endpoint. Here and throughout we exclude a common eigenline even over the algebraic closure.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="overlap">When the last letter is ambiguous<a class="fragment-link" href="#overlap" aria-label="Link to this section">#</a></h3>
+          <p>Take all the directions you get by composing a long string of letters on the nonnegative cone. At each depth take the smallest interval containing all their images. The nested intervals shrink to the <b>limiting interval</b>. When its two images are disjoint, a sufficiently long positive history has a <a href="/math/matrix_mortality/extremal_words/#search">forced last letter</a>. Here we study the other case: the two images meet.</p>
+          <p>For example, in a convenient coordinate take</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mi>B</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mo>.</mo></math></div>
+          <p>These are strictly positive in the basis <math><mo>(</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>8</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>. On the unit interval their images overlap from one third to one half. Both individual trace denominators are two. Their product has denominator one. Multiplying the two costs would overcharge.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Eleven groups and two primes<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Under overlap, we can decide the high comparison. On success the projectivities generate, up to rational conjugacy, one of at most eleven groups: the <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-trace.md#2-the-list">thirteen candidates</a> with <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-return.md#necessary-exclusions">the last two preserving rows deleted</a>. Only two and three can divide the denominator of q, even for group elements.</p>
+          <p>For fixed letters, write B for endpoint bit length and allow restriction by an automaton with r states. On success a shortest accepted hit has subexponential length in B times r. The bound is <math><mi>O</mi><mo>(</mo><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>r</mi><mo>)</mo></math> except possibly at one row, P4. The example above passes. For planar mortality with a third matrix of rank one, ask whether its image can reach its kernel, allowing the empty word.</p>
+          <p>Call a prime directed if it divides the denominator of q for every word using both letters. If one letter avoids every directed prime in its own denominator, the <a href="https://github.com/forever-and-ever/math/blob/main/audits/quiet-hits.md#1-the-two-readings">height criterion</a> forces the high comparison whenever there is height control. On this part of overlap we therefore decide height control itself.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cut">A word that remembers a lost cut<a class="fragment-link" href="#cut" aria-label="Link to this section">#</a></h3>
+          <p>Suppose both letters preserve orientation. Normalize them to determinant one. Keep the letter of smaller trace and replace the other by the product if that drops its trace. We get fewer forward words but the same group. Every new word still has to pass the comparison.</p>
+          <p>We lose track of the two letters that made a product. But we keep a number:</p>
+          <div class="formula"><math display="block"><mi>K</mi><mo>=</mo><mi>det</mi><mo>(</mo><mi>A</mi><mi>B</mi><mo>−</mo><mi>B</mi><mi>A</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>Multiplying the second letter by the first multiplies the matrix inside the determinant on one side by the first letter. Its determinant stays put. And there is a four-letter word whose trace follows from this number and the product trace alone:</p>
+          <div class="formula"><math display="block"><mi>tr</mi><mo>(</mo><msup><mi>A</mi><mn>2</mn></msup><msup><mi>B</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><msup><mrow><mi>tr</mi><mo>(</mo><mi>A</mi><mi>B</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>+</mo><mi>K</mi><mo>.</mo></math></div>
+          <p>So we can test a trace from an earlier pair without reconstructing the split. This test excludes whole families, regardless of how long ago the cut was lost.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="window">Why a finite list exists<a class="fragment-link" href="#window" aria-label="Link to this section">#</a></h3>
+          <p>A bounded trace has only finitely many possible squares: the high comparison bounds both numerator and denominator. That ends the descent. Why should it end at a <em>uniformly</em> small trace?</p>
+          <p>The real overlap puts K strictly between zero and one. At a stop after a replacement, let the two letter traces be <math><mi>a</mi><mo>≤</mo><mi>b</mi></math>. Both the product trace and the trace just lost are at least b. They add up to <math><mi>a</mi><mi>b</mi></math>. Substitution into the trace identity gives</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>≤</mo><mi>K</mi><mo>&lt;</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>The first factor cannot approach zero: the trace square is at least nine halves. So both traces are bounded. With one reversal the corresponding argument takes successive powers on opposite sides of the minimum of a sum of two exponentials. With two reversals the overlap already bounds all three traces. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-trace.md#5-finite-elimination">finite check</a> leaves 26 records covered by thirteen pairs.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gaps">Undoing the cuts with a reversal<a class="fragment-link" href="#gaps" aria-label="Link to this section">#</a></h3>
+          <p>Knowing the group does not give us inverse moves. With just one reversal we can undo every change of generators. In the resulting coordinates the two letters are</p>
+          <div class="formula"><math display="block"><mi>C</mi><msup><mi>D</mi><mi>k</mi></msup><mo>,</mo><mspace width="1em"></mspace><msup><mi>D</mi><mi>ε</mi></msup><mo>,</mo><mspace width="1em"></mspace><mi>ε</mi><mo>=</mo><mo>±</mo><mn>1</mn><mo>,</mo></math></div>
+          <p>for one of five fixed pairs. A gap of n copies of the second letter therefore gives a block <math><msup><mi>D</mi><mrow><mi>k</mi><mo>+</mo><mi>ε</mi><mi>n</mi></mrow></msup><mi>C</mi></math> up to rotation. There is just one prime to pay for. The real expansion of all blocks can be measured with <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-trace.md#one-reversal-real-gains">one quadratic form</a>. In one row we have to exclude negative exponents of D. The other four rows work for every integer exponent.</p>
+          <p>Most gaps earn a strict margin. In the example, longer gaps can come arbitrarily close to equality. But two long gaps side by side earn a factor of two at the prime two, because after removing content their matrices reduce to the same square-zero matrix. A long gap next to a zero gap earns a fixed gain over the reals instead. This bounds the number of changes of pattern linearly in B. Repeating a single block off its fixed lines costs at most another linear factor.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="switch">Why we can strike two rows<a class="fragment-link" href="#switch" aria-label="Link to this section">#</a></h3>
+          <p>Suppose both letters preserve orientation. A cut that replaced A by AB can be undone by replacing A by <math><mi>A</mi><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>. Write a and b for inverse letters. After j such steps, followed by one step changing B instead, we have</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>=</mo><mi>A</mi><msup><mi>b</mi><mi>j</mi></msup><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>=</mo><msup><mi>X</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>B</mi><mo>.</mo></math></div>
+          <p>We cannot just use inverses. But <math><mi>B</mi><mo>=</mo><mi>X</mi><mi>Y</mi></math>, so <math><mi>A</mi><mi>b</mi><mo>=</mo><mi>X</mi><msup><mi>B</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup></math> is available for every positive j. And <math><mi>A</mi><mi>B</mi><mi>a</mi><mi>B</mi><mo>=</mo><mi>X</mi><mi>B</mi><mi>Y</mi></math>. Their product is a forward word. It stays one through every further change.</p>
+          <p>In two rows overlap forces a change of this kind. The six-letter product fails the comparison regardless of how long we waited or which letter changed first. This cuts the list from thirteen to eleven.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-return.md#2-a-test-on-the-actual-generators">other five preserving rows</a> need more than exclusions. In the one row where both primes matter, two neighbouring blocks can save a factor of two when multiplied. After taking the savings, the minimum of <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-return.md#p2-the-two-primes">four linear functions</a> measures real growth for every possible block. The equality intervals force long cheap paths into runs of just a few fixed patterns.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="third">An interruption with no fixed price<a class="fragment-link" href="#third" aria-label="Link to this section">#</a></h3>
+          <p>Why is one quadratic bound missing? Consider the letters</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><mspace width="1em"></mspace><mi>Y</mi><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>.</mo></math></div>
+          <p>They are strictly positive in the basis <math><mo>(</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>)</mo><mo>,</mo><mo>(</mo><mn>3</mn><mo>,</mo><mn>7</mn><mo>)</mo></math>. Here <math><msup><mi>X</mi><mn>2</mn></msup><mi>Y</mi><mo>=</mo><mi>diag</mi><mo>(</mo><mn>3</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>. Divide this block and Y by three to account for the determinant. On a positive column the first block then leaves the first coordinate fixed and divides the second by three. Y adds two thirds of the second coordinate to the first.</p>
+          <p>So an interruption by Y can cost arbitrarily little after a long run of the diagonal block. But Y restores a large second coordinate. For another cheap interruption we must wait again. This makes the interruptions <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-return.md#counting-sparse-interruptions">sparse enough to count</a>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="length">No exceptions for subexponential length<a class="fragment-link" href="#length" aria-label="Link to this section">#</a></h3>
+          <p>Consider a stretch on which primitive heights stay within a fixed factor. After a number of steps linear in B, the recent letters determine the current line: the real image interval is narrower than the separation of two rationals of bounded height. We have just bounded how many recent histories there can be. A shortest hit cannot visit one line twice in the same automaton state.</p>
+          <p>Assume height control. The <a href="/math/matrix_mortality/extremal_words/#search">subexponential search theorem</a> already covers disjoint images, and also pairs where each letter has a directed prime in its denominator. The remaining pairs have overlap and must pass the high comparison. This gives subexponential length in B times a polynomial in r for <em>all</em> these strictly positive pairs. Bounding the length need not bound the number of candidates to try.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The proofs cover <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-trace.md">trace descent and reversals</a> and <a href="https://github.com/forever-and-ever/math/blob/main/audits/overlap-return.md">undoing the cuts</a>. An <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_overlap.py">exact enumeration</a> checks the finite windows. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/OverlapTrace.lean">cut identities and window bounds</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/OverlapReturn.lean">six-letter identity and the two-prime payment inequality</a> for the thirteen base steps. The reduction, decision procedure and length bounds are paper proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

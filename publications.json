@@ -284,6 +284,11 @@
     },
     {
       "kind": "result",
+      "source": "overlap_trace.html",
+      "route": "matrix_mortality/overlap_trace"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },
