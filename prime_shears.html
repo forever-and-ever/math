@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Positive Shears at Prime Denominators">
+  <meta property="og:type" content="article">
+  <title>Two Positive Shears at Prime Denominators | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Positive Shears at Prime Denominators</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>One good prime works for fractions of every size.</strong>
+      <p>Consider rational point reachability by <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><mi>m</mi><mi>x</mi><mo>/</mo><mi>q</mi></mrow></mfrac></math>. For each fixed positive integer m, a computable set of primes q of relative density one admits an exact sign and residue test for every pair of rational projective endpoints. This decides planar matrix mortality for the two shears with any third letter of rank one. The proof gives no bound beyond which every prime must work.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#gap">Why primes are different</a></li>
+        <li><a href="#label">What survives a move?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">When the finite test is exact</a></li>
+        <li><a href="#cost">Two trips to small fractions</a></li>
+        <li><a href="#rows">Many chances at a cheap move</a></li>
+        <li><a href="#loop">Use a path that goes nowhere</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses:</b> <a href="/math/matrix_mortality/same_sign/#result">the growing box</a>. <b>Compare:</b> <a href="/math/matrix_mortality/divisor_ratios/#result">almost every integer denominator</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="gap">Why primes are different<a class="fragment-link" href="#gap" aria-label="Link to this section">#</a></h3>
+          <p>One move adds one. The other adds <math><mi>m</mi><mo>/</mo><mi>q</mi></math> to the reciprocal. From a positive point neither move can make the fraction negative, and neither inverse can be written as a forward word.</p>
+          <p>When q has lots of divisors we can vary the step by taking powers of the second move. For example, with denominator 35 we have steps with denominators 5 and 7. This is how the <a href="/math/matrix_mortality/divisor_ratios/#result">density-one argument for integers</a> gets started. It can miss every prime.</p>
+          <p>There is another result that does include primes. It connects small fractions, with <a href="/math/matrix_mortality/same_sign/#result">a size cutoff that goes to infinity</a> as q grows. We will use even the paths that start and finish at the <em>same</em> small fraction.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="label">What survives a move?<a class="fragment-link" href="#label" aria-label="Link to this section">#</a></h3>
+          <p>Write each finite point as a reduced column, with positive denominator. Modulo m the first move adds the bottom entry to the top. The second leaves both entries alone until we remove common factors and clear denominators. The only prime that can enter through that normalization is q.</p>
+          <p>So for positive points there is a necessary condition. Start with the first column modulo m. Add the bottom to the top as often as desired and multiply both entries by a power of q. Can we obtain the second column? This is a finite search.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">When the finite test is exact<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix m. Among primes up to any growing bound, the fraction passing a computable test tends to one. <strong>At each passing prime the condition above suffices for all positive points simultaneously.</strong> There is no bound on the fractions, even after the prime is fixed.</p>
+          <p>For <math><mi>m</mi><mo>=</mo><mn>2</mn></math> two positive points communicate exactly when their reduced denominators have the same parity. For <math><mi>m</mi><mo>=</mo><mn>5</mn></math> and a passing prime one modulo five, the bottom entry itself has to agree modulo five. Thus no path from one half to one third exists there.</p>
+          <p>Two negative points obey the same test, by reversing and negating. From negative to positive one can cross zero or infinity, so we may also negate the column in the residue test. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-shears.md">full table</a> includes the axes. A multiple of a passing prime, coprime to m, inherits the conclusion using all its prime factors in the finite search.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cost">Two trips to small fractions<a class="fragment-link" href="#cost" aria-label="Link to this section">#</a></h3>
+          <p>It suffices to get <em>to</em> a small fraction from the start and <em>from</em> a small fraction to the target. The earlier theorem joins the small ends. The two trips need different arguments: a positive word cannot simply be run in reverse.</p>
+          <p>Temporarily allow the turn <math><mi>x</mi><mo>↦</mo><mfrac><mi>q</mi><mrow><mi>m</mi><mi>x</mi></mrow></mfrac></math>. Two turns around a translation give the second shear. If one turn is left over, another near the small end keeps that end small.</p>
+          <p>Going forward, charge <math><mi>A</mi><mo>+</mo><mi>q</mi><mi>B</mi></math> for a column with top A and bottom B. If we make the top divisible by q, a turn can replace the column by</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>B</mi><mo>,</mo><mfrac><mrow><mi>m</mi><mi>A</mi></mrow><mi>q</mi></mfrac><mo>)</mo><mo>.</mo></math></div>
+          <p>We have paid for B at the high rate and now keep it at the low rate. The trick is to arrange the divisibility <em>without first making A too big</em>.</p>
+          <p>On the trip from the target, work backwards and charge just the numerator. Undo the second shear repeatedly while staying positive. There is a last legal step. Stopping a little earlier gives a choice of remainders, and an inverse word can almost cancel the numerator. We check that the result is positive: the corresponding forward word then proves it really is a predecessor.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rows">Many chances at a cheap move<a class="fragment-link" href="#rows" aria-label="Link to this section">#</a></h3>
+          <p>Use the integral shears: the first letter and the second to the power q. A word with top row <math><mo>(</mo><mi>p</mi><mo>,</mo><mi>v</mi><mo>)</mo></math> gives the new top <math><mi>p</mi><mi>A</mi><mo>+</mo><mi>v</mi><mi>B</mi></math>. Choose an auxiliary prime p. Appending upper shears on the right lets us increase v by multiples of p. We want one of the small starting entries to land in the right residue class.</p>
+          <p>A single starting entry per prime would give too few chances. Instead, grow short words by alternating the two integral shears. The sum of reciprocal row sizes grows exponentially in the number of blocks. This supplies enough different starting entries to apply the large sieve to q.</p>
+          <p>When working backwards, a remainder can be extremely close to a rational. For an error of size ε we first look for auxiliary primes on the scale <math><mn>1</mn><mo>/</mo><mi>ε</mi></math>. Once those would be too large, exchange the two factors in a divisibility condition. Now the scale is <math><mi>q</mi><mi>ε</mi></math>, up to powers of a logarithm.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="loop">Use a path that goes nowhere<a class="fragment-link" href="#loop" aria-label="Link to this section">#</a></h3>
+          <p>What if none of these moves is cheap? The proof considers a hypothetical positive fraction of failing primes. Along a suitable sequence of those primes the stubborn columns must agree with small rationals to every fixed order. Going forward this means agreement modulo high powers of q. Going backwards it means very small ordinary distance.</p>
+          <p>At a small rational <math><mi>a</mi><mo>/</mo><mi>b</mi></math> the earlier theorem supplies a loop. Normalize its matrix to fix the column exactly. The resulting inverse is integral and has a remarkable effect on the signed error</p>
+          <div class="formula"><math display="block"><mi>Δ</mi><mo>=</mo><mi>b</mi><mi>A</mi><mo>−</mo><mi>a</mi><mi>B</mi><mo>.</mo></math></div>
+          <p>It multiplies the error by a fixed positive power of q. Apply the inverse repeatedly to magnify tiny real differences. In the other direction the loop <em>divides</em> the error by the same factor, removing excess congruence digits. In both cases we can stop in a prescribed range with the price still under control, no matter how many repetitions it took.</p>
+          <p>In that range the columns cannot agree with the center to every fixed order. So a cheap move must be available after all. This gives two descents to the small fractions, one in each direction.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-shears.md">proof</a> gives the steering estimates, the two rigidity arguments and the <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-shears.md#7-a-finite-test-for-the-prime">finite test on a prime</a>. The test can be very expensive; once it succeeds, answering a point query needs just signs and residues.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShearLens.lean">Lean</a> verifies the iteration bounds for the loop in both directions. Its construction, the sieve, the descents and the density statement are paper proofs. For the analytic estimates see <a href="https://github.com/forever-and-ever/math/blob/main/references/kumchev-2005-distribution-primes.md">Kumchev’s notes</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

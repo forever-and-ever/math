@@ -8270,6 +8270,8 @@
 'MatrixMortality.DyadicEscape.toOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.DyadicEscape.below' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.DyadicEscape.fromOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ShearLens.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.ShearLens.magnify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Tripling.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Tripling.pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Tripling.to_one' depends on axioms: [propext, Classical.choice, Quot.sound]

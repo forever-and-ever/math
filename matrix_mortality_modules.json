@@ -825,6 +825,21 @@
       "relations": []
     },
     {
+      "id": "mm/prime-shears",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Positive Shears at Prime Denominators",
+      "summary": "For every fixed numerator, a computable set of prime denominators of relative density one admits the sign and residue test at all heights. A loop at a small rational controls both real and congruence errors.",
+      "href": "/math/matrix_mortality/prime_shears/#result",
+      "requires": [
+        "mm/same-sign"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/divisor-ratios",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1881,6 +1896,7 @@
         "mm/six-runs",
         "mm/opposite-shears",
         "mm/same-sign",
+        "mm/prime-shears",
         "mm/parity-shears",
         "mm/five-halves",
         "mm/prime-depth",

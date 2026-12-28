@@ -588,6 +588,7 @@ file owns the mathematical stock.
 | [`D2-D70`](#d2-d70-second-eigenvalues) | decision theorem | both unit thresholds for every product of two nonnegative integer matrices of order two; one-prime height control | audited; repeat bounds, opposite orders and quadratic gains formalized | active |
 | [`D2-D71`](#d2-d71-algebraic-thresholds) | spectral decision theorem | strict stability for nonnegative algebraic pairs of order two; all determinant primes in the primitive interval test | audited; transport and backward trace estimates formalized | active |
 | [`D2-D72`](#d2-d72-dyadic-escape) | endpoint decision theorem | a translation and shifted reciprocal at 8, 16, 32 and 64; universal source at every higher two-power | audited; inductions formalized; finite covers computed | active |
+| [`D2-D73`](#d2-d73-prime-denominators) | endpoint decision theorem | two positive shears at every fixed numerator and almost every prime denominator, all heights | audited; loop bounds formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25951,6 +25952,25 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/dyadic-escape.md),
   [Lean](MatrixMortality/DyadicEscape.lean),
   [checker](tools/certify_dyadic_escape.rs).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D73: Prime denominators
+
+- Kind: projective orbit theorem with a computable prime test.
+- Evidence: audited; Lean proves both loop iteration bounds.
+- Disposition: active.
+- Scope: for fixed m and a relative density-one set of primes q,
+  signs and the finite action of upper shifts and powers of q
+  modulo m decide every endpoint for x+1 and x/(1+mx/q).
+  Multiples inherit the test with their own prime factors.
+- Use: short integral rows force persistent expensive directions
+  to be rational to every fixed order. A bounded-height loop
+  removes the excess digits, at q in one direction and over the
+  reals in the other. No divisor supply in q is necessary.
+- Next: cover exceptional primes without the large sieve or
+  build a different obstruction to positive reachability there.
+- Artifacts: [proof](audits/prime-shears.md),
+  [Lean](MatrixMortality/ShearLens.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

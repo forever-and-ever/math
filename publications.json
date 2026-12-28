@@ -274,6 +274,11 @@
     },
     {
       "kind": "result",
+      "source": "prime_shears.html",
+      "route": "matrix_mortality/prime_shears"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },

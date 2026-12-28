@@ -324,9 +324,15 @@ interval descent to leave one and a congruence descent to
 reach it. [D2-D60](SALVAGE.md#d2-d60-the-reciprocal-five-halves)
 also settles q divisible by **five**, by keeping a whole ball
 out of the induction and taking convex combinations of prices.
-At large prime q, try making a column divisible after one cheap
-positive word in the integral shears of steps 1 and 2. Can
-all but boundedly many directions be covered this way?
+[D2-D73](SALVAGE.md#d2-d73-prime-denominators) gives
+the full sign and residue test **at almost every prime**, for
+every fixed numerator and all heights. A short row either cuts
+the price or forces a small rational direction to arbitrary
+precision. A loop from D2-D47 strips that precision. The same
+loop read backwards magnifies errors in the real direction.
+Can the auxiliary primes be replaced by a deterministic cover
+for **every sufficiently large prime**? The gap is a congruence
+for the top row of a positive word, at two complementary scales.
 
 [D2-D55](SALVAGE.md#d2-d55-prime-depth) works at **every**
 numerator and all heights when the denominator contains a
@@ -343,8 +349,7 @@ controls the third digit. [D2-D58](SALVAGE.md#d2-d58-divisor-ratios)
 uses **ratios** of disjoint divisors and decides **all heights
 at almost every denominator** for each fixed numerator. The extra
 choice for each prime makes the collision estimate work. A ratio
-with the right residue spells a positive matrix exactly. For a single prime
-denominator try divisors of a shift instead.
+with the right residue spells a positive matrix exactly.
 [D2-S59](SALVAGE.md#d2-s59-the-nonnegative-part) spells **all**
 nonnegative integral matrices of Γ₁(m) in one chart, even
 though the monoid needs infinitely many internal generators

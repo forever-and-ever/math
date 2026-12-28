@@ -50,6 +50,7 @@ import MatrixMortality.ReversingRun
 import MatrixMortality.GapBalance
 import MatrixMortality.TraceTail
 import MatrixMortality.DyadicEscape
+import MatrixMortality.ShearLens
 import MatrixMortality.Tripling
 import MatrixMortality.ParabolicDial
 import MatrixMortality.DialLatch

@@ -909,6 +909,14 @@ local norm estimate, the [closed multicone criterion](audits/closed-cones.md), t
 thresholds and the decision algorithms are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [two positive shears at prime denominators](audits/prime-shears.md),
+[ShearLens](MatrixMortality/ShearLens.lean) proves the two iteration
+bounds at an integral center. It removes excess congruence depth
+while retaining a unit bottom and bounded coordinates, and magnifies
+the transverse coordinate in reverse up to a prescribed threshold
+with bounded displacement. The realization by words, steering sieve,
+rigidity arguments and density-one decision test are paper proofs.
+
 For [dyadic escape](audits/dyadic-escape.md),
 [DyadicEscape](MatrixMortality/DyadicEscape.lean) proves that one
 reaches every positive odd-over-odd rational for N = 8 or even
