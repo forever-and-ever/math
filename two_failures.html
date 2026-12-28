@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Two Failures Give Away the Slope">
+  <meta property="og:type" content="article">
+  <title>Two Failures Give Away the Slope | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Two Failures Give Away the Slope</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can the exceptions tell us which slopes to avoid?</strong>
+      <p>Fix an integer <math><mi>a</mi><mo>≥</mo><mn>2</mn></math> and an odd base <math><mi>b</mi><mo>≥</mo><mn>3</mn></math>. For noncommuting affine maps of absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mi>b</mi></mrow><mrow><mi>s</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mi>b</mi></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup></math>, we can decide whether a prescribed rational point reaches another, with either sign on either map, for all but <math><mi>O</mi><mo>(</mo><msup><mrow><mi>H</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>η</mi></mrow></msup><mo>)</mo></math> of the first H positive exponents s. Here <math><mi>η</mi><mo>&gt;</mo><mn>0</mn></math> depends only on a and b. This reaches every fixed dyadic order without any test on a graph of binary strings.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#reader">A letter on credit</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A test at every order</a></li>
+        <li><a href="#difference">Subtract the failures</a></li>
+        <li><a href="#correlation">Why is the list short?</a></li>
+        <li><a href="#powers">Back to exponents</a></li>
+        <li><a href="#bottom">Writing a second address</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/unread_bits/#result">the bit reader</a>, <a href="/math/matrix_mortality/low_visit/#result">a code for the odd residues</a> and <a href="/math/matrix_mortality/prime_sweep/#result">the band criterion</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="reader">A letter on credit<a class="fragment-link" href="#reader" aria-label="Link to this section">#</a></h3>
+          <p>Use the inverse maps, in a coordinate where</p><div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>U</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><mi>V</mi></mrow></mfrac><mo>=</mo><mo>±</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>.</mo></math></div><p>The pairs YX and XY have slope R and offsets 0 and <math><mn>1</mn><mo>−</mo><mi>R</mi></math>. To read a target with odd denominator, undo the pair chosen by parity. This reads one bit. Repeating reads every binary address, but each pair shrinks real distances. The goal is to fit one extra X into the reading, so that it expands instead. This leads to a whole interval of offsets on a fixed grid and hence to the point decision.</p><p>One can undo a lone X at the price of a bits whenever the current value is 1 modulo <math><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup></math>. Call this a save. One can also borrow: undo <math><mi>a</mi><mo>−</mo><mn>1</mn></math> pairs of combined offset F and then a lone Y. The combined operation costs no bits:</p><div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mn>1</mn><mo>+</mo><mi>N</mi><mo>(</mo><mi>z</mi><mo>−</mo><mi>F</mi><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mi>N</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><msup><mrow><mi>R</mi></mrow><mrow><mi>a</mi></mrow></msup></mrow></mfrac><mo>=</mo><mo>±</mo><msup><mrow><mi>b</mi></mrow><mrow><mi>s</mi><mo>+</mo><mi>a</mi></mrow></msup><mo>.</mo></math></div><p>We use only <math><mi>F</mi><mo>=</mo><mn>0</mn></math> and <math><mi>F</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>R</mi></math>. If the original address cannot earn one net save, both borrowed addresses must fail to earn two in the same bit budget.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A test at every order<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take any fixed a and b as above. There is an effective positive η such that among <math><mi>H</mi><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mn>2</mn><mi>H</mi></math> only <math><mi>O</mi><mo>(</mo><msup><mrow><mi>H</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>η</mi></mrow></msup><mo>)</mo></math> exponents can escape the decision, even if we insist on handling all four choices of signs. A pass certifies <em>every</em> source and target at the given slopes.</p><p>The test looks for a bit length at most <math><mi>s</mi><mo>+</mo><mi>a</mi></math> at which every address has a reading with one net save. Pad to that limit with pairs. The resulting words all have absolute slope <math><msup><mrow><mn>2</mn></mrow><mrow><mi>s</mi><mo>+</mo><mi>a</mi></mrow></msup></math> and their offsets cover every residue at this scale.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="difference">Subtract the failures<a class="fragment-link" href="#difference" aria-label="Link to this section">#</a></h3>
+          <p>The two borrowed addresses differ by <math><mi>N</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>R</mi><mo>)</mo></math>. The factor <math><mn>1</mn><mo>−</mo><mi>R</mi></math> is odd. Knowing their low bits gives just as many bits of N, even if we never learn the original address.</p><p>Suppose we know the first j bits of N. This determines the list of all j-bit addresses that cannot earn two saves. A longer failure, read by ordinary pairs, must use that same list for every j-bit block. Otherwise we could read up to the start of a successful block and earn two there. If the list is short, the two strings encode N in fewer bits than it takes to write it out.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="correlation">Why is the list short?<a class="fragment-link" href="#correlation" aria-label="Link to this section">#</a></h3>
+          <p>Draw a random address that fails to earn one save. Read its first m digits twice: once ordinarily and once with a loan at the start. If the remaining number is x on the first reading, on the second it is</p><div class="formula"><math display="block"><mi>N</mi><mi>x</mi><mo>+</mo><mi>W</mi><mo>.</mo></math></div><p>The shift W depends only on the prefix. At suitable lengths it even <em>determines</em> that prefix. A collision would make N agree to high precision with a small fraction, and we can count the residues where this happens directly.</p><p>The shift and the tail need not be independent. Look at <em>both</em> observations, <math><mi>N</mi><mi>x</mi></math> and <math><mi>N</mi><mi>x</mi><mo>+</mo><mi>W</mi></math>. Every block of a bits in the first, given all earlier bits, misses a pattern: a lone X would have worked. If W is hard to predict and the first observation reveals little about it, the second must reveal something. The difference of two shifts of opposite parity generates the entire cycle, so the distribution with a hole cannot be invariant under that difference.</p><p>Both observations have limited space. A failure to earn two saves can be encoded by blocks failing to earn one, with at most one exceptional block: take a save whenever possible. That encoding is used only at fixed N. The cost of revealing the prefix therefore forces a drop in the entropy per bit. Repeating at several scales gives the short list.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="powers">Back to exponents<a class="fragment-link" href="#powers" aria-label="Link to this section">#</a></h3>
+          <p>At a precision of about <math><msub><mi>log</mi><mn>2</mn></msub><mi>H</mi></math> bits, each residue of <math><msup><mrow><mi>b</mi></mrow><mrow><mi>s</mi><mo>+</mo><mi>a</mi></mrow></msup></math> occurs only a bounded number of times among the first H exponents. The savings in the code give the power saving on exceptions. In the 2-adic parameter space the set failing at every precision has Hausdorff dimension zero. This does not rule out an individual exponent.</p><p>The decision includes the empty word, lower bounds and congruences on both letter counts. If the maps are words in two rational projectivities, the result applies to the whole alphabet, with count conditions in the affine case. Thus it covers planar mortality with any rank-one third matrix.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="bottom">Writing a second address<a class="fragment-link" href="#bottom" aria-label="Link to this section">#</a></h3>
+          <p>One can include a further positive factor k in both the denominator of the first slope and the numerator of the second, with k prime to <math><mn>2</mn><mi>b</mi></math>. This requires a residue modulo k as well. Descend far enough to prescribe a whole string of pairs on the way back up. A zero pair visits the lowest level and a one pair skips it. Only those visits contribute modulo k, giving arbitrary subset sums of consecutive powers of R up to a common unit. We need just one descent and one climb.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and checks<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/two-failures.md">proof</a> gives the ranges for k and the exceptional counts with either k or s fixed. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/MissingResidue.lean">correlated information bound on one block</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SingleDrop.lean">exceptional-symbol count, parameter code and entropy budget</a>. The passage between scales and the point decision are ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

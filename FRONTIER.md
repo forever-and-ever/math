@@ -803,6 +803,15 @@ growth on the unread tail then forces a gain on **every** input.
 Can a recurrent branching component survive at all precisions
 for any a? If so, test the other direction as well: adjacent ones
 allow a delayed change in the opposite direction.
+[D2-D90](audits/two-failures.md) needs **no cycle test** at
+any fixed a ≥ 2 and odd b ≥ 3 for all but O(H^(1−η)) of
+the first H exponents at k = 1. Borrowing one letter before
+reading makes the two tail observations pay for the prefix
+even if correlated. Two loans at a failed address encode the
+multiplier itself. The local parameters failing at every
+precision have Hausdorff dimension zero. This says nothing
+about a specified power of b. Can a single hard address
+force exponentially many records with bounded debt?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

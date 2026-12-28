@@ -605,6 +605,7 @@ file owns the mathematical stock.
 | [`D2-D87`](#d2-d87-a-spare-letter-in-every-bit-string) | decidable stratum | both signs at 1/(2·3ˢ), 3ˢ⁺¹ for every s ≥ 1; odd bases and extra factors at large exponents | audited; separation, delay and spelling formalized | active |
 | [`D2-D88`](#d2-d88-a-single-visit-to-the-lowest-level) | decidable stratum | independent signs at 1/(4·3ˢ), 2·3ˢ⁺¹ for every s ≥ 0 and extra factors at large exponents | audited; frequency code, mass and support formalized | active |
 | [`D2-D89`](#d2-d89-the-unread-bits) | decidable stratum | prescribed affine targets at mixed absolute slope 3/2 through dyadic order nine, large powers | audited; words, spacing, entropy gain and sumset growth formalized | active |
+| [`D2-D90`](#d2-d90-two-failures-give-away-the-slope) | decidable stratum | every fixed dyadic order at mixed absolute slope b/2 for odd b ≥ 3, with a power saving on exceptional exponents | audited; correlated shifts and parameter code formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26388,6 +26389,34 @@ Astra 6.3, elicited by @eternalism_4eva.
   [entropy](MatrixMortality/MissingResidue.lean),
   [sumsets](MatrixMortality/ShiftingDigits.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/unread_bits/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D90: Two failures give away the slope
+
+- Kind: decidable stratum.
+- Evidence: audited. Lean checks the correlated entropy estimate
+  on one block, the one-exception count, the parameter code and
+  the entropy budget.
+- Disposition: active.
+- Scope: noncommuting affine words of absolute slopes
+  1/(2ᵃ bˢ k), 2^(a−1) b^(s+1) k. At every fixed a ≥ 2 and
+  odd b ≥ 3, only O(H^(1−η)) exponents H ≤ s < 2H can escape
+  the decision for any fixed k prime to 2b with
+  log k ≤ c H/(log H log log H). The constants c,η > 0 depend
+  only on a,b. All signs and prescribed rational projective
+  points, with count conditions in the affine case. The local
+  exceptional parameters at infinite precision have Hausdorff
+  dimension zero.
+- Use: a deterministic loan makes prefix information reappear
+  in the tail. Two choices of loan reveal the multiplier
+  without knowing the input. A row of prescribed pairs at a
+  low level writes an entire odd residue in one excursion.
+- Next: can a single bad address generate sufficiently many
+  others at a fixed multiplier, without a cycle test?
+- Artifacts: [proof](audits/two-failures.md),
+  [entropy](MatrixMortality/MissingResidue.lean),
+  [code](MatrixMortality/SingleDrop.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/two_failures/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

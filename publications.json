@@ -294,6 +294,11 @@
     },
     {
       "kind": "result",
+      "source": "two_failures.html",
+      "route": "matrix_mortality/two_failures"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

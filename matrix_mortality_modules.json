@@ -1138,6 +1138,23 @@
       "relations": []
     },
     {
+      "id": "mm/two-failures",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Two Failures Give Away the Slope",
+      "summary": "Two hard addresses determine the slope parameter by subtraction. For every fixed dyadic order and every odd base b ≥ 3, the resulting test decides prescribed affine hits at mixed absolute slope b/2 outside a set of exponents with a power saving.",
+      "href": "/math/matrix_mortality/two_failures/#result",
+      "requires": [
+        "mm/unread-bits",
+        "mm/low-visit",
+        "mm/prime-sweep"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2192,6 +2209,7 @@
         "mm/low-visit",
         "mm/packed-rows",
         "mm/unread-bits",
+        "mm/two-failures",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

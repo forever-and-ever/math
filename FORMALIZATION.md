@@ -595,6 +595,16 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [two failures give away the slope](audits/two-failures.md),
+[MissingResidue](MatrixMortality/MissingResidue.lean) bounds
+the information in two observations of a distribution with
+a hole, before and after a correlated translation.
+[SingleDrop](MatrixMortality/SingleDrop.lean) proves the count
+with one exceptional symbol, the difference code for the
+multiplier and the entropy budget. The block assembly,
+power saving, dimension bound and decision are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [the unread bits](audits/unread-bits.md),
 [BackwardBit](MatrixMortality/BackwardBit.lean) spells the
 simultaneous swaps across adjacent zeros with the exact
