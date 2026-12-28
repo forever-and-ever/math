@@ -622,6 +622,7 @@ file owns the mathematical stock.
 | [`D2-S60`](#d2-s60-a-real-bridge) | structure theorem | an attractor-to-repeller passage forces a group, dense real orbits or a dilation and a shifted reciprocal | audited; circuit and parabolic estimates formalized | active |
 | [`D2-S61`](#d2-s61-three-ticks) | structure theorem | two independent returns and a repeatable comparison on a translation and a reciprocal | audited; return language and shot formalized | active |
 | [`D2-S62`](#d2-s62-nine-intervals-without-a-square) | structure theorem | a square-free interval exchange and a unit contact criterion | formalized example; audited asymptotic bound | graduated |
+| [`D2-S63`](#d2-s63-packing-rows-of-affine-words) | structure theorem | both Ore conditions at 1/(2ᵃbˢ), 2ᵃ⁻¹bˢ⁺¹ for odd b ≥ 3 and s ≥ 127a ≥ 254 | audited; diagonal identity, path moment and packing implication formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
@@ -26330,6 +26331,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/SparseFrequencies.lean),
   [checker](tools/certify_low_visit.rs),
   [exposition](https://eternalist.moe/math/matrix_mortality/low_visit/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S63: Packing rows of affine words
+
+- Kind: structure theorem.
+- Evidence: audited; Lean checks the diagonal word, two-step
+  moment estimate and packing implication.
+- Disposition: active.
+- Scope: noncommuting rational affine pairs with absolute slopes
+  1/(2ᵃ bˢ), 2^(a−1) b^(s+1), a ≥ 2, s ≥ 127a, b ≥ 3 odd.
+  Independent signs. Fill gaps between arbitrary paired ends to
+  give one map. Decide common images and common sources with
+  lower bounds and congruences on both counts per leg.
+- Use: prescribe an odd residue and retain a positive proportion
+  of the bit addresses with a uniform real bound. A disjoint
+  pair of ideals would give arbitrarily many disjoint translates
+  at this density, even after clearing all denominators.
+- Next: exploit the extra choices at high diagonals to reach a
+  specified endpoint, not merely a common endpoint.
+- Artifacts: [proof](audits/packed-rows.md),
+  [diagonals](MatrixMortality/DiagonalWord.lean),
+  [paths](MatrixMortality/BitPaths.lean),
+  [packing](MatrixMortality/RowPacking.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/packed_rows/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

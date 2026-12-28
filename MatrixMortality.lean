@@ -225,6 +225,9 @@ import MatrixMortality.SixTurn
 import MatrixMortality.PrimeSweep
 import MatrixMortality.BitPulse
 import MatrixMortality.SparseFrequencies
+import MatrixMortality.DiagonalWord
+import MatrixMortality.BitPaths
+import MatrixMortality.RowPacking
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

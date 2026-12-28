@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Packing Rows of Affine Words">
+  <meta property="og:type" content="article">
+  <title>Packing Rows of Affine Words | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Packing Rows of Affine Words</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How often must two words meet?</strong>
+      <p>For noncommuting rational affine maps of absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mi>b</mi></mrow><mrow><mi>s</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mi>b</mi></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup></math>, take integers <math><mi>a</mi><mo>≥</mo><mn>2</mn></math>, <math><mi>s</mi><mo>≥</mo><mn>127</mn><mi>a</mi></math> and odd <math><mi>b</mi><mo>≥</mo><mn>3</mn></math>. Either sign is allowed on either letter. Any finite list of words with prescribed beginnings and endings can be completed to one map. Common forward images and common sources of rational points are decidable with lower bounds and congruences on both counts. Reachability of a specified target needs more than this argument.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#ends">Two kinds of meeting</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A fork takes too much space</a></li>
+        <li><a href="#bits">Two paths to the same place</a></li>
+        <li><a href="#odd">Writing the odd digits</a></li>
+        <li><a href="#points">Whose destination?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/affine_fork/#result">common multiples and fractions</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="ends">Two kinds of meeting<a class="fragment-link" href="#ends" aria-label="Link to this section">#</a></h3>
+          <p>Give one traveller the first three moves of a journey and another the last five. Can we fill in both itineraries so the travellers arrive at the same place, <em>whatever their common starting point</em>? They must spell the same map. We can also prescribe both ends of every itinerary.</p><p>Write products with the first move on the right. To accommodate beginnings, we need common left multiples. For endings, we need common right multiples. If both exist for every pair, first merge the beginnings, then run the common map for the endings. Insert any shared word in between.</p><p>At mixed absolute slope two or three the <a href="/math/matrix_mortality/affine_fork/#result">common multiple test</a> uses differences between words. Here one of each letter gives <math><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. We can choose b as large as we like.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A fork takes too much space<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>Every finite prescription works.</strong> To see why, suppose two words cannot be extended on the right to the same map. Append the other word to each, so the slopes match. Now make strings of n such blocks. At their first disagreement, cancelling the common part shows that no extensions can give the same map. We have <math><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></msup></math> mutually incompatible words of identical slope.</p><p>One fact will make this impossible. Work with the inverse letters, which only exchanges the two ends. Call the words with a fixed count of each letter a <em>row</em>. They all have the same slope q. In a suitable coordinate there are rows with arbitrarily large integer slopes in absolute value, containing maps</p><div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mi>q</mi><mi>z</mi><mo>+</mo><mi>D</mi><mo>,</mo><mspace width="2em"></mspace><mi>D</mi><mo>∈</mo><mo>ℤ</mo><mo>,</mo><mspace width="2em"></mspace><mo>|</mo><mi>D</mi><mo>|</mo><mo>≤</mo><mi>H</mi><mo>|</mo><mi>q</mi><mo>|</mo><mo>.</mo></math></div><p>At least <math><mi>c</mi><mo>|</mo><mi>q</mi><mo>|</mo></math> distinct offsets fit this bound, with fixed positive c and H. Moreover q can be made divisible by any prescribed power of <math><mn>2</mn><mi>b</mi></math>.</p><p>Put such a row on the right of each incompatible word. After clearing denominators and changing scale, the resulting offsets are integer translates of the same set. Choose q so the shifts cost at most <math><mo>|</mo><mi>q</mi><mo>|</mo></math> on either side. How many disjoint copies can fit? A bounded number, independent of n. On the left, q multiplies the shifts instead. Use a common contraction to shrink them first, then the divisibility of q to clear the fractions. This gives the same contradiction at the other end.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="bits">Two paths to the same place<a class="fragment-link" href="#bits" aria-label="Link to this section">#</a></h3>
+          <p>Here is how we fill a row. Name the inverse letters X and Y, the former expanding. Choose a coordinate in which the two orders are</p><div class="formula"><math display="block"><mi>Y</mi><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>R</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"></mspace><mi>X</mi><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>R</mi><mi>z</mi><mo>+</mo><mi>N</mi><mo>,</mo></math></div><div class="formula"><math display="block"><mi>R</mi><mo>=</mo><mo>±</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>N</mi><mo>=</mo><mo>±</mo><msup><mrow><mi>b</mi></mrow><mrow><mi>P</mi></mrow></msup><mo>,</mo><mspace width="2em"></mspace><mi>P</mi><mo>=</mo><mi>s</mi><mo>+</mo><mi>a</mi><mo>.</mo></math></div><p>Swapping adjacent letters changes the offset by a multiple of <math><mi>N</mi><mo>−</mo><mn>1</mn></math>. Group the swaps by the number of factors of two in that multiple. On diagonal i take the first <math><msub><mi>p</mi><mrow><mi>i</mi></mrow></msub></math> levels. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/packed-rows.md#2-swaps-on-a-diagonal">word construction</a> gives the offset</p><div class="formula"><math display="block"><mi>D</mi><mo>=</mo><munder><mo>∑</mo><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>M</mi></mrow></munder><msup><mrow><mi>R</mi></mrow><mrow><mi>i</mi></mrow></msup><msup><mrow><mi>N</mi></mrow><mrow><msub><mi>p</mi><mrow><mi>i</mi></mrow></msub></mrow></msup><mo>.</mo></math></div><p>A height can exceed the lower of the heights a and <math><mi>a</mi><mo>−</mo><mn>1</mn></math> places back by at most one. Take that lower height, or take one more. After subtracting the all-zero baseline and dividing by <math><mi>N</mi><mo>−</mo><mn>1</mn></math>, the two choices differ by an odd multiple of <math><msup><mrow><mn>2</mn></mrow><mrow><mi>i</mi></mrow></msup></math> with odd denominator. So a random address gives a fresh fair bit at each step.</p><p>Will the heights get high enough? A low height means there is a path taking steps of size a or <math><mi>a</mi><mo>−</mo><mn>1</mn></math> that collects very few ones at its landing sites. A union bound over all paths is just too expensive: there are two choices at each step and half the bits are zero.</p><p><strong>Look two steps ahead.</strong> The four paths land at only three sites. For the shared destination we can take the cheaper first step, but we have to pay for the final bit either way. Charge weight one for a zero and <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>64</mn></mrow></mfrac></math> for a one. The mean weight is <math><mi>u</mi><mo>=</mo><mfrac><mrow><mn>65</mn></mrow><mrow><mn>128</mn></mrow></mfrac></math> for an ordinary step and <math><mi>v</mi><mo>=</mo><mfrac><mrow><mn>193</mn></mrow><mrow><mn>256</mn></mrow></mfrac></math> for the better of two. The expected sum of the best weights at the three destinations is</p><div class="formula"><math display="block"><mn>2</mn><msup><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>u</mi><mi>v</mi><mo>&lt;</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>.</mo></math></div><p>The remaining path uses only fresh bits. Iterate: the probability that some path gets a one less often than once per 96 steps decays exponentially in the length.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="odd">Writing the odd digits<a class="fragment-link" href="#odd" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>M</mi><mo>=</mo><mi>P</mi><mi>G</mi><mo>−</mo><mo>ℓ</mo></math> for fixed nonnegative ℓ and sufficiently large G. The slope has absolute value <math><msup><mrow><mn>2</mn></mrow><mrow><mi>M</mi></mrow></msup><msup><mrow><mi>b</mi></mrow><mrow><mo>ℓ</mo></mrow></msup></math>. Each summand in D is a signed power of two times a power of b with exponent</p><div class="formula"><math display="block"><mi>P</mi><msub><mi>p</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi>i</mi><mo>.</mo></math></div><p>The path estimate lets this exponent grow faster than we need. Spend that surplus by dropping a height so the exponent lands on digit t. Its term contributes a unit there. With well-spaced trials, enough drops write any chosen residue modulo <math><msup><mrow><mi>b</mi></mrow><mrow><mo>ℓ</mo></mrow></msup></math>, even for composite b. For each drop we must both match the bit and have room to climb back up. A fixed positive fraction of addresses survives, independent of ℓ.</p><p>A ceiling near the end bounds the real size. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/packed-rows.md#4-the-odd-digits">proof</a> controls the cost of looking ahead: tests on short paths use disjoint windows, and the long-path bound survives a union over all possible choices of drop sites.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="points">Whose destination?<a class="fragment-link" href="#points" aria-label="Link to this section">#</a></h3>
+          <p>The group of the letters has a finite test for matching rational points with prescribed count residues. Normalize the commutator to translation by one. Its conjugates generate all translations with denominators dividing powers of <math><mn>2</mn><mi>b</mi></math>. Modulo those translations, the given points and their images have only finitely many possible labels.</p><p>Given group words taking the starting points to one point, clear their denominators on the left using common multiples. They become forward words, still meeting at one point. Append a common word to raise counts and fix their residues. The right-hand version gives common sources.</p><p>Clearing the denominators moves the meeting point. That is precisely why this argument cannot require a particular destination.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and checks<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/packed-rows.md">proof</a> includes the uniform density estimate and both decision tests. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DiagonalWord.lean">diagonal word identity</a>, the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BitPaths.lean">two-step moment estimate</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RowPacking.lean">packing implication</a>. The probability argument assembling these estimates, its application to the two ideals and the point tests are ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

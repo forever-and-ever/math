@@ -791,6 +791,14 @@ handles an extra odd factor k prime to three at cost
 O(log k log log k). For 1/(8·3ˢ), 4·3ˢ⁺¹, is the first gain
 still uniform? A finite obstruction would need to survive
 all peelings of all lifts, not just the greedy reading.
+[D2-S63](audits/packed-rows.md) gives both Ore conditions for
+1/(2ᵃ bˢ), 2^(a−1) b^(s+1) when a ≥ 2, s ≥ 127a and b ≥ 3
+is odd. The two orders of unlike steps meet on the same
+diagonal. This makes slow growth exponentially unlikely. A
+positive fraction of bit addresses for **each** odd residue
+suffices for common images and sources. Can extra choices
+at high diagonals eliminate the exceptional addresses needed
+for a **specified** endpoint?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

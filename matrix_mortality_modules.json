@@ -1107,6 +1107,21 @@
       "relations": []
     },
     {
+      "id": "mm/packed-rows",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Packing Rows of Affine Words",
+      "summary": "A positive fraction of the bits at each odd residue suffices to merge any finite list of prescribed beginnings and endings, even with arbitrarily large dyadic orders. Common images and sources are decidable.",
+      "href": "/math/matrix_mortality/packed_rows/#result",
+      "requires": [
+        "mm/affine-fork"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2159,6 +2174,7 @@
         "mm/prime-sweep",
         "mm/bit-pulse",
         "mm/low-visit",
+        "mm/packed-rows",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

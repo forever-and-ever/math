@@ -595,6 +595,19 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [packing rows of affine words](audits/packed-rows.md),
+[DiagonalWord](MatrixMortality/DiagonalWord.lean) realizes every
+admissible diagonal profile with the stated counts and affine
+action. [BitPaths](MatrixMortality/BitPaths.lean) bounds the
+exponential moment of the cheapest path over independent fair
+bits. [RowPacking](MatrixMortality/RowPacking.lean) proves that
+packing translates for a fixed number of equal labels implies
+existence of common right multiples for each such pair in a
+left cancellative monoid. The construction of positive density,
+the two applications to affine words and the decision for
+common points are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [a single visit to the lowest level](audits/low-visit.md),
 [SparseFrequencies](MatrixMortality/SparseFrequencies.lean)
 checks that the integer errors identify the initial frequency,
