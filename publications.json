@@ -249,6 +249,11 @@
     },
     {
       "kind": "result",
+      "source": "end_cover.html",
+      "route": "matrix_mortality/end_cover"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

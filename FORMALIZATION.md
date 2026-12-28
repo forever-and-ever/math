@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [a finite group and one more matrix](audits/end-cover.md),
+[EndCover](MatrixMortality/EndCover.lean) verifies that a level
+dividing both end determinants divides the lcm of the two
+inward contents when the whole product is primitive there.
+It also checks separation of powers, the content ceiling
+and the coprime split forced by a pair of small contents.
+The search and the density claims are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [a finite set of gaps](audits/finite-gaps.md),
 [WanderingGap](MatrixMortality/WanderingGap.lean) verifies that
 two distinct points remaining within branch distance have

@@ -597,6 +597,7 @@ file owns the mathematical stock.
 | [`D2-D79`](#d2-d79-one-prime-and-one-stack) | decidable stratum | one prime part dominating primitive norm gives a deterministic stack; all hits at multiplier one need not give a parabolic | audited; stack and dyadic rigidity formalized | active |
 | [`D2-D80`](#d2-d80-one-cut-for-all-discrete-places) | decidable stratum | consistent rational group orbits; deterministic context-free hit languages at a discrete finite prime | audited; shared cut and height inequalities formalized | active |
 | [`D2-D81`](#d2-d81-a-finite-set-of-gaps) | decidable stratum | closed multicones and uniform growth for either orientation; consistency suffices for rational hits without a finite complex orbit | audited; distance divergence formalized | active |
+| [`D2-D82`](#d2-d82-a-finite-group-and-one-more-matrix) | decidable stratum | finite group plus a density-one set of single letters; bit-polynomial for all endpoints and automata | audited; end cover and split formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26150,6 +26151,26 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/finite-gaps.md),
   [Lean](MatrixMortality/WanderingGap.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/finite_gaps/#result).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D82: A finite group and one more matrix
+
+- Kind: generic polynomial decision.
+- Evidence: audited; divisibility at the two ends, power
+  separation, size bound and coprime split formalized.
+- Disposition: active.
+- Scope: a fixed finite group of rational projectivities and
+  one extra nonsingular integer matrix. Outside a density-zero
+  set, including separately in each nontrivial primitive finite
+  order, all rational endpoint queries with regular control.
+- Use: each usable prime reads from both ends after finite
+  cancellations. At a bit-length cutoff even an inconclusive
+  pair of readings needs a split rare by the multiplication
+  table theorem. The algorithm only needs gcds.
+- Next: treat long readings when the split is possible.
+- Artifacts: [proof](audits/end-cover.md),
+  [Lean](MatrixMortality/EndCover.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/end_cover/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

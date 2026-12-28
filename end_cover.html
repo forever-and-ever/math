@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Finite Group and One More Matrix">
+  <meta property="og:type" content="article">
+  <title>A Finite Group and One More Matrix | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Finite Group and One More Matrix</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>When do two short pieces of a word rule out every long solution?</strong>
+      <p>Fix a finite group of rational Möbius maps. Add a single invertible integer matrix, usable in the forward direction. For almost every such matrix there is a polynomial-time answer to every rational point reachability query, even if a finite automaton specifies which words count. The algorithm reads in from both ends and needs no prime factorization.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#trip">What constitutes a trip?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A single exceptional set</a></li>
+        <li><a href="#read">How to read from a prime</a></li>
+        <li><a href="#cut">Why the search stops</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Problem</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">rational point reachability</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="trip">What constitutes a trip?<a class="fragment-link" href="#trip" aria-label="Link to this section">#</a></h3>
+          <p>A point is a line through the origin specified by a pair of relatively prime integers. A matrix acts on the pair; divide out any common factor before the next step. A trip is a word of allowed steps taking a specified point to a specified destination.</p>
+          <p>For example, take the map <math><mi>x</mi><mo>↦</mo><mo>−</mo><mn>1</mn><mo>/</mo><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>. Three applications bring every line back. With one more matrix available, there are only three ways to fill each gap between uses of the matrix, but arbitrarily many gaps.</p>
+          <p>This is a mortality question. With two invertible letters and a third of rank one, a zero product exists exactly when the first two can take the image line of the third to its kernel. The empty trip counts.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A single exceptional set<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Fix any finite group of rational projectivities. Besides the group, allow forward uses of an invertible integer matrix <math><mi>A</mi></math>. There is a deterministic algorithm, polynomial in the total bit length of the matrix, endpoints and automaton. It returns yes, no or undecided. Every definite answer is correct.</p>
+          <p>Count matrices in boxes by bounding the absolute value of each entry. As the boxes grow, the proportion on which the algorithm decides <em>every</em> query tends to one. One can count just primitive matrices, with entries having no common factor. For those the conclusion even holds separately at each projective order two, three, four and six. It also holds when counting conjugates of any fixed nonidentity finite-order map by the box of conjugating matrices.</p>
+          <p>In particular, fix one invertible letter of finite order in the mortality question. Almost every choice of the other invertible letter works for <em>all</em> rank-one third letters.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="read">How to read from a prime<a class="fragment-link" href="#read" aria-label="Link to this section">#</a></h3>
+          <p>Combine consecutive group letters. If the new matrix has finite order, also combine consecutive powers of that matrix, repeating until no further cancellations are possible. The automaton can keep track of which reduced strings were obtainable.</p>
+          <p>At a suitable prime dividing the determinant, the matrix collapses all but one input direction onto one output direction. A step can lose the whole prime power of its determinant to the common factor only on the exceptional input. This tells us which gap preceded the step. For finite order, the full prime power also distinguishes which power of the matrix was used.</p>
+          <p>What if the step loses less? Its output falls onto the collapsed direction. At the chosen primes no allowed internal gap can take that direction back to the exceptional input. No later step loses anything. But those steps lose the <em>whole</em> power when read backwards from the destination.</p>
+          <p>So each prime reads the word from its two ends, with at most one step left in the middle. The primes can disagree about where to meet.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cut">Why the search stops<a class="fragment-link" href="#cut" aria-label="Link to this section">#</a></h3>
+          <p>Let <math><mi>B</mi></math> be the bit length of the larger endpoint height, measured by the sum of absolute coordinates. On a trip of at least <math><mn>2</mn><mi>B</mi></math> steps outside the group, every usable prime reads at least <math><mi>B</mi></math> steps from one end. Multiply together the powers assigned to each end. Each side must fit under twice the largest step norm: the common factor lost in <math><mi>B</mi></math> steps must fit inside the raw output column.</p>
+          <p>For the order-three map above and the matrix</p>
+          <div class="formula"><math display="block"><mi>A</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>17</mn></mtd><mtd><mn>68</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>58</mn></mtd><mtd><mo>−</mo><mn>23</mn></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="1em"/><mi>det</mi><mi>A</mi><mo>=</mo><mn>11</mn><mo>·</mo><mn>17</mn><mo>·</mo><mn>19</mn><mo>,</mo></math></div>
+          <p>the bound is 182. Each prime fits easily, but any two together cost at least 187. There are only two ends. No such long trip exists.</p>
+          <p>The search uses gcds to retain a reading only if some prime still supports it. At each depth there are at most as many readings from each end as there are usable primes. A failed attempt to rule out a long trip requires a split into two small factors even if the readings cannot be joined. Erdős’s multiplication-table theorem says that products of two integers up to a given size occupy a vanishing share of the possible range. A counting argument transfers this to determinants after unusable primes are removed.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/end-cover.md">proof</a> gives the prime tests, algorithm and density arguments, including a separate lattice count for prescribed orders. See <a href="https://github.com/forever-and-ever/math/blob/main/references/erdos-1955-remarks-number-theory.md">Erdős (1955)</a> for the multiplication-table result.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/EndCover.lean">Lean checks</a> the divisibility joining the two ends across an arbitrary middle, separation of powers, the size bound and the resulting coprime split. The algorithm and density theorem are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -300,6 +300,15 @@ the peak pair, a long shortest witness must have more than twice
 as many distinct factors as their length at a computable logarithmic
 scale. The remaining paths must evade both tests.
 
+[D2-D82](audits/end-cover.md) uses **all** usable primes
+together. With a fixed finite group and one more matrix this
+gives bit-polynomial decision for every endpoint and regular
+restriction outside a density-zero set of matrices. This holds
+even within each nontrivial finite order. A long reduced word
+requires a split of the usable determinant into two coprime
+factors below twice the step norm. Can the two readings
+coexist for arbitrarily long when the split does exist?
+
 [D2-D36](SALVAGE.md#d2-d36-a-census-of-peak-hits) counts reachable
 pairs for those same letters. Out of C H² + O(H^(8/5)) actual
 hits with endpoint heights through H, at most O(H^(8/5)) pairs

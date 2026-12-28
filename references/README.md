@@ -46,6 +46,8 @@ above the formal target; that exact real wall is not a Lean theorem.
 
 | Key | Status | Role in the matrix-mortality investigation |
 | --- | --- | --- |
+| [E55](erdos-1955-remarks-number-theory.md) | published in Riveon Lematematika; metadata only | Multiplication table density |
+| [F25](ford-2025-anatomy.md) | course notes; metadata only | Formulation and attribution of the multiplication table bound |
 | [MT84](maier-tenenbaum-1984-divisors.md) | peer-reviewed Inventiones Mathematicae; metadata only | Close divisors of almost all integers |
 | [Weil48](weil-1948-exponential-sums.md) | peer-reviewed PNAS; metadata only | Complete prime-field Kloosterman bound via the Riemann hypothesis for curves |
 | [CHHN14](cassaigne-halava-harju-nicolas-2014-matrix-mortality.md) | arXiv v3; established paper | Previous antichains, ternary encoding, rank-one scalar-to-mortality reduction, and the neighboring `Z₅(3)` and `M₅(4)` bounds |

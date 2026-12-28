@@ -19,7 +19,8 @@ def Reduced (W : Letter) :=
 
 variable {A B : Letter} {y : Column}
 
-private theorem seam (v : Primitive y) {d : ℤ}
+/-- Any common divisor at a primitive seam divides the whole product. -/
+theorem seam (v : Primitive y) {d : ℤ}
     (left : ∀ k, d ∣ (A.adjugate *ᵥ y) k) (right : ∀ k, d ∣ (B *ᵥ y) k)
     (i j : Fin 2) : d ∣ (B*A) i j := by
   have wedge : d ∣ y 0 * A 1 j - y 1 * A 0 j := by

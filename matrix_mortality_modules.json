@@ -994,6 +994,21 @@
       "relations": []
     },
     {
+      "id": "mm/end-cover",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Finite Group and One More Matrix",
+      "summary": "Fix a finite group of rational projectivities. For almost every extra integer matrix one bit-polynomial algorithm decides every rational point query with regular restrictions, even counting primitive matrices of each finite order separately.",
+      "href": "/math/matrix_mortality/end_cover/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2039,6 +2054,7 @@
         "mm/one-stack",
         "mm/shared-cut",
         "mm/finite-gaps",
+        "mm/end-cover",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",
