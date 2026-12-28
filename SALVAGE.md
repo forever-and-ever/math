@@ -592,6 +592,7 @@ file owns the mathematical stock.
 | [`D2-D74`](#d2-d74-ternary-relay) | decidable stratum | signed ternary exponent two at n = −1 ± (1+r)r^ν, and a full class modulo 3^(2ν) at r = −3 | finite check; continuation and forced endings formalized | active |
 | [`D2-D75`](#d2-d75-real-overlap) | decidable stratum | thirteen groups at real overlap on the high side; spectral decision and quadratic witness length with a reversal | audited; finite elimination; trace bounds formalized | active |
 | [`D2-D76`](#d2-d76-undoing-the-cuts) | decidable stratum | high comparison decided under overlap; subexponential witness length for all strictly positive height-controlled pairs with no common eigenline | audited; two-prime base inequalities formalized | active |
+| [`D2-D77`](#d2-d77-nine-progressions) | orbit theorem | at numerator four, nine progressions classify positive targets with finite predecessor sets and regular hit languages from one | audited; odd-over-odd orbit formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26043,6 +26044,26 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/overlap-return.md),
   [Lean](MatrixMortality/OverlapReturn.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/overlap_trace/#result).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D77: Nine progressions
+
+- Kind: exact orbit and hit-language classification.
+- Evidence: audited; the odd-over-odd theorem including both
+  detour tables is formalized.
+- Disposition: active.
+- Scope: x+2, 4/(x+1) on the rational projective line. One reaches
+  all positive rationals. The orbit of 5/3 consists precisely of
+  the positive points with infinitely many positive predecessors.
+  The language from one is not context-free there, regular elsewhere.
+- Use: near a unit remainder choose the large branch. A neutral turn
+  magnifies the difference to one real interval with a finite cover.
+  Strip forced turns to test the complement by nine progressions.
+- Next: decide visits from positive odd-over-odd sources to reduced
+  odd-over-odd a/b with 1 < a < b. This suffices for all endpoints.
+- Artifacts: [proof](audits/four-detour.md),
+  [Lean](MatrixMortality/FourDetour.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/four_detour/#result).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

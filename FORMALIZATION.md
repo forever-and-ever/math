@@ -935,6 +935,13 @@ precision. The [checker](tools/certify_dyadic_escape.rs) verifies
 the finite inequalities at N = 8, 16, 32, 64. Their interpretation,
 the remaining endpoint classes and the complexity are paper proofs.
 
+At [numerator four](audits/four-detour.md),
+[Four.orbit](MatrixMortality/FourDetour.lean) proves exact membership
+from 5/3 on positive odd-over-odd targets. It checks every detour
+including the finite interval and small-column tables. The nine
+progressions, count, language test and reduction are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [algebraic thresholds](audits/algebraic-thresholds.md),
 [GapBalance](MatrixMortality/GapBalance.lean) checks the transfer
 of the Hessian weight, the difference across two separators and

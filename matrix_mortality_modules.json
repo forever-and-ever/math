@@ -425,6 +425,22 @@
       "relations": []
     },
     {
+      "id": "mm/four-detour",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Nine Progressions at Numerator Four",
+      "summary": "For x+2 and 4/(x+1), 5/3 reaches exactly the positive rationals with infinitely many positive predecessors. Nine progressions test the exceptions and decide when the language from one is regular.",
+      "href": "/math/matrix_mortality/four_detour/#result",
+      "requires": [
+        "mm/dyadic-escape",
+        "mm/marked-pump"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/cheap-paths",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1923,6 +1939,7 @@
         "mm/overlap-trace",
         "mm/cheap-paths",
         "mm/dyadic-escape",
+        "mm/four-detour",
         "mm/tripling",
         "mm/three-tick",
         "mm/clock-split",

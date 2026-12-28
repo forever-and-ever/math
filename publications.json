@@ -289,6 +289,11 @@
     },
     {
       "kind": "result",
+      "source": "four_detour.html",
+      "route": "matrix_mortality/four_detour"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },

@@ -41,7 +41,8 @@ def Annulus (N m : ℤ) : Prop :=
 
 variable {x y z : ℚ} {a b c j N m : ℤ}
 
-private theorem join (p : Reach N x y) (q : Reach N y z) : Reach N x z := by
+/-- Concatenate two forward paths. -/
+theorem join (p : Reach N x y) (q : Reach N y z) : Reach N x z := by
   induction q with
   | start => exact p
   | shift _ path => exact path.shift
@@ -55,7 +56,8 @@ private theorem shifts (N : ℤ) (x : ℚ) (n : ℕ) : Reach N x (x+2*n) := by
     rw [eq]
     exact ih.shift
 
-private theorem gap (size : 2 ≤ N) (hb : 0 < b) (hc : 0 < c) (hj : 0 < j) (ho : j % 2 = 1)
+/-- Shift by j−1 and turn, in column coordinates. -/
+theorem gap (size : 2 ≤ N) (hb : 0 < b) (hc : 0 < c) (hj : 0 < j) (ho : j % 2 = 1)
     (h : a+j*b = N*c) : Reach N (point a b) (point b c) := by
   let n := (j/2).toNat
   have hj' : j = 2*(n : ℤ)+1 := by unfold n; omega
@@ -169,7 +171,8 @@ decreasing_by
   have pos : 0 < a+N*b := add_pos h.top (mul_pos (by omega) h.bottom)
   omega
 
-private theorem remainder (size : 2 ≤ N) (parity : 2 ∣ N) (h : Ready a b) (small : a ≤ b) :
+/-- Odd division gives a gap at least N−1 and a remainder between zero and 2a. -/
+theorem remainder (size : 2 ≤ N) (parity : 2 ∣ N) (h : Ready a b) (small : a ≤ b) :
     ∃ j c : ℤ, N-1 ≤ j ∧ j % 2 = 1 ∧ 0 < c ∧ c < 2*a ∧ c % 2 = 1 ∧ c+j*a = N*b := by
   let j := 1+2*((N*b-a)/(2*a))
   let c := (N*b-a) % (2*a)

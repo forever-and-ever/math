@@ -239,8 +239,14 @@ on positive odd-over-odd fractions closes too, giving a
 bit-polynomial search for all endpoints. A turn preserving
 a+N b removes one digit from the difference. Can the outer
 test and annulus test be proved at once for all N = 2ⁿ, n ≥ 3?
-At four the positive predecessors of one close on seven points;
-look instead for a large component and a decision on its fringe.
+[D2-D77](audits/four-detour.md) finds the large forward orbit at
+four. One reaches all positive rationals. The misses from 5/3
+are exactly those with finitely many positive predecessors:
+strip forced turns and test nine progressions. All endpoint
+queries reduce to positive odd-over-odd starts and reduced
+odd-over-odd targets a/b with 1 < a < b. Can every positive
+odd-over-odd fraction with both entries greater than one
+return to 5/3? If yes, this decides the remaining queries.
 
 For the dilation and shifted reciprocal in D2-S60 the
 [exact test](audits/bridge-cost.md) needs the numerator of the

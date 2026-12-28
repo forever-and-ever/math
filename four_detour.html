@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Nine Progressions at Numerator Four">
+  <meta property="og:type" content="article">
+  <title>Nine Progressions at Numerator Four | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Nine Progressions at Numerator Four</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How many different starting points could have produced this fraction?</strong>
+      <p>Take the maps <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>2</mn></math> and <math><mi>x</mi><mo>↦</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>, in any order. Starting from one we can reach every positive rational. From <math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> we reach exactly those with infinitely many positive rational predecessors. Nine arithmetic progressions give a polynomial-time test. They also tell us when the words from one form a regular language. Reachability from an arbitrary source remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#moves">The two possible last moves</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The test</a></li>
+        <li><a href="#reflection">When the best remainder is wrong</a></li>
+        <li><a href="#nine">Where the nine numbers come from</a></li>
+        <li><a href="#languages">Regular or beyond a stack</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and scope</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses:</b> <a href="/math/matrix_mortality/dyadic_escape/#reverse">reflected division</a> and the <a href="/math/matrix_mortality/marked_pump/#result">marked pump</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="moves">The two possible last moves<a class="fragment-link" href="#moves" aria-label="Link to this section">#</a></h3>
+          <p>Call adding two a shift and the reciprocal operation a turn. Either move preserves positivity. A shift ends above two. A turn ends below four. So at a positive fraction at most two, the only way to have arrived from another positive fraction is a turn. Undo it by applying</p>
+          <div class="formula"><math display="block"><mi>t</mi><mo>↦</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mi>t</mi></mrow></mfrac><mo>−</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>Above four we must undo shifts. In between we have a choice. For instance, the predecessors one move before three are one and a third. Following both branches, the entire list of positive fractions that reach three, counting three itself, is</p>
+          <div class="formula"><math display="block"><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>11</mn><mo>.</mo></math></div>
+          <p>There are infinitely many <em>words</em> from one to three: we can repeat the trip from one to three and back before finishing. The list counts starting points.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The test<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Start at the positive target. Undo turns until the first value strictly above two. Subtract twos to bring that value into <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>]</mo></math>. Look for it here:</p>
+          <div class="formula"><math display="block"><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>26</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>20</mn></mrow><mrow><mn>9</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>90</mn></mrow><mrow><mn>23</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>52</mn></mrow><mrow><mn>25</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p><strong>On the list:</strong> only finitely many positive fractions can reach the target. <strong>Off the list:</strong> infinitely many can. In fact a single source, <math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>, reaches every target off the list and none on it. The point one reaches both kinds.</p>
+          <p>For instance, work backwards from <math><mfrac><mrow><mn>92</mn></mrow><mrow><mn>67</mn></mrow></mfrac></math>:</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mn>92</mn></mrow><mrow><mn>67</mn></mrow></mfrac><mo>→</mo><mfrac><mrow><mn>44</mn></mrow><mrow><mn>23</mn></mrow></mfrac><mo>→</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>11</mn></mrow></mfrac><mo>→</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>The final fraction is on the list. Changing the target to <math><mfrac><mrow><mn>93</mn></mrow><mrow><mn>67</mn></mrow></mfrac></math> puts us in a whole family of opposite answers: among reduced fractions with both entries odd, the only misses from <math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> are the integers and their reciprocals.</p>
+          <p>Why does the test stop? From below one we go above three in one step. Between one and two the inverse turn sends <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> to <math><mo>(</mo><mn>4</mn><mi>b</mi><mo>−</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo>)</mo></math>. The quantity <math><mo>|</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>b</mi><mo>−</mo><mn>4</mn><msup><mi>b</mi><mn>2</mn></msup><mo>|</mo></math> quadruples. It is nonzero since the fixed points are irrational. But <math><mi>a</mi><mo>+</mo><mn>2</mn><mi>b</mi></math> grows by a factor of at most five thirds. The first quantity cannot exceed the square of the second, so this takes at most logarithmically many steps in the height. At two we go to one and then three.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reflection">When the best remainder is wrong<a class="fragment-link" href="#reflection" aria-label="Link to this section">#</a></h3>
+          <p>To build a path from <math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>, first take a reduced odd-over-odd fraction <math><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></math> with <math><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></math>. Undo a turn and as many shifts as possible. That gives a remainder c:</p>
+          <div class="formula"><math display="block"><mi>c</mi><mo>=</mo><mn>4</mn><mi>b</mi><mo>−</mo><mi>j</mi><mi>a</mi><mo>,</mo><mspace width="1em"/><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mn>2</mn><mi>a</mi><mo>,</mo><mspace width="1em"/><mi>j</mi><mo>=</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo>,</mo><mo>…</mo></math></div>
+          <p>We can take <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>a</mi><mo>)</mo></math>. Or we can stop one shift earlier at <math><mo>(</mo><mi>c</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>,</mo><mi>a</mi><mo>)</mo></math> and undo one more turn, giving <math><mo>(</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>c</mi><mo>,</mo><mi>c</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>)</mo></math>. The two candidate numerators add to twice a. Usually we take the smaller one and repeat.</p>
+          <p>At <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math>, the smaller remainder is one. The predecessor <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> has just one positive predecessor, eleven, and no positive predecessor of eleven ever leads us back to <math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. Take the larger branch instead:</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>→</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>7</mn></mrow></mfrac><mo>→</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>→</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>In general when the small remainder is one, the other branch, with at most one extra turn, gives the entries <math><mn>2</mn><mi>a</mi><mo>−</mo><mn>1</mn></math> and <math><mn>2</mn><mi>a</mi><mo>+</mo><mn>1</mn></math> in some order. Now use an inverse turn and a single inverse shift:</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mn>4</mn><mi>v</mi><mo>−</mo><mn>3</mn><mi>u</mi><mo>,</mo><mi>u</mi><mo>)</mo><mo>.</mo></math></div>
+          <p>This preserves <math><mi>u</mi><mo>+</mo><mn>4</mn><mi>v</mi></math> while multiplying the difference by minus four. We can magnify a tiny difference into a fixed interval. Seventeen short lists of moves cover that interval, taking the numerator strictly below a but keeping it above one. Small pairs use a separate table. This proves descent. Choosing large remainders instead gives infinitely many larger starting points that can get back here.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="nine">Where the nine numbers come from<a class="fragment-link" href="#nine" aria-label="Link to this section">#</a></h3>
+          <p>Consider a target strictly between two and four. We can undo a turn immediately or first subtract two. If the reduced numerator is odd, one of these routes leads to an odd-over-odd fraction with both entries above one, except at three.</p>
+          <p>If the numerator is even, exactly one branch has numerator twice an odd number before undoing the turn. That branch gives an odd-over-odd fraction. To land at an integer or its reciprocal the original target must have one of the forms</p>
+          <div class="formula"><math display="block"><mn>2</mn><mo>+</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mspace width="1em"/><mtext>or</mtext><mspace width="1em"/><mn>4</mn><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>The other branch decides which of these really fail. It gives two consecutive entries, say u and s. For u equal to one or two the branches both fail. Otherwise a multiple of four is necessary for failure. Write <math><mi>u</mi><mo>=</mo><mn>4</mn><mi>d</mi></math>. One more inverse turn gives three plus or minus <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>d</mi></mrow></mfrac></math>. For this to be an integer or fit one of the two displayed forms requires d equal to one or three. This leaves b equal to 3, 5, 9 or 25 in the first family and 3, 7 or 23 in the second. With three and four that makes nine.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="languages">Regular or beyond a stack<a class="fragment-link" href="#languages" aria-label="Link to this section">#</a></h3>
+          <p>Now take all the words from one to a given positive rational, or start at <math><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. For a target on the exceptional side, the finite predecessor set serves as the states of a finite automaton. On the other side, successful words visit infinitely many different intermediate fractions. The language is not even context-free.</p>
+          <p>The <a href="/math/matrix_mortality/marked_pump/#result">marked pump</a> would require a pair of repetitions around a middle word whose combined action leaves the middle map unchanged. Every product of the two integer matrices has an odd entry, and its determinant has absolute value four to the number of turns. So no turn can occur in either repetition. Adding shifts alone cannot leave the matrix unchanged.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and scope<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/FourDetour.lean">Lean proof</a> checks the exact odd-over-odd orbit from five thirds, including the finite detours. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/four-detour.md">paper proof</a> derives the nine progressions, counts the exceptions up to bounded error, proves the language classification and reduces arbitrary endpoints to positive odd-over-odd sources and reduced odd-over-odd targets <math><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></math> with <math><mn>1</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></math>.</p>
+          <p>In planar matrix mortality these are the two invertible letters. A third, rank-one matrix supplies the endpoints: can its image reach its kernel? A return to five thirds from every odd-over-odd fraction with both entries greater than one would suffice.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
