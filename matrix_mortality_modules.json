@@ -1122,6 +1122,22 @@
       "relations": []
     },
     {
+      "id": "mm/unread-bits",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "The Unread Bits",
+      "summary": "A swap between adjacent zeros changes an earlier bit. Entropy forces a gain on every address when the strings admitting no swap are periodic away from their ends. At mixed absolute slope three halves this decides fixed targets through dyadic order nine for sufficiently large powers of three.",
+      "href": "/math/matrix_mortality/unread_bits/#result",
+      "requires": [
+        "mm/prime-sweep",
+        "mm/low-visit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2175,6 +2191,7 @@
         "mm/bit-pulse",
         "mm/low-visit",
         "mm/packed-rows",
+        "mm/unread-bits",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

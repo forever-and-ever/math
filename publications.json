@@ -289,6 +289,11 @@
     },
     {
       "kind": "result",
+      "source": "unread_bits.html",
+      "route": "matrix_mortality/unread_bits"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

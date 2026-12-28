@@ -595,6 +595,21 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the unread bits](audits/unread-bits.md),
+[BackwardBit](MatrixMortality/BackwardBit.lean) spells the
+simultaneous swaps across adjacent zeros with the exact
+counts and affine action. [BitSpacing](MatrixMortality/BitSpacing.lean)
+selects a clear multiple given an approximation bound and
+iterates a fractional drop on clear scales.
+[MissingResidue](MatrixMortality/MissingResidue.lean) proves
+the one-block entropy gain under independent random translation.
+[ShiftingDigits](MatrixMortality/ShiftingDigits.lean) bounds the
+growth from one digit set of bounded additive order in a finite
+abelian group. The [cycle test](tools/certify_unread.rs) is a
+finite computation. The reader argument, arithmetic estimates
+and decision are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [packing rows of affine words](audits/packed-rows.md),
 [DiagonalWord](MatrixMortality/DiagonalWord.lean) realizes every
 admissible diagonal profile with the stated counts and affine

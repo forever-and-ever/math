@@ -788,17 +788,21 @@ j ≥ A_b log²(2k).
 **all s ≥ 0**. A bit costs two places, but twenty bits suffice
 to gain a division for every odd unit. A unique lowest visit
 handles an extra odd factor k prime to three at cost
-O(log k log log k). For 1/(8·3ˢ), 4·3ˢ⁺¹, is the first gain
-still uniform? A finite obstruction would need to survive
-all peelings of all lifts, not just the greedy reading.
+O(log k log log k).
 [D2-S63](audits/packed-rows.md) gives both Ore conditions for
 1/(2ᵃ bˢ), 2^(a−1) b^(s+1) when a ≥ 2, s ≥ 127a and b ≥ 3
 is odd. The two orders of unlike steps meet on the same
 diagonal. This makes slow growth exponentially unlikely. A
 positive fraction of bit addresses for **each** odd residue
-suffices for common images and sources. Can extra choices
-at high diagonals eliminate the exceptional addresses needed
-for a **specified** endpoint?
+suffices for common images and sources.
+[D2-D89](audits/unread-bits.md) reaches **specified targets** for
+b = 3 through a = 9 at large s. Swapping across two zeros
+creates an earlier bit. The graph of strings admitting no such
+alternative reduces to cycles in each tested case. Entropy
+growth on the unread tail then forces a gain on **every** input.
+Can a recurrent branching component survive at all precisions
+for any a? If so, test the other direction as well: adjacent ones
+allow a delayed change in the opposite direction.
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

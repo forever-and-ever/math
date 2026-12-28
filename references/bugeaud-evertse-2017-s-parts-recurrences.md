@@ -28,12 +28,20 @@ The theorems do not cover a sequence obtained by changing the recurrence matrix 
 even if every individual branch is linear. A reduction to one fixed recurrence, or to finitely
 many fixed subsequences, is required before the estimates apply.
 
+The auxiliary Theorem 3.2 (p. 8 of the arXiv version), extracted from Yu (2007), bounds
+a p-adic valuation of a product of powers minus one. Its parameters include the field
+degree, prime, logarithmic heights, exponent bounds and a free parameter δ.
+
 ## Source Assessment
 
-The local artifact is the sole arXiv revision preceding publication. No correction,
-withdrawal, or source-level defect was found.
+The local artifact is the sole arXiv revision preceding publication. The displayed
+statement of Theorem 3.2 must exclude a product equal to one: in that case the
+logarithm on the left is not finite.
 
 ## Project Use
+
+[The unread bits](../audits/unread-bits.md#3-finding-scales-that-separate-the-records)
+uses Theorem 3.2 for two rational bases at the prime two, with a nonzero difference.
 
 Offers a power-saving bound on fixed-prime cancellation if a legal wait schedule can first be
 compressed into a nondegenerate fixed linear recurrence.

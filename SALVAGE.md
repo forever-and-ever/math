@@ -604,6 +604,7 @@ file owns the mathematical stock.
 | [`D2-D86`](#d2-d86-one-band-between-integer-powers) | decidable stratum | one rational band suffices for an integer expansion and reciprocal-integer contraction, including count residues | audited; simultaneous steering induction and real landing formalized | active |
 | [`D2-D87`](#d2-d87-a-spare-letter-in-every-bit-string) | decidable stratum | both signs at 1/(2·3ˢ), 3ˢ⁺¹ for every s ≥ 1; odd bases and extra factors at large exponents | audited; separation, delay and spelling formalized | active |
 | [`D2-D88`](#d2-d88-a-single-visit-to-the-lowest-level) | decidable stratum | independent signs at 1/(4·3ˢ), 2·3ˢ⁺¹ for every s ≥ 0 and extra factors at large exponents | audited; frequency code, mass and support formalized | active |
+| [`D2-D89`](#d2-d89-the-unread-bits) | decidable stratum | prescribed affine targets at mixed absolute slope 3/2 through dyadic order nine, large powers | audited; words, spacing, entropy gain and sumset growth formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26355,6 +26356,38 @@ Astra 6.3, elicited by @eternalism_4eva.
   [paths](MatrixMortality/BitPaths.lean),
   [packing](MatrixMortality/RowPacking.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/packed_rows/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D89: The unread bits
+
+- Kind: decidable stratum.
+- Evidence: audited. Exact finite cycle checks through order nine.
+  Lean verifies the delayed swap word, the scale selection and
+  iteration, entropy growth at a missing residue and expansion
+  by changing digit sets.
+- Disposition: active.
+- Scope: noncommuting affine words of absolute slopes
+  1/(2ᵃ bˢ k), 2^(a−1) b^(s+1) k with b = 3, 2 ≤ a ≤ 9 and k
+  positive prime to six. Independent signs. It suffices that
+  log s ≥ C (1+log(1+log k))⁴. More generally the cycle test
+  at a fixed a ≥ 2 and odd b ≥ 3 suffices, k prime to 2b.
+  The decision covers arbitrary rational projective points of
+  the binary alphabet, with count conditions in the affine case.
+- Use: turn choices on the prefix into independent translations
+  of the unread tail. Missing one pattern in every conditional
+  law makes the tail entropy grow. But even one failure seeds
+  too many such tails if the words with no choice are periodic
+  away from their ends.
+- Next: is cyclicity automatic for the negative swaps, at
+  least at 2/3? Can an infinite graph obstruction survive
+  the positive swaps as well?
+- Artifacts: [proof](audits/unread-bits.md),
+  [cycle check](tools/certify_unread.rs),
+  [word](MatrixMortality/BackwardBit.lean),
+  [scales](MatrixMortality/BitSpacing.lean),
+  [entropy](MatrixMortality/MissingResidue.lean),
+  [sumsets](MatrixMortality/ShiftingDigits.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/unread_bits/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

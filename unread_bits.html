@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Unread Bits">
+  <meta property="og:type" content="article">
+  <title>The Unread Bits | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Unread Bits</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a random spelling force a particular destination?</strong>
+      <p>Rational point reachability is decidable for noncommuting affine maps of absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup></math> with <math><mn>2</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mn>9</mn></math> and sufficiently large integer s. Either sign is allowed on either map. Both counts can have lower bounds and congruences. The result applies to planar three-matrix mortality even when these maps occur as words in the two invertible letters. The proof gives a finite cycle test for other orders, but does not decide every pair with mixed absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#setup">Reading a target backwards</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Through order nine</a></li>
+        <li><a href="#swap">Paying for an earlier bit</a></li>
+        <li><a href="#cost">A missing pattern costs information</a></li>
+        <li><a href="#scale">When can two choices be told apart?</a></li>
+        <li><a href="#seed">Starting with one failure</a></li>
+        <li><a href="#odd">An extra odd factor</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/low_visit/#visit">an isolated lowest visit</a> and <a href="/math/matrix_mortality/prime_sweep/#result">the interval criterion</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="setup">Reading a target backwards<a class="fragment-link" href="#setup" aria-label="Link to this section">#</a></h3>
+          <p>One of each letter multiplies distances by <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Try the inverse letters instead. There are two orders for the pair, just enough to read one bit. Choose coordinates in which the inverses X and Y satisfy</p><div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>U</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><mi>V</mi></mrow></mfrac><mo>=</mo><mo>±</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>.</mo></math></div><p>The two orders are</p><div class="formula"><math display="block"><mi>Y</mi><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>R</mi><mi>z</mi><mo>,</mo><mspace width="2em"></mspace><mi>X</mi><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>R</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>R</mi><mo>.</mo></math></div><p>To peel one pair from a target of odd denominator, choose the order by parity, undo it, and read the next bit. This reaches every binary address. But each pair shrinks the real line. We want one more X than Y, <em>without losing a single address</em>.</p><p>At <math><mi>a</mi><mo>=</mo><mn>2</mn></math> we can <a href="/math/matrix_mortality/low_visit/#twenty">check twenty bits</a> directly. At large orders, <a href="/math/matrix_mortality/packed_rows/#result">a positive proportion</a> is enough to make two travellers meet. Their meeting point is not ours to choose.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Through order nine<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>We can prescribe the destination.</strong> Take <math><mn>2</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mn>9</mn></math>. For all sufficiently large s there are words with <math><mi>s</mi><mo>+</mo><mn>1</mn></math> copies of X and s of Y that read every address of <math><mi>s</mi><mo>+</mo><mi>a</mi></math> bits. Their common slope has absolute value <math><msup><mrow><mn>2</mn></mrow><mrow><mi>s</mi><mo>+</mo><mi>a</mi></mrow></msup></math>. The <a href="/math/matrix_mortality/prime_sweep/#result">interval criterion</a> gives the decision.</p><p>The proof has two halves. If a family of addresses resists the extra X, then every choice on the prefix has to leave another resistant tail. We will see that the family must be small. Then we show that even <em>one</em> failure produces a large family.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="swap">Paying for an earlier bit<a class="fragment-link" href="#swap" aria-label="Link to this section">#</a></h3>
+          <p>Write 0 for YX and 1 for XY. Between two zero digits, interchange the middle letters:</p><div class="formula"><math display="block"><mi>Y</mi><mi>X</mi><mi>Y</mi><mi>X</mi><mo>→</mo><mi>Y</mi><mi>Y</mi><mi>X</mi><mi>X</mi><mo>.</mo></math></div><p>This changes the offset by <math><mfrac><mrow><mi>R</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac></math>. The denominator V has <math><mi>h</mi><mo>=</mo><mi>a</mi><mo>−</mo><mn>1</mn></math> factors of two. A swap h places later can therefore affect the bit we are reading <em>now</em>.</p><p>To read a bit we can take the ordinary digit, or change it and promise two zeros h places later. The promises can overlap. A fork is a window in which a whole alternative reading keeps its promises. Both readings see the same input bits. They usually leave different unread tails.</p><p>What if the reader never has a choice? Slide a window along the ordinary digits. Delete windows admitting an alternative, then delete windows without a possible neighbour on either side. In the surviving graph <strong>every edge belongs to one of a set of disjoint cycles</strong>. We checked both signs of R and every odd multiplier at the precisions needed, at most 24 bits. So strings without a choice are periodic away from their ends.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cost">A missing pattern costs information<a class="fragment-link" href="#cost" aria-label="Link to this section">#</a></h3>
+          <p>For the moment, call an input resistant if we cannot gain <em>eight</em> letters. It has a hole after every ordinary prefix: the next block cannot allow eight successive X moves. Each X would consume <math><mi>a</mi></math> bits.</p><p>Draw a resistant address at random. Fix its prefix and read it twice: once ordinarily and once tossing a fair coin at each fork. The second reading adds a random translation to the first tail. Conditional on the prefix, this translation is independent of the unread bits.</p><p>On a block of bits, take a distribution with a hole and translate it by an even and an odd amount. The two translates cannot agree. Their difference in position is odd, so repeatedly taking that step visits the whole cycle. Agreement would make every site a hole.</p><p>Mixing the two possibilities therefore increases entropy. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/unread-bits.md#5-the-price-of-a-missing-pattern">quantitative bound</a> survives carries: condition on both lower strings so the carry is known, then average over where the blocks start.</p><p>At scales where the choices remain distinguishable, each fair choice costs the tail some of its remaining capacity. But the tail still has to be resistant. This limits the number of choices, and a prefix with few choices has a short description: record the forks, then identify the periodic pieces in between. Repeating at longer scales drives down the number of bits needed per resistant digit.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="scale">When can two choices be told apart?<a class="fragment-link" href="#scale" aria-label="Link to this section">#</a></h3>
+          <p>The count only works if two different sets of swaps really do leave different tails at the precision available. A collision gives a short fraction agreeing with the odd multiplier to many bits. When a fraction stops agreeing, the next one cannot take its place immediately: their cross difference would have more factors of two than its size allows.</p><p>A <a href="https://github.com/forever-and-ever/math/blob/main/audits/unread-bits.md#3-finding-scales-that-separate-the-records">bound on 2-adic logarithms</a> limits the wait for a usable scale. The same bound prevents both branches of a fork from disappearing into long periodic strings. In that case the periodic tails themselves would give a short fraction agreeing too well.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="seed">Starting with one failure<a class="fragment-link" href="#seed" aria-label="Link to this section">#</a></h3>
+          <p>Borrow seven letters. Each loan peels h pairs in a chosen order and one extra Y. This costs zero bits overall, and seven loans suffice to force a fork. After a bounded wait, we can split again. From this one point we obtain exponentially many different tails at a usable scale.</p><p>If any of those tails can gain eight letters, we repay the seven loans with one to spare. Otherwise we have more resistant addresses than the entropy bound permits. This forces the gain of one. We still have room to pad with ordinary pairs to <math><mi>s</mi><mo>+</mo><mi>a</mi></math> bits.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="odd">An extra odd factor<a class="fragment-link" href="#odd" aria-label="Link to this section">#</a></h3>
+          <p>The argument also allows absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup><mi>k</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>k</mi></math> for positive k coprime to six. It suffices that <math><mi>log</mi><mi>s</mi><mo>≥</mo><mi>C</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>log</mi><mi>k</mi><mo>)</mo><mo>)</mo></mrow><mrow><mn>4</mn></mrow></msup></math> with an effective C depending on a. To write a residue modulo k, arrange <a href="/math/matrix_mortality/low_visit/#visit">a single visit</a> to a low level. Moving the visit within a packet gives a choice among consecutive powers of R, up to a common unit. Each packet may have its own unit.</p><p>Every residue is a sum of a logarithmic number L of choices from any one packet. Until the possible sums occupy more than half the group, each new packet grows the set by a factor of at least <math><mn>1</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mi>L</mi></mrow></mfrac></math>. Count the first step leaving the set on a route to an outside point. Two sets larger than half then add to the whole group.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and checks<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/unread-bits.md">proof</a> states the cycle criterion for arbitrary odd bases. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_unread.rs">exact checker</a> verifies it here. The arithmetic bound is Yu’s, as stated in <a href="https://arxiv.org/pdf/1611.00485#page=8">Bugeaud and Evertse, Theorem 3.2</a>, applied to a nonzero difference.</p><p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BackwardBit.lean">swap identity</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/BitSpacing.lean">scale selection and iteration</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/MissingResidue.lean">one-block entropy gain</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ShiftingDigits.lean">sumset growth</a>. The passage to every address and the point decision are ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

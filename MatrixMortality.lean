@@ -228,6 +228,10 @@ import MatrixMortality.SparseFrequencies
 import MatrixMortality.DiagonalWord
 import MatrixMortality.BitPaths
 import MatrixMortality.RowPacking
+import MatrixMortality.BackwardBit
+import MatrixMortality.BitSpacing
+import MatrixMortality.MissingResidue
+import MatrixMortality.ShiftingDigits
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut
