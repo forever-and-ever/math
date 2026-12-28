@@ -36,3 +36,7 @@ audited here. This is the revised fourth paper, not the earlier collected
 edition. The stated classification concerns groups. A positive-word
 application must justify every inverse or supply another argument
 that the necessary subgroup lies in the monoid.
+
+[The price of a missing inverse](../audits/missing-inverse.md#7-the-outside-input)
+uses Theorem 1.1 only for the signed group. Its transfer to
+forward words uses a parabolic already in the monoid.

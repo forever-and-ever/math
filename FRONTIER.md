@@ -530,6 +530,17 @@ letter. Can density one still leave an exceptional rational
 orbit? Rule out an exceptional orbit even when rational points
 have different stabilizer ranks.
 
+[D2-S64](audits/missing-inverse.md) counts all pairs, without
+congruence restrictions. Even **o(H⁴/log H)** misses force
+inverse words, using Wang IV for the nondiscrete parabolic
+reduction. In the arithmetic case this forces every hit.
+A periodic base-p² string makes a cycle in the denominators
+of successive Farey cells with nonzero multiplier valuation.
+Varying the Farey order controls congestion. Can one mark
+per period really come from a component of forward hits?
+Without a parabolic in the monoid, o(H⁴) misses already force
+inverses; the signed orbit problem can still remain.
+
 [D2-D79](audits/one-stack.md) gives all hits at multiplier one,
 no parabolic, for doubling and the turn (x−1)/(x+1). Inside this
 group density one suffices in D2-D78. Even regular control with

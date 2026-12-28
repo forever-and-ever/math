@@ -299,6 +299,11 @@
     },
     {
       "kind": "result",
+      "source": "missing_inverse.html",
+      "route": "matrix_mortality/missing_inverse"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

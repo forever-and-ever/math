@@ -110,6 +110,9 @@ import MatrixMortality.BitSpacing
 import MatrixMortality.MissingResidue
 import MatrixMortality.ShiftingDigits
 import MatrixMortality.SingleDrop
+import MatrixMortality.ReturnMirror
+import MatrixMortality.OrbitCharge
+import MatrixMortality.FareyTurn
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

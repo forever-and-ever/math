@@ -625,6 +625,7 @@ file owns the mathematical stock.
 | [`D2-S61`](#d2-s61-three-ticks) | structure theorem | two independent returns and a repeatable comparison on a translation and a reciprocal | audited; return language and shot formalized | active |
 | [`D2-S62`](#d2-s62-nine-intervals-without-a-square) | structure theorem | a square-free interval exchange and a unit contact criterion | formalized example; audited asymptotic bound | graduated |
 | [`D2-S63`](#d2-s63-packing-rows-of-affine-words) | structure theorem | both Ore conditions at 1/(2ᵃbˢ), 2ᵃ⁻¹bˢ⁺¹ for odd b ≥ 3 and s ≥ 127a ≥ 254 | audited; diagonal identity, path moment and packing implication formalized | active |
+| [`D2-S64`](#d2-s64-the-price-of-a-missing-inverse) | structure theorem | a missing inverse costs at least an inverse-logarithmic fraction of rational pairs, using Wang IV only to supply arithmeticity | audited; mirror, transport and Farey counts formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
@@ -26417,6 +26418,38 @@ Astra 6.3, elicited by @eternalism_4eva.
   [entropy](MatrixMortality/MissingResidue.lean),
   [code](MatrixMortality/SingleDrop.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/two_failures/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S64: The price of a missing inverse
+
+- Kind: structure theorem.
+- Evidence: audited. Lean verifies binary reversal, the paired
+  trip, potential identities, the Farey change of cell, grid
+  exposure and periodic counting.
+- Disposition: active.
+- Scope: two rational projectivities, all point pairs through
+  height H. A proper monoid misses ≫ H⁴/log H ordered pairs.
+  One may use any real window under real transitivity. The
+  logarithm can be dropped for discrete real groups or without
+  forward parabolics. The arithmetic case needs only a subgroup
+  of finite index in projective SL₂(ℤ[1/p]). Wang IV supplies
+  this hypothesis for the remaining nondiscrete case with a
+  parabolic and no finite orbit. In the arithmetic case fewer
+  misses force every hit.
+- Use: inside a large component, reversal of the two legs
+  separately gives a parabolic. Thus a proper monoid gives
+  a potential for return costs. Transfer it across cosets.
+  A periodic digit walk in Farey coordinates has positive
+  total cost. Sample the order to bound the number of visits
+  intercepted by one exceptional direction.
+- Next: can a forward component realize a set of exceptions
+  as sparse as one mark per period? Handle several colours
+  where the reverse image need not lie in the same component.
+- Artifacts: [proof](audits/missing-inverse.md),
+  [mirror](MatrixMortality/ReturnMirror.lean),
+  [potential](MatrixMortality/OrbitCharge.lean),
+  [cells](MatrixMortality/FareyTurn.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/missing_inverse/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

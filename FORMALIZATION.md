@@ -595,6 +595,19 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the price of a missing inverse](audits/missing-inverse.md),
+[ReturnMirror](MatrixMortality/ReturnMirror.lean) checks the
+binary reversal and multiplier-one trip.
+[OrbitCharge](MatrixMortality/OrbitCharge.lean) checks the
+return potential, joining signed end pieces, transfer over
+a finite family of frames and the periodic count.
+[FareyTurn](MatrixMortality/FareyTurn.lean) verifies the
+nonnegative change between Farey cells, its bounded column
+and the grid count over variable orders. The gap theorem is
+an ordinary proof. The nondiscrete reduction to arithmeticity
+uses Wang IV, not a Lean assumption.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [two failures give away the slope](audits/two-failures.md),
 [MissingResidue](MatrixMortality/MissingResidue.lean) bounds
 the information in two observations of a distribution with

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Price of a Missing Inverse">
+  <meta property="og:type" content="article">
+  <title>The Price of a Missing Inverse | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Price of a Missing Inverse</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How many trips must fail if a move cannot be undone?</strong>
+      <p>Give two rational Möbius maps and allow arbitrary forward words. Count ordered pairs of rational points with both heights at most H. If either map lacks an inverse word, at least a constant times <math><mfrac><mrow><msup><mrow><mi>H</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow><mrow><mi>log</mi><mi>H</mi></mrow></mfrac></math> pairs have no trip between them, for all large H. The arithmetic case is proved directly. The extension to all pairs of generators uses Wang’s arithmeticity preprint.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#trips">Two kinds of return</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The gap</a></li>
+        <li><a href="#mirror">Reverse the two legs separately</a></li>
+        <li><a href="#farey">A cycle the potential forbids</a></li>
+        <li><a href="#signed">Why signed words suffice for the comparison</a></li>
+        <li><a href="#order">How many cycles can one exception break?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and outside input</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/local_defect/#result">the local count</a>, <a href="/math/matrix_mortality/cusp_cut/#result">finite cuts</a> and <a href="/math/matrix_mortality/rational_bands/#translation">the translation criterion</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="trips">Two kinds of return<a class="fragment-link" href="#trips" aria-label="Link to this section">#</a></h3>
+          <p>Height is the sum of the absolute coordinates of a coprime integer column. Include the empty word. There are on the order of <math><msup><mrow><mi>H</mi></mrow><mrow><mn>4</mn></mrow></msup></math> pairs to test. No limit is placed on the height reached during a trip, on the number of letters or on the determinant of the word.</p><p>If a rational matrix A sends a primitive column v to t times a primitive column w, charge the trip the multiplier</p><div class="formula"><math display="block"><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>det</mi><mi>A</mi></mrow><mrow><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>.</mo></math></div><p>It is unchanged by scaling A, and multipliers multiply along a path. Returning to a line need not undo the map: a nonidentity return of multiplier one is parabolic. In a coordinate putting the line at infinity it is a translation.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The gap<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the generated group contains a subgroup of finite index in projective <math><msub><mi>SL</mi><mn>2</mn></msub><mo>(</mo><mi>ℤ</mi><mo>[</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>p</mi></mrow></mfrac><mo>]</mo><mo>)</mo></math> for some prime p. If the missed fraction is <math><mi>o</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>log</mi><mi>H</mi></mrow></mfrac><mo>)</mo></math> along any sequence tending to infinity, then both generators have forward inverses and <strong>every rational point hits every other</strong>. In this case any rank-one third letter makes the triple mortal.</p><p>Without a parabolic in the forward monoid, or if the group is discrete over the reals, even a vanishing missed fraction forces inverses. Inverses alone need not connect all points. The same estimates work inside any two open arcs if words can take some point of any open arc into any other open arc.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="mirror">Reverse the two legs separately<a class="fragment-link" href="#mirror" aria-label="Link to this section">#</a></h3>
+          <p>Nearly all points in the height ball lie in one component S: they can reach one another in both directions. The additive commutator <math><mi>J</mi><mo>=</mo><mi>X</mi><mi>Y</mi><mo>−</mo><mi>Y</mi><mi>X</mi></math> of the two letters sends S to itself. It reverses arrows: conjugating the inverse of a word by J gives the word read backwards.</p><p>Travel from z to Jz and back. Repeat with the letters of <em>each leg</em> reversed. This second trip has reciprocal multiplier. The whole trip has multiplier one. We can make it use both letters, so if an inverse is missing this trip cannot be the identity.</p><p>Now a return with a different multiplier would give inverses by the translation criterion or an involution. Thus in a proper monoid all returns in S have multiplier one. Count the exponent of p in each multiplier. Inside S this is precisely a change of potential: any two paths with the same ends have equal cost, as we can close them with the same return.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="farey">A cycle the potential forbids<a class="fragment-link" href="#farey" aria-label="Link to this section">#</a></h3>
+          <p>Take the two neighbouring reduced fractions of denominator at most n around a number in the unit interval. Record <em>their denominators</em> as a column. For example take <math><mi>p</mi><mo>=</mo><mn>2</mn></math> and <math><mi>n</mi><mo>=</mo><mn>3</mn></math>. Multiplication by four modulo one exchanges <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> and <math><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>. Their columns are below, on the left and right. Compare both to the column of <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> at order twelve:</p><div class="formula"><math display="block"><mo>[</mo><mtable><mtr><mtd><mn>2</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>9</mn></mtd></mtr></mtable><mo>]</mo><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>6</mn></mtd></mtr></mtable><mo>]</mo><mo>[</mo><mtable><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></math></div><p>The first determinant is one. The second is four. Both output columns are already primitive, so the potentials of the starting points must differ by two units of charge, up to a common finite factor. Repeating at the next digit gives a contradiction.</p><p>In general use orders n and <math><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>n</mi></math> for the digit map in base <math><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup></math>. The two comparisons always give nonnegative integer matrices with one bounded column. The only unbounded part is therefore a power of a shear.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="signed">Why signed words suffice for the comparison<a class="fragment-link" href="#signed" aria-label="Link to this section">#</a></h3>
+          <p>The comparisons live in an arithmetic group, not necessarily among the forward words. Sum the potential over a finite set of coset representatives. The comparison permutes these frames, leaving a finite choice of signed end pieces around a variable power of a parabolic.</p><p>The signed group is transitive under the small-defect assumption. Move the fixed point of the parabolic already found to the required one. Translations by nonzero rationals have common powers up to sign. Thus the long middle piece is a forward word or an inverse of one, and only its endpoints have to lie in S. All extra tests at the ends use a fixed finite list of maps.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="order">How many cycles can one exception break?<a class="fragment-link" href="#order" aria-label="Link to this section">#</a></h3>
+          <p>Use periodic strings of length proportional to the logarithm of H. Each cycle needs an exception. The problem is that the interval between neighbours of denominators b and d has length <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi><mi>d</mi></mrow></mfrac></math>, much larger than average near a small denominator.</p><p>Vary the order as well. The same pair of denominators can appear at no more orders than the smaller denominator. This cancels the extra weight. Counting one exception per period now costs at least an inverse-logarithmic fraction of the directions, and therefore of the table.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and outside input<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/missing-inverse.md">proof</a> uses <a href="https://hexagonmath.org/2612.02352v1">Wang IV</a>, Theorem 1.1, only to obtain the arithmetic subgroup in the remaining nondiscrete case with a parabolic. That preprint and its reported formalization have not been independently verified here.</p><p>Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReturnMirror.lean">the mirror and paired trip</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/OrbitCharge.lean">potential transport and the period count</a>, and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/FareyTurn.lean">the change of Farey cells and the sampling bound</a>. The passage from the count to inverse words is on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

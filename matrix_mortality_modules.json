@@ -1155,6 +1155,23 @@
       "relations": []
     },
     {
+      "id": "mm/missing-inverse",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "The Price of a Missing Inverse",
+      "summary": "A proper binary monoid misses at least an inverse-logarithmic fraction of rational point pairs when the generated group contains a finite-index subgroup of projective SL₂(ℤ[1/p]). This needs no bound on hit cost. The extension to arbitrary rational pairs of generators invokes Wang IV.",
+      "href": "/math/matrix_mortality/missing_inverse/#result",
+      "requires": [
+        "mm/local-defect",
+        "mm/cusp-cut",
+        "mm/rational-bands"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2210,6 +2227,7 @@
         "mm/packed-rows",
         "mm/unread-bits",
         "mm/two-failures",
+        "mm/missing-inverse",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",
