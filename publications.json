@@ -279,6 +279,11 @@
     },
     {
       "kind": "result",
+      "source": "low_visit.html",
+      "route": "matrix_mortality/low_visit"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

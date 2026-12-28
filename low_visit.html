@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Single Visit to the Lowest Level">
+  <meta property="og:type" content="article">
+  <title>A Single Visit to the Lowest Level | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Single Visit to the Lowest Level</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>What if the division costs two bits?</strong>
+      <p>Rational point reachability is decidable for noncommuting affine maps of absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn><mo>·</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mn>2</mn><mo>·</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup></math> with any integer <math><mi>s</mi><mo>≥</mo><mn>0</mn></math>. The signs are independent, and both counts may have prescribed lower bounds and residues. This gives planar three-matrix mortality even if the two maps are words in the invertible pair. A separate odd factor is allowed for sufficiently large exponents. The argument does not settle all pairs with mixed absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#scale">The missing letter</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two letters fewer</a></li>
+        <li><a href="#twenty">One extra division in twenty bits</a></li>
+        <li><a href="#visit">Making only one letter visible</a></li>
+        <li><a href="#codes">A frequency leaves a short record</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/bit_pulse/#setting">binary addresses in reverse</a> and <a href="/math/matrix_mortality/prime_sweep/#setting">the interval criterion</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="scale">The missing letter<a class="fragment-link" href="#scale" aria-label="Link to this section">#</a></h3>
+          <p>Consider <math><mfrac><mrow><mi>z</mi></mrow><mrow><mn>12</mn></mrow></mfrac></math> and <math><mn>18</mn><mi>z</mi><mo>+</mo><mn>1</mn></math>. One of each changes distances by <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. There are two orders, but we need three digits. Read backwards and two digits suffice. Now the scale is too small. The trick is to <a href="/math/matrix_mortality/bit_pulse/#result">leave a letter out</a> without losing any of the binary addresses.</p><p>Why care about a whole row of addresses? For an integer expansion and a reciprocal-integer contraction with independent absolute slopes, <a href="/math/matrix_mortality/prime_sweep/#result">one interval of offsets</a> decides point reachability. To obtain such an interval at a rational expansion, it suffices in one chart to fill every residue of the numerator.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two letters fewer<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>For the example, fourteen inverse twelves and twelve inverse eighteens give</p><div class="formula"><math display="block"><mfrac><mrow><msup><mrow><mn>12</mn></mrow><mrow><mn>14</mn></mrow></msup></mrow><mrow><msup><mrow><mn>18</mn></mrow><mrow><mn>12</mn></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mrow><mn>2</mn></mrow><mrow><mn>16</mn></mrow></msup></mrow><mrow><msup><mrow><mn>3</mn></mrow><mrow><mn>10</mn></mrow></msup></mrow></mfrac><mo>&gt;</mo><mn>1</mn><mo>.</mo></math></div><p><strong>All 65,536 residues occur.</strong> The same count works with either sign on each letter for every exponent from one through six.</p><p>In the general problem normalize the inverse maps to</p><div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>U</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><mi>V</mi></mrow></mfrac><mo>=</mo><mo>±</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>.</mo></math></div><p>Peel a word from the left: at X subtract one and divide by U, at Y multiply by V and add one. Ending with odd denominator certifies the offset residue of the original word. The level is the number of X letters minus the number of Y letters peeled. An equal pair reads one bit without changing the level, since</p><div class="formula"><math display="block"><mi>Y</mi><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>R</mi><mi>z</mi><mo>,</mo><mspace width="2em"></mspace><mi>X</mi><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>R</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>R</mi><mo>.</mo></math></div><p>What changed since the <a href="/math/matrix_mortality/bit_pulse/#pulse">unit case</a>? A division now costs two bits, and the other letter puts one back. Neither is neutral at two.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="twenty">One extra division in twenty bits<a class="fragment-link" href="#twenty" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>U</mi><mo>=</mo><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>N</mi></math> and <math><mi>V</mi><mo>=</mo><mi>R</mi><mi>N</mi></math>. For <em>every odd integer</em> N, peeling nineteen X and eighteen Y can end with odd denominator from any input with odd denominator. That buys one level by reading twenty bits.</p><p>We prove this by lifting the input and N one bit at a time. An ordering that succeeds still works for both lifts of the input after adding one more equal pair in the correct order. Keep an extra bit of N and allow the running bit count to go as low as minus one. Each successful ordering then certifies all higher lifts of the multiplier. The most persistent case leaves two candidates after nineteen bits and none after twenty.</p><p>For <math><mi>s</mi><mo>≥</mo><mn>6</mn></math> one extra division suffices. For <math><mn>1</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mn>6</mn></math> use the sixteen-bit calculation above. At <math><mi>s</mi><mo>=</mo><mn>0</mn></math> turn back to the ternary side. With either sign, 192 trits cost at most 56 extra multiplications by four. The strict inequality</p><div class="formula"><math display="block"><msup><mrow><mn>4</mn></mrow><mrow><mn>56</mn></mrow></msup><mo>&lt;</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mn>192</mn></mrow></msup></math></div><p>leaves room to clear the last carry. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/low-visit.md#4-six-and-four">ternary calculation</a> keeps both possible low residues when the multiplier is negative.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="visit">Making only one letter visible<a class="fragment-link" href="#visit" aria-label="Link to this section">#</a></h3>
+          <p>Now take absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn><mo>·</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup><mi>k</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mn>2</mn><mo>·</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>k</mi></math> with k positive and prime to six. We need to write a residue modulo k without disturbing the bits. Translate to the fixed point of Y. Only X contributes offsets, and a copy after i earlier X and j earlier Y carries the factor</p><div class="formula"><math display="block"><msup><mrow><mi>U</mi></mrow><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow></msup><msup><mrow><mi>R</mi></mrow><mrow><mi>j</mi></mrow></msup><mo>.</mo></math></div><p>Each extra level contributes a factor of k. After rescaling, only the lowest level matters. So we build two packets with 1120 copies of each letter. They read precisely the same range of bits. One never gets to level −75. The other goes there <strong>exactly once</strong>.</p><p>The descent uses a choice of two moves: peel Y, then a pair in either order, then Y. These moves have opposite parities and each fixes one bit of the output. With thirty-seven such moves we arrive at level −74 with enough control to peel one last Y and then nineteen X. We are back at level −56. Fifty-six applications of the twenty-bit result get us home, and none can take us below −74 along the way.</p><p>The lone X at −75 contributes a unit modulo k. Every other X contributes zero. This gives a switch at the odd modulus, even for a prescribed binary address.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="codes">A frequency leaves a short record<a class="fragment-link" href="#codes" aria-label="Link to this section">#</a></h3>
+          <p>Successive switches carry weights in geometric progression. For any fixed reduced ratio <math><mfrac><mrow><mi>B</mi></mrow><mrow><mi>D</mi></mrow></mfrac><mo>,</mo><mi>D</mi><mo>&gt;</mo><mn>1</mn></math> invertible modulo k, the subset sums fill all residues in</p><div class="formula"><math display="block"><mi>O</mi><mo>(</mo><mi>log</mi><mo>(</mo><mn>2</mn><mi>k</mi><mo>)</mo><mi>log</mi><mi>log</mi><mo>(</mo><mn>4</mn><mi>k</mi><mo>)</mo><mo>)</mo></math></div><p>terms. To see why, follow the centred representatives of a frequency as it is multiplied by the ratio. At each step write down the integer error in the multiplication, measured in multiples of k. The first h errors determine the frequency once <math><msup><mrow><mi>D</mi></mrow><mrow><mi>h</mi></mrow></msup><mo>≥</mo><mi>k</mi></math>.</p><p>Each nonzero error means one of the two representatives was far from zero. A fair switch there reduces the Fourier coefficient by a fixed factor. The records with few errors are rare enough that a logarithmic number of repetitions <em>in h</em> drives the total nonconstant mass below one. Fourier inversion gives every residue. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/low-visit.md#6-a-short-code-for-every-frequency">estimate</a> works for composite k.</p><p>This proves the same decision at the enlarged slopes for <math><mi>s</mi><mo>≥</mo><mi>C</mi><mi>log</mi><mo>(</mo><mn>2</mn><mi>k</mi><mo>)</mo><mi>log</mi><mi>log</mi><mo>(</mo><mn>4</mn><mi>k</mi><mo>)</mo></math>, for an effective absolute C. Use packets to write the odd residue and a final twenty-bit block to supply the extra division.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and checks<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/low-visit.md">proof</a> includes the coordinate change and the transfer to a binary alphabet. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_low_visit.rs">exact checker</a> verifies the twenty-bit cover, the small powers and the ternary bound. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SparseFrequencies.lean">Lean</a> verifies the error-code injection, the mass inequality for permuted blocks and the full-support test. The word construction and decision are ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

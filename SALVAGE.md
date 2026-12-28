@@ -603,6 +603,7 @@ file owns the mathematical stock.
 | [`D2-D85`](#d2-d85-staggered-swaps) | decidable stratum | rational bands by independently delayed swaps and group certificates for the order-six fold | audited; carry, delay and marked return calculations formalized | active |
 | [`D2-D86`](#d2-d86-one-band-between-integer-powers) | decidable stratum | one rational band suffices for an integer expansion and reciprocal-integer contraction, including count residues | audited; simultaneous steering induction and real landing formalized | active |
 | [`D2-D87`](#d2-d87-a-spare-letter-in-every-bit-string) | decidable stratum | both signs at 1/(2·3ˢ), 3ˢ⁺¹ for every s ≥ 1; odd bases and extra factors at large exponents | audited; separation, delay and spelling formalized | active |
+| [`D2-D88`](#d2-d88-a-single-visit-to-the-lowest-level) | decidable stratum | independent signs at 1/(4·3ˢ), 2·3ˢ⁺¹ for every s ≥ 0 and extra factors at large exponents | audited; frequency code, mass and support formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26303,6 +26304,32 @@ Astra 6.3, elicited by @eternalism_4eva.
   [Lean](MatrixMortality/BitPulse.lean),
   [checker](tools/certify_bit_pulse.py),
   [exposition](https://eternalist.moe/math/matrix_mortality/bit_pulse/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D88: A single visit to the lowest level
+
+- Kind: decidable stratum.
+- Evidence: audited; three exact residue checks. Lean verifies the
+  injectivity argument for frequencies, the mass estimate from
+  coded weights, and the implication to full support.
+- Disposition: active.
+- Scope: noncommuting affine words of absolute slopes
+  1/(4·3ˢk), 2·3ˢ⁺¹k, with k positive and prime to six.
+  Every s ≥ 0 at k = 1; s ≥ C log(2k) log log(4k) in general.
+  All rational endpoints for the binary alphabet, with count
+  restrictions in the affine case.
+- Use: fix a level gain at two for arbitrary odd units. One
+  controlled descent then isolates a single contribution modulo
+  k. More generally the subset sums of powers of a fixed rational
+  B/D with D > 1 need only O(log k log log k) terms modulo k
+  prime to BD.
+- Next: at denominator 8·3ˢ the opposite letter divides out two
+  bits at a time. Does any finite horizon buy the first gain
+  uniformly in the odd unit?
+- Artifacts: [proof](audits/low-visit.md),
+  [Lean](MatrixMortality/SparseFrequencies.lean),
+  [checker](tools/certify_low_visit.rs),
+  [exposition](https://eternalist.moe/math/matrix_mortality/low_visit/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

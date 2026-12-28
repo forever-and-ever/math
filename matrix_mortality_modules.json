@@ -1091,6 +1091,22 @@
       "relations": []
     },
     {
+      "id": "mm/low-visit",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Single Visit to the Lowest Level",
+      "summary": "A division by four costs two bits. One block earns an extra division in twenty bits for every odd multiplier. A unique low visit lets the same word carry a separate odd residue.",
+      "href": "/math/matrix_mortality/low_visit/#result",
+      "requires": [
+        "mm/prime-sweep",
+        "mm/bit-pulse"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2142,6 +2158,7 @@
         "mm/staggered-swaps",
         "mm/prime-sweep",
         "mm/bit-pulse",
+        "mm/low-visit",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

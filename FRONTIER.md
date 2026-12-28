@@ -783,9 +783,14 @@ test covers 3/2 or 2/3 with two or more of each letter.
 1/(2·3ˢ), 3ˢ⁺¹ for every s ≥ 1, with all signs. Read in reverse,
 dropping a letter while keeping all the bits. At fixed odd b ≥ 3
 it works for 1/(2b^(j−1)k), bʲk when k is prime to 2b and
-j ≥ A_b log²(2k). Can one still omit a letter at 1/(4·3ˢ),
-2·3ˢ⁺¹? The first bit now costs two places; a mixed word can
-still act by a unit at two.
+j ≥ A_b log²(2k).
+[D2-D88](audits/low-visit.md) covers 1/(4·3ˢ), 2·3ˢ⁺¹ for
+**all s ≥ 0**. A bit costs two places, but twenty bits suffice
+to gain a division for every odd unit. A unique lowest visit
+handles an extra odd factor k prime to three at cost
+O(log k log log k). For 1/(8·3ˢ), 4·3ˢ⁺¹, is the first gain
+still uniform? A finite obstruction would need to survive
+all peelings of all lifts, not just the greedy reading.
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

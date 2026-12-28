@@ -595,6 +595,16 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [a single visit to the lowest level](audits/low-visit.md),
+[SparseFrequencies](MatrixMortality/SparseFrequencies.lean)
+checks that the integer errors identify the initial frequency,
+bounds the total mass for permuted blocks from per-symbol costs,
+and derives full support for subset sums modulo any positive
+integer from mass below two. The [finite residue checks](tools/certify_low_visit.rs)
+are exact computations. The cost estimate, words and decision
+are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [a spare letter in every bit string](audits/bit-pulse.md),
 [BitPulse](MatrixMortality/BitPulse.lean) proves the normalized
 reader's link to actual words, the exact change after a delayed
