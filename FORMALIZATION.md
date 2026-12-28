@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the cost of one miss](audits/local-defect.md),
+[TwoEnds](MatrixMortality/TwoEnds.lean) checks splicing opposite
+resets around a free word, propagation through a finite permutation
+extension even from an orbit limit, and the two counting inequalities.
+The prime geometry, realization at a specified input, height bounds
+and local-to-global theorem are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [almost all local hits](audits/local-hits.md),
 [LocalHits](MatrixMortality/LocalHits.lean) checks simultaneous
 selection across exceptional gaps, the common triangular frame,

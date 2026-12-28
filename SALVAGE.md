@@ -593,6 +593,7 @@ file owns the mathematical stock.
 | [`D2-D75`](#d2-d75-real-overlap) | decidable stratum | thirteen groups at real overlap on the high side; spectral decision and quadratic witness length with a reversal | audited; finite elimination; trace bounds formalized | active |
 | [`D2-D76`](#d2-d76-undoing-the-cuts) | decidable stratum | high comparison decided under overlap; subexponential witness length for all strictly positive height-controlled pairs with no common eigenline | audited; two-prime base inequalities formalized | active |
 | [`D2-D77`](#d2-d77-nine-progressions) | orbit theorem | at numerator four, nine progressions classify positive targets with finite predecessor sets and regular hit languages from one | audited; odd-over-odd orbit formalized | active |
+| [`D2-D78`](#d2-d78-the-cost-of-one-miss) | decidable stratum | under real transitivity, one residue false positive forces a superquadratic number of local misses in every window | audited; finite labels and counting formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26064,6 +26065,25 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/four-detour.md),
   [Lean](MatrixMortality/FourDetour.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/four_detour/#result).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D78: The cost of one miss
+
+- Kind: quantitative local-to-global theorem.
+- Evidence: audited; splicing, finite labels and counting formalized.
+- Disposition: active.
+- Scope: two rational projectivities with topologically transitive
+  real action. Charge missed compatible pairs in any window against
+  all false positives of the level-m residue graph, up to constants
+  and a fixed height rescaling. A nonzero defect grows at least as
+  H^(2+δ) for some δ > 0. No restrictions on the witnessing words.
+- Use: H^(2+o(1)) misses along a sequence suffice for all-endpoint
+  decision. With o(H⁴) misses and a proper monoid the same graph
+  decides simultaneous approximation from each rational point.
+- Next: decide if density one suffices without any determinant bound.
+- Artifacts: [proof](audits/local-defect.md),
+  [Lean](MatrixMortality/TwoEnds.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/local_defect/#result).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

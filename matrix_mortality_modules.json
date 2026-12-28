@@ -932,6 +932,21 @@
       "relations": []
     },
     {
+      "id": "mm/local-defect",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "The Cost of One Miss",
+      "summary": "For two rational projectivities with topologically transitive real action, one false positive in the residue graph forces superquadratically many missed compatible pairs in every window. No determinant bound is required.",
+      "href": "/math/matrix_mortality/local_defect/#result",
+      "requires": [
+        "mm/local-hits"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1973,6 +1988,7 @@
         "mm/cusp-cut",
         "mm/ordinary-windows",
         "mm/local-hits",
+        "mm/local-defect",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

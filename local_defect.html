@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Cost of One Miss">
+  <meta property="og:type" content="article">
+  <title>The Cost of One Miss | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Cost of One Miss</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Suppose a finite test says yes when the true answer is no. How hard can that mistake be to find?</strong>
+      <p>Take two invertible rational Möbius maps and allow all forward words. Assume that on the real projective line every open arc can send a point into every other. One false positive of the residue graph forces at least <math><msup><mi>H</mi><mrow><mn>2</mn><mo>+</mo><mi>δ</mi></mrow></msup></math> missed compatible pairs in <em>every</em> window of departure and arrival arcs, for some <math><mi>δ</mi><mo>&gt;</mo><mn>0</mn></math> and all large height limits <math><mi>H</mi></math>. Thus even <math><msup><mi>H</mi><mrow><mn>2</mn><mo>+</mo><mi>o</mi><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup></math> local exceptions along a sequence suffice for exact decision everywhere. No bound on the successful words is needed.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#graph">What does the finite test forget?</a></li>
+        <li><a href="#real">Why the real test matters</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A whole row is too small</a></li>
+        <li><a href="#ends">Read the two ends independently</a></li>
+        <li><a href="#reset">The difference between some input and this one</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and decision procedure</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Related:</b> <a href="/math/matrix_mortality/local_hits/#result">local hits with bounded determinant</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="graph">What does the finite test forget?<a class="fragment-link" href="#graph" aria-label="Link to this section">#</a></h3>
+          <p>Represent a fraction by a column of its numerator and denominator in lowest terms. Allow a zero denominator for infinity. The height is the sum of their absolute values. Give each point a colour: reduce the column modulo a fixed positive integer <math><mi>m</mi></math>, ignoring a simultaneous change of sign.</p>
+          <p>Draw an arrow between colours whenever one of the two maps takes some point of the first colour to some point of the second. This <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-congruence-orbits.md">finite graph</a> never rejects a genuine hit. But at each join it lets us replace a fraction by <em>any other of its colour</em>. We can already do that on a path of length zero.</p>
+          <p>Call a pair of the same colour <i>compatible</i>. If all compatible pairs have hits, we can actually make every replacement. To detect a mistake anywhere in the graph we need only count missed compatible pairs.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="real">Why the real test matters<a class="fragment-link" href="#real" aria-label="Link to this section">#</a></h3>
+          <p>Choose an open arc of departures and one of arrivals. These form the window in which we count. An infinite-order rotation word guarantees the real hypothesis. It does not suffice to have a way back from just the second arc to the first.</p>
+          <p>For example, take <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>1</mn></math> and <math><mi>x</mi><mo>↦</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><mi>x</mi><mo>/</mo><mn>5</mn></mrow></mfrac></math>. Every positive rational can reach every other <a href="https://github.com/forever-and-ever/math/blob/main/audits/positive-reciprocals.md">positive rational</a>. No window inside that ray detects that a positive input cannot reach a negative point.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A whole row is too small<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Count pairs with both heights at most <math><mi>H</mi></math>. The window contains on the order of <math><msup><mi>H</mi><mn>4</mn></msup></math> compatible pairs. Holding the source fixed leaves at most a constant times <math><msup><mi>H</mi><mn>2</mn></msup></math>. Even missing that many would be too few for the graph to make a single mistake.</p>
+          <p><strong>Either the graph is exact or the window contains at least <math><msup><mi>H</mi><mrow><mn>2</mn><mo>+</mo><mi>δ</mi></mrow></msup></math> missed compatible pairs</strong> for some <math><mi>δ</mi><mo>&gt;</mo><mn>0</mn></math> and every sufficiently large <math><mi>H</mi></math>. In fact window misses and global false positives control each other up to constant factors and a fixed rescaling of height.</p>
+          <p>For the count, suppose the graph is wrong on a compatible pair <math><mi>x</mi><mo>,</mo><mi>y</mi></math>. Take many different successors of <math><mi>x</mi></math> and predecessors of <math><mi>y</mi></math> for which the graph still permits the trip. For every point <math><mi>z</mi></math> of the original colour try</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>→</mo><mi>p</mi><mo>→</mo><mi>z</mi><mo>→</mo><mi>q</mi><mo>→</mo><mi>y</mi><mo>.</mo></math></div>
+          <p>For each <math><mi>z</mi></math>, either <em>all</em> the first middle arrows fail or <em>all</em> the second ones do. Otherwise we have a hit. Even a small positive power of <math><mi>H</mi></math> choices at each end pays for the extra exponent.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="ends">Read the two ends independently<a class="fragment-link" href="#ends" aria-label="Link to this section">#</a></h3>
+          <p>The hard step is getting a global miss into the chosen window. If we can move the starting point there forwards and the target there backwards, keeping both colours, the miss survives. We want to do this with a fixed finite list of words.</p>
+          <p>Suppose the proportion of misses gets arbitrarily small. Consider a prime where no word using both letters has recurrent powers, even up to rescaling. At every such prime the <em>same</em> letter <math><mi>X</mi></math> must have recurrent powers. Otherwise the two primes can each forbid one of the first letters, leaving an open set of pairs with no move.</p>
+          <p>At each of these primes the local direction lies in one of two regions. In one, enough copies of <math><mi>Y</mi></math> make the <em>last</em> letters of a word determine the output to any fixed precision. In the other, the <em>first</em> letters determine the required input instead. This leaves a free middle word. It can take care of the real direction and the remaining unbounded primes.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="reset">The difference between some input and this one<a class="fragment-link" href="#reset" aria-label="Link to this section">#</a></h3>
+          <p>Reading from both ends gives a path starting at <em>some</em> point of a small cell. The required starting point might be different. How can we put it in the right place without ruining the middle word?</p>
+          <p>First let powers of <math><mi>X</mi></math> tend to a limit. Where they recur, choose the identity limit. Where they converge to a fixed point, let them. Pick the path from this limit. Finite labels, including the units needed to distinguish colours, still permit landing in the window: a closed family of allowed labels cannot gain or lose a label along a path above a base with dense orbits.</p>
+          <p>Now choose one large power of <math><mi>X</mi></math>. At the primes reading backwards it can move the actual input as close as needed to the required one. At the other recurrent primes it can still approximate the identity. Everywhere else a sufficiently large exponent gives the same limit as before. This order of choices is why no advance limit on the length of the middle word is needed.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and decision procedure<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>For a rank-one third matrix, planar mortality asks whether the image line can hit the kernel line. Under the theorem’s small-exception promise, even without knowing the modulus or the window, search for a word and run the finite rejection tests at successive levels in parallel. One search must succeed. This does not test the promise.</p>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/local-defect.md">full proof</a> gives the counting estimates, treats groups separately and proves a simultaneous approximation result for proper monoids. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TwoEnds.lean">Lean checks</a> the abstract two-ended splicing, the finite permutation argument including the limit step, and the counting inequalities. The prime geometry, actual power selection and global theorem are paper arguments.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

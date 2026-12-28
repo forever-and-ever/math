@@ -482,6 +482,17 @@ with **full valuation rank** at a rational point and almost all
 local hits have to contain a parabolic? For arbitrary hits, can
 we bound the multiplier cost of gaps closing a circuit?
 
+[D2-D78](audits/local-defect.md) drops all cost bounds under real
+transitivity. One false positive of the residue graph forces at
+least H^(2+δ) missed compatible pairs in **every** window, for
+some δ > 0 and all large H. At just o(H⁴) misses along a sequence,
+a proper monoid already gives every approximation the graph
+allows, from each fixed source. Read the one-way primes from
+opposite ends, then adjust the input by powers of a single
+letter. Can density one still leave an exceptional rational
+orbit? Look for split stabilizers on the large orbit with
+parabolic-free action on the exceptions.
+
 [D2-S48](SALVAGE.md#d2-s48-one-reversible-orbit) separates
 reversibility on points from reversibility of matrices. They
 coincide as soon as **one** moved rational point has equal forward

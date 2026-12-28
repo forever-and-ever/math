@@ -229,6 +229,11 @@
     },
     {
       "kind": "result",
+      "source": "local_defect.html",
+      "route": "matrix_mortality/local_defect"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },
