@@ -978,6 +978,22 @@
       "relations": []
     },
     {
+      "id": "mm/finite-gaps",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Finite Set of Gaps",
+      "summary": "Two real projectivities of either orientation without a common finite complex orbit preserve a closed multicone exactly in the absence of a mixed identity and an infinite rotation. Consistent spectral comparisons suffice for rational point reachability.",
+      "href": "/math/matrix_mortality/finite_gaps/#result",
+      "requires": [
+        "mm/closed-cones",
+        "mm/shared-cut"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2022,6 +2038,7 @@
         "mm/local-defect",
         "mm/one-stack",
         "mm/shared-cut",
+        "mm/finite-gaps",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

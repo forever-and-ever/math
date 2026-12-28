@@ -208,7 +208,16 @@ a gap's residue rather than its length.
 
 [D2-D65](audits/closed-cones.md) extends the equivalence to
 closed multicones, and separately to a real irrational rotation
-word without a mixed identity. [D2-D66](audits/parabolic-peaks.md)
+word without a mixed identity. [D2-D81](audits/finite-gaps.md)
+makes those cases exhaustive outside groups, for either orientation.
+With [D2-D80](audits/shared-cut.md), consistency on forward words
+suffices for hits without any extra real hypothesis, still excluding
+finite complex orbits. A bound on **all** walks is equivalent to
+consistency and the absence of a mixed identity. Existence of
+a closed multicone and uniform norm growth after normalization
+are decidable; the consistency test itself remains open in general.
+
+[D2-D66](audits/parabolic-peaks.md)
 decides the bound itself for a parabolic with an orientation-preserving
 partner moving the fixed point. A single bad gap suffices for
 infinite-order partners. For a reversing partner

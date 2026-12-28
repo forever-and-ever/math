@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [a finite set of gaps](audits/finite-gaps.md),
+[WanderingGap](MatrixMortality/WanderingGap.lean) verifies that
+two distinct points remaining within branch distance have
+unbounded total separation, given the local distance law with
+Lipschitz log weights and dense unbounded accumulated gain.
+The real classification, strict growth criterion and application
+to the point problem are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one cut for all discrete places](audits/shared-cut.md),
 [SharedCut](MatrixMortality/SharedCut.lean) verifies the sum-norm
 product inequality, the height estimate at a cut and the crossing

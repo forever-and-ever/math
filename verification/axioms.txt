@@ -8460,6 +8460,8 @@
 'MatrixMortality.SharedCut.product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.SharedCut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.SharedCut.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.WanderingGap.Branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.WanderingGap.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.ShearCut.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

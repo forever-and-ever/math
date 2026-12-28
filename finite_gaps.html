@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Finite Set of Gaps">
+  <meta property="og:type" content="article">
+  <title>A Finite Set of Gaps | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Finite Set of Gaps</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>When can a pair of real Möbius maps be trapped by finitely many arcs?</strong>
+      <p>Take two invertible maps of either orientation with no common nonempty finite invariant set of complex lines. Some nonempty finite union of disjoint proper closed arcs of positive length is invariant by inclusion exactly when no word using both letters is the identity and no word acts as an irrational rotation in suitable coordinates. This gives a decision for algebraic inputs. For rational inputs it removes the real hypotheses from the spectral criterion for bounded-height walks. Consistent comparisons suffice for point reachability; testing consistency in general remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#circle">Why a circle?</a></li>
+        <li><a href="#spectra">Comparing growth rates</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two obstructions suffice</a></li>
+        <li><a href="#sweep">If every orbit is dense</a></li>
+        <li><a href="#gaps">The gaps we have to keep</a></li>
+        <li><a href="#growth">When every word grows</a></li>
+        <li><a href="#orbit">Rational point reachability</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/closed_cones/#result">height control on arcs</a> and <a href="/math/matrix_mortality/shared_cut/#result">the group orbit theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="circle">Why a circle?<a class="fragment-link" href="#circle" aria-label="Link to this section">#</a></h3>
+          <p>A real two-by-two matrix sends each line through the origin to another line. A line is an angle modulo half a turn, so the space of lines is a circle. A matrix with negative determinant reverses the direction around it.</p>
+          <p>One useful way of organizing a search is to divide the circle into finitely many closed arcs and the open gaps between them. We want a point in the arcs to stay in the arcs under either letter. Equivalently, a point in a gap must stay in the gaps under either <em>inverse</em> letter. A finite collection of disjoint proper closed arcs of positive length with this property is called a closed multicone.</p>
+          <p>A closed set that traps a point need not itself look like this. It can have infinitely many gaps. The question is whether we can fill in all but finitely many without losing the trapping property.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="spectra">Comparing growth rates<a class="fragment-link" href="#spectra" aria-label="Link to this section">#</a></h3>
+          <p>For a product <math><mi>A</mi></math> with largest eigenvalue modulus <math><mi>ρ</mi></math>, put</p>
+          <div class="formula"><math display="block"><msub><mi>L</mi><mi>∞</mi></msub><mo>=</mo><mfrac><msup><mi>ρ</mi><mn>2</mn></msup><mrow><mo>|</mo><mi>det</mi><mi>A</mi><mo>|</mo></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><msub><mi>L</mi><mi>p</mi></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>1</mn><mo>,</mo><msub><mrow><mo>|</mo><mfrac><msup><mrow><mi>tr</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow><mn>2</mn></msup><mrow><mi>det</mi><mi>A</mi></mrow></mfrac><mo>|</mo></mrow><mi>p</mi></msub><mo>)</mo><mo>.</mo></math></div>
+          <p>Use the prime absolute value with <math><msub><mrow><mo>|</mo><mi>p</mi><mo>|</mo></mrow><mi>p</mi></msub><mo>=</mo><mn>1</mn><mo>/</mo><mi>p</mi></math>. Only primes in the determinants of primitive integral lifts of the letters matter. Split them into two sides, add the real place to the first, and multiply the factors on each side. Call the comparisons <em>consistent</em> if for each split one side wins or ties on every forward word. Which side wins may depend on the split.</p>
+          <p>Consistency already <a href="/math/matrix_mortality/closed_cones/#result">controls the heights of all walks</a> when there is a closed multicone. The same holds with an irrational rotation word if no word using both letters is the identity. There was a gap between those two cases.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two obstructions suffice<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose the letters have no common nonempty finite invariant set on the complex projective line. They preserve a closed multicone if and only if both of these obstructions are absent:</p>
+          <ul><li>A word using both letters acts as the identity.</li><li>A word is conjugate to an irrational rotation.</li></ul>
+          <p>Either one rules out a multicone. The first supplies both inverses, so the letters would permute the endpoints. The second gives dense orbits. The converse makes this a decision for real algebraic inputs: search for the two obstructions in parallel with a search for the arcs. For each number of arcs, the endpoint conditions are a finite real algebraic test.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sweep">If every orbit is dense<a class="fragment-link" href="#sweep" aria-label="Link to this section">#</a></h3>
+          <p>Imagine building a product by multiplying on the right. Record its most expanded <em>output</em> direction. If every forward orbit is dense, we can keep extending the product to make this direction alternate between two distant neighborhoods. We can also insist on using a letter that has no forward inverse.</p>
+          <p>Normalize the matrices to determinant of absolute value one. A bounded subsequence would give words approaching the identity by taking differences between visits. Small steps like that would let us pass through a trace of zero, giving a rotation word. So the norms must escape.</p>
+          <p>But then the jumps of the recorded direction get tiny: at norm <math><mi>s</mi></math> their size is at most a constant times <math><msup><mi>s</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></math>. Every direction in an arc gets swept over infinitely often. At those moments the inverse product contracts its unit vector almost to zero. The inverse orbits are dense too, so we can do this for every direction. Compactness gives a finite menu of words. Choosing from it to bring down the current norm would give a bounded sequence after all.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gaps">The gaps we have to keep<a class="fragment-link" href="#gaps" aria-label="Link to this section">#</a></h3>
+          <p>We are left with a proper minimal closed invariant set. Read backwards on it. If one letter has finite order, group its possible powers with a step of the other letter.</p>
+          <p><strong>Two readings at a point.</strong> If two gaps existed, we could keep two points in different gaps by choosing a reading available on both sides. When the points get too close, choose a periodic attracting point between them and undo its period to pull them apart. Only finitely many pairs of gaps can occur at large separation. Returning to one pair would preserve two disjoint gaps, impossible for a map whose iterates take almost every point to the same limit.</p>
+          <p><strong>One reading at each point.</strong> Keep the large gaps. Each small gap has just one inverse branch that takes it to another whole gap. The other choices feed into a fixed finite list of gaps. Follow the forced readings from this list and the gaps needed by the large ones.</p>
+          <p>Why must this stop? Distinct gaps have summable widths. That puts a bound on how much a sequence of inverse maps can stretch a tiny interval beside one endpoint compared with the gap itself. A whole neighborhood would follow the same branches with bounded expansion. But every neighborhood contains an attracting periodic point, and reading its period backwards expands without bound.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="growth">When every word grows<a class="fragment-link" href="#growth" aria-label="Link to this section">#</a></h3>
+          <p>For the normalized matrices there is also a test for uniform exponential growth of the norm in word length. Every nonempty product must have eigenvalues of different absolute values. There is just one further exclusion, up to coordinates and exchange:</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>λ</mi><mi>t</mi><mo>,</mo><mspace width="1em"/><mi>Y</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>c</mi><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>λ</mi><mo>&gt;</mo><mn>1</mn><mo>,</mo><mspace width="1em"/><mi>c</mi><mo>&gt;</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>Here every individual word passes, but the norms of <math><msup><mi>X</mi><mi>n</mi></msup><mi>Y</mi><msup><mi>X</mi><mi>n</mi></msup></math> stay bounded. The reciprocal takes the attracting endpoint of the dilation to the repelling one. Without that <a href="/math/matrix_mortality/turn_gap/#result">bridge</a>, the arcs can be adjusted so that each letter takes them strictly inside. This gives exponential growth.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="orbit">Rational point reachability<a class="fragment-link" href="#orbit" aria-label="Link to this section">#</a></h3>
+          <p>For rational letters under the same finite-set exclusion, <strong>consistency suffices</strong>. Whenever two rational lines are joined by a forward word, some such trip stays below a computable constant times the larger endpoint height. Height is the sum of the absolute coordinates of a coprime column. Searching this finite graph decides reachability.</p>
+          <p>Outside the group case the two earlier height arguments now cover every possibility. They bound <em>every</em> walk and allow regular restrictions. If inverses are available, use <a href="/math/matrix_mortality/shared_cut/#result">one cut</a> instead. Group walks can go arbitrarily far and undo the whole excursion.</p>
+          <p>Thus the bound on <em>all</em> walks holds exactly for consistent comparisons without a mixed identity. This characterizes the bound without giving a general test for consistency. A failure of the bound does not settle the orbit problem.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/finite-gaps.md">proof</a> gives the real dichotomy, the strict growth criterion and the uniform algorithm, including how to select the group method without being told whether inverses exist. For planar mortality with a third matrix of rank one, ask whether its image reaches its kernel, allowing the empty word.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/WanderingGap.lean">Lean checks</a> divergence of the sum of distances under the local distance law with dense unbounded expansion. The geometry and orbit decision are paper proofs. For orientation-preserving maps see <a href="https://arxiv.org/abs/1609.00576v5">Jacques and Short</a>, especially the conical limit argument in Sections 11 and 15, and <a href="https://arxiv.org/abs/0808.0133">Avila, Bochi and Yoccoz</a> on strict multicones.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

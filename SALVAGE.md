@@ -596,6 +596,7 @@ file owns the mathematical stock.
 | [`D2-D78`](#d2-d78-the-cost-of-one-miss) | decidable stratum | under real transitivity, one residue false positive forces a superquadratic number of local misses in every window | audited; finite labels and counting formalized | active |
 | [`D2-D79`](#d2-d79-one-prime-and-one-stack) | decidable stratum | one prime part dominating primitive norm gives a deterministic stack; all hits at multiplier one need not give a parabolic | audited; stack and dyadic rigidity formalized | active |
 | [`D2-D80`](#d2-d80-one-cut-for-all-discrete-places) | decidable stratum | consistent rational group orbits; deterministic context-free hit languages at a discrete finite prime | audited; shared cut and height inequalities formalized | active |
+| [`D2-D81`](#d2-d81-a-finite-set-of-gaps) | decidable stratum | closed multicones and uniform growth for either orientation; consistency suffices for rational hits without a finite complex orbit | audited; distance divergence formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25804,8 +25805,8 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: move all endpoints except those on neutral paths. On the
   boundary both primitive determinant and derivative stay bounded.
   The only exceptional turn is D2-D63.
-- Next: when do pairs of either orientation with no mixed elliptic
-  or mixed identity necessarily preserve a closed multicone?
+- Next: the real classification is settled in D2-D81. Use that
+  criterion for pairs of either orientation.
 - Artifact: [proof](audits/closed-cones.md).
   Astra 6.3, elicited by @eternalism_4eva.
 
@@ -26126,6 +26127,29 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/shared-cut.md),
   [Lean](MatrixMortality/SharedCut.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/shared_cut/#result).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D81: A finite set of gaps
+
+- Kind: real classification and point decision.
+- Evidence: audited; divergence of the sum of distances under
+  the local branch law formalized.
+- Disposition: active.
+- Scope: pairs of either orientation without a common finite
+  complex orbit. Existence of a closed multicone and uniform
+  exponential norm growth after normalization are decidable
+  for real algebraic input. For rational letters consistency
+  on forward words gives a computable witness height bound.
+- Use: without a mixed identity or irrational rotation a minimal
+  set is proper. A fork makes it an arc. Otherwise a wandering
+  chain of small gaps contradicts dense periodic expansion.
+  This makes D2-D65 and D2-D80 exhaustive under consistency.
+- Next: decide consistency when the local lengths are not
+  additive, or find a replacement for the height test when
+  two words give opposite signs.
+- Artifacts: [proof](audits/finite-gaps.md),
+  [Lean](MatrixMortality/WanderingGap.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/finite_gaps/#result).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

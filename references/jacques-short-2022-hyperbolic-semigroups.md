@@ -27,6 +27,13 @@ rank-two Schottky group. Theorem 1.8 places a general semigroup
 in at least one of four classes: elementary, semidiscrete, preserving
 a nontrivial proper closed interval, or dense.
 
+Theorem 15.2 applies to a finitely generated semidiscrete
+semigroup whose backward limit set is not a singleton. If the
+forward limit set contains the backward one, the semigroup is
+a group. The proof uses a composition sequence visiting two
+separate boundary neighborhoods in turn, and the conical limit
+argument of Section 11.
+
 ## Assessment and use
 
 Geometric test for the positive monoid, not for one exact orbit.
@@ -39,3 +46,6 @@ and the discrete-group alternative in the proof of Theorem 12.11,
 checked against v5 on 22 December 2026.
 [Two affine words](../audits/affine-words.md#5-finding-the-switch)
 uses the same alternative to obtain a real crossing.
+[A finite set of gaps](../audits/finite-gaps.md) adapts the
+conical limit argument to both orientations. Sections 11 and
+15 of v5 were consulted on 28 December 2026.

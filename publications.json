@@ -244,6 +244,11 @@
     },
     {
       "kind": "result",
+      "source": "finite_gaps.html",
+      "route": "matrix_mortality/finite_gaps"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },
