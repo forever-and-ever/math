@@ -601,6 +601,7 @@ file owns the mathematical stock.
 | [`D2-D83`](#d2-d83-two-peaks-on-a-tree) | decidable stratum | cheap paths in virtually free groups; exact gap and bit algorithm for orders two and three | audited; tree obstruction and two-turn gain formalized | active |
 | [`D2-D84`](#d2-d84-reflecting-the-gaps) | decidable stratum | reversing gaps at two primes or with disjoint compact sets; ordered spectral thresholds | audited; reflection, run comparisons and arithmetic contact formalized | active |
 | [`D2-D85`](#d2-d85-staggered-swaps) | decidable stratum | rational bands by independently delayed swaps and group certificates for the order-six fold | audited; carry, delay and marked return calculations formalized | active |
+| [`D2-D86`](#d2-d86-one-band-between-integer-powers) | decidable stratum | one rational band suffices for an integer expansion and reciprocal-integer contraction, including count residues | audited; simultaneous steering induction and real landing formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26253,6 +26254,29 @@ Astra 6.3, elicited by @eternalism_4eva.
   [fold](audits/sixfold-returns.md),
   [Lean](MatrixMortality/StaggeredSwaps.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/staggered_swaps/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D86: One band between integer powers
+
+- Kind: decidable stratum.
+- Evidence: audited; induction on prime rates and placement in a
+  shrinking error interval formalized.
+- Disposition: active.
+- Scope: noncommuting rational affine maps of independent absolute
+  slopes 1/U,V with U,V signed integers of absolute value above one.
+  One rational band in either direction suffices for all endpoints,
+  count lower bounds and residues. Ordinary decision transfers to a
+  binary alphabet spelling the maps. In particular a mixed absolute
+  slope 3/2 or 2/3 with two or more of each letter works.
+- Use: at the first balance ratio keep precisely the neutral places.
+  Prepare both ends integrally, moving one by a variable integer
+  power. With identical prime support and a negative slope, forward
+  hits are exactly group hits even with prescribed count residues.
+- Next: handle 1/(2k),3k with just one occurrence of each letter
+  at scale 3/2. Can the other orderings supply a band?
+- Artifacts: [proof](audits/prime-sweep.md),
+  [Lean](MatrixMortality/PrimeSweep.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/prime_sweep/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

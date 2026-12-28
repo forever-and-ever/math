@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Band Between Integer Powers">
+  <meta property="og:type" content="article">
+  <title>One Band Between Integer Powers | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Band Between Integer Powers</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How does one interval decide a whole orbit?</strong>
+      <p>Take two rational affine maps with distinct centres. One slope is an integer and the other the reciprocal of an integer, independent in absolute value. A single interval of consecutive offsets at any rational expansion in either direction decides point reachability, including lower bounds and residues for the two counts. The band need not be supplied. This also gives planar three-matrix mortality when the affine maps occur as words in the two invertible letters. The test does not settle pairs without such an interval.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#setting">What a band buys</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Every point of the grid</a></li>
+        <li><a href="#steer">Set the slowest primes last</a></li>
+        <li><a href="#landing">From approximation to equality</a></li>
+        <li><a href="#slopes">A test without finding the interval</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proofs">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/staggered_swaps/#cost">staggered swaps</a>, <a href="/math/matrix_mortality/turning_digits/#result">local balls</a> and the <a href="/math/matrix_mortality/signed_cover/#result">sign test</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="setting">What a band buys<a class="fragment-link" href="#setting" aria-label="Link to this section">#</a></h3>
+          <p>Here is a point problem with only two moves:</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mi>z</mi><mo>+</mo><mn>5</mn></mrow><mrow><mn>96</mn></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>24</mn><mi>z</mi><mo>+</mo><mn>1</mn><mo>.</mo></math></div>
+          <p>One Y takes zero to one. Can we make the same trip with each move used at least a million times, the first an odd number of times and the second a multiple of seven?</p>
+          <p>The two orders of the moves give different offsets but the same slope. We can exploit this in a longer word. Use two copies of the first move and three of the second. The slope is <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Swap the first two letters of XYXYY, the next two, or both. Up to an origin and scale, these changes have weights one and minus one quarter. Their subset sums meet all three residues modulo three.</p>
+          <p>By the <a href="/math/matrix_mortality/staggered_swaps/#result">rational digit argument</a>, this gives a <b>band</b>. In a suitable rational coordinate, the available maps include</p>
+          <div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mfrac><mrow><msup><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></msup><mi>z</mi><mo>−</mo><mi>h</mi></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mfrac><mrow><mi>h</mi></mrow><mrow><msup><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo>∈</mo><mi>I</mi><mo>.</mo></math></div>
+          <p>Here <math><mi>I</mi></math> is one fixed open interval of positive length. For all large <math><mi>n</mi></math> in a fixed sequence of multiples, every qualifying integer <math><mi>h</mi></math> works.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Every point of the grid<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Yes, and the endpoints can vary.</b> In this example every rational number with only twos and threes in its denominator can reach every other, with arbitrary lower bounds and residues for both counts. We cannot double or triple in absolute value: the two prime exponents of every slope have the same parity.</p>
+          <p>More generally let the two slopes be <math><mfrac><mrow><mn>1</mn></mrow><mrow><mi>U</mi></mrow></mfrac><mo>,</mo><mi>V</mi></math> for signed integers of absolute value greater than one. Require that their absolute values have no common positive power and the finite fixed points be distinct. A band at any rational expansion, for either the maps or their inverses, suffices to decide every rational point query.</p>
+          <p>When the two integers have exactly the same prime factors and at least one slope is negative, just test whether a hit is possible <em>if inverses were free</em>. Even the residues can be kept, counting inverse moves negatively. In the example, composing XY with the inverse of YX translates by <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>16</mn></mrow></mfrac></math>. Magnify and shrink that translation by conjugation. This gives all translations by numbers on the grid, using zero net copies of each letter. The actual hit uses no inverses.</p>
+          <p>The conclusion also applies when the two affine maps are words in an original pair of rational projectivities. If either original letter moves infinity in this chart, the <a href="/math/matrix_mortality/rational_bands/#group">group criterion</a> gives both inverses and a congruence level. Otherwise both counts of the original letters may still have restrictions. A hit from the image to the kernel of a third, rank-one matrix decides mortality.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="steer">Set the slowest primes last<a class="fragment-link" href="#steer" aria-label="Link to this section">#</a></h3>
+          <p>At every shared prime, X magnifies distances and Y shrinks them. For instance the factors of 96 and 24 show that three X moves balance five Y moves at two, whereas one of each balances at three. No nonempty word keeps both scales unchanged.</p>
+          <p>At a set of primes with the same balance, the balanced product acts as a local isometry. Some high powers come as close as we like to doing nothing, simultaneously. So for approximation we can undo that word, hence either letter. In particular we can approximate the group translations, which fill every product of open balls.</p>
+          <p>Now choose the smallest ratio of X moves to Y moves that balances any prime. Take the X run first. In the example this means equal runs. As their length grows the effect on the input dies out at two. At three it survives, and by passing to a subsequence the effect there tends to a translation. Thus the closure contains an entire three-adic line above one fixed two-adic point.</p>
+          <p>Reserve a final word to move the fixed point into the desired two-adic ball. Then aim the free coordinate at the <em>preimage</em> of the desired three-adic ball under that word. This inductive argument works at arbitrarily many shared primes, in either direction.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="landing">From approximation to equality<a class="fragment-link" href="#landing" aria-label="Link to this section">#</a></h3>
+          <p>Use the band in the example. Prepare the start and target to be integral at two and three in the band coordinate. At the start a long run of Y sends the real point far out while bringing it close to the fixed point at both primes. One fixed correction then lands in the two local balls. At the target, reading backwards, a long run of inverse X does the same. Keep its length variable and even.</p>
+          <p>Call the prepared start <math><mi>x</mi></math> and write the prepared target as <math><mi>d</mi><mo>+</mo><mi>c</mi><msup><mrow><mn>96</mn></mrow><mrow><mi>r</mi></mrow></msup></math>. To make the hit, the offset must be</p>
+          <div class="formula"><math display="block"><mi>h</mi><mo>=</mo><msup><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></msup><mi>x</mi><mo>−</mo><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></msup><mo>(</mo><mi>d</mi><mo>+</mo><mi>c</mi><msup><mrow><mn>96</mn></mrow><mrow><mi>r</mi></mrow></msup><mo>)</mo><mo>.</mo></math></div>
+          <p>The prime conditions and a finite check at the other denominators make this an integer. To put it inside the band, divide by the power of three. The constant correction dies away. The ratio of a power of 96 to a power of three halves can approximate any positive real number, even with the exponents restricted to fixed multiples. This places the offset inside the required open interval when the two ends have matching signs.</p>
+          <p>In the example a sign mismatch is repaired by going through a point between the two centres and choosing the first leg’s parity. A shared prime leaves arbitrarily fine real spacing for that choice. In the general problem a prime of just one integer imposes a local residue test. Failure bounds one count. With no shared primes the possible intermediate points between the centres are finite, so a finite graph handles sign changes.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="slopes">A test without finding the interval<a class="fragment-link" href="#slopes" aria-label="Link to this section">#</a></h3>
+          <p>Any mixed word of absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> or <math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math> with at least two of each letter suffices. The <a href="/math/matrix_mortality/staggered_swaps/#delay">delay construction</a> puts two swaps at the same ternary digit. This includes every positive even <math><mi>d</mi></math> in</p>
+          <div class="formula"><math display="block"><mo>|</mo><mi>U</mi><mo>|</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>d</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mo>|</mo><mi>V</mi><mo>|</mo><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>Another family uses only two primes. Write</p>
+          <div class="formula"><math display="block"><mo>|</mo><mi>U</mi><mo>|</mo><mo>=</mo><msup><mrow><mn>2</mn></mrow><mrow><mi>m</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></msup><mo>,</mo><mspace width="2em"></mspace><mo>|</mo><mi>V</mi><mo>|</mo><mo>=</mo><msup><mrow><mn>2</mn></mrow><mrow><mi>r</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup><mo>.</mo></math></div>
+          <p>Require the two exponents of each prime to be coprime. A sufficient test is</p>
+          <div class="formula"><math display="block"><mn>1</mn><mo>&lt;</mo><msup><mrow><mn>3</mn></mrow><mrow><mo>|</mo><mi>m</mi><mi>s</mi><mo>−</mo><mi>n</mi><mi>r</mi><mo>|</mo></mrow></msup><mo>&lt;</mo><mi>min</mi><mo>(</mo><mo>|</mo><mi>U</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>V</mi><mo>|</mo><mo>)</mo><mo>.</mo></math></div>
+          <p>Near the count ratio where real growth changes sign, one prime pays for an expansion and the other pays for the denominator. Choose the direction giving a power of two upstairs. The inequality leaves room for one swap per binary digit.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proofs">Proof and verification<a class="fragment-link" href="#proofs" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-sweep.md">Proof, local tests and algorithm</a>. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PrimeSweep.lean">induction through the rates and placement in the interval</a> using <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PowerRatios.lean">ratios of independent real powers</a>. The local dynamics, integrality and decision procedure are paper proofs.</p>
+          <p>Astra 6.3, elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a>.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

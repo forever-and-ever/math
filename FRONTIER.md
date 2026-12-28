@@ -774,6 +774,13 @@ calculation unnecessary. For independent slopes a and 1/b with
 integer a,b, a mixed word of slope ±1/2 suffices, with no restriction
 to primes two and three. In other bases even digits with large gaps
 suffice if they cover the residues.
+[D2-D86](audits/prime-sweep.md) needs just **one rational band**
+in either direction for these integer and reciprocal-integer slopes.
+Balance the shared primes by rate, exposing a whole product of
+local fields even if no mixed word balances them all. The slope
+test covers 3/2 or 2/3 with two or more of each letter. At
+1/(2k) and 3k there is only one of each. Can the entire set
+of permutations write sufficiently many trits?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

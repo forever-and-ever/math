@@ -55,26 +55,27 @@ private theorem lift {a b l h : ℝ} (ap : 0 < a) (bp : 0 < b)
   exact ⟨lo, hi⟩
 
 /-- Independent progressions of exponents hit any positive open interval of ratios. -/
-private theorem realRatios {u v : ℕ} (big : 1 < u) (wide : 1 < v) (apart : Apart u v)
+theorem realRatios {u v : ℝ} (big : 1 < u) (wide : 1 < v)
+    (indep : Irrational (log u / log v))
     (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℝ}
     (pos : 0 < l) (interval : l < h) :
     ∃ i j : ℕ, start ≤ i ∧ start ≤ j ∧
-      l < (u:ℝ)^(m*i+a)/(v:ℝ)^(m*j+b) ∧ (u:ℝ)^(m*i+a)/(v:ℝ)^(m*j+b) < h := by
+      l < u^(m*i+a)/v^(m*j+b) ∧ u^(m*i+a)/v^(m*j+b) < h := by
   let A := m * log u
   let B := m * log v
   let offset : ℝ := (m*start+a:ℕ) * log u - (m*start+b:ℕ) * log v
-  have ap : 0 < A := mul_pos (by positivity) (log_pos (by exact_mod_cast big))
-  have bp : 0 < B := mul_pos (by positivity) (log_pos (by exact_mod_cast wide))
+  have ap : 0 < A := mul_pos (by positivity) (log_pos big)
+  have bp : 0 < B := mul_pos (by positivity) (log_pos wide)
   have irr : Irrational (A/B) := by
     unfold A B
     rw [mul_div_mul_left _ _ (by positivity : (m:ℝ) ≠ 0)]
-    exact independence big wide apart
+    exact indep
   obtain ⟨t, ht⟩ := exists_nat_gt ((log h - offset)/A)
   have high := (div_lt_iff₀ ap).mp ht
   obtain ⟨n, k, lo, hi⟩ := lift ap bp irr
     (sub_lt_sub_right (log_lt_log pos interval) (offset+t*A)) (by linarith only [high])
   refine ⟨start+t+n, start+k, by omega, by omega, ?_⟩
-  have eq : log ((u:ℝ)^(m*(start+t+n)+a)/(v:ℝ)^(m*(start+k)+b)) =
+  have eq : log (u^(m*(start+t+n)+a)/v^(m*(start+k)+b)) =
       offset+t*A+(n*A-k*B) := by
     rw [log_div (by positivity) (by positivity), log_pow, log_pow]
     unfold offset A B
@@ -84,13 +85,21 @@ private theorem realRatios {u v : ℕ} (big : 1 < u) (wide : 1 < v) (apart : Apa
     eq]
   constructor <;> linarith only [lo, hi]
 
+private theorem natRatios {u v : ℕ} (big : 1 < u) (wide : 1 < v) (apart : Apart u v)
+    (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℝ}
+    (pos : 0 < l) (interval : l < h) :
+    ∃ i j : ℕ, start ≤ i ∧ start ≤ j ∧
+      l < (u:ℝ)^(m*i+a)/(v:ℝ)^(m*j+b) ∧ (u:ℝ)^(m*i+a)/(v:ℝ)^(m*j+b) < h :=
+  realRatios (by exact_mod_cast big) (by exact_mod_cast wide) (independence big wide apart)
+    a b start step pos interval
+
 /-- The progression result with rational bounds and arithmetic. -/
 theorem independentRatios {u v : ℕ} (big : 1 < u) (wide : 1 < v) (apart : Apart u v)
     (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℚ}
     (pos : 0 < l) (interval : l < h) :
     ∃ i j : ℕ, start ≤ i ∧ start ≤ j ∧
       l < (u:ℚ)^(m*i+a)/(v:ℚ)^(m*j+b) ∧ (u:ℚ)^(m*i+a)/(v:ℚ)^(m*j+b) < h := by
-  obtain ⟨i, j, left, right, lo, hi⟩ := realRatios big wide apart a b start step
+  obtain ⟨i, j, left, right, lo, hi⟩ := natRatios big wide apart a b start step
     (show 0 < (l:ℝ) by exact_mod_cast pos) (Rat.cast_lt.mpr interval)
   refine ⟨i, j, left, right, Rat.cast_lt (K := ℝ) |>.mp ?_, Rat.cast_lt (K := ℝ) |>.mp ?_⟩
   · push_cast
@@ -109,7 +118,7 @@ theorem powerRatios (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℝ}
     (pos : 0 < l) (interval : l < h) :
     ∃ i j : ℕ, start ≤ i ∧ start ≤ j ∧
       l < (2:ℝ)^(m*i+a)/3^(m*j+b) ∧ (2:ℝ)^(m*i+a)/3^(m*j+b) < h := by
-  exact realRatios (by decide) (by decide) separate a b start step pos interval
+  exact natRatios (by decide) (by decide) separate a b start step pos interval
 
 /-- The progression result with rational bounds and arithmetic. -/
 theorem rationalPowerRatios (a b start : ℕ) {m : ℕ} (step : 0 < m) {l h : ℚ}

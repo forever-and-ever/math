@@ -1057,6 +1057,23 @@
       "relations": []
     },
     {
+      "id": "mm/prime-sweep",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Band Between Integer Powers",
+      "summary": "A single rational band in either direction decides hits for an integer expansion and a reciprocal-integer contraction. Shared primes with unequal balance rates can be steered simultaneously.",
+      "href": "/math/matrix_mortality/prime_sweep/#result",
+      "requires": [
+        "mm/staggered-swaps",
+        "mm/turning-digits",
+        "mm/signed-cover"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2106,6 +2123,7 @@
         "mm/two-peaks",
         "mm/reflected-gaps",
         "mm/staggered-swaps",
+        "mm/prime-sweep",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

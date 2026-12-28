@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one band between integer powers](audits/prime-sweep.md),
+[PrimeSweep](MatrixMortality/PrimeSweep.lean) checks the product
+induction from equal-rate density and the limiting actions, and
+the real placement of the offset under a signed-side condition.
+[PowerRatios](MatrixMortality/PowerRatios.lean) now handles
+independent real bases. The local inputs, arithmetic and decision
+procedure are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [staggered swaps](audits/staggered-swaps.md),
 [RationalReset](MatrixMortality/RationalReset.lean) checks the
 progression given pairwise mergers and the uniqueness of an
