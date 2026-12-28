@@ -13,6 +13,8 @@ Science (MFCS 2025)*, LIPIcs 345, article 86, 2025.
 
 ## Relevant results
 
+Table 1 and Theorem 1(b,d) give undecidable strict and weak cutpoint tests with a single accepting state and only the starting distribution varying: six fixed positive letters on seven states, or two on twenty-eight. These are the comparison bounds for [fixed probabilistic automata](../fixed_automata.html). Theorem 2 allows a different output test.
+
 Section 2.8 explicitly states that Neary's five-pair instances have a forced first pair and a
 forced final pair; in every primitive solution, pair 5 occurs only in the final position. Footnote 3
 identifies the flaw in Neary's `1111` argument and repairs it by replacing the terminal pair with

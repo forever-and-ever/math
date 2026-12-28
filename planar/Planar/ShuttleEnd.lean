@@ -83,6 +83,26 @@ theorem reachable (n : Nat) :
   · rintro ⟨w,ok,h⟩
     exact ⟨w,ok,((origin_line.apply _).trans h).trans (end_at n).symm⟩
 
+/-- Every line that can reach any target lies in the closed unit interval. -/
+theorem inverse_interval (n : Nat) {v : Vec2}
+    (reach : ProjectivelyReachable (matrices.map IntMatrix2.cast) v (goal n).cast) :
+    ∃ x : R, Inside x ∧ SameLine v (ray x) := by
+  obtain ⟨w, ok, line⟩ := reach
+  let z := frame.target (frame.input n)
+  obtain ⟨_, x, hit, same⟩ := frame.motor.pullback (z := z) v
+    ⟨w, ok, line.trans (end_at n)⟩
+  exact ⟨x, ((frame.motor.reader z).safe hit).1, same⟩
+
+/-- The empty product never passes the variable line test. -/
+theorem initial_miss (n : Nat) : ¬ SameLine origin.cast (goal n).cast := by
+  intro hit
+  have same := origin_line.symm.trans (hit.trans (end_at n))
+  unfold Scale.source Scale.destination Prism.Graph.point at same
+  have raw := same_ray same
+  unfold Lens.place at raw
+  have eq := frame.engine.inject (mul_left_cancel₀ frame.engine.lens.scale_pos.ne' (add_left_cancel raw))
+  exact Sum.inr_ne_inl eq.1
+
 /-- The same reduction works for the nonempty projective word problem. -/
 theorem positive_reachable (n : Nat) :
     (∃ w, w ≠ [] ∧ WordOver (matrices.map IntMatrix2.cast) w ∧
@@ -93,13 +113,7 @@ theorem positive_reachable (n : Nat) :
   rintro ⟨w,over,hit⟩
   refine ⟨w,?_,over,hit⟩
   rintro rfl
-  rw [matrixWordProduct_nil, Matrix2.apply_identity] at hit
-  have same := origin_line.symm.trans (hit.trans (end_at n))
-  unfold Scale.source Scale.destination Prism.Graph.point at same
-  have raw := same_ray same
-  unfold Lens.place at raw
-  have eq := frame.engine.inject (mul_left_cancel₀ frame.engine.lens.scale_pos.ne' (add_left_cancel raw))
-  exact Sum.inr_ne_inl eq.1
+  exact initial_miss n (by simpa only [matrixWordProduct_nil, Matrix2.apply_identity] using hit)
 
 theorem mortal_iff (n : Nat) : IntegerMortal (query n :: matrices) ↔ SourceMachine.U2Halts n :=
   (one_integer_rankOne_mortality_iff matrices _ _ nonsingular origin_nonzero (goal_nonzero n)).trans

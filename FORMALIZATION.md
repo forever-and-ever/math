@@ -1280,7 +1280,10 @@ radix, are primitive recursive by `Plate.wired` and `Wired.chart`. See the
 [Planar.Shuttle.planar_4](planar/Planar/ShuttleEnd.lean) fixes 3 nonsingular
 integer 2 × 2 matrices and excludes a computable decider on the varying rank-one
 integer matrix. Only its kernel line varies. `Planar.Shuttle.positive_reachable`
-proves the same reduction for nonempty projective words. The two-place [prefix check](planar/Planar/Net.lean) and
+proves the same reduction for nonempty projective words. `Planar.Shuttle.initial_miss`
+excludes the empty product. `Planar.Shuttle.inverse_interval` confines every
+line reaching a target under any word to the chart [x:1] with 0 ≤ x ≤ 1.
+The two-place [prefix check](planar/Planar/Net.lean) and
 [parser theorem](planar/Planar/ParserSoundness.lean) establish the three admissible
 spellings. The unrestricted matrix simulation of U2, divisibility tests and
 primitive-recursive input map are in the

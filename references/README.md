@@ -170,8 +170,25 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [YS10](yakaryilmaz-say-2010-nondeterministic-quantum-automata.md) | peer-reviewed QIC 2010; arXiv copy | Exclusive stochastic languages and the gap between zero semantics and integer scalar series |
 | [DW16](diekert-walter-2016-synchronization-delay.md) | peer-reviewed ICALP 2016; arXiv copy | Prefix codes of bounded synchronization delay; code theory without full-monoid soundness |
 | [Rote24](rote-2024-fixed-pfa-emptiness-full-version.md) | arXiv full version | Longer version of Rote's terminal-pair repair and uniqueness discussion |
-| [Rote25](rote-2025-fixed-pfa-emptiness.md) | peer-reviewed MFCS 2025 | Published diagnosis of Neary's terminal flaw and long-block proposal; motivation, no longer a proof dependency |
+| [Rote25](rote-2025-fixed-pfa-emptiness.md) | peer-reviewed MFCS 2025 | Fixed probabilistic automata bounds; diagnosis of Neary's terminal flaw and long-block proposal |
 | [FHS18](forster-heiter-smolka-2018-pcp-reductions-coq.md) | peer-reviewed ITP 2018; Coq artifact | Certified generic TM-to-PCP reduction chain and proof-engineering precedent; does not preserve a four-generator source bound |
+
+## Quantum channels, mixing and matrix dynamics
+
+| Key | Status | Work |
+| --- | --- | --- |
+| [BJKP05](blondel-2005-quantum-automata.md) | peer-reviewed; arXiv v1; no local PDF | Decidable and undecidable problems about quantum automata |
+| [BO14](blondel-2014-consensus.md) | peer-reviewed; arXiv v6; no local PDF | How to decide consensus? |
+| [G25q](grudka-2025-quantum-synchronizing-words.md) | peer-reviewed journal version; CC BY 4.0 | Quantum synchronizing words |
+| [KL26q](kjos-hanssen-2026-qutrit-synchronizing-words.md) | arXiv v1 preprint; CC BY 4.0 | Unbounded length minimal synchronizing words for quantum channels over qutrits |
+| [LLK26](lee-2026-quantum-cerny.md) | arXiv v1 preprint; CC BY 4.0 | Quantum Černý complexity of binary words |
+| [EMG12](eisert-2012-measurement-occurrence.md) | peer-reviewed; arXiv v3 inspected; no local PDF | Quantum measurement occurrence is undecidable |
+| [YY18](ying-2018-qmdp-reachability.md) | peer-reviewed; arXiv v2 inspected; no local PDF | Reachability analysis of quantum Markov decision processes |
+| [COW16](chonev-2016-orbit-problem.md) | peer-reviewed; arXiv v3; no local PDF | On the complexity of the orbit problem |
+| [BT00](blondel-2000-product-boundedness.md) | peer-reviewed; author copy inspected; no local PDF | The boundedness of all products of a pair of matrices is undecidable |
+| [MS13](morris-2013-devil-staircase.md) | peer-reviewed; arXiv v3; no local PDF | On a devil’s staircase associated to the joint spectral radii of a family of pairs of matrices |
+| [DS86](diaconis-1986-uniform-roots.md) | peer-reviewed; metadata only; no local PDF | On square roots of the uniform distribution on compact groups |
+| [ABGV25](amir-2025-mixability-finite-groups.md) | peer-reviewed; arXiv v1 metadata; no local PDF | Mixability of finite groups |
 
 Retrieval dates and hashes describe the exact local files, not an abstract work that may have
 other versions.

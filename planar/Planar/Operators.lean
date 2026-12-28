@@ -53,6 +53,31 @@ theorem nonsingular : ∀ f ∈ m.matrices, f.Nonsingular := by
   obtain ⟨b,_,rfl⟩ := List.mem_map.mp mem
   exact (m.correct b).nonsingular
 
+/-- A word ending at a graph point pulls any input line back into the reader. -/
+theorem pullback {z : Goal V} (v : Vec2)
+    (reach : ProjectivelyReachable (m.matrices.map IntMatrix2.cast) v
+      (ray (m.graph.point z.state z.x))) :
+    ∃ n y, m.Hit z n y ∧ SameLine v (ray y) := by
+  obtain ⟨w, ok, line⟩ := reach
+  obtain ⟨xs, allowed, rfl⟩ := lift_word
+    (letters := [some false, some true, none]) (f := m.matrix) ok
+  clear ok allowed
+  induction xs generalizing v with
+  | nil =>
+    have same : SameLine v (ray (m.graph.point z.state z.x)) := by
+      simpa only [List.map_nil, matrixWordProduct_nil, Matrix2.apply_identity] using line
+    exact ⟨0, _, .done, same⟩
+  | cons b xs ih =>
+    have tail : SameLine
+        ((matrixWordProduct (xs.map fun a => (m.matrix a).cast)).apply
+          ((m.matrix b).cast.apply v)) (ray (m.graph.point z.state z.x)) := by
+      simpa only [List.map_cons, matrixWordProduct_cons, Matrix2.apply_mul] using line
+    obtain ⟨k, y, hit, eq⟩ := ih _ tail
+    refine ⟨k + 1, m.branch b y, ?_, (m.correct b).back eq⟩
+    cases b with
+    | none => exact .cut (Nat.lt_succ_self _) hit
+    | some b => exact .bit b (Nat.lt_succ_self _) hit
+
 theorem unrestricted {z : Goal V} (x : R) :
     ProjectivelyReachable (m.matrices.map IntMatrix2.cast) (ray x)
       (ray (m.graph.point z.state z.x)) ↔ ∃ n, m.Hit z n x := by
@@ -64,25 +89,8 @@ theorem unrestricted {z : Goal V} (x : R) :
       | some b => cases b <;> simp [letters]
     exact List.mem_map_of_mem (List.mem_map_of_mem h)
   constructor
-  · rintro ⟨w,ok,line⟩
-    obtain ⟨xs,_,rfl⟩ := lift_word (letters := letters) (f := m.matrix) ok
-    clear ok
-    have pre (ys : List (Option Bool)) (v : Vec2)
-        (same : SameLine ((matrixWordProduct (ys.map fun b => (m.matrix b).cast)).apply v)
-          (ray (m.graph.point z.state z.x))) :
-        ∃ n y, m.Hit z n y ∧ SameLine v (ray y) := by
-      induction ys generalizing v with
-      | nil =>
-        rw [List.map_nil,matrixWordProduct_nil,Matrix2.apply_identity] at same
-        exact ⟨0,_,.done,same⟩
-      | cons b ys ih =>
-        rw [List.map_cons,matrixWordProduct_cons,Matrix2.apply_mul] at same
-        obtain ⟨k,y,hit,eq⟩ := ih _ same
-        refine ⟨k+1,m.branch b y,?_,(m.correct b).back eq⟩
-        cases b with
-        | none => exact .cut (Nat.lt_succ_self _) hit
-        | some b => exact .bit b (Nat.lt_succ_self _) hit
-    obtain ⟨n,y,hit,h⟩ := pre xs (ray x) line
+  · intro reach
+    obtain ⟨n, y, hit, h⟩ := m.pullback (z := z) (ray x) reach
     exact ⟨n,(same_ray h).symm ▸ hit⟩
   · have step (b : Option Bool) (y : R)
         (tail : ProjectivelyReachable (m.matrices.map IntMatrix2.cast)

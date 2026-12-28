@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Impossible Outcomes on a Qubit">
+  <meta property="og:type" content="article">
+  <title>Impossible Outcomes on a Qubit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Impossible Outcomes on a Qubit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>If you repeat one measurement, can some finite string of outcomes be impossible?</strong>
+      <p>Quantum measurement occurrence from a full-rank state is undecidable on one qubit. Seven labeled outcomes suffice with real rational Kraus entries, five of them fixed. Four suffice over the real algebraic numbers, even with all four effects fixed. The dimension is sharp; the outcome counts are upper bounds.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#model">The same measurement every time</a></li>
+        <li><a href="#source">A target that can be read backwards</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Where a zero can occur</a></li>
+        <li><a href="#four">Four outcomes with algebraic entries</a></li>
+        <li><a href="#seven">Seven rational outcomes, five fixed</a></li>
+        <li><a href="#completion">Completing the measurement over the rationals</a></li>
+        <li><a href="#counts">The smaller outcome counts</a></li>
+        <li><a href="#fixed">One fixed device, varying the preparation</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#limits">Scope and sources</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/planar_mortality/#result">the three fixed planar matrices</a>. For a measurement made only at the end, see <a href="/math/quantum_channels/readout/">the final qubit test</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="model">The same measurement every time<a class="fragment-link" href="#model" aria-label="Link to this section">#</a></h3>
+          <p>Label each possible outcome by one matrix <math><msub><mi>K</mi><mi>j</mi></msub></math>. After observing it, keep the updated qubit for the next round. If the labels read <math><msub><mi>j</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>j</mi><mi>m</mi></msub></math>, their probability on input <math><mi>ρ</mi></math> is</p>
+          <div class="formula"><math display="block"><mi>tr</mi><mo>(</mo><mi>T</mi><mi>ρ</mi><msup><mi>T</mi><mo>*</mo></msup><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>T</mi><mo>=</mo><msub><mi>K</mi><mrow><msub><mi>j</mi><mi>m</mi></msub></mrow></msub><mo>⋯</mo><msub><mi>K</mi><mrow><msub><mi>j</mi><mn>1</mn></msub></mrow></msub><mo>.</mo></math></div>
+          <p>For full-rank <math><mi>ρ</mi></math> this is zero exactly when <math><mi>T</mi><mo>=</mo><mn>0</mn></math>. <a href="https://doi.org/10.1103/PhysRevLett.108.260501">Eisert, Müller and Gogolin, Theorem 1</a> prove undecidability with nine outcomes in dimension fifteen. To use a two-dimensional zero-product construction we must also make the probabilities add up, for <em>every</em> state:</p>
+          <div class="formula"><math display="block"><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>K</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>K</mi><mi>j</mi></msub><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub><mo>.</mo></math></div>
+        </section>
+        <section class="fragment-section">
+          <h3 id="source">A target that can be read backwards<a class="fragment-link" href="#source" aria-label="Link to this section">#</a></h3>
+          <p>Take the <a href="/math/matrix_mortality/fixed_scalar_tests/#interval">three fixed nonsingular integer matrices</a> <math><msub><mi>A</mi><mi>i</mi></msub></math> and fixed nonzero column <math><mi>u</mi></math> from the planar reduction. The input supplies a nonzero integer target <math><msub><mi>t</mi><mi>n</mi></msub></math>. Let <math><msub><mi>g</mi><mi>n</mi></msub></math> be its perpendicular, so <math><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></math>. For <math><mi>W</mi></math> ranging over all products of the three matrices, existence of a hit is undecidable:</p>
+          <div class="formula"><math display="block"><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mi>W</mi><mi>u</mi><mo>=</mo><mn>0</mn><mo>.</mo></math></div>
+          <p>The empty word is never a hit. We need a further feature of the construction: for <em>every</em> product, even the identity, the line of the target pulled backwards lies in a fixed closed interval of directions:</p>
+          <div class="formula"><math display="block"><mo>[</mo><msup><mi>W</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>t</mi><mi>n</mi></msub><mo>]</mo><mo>∈</mo><mi>I</mi><mo>=</mo><mo>{</mo><mo>[</mo><mi>x</mi><mo>:</mo><mn>1</mn><mo>]</mo><mo>:</mo><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn><mo>}</mo><mo>.</mo></math></div>
+          <p>Indeed the target is a terminal graph point. In the chart <math><mo>[</mo><mi>x</mi><mo>:</mo><mn>1</mn><mo>]</mo></math> each inverse letter is a bit step or the inverse reflection. The <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/ShuttleEnd.lean">inverse interval theorem</a> keeps all resulting points inside the unit interval. Thus <math><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mi>W</mi><mi>f</mi><mo>≠</mo><mn>0</mn></math> for any column <math><mi>f</mi></math> whose direction lies outside it.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Where a zero can occur<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>A rank-one outcome <math><mi>a</mi><msup><mi>b</mi><mi>T</mi></msup></math> prepares the ray of <math><mi>a</mi></math> and detects with <math><mi>b</mi></math>. Put invertible letters proportional to <math><msubsup><mi>A</mi><mi>i</mi><mi>T</mi></msubsup></math> between successive such outcomes. If the earlier one prepares <math><mi>a</mi></math> and the later one detects with <math><mi>b</mi></math>, the only scalar that can kill this gap is</p>
+          <div class="formula"><math display="block"><msup><mi>b</mi><mi>T</mi></msup><msup><mi>W</mi><mi>T</mi></msup><mi>a</mi><mo>=</mo><msup><mi>a</mi><mi>T</mi></msup><mi>W</mi><mi>b</mi><mo>.</mo></math></div>
+          <p>The formula includes an empty gap. With many rank-one outcomes the scalars multiply; invertible end blocks cannot kill a nonzero product. This reduces the whole question to choosing detectors and preparations that enforce completeness without introducing accidental zeros.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="four">Four outcomes with algebraic entries<a class="fragment-link" href="#four" aria-label="Link to this section">#</a></h3>
+          <p>Choose a sufficiently small positive rational <math><mi>c</mi></math>. Solve the rational linear system</p>
+          <div class="formula"><math display="block"><mi>G</mi><mo>=</mo><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></msubsup><msub><mi>A</mi><mi>i</mi></msub><mi>G</mi><msubsup><mi>A</mi><mi>i</mi><mi>T</mi></msubsup><mo>.</mo></math></div>
+          <p>The Neumann series converges and sums positive multiples of <math><mo>(</mo><mi>W</mi><mi>u</mi><mo>)</mo><mo>(</mo><mi>W</mi><mi>u</mi><msup><mo>)</mo><mi>T</mi></msup></math>. The columns span the plane. Indeed the starting ray is finite in this chart. The two affine inverse letters <math><mi>x</mi><mo>↦</mo><mi>a</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></math> and <math><mi>x</mi><mo>↦</mo><mn>1</mn><mo>−</mo><mi>b</mi><mi>x</mi></math> have <math><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>&lt;</mo><mn>1</mn></math> by the <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Shadows.lean">parameter bounds</a>. Their finite fixed points <math><mi>a</mi><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>a</mi><mo>)</mo></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>b</mi><mo>)</mo></math> lie on opposite sides of one half. Thus at least one matrix moves the starting ray. Hence <math><mi>G</mi></math> is positive definite. Factor <math><mi>G</mi><mo>=</mo><msup><mi>P</mi><mi>T</mi></msup><mi>P</mi></math> over the real algebraic numbers. Use</p>
+          <div class="formula"><math display="block"><msub><mi>K</mi><mi>i</mi></msub><mo>=</mo><mi>c</mi><mi>P</mi><msubsup><mi>A</mi><mi>i</mi><mi>T</mi></msubsup><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mspace width="1em"/><msub><mi>K</mi><mn>4</mn></msub><mo>=</mo><mfrac><mrow><mi>P</mi><msub><mi>g</mi><mi>n</mi></msub><msup><mi>u</mi><mi>T</mi></msup><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><msqrt><mrow><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mi>G</mi><msub><mi>g</mi><mi>n</mi></msub></mrow></msqrt></mrow></mfrac><mo>.</mo></math></div>
+          <p>Congruencing the equation for <math><mi>G</mi></math> by <math><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math> gives completeness. In fact the four effects <math><msubsup><mi>K</mi><mi>j</mi><mo>*</mo></msubsup><msub><mi>K</mi><mi>j</mi></msub></math> are fixed. Only the output ray of the last outcome changes. Removing common similarity and nonzero scalars leaves just one rank-one letter, so a forbidden word is exactly a hit between two copies of it.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="seven">Seven rational outcomes, five fixed<a class="fragment-link" href="#seven" aria-label="Link to this section">#</a></h3>
+          <p>A square root in the normalization would cost us rationality. Instead split the last outcome into two proportional branches and add two fixed outcomes with harmless detectors. Fix a single no-instance <math><msub><mi>n</mi><mn>0</mn></msub></math> and put <math><mi>h</mi><mo>=</mo><msub><mi>g</mi><mrow><msub><mi>n</mi><mn>0</mn></msub></mrow></msub></math>. This is an existence statement about the five fixed matrices. By undecidability there exists a no-instance, and any such fixed integer can be built into a reduction. No uniform procedure for finding it is needed. Take the seven matrices</p>
+          <div class="formula"><math display="block"><mi>c</mi><msubsup><mi>A</mi><mn>1</mn><mi>T</mi></msubsup><mo>,</mo><mspace width="1em"/><mi>c</mi><msubsup><mi>A</mi><mn>2</mn><mi>T</mi></msubsup><mo>,</mo><mspace width="1em"/><mi>c</mi><msubsup><mi>A</mi><mn>3</mn><mi>T</mi></msubsup><mo>,</mo><mspace width="1em"/><mi>h</mi><msup><mi>f</mi><mi>T</mi></msup><mo>,</mo><mspace width="1em"/><mi>h</mi><msup><mi>k</mi><mi>T</mi></msup><mo>,</mo></math></div>
+          <div class="formula"><math display="block"><msub><mi>α</mi><mi>n</mi></msub><msub><mi>g</mi><mi>n</mi></msub><msup><mi>u</mi><mi>T</mi></msup><mo>,</mo><mspace width="1em"/><msub><mi>β</mi><mi>n</mi></msub><msub><mi>g</mi><mi>n</mi></msub><msup><mi>u</mi><mi>T</mi></msup><mo>.</mo></math></div>
+          <p>We will make all seven nonzero with rational entries and both <math><mo>[</mo><mi>f</mi><mo>]</mo></math> and <math><mo>[</mo><mi>k</mi><mo>]</mo></math> outside <math><mi>I</mi></math>. Then the entire list of gaps is as follows.</p>
+          <div class="table-scroll"><table>
+            <caption>Can a gap kill the product?</caption>
+            <thead><tr><th scope="col">Prepared ray</th><th scope="col">Detector</th><th scope="col">Zero possible?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><math><mi>h</mi></math> or <math><msub><mi>g</mi><mi>n</mi></msub></math></th><td><math><mi>f</mi></math> or <math><mi>k</mi></math></td><td>No: inverse interval</td></tr>
+              <tr><th scope="row"><math><mi>h</mi></math></th><td><math><mi>u</mi></math></td><td>No: fixed no-instance</td></tr>
+              <tr><th scope="row"><math><msub><mi>g</mi><mi>n</mi></msub></math></th><td><math><mi>u</mi></math></td><td>Exactly at a hit</td></tr>
+            </tbody>
+          </table></div>
+          <p>Every hit can be used between two copies of the sixth outcome. It remains to pay for precisely these five fixed matrices and two variable ones.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="completion">Completing the measurement over the rationals<a class="fragment-link" href="#completion" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>v</mi><mo>=</mo><mo>(</mo><mo>−</mo><msub><mi>u</mi><mn>2</mn></msub><mo>,</mo><msub><mi>u</mi><mn>1</mn></msub><msup><mo>)</mo><mi>T</mi></msup></math>, <math><mi>U</mi><mo>=</mo><msup><mi>u</mi><mi>T</mi></msup><mi>u</mi></math>, <math><mi>H</mi><mo>=</mo><msup><mi>h</mi><mi>T</mi></msup><mi>h</mi></math>. Leave a positive definite remainder after the three invertible outcomes:</p>
+          <div class="formula"><math display="block"><mi>S</mi><mo>=</mo><msub><mi>I</mi><mn>2</mn></msub><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>A</mi><mi>i</mi></msub><msubsup><mi>A</mi><mi>i</mi><mi>T</mi></msubsup><mo>,</mo><mspace width="1em"/><mi>M</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo>‖</mo><msubsup><mi>A</mi><mi>i</mi><mi>T</mi></msubsup><mi>v</mi><msup><mo>‖</mo><mn>2</mn></msup><mo>.</mo></math></div>
+          <p>We want <math><msup><mi>v</mi><mi>T</mi></msup><mi>S</mi><mi>v</mi></math> to be a sum of two rational squares, and <math><mi>det</mi><mi>S</mi></math> a sum of three. Choose <math><mi>j</mi></math> with <math><msub><mi>v</mi><mi>j</mi></msub><mo>≠</mo><mn>0</mn></math> and set <math><mi>t</mi><mo>=</mo><mo>±</mo><mn>4</mn><mo>/</mo><mi>q</mi></math> for a large odd positive integer <math><mi>q</mi></math>, choosing the sign to make <math><mi>c</mi></math> positive:</p>
+          <div class="formula"><math display="block"><mi>c</mi><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>v</mi><mi>j</mi></msub><mi>t</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>M</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>In <math><msup><mi>v</mi><mi>T</mi></msup><mi>S</mi><mi>v</mi></math> the other coordinate square stays unchanged, while <math><msub><mi>v</mi><mi>j</mi></msub></math> is replaced by <math><msub><mi>v</mi><mi>j</mi></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>M</mi><msup><mi>t</mi><mn>2</mn></msup><mo>)</mo><mo>/</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>M</mi><msup><mi>t</mi><mn>2</mn></msup><mo>)</mo></math> before squaring. Also <math><mi>S</mi></math> tends to the identity. The numerator of <math><mi>c</mi></math> is divisible by eight with odd denominator, so <math><mi>det</mi><mi>S</mi><mo>≡</mo><mn>1</mn></math> modulo eight after clearing by an odd denominator squared. Legendre’s three-square theorem applies, and we divide back.</p>
+          <p>Set <math><mi>G</mi><mo>=</mo><mi>S</mi><mo>/</mo><mi>H</mi></math> and change coordinates to the orthogonal basis <math><mi>u</mi><mo>,</mo><mi>v</mi></math>. Define</p>
+          <div class="formula"><math display="block"><mi>D</mi><mo>=</mo><msup><mi>v</mi><mi>T</mi></msup><mi>G</mi><mi>v</mi><mo>,</mo><mspace width="1em"/><mi>E</mi><mo>=</mo><msup><mi>u</mi><mi>T</mi></msup><mi>G</mi><mi>v</mi><mo>,</mo><mspace width="1em"/><mi>C</mi><mo>=</mo><msup><mi>U</mi><mn>2</mn></msup><mi>det</mi><mi>G</mi><mo>=</mo><mi>D</mi><mo>(</mo><msup><mi>u</mi><mi>T</mi></msup><mi>G</mi><mi>u</mi><mo>)</mo><mo>−</mo><msup><mi>E</mi><mn>2</mn></msup><mo>.</mo></math></div>
+          <p>Both <math><mi>D</mi></math> and <math><mi>C</mi></math> are positive. The former is a sum of two rational squares since nonzero such sums are closed under division; the latter is a sum of three by square scaling. Choose rational points on</p>
+          <div class="formula"><math display="block"><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mrow><mi>q</mi><mo>′</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>D</mi><mo>,</mo><mspace width="1em"/><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>D</mi><mo>(</mo><msup><mi>l</mi><mn>2</mn></msup><mo>+</mo><msup><mi>m</mi><mn>2</mn></msup><mo>)</mo><mo>=</mo><mi>C</mi><mo>.</mo></math></div>
+          <p>For the second surface take a representation of <math><mi>C</mi></math> by three squares, then divide the last two coordinates, viewed as a complex number, by <math><mi>p</mi><mo>+</mo><mi>i</mi><mi>q</mi><mo>′</mo></math>. On both surfaces rational points are dense by lines through a rational point. Solve for <math><mi>f</mi><mo>,</mo><mi>k</mi></math> by</p>
+          <div class="formula"><math display="block"><mo>(</mo><msup><mi>v</mi><mi>T</mi></msup><mi>f</mi><mo>,</mo><msup><mi>v</mi><mi>T</mi></msup><mi>k</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>′</mo><mo>)</mo><mo>,</mo></math></div>
+          <div class="formula"><math display="block"><mo>(</mo><msup><mi>u</mi><mi>T</mi></msup><mi>f</mi><mo>,</mo><msup><mi>u</mi><mi>T</mi></msup><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>E</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>′</mo><mo>)</mo><mo>+</mo><mi>r</mi><mo>(</mo><mo>−</mo><mi>q</mi><mo>′</mo><mo>,</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>D</mi></mrow></mfrac><mo>.</mo></math></div>
+          <p>The two rows have squared lengths <math><mi>D</mi></math> and <math><mo>(</mo><msup><mi>E</mi><mn>2</mn></msup><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo><mo>/</mo><mi>D</mi></math> and inner product <math><mi>E</mi></math>. Reading the three entries in this basis gives</p>
+          <div class="formula"><math display="block"><mi>G</mi><mo>=</mo><mi>f</mi><msup><mi>f</mi><mi>T</mi></msup><mo>+</mo><mi>k</mi><msup><mi>k</mi><mi>T</mi></msup><mo>+</mo><mfrac><mrow><msup><mi>l</mi><mn>2</mn></msup><mo>+</mo><msup><mi>m</mi><mn>2</mn></msup></mrow><mrow><msup><mi>U</mi><mn>2</mn></msup></mrow></mfrac><mi>u</mi><msup><mi>u</mi><mi>T</mi></msup><mo>.</mo></math></div>
+          <p>Why can we keep the detectors outside the forbidden interval? First set <math><mi>c</mi><mo>=</mo><mn>0</mn></math>, <math><mi>r</mi><mo>=</mo><msqrt><mi>C</mi></msqrt></math> and <math><mi>l</mi><mo>=</mo><mi>m</mi><mo>=</mo><mn>0</mn></math> over the reals. The columns form an orthogonal frame of length <math><mn>1</mn><mo>/</mo><msqrt><mi>H</mi></msqrt></math>. The circle parameter sweeps out all frames of one orientation. Choose rays of coordinate ratios <math><mo>−</mo><mn>1</mn><mo>/</mo><mn>2</mn></math> and <math><mn>2</mn></math>. Both avoid the closed interval by a positive margin. This persists for small positive <math><mi>c</mi></math>, then small nonzero <math><mo>(</mo><mi>l</mi><mo>,</mo><mi>m</mi><mo>)</mo></math> with <math><mi>r</mi></math> adjusted. Now approximate on the two rational surfaces for that fixed <math><mi>c</mi></math>. All the required inequalities are strict, so enumeration with exact tests also works.</p>
+          <p>Finally pick nonzero rational coefficients with</p>
+          <div class="formula"><math display="block"><msubsup><mi>α</mi><mi>n</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>β</mi><mi>n</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mi>H</mi><mo>(</mo><msup><mi>l</mi><mn>2</mn></msup><mo>+</mo><msup><mi>m</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><msup><mi>U</mi><mn>2</mn></msup><mo>‖</mo><msub><mi>g</mi><mi>n</mi></msub><msup><mo>‖</mo><mn>2</mn></msup></mrow></mfrac><mo>.</mo></math></div>
+          <p>The right side is a quotient of two-square norms. A rational rotation avoids zero coordinates. Multiplying the formula for <math><mi>G</mi></math> by <math><mi>H</mi></math> gives exactly the required remainder <math><mi>S</mi></math>. The two proportional outcomes have separate labels; merging them could reintroduce a square root.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="counts">The smaller outcome counts<a class="fragment-link" href="#counts" aria-label="Link to this section">#</a></h3>
+          <p>In dimension one, a zero scalar must occur. On a qubit with two algebraic outcomes, two invertibles cannot vanish; a zero letter is immediate. With two rank-one matrices, test the four adjacent pairs. With one invertible and one rank-one letter, a power of the former must take the image line of the latter to its kernel. The <a href="/math/quantum_channels/reset/#orbit">target-line algorithm</a> decides this.</p>
+          <p>For three real rational outcomes, clearing denominators gives an instance of <a href="/math/matrix_mortality/#open-cells">three-matrix planar mortality</a>. Conversely, suppose we could decide occurrence for three <em>algebraic</em> outcomes. Given two rational invertible planar matrices and two rational lines, could some product carry the first line onto the second? Use a column on the first and a row annihilating the second. The four-outcome normalization with just two invertible letters answers this question. If the orbit spans only a line, test the starting line directly.</p>
+          <p>These implications point in different directions and use different coefficient fields. In particular the four-outcome construction leaves the rational case at four, five and six outcomes unsettled.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="fixed">One fixed device, varying the preparation<a class="fragment-link" href="#fixed" aria-label="Link to this section">#</a></h3>
+          <p>Freeze all seven matrices at <math><msub><mi>n</mi><mn>0</mn></msub></math>. Every internal gap is safe. Supply the pure input <math><msub><mi>g</mi><mi>n</mi></msub><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mo>/</mo><mo>‖</mo><msub><mi>g</mi><mi>n</mi></msub><msup><mo>‖</mo><mn>2</mn></msup></math>. The first rank-one detector is now the only place a string can become impossible, and the same table makes that test undecidable. From a full-rank input this particular fixed device has no forbidden word.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="limits">Scope and sources<a class="fragment-link" href="#limits" aria-label="Link to this section">#</a></h3>
+          <p>The instrument constructions are paper proofs. The <a href="/math/matrix_mortality/fixed_scalar_tests/#sources">Lean source guide</a> includes the inverse-interval and empty-word theorems.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

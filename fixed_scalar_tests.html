@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Fixed Matrices, One Variable Test">
+  <meta property="og:type" content="article">
+  <title>Fixed Matrices, One Variable Test | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Fixed Matrices, One Variable Test</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How little of a scalar reachability instance needs to vary?</strong>
+      <p>Three planar matrices or two order-three matrices can be fixed once and for all, along with one starting column. Only the final integer row varies. It is undecidable whether some product gives scalar zero. In the planar construction every backward image of the target stays inside one closed interval.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#interface">Which data carry the input?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Two alphabets</a></li>
+        <li><a href="#interval">A safe set of extra columns</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#sources">Lean sources and conventions</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>From</b> <a href="/math/matrix_mortality/planar_mortality/#result">the planar reduction</a> and <a href="/math/matrix_mortality/m3_3/#scalar">the signed queue</a>. <b>Used by</b> <a href="/math/exact_mixing/automata/">probabilistic automata</a>, <a href="/math/quantum_channels/occurrence/">qubit occurrence</a> and <a href="/math/quantum_channels/readout/">the final qubit test</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="interface">Which data carry the input?<a class="fragment-link" href="#interface" aria-label="Link to this section">#</a></h3>
+          <p>Start at a fixed nonzero integer column <math><mi>u</mi></math>. Choose a word in fixed nonsingular integer matrices <math><msub><mi>A</mi><mi>i</mi></msub></math>. The instance supplies just one nonzero row <math><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup></math>, computable from a natural number <math><mi>n</mi></math>. The scalar is</p>
+          <div class="formula"><math display="block"><mi>s</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>=</mo><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><msub><mi>A</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub><mo>⋯</mo><msub><mi>A</mi><mrow><msub><mi>i</mi><mi>l</mi></msub></mrow></msub><mi>u</mi><mo>.</mo></math></div>
+          <p>Mortality asks whether an entire product can vanish. Here none of these products is singular. It is the final reading, not the matrix, that can be zero.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Two alphabets<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <div class="theorem"><p>For each of the two shapes below there is a fixed choice of matrices and start such that existence of a zero reading is undecidable in <math><mi>n</mi></math>. In each family <math><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mi>u</mi><mo>≠</mo><mn>0</mn></math>, so including the empty word changes nothing.</p></div>
+          <div class="table-scroll"><table>
+            <caption>Fixed nonsingular controls</caption>
+            <thead><tr><th scope="col">Order</th><th scope="col">Letters</th><th scope="col">Input in the original reduction</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2</th><td>3</td><td>A target line</td></tr>
+              <tr><th scope="row">3</th><td>2</td><td>An initial column</td></tr>
+            </tbody>
+          </table></div>
+          <p>In the <a href="/math/matrix_mortality/planar_mortality/#result">planar construction</a>, write <math><msub><mi>t</mi><mi>n</mi></msub></math> for the integer column representing the target. Use <math><msub><mi>g</mi><mi>n</mi></msub><mo>=</mo><mo>(</mo><mo>−</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>,</mo><mn>2</mn></mrow></msub><mo>,</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>,</mo><mn>1</mn></mrow></msub><msup><mo>)</mo><mi>T</mi></msup></math>. A zero reading says that <math><mi>W</mi><mi>u</mi></math> and <math><msub><mi>t</mi><mi>n</mi></msub></math> are on the same line. Exactly the halting inputs have such a word. The start and target represent different graph states, excluding an initial hit.</p>
+          <p>In the <a href="/math/matrix_mortality/m3_3/#scalar">signed queue</a>, a machine that reads and appends symbols, the integral representation has a fixed row <math><mi>r</mi></math>, fixed triangular matrices <math><msub><mi>B</mi><mi>i</mi></msub></math> with nonzero diagonal, and a variable column <math><msub><mi>v</mi><mi>n</mi></msub></math>. Take <math><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>B</mi><mi>i</mi><mi>T</mi></msubsup></math>, <math><mi>u</mi><mo>=</mo><msup><mi>r</mi><mi>T</mi></msup></math> and <math><msub><mi>g</mi><mi>n</mi></msub><mo>=</mo><msub><mi>v</mi><mi>n</mi></msub></math>. Indeed</p>
+          <div class="formula"><math display="block"><msubsup><mi>v</mi><mi>n</mi><mi>T</mi></msubsup><msubsup><mi>B</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow><mi>T</mi></msubsup><mo>⋯</mo><msubsup><mi>B</mi><mrow><msub><mi>i</mi><mi>l</mi></msub></mrow><mi>T</mi></msubsup><msup><mi>r</mi><mi>T</mi></msup><mo>=</mo><mi>r</mi><msub><mi>B</mi><mrow><msub><mi>i</mi><mi>l</mi></msub></mrow></msub><mo>⋯</mo><msub><mi>B</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub><msub><mi>v</mi><mi>n</mi></msub><mo>.</mo></math></div>
+          <p>Reversal permutes the words. The original input tape is nonempty and fails the empty-word test.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="interval">A safe set of extra columns<a class="fragment-link" href="#interval" aria-label="Link to this section">#</a></h3>
+          <p>The planar construction gives more. Let <math><mi>I</mi></math> consist of the projective lines <math><mo>[</mo><mi>x</mi><mo>:</mo><mn>1</mn><mo>]</mo></math> for <math><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></math>. For every product <math><mi>W</mi></math> of the three fixed matrices, including the identity,</p>
+          <div class="formula"><math display="block"><mo>[</mo><msup><mi>W</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>t</mi><mi>n</mi></msub><mo>]</mo><mo>∈</mo><mi>I</mi><mo>.</mo></math></div>
+          <p>To pull a target back through a product, start at the terminal graph point. The inverse of each matrix is one of two affine reading steps or an inverse reflection in this chart. The terminal point starts inside the interval. Each of the three backwards steps preserves membership for these points, so induction on the length covers every order.</p>
+          <p>Consequently any column <math><mi>f</mi></math> outside this interval is immune to the test: <math><msubsup><mi>g</mi><mi>n</mi><mi>T</mi></msubsup><mi>W</mi><mi>f</mi><mo>≠</mo><mn>0</mn></math> for every input and word. This is why one can add padding outcomes in the <a href="/math/quantum_channels/occurrence/#seven">rational qubit measurement</a> without creating spurious forbidden strings.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="sources">Lean sources and conventions<a class="fragment-link" href="#sources" aria-label="Link to this section">#</a></h3>
+          <p>For the plane see <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/ShuttleEnd.lean">ShuttleEnd</a>: <code>reachable</code>, <code>initial_miss</code> and <code>inverse_interval</code>. The latter uses <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Operators.lean">pullback</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/planar/Planar/Words.lean">reader invariant</a>. The planar library composes in execution order; listing the factors in reverse is harmless since every word is allowed.</p>
+          <p>For the order-three case see <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Undecidability/UniversalMortality33.lean">scalar32Reduction and empty_ne</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Echo/Integral.lean">the integral instance</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Echo/Matrices.lean">the controls</a>. The common row convention and the deductions for the applications are on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

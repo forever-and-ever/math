@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Zero Entropy at Maximum Growth">
+  <meta property="og:type" content="article">
+  <title>Zero Entropy at Maximum Growth | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Zero Entropy at Maximum Growth</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a stationary process keep making unpredictable choices while achieving the fastest possible growth?</strong>
+      <p>For Haar-almost every finite tuple of real determinant-one matrices of order two, every Lyapunov-maximizing measure has zero entropy. The same set of tuples works for all positive rescalings of individual letters and all prescribed letter frequencies. No domination of the full shift is assumed. The paper proof separates only the words that an optimizer can use; it concerns maximization, not minimization.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#growth">A random schedule at maximum speed</a></li>
+        <li><a href="#balance">When directions are cheap to record</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One exceptional set for all weights</a></li>
+        <li><a href="#language">Where separation is needed</a></li>
+        <li><a href="#graph">A graph that survives perturbation</a></li>
+        <li><a href="#recovery">Recovering the buttons</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Scope and proof</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/extremal_words/#balance">the two-direction information balance</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/localized-separation.md">Full proof</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="growth">A random schedule at maximum speed<a class="fragment-link" href="#growth" aria-label="Link to this section">#</a></h3>
+          <p>At each step choose one of <math><mi>k</mi></math> matrices <math><msub><mi>A</mi><mi>j</mi></msub></math> in <math><mi>S</mi><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mi>ℝ</mi><mo>)</mo></math>. For a stationary law on two-sided sequences write <math><msub><mi>W</mi><mi>n</mi></msub><mo>=</mo><msub><mi>A</mi><mrow><msub><mi>i</mi><mi>n</mi></msub></mrow></msub><mo>⋯</mo><msub><mi>A</mi><mrow><msub><mi>i</mi><mn>1</mn></msub></mrow></msub></math>. Two rates ask different questions about that same law:</p>
+          <div class="formula"><math display="block"><mi>χ</mi><mo>=</mo><mi>l</mi><mi>i</mi><msub><mi>m</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></msub><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mi>𝔼</mi><mi>log</mi><mo>‖</mo><msub><mi>W</mi><mi>n</mi></msub><mo>‖</mo><mo>,</mo><mspace width="1em"/><mi>h</mi><mo>=</mo><mi>l</mi><mi>i</mi><msub><mi>m</mi><mrow><mi>n</mi><mo>→</mo><mo>∞</mo></mrow></msub><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mi>H</mi><mo>(</mo><msub><mi>i</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>i</mi><mi>n</mi></msub><mo>)</mo><mo>.</mo></math></div>
+          <p>The first is the integrated top Lyapunov exponent. The second is the entropy rate of the <em>letters</em>. Maximizing the former does not automatically force the latter to vanish. If two equally good buttons do the same thing, one can toss a fresh fair coin between them forever.</p>
+          <p>Conversely, zero entropy need not mean periodicity. A single uniform choice of phase can drive an aperiodic <a href="/math/matrix_dynamics/staircase/#rotation">rotation schedule</a> with only linearly many possible blocks of each length.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="balance">When directions are cheap to record<a class="fragment-link" href="#balance" aria-label="Link to this section">#</a></h3>
+          <p>On an extremal orbit a vector direction can be transported forward without loss in a suitable norm, and a supporting row travels backwards. If neither direction has atoms, each determines the other almost surely by convex duality in the plane.</p>
+          <p>When common letter blocks contract angular differences in those opposite time directions, the <a href="/math/matrix_mortality/extremal_words/#balance">information balance lemma</a> makes the two records unusually cheap. At precision <math><mi>n</mi></math> bits their combined Shannon entropy is <math><mi>o</mi><mo>(</mo><mi>n</mi><mo>)</mo></math>. The directions at both ends, the determinant and a sign recover the product. But even a perfect record of the product would not recover which buttons were pressed if different words could coincide.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One exceptional set for all weights<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <div class="theorem"><p>Fix the alphabet size. Outside a Haar-null set of tuples in <math><mi>S</mi><msub><mi>L</mi><mn>2</mn></msub><mo>(</mo><mi>ℝ</mi><msup><mo>)</mo><mi>k</mi></msup></math>, every invariant probability maximizing <math><mi>χ</mi></math> has <math><mi>h</mi><mo>=</mo><mn>0</mn></math>. This holds simultaneously after multiplying the letters by any positive individual weights, and also among invariant probabilities with any prescribed one-letter marginal.</p></div>
+          <p>The choices may depend on the tuple. An almost-everywhere assertion for each fixed choice separately would be weaker. The key is to prove a countable family of separation estimates before choosing any weights.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="language">Where separation is needed<a class="fragment-link" href="#language" aria-label="Link to this section">#</a></h3>
+          <p>For <math><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mn>1</mn><mo>&lt;</mo><mi>λ</mi></math> call a word good if every contiguous piece <math><mi>V</mi></math> grows and every split <math><mi>V</mi><mo>=</mo><mi>X</mi><mi>Y</mi></math> avoids large cancellation:</p>
+          <div class="formula"><math display="block"><mo>‖</mo><msub><mi>A</mi><mi>V</mi></msub><mo>‖</mo><mo>≥</mo><mi>c</mi><msup><mi>λ</mi><mrow><mo>|</mo><mi>V</mi><mo>|</mo></mrow></msup><mo>,</mo><mspace width="1em"/><mo>‖</mo><msub><mi>A</mi><mi>V</mi></msub><mo>‖</mo><mo>≥</mo><mi>c</mi><mo>‖</mo><msub><mi>A</mi><mi>X</mi></msub><mo>‖</mo><mo>‖</mo><msub><mi>A</mi><mi>Y</mi></msub><mo>‖</mo><mo>.</mo></math></div>
+          <p>For almost every tuple, distinct good words of the same sufficiently large length <math><mi>n</mi></math> give matrices at distance at least <math><mi>exp</mi><mo>(</mo><mo>−</mo><mi>C</mi><mi>n</mi><mo>)</mo></math>. The constant may depend on the tuple and on <math><mi>c</mi><mo>,</mo><mi>λ</mi></math>. It is enough to prove this for all rational choices. There is no requirement on products that fail either test.</p>
+          <p>To see why this suffices, give letter <math><mi>j</mi></math> weight <math><msub><mi>t</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn></math> and let <math><mi>R</mi></math> be the joint spectral radius of the weighted letters. Normalize</p>
+          <div class="formula"><math display="block"><msub><mi>B</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mi>j</mi></msub></mrow><mrow><mi>R</mi></mrow></mfrac><msub><mi>A</mi><mi>j</mi></msub><mo>.</mo></math></div>
+          <p>Outside the common-line exception there is an extremal norm making every normalized letter nonexpanding. Every positive-probability block in a maximizing measure must have operator norm exactly one in this norm. Any fixed-length loss of positive probability would lower the average log growth.</p>
+          <p>In Euclidean norm these products are therefore bounded above and away from zero. If <math><mi>R</mi><mo>&gt;</mo><mi>m</mi><mi>a</mi><msub><mi>x</mi><mi>j</mi></msub><msub><mi>t</mi><mi>j</mi></msub></math>, undoing the normalization gives exponential expansion on every piece. Taking the ratio at a split cancels all weights and gives the second inequality. Every block an optimizer can use is good.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="graph">A graph that survives perturbation<a class="fragment-link" href="#graph" aria-label="Link to this section">#</a></h3>
+          <p>One cannot simply fix the optimizing words and vary the matrices: the optimal language may change. Instead, at a base tuple keep long blocks passing the growth test with half the required constant. Join two when their concatenation passes the weakened split test. Use lengths from <math><mi>N</mi></math> to <math><mn>2</mn><mi>N</mi><mo>−</mo><mn>1</mn></math> so the last block never leaves a short uncontrolled tail. This finite graph covers all good words throughout a neighborhood.</p>
+          <p>A long expanding determinant-one block is almost rank one after dividing by its norm. The split test keeps the dominant directions of neighbors aligned enough to give contraction between small complex projective disks. Read the outermost letter first. Infinite allowed strings then select points that depend holomorphically on the matrices.</p>
+          <p>Two strings with different first letters cannot select identically the same point as parameters vary. In disk coordinates deform the letters slightly to strict disk maps. Continue them toward distinct constants. Near those constants the first letter alone separates the images. The holomorphic identity would have had to persist throughout.</p>
+          <p>Compactness turns this into a uniform finite-order derivative test. Exponentially tiny coincidences have summable volume even after counting all word pairs. Strip a common prefix before the test and restore it at only exponential cost. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/localized-separation.md#2-localized-separation">localized separation proof</a> gives the graph, complex continuation and sublevel estimate.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="recovery">Recovering the buttons<a class="fragment-link" href="#recovery" aria-label="Link to this section">#</a></h3>
+          <p>For <math><mi>R</mi><mo>&gt;</mo><mi>m</mi><mi>a</mi><msub><mi>x</mi><mi>j</mi></msub><msub><mi>t</mi><mi>j</mi></msub></math> normalized determinants decay exponentially. This gives the opposing angular contractions. Take endpoint directions to a sufficiently large constant times <math><mi>n</mi></math> bits. Letter counts recover the determinant and the scalar used to normalize the word. The resulting error is below the separation scale.</p>
+          <p>The recovered word therefore costs only <math><mi>o</mi><mo>(</mo><mi>n</mi><mo>)</mo></math> bits of entropy. If a direction has an atom instead, returns to it fix a line. Generically no two distinct equal-length words share a complex eigenline. Two returns near the ends of a long block then specify nearly the entire word from its length.</p>
+          <p>The remaining possibility is <math><mi>R</mi><mo>=</mo><mi>m</mi><mi>a</mi><msub><mi>x</mi><mi>j</mi></msub><msub><mi>t</mi><mi>j</mi></msub></math>. A top-weight letter preserves area in the extremal unit ball and so is an isometry. Generically it must be an irrational rotation in suitable coordinates, forcing that ball to be round. There is only one such top letter. Any other letter used with positive frequency can preserve norm on just one projective line, giving the atom case.</p>
+          <p>Finally the best exponent as a function of the marginal is concave. On the subalphabet of positive frequencies a supporting affine function gives log weights turning every constrained maximizer into an unconstrained one. There are only finitely many subalphabets.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Scope and proof<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/localized-separation.md">Zero entropy by separation on the maximizing language</a> proves the almost-everywhere result. It does not establish exponential separation of all words, an open dense statement, or a minimizing analogue. The analytic proof has had internal review only. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Counterflow.lean">Counterflow</a> checks the entropy transfer, balance limit and reconstruction identities.</p>
+          <p>For the background questions see <a href="https://arxiv.org/pdf/1312.6718v3#page=27">Bochi and Rams, Appendix A.5</a>. Compare <a href="https://doi.org/10.1080/14689367.2025.2451821">Mohammadpour, Theorem 1.4</a> under additional directional hypotheses. The separation argument adapts the analytic approach of <a href="https://arxiv.org/abs/1902.11059v4">Solomyak and Takahashi</a> to a restricted set of words.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

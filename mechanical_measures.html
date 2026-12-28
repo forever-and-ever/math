@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="When No Period Attains the Growth Rate">
+  <meta property="og:type" content="article">
+  <title>When No Period Attains the Growth Rate | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>When No Period Attains the Growth Rate</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How large is the set of matrix pairs for which every periodic schedule misses the optimum?</strong>
+      <p>For two strictly positive real matrices of order two with positive determinants and nonzero additive commutator determinant, one extreme is selected by evenly spaced letters. It is the minimum for positive sign, the maximum for negative sign. Nonattainment has Hausdorff dimension seven in the eight entries, four in five trace and determinant coordinates, and zero along each relative scaling line.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#example">Alternation or long runs?</a></li>
+        <li><a href="#rotation">Spacing the letters</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Uniqueness at every frequency</a></li>
+        <li><a href="#gap">Why strict finite inequalities are not enough</a></li>
+        <li><a href="#staircase">A staircase under rescaling</a></li>
+        <li><a href="#dimension">Why the dimension is seven</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and prior results</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/algebraic_thresholds/#balance">the finite balancing inequality</a>. <a href="https://github.com/forever-and-ever/math/blob/main/audits/mechanical-measures.md">Full proof</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="example">Alternation or long runs?<a class="fragment-link" href="#example" aria-label="Link to this section">#</a></h3>
+          <p>Suppose two operations occur equally often. Does the order matter in the long run? Consider</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mrow><mn>2</mn></mrow></mtd><mtd><mrow><mn>1</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>1</mn></mrow></mtd><mtd><mrow><mn>1</mn></mrow></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="1em"/><mi>Y</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mrow><mn>1</mn></mrow></mtd><mtd><mrow><mn>1</mn></mrow></mtd></mtr><mtr><mtd><mrow><mn>1</mn></mrow></mtd><mtd><mrow><mn>2</mn></mrow></mtd></mtr></mtable><mo>]</mo><mo>.</mo></math></div>
+          <p>Each alone expands at rate <math><mo>(</mo><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt><mo>)</mo><mo>/</mo><mn>2</mn></math> per step. Long runs of the form <math><msup><mi>X</mi><mi>n</mi></msup><msup><mi>Y</mi><mi>n</mi></msup></math> repeated periodically approach this same rate as <math><mi>n</mi></math> grows. But alternating single letters gives <math><msqrt><mrow><mi>ρ</mi><mo>(</mo><mi>X</mi><mi>Y</mi><mo>)</mo></mrow></msqrt><mo>=</mo><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></math>, strictly smaller. The two schedules have the same letter counts.</p>
+          <p>For a repeating word <math><mi>W</mi></math>, use the logarithmic rate <math><mi>log</mi><mi>ρ</mi><mo>(</mo><mi>W</mi><mo>)</mo><mo>/</mo><mo>|</mo><mi>W</mi><mo>|</mo></math>, where <math><mi>ρ</mi></math> denotes spectral radius. More generally a stationary schedule is a shift-invariant probability measure on two-sided sequences. Its integrated top Lyapunov exponent is the limit of the expected log operator norm divided by length. Prescribing <math><mi>θ</mi></math> means prescribing the probability of seeing <math><mi>Y</mi></math> at one site. It does not require every individual sequence to have that frequency.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rotation">Spacing the letters<a class="fragment-link" href="#rotation" aria-label="Link to this section">#</a></h3>
+          <p>Start at a uniform phase <math><mi>x</mi></math> on the circle and advance by <math><mi>θ</mi></math> at each step. Write <math><mi>Y</mi></math> when a turn is completed and <math><mi>X</mi></math> otherwise. The indicator of <math><mi>Y</mi></math> at step <math><mi>j</mi></math> is</p>
+          <div class="formula"><math display="block"><mo>⌊</mo><mi>x</mi><mo>+</mo><mo>(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi>θ</mi><mo>⌋</mo><mo>−</mo><mo>⌊</mo><mi>x</mi><mo>+</mo><mi>j</mi><mi>θ</mi><mo>⌋</mo><mo>.</mo></math></div>
+          <p>This is the mechanical measure. Equal-length windows differ in their counts by at most one. For slope two fifths, one period is <b>XXYXY</b>. At rational slope the measure is uniform on a periodic orbit. At irrational slope it is Sturmian and aperiodic.</p>
+          <p>Write <math><mi>Δ</mi><mo>=</mo><mi>det</mi><mo>(</mo><mi>X</mi><mi>Y</mi><mo>−</mo><mi>Y</mi><mi>X</mi><mo>)</mo></math>. For periodic words with fixed counts the <a href="/math/matrix_mortality/algebraic_thresholds/#balance">finite balancing inequality</a> selects mechanical order for the minimum if <math><mi>Δ</mi><mo>&gt;</mo><mn>0</mn></math> and the maximum if <math><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math>. The example has <math><mi>Δ</mi><mo>=</mo><mn>4</mn></math>.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Uniqueness at every frequency<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <div class="theorem"><p>Let both matrices have strictly positive entries and positive determinants, with <math><mi>Δ</mi><mo>≠</mo><mn>0</mn></math>. For every prescribed <math><mi>θ</mi></math> the mechanical measure uniquely realizes the indicated extreme among all invariant probabilities. The opposite extreme is realized uniquely by choosing the all-<math><mi>Y</mi></math> sequence with probability <math><mi>θ</mi></math> and the all-<math><mi>X</mi></math> sequence otherwise.</p></div>
+          <p>The maximizing result for balanced pairs is due to <a href="https://arxiv.org/abs/2512.07340v2">Gao</a>. Here the argument treats both signs, including the minimizing case. The opposite optimizer makes its random choice once, for the entire sequence. At an interior frequency it is not ergodic. The distinction matters: a long run followed by another long run approximates that law without being it.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gap">Why strict finite inequalities are not enough<a class="fragment-link" href="#gap" aria-label="Link to this section">#</a></h3>
+          <p>A loss on each unbalanced period might disappear after division by its length. To rule that out, let <math><mi>F</mi><mo>(</mo><mi>θ</mi><mo>)</mo></math> be the exponent of the mechanical measure. Positive matrices contract log slopes, so the log growth of a long block differs from the sum of a continuous one-step observable by a bounded error. We can therefore compare stationary sequences with their long blocks closed into periods.</p>
+          <p>The signed function <math><mi>sgn</mi><mo>(</mo><mi>Δ</mi><mo>)</mo><mi>F</mi></math> is strictly convex. Concatenating long repetitions gives convexity. At every pair of Farey neighbors, concatenating their balanced words gives the mediant. Its rate lies strictly on the improving side of the chord, since the commutator determinant stays nonzero down the tree. Strict convexity rules out mixing distinct frequencies to tie the optimum.</p>
+          <p>For a tie at the same frequency, suppose two equally long lists of gaps between successive <math><mi>Y</mi></math> letters differ in total by at least two. In a typical ergodic sequence such a finite pattern recurs with positive density. Compare the cyclic placement of the separators with a shifted copy. Sorting the two placements coordinate by coordinate improves their total signed log radius.</p>
+          <p>Crucially, the gain at each crossing is bounded below using only the gaps in the recurring pattern. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/mechanical-measures.md#3-why-recurring-imbalances-cost-a-positive-rate">mixed derivative estimate</a> does not need any bound on remote gaps. Positive density therefore gives a loss proportional to length. A tie forces balanced spacings at every scale, hence the mechanical measure.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="staircase">A staircase under rescaling<a class="fragment-link" href="#staircase" aria-label="Link to this section">#</a></h3>
+          <p>Replace <math><mi>Y</mi></math> by <math><msup><mi>e</mi><mi>t</mi></msup><mi>Y</mi></math>. A schedule of frequency <math><mi>θ</mi></math> gains exactly <math><mi>t</mi><mi>θ</mi></math> in logarithmic rate. Thus the optimizing frequency is selected by a supporting line of the graph of <math><mi>F</mi></math>:</p>
+          <div class="formula"><math display="block"><mi>F</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>+</mo><mi>t</mi><mi>θ</mi><mo>.</mo></math></div>
+          <p>As <math><mi>t</mi></math> increases the frequency changes continuously, decreasing on the minimizing side or increasing on the maximizing side. Every interior rational is selected throughout an interval of positive width. The width is the jump in one-sided slopes, computed using the two parent periods.</p>
+          <p>At each irrational slope <math><mi>F</mi></math> is differentiable. That frequency occurs at the single parameter <math><mi>t</mi><mo>=</mo><mo>−</mo><mi>F</mi><mo>′</mo><mo>(</mo><mi>θ</mi><mo>)</mo></math>. Precisely these parameters admit no finite extremal period. There are uncountably many, even though their Hausdorff dimension on this line is zero.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="dimension">Why the dimension is seven<a class="fragment-link" href="#dimension" aria-label="Link to this section">#</a></h3>
+          <div class="table-scroll"><table>
+            <caption>Hausdorff dimension where no period realizes the mechanical extreme</caption>
+            <thead><tr><th scope="col">Parameters varied</th><th scope="col">Ambient dimension</th><th scope="col">Exceptional dimension</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Scale of one letter</th><td>1</td><td>0</td></tr>
+              <tr><th scope="row">Two traces, two determinants and the trace of the product</th><td>5</td><td>4</td></tr>
+              <tr><th scope="row">All matrix entries</th><td>8</td><td>7</td></tr>
+            </tbody>
+          </table></div>
+          <p>A dimension-zero slice in every vertical line does not prove the ambient upper bound. A graph can itself have dimension greater than its base. Here finite memory controls the way the slices move together.</p>
+          <p>Truncate the one-step observable to the last <math><mi>n</mi></math> letters. The expectation is piecewise affine in frequency; the breakpoints are rational with denominator at most <math><mi>n</mi></math>. There are only <math><mi>O</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo></math> candidate slopes. On compact parameter boxes their Lipschitz constants in the other seven coordinates stay bounded, and the error in the slopes is exponentially small up to a polynomial factor.</p>
+          <p>At that resolution, polynomially many Lipschitz graphs over seven coordinates cover every exception. This gives dimension at most seven. Every shape admits an irrational optimum after rescaling, so projection gives the matching lower bound. The same proof after removing conjugacy gives four. The dimensions concern each whole region: the minimum for <math><mi>Δ</mi><mo>&gt;</mo><mn>0</mn></math> and the maximum for <math><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math>. An open neighborhood can be locked to one period.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and prior results<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/audits/mechanical-measures.md">Mechanical measures and the size of the nonattainment set</a> proves the stationary, plateau and dimension statements, including the reduction to trace coordinates. By common change of basis the dimensions extend to the crossing and co-parallel regions: after normalizing trace signs, each letter has two distinct positive eigenvalues, and the trace of the product of their leading eigenprojectors lies in <math><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> or <math><mo>(</mo><mn>1</mn><mo>,</mo><mo>∞</mo><mo>)</mo></math>, respectively. These are paper proofs. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/GapBalance.lean">GapBalance</a> checks local identities used in the finite argument.</p>
+          <p><a href="https://arxiv.org/pdf/2406.16680v2#page=21">Laskawiec, Note 9.9</a> discusses uniqueness and dimension. <a href="https://arxiv.org/abs/2512.07340v2">Gao, Theorem 1.1</a> gives maximizing uniqueness for balanced pairs and discusses the scaling result of <a href="https://doi.org/10.4171/JEMS/402">Morris and Sidorov</a>. The distinction here is between a scaling line and the whole parameter space, and between maximization and minimization.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
