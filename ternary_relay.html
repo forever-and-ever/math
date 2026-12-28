@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Eighteen Endings for a Ternary Carry">
+  <meta property="og:type" content="article">
+  <title>Eighteen Endings for a Ternary Carry | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Eighteen Endings for a Ternary Carry</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>The thirteenth digit can decide the first move.</strong>
+      <p>Consider point reachability by two rational projectivities with noncommuting affine words of slopes <math><mi>n</mi></math> and <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>r</mi><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo></math>. For <math><mi>r</mi><mo>=</mo><mo>±</mo><mn>3</mn></math> and any positive integer ν, the problem is decidable at <math><mi>n</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo><msup><mi>r</mi><mi>ν</mi></msup></math>. This decides planar matrix mortality with any third letter of rank one. The proof handles arbitrarily long delays but leaves other integer slopes open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#reader">Buying digits with expansions</a></li>
+        <li><a href="#signs">The delayed choice</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">All endpoints at four families of slopes</a></li>
+        <li><a href="#fork">Three inputs with the same first twelve digits</a></li>
+        <li><a href="#endings">Keep the best past for each ending</a></li>
+        <li><a href="#cover">Why the search ends</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses:</b> <a href="/math/matrix_mortality/rational_bands/#landing">paying for ternary digits</a>. <b>Compare:</b> <a href="/math/matrix_mortality/rational_bands/#ternary">the one-step reserve</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="reader">Buying digits with expansions<a class="fragment-link" href="#reader" aria-label="Link to this section">#</a></h3>
+          <p>One operation expands distances by a factor of <math><mo>|</mo><mi>n</mi><mo>|</mo></math>. The other divides them by three and undoes two expansions. The number of each operation determines the final scale. Their order determines the offset. We need the offset <em>exactly</em> right to hit a rational target.</p>
+          <p>The <a href="/math/matrix_mortality/rational_bands/#landing">landing theorem</a> turns this into a budget problem. Try to write offsets one ternary digit at a time, least significant first. Each division frees two expansions. If a digit takes more, we can borrow against an initial supply. If the worst average cost is low enough, the offsets fill intervals in the allowed residue classes, and we can decide every hit.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="signs">The delayed choice<a class="fragment-link" href="#signs" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>R</mi><mo>=</mo><msup><mi>r</mi><mi>ν</mi></msup></math>. Suppose <math><mi>n</mi><mo>+</mo><mn>1</mn></math> is divisible by R but not by three times R. In the coordinate used by the digit reader, the first ν digits must be signs:</p>
+          <div class="formula"><math display="block"><mi>x</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>ν</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>r</mi><mi>i</mi></msup><msub><mi>σ</mi><mi>i</mi></msub><mo>+</mo><mi>R</mi><mi>W</mi><mo>,</mo><mspace width="1em"></mspace><msub><mi>σ</mi><mi>i</mi></msub><mo>∈</mo><mo>{</mo><mn>1</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>}</mo><mo>.</mo></math></div>
+          <p>A step banks b expansions, possibly negative, and replaces x by <math><mo>(</mo><msup><mi>n</mi><mrow><mo>−</mo><mi>b</mi></mrow></msup><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mi>r</mi></math>. The first sign fixes the parity of b. Banking two less looks just as good for that sign: the square of n is one modulo R. But the choice can change the sign arriving at the <em>other</em> end of the list. The delay can be as long as we like.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">All endpoints at four families of slopes<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>r</mi><mo>=</mo><mo>±</mo><mn>3</mn></math> and <math><mi>ν</mi><mo>≥</mo><mn>1</mn></math> integral. The two affine words may be any words in the original projectivities, expressed in a common rational coordinate. Assume they do not commute. With the two slopes in the abstract, reachability between arbitrary rational projective points is decidable whenever</p>
+          <div class="formula"><math display="block"><mi>n</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>±</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo><mi>R</mi><mo>.</mo></math></div>
+          <p>At <math><mi>r</mi><mo>=</mo><mo>−</mo><mn>3</mn></math> we can take <em>every</em> integer <math><mi>n</mi><mo>≡</mo><mo>−</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>R</mi><mspace width="0.4em"></mspace><mo>(</mo><mi>mod</mi><mspace width="0.25em"></mspace><msup><mi>R</mi><mn>2</mn></msup><mo>)</mo></math>. This one family covers an eighth of the former exceptional set by density. The decision concerns all words in the original two letters, including the empty word.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="fork">Three inputs with the same first twelve digits<a class="fragment-link" href="#fork" aria-label="Link to this section">#</a></h3>
+          <p>Take positive radix three, delay six and <math><mi>n</mi><mo>=</mo><mn>2915</mn></math>. Here are three inputs to the digit reader:</p>
+          <div class="formula"><math display="block"><mn>267178</mn><mo>,</mo><mspace width="1em"></mspace><mn>798619</mn><mo>,</mo><mspace width="1em"></mspace><mn>1330060</mn><mo>.</mo></math></div>
+          <p>They differ successively by <math><msup><mn>3</mn><mn>12</mn></msup></math>. For the first input the reader has to spend two extra expansions immediately. For the others it must bank two. These are the only first moves that meet our block price, even if we allow unlimited borrowing in the middle.</p>
+          <p>Why? All six signs are positive, so all heights are even. Halving them leaves just <a href="https://github.com/forever-and-ever/math/blob/main/audits/ternary-relay.md#8-when-the-high-trit-forces-the-very-first-move">three possible endings</a> within budget. All spend the last available credit, so the next block must start at a zero entry of the price table. Changing digit thirteen changes which endings qualify. The same split happens at every even delay from six on.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="endings">Keep the best past for each ending<a class="fragment-link" href="#endings" aria-label="Link to this section">#</a></h3>
+          <p>Instead of choosing a move on the spot, read a full block of ν digits. Track height, carry and the last sign written. Two histories arriving at the same triple can still differ in what they will earn.</p>
+          <p>The reason appears on expanding powers of n one order further. The next price depends on the new signs at the ends of the list and one more trit. The quadratic correction to that trit only involves the <em>first</em> height. All later quadratic terms have an extra factor of three.</p>
+          <p>This leaves just three questions about the future. How much higher will we finish, modulo three? What will the last sign be? What will the final carry be, including the extra trit, modulo three? There are <math><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>18</mn></math> possibilities. For each, keep the score of the best history. Once we know the ending, we can trace back one actual sequence of choices.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cover">Why the search ends<a class="fragment-link" href="#cover" aria-label="Link to this section">#</a></h3>
+          <p>Whole tables can be compared. If every score in one table is matched or beaten in another after a common shift of height, carry and trit, it suffices to win from the weaker table. The shift changes the digit we have to handle, but the weaker table has to handle all three digits anyway.</p>
+          <p>The finite check starts after three positions. Each surviving table handles all six combinations of input sign and trit by returning to a table already covered. Whenever the last input sign is the one we planned for, the table also permits stopping. This proves the bound for every longer block.</p>
+          <p>Charging twice the number of sign changes plus a small table entry, we lose at most four fifths of an expansion per <em>block</em> on average. At large delays that is cheap enough: <math><msup><mrow><mo>|</mo><mi>n</mi><mo>|</mo></mrow><mn>4</mn></msup><mo>&lt;</mo><msup><mn>3</mn><mrow><mn>5</mn><mi>ν</mi></mrow></msup></math> in the equality families. For the entire congruence class the loss stays bounded over arbitrarily many blocks.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/ternary-relay.md">proof</a> derives the carry and its price. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_ternary_relay.rs">exact checker</a> constructs the finite covers. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/TernaryRelay.lean">Lean</a> proves the all-length induction assuming such a cover, and the three possible endings in the example. The second-order expansion and the transfer to point reachability are paper arguments.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

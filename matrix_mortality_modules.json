@@ -1221,6 +1221,21 @@
       "relations": []
     },
     {
+      "id": "mm/ternary-relay",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Eighteen Endings for a Ternary Carry",
+      "summary": "In signed base three, a finite cover decides exponent two at n = −1 ± (1+r)r^ν for every positive delay. One further trit can force the first move.",
+      "href": "/math/matrix_mortality/ternary_relay/#result",
+      "requires": [
+        "mm/rational-bands"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/extremal-words",
       "kind": "theorem",
       "prominence": "load-bearing",
@@ -1926,6 +1941,7 @@
         "mm/digit-debt",
         "mm/digit-band",
         "mm/rational-bands",
+        "mm/ternary-relay",
         "mm/extremal-words",
         "mm/quiet-hits",
         "mm/mersenne-factors",

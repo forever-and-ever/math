@@ -279,6 +279,11 @@
     },
     {
       "kind": "result",
+      "source": "ternary_relay.html",
+      "route": "matrix_mortality/ternary_relay"
+    },
+    {
+      "kind": "result",
       "source": "cheap_paths.html",
       "route": "matrix_mortality/cheap_paths"
     },

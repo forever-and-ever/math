@@ -589,6 +589,7 @@ file owns the mathematical stock.
 | [`D2-D71`](#d2-d71-algebraic-thresholds) | spectral decision theorem | strict stability for nonnegative algebraic pairs of order two; all determinant primes in the primitive interval test | audited; transport and backward trace estimates formalized | active |
 | [`D2-D72`](#d2-d72-dyadic-escape) | endpoint decision theorem | a translation and shifted reciprocal at 8, 16, 32 and 64; universal source at every higher two-power | audited; inductions formalized; finite covers computed | active |
 | [`D2-D73`](#d2-d73-prime-denominators) | endpoint decision theorem | two positive shears at every fixed numerator and almost every prime denominator, all heights | audited; loop bounds formalized | active |
+| [`D2-D74`](#d2-d74-ternary-relay) | decidable stratum | signed ternary exponent two at n = −1 ± (1+r)r^ν, and a full class modulo 3^(2ν) at r = −3 | finite check; continuation and forced endings formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -25277,7 +25278,8 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Use: Charge the sign changes hiding in the delay, clip excess
   height by six and pack legal carries by balanced differences.
 - Next: Cover the exceptional unit classes or find a failure of
-  bounded reserve. For a growing reserve see D2-D42.
+  bounded reserve. See D2-D42 for a growing reserve and D2-D74
+  for uniform families at arbitrarily long delays.
 - Artifacts: [Proof](audits/ternary-debt.md),
   [check](tools/certify_ternary_debt.py),
   [paths](MatrixMortality/TernaryDebt.lean),
@@ -25971,6 +25973,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   build a different obstruction to positive reachability there.
 - Artifacts: [proof](audits/prime-shears.md),
   [Lean](MatrixMortality/ShearLens.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D74: Ternary relay
+
+- Kind: decidable stratum and a lookahead lower bound for a price rule.
+- Evidence: audited; finite covers checked; Lean proves their
+  continuation rule and the three possible ends in the example.
+- Disposition: active.
+- Scope: noncommuting affine words of slopes n and 1/(r n²),
+  r = ±3, n = −1 ± (1+r)r^ν for ν ≥ 1. For r = −3 also
+  n ≡ −1 + 2r^ν modulo 3^(2ν). Arbitrary endpoints for both
+  original projectivities, not only for the displayed words.
+- Use: track a whole block of ν trits. Maximize the score separately
+  for each of 18 endings. One additional trit can force the first
+  move, uniformly at even delays for the price at 4·3^ν−1.
+- Next: handle the positive radix at 2·3^ν−1, or allow the
+  coefficient of r^ν to differ from its small representative
+  before depth 2ν.
+- Artifacts: [proof](audits/ternary-relay.md),
+  [checker](tools/certify_ternary_relay.rs),
+  [Lean](MatrixMortality/TernaryRelay.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

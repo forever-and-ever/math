@@ -887,6 +887,15 @@ The [finite check](tools/certify_ternary_landing.rs) covers signed
 bases through 32, prime to three.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [a second ternary window](audits/ternary-relay.md),
+[TernaryRelay](MatrixMortality/TernaryRelay.lean) proves that a
+cover closed under the three standard trits pays for actual
+continuations of arbitrary length. It also classifies the possible
+ends in the forced-first-step example. The [Rust checker](tools/certify_ternary_relay.rs)
+constructs the covers separately. The second-order congruence,
+price lookup and transfer to the landing theorem are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [the dilation test](audits/bridge-cost.md),
 [BridgeCost](MatrixMortality/BridgeCost.lean) proves the
 shift invariance, diagonal and reciprocal bounds on weighted

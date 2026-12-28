@@ -770,9 +770,13 @@ for primitive n modulo p = |r|. What is the least e? In particular,
 can a real band exist at n = 2, r = 3, e = 1 with no initial reserve?
 [D2-D40](SALVAGE.md#d2-d40-ternary-reserve) reaches e = 2 in
 signed base three for n prime to three except when ν = v₃(n+1) ≥ 6
-and the unit part lies in six classes modulo 729. The finite table
-forgets the middle signs. Can a second group of trits, beginning
-at position 2ν, handle n = 2·3^ν−1 uniformly in ν?
+and the unit part lies in six classes modulo 729. [D2-D74](SALVAGE.md#d2-d74-ternary-relay)
+decides n = −1 ± (1+r)r^ν for both signs of r, and
+n ≡ −1 + 2(−3)^ν modulo 3^(2ν) for r = −3. For the price used
+at 4·3^ν−1 the trit at 2ν can force the first step.
+At 2·3^ν−1 with r = 3 the same charge per sign change leaves
+long runs expensive. Can one keep a bounded set of rival carries
+with a price depending on the spacings of changes?
 [D2-D42](SALVAGE.md#d2-d42-ternary-landing) lets the reserve grow
 with the number of divisions. It decides e = 1 for |n| ≤ 32
 prime to three, for either sign of the radix and even for words
