@@ -234,6 +234,11 @@
     },
     {
       "kind": "result",
+      "source": "one_stack.html",
+      "route": "matrix_mortality/one_stack"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

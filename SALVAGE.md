@@ -594,6 +594,7 @@ file owns the mathematical stock.
 | [`D2-D76`](#d2-d76-undoing-the-cuts) | decidable stratum | high comparison decided under overlap; subexponential witness length for all strictly positive height-controlled pairs with no common eigenline | audited; two-prime base inequalities formalized | active |
 | [`D2-D77`](#d2-d77-nine-progressions) | orbit theorem | at numerator four, nine progressions classify positive targets with finite predecessor sets and regular hit languages from one | audited; odd-over-odd orbit formalized | active |
 | [`D2-D78`](#d2-d78-the-cost-of-one-miss) | decidable stratum | under real transitivity, one residue false positive forces a superquadratic number of local misses in every window | audited; finite labels and counting formalized | active |
+| [`D2-D79`](#d2-d79-one-prime-and-one-stack) | decidable stratum | one prime part dominating primitive norm gives a deterministic stack; all hits at multiplier one need not give a parabolic | audited; stack and dyadic rigidity formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26084,6 +26085,26 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/local-defect.md),
   [Lean](MatrixMortality/TwoEnds.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/local_defect/#result).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D79: One prime and one stack
+
+- Kind: decidable stratum and counterexample.
+- Evidence: audited; dyadic descent and stabilizer, abstract stack
+  update and cache correctness formalized.
+- Disposition: active.
+- Scope: any finite alphabet of invertible rational projectivities
+  when one prime part of the primitive determinant bounds the norm
+  up to a constant on all products. Regular constraints allowed.
+- Use: surviving frames divide fully from one end. Doubling and
+  (x−1)/(x+1) give every trip with multiplier one but no parabolic.
+  Within their group the density-one implication of D2-D78 holds.
+- Next: synchronize several discrete projections; decide the two
+  point-table searches when height control fails on long runs.
+- Artifacts: [proof](audits/one-stack.md),
+  [dyadic group](MatrixMortality/HalfTurn.lean),
+  [stack](MatrixMortality/OrbitStack.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/one_stack/#result).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

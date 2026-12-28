@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Prime and One Stack">
+  <meta property="og:type" content="article">
+  <title>One Prime and One Stack | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Prime and One Stack</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>A whole orbit can be easy even when the cheapest matrices are huge.</strong>
+      <p>Two rational Möbius maps connect every pair of rational points with multiplier one, yet their group has no parabolic. Some trips require a determinant with quadratically many bits in the input length. More generally, if the norm of every primitive product is bounded by a constant times the part of its determinant at one fixed prime, one stack recognizes all the words between any two points. This decides reachability under regular constraints, including the unrestricted case of planar mortality with two invertible letters and one rank-one letter. It does not test the norm hypothesis.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#cost">Two costs for a trip</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">All trips without a translation</a></li>
+        <li><a href="#bits">The price of a near power of two</a></li>
+        <li><a href="#stack">What to remember on a long excursion</a></li>
+        <li><a href="#density">No exceptional orbit in this group</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Related:</b> <a href="/math/matrix_mortality/local_hits/#result">local hits</a>, <a href="/math/matrix_mortality/local_defect/#result">counting misses</a> and <a href="/math/matrix_mortality/closed_cones/#result">height control</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="cost">Two costs for a trip<a class="fragment-link" href="#cost" aria-label="Link to this section">#</a></h3>
+          <p>Write a rational point as a column of two coprime integers, numerator over denominator. Infinity has denominator zero. We can apply an integer matrix and then divide the output by the common factor of its entries.</p>
+          <p>For a word in our maps, clear the denominators of its product and divide out the common factor of <em>all four entries</em>. The resulting primitive matrix is unique up to sign. One cost of the word is the absolute determinant of this matrix. Another quantity, the multiplier, is its signed determinant divided by the square of the common factor removed from the output column. Multipliers multiply along trips, even if we normalize at every step.</p>
+          <p>A parabolic is a nonidentity map with a repeated fixed point. For rational matrices that point is rational. In a chart putting it at infinity the map is a translation.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">All trips without a translation<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Allow just these two moves:</p>
+          <div class="formula"><math display="block"><mi>D</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>,</mo><mspace width="2em"/><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>.</mo></math></div>
+          <p>Two turns give negative reciprocal, four give the identity. Between two negative reciprocals doubling becomes halving. We have both inverses.</p>
+          <p>Now reduce any fraction. Halve an even entry. If both entries are odd, replace them by half their difference and half their sum, using the turn. The new sum of absolute values is just the old maximum. Off the axes we always make progress, so we reach an axis and can turn it to infinity. Reverse the procedure for the target.</p>
+          <p>Why is there no parabolic? Write halving as a separate move and push all negative reciprocals to the beginning, interchanging doubling and halving as necessary. Cancel opposite moves and replace any two consecutive turns by a negative reciprocal. Continue until neither operation applies.</p>
+          <p>Start at infinity. The first remaining turn leaves the axes with two odd entries. Between turns we double the same entry one or more times. The next turn again gives two odd entries. Neither can be zero. Thus a return to infinity can only be a power of doubling. No translation. Since all points communicate by invertible moves, this rules out parabolics everywhere.</p>
+          <p>At infinity we can adjust the multiplier by any power of two. Every trip has multiplier a power of two, so we can insist on multiplier one for every pair.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="bits">The price of a near power of two<a class="fragment-link" href="#bits" aria-label="Link to this section">#</a></h3>
+          <p>In a reduced spelling, each doubling, halving or turn contributes a factor of two to the primitive determinant. There is no cancellation: modulo two these three matrices have rank one, and exactly the forbidden adjacencies multiply to zero. A product of rank-one matrices stays nonzero if all the adjacent products do.</p>
+          <p>Read a nonaxis target backwards. An even numerator forces doubling last; an even denominator forces halving. Two odd entries force a turn. So we know the minimum cost exactly.</p>
+          <p>For instance, start undoing a trip from infinity to <math><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mn>1</mn></math>. The inverse turn gives the following absolute entries:</p>
+          <div class="formula"><math display="block"><mo>(</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>,</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>.</mo></math></div>
+          <p>For <math><mi>n</mi><mo>≥</mo><mn>2</mn></math> it takes another <math><mi>n</mi><mo>−</mo><mn>1</mn></math> steps just to get back to the same problem one exponent lower. The signs and order do not affect the count. Three steps handle the base case of three. The minimum determinant is therefore</p>
+          <div class="formula"><math display="block"><msup><mn>2</mn><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn><mo>+</mo><mn>2</mn></mrow></msup><mo>.</mo></math></div>
+          <p>Quadratically many bits always suffice. Each inverse turn cuts Euclidean length by a factor of <math><msqrt><mn>2</mn></msqrt></math>, and each run of halvings is at most linear in the bit length.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="stack">What to remember on a long excursion<a class="fragment-link" href="#stack" aria-label="Link to this section">#</a></h3>
+          <p>For any finite alphabet of invertible rational projectivities, measure distance by the exponent of one prime in the primitive determinant. Suppose every primitive product has Euclidean operator norm at most a fixed constant times that prime power. The reduced spellings above give this bound at two: the norm of each remaining move is at most two.</p>
+          <p>Split each letter into steps of distance zero or one. At distance zero only finitely many products are possible, by the norm bound. We can find them by closing a table under concatenation and wrapping a known entry between two steps of distance one that cancel.</p>
+          <p>Read the walk with a stack of unmatched steps and keep the zero-distance word since the last step as a single matrix. Each new step of distance one either undoes the last unmatched step or adds another. The same rank-one calculation as before ensures that the stack length is the distance of the product.</p>
+          <p>Save the current fraction on each push. If it gets too large, record overflow. A pop restores the previous record and combines the cancelled excursion into a zero-distance matrix. Why can we afford to forget the large points?</p>
+          <p>Look at the steps still on the stack at the end. Cut the walk just after any such step. The two distances add, so multiplication across the cut loses nothing at the chosen prime. Either the first part applied to the source or the inverse of the second applied to the target divides out the entire corresponding prime power. Otherwise both maps out of the middle would kill the middle column modulo the prime, forcing cancellation across the cut. Full division pays for the norm bound. Thus every surviving fraction fits a fixed multiple of the larger endpoint height.</p>
+          <p>This gives a deterministic pushdown automaton: finite control, one stack over a finite alphabet. We may require the word to follow any finite automaton too. In the doubling and turn group this test is polynomial in input bits: route the endpoints through infinity and use one fixed stack machine for returns there.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="density">No exceptional orbit in this group<a class="fragment-link" href="#density" aria-label="Link to this section">#</a></h3>
+          <p>Take any two letters in the doubling and turn group. Assume real transitivity: from any open arc some point can reach any other open arc. Fix a positive modulus. If almost all pairs with equal primitive residues up to sign in one window of departure and arrival arcs have a hit, then every such residue match works everywhere. The proportion may tend to one along just a sequence of increasing height cutoffs.</p>
+          <p>Here every bounded distance at two allows only finitely many group elements. The <a href="/math/matrix_mortality/local_defect/#result">analysis of local misses</a> forces inverses, and a cut by the three image lines modulo two gives finite index. Each orbit is then too large to hide among the exceptions.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/one-stack.md">full argument</a> includes the stopping test without a supplied prime or norm constant, a spectral formulation, the complexity bound and the density theorem. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/HalfTurn.lean">axis descent and stabilizer</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/OrbitStack.lean">stack invariant and overflow rule</a> for an abstract distance. Their application, the finite searches and the global conclusions are paper proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

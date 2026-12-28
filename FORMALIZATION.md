@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one prime and one stack](audits/one-stack.md),
+[HalfTurn](MatrixMortality/HalfTurn.lean) verifies the determinant
+sign, descent to infinity and preservation of zero on returns there.
+[OrbitStack](MatrixMortality/OrbitStack.lean) verifies the stack
+update and that overflows do not lose any word whose additive cuts
+fit. The distance laws for projective matrices, finite tables,
+determinant costs, decision and density results are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [the cost of one miss](audits/local-defect.md),
 [TwoEnds](MatrixMortality/TwoEnds.lean) checks splicing opposite
 resets around a free word, propagation through a finite permutation

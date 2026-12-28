@@ -477,9 +477,9 @@ affine returns nor a rotation. Almost all compatible pairs in two
 real arcs and one trip back suffice if the hits have bounded
 primitive determinant. The very same bound then works globally.
 For inverses only the multiplier (determinant divided by squared
-content on the input) must range over a finite list. Does a group
-with **full valuation rank** at a rational point and almost all
-local hits have to contain a parabolic? For arbitrary hits, can
+content on the input) must range over a finite list. Full valuation rank
+does **not** force a parabolic, even with all hits (D2-D79).
+For arbitrary hits, can
 we bound the multiplier cost of gaps closing a circuit?
 
 [D2-D78](audits/local-defect.md) drops all cost bounds under real
@@ -490,8 +490,17 @@ a proper monoid already gives every approximation the graph
 allows, from each fixed source. Read the one-way primes from
 opposite ends, then adjust the input by powers of a single
 letter. Can density one still leave an exceptional rational
-orbit? Look for split stabilizers on the large orbit with
-parabolic-free action on the exceptions.
+orbit? Rule out an exceptional orbit even when rational points
+have different stabilizer ranks.
+
+[D2-D79](audits/one-stack.md) gives all hits at multiplier one,
+no parabolic, for doubling and the turn (x−1)/(x+1). Inside this
+group density one suffices in D2-D78. Even regular control with
+an arbitrary alphabet in this group is decidable in bit-polynomial
+time. More generally one stack handles every alphabet whose
+primitive norm is bounded by a constant times one prime part
+of the determinant. Can we synchronize the additive cuts of
+several primes when no one place dominates?
 
 [D2-S48](SALVAGE.md#d2-s48-one-reversible-orbit) separates
 reversibility on points from reversibility of matrices. They

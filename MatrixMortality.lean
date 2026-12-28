@@ -212,6 +212,8 @@ import MatrixMortality.CuspLoop
 import MatrixMortality.CuspCut
 import MatrixMortality.LocalHits
 import MatrixMortality.TwoEnds
+import MatrixMortality.HalfTurn
+import MatrixMortality.OrbitStack
 import MatrixMortality.ShearCut
 import MatrixMortality.ShearPath
 import MatrixMortality.ShearLane

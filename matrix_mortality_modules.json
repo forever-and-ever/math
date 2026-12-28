@@ -947,6 +947,22 @@
       "relations": []
     },
     {
+      "id": "mm/one-stack",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Prime and One Stack",
+      "summary": "A norm bound by one prime part of the primitive determinant gives deterministic context-free hit languages. Doubling and a turn give every trip at multiplier one without a parabolic.",
+      "href": "/math/matrix_mortality/one_stack/#result",
+      "requires": [
+        "mm/closed-cones",
+        "mm/local-defect"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -1989,6 +2005,7 @@
         "mm/ordinary-windows",
         "mm/local-hits",
         "mm/local-defect",
+        "mm/one-stack",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",
