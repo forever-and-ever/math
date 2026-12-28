@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Nine Intervals Without a Square">
+  <meta property="og:type" content="article">
+  <title>Nine Intervals Without a Square | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Nine Intervals Without a Square</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a piece return without ever repeating a whole pattern?</strong>
+      <p>An interval exchange cuts a line segment into pieces and rearranges them by translation. Record the piece under one moving point. In the example below no nonempty block ever occurs twice in a row, from any starting point. All eight internal cuts are genuine jumps with infinite, pairwise disjoint backward orbits. This answers a question of Boshernitzan negatively. For every <math><mi>d</mi><mo>≥</mo><mn>18</mn></math> a related construction on <math><mi>d</mi></math> pieces makes the largest fractional repeat of order <math><mn>1</mn><mo>/</mo><mi>d</mi></math> beyond a single copy.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#question">When a pattern comes back</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">An exchange of nine intervals</a></li>
+        <li><a href="#gap">The gap that a square would need</a></li>
+        <li><a href="#many">How little can repeat?</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proofs and scope</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><a href="/math/interval_exchanges/">Interval exchanges</a> · <a href="https://github.com/forever-and-ever/math/blob/main/audits/nine-intervals.md">Full proof</a></p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="question">When a pattern comes back<a class="fragment-link" href="#question" aria-label="Link to this section">#</a></h3>
+          <p>Start at a point, write down its letter, then move it along with its interval. Repeat using the original cuts. A <strong>square</strong> means two consecutive copies of the same nonempty block. For instance, <samp>213213</samp> is a square. Repeated letters with a gap in between are harmless.</p>
+          <p>Use the convention <math><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>, so a cut belongs to the piece on its right. Keane’s infinite distinct orbit condition says that the backward orbits of the internal cuts are infinite and disjoint. Equivalently, no positive iterate takes an internal cut to an internal cut. For such an exchange every orbit is dense, so every finite pattern that occurs keeps coming back. Must infinitely many different squares occur?</p>
+          <p>The distinction between a return and an immediate repeat is the question <a href="https://doi.org/10.5802/aif.2901">Ferenczi attributes to Boshernitzan</a>. We use a different letter for each piece and insist that the translation actually change at every cut.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">An exchange of nine intervals<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>α</mi><mo>=</mo><mo>(</mo><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></math>. Cut <math><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> at the following left endpoints. The right endpoint is the next entry, or one for the last piece. In each row move the point by <math><mi>n</mi><mi>α</mi><mo>−</mo><mi>k</mi></math>.</p>
+          <table>
+          <thead><tr><th>Letter</th><th>Left end</th><th><math><mi>n</mi></math></th><th><math><mi>k</mi></math></th><th>New position</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td><math><mn>0</mn></math></td><td>4</td><td>2</td><td>5</td></tr>
+          <tr><th scope="row">2</th><td><math><mn>2</mn><mo>−</mo><mn>3</mn><mi>α</mi></math></td><td>14</td><td>8</td><td>8</td></tr>
+          <tr><th scope="row">3</th><td><math><mn>7</mn><mo>−</mo><mn>11</mn><mi>α</mi></math></td><td>16</td><td>10</td><td>2</td></tr>
+          <tr><th scope="row">4</th><td><math><mn>4</mn><mo>−</mo><mn>6</mn><mi>α</mi></math></td><td>6</td><td>4</td><td>1</td></tr>
+          <tr><th scope="row">5</th><td><math><mn>1</mn><mo>−</mo><mi>α</mi></math></td><td>4</td><td>2</td><td>9</td></tr>
+          <tr><th scope="row">6</th><td><math><mn>3</mn><mo>−</mo><mn>4</mn><mi>α</mi></math></td><td>6</td><td>4</td><td>4</td></tr>
+          <tr><th scope="row">7</th><td><math><mn>2</mn><mo>−</mo><mn>2</mn><mi>α</mi></math></td><td>12</td><td>8</td><td>3</td></tr>
+          <tr><th scope="row">8</th><td><math><mn>7</mn><mo>−</mo><mn>10</mn><mi>α</mi></math></td><td>16</td><td>10</td><td>7</td></tr>
+          <tr><th scope="row">9</th><td><math><mn>4</mn><mo>−</mo><mn>5</mn><mi>α</mi></math></td><td>6</td><td>4</td><td>6</td></tr>
+          </tbody>
+          </table>
+          <p>Read the new order from left to right: <samp>437619825</samp>. The translated pieces fit exactly. Every internal cut starts with a negative coefficient of <math><mi>α</mi></math>. Its first move makes that coefficient nonnegative, and every further move increases it. Irrationality prevents a return to any internal cut.</p>
+          <p>The trick is to think of one move as <math><mi>n</mi></math> small steps, each adding <math><mi>α</mi></math> and subtracting one if necessary. Every point in a given piece wraps around at exactly the same steps. For example, on the first piece the wrap bits are <samp>0101</samp>. To check each row, shift the piece by <math><mi>j</mi><mi>α</mi></math> for <math><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>n</mi></math>. No integer lies in the interior.</p>
+          <p>One way to discover the pieces is to carry a square whose corners are numbered. Reflect it on a step without a wrap and turn it a quarter turn on a wrap. Stop when the square is back in its starting position, labels included. This forces both counts to be even. Unlike just counting the two parities, the two instructions distinguish the order in which they occur.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="gap">The gap that a square would need<a class="fragment-link" href="#gap" aria-label="Link to this section">#</a></h3>
+          <p>Suppose two copies of a block start at <math><mi>x</mi></math> and <math><mi>y</mi></math>. One copy lasts <math><mn>2</mn><mi>m</mi></math> small steps and wraps <math><mn>2</mn><mi>t</mi></math> times. So the points are separated by at least twice the distance of <math><mi>m</mi><mi>α</mi></math> to the nearest integer:</p>
+          <div class="formula"><math display="block"><mo>|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo>|</mo><mo>=</mo><mn>2</mn><mo>|</mo><mi>m</mi><mi>α</mi><mo>−</mo><mi>t</mi><mo>|</mo><mo>≥</mo><mn>2</mn><mo>‖</mo><mi>m</mi><mi>α</mi><mo>‖</mo><mo>.</mo></math></div>
+          <p>But in those <math><mn>2</mn><mi>m</mi></math> steps the points never disagree about wrapping. Thus the arc between them on the line cannot contain any of the points <math><mo>−</mo><mi>j</mi><mi>α</mi></math> modulo one for <math><mn>0</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mn>2</mn><mi>m</mi></math>. Denote the largest circular gap between the first <math><mi>l</mi></math> such points by <math><mi>G</mi><mo>(</mo><mi>l</mi><mo>)</mo></math>. The contradiction is</p>
+          <div class="formula"><math display="block"><mo>|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo>|</mo><mo>≤</mo><mi>G</mi><mo>(</mo><mn>2</mn><mi>m</mi><mo>)</mo><mo>&lt;</mo><mn>2</mn><mo>‖</mo><mi>m</mi><mi>α</mi><mo>‖</mo><mo>.</mo></math></div>
+          <p>Here is why the last inequality is strict. Start with <math><mi>a</mi><mo>=</mo><mi>b</mi><mo>=</mo><mn>1</mn></math> and errors <math><mi>u</mi><mo>=</mo><mi>α</mi></math> and <math><mi>v</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>α</mi></math>. Keep <math><mi>a</mi><mi>α</mi><mo>−</mo><mi>A</mi><mo>=</mo><mi>u</mi></math> and <math><mi>B</mi><mo>−</mo><mi>b</mi><mi>α</mi><mo>=</mo><mi>v</mi></math> for integers <math><mi>A</mi><mo>,</mo><mi>B</mi></math>. Replace the denominator with larger error by <math><mi>a</mi><mo>+</mo><mi>b</mi></math>, adding the numerators too. Its error becomes the difference. The smaller error is always <math><mi>α</mi></math> times the larger, and <math><mi>a</mi><mi>v</mi><mo>+</mo><mi>b</mi><mi>u</mi><mo>=</mo><mn>1</mn></math>.</p>
+          <p>Stop when <math><mi>a</mi><mo>,</mo><mi>b</mi><mo>≤</mo><mi>m</mi><mo>&lt;</mo><mi>a</mi><mo>+</mo><mi>b</mi></math>. No integer <math><mi>t</mi></math> can give an error <math><mi>e</mi><mo>=</mo><mi>m</mi><mi>α</mi><mo>−</mo><mi>t</mi></math> smaller in absolute value than both errors. Otherwise <math><mi>m</mi><mi>v</mi><mo>+</mo><mi>b</mi><mi>e</mi></math> and <math><mi>m</mi><mi>u</mi><mo>−</mo><mi>a</mi><mi>e</mi></math> would be positive integers. Multiplying them by <math><mi>a</mi></math> and <math><mi>b</mi></math> and adding would give <math><mi>m</mi><mo>≥</mo><mi>a</mi><mo>+</mo><mi>b</mi></math>.</p>
+          <p>For the spacing, reflect the circle to use positive multiples. From each of the first <math><mi>a</mi><mo>+</mo><mi>b</mi></math> indices take a step of <math><mi>a</mi></math> if the index is below <math><mi>b</mi></math>, and a step of <math><mo>−</mo><mi>b</mi></math> otherwise. This always finds another point at most the larger error clockwise. That error is less than twice the smaller one.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="many">How little can repeat?<a class="fragment-link" href="#many" aria-label="Link to this section">#</a></h3>
+          <p>Compare a sequence with itself shifted by <math><mi>p</mi></math> places. If the next <math><mi>h</mi></math> letters agree, the corresponding block has repetition exponent <math><mn>1</mn><mo>+</mo><mi>h</mi><mo>/</mo><mi>p</mi></math>. With <math><mi>d</mi></math> intervals there are at most <math><mo>(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>h</mi><mo>+</mo><mn>1</mn></math> different blocks of length <math><mi>h</mi></math>: a starting point can change its block only at one of the first <math><mi>h</mi></math> pullbacks of a cut. Two of one more consecutive starts agree. Letting <math><mi>h</mi></math> grow shows that the supremum of <math><mi>h</mi><mo>/</mo><mi>p</mi></math> is at least <math><mn>1</mn><mo>/</mo><mo>(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo>)</mo></math>.</p>
+          <p>For <strong>every</strong> <math><mi>d</mi><mo>≥</mo><mn>18</mn></math> we can avoid all squares and make <math><mi>h</mi><mo>/</mo><mi>p</mi><mo>&lt;</mo><mn>48</mn><mo>/</mo><mo>(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo>)</mo></math> throughout. Use four copies of the golden rotation and make each mark on the circle a jump on all four copies. The jumps shuffle the copies, but the motion projected to the circle remains the rotation.</p>
+          <p>To place <math><msup><mi>n</mi><mn>2</mn></msup></math> marks, lift <math><mi>n</mi></math> consecutive rotation points through multiplication by <math><mi>n</mi></math> on the circle and translate the set away from the orbit of zero. Then the marks and their first <math><mi>h</mi><mo>−</mo><mn>1</mn></math> backward translates give all lifts of <math><mi>n</mi><mi>h</mi></math> consecutive rotation points. Agreement for <math><mi>h</mi></math> steps means the short arc between the projected starts avoids this whole set in its interior. Hence</p>
+          <div class="formula"><math display="block"><mo>‖</mo><mi>p</mi><mi>α</mi><mo>‖</mo><mo>≤</mo><mi>G</mi><mo>(</mo><mi>n</mi><mi>h</mi><mo>)</mo><mo>/</mo><mi>n</mi><mo>.</mo></math></div>
+          <p>For <math><mi>n</mi><mo>≥</mo><mn>2</mn></math> the gap inequality rules out <math><mi>h</mi><mo>≥</mo><mi>p</mi></math>. The same two errors give <math><mi>G</mi><mo>(</mo><mi>l</mi><mo>)</mo><mo>&lt;</mo><mn>2</mn><mo>/</mo><mi>l</mi></math> and <math><mi>p</mi><mo>‖</mo><mi>p</mi><mi>α</mi><mo>‖</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mi>α</mi></math>. The <a href="https://github.com/forever-and-ever/math/blob/main/audits/nine-intervals.md#3-all-large-numbers-of-intervals">four-copy construction</a> adjusts the sheet permutations and adds marks to reach each requested piece count.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proofs and scope<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Squareless.lean">golden rotation obstruction</a> and the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/NineExchange.lean">nine-piece counterexample</a>, including the cuts, bijection and all orbit lengths. The large-alphabet estimate is a paper proof. The least number of genuine pieces is not determined here.</p>
+          <p><a href="https://doi.org/10.5802/aif.2901">Ferenczi, §4.2 and p. 2000</a> gives the question and a positive result for four intervals with an alternation hypothesis. <a href="https://hexagonmath.org/pdf/2612.02229v1#page=3">Hughes, Proposition 5 and Corollary 18</a> gives a related five-letter square-free word by dividing one of three exchange pieces into three labels with the same translation.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

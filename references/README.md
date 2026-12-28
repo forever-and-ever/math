@@ -176,6 +176,14 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [Rote25](rote-2025-fixed-pfa-emptiness.md) | peer-reviewed MFCS 2025 | Fixed probabilistic automata bounds; diagnosis of Neary's terminal flaw and long-block proposal |
 | [FHS18](forster-heiter-smolka-2018-pcp-reductions-coq.md) | peer-reviewed ITP 2018; Coq artifact | Certified generic TM-to-PCP reduction chain and proof-engineering precedent; does not preserve a four-generator source bound |
 
+## Interval exchanges
+
+| Key | Status | Scope |
+| --- | --- | --- |
+| [Fer14](ferenczi-2014-self-dual.md) | peer-reviewed AIF; metadata only | Boshernitzan's repetition question, four intervals with alternate discontinuities |
+| [FZ23](ferenczi-zamboni-2023-clustering.md) | arXiv v1; CC BY | Clustering and squares on three letters |
+| [Hughes26](hughes-2026-badkobeh-ochem.md) | Hexagon v1 preprint; CC BY | Square-free five-letter refinement of a three-interval exchange |
+
 ## Quantum channels, mixing and matrix dynamics
 
 | Key | Status | Work |

@@ -206,6 +206,13 @@ local lengths in D2-D20 be absorbed
 into the gap argument? A compact letter can charge according to
 a gap's residue rather than its length.
 
+[D2-S62](audits/nine-intervals.md#4-a-use-of-squares-in-matrix-products)
+forces a unit root on a calibrated loop with integral inverse
+if two copies have enough common continuation. Ordering pasts
+against futures is not enough to force the repetition: a
+nine-interval exchange has none. For the nonadditive case try
+using the actual prime weights to restrict the orderings.
+
 [D2-D65](audits/closed-cones.md) extends the equivalence to
 closed multicones, and separately to a real irrational rotation
 word without a mixed identity. [D2-D81](audits/finite-gaps.md)

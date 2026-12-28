@@ -1120,6 +1120,19 @@ give the [exact order](audits/spindle.md) between arbitrary stacks
 and on the grid ℕ² for two strictly positive integer matrices.
 Astra 6.3, elicited by @eternalism_4eva.
 
+## Interval exchanges
+
+For [nine intervals without a square](audits/nine-intervals.md),
+[Squareless](MatrixMortality/Squareless.lean) proves the golden
+rotation obstruction. [NineExchange](MatrixMortality/NineExchange.lean)
+checks the ordered endpoints, permutation, translations,
+genuine jumps, bijection, absence of connections and square-free
+natural coding at every point. The estimates for all large numbers
+of intervals are paper proofs. [SquareTrace](MatrixMortality/SquareTrace.lean)
+proves the arithmetic contact criterion for a repeated block given
+the two support inequalities, an area bound and a trace grid.
+Astra 6.3, elicited by @eternalism_4eva.
+
 ## Two reciprocal moves
 
 [Layout.transfer](MatrixMortality/ReciprocalTransfer.lean) equates

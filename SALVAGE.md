@@ -616,6 +616,7 @@ file owns the mathematical stock.
 | [`D2-O29`](#d2-o29-forced-peak) | obstruction | two fixed determinant-seven letters force a unique word whose middle height exceeds both endpoint heights by an exponential factor | formalized | active |
 | [`D2-S60`](#d2-s60-a-real-bridge) | structure theorem | an attractor-to-repeller passage forces a group, dense real orbits or a dilation and a shifted reciprocal | audited; circuit and parabolic estimates formalized | active |
 | [`D2-S61`](#d2-s61-three-ticks) | structure theorem | two independent returns and a repeatable comparison on a translation and a reciprocal | audited; return language and shot formalized | active |
+| [`D2-S62`](#d2-s62-nine-intervals-without-a-square) | structure theorem | a square-free interval exchange and a unit contact criterion | formalized example; audited asymptotic bound | graduated |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
@@ -26510,6 +26511,27 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Artifacts: [proof](audits/three-tick.md),
   [language](MatrixMortality/ParabolicDial.lean),
   [incidence](MatrixMortality/DialLatch.lean).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S62: Nine intervals without a square
+
+- Kind: structure theorem.
+- Evidence: formalized nine-interval counterexample; audited
+  quantitative extension and matrix consequence.
+- Disposition: graduated.
+- Scope: natural codings of interval exchanges with genuine
+  jumps and Keane's infinite distinct orbit condition. No square
+  for an explicit exchange on nine intervals. For d ≥ 18 one
+  can attain critical exponent at most 1 + 48/(d−1).
+- Use: for positive graph products with integral loop inverses,
+  a square with enough common continuation forces a unit root
+  under the transport and support hypotheses. An exchange
+  description alone cannot provide it.
+- Next: determine the smallest number of genuine pieces.
+- Artifacts: [proof](audits/nine-intervals.md),
+  [rotation](MatrixMortality/Squareless.lean),
+  [exchange](MatrixMortality/NineExchange.lean),
+  [trace](MatrixMortality/SquareTrace.lean).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O39: Minimum lag

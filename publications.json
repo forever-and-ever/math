@@ -533,6 +533,16 @@
       "kind": "result",
       "source": "positive_boundedness.html",
       "route": "matrix_dynamics/boundedness"
+    },
+    {
+      "kind": "collection",
+      "source": "interval_exchanges.html",
+      "route": "interval_exchanges"
+    },
+    {
+      "kind": "result",
+      "source": "nine_intervals.html",
+      "route": "interval_exchanges/squares"
     }
   ],
   "redirects": [
