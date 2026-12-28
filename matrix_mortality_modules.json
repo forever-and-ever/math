@@ -963,6 +963,21 @@
       "relations": []
     },
     {
+      "id": "mm/shared-cut",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Cut for All Discrete Places",
+      "summary": "Consistent spectral comparisons on a nonelementary rational group give a bounded-height witness for every hit. At any discrete finite prime one stack suffices even under regular constraints.",
+      "href": "/math/matrix_mortality/shared_cut/#result",
+      "requires": [
+        "mm/one-stack"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2006,6 +2021,7 @@
         "mm/local-hits",
         "mm/local-defect",
         "mm/one-stack",
+        "mm/shared-cut",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

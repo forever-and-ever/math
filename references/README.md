@@ -83,6 +83,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [WSS26III](wingsyuyi-satori-2026-short-relations.md) | GitHub v1.0.0 preprint | Signed continuants, syllable lengths and forced subwords near the Riley boundary |
 | [Wang26IV](wang-2026-arithmeticity-two-parabolic.md) | Hexagon v1 preprint | Claims congruence subgroup classification for dense rational groups with a unipotent; signed, not positive, generation |
 | [JS22](jacques-short-2022-hyperbolic-semigroups.md) | peer-reviewed IMRN; metadata only | Semidiscreteness and inverse freedom of pairs of orientation-preserving real Möbius maps |
+| [MIT24](mit-2024-fuchsian-groups.md) | MIT 18.786, problem set; metadata only | Periodic boundary curves in the proof of finite-sidedness for a Fuchsian group |
 | [LR02](long-reid-2002-pseudomodular-surfaces.md) | peer-reviewed J. Reine Angew. Math.; metadata only | Denominator descent by cusp intervals; requires control of translations |
 | [Kravatskiy26](kravatskiy-2026-abcd-mortality.md) | online note; metadata only | Fixed-order four-power zero products over algebraic 2 × 2 matrices, not arbitrary words |
 | [HK66](ho-kalman-1966-minimal-realization.md) | peer-reviewed Regelungstechnik 1966; metadata-only local record | Minimal realization of a matrix sequence by the rank of its block Hankel matrix; context for the return realizations of `M₉(2)` and `M₈(2)` |

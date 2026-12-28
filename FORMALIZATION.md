@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one cut for all discrete places](audits/shared-cut.md),
+[SharedCut](MatrixMortality/SharedCut.lean) verifies the sum-norm
+product inequality, the height estimate at a cut and the crossing
+of a tree cut by any chain of bounded jumps. Discreteness tests,
+the real chain, sign propagation, synchronization and the group
+orbit algorithms are paper proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one prime and one stack](audits/one-stack.md),
 [HalfTurn](MatrixMortality/HalfTurn.lean) verifies the determinant
 sign, descent to infinity and preservation of zero on returns there.

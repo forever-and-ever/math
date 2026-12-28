@@ -595,6 +595,7 @@ file owns the mathematical stock.
 | [`D2-D77`](#d2-d77-nine-progressions) | orbit theorem | at numerator four, nine progressions classify positive targets with finite predecessor sets and regular hit languages from one | audited; odd-over-odd orbit formalized | active |
 | [`D2-D78`](#d2-d78-the-cost-of-one-miss) | decidable stratum | under real transitivity, one residue false positive forces a superquadratic number of local misses in every window | audited; finite labels and counting formalized | active |
 | [`D2-D79`](#d2-d79-one-prime-and-one-stack) | decidable stratum | one prime part dominating primitive norm gives a deterministic stack; all hits at multiplier one need not give a parabolic | audited; stack and dyadic rigidity formalized | active |
+| [`D2-D80`](#d2-d80-one-cut-for-all-discrete-places) | decidable stratum | consistent rational group orbits; deterministic context-free hit languages at a discrete finite prime | audited; shared cut and height inequalities formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26105,6 +26106,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   [dyadic group](MatrixMortality/HalfTurn.lean),
   [stack](MatrixMortality/OrbitStack.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/one_stack/#result).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D80: One cut for all discrete places
+
+- Kind: group orbit algorithm.
+- Evidence: audited; integer height estimate and tree crossing
+  formalized.
+- Disposition: active.
+- Scope: finitely generated rational projective groups without
+  finite complex orbits, consistent on all group elements.
+  Regular restrictions allowed if any prime is discrete.
+- Use: all discrete places can share one cut. A chain near a
+  second geodesic must cross the first, and a finite ball
+  transports that proximity. Real cusps give translation jumps.
+- Next: remove consistency for a finite-order pair. Can opposite
+  inequalities force a witness longer than every bounded search
+  on the two rays?
+- Artifacts: [proof](audits/shared-cut.md),
+  [Lean](MatrixMortality/SharedCut.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/shared_cut/#result).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

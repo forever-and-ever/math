@@ -239,6 +239,11 @@
     },
     {
       "kind": "result",
+      "source": "shared_cut.html",
+      "route": "matrix_mortality/shared_cut"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

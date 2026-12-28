@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Cut for All Discrete Places">
+  <meta property="og:type" content="article">
+  <title>One Cut for All Discrete Places | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Cut for All Discrete Places</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>If the primes disagree about where to cut a word, do we need a separate stack for each?</strong>
+      <p>No, under a consistency condition on the real and prime growth rates. For a finitely generated group of rational Möbius maps with no finite orbit on the complex projective line, consistent comparisons give a rational point orbit algorithm. Some successful word stays at heights bounded by a constant times the larger endpoint height. At a single discrete finite prime, one stack suffices even with regular restrictions. The comparisons are a promise on the group, not just on its generators.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#steps">How a prime measures a walk</a></li>
+        <li><a href="#comparison">Compare rates on closed walks</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One path suffices</a></li>
+        <li><a href="#shared">The same cut in different trees</a></li>
+        <li><a href="#real">The real place</a></li>
+        <li><a href="#seventy">Three primes, none dominant</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and verification</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/one_stack/#stack">one stack</a> and the <a href="/math/matrix_mortality/closed_cones/#result">spectral comparisons</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="steps">How a prime measures a walk<a class="fragment-link" href="#steps" aria-label="Link to this section">#</a></h3>
+          <p>Clear denominators in a product of matrices and divide all four entries by their common factor. At a prime, count the exponent of that prime in the resulting determinant. The count is a distance. When joining two parts of a walk, add their distances and subtract twice the exponent lost by dividing out the new common factor.</p>
+          <p>This distance comes from a tree. The root is the standard lattice, its neighbours correspond to lines modulo the prime, and each successive level lifts a line to one higher precision. A group element marks the lattice obtained by applying its inverse to the standard lattice. Many elements can mark the same vertex.</p>
+          <p>Call the group <em>discrete at the prime</em> if every bounded distance from the root allows only finitely many group elements. At such a place, closeness in the tree guarantees that the difference of two group elements is on a finite list. That gives a bound at every other place.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="comparison">Compare rates on closed walks<a class="fragment-link" href="#comparison" aria-label="Link to this section">#</a></h3>
+          <p>For a product <math><mi>A</mi></math> with largest eigenvalue modulus <math><mi>ρ</mi></math>, put</p>
+          <div class="formula"><math display="block"><msub><mi>L</mi><mi>∞</mi></msub><mo>=</mo><mfrac><msup><mi>ρ</mi><mn>2</mn></msup><mrow><mo>|</mo><mi>det</mi><mi>A</mi><mo>|</mo></mrow></mfrac><mo>,</mo><mspace width="1.5em"/><msub><mi>L</mi><mi>p</mi></msub><mo>=</mo><mi>max</mi><mo>(</mo><mn>1</mn><mo>,</mo><msub><mrow><mo>|</mo><mfrac><msup><mrow><mi>tr</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow><mn>2</mn></msup><mrow><mi>det</mi><mi>A</mi></mrow></mfrac><mo>|</mo></mrow><mi>p</mi></msub><mo>)</mo><mo>.</mo></math></div>
+          <p>The logarithms are the asymptotic distances per repetition at the real place and the primes. The prime absolute value uses <math><msub><mrow><mo>|</mo><mi>p</mi><mo>|</mo></mrow><mi>p</mi></msub><mo>=</mo><mn>1</mn><mo>/</mo><mi>p</mi></math>. Only the primes of the original primitive determinants matter.</p>
+          <p>Split these primes into two sides, placing the real factor on the first. Multiply the factors on each side. The comparisons are <em>consistent</em> if for each split one side always wins or ties, over the whole group. Different splits may have different winners.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One path suffices<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Assume consistency and no finite nonempty invariant set of complex lines. Take two rational endpoints. If a group word joins them then one does so with every intermediate height at most a computable constant times the larger endpoint height. Height is the sum of the absolute numerator and denominator in lowest terms, allowing infinity. A finite search decides the orbit problem.</p>
+          <p>This cannot hold for <em>every</em> word: a map with two real eigenvalues of different magnitudes can take a nonfixed point arbitrarily far in height and its inverse can bring it back. The question is which stops we must remember.</p>
+          <p>If the group is discrete at any prime, the bound holds even for words required to follow a given finite automaton, with a constant depending also on that automaton. In fact one deterministic stack recognizes all hits between the two endpoints.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="shared">The same cut in different trees<a class="fragment-link" href="#shared" aria-label="Link to this section">#</a></h3>
+          <p>Choose one discrete prime. Follow a word in its tree, pushing a step when it extends the path and popping when it undoes the last step. A stop that survives is on the straight path between the ends. Choose a cut there.</p>
+          <p>Now go to a second discrete prime and follow the straight path <em>there</em>. Mark group elements near each of its vertices, by taking prefixes of the walk as it passes them. Successive marks differ by one of finitely many elements, by discreteness at the second prime. So the marks also form a chain of bounded jumps in the first tree.</p>
+          <p>That chain must cross the cut. Some mark is a bounded distance from it in the first tree. By discreteness at the first prime the mark is close to it in the second tree too. Thus the cut is near the straight path in both trees. It works for every discrete prime simultaneously.</p>
+          <p>At those primes, the two parts of the word can lose only bounded common factors across the cut. Assign each such prime to an end according to which part does the division. The spectral comparisons give a bound on the middle height from that end or the other. The remaining case needs the real geometry.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="real">The real place<a class="fragment-link" href="#real" aria-label="Link to this section">#</a></h3>
+          <p>A nondiscrete prime cannot force a switch in a strict comparison. When it has any effect at all, we can test on a word with eigenlines that do not exist over that prime’s field. It contributes a factor of one there, but the comparison is strict. This lets us assign the nondiscrete primes to whichever side is needed.</p>
+          <p>If neither end pays alone, an infinite real rotation is impossible and the group is discrete over the reals. Draw the hyperbolic geodesic between the two ends and use the centres of the tiles it crosses. With a discrete prime we can repeat the chain argument. Without one we use the real chain itself, skipping a deep cusp in one jump by a power of a translation.</p>
+          <p>At these cuts the two matrices have little real cancellation. The norm of the raw product is comparable to the product of their norms. The estimates from both ends together now bound the middle height.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="seventy">Three primes, none dominant<a class="fragment-link" href="#seventy" aria-label="Link to this section">#</a></h3>
+          <p>Take</p>
+          <div class="formula"><math display="block"><mi>X</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mo>−</mo><mn>5</mn></mtd><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>9</mn></mtd><mtd><mn>5</mn></mtd></mtr></mtable><mo>]</mo><mo>,</mo><mspace width="2em"/><mi>Y</mi><mo>=</mo><mo>[</mo><mtable><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo><mo>.</mo></math></div>
+          <p>These maps have orders two and three, so both inverses are forward words. In a reduced alternating word every appearance of the first matrix contributes one step at each of two, five and seven. The second preserves the quadratic form <math><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><mi>u</mi><mi>v</mi><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup></math>, and the first increases length in that norm by at most ten.</p>
+          <p>Even the largest prime is less than the square root of seventy. No prime alone can cover the norm growth. But any two have product at least ten. In a split with two primes against the real place and the remaining prime, the pair wins or ties. The other splits are immediate. Thus the same stack handles every pair of endpoints with arbitrary regular control.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and verification<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/shared-cut.md">proof</a> includes the spectral estimates, the prime tests and an effective polygon construction for discrete real actions. The finiteness argument follows <a href="https://math.mit.edu/classes/18.786/2024/ProblemSet2.pdf#page=2">MIT 18.786, Problem Set 2, Problem 2</a>.</p>
+          <p><a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SharedCut.lean">Lean checks</a> the tree crossing and the integer height bound at a cut. The geometry and orbit algorithms are paper proofs. For planar mortality with two invertible letters and one rank-one letter, use the image and kernel of the latter as endpoints. Consistency on the group suffices if the forward words give the group or if some finite prime is discrete.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

@@ -499,8 +499,16 @@ group density one suffices in D2-D78. Even regular control with
 an arbitrary alphabet in this group is decidable in bit-polynomial
 time. More generally one stack handles every alphabet whose
 primitive norm is bounded by a constant times one prime part
-of the determinant. Can we synchronize the additive cuts of
-several primes when no one place dominates?
+of the determinant.
+
+[D2-D80](audits/shared-cut.md) synchronizes all discrete places
+even when no single prime dominates. Consistency on a group
+gives a bounded-height witness whenever any witness exists.
+With a discrete prime this works for all regular constraints
+and one stack recognizes every hit. What if the comparisons
+switch sides even for two generators of finite order? Try
+orders two and three: their finite lengths are proportional,
+but the real length depends on the choice of turn.
 
 [D2-S48](SALVAGE.md#d2-s48-one-reversible-orbit) separates
 reversibility on points from reversibility of matrices. They
