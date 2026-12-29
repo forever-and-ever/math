@@ -369,6 +369,11 @@
     },
     {
       "kind": "result",
+      "source": "prime_ladders.html",
+      "route": "matrix_mortality/prime_ladders"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

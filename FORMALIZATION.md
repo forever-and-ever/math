@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one prime and two alternating shifts](audits/prime-ladders.md),
+[PrimeLadders](MatrixMortality/PrimeLadders.lean) proves the
+alternating phase lift, exact seed-column scaling, availability
+of two adjacent pivots and the local splice, the row identities
+and the change of scale. The prime choices, rigidity, coverage,
+endpoint and group theorems are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [divisor ratios with restricted primes](audits/restricted-primes.md),
 [RestrictedPrimes](MatrixMortality/RestrictedPrimes.lean) checks
 neutral products on disjoint supports, the residue pivot,

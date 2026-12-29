@@ -34,3 +34,5 @@ constants do not yield numerical starting points.
 [Prime denominators](../audits/prime-shears.md) uses (3.62),
 Corollary 4.6 and Lemma 5.5. The row counts, forbidden residues
 and uniformity in the direction parameter are separate arguments.
+[Alternating shifts](../audits/prime-ladders.md) uses the same
+estimates for rows with prescribed alternating residues.

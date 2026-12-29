@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Prime and Two Alternating Shifts">
+  <meta property="og:type" content="article">
+  <title>One Prime and Two Alternating Shifts | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Prime and Two Alternating Shifts</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>One good prime certifies every multiple coprime to the step.</strong>
+      <p>For fixed integers <math><mi>s</mi><mo>&gt;</mo><mn>0</mn></math> and <math><mi>h</mi></math>, use <math><mi>x</mi><mo>+</mo><mi>s</mi></math> and <math><mi>h</mi><mo>+</mo><mfrac><mrow><mi>N</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> in any order. A computable set of primes has relative density one. For every positive <math><mi>N</mi></math> coprime to <math><mi>s</mi></math> containing a prime of the set, we decide all rational point hits, hence planar matrix mortality with any rank-one third letter. We also decide projective matrix membership. The forward words form a group exactly when <math><mi>h</mi><mo>&lt;</mo><mn>0</mn></math>.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#small">Two ways to use one loop</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">From two with a step of four</a></li>
+        <li><a href="#test">The general test</a></li>
+        <li><a href="#alternate">Why multiples cost only a change of scale</a></li>
+        <li><a href="#pivots">Closing a loop with the prescribed gaps</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/prime_shears/#result">a loop at two places</a> and <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="small">Two ways to use one loop<a class="fragment-link" href="#small" aria-label="Link to this section">#</a></h3>
+          <p>Represent a positive fraction by its coprime numerator and denominator. A problem in searching for a word is that a step which makes the fraction small can make both integers huge.</p>
+          <p>For two positive shears we used loops at small fractions. Think of a loop as a magnifying glass. Run backwards, it enlarges a tiny real difference from the centre of the loop. Run forwards, it removes excess congruence digits at a prime. Both operations make the difference detectable without a large increase in height.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">From two with a step of four<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Start at two and use <math><mi>x</mi><mo>+</mo><mn>4</mn></math> and <math><mn>1</mn><mo>+</mo><mfrac><mrow><mi>N</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>. For every odd <math><mi>N</mi></math> with a certified prime factor, the integer hits are exactly the integers greater than one in these classes:</p>
+          <ul><li>If all prime factors are <math><mn>1</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math>, miss just <math><mn>3</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math>.</li><li>If <math><mi>N</mi></math> is <math><mn>1</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math> but some prime factor is <math><mn>3</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math>, hit every class.</li><li>If <math><mi>N</mi></math> is <math><mn>3</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math>, hit just <math><mn>2</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math> and <math><mn>3</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math>.</li></ul>
+          <p>The distinction comes from reducing fractions. One move sends <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> to <math><mo>(</mo><mi>a</mi><mo>+</mo><mi>N</mi><mi>b</mi><mo>,</mo><mi>a</mi><mo>)</mo></math>. Dividing out a common factor congruent to three modulo four can switch the sign of the column. Modulo four a column and its negative describe the same line, but we have to know which way it points.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="test">The general test<a class="fragment-link" href="#test" aria-label="Link to this section">#</a></h3>
+          <p>At <math><mi>h</mi><mo>≥</mo><mn>0</mn></math>, between points strictly above <math><mi>h</mi></math>, take primitive columns with positive bottom. Reduce modulo <math><mi>s</mi><mo>gcd</mo><mo>(</mo><mi>s</mi><mo>,</mo><mi>h</mi><mo>)</mo></math>. Ask whether the two columns lie in the same orbit under the two matrices and scalar multiplication by the primes dividing <math><mi>N</mi></math>. This finite test is exact. The proof gives the other real regions, including infinity. At <math><mi>h</mi><mo>&lt;</mo><mn>0</mn></math> use the same test on the whole line but allow either sign.</p>
+          <p>For fixed letters one can find a word in polynomial time in the endpoint bit length, writing translation counts in binary. Some witness has length and maximum primitive height linear in the larger endpoint height, with at most quadratically many turns in its bit length. This need not hold for every witness.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="alternate">Why multiples cost only a change of scale<a class="fragment-link" href="#alternate" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>N</mi><mo>=</mo><mi>q</mi><mi>r</mi></math> with <math><mi>q</mi></math> a certified prime. Subtract <math><mi>h</mi></math> from the coordinate. Then each turn, including the translations just before it, looks like <math><mfrac><mrow><mi>N</mi></mrow><mrow><mi>x</mi><mo>+</mo><mi>c</mi></mrow></mfrac></math> where <math><mi>c</mi></math> runs through a progression of step <math><mi>s</mi></math>.</p>
+          <p>Read every other point in units of <math><mi>r</mi></math>. One turn divides its output by <math><mi>r</mi></math>; the next uses a gap divisible by <math><mi>r</mi></math> and divides its denominator by the same factor. Both turns now have numerator <math><mi>q</mi></math>. What alternates is the required residue of the gap. This works even when <math><mi>r</mi></math> itself contains <math><mi>q</mi></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="pivots">Closing a loop with the prescribed gaps<a class="fragment-link" href="#pivots" aria-label="Link to this section">#</a></h3>
+          <p>After removing a common factor <math><mi>q</mi></math>, a turn can send <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> to <math><mo>(</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo>)</mo></math> when</p>
+          <div class="formula"><math display="block"><mi>q</mi><mi>d</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>c</mi><mi>b</mi></math></div>
+          <p>Build a path from each end. At each prime of the translation step we need two consecutive entries that can serve as divisors without losing too many digits. If one entry is too divisible, the next is a unit and the one after that has exactly the order we prescribed for the gap. Four consecutive entries always contain the two we need. Different primes can use different positions.</p>
+          <p>A sieve supplies the remaining prime choices and the rows needed to reduce height. A path that resists reduction has to look like a fixed small fraction to every fixed precision. Its loop then brings the discrepancy back into view. The sieve controls the proportion of primes missed; it does not certify every specified large prime.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/prime-ladders.md">proof</a> gives the endpoint and matrix tests, both sieves and the finite certificate. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PrimeLadders.lean">Lean</a> checks the alternating scale change, column paths, the two pivots and the row identities. The analytic estimates, coverage and decision arguments are on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

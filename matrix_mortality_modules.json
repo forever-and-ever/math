@@ -1382,6 +1382,22 @@
       "relations": []
     },
     {
+      "id": "mm/prime-ladders",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Prime and Two Alternating Shifts",
+      "summary": "For x+s and h+N/x, fixed integers s positive and h, almost every prime certifies every multiple N coprime to s. Signed residues modulo s gcd(s,h) and real direction decide all endpoint hits with linear height witnesses. The positive words form a group exactly for negative h.",
+      "href": "/math/matrix_mortality/prime_ladders/#result",
+      "requires": [
+        "mm/prime-shears",
+        "mm/reversible-orbit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2451,6 +2467,7 @@
         "mm/rotating-gaps",
         "mm/polynomial-cycles",
         "mm/restricted-primes",
+        "mm/prime-ladders",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

@@ -279,9 +279,18 @@ can overlap while each such prime forces a long one-sided run.
 bound at either sign along every positive-leading nonconstant
 polynomial with upper Banach null exceptions. At prime inputs
 it needs a nonmonomial. Count roots before filtering by residue.
-Take neutral products and let a spare numerator
-carry the missing residue. Can x+4, 1+p/x at a single prime
-p use small rational loops in place of the divisor ratios?
+Take neutral products and let a spare numerator carry the
+missing residue.
+
+[D2-D100](audits/prime-ladders.md) replaces the divisors by
+small loops at x+s, h+N/x for fixed integers s > 0 and h.
+Almost every prime works at **every** multiple N coprime to s.
+The cofactor makes the shifts alternate. The modulus for the
+primitive vectors is s gcd(s,h). At a shared prime the single
+loop cannot peel indefinitely on both sides of the projection.
+Can one move the auxiliary centre while preserving the actual
+side, as in D2-D68? For every sufficiently large prime one
+would need to beat the adversarial rows in both directions.
 
 [D2-D72](audits/dyadic-escape.md) treats exactly that case for
 x+2, N/(x+1). At every power of two N ≥ 8, one reaches every

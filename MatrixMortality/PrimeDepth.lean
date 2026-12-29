@@ -117,16 +117,18 @@ theorem uniform (finite : ∀ n, {x | height x ≤ n}.Finite)
 
 section Coordinates
 
-variable {K : Type*} [Field K]
+variable {K : Type*}
 
 /-- Horizontal shear, with signed coefficient. -/
-def upper (u : K) (v : K × K) := (v.1 + u*v.2, v.2)
+def upper [Semiring K] (u : K) (v : K × K) := (v.1 + u*v.2, v.2)
 
 /-- Vertical shear, with signed coefficient. -/
-def lower (u : K) (v : K × K) := (v.1, v.2 + u*v.1)
+def lower [Semiring K] (u : K) (v : K × K) := (v.1, v.2 + u*v.1)
 
 /-- Common rescaling of a column. -/
-def scale (u : K) (v : K × K) := (u*v.1, u*v.2)
+def scale [Semiring K] (u : K) (v : K × K) := (u*v.1, u*v.2)
+
+variable [Field K]
 
 /-- Undo three shifts. With P = H J² and J l = 1 + m C v the
 scaled coordinates have polynomial coefficients in the integer

@@ -253,6 +253,7 @@ import MatrixMortality.PolynomialTargets
 import MatrixMortality.RotatingGaps
 import MatrixMortality.PolynomialCycles
 import MatrixMortality.RestrictedPrimes
+import MatrixMortality.PrimeLadders
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut
