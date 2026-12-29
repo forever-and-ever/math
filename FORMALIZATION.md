@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [automatic traps](audits/automatic-traps.md),
+[TrapRigidity.collision, wait, carry and address](MatrixMortality/TrapRigidity.lean)
+give the period of a finite harmonic table, the prime-power lift
+for a composite multiplier and both finite-kernel transfers given
+their arithmetic hypotheses. The density argument, construction of
+the hypotheses and classification use ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [an echo one block later](audits/echo-switch.md),
 [EchoSwitch.cover, table and margins](MatrixMortality/EchoSwitch.lean)
 give the carry calculation with incoming switches and the integer

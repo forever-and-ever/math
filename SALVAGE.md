@@ -634,6 +634,7 @@ file owns the mathematical stock.
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
+| [`D2-O42`](#d2-o42-automatic-traps) | obstruction | a single miss inside the recurrent congruence region has an automatic trap in any integer base exactly for an eventually periodic orbit avoiding the target | audited; harmonic table, lift and kernel lemmas formalized | active |
 | [`D2-O38`](#d2-o38-the-extra-turn) | obstruction | balanced binary walks have semilinear hit counts or allow arbitrary ends in simultaneous local tests, for either orientation | audited; compact labels and local carrying formalized | active |
 | [`D2-O37`](#d2-o37-a-reciprocal-with-no-successor) | obstruction | on the two-count pair a whole class of coefficients forbids even one further reciprocal transfer | normalized exclusion formalized; audited | active |
 | [`D2-O36`](#d2-o36-six-delays) | obstruction | the six-delay trade from two to three forces reduced shear numerator one even with arbitrary bridges | formalized valuation contradictions; audited | active |
@@ -26553,6 +26554,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   rates; a ternary potential replaces a uniform cost bound.
 - Next promotion: close the negative tripling cases at a = 1,
   s = 0 or pay for an independent cofactor on the climbs.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-O42: Automatic traps
+
+- Kind: obstruction to regular invariant certificates.
+- Evidence: [ordinary proof](audits/automatic-traps.md); harmonic
+  table collision, lift at composite multipliers and two kernel
+  implications [formalized](MatrixMortality/TrapRigidity.lean).
+- Disposition: active.
+- Scope: shortcut maps with odd m ≥ 3 and odd d ≥ 2−m.
+  In each residue fibre a forward invariant, automatic in any
+  integer base, either contains the entire recurrent core or
+  has uniformly bounded odd count to a fixed finite set.
+- Use: on a core target in the same fibre an automatic trap
+  proves exactly the misses obtainable by exhibiting a finite
+  orbit. Even the base and the trap may depend on the input.
+  Saturated automatic sets are precisely unions of fibres.
+- Next promotion: find a certificate class that can follow an
+  unbounded excursion while retaining an effective closure test.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

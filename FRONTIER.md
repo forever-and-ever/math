@@ -6196,8 +6196,17 @@ regular language. The canonical synchronous version is now excluded:
 [`D2-O01`](SALVAGE.md#d2-o01-canonical-collatz-reachability-is-not-automatic) imports
 Dhiman--Pandey's theorem that, whenever odd `q,d` satisfy `q+d=2^s`, the full reachability
 relation of `n↦n/2` or `(qn+d)/2` is not recognizable by a finite base-`q` automaton. This
-includes classical shortcut Collatz. It does not exclude a fixed-target slice, a redundant or
-annotated encoding, an asynchronous transducer, a counter model, or a general algorithm.
+includes classical shortcut Collatz.
+
+[D2-O42](audits/automatic-traps.md) excludes a much weaker certificate
+for one point. For odd q ≥ 3 and odd d ≥ 2−q, first remove the finite
+congruence tests. When the target lies in the same fibre's recurrent
+core, an automatic forward invariant separating source from target,
+in **any** base chosen for that instance, exists exactly for a miss
+with a finite orbit. At 5x+1, a digit automaton excluding 7 from
+the basin of 1 would therefore imply an eventual cycle of 7. Do not
+search for such an automaton to prove divergence. What annotation
+would let one certify a sustained height gain without a finite orbit?
 
 For the affine benchmark, the first target is narrower: decide whether the guarded maps
 

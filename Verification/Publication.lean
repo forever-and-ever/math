@@ -122,6 +122,7 @@ import MatrixMortality.SlopeBurst
 import MatrixMortality.ProfileDip
 import MatrixMortality.MovingStrips
 import MatrixMortality.EchoSwitch
+import MatrixMortality.TrapRigidity
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut
