@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [both ends ready](audits/ready-cuts.md),
+[ReadyCuts.splice, Cover.ink, Cover.solid, Cover.align and Cover.integers](MatrixMortality/ReadyCuts.lean)
+prove the two residue lifts, reconstruction, induction, count
+selection and integer communication given a cover. The specific
+board uses [integer checks](tools/certify_ready_cuts.rs) and
+an ordinary proof. Rational decision and binary transfer are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [no six-way split](audits/rotation-cover.md),
 [RotationCover.fill, uncouple, six and weights](MatrixMortality/RotationCover.lean)
 prove the abstract product filling step, cancellation of finite

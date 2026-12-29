@@ -278,7 +278,7 @@ a and 1/b with
 
 Normalize the original letters to X(z) = az and Y(z) = (z−1)/b.
 Their distinct centres are 0 and s₀ = −1/(b−1). Subtract the
-smaller count column from the larger until reaching the identity.
+smaller count row from the larger until reaching the identity.
 If replacing X by YX use the coordinate ((a−b)z−1)/(a−1);
 if replacing Y by XY keep the coordinate. These substitutions
 are the same identities as in the positive case, and the two

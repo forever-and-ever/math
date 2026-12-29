@@ -610,6 +610,7 @@ file owns the mathematical stock.
 | [`D2-D92`](#d2-d92-one-bit-per-letter) | decidable stratum | 3/2, at most finitely many exponent pairs left for each fixed cofactor; asymptotically sharp band threshold | audited; strips, projection bound and simultaneous repair formalized | active |
 | [`D2-D93`](#d2-d93-writing-on-the-way-back) | decidable stratum | 3/2 without extra cofactor, every dyadic order at least ten, at most 41 exponent pairs left at orders three to nine | audited; finite rate inequalities formalized | active |
 | [`D2-D94`](#d2-d94-an-echo-one-block-later) | decidable stratum | all 3/2 slopes without extra cofactor at a ≥ 1, s ≥ 0, a+s ≥ 2, both signs | audited; block lifting and inequalities formalized; finite residue checks | active |
+| [`D2-D95`](#d2-d95-both-ends-ready) | decidable stratum | negative halving and negative tripling plus one: every integer reaches the class 1 modulo 3, all rational hits decided, including binary transfer | audited; Lean reduction to a finite cover; integer checker | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26554,8 +26555,7 @@ Astra 6.3, elicited by @eternalism_4eva.
   and supply an independent multiplier in the next. All three
   traversals carry data. Variable-length codes cover the tight
   rates; a ternary potential replaces a uniform cost bound.
-- Next promotion: close the negative tripling cases at a = 1,
-  s = 0 or pay for an independent cofactor on the climbs.
+- Next promotion: pay for an independent cofactor on the climbs.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O42: Automatic traps
@@ -26613,6 +26613,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   only if an endpoint lies in a list of size O(H^(2 log₇ 6)).
 - Next promotion: classify rational infinite readings at a
   full digit prime, or find a machine using thin invariant codes.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D95: Both ends ready
+
+- Kind: decidable stratum.
+- Evidence: [proof](audits/ready-cuts.md),
+  [Lean](MatrixMortality/ReadyCuts.lean) and
+  [finite cover](tools/certify_ready_cuts.rs).
+- Disposition: active.
+- Scope: noncommuting affine words of slopes −1/2 and −3,
+  all rational endpoints under the whole binary alphabet,
+  count progressions and lower bounds in the affine case.
+- Use: leave either end ready for the next cut and keep an
+  extra digit at each prime. Only one quadrant needs prices
+  depending on those digits. The two lifted residues survive
+  the cut independently.
+- Next promotion: take positive halving with negative tripling.
+  The first trit can then be prepared in two ways, but reducing
+  the width no longer changes the sign.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

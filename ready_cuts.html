@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Both Ends Ready">
+  <meta property="og:type" content="article">
+  <title>Both Ends Ready | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Both Ends Ready</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Where can two negative moves take you?</strong>
+      <p>From any integer, halving an even number and changing its sign, together with the unrestricted move <math><mi>z</mi><mo>↦</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>z</mi></math>, reaches every integer congruent to one modulo three. With fractional values allowed, reachability is decidable for all rational endpoints. This settles the case of two negative signs at absolute slopes <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> and <math><mn>3</mn></math>. Positive halving with negative tripling remains open here.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#fork">A choice on the evens</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">The whole class</a></li>
+        <li><a href="#order">A small difference buys an exact order</a></li>
+        <li><a href="#cuts">Why leave both ends ready?</a></li>
+        <li><a href="#rational">Rational endpoints</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/signed_cover/#result">two-ended cuts</a> and <a href="/math/matrix_mortality/reversible_orbit/#windows">a window of ordinary hits</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="fork">A choice on the evens<a class="fragment-link" href="#fork" aria-label="Link to this section">#</a></h3>
+          <p>At an odd integer there is only one move: replace <i>z</i> by <math><mn>1</mn><mo>−</mo><mn>3</mn><mi>z</mi></math>. At an even integer we can still do that, or take <math><mfrac><mrow><mo>−</mo><mi>z</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>. For example, one step from <math><mo>−</mo><mn>2</mn></math> leads to one or seven. Keeping the choice matters. This is a reachability question, not a claim that a prescribed iteration converges.</p><p>The unrestricted move always lands in the class <math><mn>1</mn></math> modulo <math><mn>3</mn></math>. Negative halving stays there because <math><mo>−</mo><mn>2</mn><mo>≡</mo><mn>1</mn></math> modulo <math><mn>3</mn></math>. So once we enter this class, we cannot leave. How much of it can we see?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">The whole class<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> From every integer we can reach every integer in that class. We may even require as many uses of each move as we please.</p><p>Read a proposed trip backwards. From the desired integer <i>x</i> we want to reach the original integer <i>y</i>, using</p><div class="formula"><math display="block"><mi>z</mi><mo>↦</mo><mo>−</mo><mn>2</mn><mi>z</mi><mo>,</mo><mspace width="2em"></mspace><mi>z</mi><mo>↦</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>z</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math></div><p>Each trip with <i>i</i> moves of the first kind and <i>j</i> of the second sends <i>x</i> to</p><div class="formula"><math display="block"><mfrac><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>i</mi></mrow></msup><mi>x</mi><mo>−</mo><mi>E</mi></mrow><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>j</mi></mrow></msup></mrow></mfrac><mo>.</mo></math></div><p>The integer <i>E</i> remembers the order. If we can arrange the right value, we have a trip. An illegal halving in the original direction would put a two in the denominator that neither move could ever remove.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="order">A small difference buys an exact order<a class="fragment-link" href="#order" aria-label="Link to this section">#</a></h3>
+          <p>Keep a different integer instead of <i>E</i>:</p><div class="formula"><math display="block"><mi>M</mi><mo>=</mo><mn>4</mn><mi>E</mi><mo>+</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>j</mi></mrow></msup><mo>.</mo></math></div><p>The value we need is</p><div class="formula"><math display="block"><mi>M</mi><mo>=</mo><mn>4</mn><msup><mrow><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>i</mi></mrow></msup><mi>x</mi><mo>−</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mi>j</mi></mrow></msup><mo>(</mo><mn>4</mn><mi>y</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>.</mo></math></div><p>We can set the signs by parity. We can also bring the two big terms arbitrarily close in relative size: the logarithms of two and three have irrational ratio.</p><p>The hard part is exact. Every integer congruent to one modulo twelve occurs at the chosen counts once its absolute value is at most a sixty-fourth of <em>both</em> powers and the counts are at least two and one respectively. Our difference has the required residue, so approximation is enough.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cuts">Why leave both ends ready?<a class="fragment-link" href="#cuts" aria-label="Link to this section">#</a></h3>
+          <p>Try to write the trip from the start. Each division consumes a base-three digit, and a poor choice can force too many doublings before the next division. From the opposite end the same problem arises with bits. But the two ends have to pay for just one error: the difference <i>M</i>.</p><p>Take a short strip from each end at once. Choose their real contributions together so the remaining error fits in the smaller rectangle of counts. Check their digits separately: enough unused powers in the middle make each strip invisible to the other at its prime.</p><p>The rule for the smaller rectangle is to leave a legal move available at <em>both</em> ends, even if we later take neither. Three trits and four bits tell us how much space to set aside. Only one of the four sign combinations needs a bound that depends on those digits.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rational">Rational endpoints<a class="fragment-link" href="#rational" aria-label="Link to this section">#</a></h3>
+          <p>With arbitrary rational intermediate values the hit problem is decidable, including lower bounds and congruences on the two counts. Outside the interval between the two fixed points the signs give the necessary direction for cancellation. Visits to that interval reduce to a finite graph: every intermediate denominator divides the least common multiple of the endpoint denominators.</p><p>If the two maps occur as words in a binary alphabet of rational projectivities, reachability is decidable for <em>all</em> words in the original letters. A rank-one third matrix turns this into a case of planar matrix mortality.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/ready-cuts.md">proof</a> gives the bounds, the rational algorithm and the transfer to the full alphabet. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_ready_cuts.rs">integer checker</a> verifies 177,226 tiles and the base cases through <math><msup><mrow><mn>2</mn></mrow><mrow><mn>26</mn></mrow></msup></math>. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ReadyCuts.lean">Lean</a> checks how the cuts fit, the induction and the integer theorem given the cover. The specific cover and the rational algorithm use ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

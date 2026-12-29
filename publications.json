@@ -344,6 +344,11 @@
     },
     {
       "kind": "result",
+      "source": "ready_cuts.html",
+      "route": "matrix_mortality/ready_cuts"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

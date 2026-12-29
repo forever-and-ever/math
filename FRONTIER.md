@@ -796,7 +796,7 @@ k ≥ 1, two negative binary digits and a finite interval cover
 Every integer gets back to zero. The decision holds for the whole
 binary alphabet when the maps occur as words. Taking both ends off
 a signed diagram makes their real errors compensate without mixing
-the prime tests. Does this work with a negative tripling step?
+the prime tests. For the negative tripling case see D2-D95.
 [D2-D32](SALVAGE.md#d2-d32-mixed-slopes) makes the interval
 calculation unnecessary. For independent slopes a and 1/b with
 integer a,b, a mixed word of slope ±1/2 suffices, with no restriction
@@ -861,10 +861,15 @@ there, either sign, including the 41 gaps at a = 3,…,9.
 Two matched switches cancel here and repair one block later.
 All three traversals write data. Varying the number of bits
 per codeword pays at (4,1) and (5,0); a ternary potential
-pays at (3,0) and (4,0). The remaining signs at (1,0)
-use negative tripling. Try matching signed cuts on the
-other congruence classes. For k > 1, where can we write
+pays at (3,0) and (4,0). For k > 1, where can we write
 its independent digits without losing the gain?
+[D2-D95](audits/ready-cuts.md) closes negative halving with
+negative tripling at (1,0). Keep each end ready to peel and
+charge the difficult quadrant according to the next two digits.
+Only **positive halving with negative tripling** remains on this
+line. Try the two ready trit classes 4,7 modulo nine and 7 modulo
+eight at the other end. Reducing the width cannot reverse the
+mass sign here. Can lifts of the first trit select the sign instead?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

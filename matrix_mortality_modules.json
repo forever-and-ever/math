@@ -1303,6 +1303,22 @@
       "relations": []
     },
     {
+      "id": "mm/ready-cuts",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Both Ends Ready",
+      "summary": "Negative halving of evens and one minus three times the input reach every integer congruent to one modulo three from every integer. The rational test transfers to the full binary alphabet.",
+      "href": "/math/matrix_mortality/ready_cuts/#result",
+      "requires": [
+        "mm/signed-cover",
+        "mm/ordinary-windows"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2367,6 +2383,7 @@
         "mm/automatic-traps",
         "mm/dense-misses",
         "mm/rotation-cover",
+        "mm/ready-cuts",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

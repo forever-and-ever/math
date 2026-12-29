@@ -11,7 +11,8 @@ remainder. The cone needs no lower bound on its relative size.
 
 namespace MatrixMortality.TwinCuts
 
-private theorem opening {r s : ℚ} (sign : 0 < r*s) :
+/-- A positive interval where the two endpoint terms almost cancel. -/
+theorem opening {r s : ℚ} (sign : 0 < r*s) :
     ∃ l h : ℚ, 0 < l ∧ l < h ∧ ∀ t : ℚ, l < t → t < h →
       0 < s-t*r ∧ 4*(s-t*r) ≤ 3*t ∧ 40*(s-t*r) ≤ 9 := by
   have centre : 0 < s/r := div_pos_iff.mpr (by

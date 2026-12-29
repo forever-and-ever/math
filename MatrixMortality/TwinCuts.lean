@@ -79,7 +79,8 @@ theorem Strip.reverse (word : Strip (-2) 3 i j E) {x y : ℤ}
       linarith only [hit]
     simpa only [show n+1+(i+j) = n+(i+(j+1)) by omega] using ih eq past.grow
 
-private theorem prepend (word : Strip s t i j E) :
+/-- Insert either letter at the start of the word. -/
+theorem Strip.prepend (word : Strip s t i j E) :
     Strip s t (i+1) j E ∧ Strip s t i (j+1) (s^i+t*E) := by
   induction word with
   | empty =>
@@ -103,7 +104,7 @@ theorem Ink.one : Ink 1 1 1 :=
 
 private theorem wider (h : Ink P Q M) : Ink (P+1) Q M := by
   obtain ⟨i, j, u, rfl, rfl, word, rfl⟩ := h
-  exact ⟨i+1, j, u, rfl, rfl, (prepend word).1, rfl⟩
+  exact ⟨i+1, j, u, rfl, rfl, word.prepend.1, rfl⟩
 
 private theorem taller (h : Ink P Q M) : Ink P (Q+1) M := by
   obtain ⟨i, j, u, rfl, rfl, word, rfl⟩ := h
@@ -120,7 +121,7 @@ theorem Ink.relax {p q : ℕ} (h : Ink p q M) (width : p ≤ P) (height : q ≤ 
 
 theorem Ink.row (h : Ink P Q M) : Ink P (Q+1) ((-2)^P+3*M) := by
   obtain ⟨i, j, u, rfl, rfl, word, rfl⟩ := h
-  exact ⟨i, j+1, _, rfl, rfl, (prepend word).2, by ring⟩
+  exact ⟨i, j+1, _, rfl, rfl, word.prepend.2, by ring⟩
 
 theorem Ink.column (h : Ink P Q M) : Ink (P+1) Q (3^Q+(-2)*M) := by
   obtain ⟨i, j, u, rfl, rfl, word, rfl⟩ := h
