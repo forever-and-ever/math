@@ -1349,6 +1349,23 @@
       "relations": []
     },
     {
+      "id": "mm/polynomial-cycles",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Cycles Along Every Polynomial",
+      "summary": "For x+s and h−f(n)/x with fixed rational s positive, h rational and f a nonconstant rational polynomial with positive leading coefficient, one bounded-turn return decides all endpoints at almost every integer and almost every prime n. At prime determinant and integral s,h the forward words almost always form a group.",
+      "href": "/math/matrix_mortality/polynomial_cycles/#result",
+      "requires": [
+        "mm/one-cycle",
+        "mm/polynomial-targets",
+        "mm/reversible-orbit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2416,6 +2433,7 @@
         "mm/ready-cuts",
         "mm/polynomial-targets",
         "mm/rotating-gaps",
+        "mm/polynomial-cycles",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

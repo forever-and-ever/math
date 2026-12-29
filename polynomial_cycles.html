@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Cycles Along Every Polynomial">
+  <meta property="og:type" content="article">
+  <title>Cycles Along Every Polynomial | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Cycles Along Every Polynomial</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>A decision for all endpoints at almost every prime.</strong>
+      <p>Use <math><mi>x</mi><mo>+</mo><mi>s</mi></math> and <math><mi>h</mi><mo>−</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mrow><mi>x</mi></mrow></mfrac></math> in any order. Fix rational <math><mi>s</mi><mo>&gt;</mo><mn>0</mn></math> and <math><mi>h</mi></math>, and a nonconstant rational polynomial <math><mi>f</mi></math> with positive leading coefficient. A computable test certifies almost every positive integer and almost every prime <math><mi>n</mi></math>. At each certified value we decide planar matrix mortality with any rank-one third matrix. For integral <math><mi>s</mi><mo>,</mo><mi>h</mi></math> and <math><mi>h</mi><mo>−</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> the forward words form a group for almost every prime <math><mi>p</mi></math>.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#one">One return decides all endpoints</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">An orbit you can see modulo five</a></li>
+        <li><a href="#group">The group behind the test</a></li>
+        <li><a href="#laps">Choose coordinates, not words</a></li>
+        <li><a href="#density">What almost every means</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/one_cycle/#result">one expanding return</a>, <a href="/math/matrix_mortality/polynomial_targets/#result">polynomial roots in prime progressions</a> and <a href="/math/matrix_mortality/reversible_orbit/#result">one reversible orbit</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="one">One return decides all endpoints<a class="fragment-link" href="#one" aria-label="Link to this section">#</a></h3>
+          <p>Start at infinity. Reach a rational point and come back to it by a word whose derivative there is an integer greater than one. If another word acts like an irrational rotation, the one-cycle theorem decides every rational point hit. For mortality ask for a hit from the image of the rank-one letter to its kernel.</p>
+          <p>For large parameters a turn followed by a fixed number of translations supplies the rotation. Finding the return is harder. Even an <a href="/math/matrix_mortality/cheap_paths/#result">integer density-one result</a> could miss every prime and every fourth power.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">An orbit you can see modulo five<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>x</mi><mo>+</mo><mn>5</mn></math> and <math><mn>2</mn><mo>−</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> for a prime <math><mi>p</mi><mo>≡</mo><mn>1</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>5</mn></math>. Which points can we reach from infinity?</p>
+          <p>For almost every such prime, write the target as a coprime pair <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>. The entire test is</p>
+          <div class="formula"><math display="block"><mi>a</mi><mo>−</mo><mi>b</mi><mo>≡</mo><mo>±</mo><mn>1</mn><mo>mod</mo><mn>5</mn></math></div>
+          <p>Indeed each turn sends <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> to <math><mo>(</mo><mn>2</mn><mi>a</mi><mo>−</mo><mi>p</mi><mi>b</mi><mo>,</mo><mi>a</mi><mo>)</mo></math> and can only remove a common factor of <math><mi>p</mi></math>. The difference stays fixed modulo five, up to sign. The converse comes from a group: on the certified primes, the forward words contain every determinant-one integer matrix equal to the identity modulo five. Those matrices join any two primitive columns in the same residue. Successive turns from infinity give the residues <math><mo>(</mo><mn>1</mn><mo>+</mo><mi>k</mi><mo>,</mo><mi>k</mi><mo>)</mo></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="group">The group behind the test<a class="fragment-link" href="#group" aria-label="Link to this section">#</a></h3>
+          <p>For arbitrary fixed integral <math><mi>s</mi><mo>&gt;</mo><mn>0</mn></math> and <math><mi>h</mi></math>, consider <math><mi>x</mi><mo>+</mo><mi>s</mi></math> and <math><mi>h</mi><mo>−</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math>. For almost every prime their forward words contain the principal congruence group of level <math><msup><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msup></math>, and of level <math><mi>s</mi></math> when <math><mi>s</mi><mo>,</mo><mi>h</mi></math> are coprime.</p>
+          <p>Why a group? A turn followed by translations can have trace divisible by <math><mi>p</mi></math>. Squaring and dividing the matrix by <math><mi>p</mi></math> gives an integral matrix of determinant one. Some power returns every column to its original residue at any fixed level. At the level supplied by the one-cycle argument, we can travel the rest of the way back. Every edge is reversible at every point. The noncommuting stabilizer of infinity then forces actual inverse words.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="laps">Choose coordinates, not words<a class="fragment-link" href="#laps" aria-label="Link to this section">#</a></h3>
+          <p>In the integral coprime case put <math><mi>N</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo></math>. Choose a row starting with zero and one. Each next term prescribes a turn and a number of translations by the requirement</p>
+          <div class="formula"><math display="block"><mfrac><mrow><mi>N</mi><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>∈</mo><mi>h</mi><mo>+</mo><mi>s</mi><mo>ℕ</mo></math></div>
+          <p>Repeating a pair of consecutive entries gives the return. The entries have a fixed part at the primes of <math><mi>s</mi></math> and one new prime each. At the last new prime we must make <math><mi>y</mi><mi>N</mi><mo>+</mo><mi>a</mi></math> vanish, where <math><mi>y</mi></math> and <math><mi>a</mi></math> are its neighbors on the cycle.</p>
+          <p>For a square polynomial this requires a quadratic residue. We go around twice, repeating the fixed parts and low residues but using different primes. Multiply the quadratic characters around the cycle. Each edge contributes two symbols in opposite directions, whose product depends only on residues modulo four. The second lap repeats every sign. The total is one, and all but the last character are already one. So the last prime passes the square test too.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="density">What almost every means<a class="fragment-link" href="#density" aria-label="Link to this section">#</a></h3>
+          <p>For a general polynomial, a shifted square can introduce a quadratic field. We arrange that a fresh prime ramifies in it, removing the restriction on the last prime. Only a constant times a square needs the two laps.</p>
+          <p>There are enough choices of the last prime that their reciprocals have divergent sum. Each supplies a nonzero residue class of <math><mi>n</mi></math> giving a return, apart from a finite initial segment. Taking finitely many classes at a time, we can make the missed fraction arbitrarily small. For integers this holds uniformly in the start of a long interval. For primes we count up to a growing bound. Neither statement settles a specified exceptional input.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/polynomial-cycles.md">proof</a> treats rational coefficients, common factors, group recognition and projective matrix membership in the group case. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PolynomialCycles.lean">Lean</a> checks the doubled character identity, the divisibility split and the raw words with their scales. The local rows, density and decision arguments use ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

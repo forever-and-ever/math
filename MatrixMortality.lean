@@ -251,6 +251,7 @@ import MatrixMortality.RotationCover
 import MatrixMortality.ReadyCuts
 import MatrixMortality.PolynomialTargets
 import MatrixMortality.RotatingGaps
+import MatrixMortality.PolynomialCycles
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

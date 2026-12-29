@@ -613,6 +613,7 @@ file owns the mathematical stock.
 | [`D2-D95`](#d2-d95-both-ends-ready) | decidable stratum | negative halving and negative tripling plus one: every integer reaches the class 1 modulo 3, all rational hits decided, including binary transfer | audited; Lean reduction to a finite cover; integer checker | active |
 | [`D2-D96`](#d2-d96-polynomial-targets-in-dense-orbits) | decidable projection | polynomial values in dense projective orbits: congruences and a square-class sign decide existence; almost every retained parameter succeeds with fixed turn count | audited; character and landing formalized | active |
 | [`D2-D97`](#d2-d97-three-ways-through-a-rotating-gap) | decidable stratum | step four and a reciprocal turn of square dyadic determinant: exact three-way hit test below the rotation threshold up to root 4096 or shift 63 | audited; row lifting and exceptional progressions formalized; finite integer checks | active |
+| [`D2-D98`](#d2-d98-cycles-along-every-polynomial) | decidable stratum | a translation and a reciprocal turn along any positive-leading polynomial, all endpoints at almost every integer and prime input | audited; doubled sign and word construction formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26667,6 +26668,23 @@ Astra 6.3, elicited by @eternalism_4eva.
   one growing divisor fits between two equal fixed entries.
 - Next promotion: remove the size restriction by controlling the
   first descent after the forced positive portion of the row.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D98: Cycles along every polynomial
+
+- Kind: decidable stratum.
+- Evidence: [proof](audits/polynomial-cycles.md) and
+  [Lean](MatrixMortality/PolynomialCycles.lean).
+- Disposition: active.
+- Scope: x+s and h−f(n)/x, s > 0 and h rational, f nonconstant
+  rational with positive leading coefficient. All endpoints on a
+  recognized set with upper Banach null complement and relative
+  density one among primes. Group and group membership tests there.
+- Use: choose the coordinates of a return one prime at a time.
+  Doubling the local pattern forces the last quadratic character.
+  A nonzero polynomial root then closes the cycle on a progression.
+- Next promotion: treat a prescribed large prime rather than
+  covering an arbitrarily large fraction by progressions.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

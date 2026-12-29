@@ -359,6 +359,11 @@
     },
     {
       "kind": "result",
+      "source": "polynomial_cycles.html",
+      "route": "matrix_mortality/polynomial_cycles"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

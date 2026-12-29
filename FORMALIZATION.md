@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [cycles along every polynomial](audits/polynomial-cycles.md),
+[PolynomialCycles.closingSign, Gap.ofSplit and returnWords](MatrixMortality/PolynomialCycles.lean)
+prove the last-character identity, split divisibility test and
+raw column construction including the turn count of the loop.
+The local rows, density proof and group and endpoint tests are
+on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [three ways through a rotating gap](audits/rotating-gaps.md),
 [RotatingGaps.Row.close, Row.periodic, folded and skipped](MatrixMortality/RotatingGaps.lean)
 prove the signed return construction, its specialization from

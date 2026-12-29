@@ -503,6 +503,16 @@ work. At zero all points communicate. Near 2q a row from infinity
 must first grow. Can we always bring its top back to one? Above
 2q even the answer predicted by the residue rule can fail.
 
+[D2-D98](audits/polynomial-cycles.md) gets a bounded-turn cycle
+for x+s and h−f(n)/x, fixed rational s > 0 and h, along every
+nonconstant positive-leading rational polynomial, at almost every
+integer and almost every prime input. The last prime must divide
+y f(n)+a after scaling. Repeating the local pattern twice forces
+its quadratic character. For integral s,h and prime determinant p,
+almost always the positive words form a group containing Γ(s²).
+Can the last two coordinates vary with a prescribed large p so
+as to close the row without sieving the parameter?
+
 [D2-D28](SALVAGE.md#d2-d28-two-doublings) replaces a supplied
 translation by the two words, 2x and 2x−1. One image
 of infinity inside (0,1) then decides every endpoint. A uniform

@@ -45,7 +45,8 @@ theorem swapOpposite (odd : Odd r) (opp : (s : ℤ) ≡ -(r : ℤ) [ZMOD 4]) :
   have mod : (s : ℤ) % 4 = -(r : ℤ) % 4 := opp
   rw [← jacobiSym.quadratic_reciprocity_if red (show s % 2 = 1 by omega), if_neg (by omega)]
 
-private theorem paired {u v : ℕ} (ro : Odd r) (so : Odd s) (uo : Odd u) (vo : Odd v)
+/-- Two exchanges in the same classes modulo four cancel the reciprocity signs. -/
+theorem pairedSwap {u v : ℕ} (ro : Odd r) (so : Odd s) (uo : Odd u) (vo : Odd v)
     (rs : r % 4 = s % 4) (uv : u % 4 = v % 4) :
     J(r | u) * J(s | v) = J(u | r) * J(v | s) := by
   rw [← jacobiSym.quadratic_reciprocity_if (Nat.odd_iff.mp ro) (Nat.odd_iff.mp uo),
@@ -87,7 +88,7 @@ theorem middleSquare [Fact A.Prime] [Fact C.Prime] [Fact P.Prime]
   calc
     _ = -(J(r | A)*J(s | C)) * (J(D | A)*J(D | C)) := by ring
     _ = -(J(x | r) * (J(-1 | s)*J(x | r))) * (J(A | D)*(J(-1 | D)*J(A | D))) := by
-      rw [paired ro so ao co rs ac, paired do' do' ao co rfl ac,
+      rw [pairedSwap ro so ao co rs ac, pairedSwap do' do' ao co rfl ac,
         symbol ar, cs, cd, minus y s, minus A D, ← same]
     _ = -(J(x | r)^2 * J(A | D)^2 * (J(-1 | s) * J(-1 | D))) := by ring
     _ = 1 := by norm_num [signSquare xr, signSquare da.symm, opposite so ds]
