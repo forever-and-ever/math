@@ -244,16 +244,25 @@ private theorem Letters.baseline (f : Letters X Y a R N) (ha : 0 < a) (z : ℚ) 
   simp only [late, pow_add, pow_mul, mul_pow, ← mul_assoc]
   ring
 
+/-- A drop of at most one between successive heights lets the rows fit
+one word. Each cell contributes the change of a single adjacent swap. -/
+theorem strip (f : Letters X Y a R N) (t : ℕ → ℕ) (stop : t J = G)
+    (side : ∀ j < J, t j ≤ t (j+1)+1) :
+    ∃ W : Map, Spell X Y (J+G) J W ∧ ∀ z, W z = R^J * (X^G : Map) z +
+      ∑ j ∈ range J, R^j * (1+(N-1)*∑ g ∈ range (t j), (R^a*N)^g) := by
+  obtain ⟨k,W,eq,hw,act⟩ := f.spellRows t stop side
+  have front : Spell X Y (t 0) 0 (X^(t 0)) := by
+    simpa using (Spell.left (x := X) (y := Y)).pow (t 0)
+  exact ⟨X^(t 0)*W, by simpa [eq] using front.mul hw, act⟩
+
 /-- Each feasible diagonal profile is realized, with exact counts. -/
 theorem spell (f : Letters X Y a R N) (h : Profile a J G p) :
     ∃ W : Map, Spell X Y (J+G) J W ∧
       ∀ z, W z = R^(J+a*G)*N^G*z + ∑ i ∈ range (J+a*G), R^i*N^(p i) := by
   obtain ⟨t,stop,side,row⟩ := h.rows
-  obtain ⟨k,W,eq,hw,act⟩ := f.spellRows t stop side
-  have front : Spell X Y (t 0) 0 (X^(t 0)) := by
-    simpa using (Spell.left (x := X) (y := Y)).pow (t 0)
-  refine ⟨X^(t 0)*W, by simpa [eq] using front.mul hw, fun z => ?_⟩
-  rw [Equiv.Perm.mul_apply, act, h.offset R N row, ← add_assoc, ← f.baseline h.pos]
+  obtain ⟨W,hw,act⟩ := strip f t stop side
+  refine ⟨W,hw,fun z => ?_⟩
+  rw [act, h.offset R N row, ← add_assoc, ← f.baseline h.pos]
   simp only [mul_add, mul_one, sum_add_distrib, add_assoc]
 
 end MatrixMortality.DiagonalWord

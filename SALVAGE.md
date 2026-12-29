@@ -607,6 +607,7 @@ file owns the mathematical stock.
 | [`D2-D89`](#d2-d89-the-unread-bits) | decidable stratum | prescribed affine targets at mixed absolute slope 3/2 through dyadic order nine, large powers | audited; words, spacing, entropy gain and sumset growth formalized | active |
 | [`D2-D90`](#d2-d90-two-failures-give-away-the-slope) | decidable stratum | every fixed dyadic order at mixed absolute slope b/2 for odd b ≥ 3, with a power saving on exceptional exponents | audited; correlated shifts and parameter code formalized | active |
 | [`D2-D91`](#d2-d91-the-two-directions-of-a-bit) | decidable stratum | 3/2 with one of each letter, every dyadic order and all sufficiently large ternary exponents | audited; two-way reading and uniform carry formalized | active |
+| [`D2-D92`](#d2-d92-one-bit-per-letter) | decidable stratum | 3/2, at most finitely many exponent pairs left for each fixed cofactor; asymptotically sharp band threshold | audited; strips, projection bound and simultaneous repair formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26475,6 +26476,27 @@ Astra 6.3, elicited by @eternalism_4eva.
   [swaps](MatrixMortality/CrossedBits.lean),
   [carry](MatrixMortality/SwitchCarry.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/crossed_bits/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D92: One bit per letter
+
+- Kind: decidable stratum and obstruction.
+- Evidence: audited. Lean verifies strip words and separation,
+  the eight-height count, projection estimate and common repair.
+- Disposition: active.
+- Scope: noncommuting affine words of absolute slopes
+  1/(2ᵃ bˢ k), 2^(a−1) b^(s+1) k for odd b ≥ 3, k prime to 2b.
+  Prescribed rational projective points with transfer to the
+  whole binary alphabet. At b = 3, k = 1 all a ≥ 128 work for
+  every s ≥ 0. At b = 3 for each fixed k only finitely many
+  (a,s) remain after D2-D91.
+- Use: repeated passes tune units at a cost amortized over
+  many packets. Repair most phases by common switches and pay
+  for ordinary digits only at the exceptions. For fixed k this
+  approaches the one-bit-per-letter limit for bands in either
+  direction, uniformly in b.
+- Next promotion: decide the intermediate orders or obtain a
+  band without repeated returns to position zero.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

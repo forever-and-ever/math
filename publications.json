@@ -309,6 +309,11 @@
     },
     {
       "kind": "result",
+      "source": "letter_budget.html",
+      "route": "matrix_mortality/letter_budget"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

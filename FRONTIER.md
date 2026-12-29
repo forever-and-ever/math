@@ -825,8 +825,16 @@ zeros. Without a choice only one break between periodic pieces
 remains. A carry test for both signs of 2/3 handles all delays.
 At other b the sparse obstruction requires Q ≡ 1−(1−R)Rʰ
 modulo 2^(2h+1) for h ≥ 2. Can it survive further switches?
-At b = 3, can one make the information cost of an a-bit hole
-large enough to handle a comparable to s?
+[D2-D92](audits/letter-budget.md) gets **every s ≥ 0** at
+b = 3, k = 1, a ≥ 128. With D2-D91 only finitely many (a,s)
+remain per fixed k prime to six. Even one fixed alphabet
+leaves infinitely many point questions. Overlay strips with
+tuned multipliers, repair almost all phases with a common
+list of switches, spend ordinary digits at bad phases only.
+At fixed k the band threshold is asymptotically sharp for
+all odd b: the cost ln(b/2)/ln(b^(a+s) k) times a has to be
+at most 1/2 up to vanishing error. Can we do the repairs
+without returning to zero, especially at 3 ≤ a < 128?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

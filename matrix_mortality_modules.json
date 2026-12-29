@@ -1191,6 +1191,24 @@
       "relations": []
     },
     {
+      "id": "mm/letter-budget",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "One Bit per Letter",
+      "summary": "At mixed absolute slope 3/2 the test leaves only finitely many exponent pairs per fixed odd cofactor. With no cofactor, dyadic order at least 128 works at every ternary exponent. Overlapping strips approach the counting limit for bands.",
+      "href": "/math/matrix_mortality/letter_budget/#result",
+      "requires": [
+        "mm/crossed-bits",
+        "mm/prime-sweep",
+        "mm/packed-rows",
+        "mm/low-visit"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2248,6 +2266,7 @@
         "mm/two-failures",
         "mm/missing-inverse",
         "mm/crossed-bits",
+        "mm/letter-budget",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

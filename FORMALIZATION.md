@@ -595,6 +595,16 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [one bit per letter](audits/letter-budget.md),
+[StripPaths](MatrixMortality/StripPaths.lean) gives the word,
+the count at eight heights and injectivity for arbitrary odd
+parts. [Overlay](MatrixMortality/Overlay.lean) turns two
+collision bounds into a dense image. [PhaseRepair](MatrixMortality/PhaseRepair.lean)
+selects a common list of switches for many phases. The
+multiplier estimates, pass schedule, odd digits, asymptotics
+and decision are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [the two directions of a bit](audits/crossed-bits.md),
 [CrossedBits](MatrixMortality/CrossedBits.lean) spells the
 two kinds of switches together with their exact counts and

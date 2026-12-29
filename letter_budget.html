@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="One Bit per Letter">
+  <meta property="og:type" content="article">
+  <title>One Bit per Letter | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>One Bit per Letter</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How much can the order of two letters say?</strong>
+      <p>A binary word of length a hundred can carry at most a hundred bits. We can come arbitrarily close to this limit while hitting every address. At mixed absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> this leaves only finitely many exponent pairs to check for each fixed cofactor.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#addresses">A pair writes one bit</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A finite remainder at three halves</a></li>
+        <li><a href="#strips">Moving a letter writes several bits</a></li>
+        <li><a href="#overlay">Four passes over the same bits</a></li>
+        <li><a href="#repair">Seven spare switches</a></li>
+        <li><a href="#limit">When counting alone rules out a band</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/prime_sweep/#result">the one-band theorem</a>, <a href="/math/matrix_mortality/packed_rows/#result">words on diagonals</a> and <a href="/math/matrix_mortality/crossed_bits/#result">the fixed-order decision</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="addresses">A pair writes one bit<a class="fragment-link" href="#addresses" aria-label="Link to this section">#</a></h3>
+          <p>Can we take one rational point to another by using two affine maps in any order, any number of times? A useful trick is to build a large collection of words that stretch distances by the same factor but translate by different amounts.</p><p>For instance, suppose the stretch is eight. If we can choose the translation to give any remainder on division by eight, we can prescribe the bottom three bits. Using the same collection twice lets us prescribe six bits: the second contribution is multiplied by eight, so it cannot spoil the first three. Eventually the translations fill an interval on a grid. That is enough for a <a href="/math/matrix_mortality/prime_sweep/#result">decision</a>. A rational stretch works too: in lowest terms it is the numerator that tells us how many remainders to hit.</p><p>Here we work backwards from the target. Call the inverse letters X and Y. In our main example, using one of each shrinks distances by <math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. In suitable coordinates the two orders XY and YX write a one and a zero. So we already know how to write every binary address. But we spend <em>two</em> letters per bit, and distances shrink. We need enough extra copies of the expanding letter X.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A finite remainder at three halves<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Take two noncommuting rational affine maps of absolute slopes</p><div class="formula"><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup><mi>k</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>k</mi><mo>.</mo></math></div><p>Here a is a positive integer, s a nonnegative integer and k a positive integer prime to six. Either sign is allowed on either map. For <math><mi>k</mi><mo>=</mo><mn>1</mn></math> and <math><mi>a</mi><mo>≥</mo><mn>128</mn></math> we can decide reachability between specified rational projective points for <em>every</em> s, including zero.</p><p>For every fixed k we get all pairs with a sufficiently large, independently of s. The <a href="/math/matrix_mortality/crossed_bits/#result">other direction</a> gets all sufficiently large s for each fixed a. Only finitely many exponent pairs remain per k. Even a single remaining pair allows infinitely many questions about points.</p><p>The word may be empty. Lower bounds and congruences on both counts are allowed. If the maps occur as words in a binary alphabet of rational projectivities, the decision holds for the whole alphabet, with count conditions in the affine case. This gives planar mortality for the two invertible letters and any rank-one third letter.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="strips">Moving a letter writes several bits<a class="fragment-link" href="#strips" aria-label="Link to this section">#</a></h3>
+          <p>Start with a row of pairs YX followed by six extra X’s. Slide each Y to the right past up to seven more X’s. The number of extra X’s to the left of a Y is its height. The next height may go up freely but can fall by at most one. Otherwise the two Y’s would have to change order.</p><p>Each crossing changes the translation. Number the Y’s from zero. After removing a common factor, the first crossing of letter j changes bit j, the second changes bit <math><mi>j</mi><mo>+</mo><mi>a</mi></math>, the third bit <math><mi>j</mi><mo>+</mo><mn>2</mn><mi>a</mi></math>, and so on. Use at most <i>a</i> copies of Y. Now no two crossings own the same bit. Find the lowest bit where two sets of crossings differ: nothing at a higher bit can erase that difference.</p><p>Already with these eight heights there are at least <math><msup><mrow><mn>2</mn></mrow><mrow><mn>37</mn></mrow></msup></math> possibilities per twenty positions. The trouble is that many bits may still be missing. We cannot choose the heights independently.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="overlay">Four passes over the same bits<a class="fragment-link" href="#overlay" aria-label="Link to this section">#</a></h3>
+          <p>Write several such rows in succession. Put a short stretch of ordinary pairs at the start. This is one packet. In a long word we give four passes the same range of bits. Between passes we insert a fixed string that returns us to the low bits while changing the odd multiplier on the next pass.</p><p>Pick these multipliers at random from the powers available. How often do two sets of choices give the same answer? If they differ early, the ordinary pairs make the collision rate the same as for uniform addresses. If they first differ late, there are very few such pairs: we have to repeat the same choices in four long strips. The resulting count shows that some setting of the multipliers leaves an exponentially small fraction of addresses missing.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="repair">Seven spare switches<a class="fragment-link" href="#repair" aria-label="Link to this section">#</a></h3>
+          <p>A switch offers a choice between doing nothing and adding a shift. An address is still missing only if it and the address one shift back were both missing. If one in a thousand was missing, an unrestricted random shift would leave just one in a million missing on average. Our shifts are restricted, but we still get a fixed factor times the square of the missing fraction.</p><p>We have to use each switch setting again and again, at a changing multiplier called the phase. Seven switches suffice to cover every address at almost every phase. We spend ordinary pairs at the exceptional phases. An increasing counter drives the phase, so even a long run of exceptions cannot cost too much in total.</p><p>It may be very expensive to arrange the right multipliers in the first place. The trick is that we pay that cost once per pass, not once per packet. We can take as many packets as we need.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="limit">When counting alone rules out a band<a class="fragment-link" href="#limit" aria-label="Link to this section">#</a></h3>
+          <p>Replace three by any odd integer <math><mi>b</mi><mo>≥</mo><mn>3</mn></math> and take k prime to twice b. Fix k. For large a the dividing line for our interval of translations is</p><div class="formula"><math display="block"><mfrac><mrow><mi>s</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>log</mi><mi>b</mi></msub><mn>2</mn><mo>.</mo></math></div><p>Any fixed distance above this line, wider strips and more passes give a band. Any fixed distance below, even counting every possible word gives too few. This rules out bands in both directions, not other ways to decide point reachability. At three the line lies below zero.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and checks<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/letter-budget.md">proof</a> gives the finite inequalities, the cost of each return and the order for writing the binary and odd addresses together. Lean checks <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/StripPaths.lean">the paths and their bit positions</a>, <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/Overlay.lean">the projection estimate</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PhaseRepair.lean">the common switch list</a>. The multiplier estimates, schedule, odd digits and decision are ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

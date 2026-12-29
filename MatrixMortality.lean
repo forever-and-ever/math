@@ -238,6 +238,9 @@ import MatrixMortality.OrbitCharge
 import MatrixMortality.FareyTurn
 import MatrixMortality.CrossedBits
 import MatrixMortality.SwitchCarry
+import MatrixMortality.StripPaths
+import MatrixMortality.Overlay
+import MatrixMortality.PhaseRepair
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut
