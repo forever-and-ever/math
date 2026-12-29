@@ -609,6 +609,7 @@ file owns the mathematical stock.
 | [`D2-D91`](#d2-d91-the-two-directions-of-a-bit) | decidable stratum | 3/2 with one of each letter, every dyadic order and all sufficiently large ternary exponents | audited; two-way reading and uniform carry formalized | active |
 | [`D2-D92`](#d2-d92-one-bit-per-letter) | decidable stratum | 3/2, at most finitely many exponent pairs left for each fixed cofactor; asymptotically sharp band threshold | audited; strips, projection bound and simultaneous repair formalized | active |
 | [`D2-D93`](#d2-d93-writing-on-the-way-back) | decidable stratum | 3/2 without extra cofactor, every dyadic order at least ten, at most 41 exponent pairs left at orders three to nine | audited; finite rate inequalities formalized | active |
+| [`D2-D94`](#d2-d94-an-echo-one-block-later) | decidable stratum | all 3/2 slopes without extra cofactor at a ≥ 1, s ≥ 0, a+s ≥ 2, both signs | audited; block lifting and inequalities formalized; finite residue checks | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26533,6 +26534,25 @@ Astra 6.3, elicited by @eternalism_4eva.
   the exceptions by skipping along a single cycle of phases.
 - Next promotion: close the small exponent pairs or remove the
   need for a second ascent by using local changes of direction.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D94: An echo one block later
+
+- Kind: decidable stratum.
+- Evidence: audited. Lean checks delayed block lifting, strip and
+  code inequalities, and expansion margins. Finite arithmetic in
+  the [dyadic](tools/certify_echo_switch.rs) and
+  [ternary](tools/certify_low_visit.rs) checkers.
+- Disposition: active.
+- Scope: absolute slopes 1/(2ᵃ 3ˢ), 2^(a−1) 3^(s+1), both signs,
+  all a ≥ 1 and s ≥ 0 with a+s ≥ 2, including binary transfer.
+- Use: synchronize two climbs at the repair switches and shift
+  one temporarily for data. The switches cancel in one block
+  and supply an independent multiplier in the next. All three
+  traversals carry data. Variable-length codes cover the tight
+  rates; a ternary potential replaces a uniform cost bound.
+- Next promotion: close the negative tripling cases at a = 1,
+  s = 0 or pay for an independent cofactor on the climbs.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

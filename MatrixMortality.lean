@@ -244,6 +244,7 @@ import MatrixMortality.PhaseRepair
 import MatrixMortality.SlopeBurst
 import MatrixMortality.ProfileDip
 import MatrixMortality.MovingStrips
+import MatrixMortality.EchoSwitch
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

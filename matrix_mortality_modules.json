@@ -1239,6 +1239,25 @@
       "relations": []
     },
     {
+      "id": "mm/echo-switch",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "An Echo One Block Later",
+      "summary": "At mixed absolute slope 3/2, with no extra cofactor, every dyadic order and ternary exponent of sum at least two are decided. Opposite switches on two climbs repair the next block.",
+      "href": "/math/matrix_mortality/echo_switch/#result",
+      "requires": [
+        "mm/return-trip",
+        "mm/sparse-slopes",
+        "mm/prime-sweep",
+        "mm/low-visit",
+        "mm/bit-pulse"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2299,6 +2318,7 @@
         "mm/letter-budget",
         "mm/sparse-slopes",
         "mm/return-trip",
+        "mm/echo-switch",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

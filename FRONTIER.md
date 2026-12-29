@@ -838,11 +838,16 @@ at most 1/2 up to vanishing error.
 fit in few directions inside any exponentially small set.
 The free digits can be in logarithmically many short bursts.
 [D2-D93](audits/return-trip.md) puts them on a return that
-has to happen anyway. At b = 3, k = 1 this brings the all-s
-cutoff to **a ≥ 10**. At a = 3,…,9 the s thresholds are
-26,5,3,3,2,1,1. Try finite dyadic readings above the bottom
-edge; at s = 0 compare ternary landings with direct dyadic
-control. Neither test's failure implies a missed hit.
+has to happen anyway. At b = 3, k = 1 this handles a ≥ 10.
+[D2-D94](audits/echo-switch.md) finishes **all a+s ≥ 2**
+there, either sign, including the 41 gaps at a = 3,…,9.
+Two matched switches cancel here and repair one block later.
+All three traversals write data. Varying the number of bits
+per codeword pays at (4,1) and (5,0); a ternary potential
+pays at (3,0) and (4,0). The remaining signs at (1,0)
+use negative tripling. Try matching signed cuts on the
+other congruence classes. For k > 1, where can we write
+its independent digits without losing the gain?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

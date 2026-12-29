@@ -1,4 +1,4 @@
-//! Residue certificates for audits/low-visit.md.
+//! Residue certificates for audits/low-visit.md and audits/echo-switch.md.
 //! Compile with overflow checks. Only the dyadic registers wrap.
 
 use std::mem::swap;
@@ -136,41 +136,61 @@ struct Cycle {
 }
 
 impl Cycle {
-    fn new(n: i32, a: i32, precision: u32) -> Self {
+    fn new(n: i32, a: i32, precision: u32) -> Vec<Self> {
         let modulus = 3_i32.pow(precision);
         let high = 3 * modulus;
-        let period = if n == 4 { modulus } else { modulus / 3 * 2 };
+        let mut seeds = vec![0];
+        let period = match n {
+            4 | -8 | 16 => modulus,
+            -4 | -16 => modulus / 3 * 2,
+            8 => {
+                // The admissible residues modulo nine form two pairs:
+                // {0, 1} and {r, 1-r}, with r = 3/a.
+                seeds.push((3 * a.signum() * ((modulus + 1) / 2)).rem_euclid(high));
+                modulus / 9 * 2
+            }
+            _ => unreachable!(),
+        };
         let advance = |x: i32| (n * x + 1_i32).rem_euclid(high);
         let index = |x: i32| usize::try_from(x.rem_euclid(modulus)).unwrap();
         let mut position: Vec<Option<u32>> = vec![None; usize::try_from(modulus).unwrap()];
-        let mut x = 0;
-        for phase in 0..period {
-            x = advance(x);
-            assert!(position[index(x)].replace(phase.cast_unsigned()).is_none());
-        }
-        let jump = x;
-        assert!(jump == modulus || jump == 2 * modulus);
-        // Starting from zero, F^period translates every multiple
-        // of three by jump at the extra trit of precision.
-        let mut gates = Vec::new();
-        x = 0;
-        for phase in 0..period {
-            if x % 3 == 0 {
-                let targets = [0, 1, 2].map(|t| position[index(a * (x / 3 + t * (jump / 3)))]);
-                if targets[0].is_some() {
-                    gates.push(Gate {
-                        phase: usize::try_from(phase).unwrap(),
-                        targets: targets.map(Option::unwrap),
-                    });
-                }
+        let mut cursor = 0;
+        for &seed in &seeds {
+            let mut x = seed;
+            for _ in 0..period {
+                x = advance(x);
+                assert!(position[index(x)].replace(cursor).is_none());
+                cursor += 1;
             }
-            x = advance(x);
+            assert_eq!(x.rem_euclid(modulus), seed.rem_euclid(modulus));
         }
-        assert_eq!(gates[0].phase, 0);
-        Self {
-            gates,
-            period: usize::try_from(period).unwrap(),
+        let mut cycles = Vec::new();
+        // At a gate x is divisible by three. F^period translates
+        // all such x by the same jump at the extra trit.
+        let jump = (0..period).fold(0, |x, _| advance(x));
+        assert!(jump == modulus || jump == 2 * modulus);
+        for seed in seeds {
+            let mut gates = Vec::new();
+            let mut x = seed;
+            for phase in 0..period {
+                if x % 3 == 0 {
+                    let targets = [0, 1, 2].map(|t| position[index(a * (x / 3 + t * (jump / 3)))]);
+                    if targets[0].is_some() {
+                        gates.push(Gate {
+                            phase: usize::try_from(phase).unwrap(),
+                            targets: targets.map(Option::unwrap),
+                        });
+                    }
+                }
+                x = advance(x);
+            }
+            assert_eq!(gates[0].phase, 0);
+            cycles.push(Self {
+                gates,
+                period: usize::try_from(period).unwrap(),
+            });
         }
+        cycles
     }
 
     fn read(&self, debt: &[i32], after: &mut [i32]) {
@@ -191,16 +211,27 @@ impl Cycle {
         }
     }
 
-    fn verify(&self) -> i32 {
-        let mut debt = vec![0; self.period];
+    fn verify(n: i32, a: i32, precision: u32, burn: usize, steps: usize, bound: i32) {
+        let cycles = Self::new(n, a, precision);
+        let period = cycles[0].period;
+        let mut debt = vec![0; period * cycles.len()];
         let mut after = debt.clone();
-        for _ in 0..192 {
-            self.read(&debt, &mut after);
-            swap(&mut debt, &mut after);
+        let mut advance = |debt: &mut Vec<i32>| {
+            for (cycle, target) in cycles.iter().zip(after.chunks_exact_mut(period)) {
+                cycle.read(debt, target);
+            }
+            swap(debt, &mut after);
+        };
+        for _ in 0..burn {
+            advance(&mut debt);
         }
-        let loss = *debt.iter().max().unwrap();
-        assert!(loss <= 56);
-        loss
+        let before = debt.clone();
+        for _ in 0..steps {
+            advance(&mut debt);
+        }
+        let loss = debt.iter().zip(before).map(|(x, y)| x - y).max().unwrap();
+        println!("n={n} a={a} precision={precision} burn={burn} steps={steps} loss={loss}");
+        assert!(loss <= bound);
     }
 }
 
@@ -216,7 +247,18 @@ fn main() {
         println!("b={b} all 16-bit residues at both signs for exponents 3 through 8");
     }
     for (n, a, precision) in [(4, 2, 11), (4, -2, 11), (-4, -2, 13), (-4, 2, 15)] {
-        let loss = Cycle::new(n, a, precision).verify();
-        println!("n={n} a={a} precision={precision} loss={loss}");
+        Cycle::verify(n, a, precision, 0, 192, 56);
+    }
+    for (n, a, precision, steps, bound) in [
+        (16, 2, 14, 21, 3),
+        (16, -2, 14, 14, 2),
+        (-16, 2, 15, 69, 10),
+        (-16, -2, 15, 55, 8),
+        (-8, 2, 14, 21, 4),
+        (-8, -2, 14, 16, 3),
+        (8, 2, 16, 31, 6),
+        (8, -2, 16, 118, 23),
+    ] {
+        Cycle::verify(n, a, precision, 28, steps, bound);
     }
 }

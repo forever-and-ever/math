@@ -595,6 +595,16 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [an echo one block later](audits/echo-switch.md),
+[EchoSwitch.cover, table and margins](MatrixMortality/EchoSwitch.lean)
+give the carry calculation with incoming switches and the integer
+inequalities for the rates and small cases. The [dyadic
+codes](tools/certify_echo_switch.rs) and [ternary
+vectors](tools/certify_low_visit.rs) are reproducible finite
+computations outside Lean. The construction and decision as a
+whole use ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [writing on the way back](audits/return-trip.md),
 [MovingStrips.table](MatrixMortality/MovingStrips.lean)
 checks the positive weights and the strict entropy and gain

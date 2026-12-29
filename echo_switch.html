@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="An Echo One Block Later">
+  <meta property="og:type" content="article">
+  <title>An Echo One Block Later | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>An Echo One Block Later</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>How to write twice with the same switch</strong>
+      <p>For matrix mortality with two noncommuting affine actions of mixed absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, we decide the entire family below with no extra prime factor and exponent sum at least two. Two changes can cancel in the current block of bits and fill a hole one block later.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#positions">Why revisit a bit?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Every exponent sum from two on</a></li>
+        <li><a href="#echo">Change the next block instead</a></li>
+        <li><a href="#align">Line up only at the switches</a></li>
+        <li><a href="#edges">The tight cases</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/return_trip/#result">Writing on the Way Back</a>, <a href="/math/matrix_mortality/sparse_slopes/#result">A Handful of Slopes</a> and <a href="/math/matrix_mortality/prime_sweep/#result">the one-band theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="positions">Why revisit a bit?<a class="fragment-link" href="#positions" aria-label="Link to this section">#</a></h3>
+          <p>Work backwards from the target. One letter climbs <i>a</i> bit positions. The other descends <math><mi>a</mi><mo>−</mo><mn>1</mn></math>. A pair climbs one position, and the order of the letters lets us choose the bit. A whole string of pairs writes any binary address. But each pair shrinks real distances by <math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>, and the <a href="/math/matrix_mortality/prime_sweep/#result">decision test</a> needs a collection of words that expand.</p><p>So we need more upward letters than downward ones. This leaves fewer choices of order per bit. The trick is to traverse the same positions several times and add the contributions. In the <a href="/math/matrix_mortality/return_trip/#descent">previous construction</a> most passes carry data. One descent is held back to patch the holes. Its cost is too high at some small exponents.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Every exponent sum from two on<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Take two noncommuting rational affine maps of absolute slopes</p><div class="formula"><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>.</mo></math></div><p>For all integers <math><mi>a</mi><mo>≥</mo><mn>1</mn></math>, <math><mi>s</mi><mo>≥</mo><mn>0</mn></math> with <math><mi>a</mi><mo>+</mo><mi>s</mi><mo>≥</mo><mn>2</mn></math>, we can decide whether any forward word carries one prescribed rational projective point to another. The two signs are independent. The empty word is allowed, as are lower bounds and congruences on both letter counts.</p><p>The maps can themselves be words in two rational projectivities in a common rational chart. The result then decides hits under the entire pair, with count conditions in the affine case. With a third matrix of rank one this decides mortality: ask for a hit from its image to its kernel.</p><p>The excluded absolute slopes are <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> and <math><mn>3</mn></math>. The <a href="/math/matrix_mortality/signed_cover/#result">negative halving</a> and positive tripling case has a different proof.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="echo">Change the next block instead<a class="fragment-link" href="#echo" aria-label="Link to this section">#</a></h3>
+          <p>Go up, down and up again. Give all three passes data to write. On the two climbs reserve a few matching switches. Suppose our blocks have <math><mi>L</mi></math> bits each. Give the second climb a weight that agrees with the first for those bits but can differ arbitrarily in the next block.</p><p>For an arithmetic example, take four-bit blocks and relative weight 49. Swap two letters on the first climb and swap them the other way on the second. If the first change adds 5, the net change is</p><div class="formula"><math display="block"><mn>5</mn><mo>−</mo><mn>49</mn><mo>×</mo><mn>5</mn><mo>=</mo><mo>−</mo><mn>15</mn><mo>×</mo><mn>16</mn><mo>.</mo></math></div><p>It does nothing to the first four bits. In the next four, it adds one modulo sixteen. In general, give the climbs relative weight <math><mn>1</mn><mo>+</mo><msup><mrow><mn>2</mn></mrow><mrow><mi>L</mi></mrow></msup><mi>μ</mi></math>. A change of <math><mi>y</mi></math> on the first climb paired with its opposite on the second writes <math><mo>−</mo><mi>μ</mi><mi>y</mi></math> one block later.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="align">Line up only at the switches<a class="fragment-link" href="#align" aria-label="Link to this section">#</a></h3>
+          <p>For data we want the climbs to mix, not cancel. A short fixed detour returns to the same bit position and changes the weight. Put the detour on the first climb just before a long stretch of data, and on the second just after. The climbs are back in step for the next switch.</p><p>A few short bursts of these switches give the pattern in <a href="/math/matrix_mortality/sparse_slopes/#holes">A Handful of Slopes</a>. Choose the weight so that almost every block can fill its last holes with the echoes from the preceding one. Spend ordinary pairs in the rare exceptions.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="edges">The tight cases<a class="fragment-link" href="#edges" aria-label="Link to this section">#</a></h3>
+          <p>At <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>s</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>4</mn><mo>,</mo><mn>1</mn><mo>)</mo></math> and <math><mo>(</mo><mn>5</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> use words of seventeen letters. They cover different numbers of bits. Choose them like a prefix code read from the low end: no shorter address starts a longer one. Now we can permute the words and still tell the results apart, buying the extra information needed in both cases.</p><p>At <math><mo>(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> and <math><mo>(</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>)</mo></math> read in the other direction, in base three. A hard starting position may be expensive once. Rather than charging that cost every time, compare the price of a longer reading with the price of a short one from the same position. Only the difference has to be paid repeatedly.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/echo-switch.md">proof</a> gives the schedules, codes and bounds. Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/EchoSwitch.lean">block lifting and numerical inequalities</a>. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_echo_switch.rs">dyadic</a> and <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_low_visit.rs">ternary</a> checks are finite integer computations. The decision theorem uses an ordinary proof.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
