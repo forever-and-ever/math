@@ -1209,6 +1209,36 @@
       "relations": []
     },
     {
+      "id": "mm/sparse-slopes",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "A Handful of Slopes",
+      "summary": "Modulo p to the N, a universal list of polynomially many slopes preserves the size of every graph up to a loss of εN digits. Only logarithmically many places need free digits. All lifts of the bursts are allowed.",
+      "href": "/math/matrix_mortality/sparse_slopes/#result",
+      "requires": [],
+      "relations": []
+    },
+    {
+      "id": "mm/return-trip",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Writing on the Way Back",
+      "summary": "At mixed absolute slope 3/2, all dyadic orders from ten on now work at every ternary exponent, with no extra cofactor. Switches on one descent fill the holes left by the other traversals.",
+      "href": "/math/matrix_mortality/return_trip/#result",
+      "requires": [
+        "mm/sparse-slopes",
+        "mm/letter-budget",
+        "mm/prime-sweep"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2267,6 +2297,8 @@
         "mm/missing-inverse",
         "mm/crossed-bits",
         "mm/letter-budget",
+        "mm/sparse-slopes",
+        "mm/return-trip",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

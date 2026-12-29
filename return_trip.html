@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Writing on the Way Back">
+  <meta property="og:type" content="article">
+  <title>Writing on the Way Back | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Writing on the Way Back</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Use the journey back to the low bits</strong>
+      <p>To write a long binary address, we travel over the same positions several times. We can put the last few changes on the way back down. At mixed absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> this gives a decision from dyadic order ten on, at every ternary exponent.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#trip">The cost of returning</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Every exponent from order ten on</a></li>
+        <li><a href="#floor">Move the floor as we go</a></li>
+        <li><a href="#descent">Fill the holes on the descent</a></li>
+        <li><a href="#cycle">The exceptions can cost more</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/letter_budget/#result">One Bit per Letter</a>, <a href="/math/matrix_mortality/sparse_slopes/#result">A Handful of Slopes</a> and <a href="/math/matrix_mortality/prime_sweep/#result">the one-band theorem</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="trip">The cost of returning<a class="fragment-link" href="#trip" aria-label="Link to this section">#</a></h3>
+          <p>We want a word in two affine maps taking one rational point to another. One way to decide if such a word exists is to build enough maps with the same stretch factor to prescribe every remainder of the translation on a grid.</p><p>Work backwards from the target. Call the inverse letters X and Y. An X takes us up <i>a</i> binary positions. A Y brings us back down <math><mi>a</mi><mo>−</mo><mn>1</mn></math> positions. Each swap of adjacent letters changes a particular bit and possibly higher ones. Which bit? The position just before that pair.</p><p>One X and one Y together take us up one position and let us set one bit. But they shrink real distances by <math><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. We need to expand, so we must finish with more X’s than Y’s. The <a href="/math/matrix_mortality/letter_budget/#overlay">four-pass method</a> saves enough letters to do that when a is large. At small a it spends too much on the extra trips needed to fill the last holes.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Every exponent from order ten on<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Take two noncommuting rational affine maps of absolute slopes</p><div class="formula"><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>.</mo></math></div><p>With either sign on either map we can decide reachability between prescribed rational projective points at <b>every integer <math><mi>a</mi><mo>≥</mo><mn>10</mn></math> and every integer <math><mi>s</mi><mo>≥</mo><mn>0</mn></math></b>. The sufficient lower bounds for s are:</p><table><thead><tr><th>a</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10 or more</th></tr></thead><tbody><tr><th>s at least</th><td>26</td><td>5</td><td>3</td><td>3</td><td>2</td><td>1</td><td>1</td><td>0</td></tr></tbody></table><p>The empty word is allowed. The counts may have prescribed lower bounds and congruences. If the maps occur as words in two rational projectivities in a common rational chart, the decision covers the whole binary alphabet, with count conditions in the affine case. This gives planar mortality with a third letter of rank one.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="floor">Move the floor as we go<a class="fragment-link" href="#floor" aria-label="Link to this section">#</a></h3>
+          <p>Count the excess of X’s just before each Y. The next reading cannot drop by more than one. Allow a range of heights and we get many different orders of the same letters. Keep the range narrow enough that each crossing owns a different bit. Then the first differing bit tells two choices apart.</p><p>A fixed range needs a jump at the end to get the excess we want. Instead let the bottom of the range climb gradually. The ceiling here depends on the floor <i>a</i> steps ahead. That gives the current choices all the room available before a later crossing could change one of the same bits.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="descent">Fill the holes on the descent<a class="fragment-link" href="#descent" aria-label="Link to this section">#</a></h3>
+          <p>Two or three ascents write overlapping sets of bits. If there are two descents, one can write data as well. Together these passages leave only an exponentially small fraction of addresses missing.</p><p>On the remaining descent, stop at a few positions. At each stop offer a short string of pairs in either order. We can reach these positions exactly: to correct a small discrepancy, insert a few fixed pairs before stepping down.</p><p>If a point is still missing, subtract all combinations of these changes from it. Every answer must have been a hole. That would put an entire translated copy of a sparse pattern in the holes. The <a href="/math/matrix_mortality/sparse_slopes/#holes">projection bound</a> says this can happen for very few multipliers.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cycle">The exceptions can cost more<a class="fragment-link" href="#cycle" aria-label="Link to this section">#</a></h3>
+          <p>The multiplier changes as we work up the address. Choose a cycle with few exceptions. At an exception we allow ordinary pairs to write every bit and adjust the other passages to skip forward on that same cycle. We can pay more on these rare occasions because we know both how often they occur and how far each skip goes.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/return-trip.md">proof</a> includes the moving floors, the two rate inequalities and the passage from a cycle to a single word. Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/MovingStrips.lean">integer inequalities</a> for orders three through twenty-four. The projection and decision arguments use ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

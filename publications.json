@@ -314,6 +314,16 @@
     },
     {
       "kind": "result",
+      "source": "sparse_slopes.html",
+      "route": "matrix_mortality/sparse_slopes"
+    },
+    {
+      "kind": "result",
+      "source": "return_trip.html",
+      "route": "matrix_mortality/return_trip"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

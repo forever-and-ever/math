@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="A Handful of Slopes">
+  <meta property="og:type" content="article">
+  <title>A Handful of Slopes | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>A Handful of Slopes</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>A graph, a shadow and a short list of directions</strong>
+      <p>Think of a graph whose coordinates wrap around modulo a prime power. How small can all its shadows be? For each graph, most directions on a single short list keep nearly as many digits of information as the original points.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#shadow">What it means to keep a graph</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A universal list</a></li>
+        <li><a href="#holes">A pattern that fits in few directions</a></li>
+        <li><a href="#distances">Choosing the distances</a></li>
+        <li><a href="#budget">Why it pays to change scale</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Application</b> <a href="/math/matrix_mortality/return_trip/#result">Writing on the Way Back</a> uses the spaces between the free digits to fit a pattern into a word.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="shadow">What it means to keep a graph<a class="fragment-link" href="#shadow" aria-label="Link to this section">#</a></h3>
+          <p>Fix a prime p. Both coordinates have N digits in base p. We calculate modulo <math><msup><mrow><mi>p</mi></mrow><mrow><mi>N</mi></mrow></msup></math>, ignoring overflow. The points are a graph: choose one height <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> for each x in any nonempty set D. No smoothness or other structure is required.</p><p>Every x is different. A shadow on the horizontal axis trivially keeps all the points. Instead, tilt the graph by a finite slope y and look at the list of new heights</p><div class="formula"><math display="block"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><mi>y</mi><mi>x</mi><mo>,</mo><mspace width="2em"></mspace><mi>x</mi><mo>∈</mo><mi>D</mi><mo>.</mo></math></div><p>For any one tilt we can lose everything: choose <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>y</mi><mi>x</mi></math>. Can a small list of tilts work for every graph?</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A universal list<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Fix positive ε and η. For all sufficiently large N, there is a list of polynomial size in N such that for each graph at least a fraction <math><mn>1</mn><mo>−</mo><mi>η</mi></math> of the list gives at least</p><div class="formula"><math display="block"><msup><mrow><mi>p</mi></mrow><mrow><mo>−</mo><mi>ε</mi><mi>N</mi></mrow></msup><mo>|</mo><mi>D</mi><mo>|</mo></math></div><p>different heights. Thus we lose at most εN digits in the logarithm of the size. Which slopes work can depend on the graph.</p><p>Use short bursts of arbitrary digits at just <math><mi>O</mi><mo>(</mo><mi>log</mi><mi>N</mi><mo>)</mo></math> positions. The other digits can be zero. More generally each burst may have an arbitrary tail of higher digits determined by its free choices. Add the contributions of the bursts.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="holes">A pattern that fits in few directions<a class="fragment-link" href="#holes" aria-label="Link to this section">#</a></h3>
+          <p>Call the list Y. Suppose a set F contains a translated copy of <math><mi>x</mi><mi>Y</mi></math> for each x in D. Pick one such translation <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> per x. Then <em>all</em> our shadows lie in F. So D has at most <math><msup><mrow><mi>p</mi></mrow><mrow><mi>ε</mi><mi>N</mi></mrow></msup><mo>|</mo><mi>F</mi><mo>|</mo></math> members.</p><p>Here is the use for filling holes. Suppose a sumset covers everything except an exponentially small fraction of the ring. If adding <math><mi>x</mi><mi>Y</mi></math> still misses a point, the holes must contain that point minus <math><mi>x</mi><mi>Y</mi></math>. For all but an exponentially small fraction of x, this is impossible.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="distances">Choosing the distances<a class="fragment-link" href="#distances" aria-label="Link to this section">#</a></h3>
+          <p>If a shadow loses many digits, there is a stretch in which many new output digits tell us little, although many earlier input digits are still unknown. A digit of the slope at position r lets an input at i influence the output at <math><mi>i</mi><mo>+</mo><mi>r</mi></math>. So we need distances joining the two large sets of positions.</p><p>A short random list of distances does this for every pair of large sets at once. This is where the logarithm comes from: it costs enough samples to control N Fourier coefficients, not enough to check every possible pair of sets separately.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="budget">Why it pays to change scale<a class="fragment-link" href="#budget" aria-label="Link to this section">#</a></h3>
+          <p>Follow one sampled point. As we read more input and output digits together, count how many competitors still agree with it. Plot the logarithm of the factor by which that count has fallen. A random burst makes the projection effective unless the plot dips well below what the ends of the window suggest.</p><p>There is a budget for such dips. On subdividing an interval the mean squared slope can only increase. At a dip it increases by a definite amount. That increase must come from the same finite supply at every scale. Asking for losses on sufficiently many scales exhausts it.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/sparse-slopes.md">proof</a> gives the sampling, information estimates and order of choices. Lean verifies <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SlopeBurst.lean">the local modular average</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/ProfileDip.lean">the budget for sliding windows</a>. The theorem as a whole is proved on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

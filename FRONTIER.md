@@ -833,8 +833,16 @@ tuned multipliers, repair almost all phases with a common
 list of switches, spend ordinary digits at bad phases only.
 At fixed k the band threshold is asymptotically sharp for
 all odd b: the cost ln(b/2)/ln(b^(a+s) k) times a has to be
-at most 1/2 up to vanishing error. Can we do the repairs
-without returning to zero, especially at 3 ≤ a < 128?
+at most 1/2 up to vanishing error.
+[D2-S65](audits/sparse-slopes.md) makes a sparse pattern
+fit in few directions inside any exponentially small set.
+The free digits can be in logarithmically many short bursts.
+[D2-D93](audits/return-trip.md) puts them on a return that
+has to happen anyway. At b = 3, k = 1 this brings the all-s
+cutoff to **a ≥ 10**. At a = 3,…,9 the s thresholds are
+26,5,3,3,2,1,1. Try finite dyadic readings above the bottom
+edge; at s = 0 compare ternary landings with direct dyadic
+control. Neither test's failure implies a missed hit.
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

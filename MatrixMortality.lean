@@ -241,6 +241,9 @@ import MatrixMortality.SwitchCarry
 import MatrixMortality.StripPaths
 import MatrixMortality.Overlay
 import MatrixMortality.PhaseRepair
+import MatrixMortality.SlopeBurst
+import MatrixMortality.ProfileDip
+import MatrixMortality.MovingStrips
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

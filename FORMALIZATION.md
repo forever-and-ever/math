@@ -595,6 +595,23 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [writing on the way back](audits/return-trip.md),
+[MovingStrips.table](MatrixMortality/MovingStrips.lean)
+checks the positive weights and the strict entropy and gain
+inequalities for the listed periods at orders 3 through 24.
+The strip construction, phase schedule, application of the
+projection theorem and resulting decision are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
+For [a handful of slopes](audits/sparse-slopes.md),
+[SlopeBurst.average](MatrixMortality/SlopeBurst.lean) bounds
+the sum of projected cell sizes by the diagonal cells.
+[ProfileDip.budget](MatrixMortality/ProfileDip.lean) controls
+the total number of dips at every power of the scale in terms
+of the squared unit increments. The selection of distances,
+information estimates and conclusion are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one bit per letter](audits/letter-budget.md),
 [StripPaths](MatrixMortality/StripPaths.lean) gives the word,
 the count at eight heights and injectivity for arbitrary odd

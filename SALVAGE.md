@@ -608,6 +608,7 @@ file owns the mathematical stock.
 | [`D2-D90`](#d2-d90-two-failures-give-away-the-slope) | decidable stratum | every fixed dyadic order at mixed absolute slope b/2 for odd b ≥ 3, with a power saving on exceptional exponents | audited; correlated shifts and parameter code formalized | active |
 | [`D2-D91`](#d2-d91-the-two-directions-of-a-bit) | decidable stratum | 3/2 with one of each letter, every dyadic order and all sufficiently large ternary exponents | audited; two-way reading and uniform carry formalized | active |
 | [`D2-D92`](#d2-d92-one-bit-per-letter) | decidable stratum | 3/2, at most finitely many exponent pairs left for each fixed cofactor; asymptotically sharp band threshold | audited; strips, projection bound and simultaneous repair formalized | active |
+| [`D2-D93`](#d2-d93-writing-on-the-way-back) | decidable stratum | 3/2 without extra cofactor, every dyadic order at least ten, at most 41 exponent pairs left at orders three to nine | audited; finite rate inequalities formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -628,6 +629,7 @@ file owns the mathematical stock.
 | [`D2-S62`](#d2-s62-nine-intervals-without-a-square) | structure theorem | a square-free interval exchange and a unit contact criterion | formalized example; audited asymptotic bound | graduated |
 | [`D2-S63`](#d2-s63-packing-rows-of-affine-words) | structure theorem | both Ore conditions at 1/(2ᵃbˢ), 2ᵃ⁻¹bˢ⁺¹ for odd b ≥ 3 and s ≥ 127a ≥ 254 | audited; diagonal identity, path moment and packing implication formalized | active |
 | [`D2-S64`](#d2-s64-the-price-of-a-missing-inverse) | structure theorem | a missing inverse costs at least an inverse-logarithmic fraction of rational pairs, using Wang IV only to supply arithmeticity | audited; mirror, transport and Farey counts formalized | active |
+| [`D2-S65`](#d2-s65-a-handful-of-slopes) | structure theorem | polynomial-size projections of arbitrary graphs at prime powers by sparse slope bursts | audited; modular average and multiscale energy formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
@@ -26497,6 +26499,40 @@ Astra 6.3, elicited by @eternalism_4eva.
   direction, uniformly in b.
 - Next promotion: decide the intermediate orders or obtain a
   band without repeated returns to position zero.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S65: A handful of slopes
+
+- Kind: structure theorem.
+- Evidence: audited. Lean verifies the local count over
+  coefficients and the bound for dips over sliding windows.
+- Disposition: active.
+- Scope: graphs over arbitrary subsets modulo pᴺ, p prime.
+  For any ε,η > 0 a list with polynomially many slopes loses
+  at most εN base-p digits of cardinality on all but a fraction
+  η of the list, for each graph. Coefficient lifts are free.
+- Use: a set of exponentially small density contains translates
+  of a sparse pattern in only an exponentially small fraction
+  of directions. See D2-D93 for the application to point hits.
+- Next promotion: determine the best loss for a fixed number
+  of bursts, or when the allowed positions have gaps.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D93: Writing on the way back
+
+- Kind: decidable stratum.
+- Evidence: audited. Lean checks the finite table of positive
+  weights and the entropy and gain inequalities at small orders.
+- Disposition: active.
+- Scope: absolute slopes 1/(2ᵃ 3ˢ) and 2^(a−1) 3^(s+1), either
+  sign, prescribed rational points, including whole-alphabet
+  transfer. All a ≥ 10, s ≥ 0. At orders 3 through 9 the
+  sufficient s thresholds are 26,5,3,3,2,1,1 respectively.
+- Use: one return samples the sparse slopes of D2-S65 at
+  negligible extra cost. Another can write data. Schedule
+  the exceptions by skipping along a single cycle of phases.
+- Next promotion: close the small exponent pairs or remove the
+  need for a second ascent by using local changes of direction.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests
