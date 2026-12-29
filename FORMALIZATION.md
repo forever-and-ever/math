@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [three ways through a rotating gap](audits/rotating-gaps.md),
+[RotatingGaps.Row.close, Row.periodic, folded and skipped](MatrixMortality/RotatingGaps.lean)
+prove the signed return construction, its specialization from
+a finite residue check, and the unbounded rows on two exceptional
+progressions. The other rows use an [integer checker](tools/certify_rotating_gaps.py).
+The stable-column bridge and all-endpoint criterion are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [polynomial targets in dense orbits](audits/polynomial-targets.md),
 [PolynomialTargets.determinantSign, squareTransfer and landing](MatrixMortality/PolynomialTargets.lean)
 prove the reciprocity identity, its stability under a square twist

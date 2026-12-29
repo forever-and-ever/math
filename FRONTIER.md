@@ -495,6 +495,14 @@ exact stationary classes. The example 5/12 excludes both
 two-word patterns. Which shifts admit such a repetition?
 Can we use two paths that meet without one extending the other?
 
+[D2-D97](audits/rotating-gaps.md) produces the cycle at step four
+for h−q²/x, q a power of two at least four and h < 2q, whenever
+q ≤ 4096 or h < 64. For nonzero h modulo four either the source
+is zero there, the target is h there, or only translations can
+work. At zero all points communicate. Near 2q a row from infinity
+must first grow. Can we always bring its top back to one? Above
+2q even the answer predicted by the residue rule can fail.
+
 [D2-D28](SALVAGE.md#d2-d28-two-doublings) replaces a supplied
 translation by the two words, 2x and 2x−1. One image
 of infinity inside (0,1) then decides every endpoint. A uniform

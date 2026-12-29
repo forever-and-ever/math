@@ -25,6 +25,7 @@ readonly PYTHON_CHECKERS=(
   tools/certify_positive_reciprocals.py
   tools/certify_parity_intervals.py
   tools/certify_tripling.py
+  tools/certify_rotating_gaps.py
   tools/certify_bit_pulse.py
   tools/certify_overlap.py
   tools/certify_shear_wall.py
@@ -66,6 +67,7 @@ uv run --script tools/certify_cubic_source_decoder.py
 uv run --script tools/certify_positive_reciprocals.py
 uv run --script tools/certify_parity_intervals.py
 uv run --script tools/certify_tripling.py
+uv run --script tools/certify_rotating_gaps.py
 uv run --script tools/certify_bit_pulse.py
 uv run --script tools/certify_overlap.py
 uv run --script tools/certify_shear_wall.py

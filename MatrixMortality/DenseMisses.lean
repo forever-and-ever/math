@@ -22,6 +22,16 @@ def run (q h : ℤ) (x : ℤ × ℤ) : List Bool → ℤ × ℤ
   | false :: w => let (a,b) := run q h x w; (a + 4*b,b)
   | true :: w => let (a,b) := run q h x w; (h*a - q^2*b,a)
 
+/-- The raw action of any final translation run. -/
+theorem translateRun (i : ℕ) (q h : ℤ) (source : ℤ × ℤ) (w : List Bool) :
+    let y := run q h source w
+    run q h source (List.replicate i false ++ w) = (y.1 + 4*i*y.2,y.2) := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    simp only [List.replicate_succ, List.cons_append, run, ih, Nat.cast_add, Nat.cast_one]
+    exact Prod.ext (by dsimp; ring) rfl
+
 private theorem cone (q h : ℤ) (pos : 0 < q) (large : 2*q < h) (x : ℤ × ℤ)
     (bottom : 0 < x.2) (start : q*x.2 < x.1) (w : List Bool) :
     let y := run q h x w

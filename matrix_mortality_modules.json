@@ -1334,6 +1334,21 @@
       "relations": []
     },
     {
+      "id": "mm/rotating-gaps",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Three Ways Through a Rotating Gap",
+      "summary": "For addition of four and h−q²/x, with q a power of two at least four, h below twice q, and either q at most 4096 or h below 64, two residue tests and translation decide every point hit. At shifts divisible by four all points communicate.",
+      "href": "/math/matrix_mortality/rotating_gaps/#result",
+      "requires": [
+        "mm/one-cycle"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2400,6 +2415,7 @@
         "mm/rotation-cover",
         "mm/ready-cuts",
         "mm/polynomial-targets",
+        "mm/rotating-gaps",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

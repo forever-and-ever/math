@@ -612,6 +612,7 @@ file owns the mathematical stock.
 | [`D2-D94`](#d2-d94-an-echo-one-block-later) | decidable stratum | all 3/2 slopes without extra cofactor at a ≥ 1, s ≥ 0, a+s ≥ 2, both signs | audited; block lifting and inequalities formalized; finite residue checks | active |
 | [`D2-D95`](#d2-d95-both-ends-ready) | decidable stratum | negative halving and negative tripling plus one: every integer reaches the class 1 modulo 3, all rational hits decided, including binary transfer | audited; Lean reduction to a finite cover; integer checker | active |
 | [`D2-D96`](#d2-d96-polynomial-targets-in-dense-orbits) | decidable projection | polynomial values in dense projective orbits: congruences and a square-class sign decide existence; almost every retained parameter succeeds with fixed turn count | audited; character and landing formalized | active |
+| [`D2-D97`](#d2-d97-three-ways-through-a-rotating-gap) | decidable stratum | step four and a reciprocal turn of square dyadic determinant: exact three-way hit test below the rotation threshold up to root 4096 or shift 63 | audited; row lifting and exceptional progressions formalized; finite integer checks | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26651,6 +26652,21 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Next promotion: prescribe the determinant instead of choosing it.
   For denominators alone, test whether variable first turns can
   remove the zero-density exceptional set.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D97: Three ways through a rotating gap
+
+- Kind: decidable stratum.
+- Evidence: [proof](audits/rotating-gaps.md), [Lean](MatrixMortality/RotatingGaps.lean)
+  and [integer checker](tools/certify_rotating_gaps.py).
+- Disposition: active.
+- Scope: x+4 and h−q²/x, q = 2ᵉ, e ≥ 2 and h integral below 2q,
+  with e ≤ 12 or h < 64. All rational endpoints, including infinity.
+- Use: prescribe the coordinates of a return at h. Small rows
+  cover progressions of exponents. In the classes lost to convexity,
+  one growing divisor fits between two equal fixed entries.
+- Next promotion: remove the size restriction by controlling the
+  first descent after the forced positive portion of the row.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

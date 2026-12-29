@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Three Ways Through a Rotating Gap">
+  <meta property="og:type" content="article">
+  <title>Three Ways Through a Rotating Gap | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Three Ways Through a Rotating Gap</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Which end is free to move?</strong>
+      <p>Take <math><mi>x</mi><mo>+</mo><mn>4</mn></math> and <math><mi>h</mi><mo>−</mo><mfrac><mrow><msup><mrow><mi>q</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>x</mi></mrow></mfrac></math> in any order. Let <math><mi>q</mi></math> be a power of two at least four and <math><mi>h</mi></math> an integer below <math><mn>2</mn><mi>q</mi></math>. If <math><mi>q</mi><mo>≤</mo><mn>4096</mn></math> or <math><mi>h</mi><mo>&lt;</mo><mn>64</mn></math>, two residues and a translation test decide every rational point hit, including infinity. This gives an exact decision for planar matrix mortality with these two letters and any rank-one third matrix.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#return">A short test with long witnesses</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Three ways to hit</a></li>
+        <li><a href="#rows">Prescribe the coordinates first</a></li>
+        <li><a href="#sieve">Why one row must grow</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/one_cycle/#result">one expanding cycle from infinity</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="return">A short test with long witnesses<a class="fragment-link" href="#return" aria-label="Link to this section">#</a></h3>
+          <p>A turn sends infinity to <math><mi>h</mi></math>. Suppose we can get back to <math><mi>h</mi></math> using another turn, and the word fixes the actual column <math><mo>(</mo><mi>h</mi><mo>,</mo><mn>1</mn><mo>)</mo></math>. The derivative at that point is the determinant of the word, hence an integer greater than one. In the presence of an infinite-order rotation the one-cycle theorem lets us join sufficiently congruent points in the stationary regions.</p>
+          <p>The challenge is to produce the return for every parameter. Merely observing that the real orbit is dense does not give one.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Three ways to hit<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Use the bounds in the abstract. If four divides <math><mi>h</mi></math>, every point reaches every point. Otherwise a hit is possible exactly when at least one test passes:</p>
+          <ol><li>The source is zero modulo four.</li><li>The target is <math><mi>h</mi></math> modulo four.</li><li>Forward translations alone work, including doing nothing.</li></ol>
+          <p>Residues require an odd reduced denominator; infinity has none. Translation preserves each class. A turn from outside the first class lands in the second and cannot leave it on later moves. For sufficiency we use the return to show that each of the two classes communicates internally. The reflection <math><mi>x</mi><mo>↦</mo><mi>h</mi><mo>−</mo><mi>x</mi></math> exchanges them and reverses both moves.</p>
+          <p>At <math><mi>q</mi><mo>=</mo><mn>8</mn></math> the source 12 thus reaches <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> for <math><mi>h</mi><mo>=</mo><mn>13</mn></math>. Raising the shift to 17 gives a <a href="/math/matrix_mortality/dense_misses/#result">miss invisible to approximation</a>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="rows">Prescribe the coordinates first<a class="fragment-link" href="#rows" aria-label="Link to this section">#</a></h3>
+          <p>For odd shifts, the key is a row beginning and ending with one. A triple <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo></math> specifies the gap between consecutive turns:</p>
+          <div class="formula"><math display="block"><mi>h</mi><mo>+</mo><mn>4</mn><mi>i</mi><mo>=</mo><mfrac><mrow><msup><mrow><mi>q</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>a</mi><mo>+</mo><mi>c</mi></mrow><mrow><mi>b</mi></mrow></mfrac></math></div>
+          <p>If <math><mi>i</mi></math> is a nonnegative integer, one turn and that many translations take <math><mo>(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>)</mo></math> to <math><mo>(</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>. For example at <math><mi>q</mi><mo>=</mo><mn>4</mn></math> and <math><mi>h</mi><mo>=</mo><mn>5</mn></math>, use the row <math><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>1</mn></math>. The two changes give <math><mo>(</mo><mn>9</mn><mo>,</mo><mn>5</mn><mo>)</mo></math> and <math><mo>(</mo><mn>1</mn><mo>,</mo><mn>9</mn><mo>)</mo></math>. One more turn and 36 translations close the circuit.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sieve">Why one row must grow<a class="fragment-link" href="#sieve" aria-label="Link to this section">#</a></h3>
+          <p>For large exponents a bounded positive row works on a whole progression: only divisibility and low bits remain to check. But when the exponent is a multiple of the period, the middle entry of each triple divides the sum of its neighbors. The quotient is two modulo four, so the row is convex. It cannot start by rising above one and end back at one.</p>
+          <p>On the missing progressions put a variable divisor of <math><msup><mrow><mi>q</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></math> between two copies of 171 or 513. Choosing the exponent of a smaller power of four modulo nine supplies the required divisor.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/rotating-gaps.md">proof</a> includes the reduction for even shifts and the exact sieve. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RotatingGaps.lean">Lean</a> checks the return construction, periodic lifting and the exceptional progressions. The <a href="https://github.com/forever-and-ever/math/blob/main/tools/certify_rotating_gaps.py">integer checker</a> verifies the other rows. The bridge and endpoint test use ordinary proofs.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

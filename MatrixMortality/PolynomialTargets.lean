@@ -105,19 +105,10 @@ def det (x y : ℤ × ℤ) : ℤ := x.1*y.2 - x.2*y.1
 
 variable {q h a b p r : ℤ} {source : ℤ × ℤ} {w : List Bool}
 
-private theorem shift (i : ℕ) (q h : ℤ) (source : ℤ × ℤ) (w : List Bool) :
-    let y := run q h source w
-    run q h source (List.replicate i false ++ w) = (y.1 + 4*i*y.2,y.2) := by
-  induction i with
-  | zero => simp
-  | succ i ih =>
-    simp only [List.replicate_succ, List.cons_append, run, ih, Nat.cast_add, Nat.cast_one]
-    exact Prod.ext (by dsimp; ring) rfl
-
 private theorem turn {m v : ℤ} {i : ℕ} (start : run q h source w = (m*a,m*b))
     (time : a + 4*i*b = q^2*v) :
     run q h source (leg i ++ w) = (m*q^2*(h*v-b),m*q^2*v) := by
-  simp only [leg, List.cons_append, run, shift, start]
+  simp only [leg, List.cons_append, run, translateRun, start]
   exact Prod.ext (by dsimp; linear_combination h*m * time)
     (by dsimp; linear_combination m * time)
 
