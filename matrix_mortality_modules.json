@@ -1319,6 +1319,21 @@
       "relations": []
     },
     {
+      "id": "mm/polynomial-targets",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Polynomial Targets in Dense Orbits",
+      "summary": "Decide whether a primitive linear measurement on a projective orbit takes a prescribed polynomial value in a real and residue window. Only constant multiples of squares can need more than congruences. Almost every parameter in a passing class works.",
+      "href": "/math/matrix_mortality/polynomial_targets/#result",
+      "requires": [
+        "mm/dense-misses"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2384,6 +2399,7 @@
         "mm/dense-misses",
         "mm/rotation-cover",
         "mm/ready-cuts",
+        "mm/polynomial-targets",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

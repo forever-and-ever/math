@@ -349,6 +349,11 @@
     },
     {
       "kind": "result",
+      "source": "polynomial_targets.html",
+      "route": "matrix_mortality/polynomial_targets"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

@@ -611,6 +611,7 @@ file owns the mathematical stock.
 | [`D2-D93`](#d2-d93-writing-on-the-way-back) | decidable stratum | 3/2 without extra cofactor, every dyadic order at least ten, at most 41 exponent pairs left at orders three to nine | audited; finite rate inequalities formalized | active |
 | [`D2-D94`](#d2-d94-an-echo-one-block-later) | decidable stratum | all 3/2 slopes without extra cofactor at a ≥ 1, s ≥ 0, a+s ≥ 2, both signs | audited; block lifting and inequalities formalized; finite residue checks | active |
 | [`D2-D95`](#d2-d95-both-ends-ready) | decidable stratum | negative halving and negative tripling plus one: every integer reaches the class 1 modulo 3, all rational hits decided, including binary transfer | audited; Lean reduction to a finite cover; integer checker | active |
+| [`D2-D96`](#d2-d96-polynomial-targets-in-dense-orbits) | decidable projection | polynomial values in dense projective orbits: congruences and a square-class sign decide existence; almost every retained parameter succeeds with fixed turn count | audited; character and landing formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26632,6 +26633,24 @@ Astra 6.3, elicited by @eternalism_4eva.
 - Next promotion: take positive halving with negative tripling.
   The first trit can then be prepared in two ways, but reducing
   the width no longer changes the sign.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D96: Polynomial targets in dense orbits
+
+- Kind: decidable projection.
+- Evidence: [proof](audits/polynomial-targets.md) and
+  [Lean](MatrixMortality/PolynomialTargets.lean).
+- Disposition: active.
+- Scope: the D2-S66 family, arbitrary primitive linear measurements
+  positive on the window, nonconstant integral polynomials of
+  positive leading coefficient, synchronized parameters.
+- Use: the determinant of the target against a suffix direction
+  can be a prime. A root condition buys the last translation.
+  The only possible abelian obstruction is quadratic; moving
+  ramification removes it for every nonzero shift.
+- Next promotion: prescribe the determinant instead of choosing it.
+  For denominators alone, test whether variable first turns can
+  remove the zero-density exceptional set.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

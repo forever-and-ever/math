@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Polynomial Targets in Dense Orbits">
+  <meta property="og:type" content="article">
+  <title>Polynomial Targets in Dense Orbits | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Polynomial Targets in Dense Orbits</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Adding four changes the answer.</strong>
+      <p>From <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>, use <math><mi>x</mi><mo>+</mo><mn>4</mn></math> and <math><mn>17</mn><mo>−</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math> in any order. Among reduced fractions with numerator zero and denominator one modulo four, no hit has square denominator. But almost every odd <math><mi>n</mi></math> gives a hit with denominator <math><msup><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></msup><mo>+</mo><mn>4</mn></math>, even in a prescribed open interval of the invariant ray. For a family of such pairs we decide whether a linear measurement ever takes a prescribed polynomial value. The exact point problem remains open.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#sign">Why a square can fail</a></li>
+        <li><a href="#window">What can be prescribed</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One measurement, any polynomial</a></li>
+        <li><a href="#word">Three turns you can try</a></li>
+        <li><a href="#prime">Why a shift matters</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/dense_misses/#result">dense orbits and their Jacobi signs</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="sign">Why a square can fail<a class="fragment-link" href="#sign" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></math> in lowest terms. Give it the sign of the Jacobi symbol of <math><mi>a</mi></math> over <math><mi>b</mi></math>. At <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> the sign is negative: three is not a square modulo five. Every odd square denominator gives positive sign, because every prime occurs an even number of times.</p>
+          <p>The two moves preserve this sign between endpoints in the indicated region. To see why normalization is harmless, read a hit backwards. Undoing a turn takes <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> to <math><mo>(</mo><mn>64</mn><mi>b</mi><mo>,</mo><mn>17</mn><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo></math>. The new denominator is odd and prime to the old one. No cancellation occurs, and quadratic reciprocity exchanges their roles.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="window">What can be prescribed<a class="fragment-link" href="#window" aria-label="Link to this section">#</a></h3>
+          <p>Keep the translation by four. Allow the turn <math><mi>h</mi><mo>−</mo><mfrac><mrow><mi>N</mi></mrow><mrow><mi>x</mi></mrow></mfrac></math> with <math><mi>N</mi><mo>=</mo><msup><mrow><mi>q</mi></mrow><mrow><mn>2</mn></mrow></msup></math>, where <math><mi>q</mi></math> is a power of two greater than four, <math><mi>h</mi></math> is one modulo four and</p>
+          <div class="formula"><math display="block"><mn>2</mn><mi>q</mi><mo>&lt;</mo><mi>h</mi><mo>&lt;</mo><mfrac><mrow><mi>N</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mn>4</mn></math></div>
+          <p>Use the ray above the larger root of <math><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mi>h</mi><mi>x</mi><mo>+</mo><mi>N</mi><mo>=</mo><mn>0</mn></math>. Start anywhere on it with the two stated residues modulo four. Prescribe a nonempty open subinterval and compatible primitive residues for both entries modulo a multiple of four.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One measurement, any polynomial<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Take a linear form with coprime integer coefficients, positive on the chosen interval when evaluated at <math><mo>(</mo><mi>x</mi><mo>,</mo><mn>1</mn><mo>)</mo></math>. Take a nonconstant integer polynomial with positive leading coefficient. Ask for a word and a positive integer <math><mi>n</mi></math> such that the reduced endpoint lies in the window and</p>
+          <div class="formula"><math display="block"><mi>c</mi><mi>a</mi><mo>+</mo><mi>d</mi><mi>b</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo></math></div>
+          <p><strong>Congruences decide existence unless the polynomial is a constant times a square.</strong> In that case write it as <math><mi>D</mi><msup><mrow><mi>g</mi></mrow><mrow><mn>2</mn></mrow></msup></math> with <math><mi>D</mi></math> positive and squarefree. Refine the modulus to include <math><mn>8</mn><mi>D</mi></math>. In each compatible primitive residue pair, the sign is constant among columns measuring <math><mi>D</mi></math> times a square. Keep only the pairs with the source sign.</p>
+          <p>The test retains whole residue classes of parameters. No other parameter works. Fix any sufficiently large number of turns. In every retained class the fraction of failures tends to zero in long intervals, uniformly in where they start. In a class prime to the modulus almost every prime parameter works too.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="word">Three turns you can try<a class="fragment-link" href="#word" aria-label="Link to this section">#</a></h3>
+          <p>Return to <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> and ask only for the denominator. Put <math><mi>v</mi><mo>=</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>4</mn></mrow></msup><mo>+</mo><mn>4</mn></math>. For odd <math><mi>n</mi><mo>&gt;</mo><mn>1</mn></math> congruent to one or minus one modulo 337, make three turns. Before each, translate by four the following number of times, respectively:</p>
+          <div class="formula"><math display="block"><mn>51</mn><mspace width="2em"></mspace><mn>313</mn><mspace width="2em"></mspace><mfrac><mrow><mfrac><mrow><mn>64</mn><mi>v</mi><mo>+</mo><mn>17</mn></mrow><mrow><mn>337</mn></mrow></mfrac><mo>−</mo><mn>17</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></div>
+          <p>The first two denominators are 17 and 337. The last count is integral because <math><mn>64</mn><mi>v</mi><mo>+</mo><mn>17</mn></math> is divisible by 337 with quotient one modulo four. The result is <math><mfrac><mrow><mn>17</mn><mi>v</mi><mo>−</mo><mn>337</mn></mrow><mrow><mi>v</mi></mrow></mfrac></math>.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="prime">Why a shift matters<a class="fragment-link" href="#prime" aria-label="Link to this section">#</a></h3>
+          <p>Instead of 337 the proof seeks many primes. Each must lie in a certain progression and admit a root of a shifted polynomial. Each prime found supplies another progression of successful parameters. The sum of their reciprocals diverges, which drives the proportion missed to zero.</p>
+          <p>The two demands on a prime communicate through the part of a root field that is abelian over the rationals. After a suitable specialization that part is at most quadratic. For a shifted square with nonzero shift we can make this quadratic field ramify at a prime outside the progression modulus. It then imposes no restriction. At zero shift it is precisely the sign calculation that lets both demands hold.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/polynomial-targets.md">proof</a> gives the test, the specialization argument and the density bounds. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/PolynomialTargets.lean">Lean</a> checks the character calculation and the word construction from the arithmetic conditions. The supply of primes and the full theorem use ordinary proofs.</p>
+          <p><a href="https://doi.org/10.1215/00127094-2025-0017">Rickards and Stange</a> study reciprocity obstructions for projections of integral semigroup orbits of determinant one. Here the turn has nonunit determinant and the measurement uses the primitive representative after the word.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

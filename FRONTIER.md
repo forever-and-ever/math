@@ -148,6 +148,15 @@ separate the two forward orbits on the specified ray and residue
 class. Can one decide all hits of matching sign, or force an
 illegal transition to spend this sign once and never recover it?
 
+[D2-D96](audits/polynomial-targets.md) decides polynomial targets
+for one linear measurement of a primitive column in any window.
+Only a constant times a square can need the sign. Almost all
+retained parameters work with one fixed turn count. The construction
+chooses the determinant against a suffix direction to be a prime
+at which a shifted polynomial has a root. At a fixed point that
+determinant is prescribed. Can we choose the first denominator p
+instead, making the last congruence hold at a given determinant?
+
 [D2-O22](SALVAGE.md#d2-o22-prime-dichotomy) gives a finite
 test at every prime for two letters without a common eigenline.
 If both have noncompact powers, either a mixed product restores

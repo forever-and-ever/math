@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [polynomial targets in dense orbits](audits/polynomial-targets.md),
+[PolynomialTargets.determinantSign, squareTransfer and landing](MatrixMortality/PolynomialTargets.lean)
+prove the reciprocity identity, its stability under a square twist
+and construction of the primitive hit from the root, congruences
+and size bounds. The polynomial decision and density theorems use
+ordinary proofs, including Hilbert irreducibility and Chebotarev.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [both ends ready](audits/ready-cuts.md),
 [ReadyCuts.splice, Cover.ink, Cover.solid, Cover.align and Cover.integers](MatrixMortality/ReadyCuts.lean)
 prove the two residue lifts, reconstruction, induction, count
