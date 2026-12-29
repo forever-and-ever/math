@@ -275,6 +275,14 @@ exceptional set be bounded for h,k,L fixed? If N has only
 primes of h there is no free denominator prime. The real map
 can overlap while each such prime forces a long one-sided run.
 
+[D2-D99](audits/restricted-primes.md) gets the linear height
+bound at either sign along every positive-leading nonconstant
+polynomial with upper Banach null exceptions. At prime inputs
+it needs a nonmonomial. Count roots before filtering by residue.
+Take neutral products and let a spare numerator
+carry the missing residue. Can x+4, 1+p/x at a single prime
+p use small rational loops in place of the divisor ratios?
+
 [D2-D72](audits/dyadic-escape.md) treats exactly that case for
 x+2, N/(x+1). At every power of two N ≥ 8, one reaches every
 positive rational. At 8, 16, 32 and 64 the reverse direction

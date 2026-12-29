@@ -35,3 +35,6 @@ theory statements.
 [Polynomial targets](../audits/polynomial-targets.md) uses Theorem
 28.9 over the rationals. Positive Dirichlet density suffices for
 divergence of the sum of reciprocals.
+[Divisor ratios with restricted primes](../audits/restricted-primes.md)
+uses the number-field natural density statement in Remark 28.12
+for the root-count average and primes splitting in a fixed field.

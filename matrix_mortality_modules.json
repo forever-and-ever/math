@@ -1366,6 +1366,22 @@
       "relations": []
     },
     {
+      "id": "mm/restricted-primes",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Divisor Ratios with Restricted Primes",
+      "summary": "At either sign in x+s, h±f(n)/x, linear height witnesses suffice for every hit at almost all integer inputs of a fixed nonconstant polynomial, and at almost all prime inputs for a nonmonomial. For x+4 and 1+(n²+1)/x the integers reached from two then miss just one class above one.",
+      "href": "/math/matrix_mortality/restricted_primes/#result",
+      "requires": [
+        "mm/cheap-paths",
+        "mm/divisor-ratios"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2434,6 +2450,7 @@
         "mm/polynomial-targets",
         "mm/rotating-gaps",
         "mm/polynomial-cycles",
+        "mm/restricted-primes",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

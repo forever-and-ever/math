@@ -614,6 +614,7 @@ file owns the mathematical stock.
 | [`D2-D96`](#d2-d96-polynomial-targets-in-dense-orbits) | decidable projection | polynomial values in dense projective orbits: congruences and a square-class sign decide existence; almost every retained parameter succeeds with fixed turn count | audited; character and landing formalized | active |
 | [`D2-D97`](#d2-d97-three-ways-through-a-rotating-gap) | decidable stratum | step four and a reciprocal turn of square dyadic determinant: exact three-way hit test below the rotation threshold up to root 4096 or shift 63 | audited; row lifting and exceptional progressions formalized; finite integer checks | active |
 | [`D2-D98`](#d2-d98-cycles-along-every-polynomial) | decidable stratum | a translation and a reciprocal turn along any positive-leading polynomial, all endpoints at almost every integer and prime input | audited; doubled sign and word construction formalized | active |
+| [`D2-D99`](#d2-d99-divisor-ratios-with-restricted-primes) | decidable stratum | linear height witnesses along polynomial reciprocal pencils of either sign even with restricted prime factors | audited; neutral products, spare numerator and example labels formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26685,6 +26686,24 @@ Astra 6.3, elicited by @eternalism_4eva.
   A nonzero polynomial root then closes the cycle on a progression.
 - Next promotion: treat a prescribed large prime rather than
   covering an arbitrarily large fraction by progressions.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D99: Divisor ratios with restricted primes
+
+- Kind: decidable stratum.
+- Evidence: [proof](audits/restricted-primes.md) and
+  [Lean](MatrixMortality/RestrictedPrimes.lean).
+- Disposition: active.
+- Scope: x+s and h±f(n)/x with s positive and h rational,
+  f nonconstant rational of positive leading coefficient.
+  All endpoints with linear heights off a set of upper Banach
+  density zero, and at almost all prime inputs for a nonmonomial.
+- Use: keep the full intensity for the ratio collision; repeat
+  a residue to remove it. Supply a missing class by a numerator
+  which cancels from both lower denominators. Match primitive
+  vectors rather than projective classes in the descent.
+- Next promotion: replace the many prime factors by one moving
+  prime at the positive sign.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Divisor Ratios with Restricted Primes">
+  <meta property="og:type" content="article">
+  <title>Divisor Ratios with Restricted Primes | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Divisor Ratios with Restricted Primes</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>From two, one missing class modulo four.</strong>
+      <p>Use <math><mi>x</mi><mo>+</mo><mi>s</mi></math> and <math><mi>h</mi><mo>±</mo><mfrac><mrow><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mrow><mi>x</mi></mrow></mfrac></math> in any order. For fixed rational <math><mi>s</mi><mo>&gt;</mo><mn>0</mn></math> and <math><mi>h</mi></math>, and a nonconstant rational polynomial <math><mi>f</mi></math> with positive leading coefficient, we decide all rational point hits with linear height witnesses at almost every positive integer <math><mi>n</mi></math>. With at least two nonzero coefficients this includes almost every prime input. Each certified pair decides planar matrix mortality with any rank-one third letter.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#ratios">Why a restriction matters</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Which integers can two reach?</a></li>
+        <li><a href="#residues">Separate the interval from the residue</a></li>
+        <li><a href="#spare">Put the missing class in a numerator</a></li>
+        <li><a href="#bounds">One short path suffices</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/cheap_paths/#result">height descent</a> and <a href="/math/matrix_mortality/divisor_ratios/#result">three choices per prime</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="ratios">Why a restriction matters<a class="fragment-link" href="#ratios" aria-label="Link to this section">#</a></h3>
+          <p>Take <math><mi>x</mi><mo>+</mo><mn>4</mn></math> and <math><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>. All odd prime factors of <math><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></math> are one modulo four: minus one must be a square at such a prime. We cannot count on getting a divisor that is three modulo four, however large the parameter.</p>
+          <p>In the height descent, two consecutive reciprocal turns become two shears. A prime factor of the coefficient can go in an upper denominator, in a lower one or in neither. To spell the matrices that reduce height, we need a ratio of products of these primes both in a short real interval and in a particular residue class. The class might never occur.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Which integers can two reach?<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Use the two maps above in any order, starting at two. For almost every positive integer <math><mi>n</mi></math> the orbit contains every integer greater than one except</p>
+          <ul><li>the integers <math><mn>3</mn><mspace width="0.3em"></mspace><mo>mod</mo><mn>4</mn></math> if <math><mi>n</mi></math> is even;</li><li>the multiples of four if <math><mi>n</mi></math> is odd.</li></ul>
+          <p>These exclusions hold for every parameter. A positive primitive column <math><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> becomes <math><mo>(</mo><mi>a</mi><mo>+</mo><mo>(</mo><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn><mo>)</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo>)</mo></math> before reduction. Its odd common factor is one modulo four. If <math><mi>n</mi></math> is odd and <math><mi>a</mi></math> is even, remove one factor of two as well. A translation before the turn lets us choose the extra bit needed to divide. Starting at <math><mo>(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>, this gives six possible labels modulo four for even parameters and eight for odd ones.</p>
+          <p>The difficult direction is that these labels suffice at every sufficiently high target. To reach the small integers, work backwards one turn. For odd <math><mi>n</mi></math>, for example, the predecessors of three and five are <math><mfrac><mrow><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> and <math><mfrac><mrow><msup><mrow><mi>n</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>. Both have allowed labels. Together with two, those hits give the three entire progressions.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="residues">Separate the interval from the residue<a class="fragment-link" href="#residues" aria-label="Link to this section">#</a></h3>
+          <p>First forget the congruence. Count all three choices per prime to find ratios in any prescribed positive interval. Even if an irreducible polynomial has roots only at certain primes, the average number of roots is one. Primes with several roots compensate for the missing primes.</p>
+          <p>To keep a ratio in the interval while making it one modulo a fixed modulus, take an exponent <math><mi>e</mi></math> of the unit group. Take the <math><mi>e</mi></math>th root of the interval. Some residue occurs there with arbitrarily large prime factors. Multiply <math><mi>e</mi></math> such ratios with disjoint prime factors. The result is back in the original interval with residue one.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="spare">Put the missing class in a numerator<a class="fragment-link" href="#spare" aria-label="Link to this section">#</a></h3>
+          <p>In the middle of a word we have four shears left to spell. Write their desired product with rows <math><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo></math> and <math><mo>(</mo><mi>C</mi><mo>,</mo><mi>D</mi><mo>)</mo></math> over a common denominator <math><mi>T</mi></math>. Choose a fresh prime <math><mo>ℓ</mo></math> with the missing residue. Two surrounding shifts arrange <math><mi>D</mi><mo>≡</mo><mi>T</mi><mspace width="0.3em"></mspace><mo>mod</mo><mo>ℓ</mo></math> with <math><mo>ℓ</mo></math> not dividing <math><mi>T</mi></math>.</p>
+          <p>In the four shifts, insert <math><mo>ℓ</mo></math> into an upper numerator <math><mi>H</mi><mo>=</mo><mi>B</mi><mi>R</mi><mo>−</mo><mi>j</mi><mi>D</mi></math>. It also appears in both lower denominators. But the first lower numerator <math><mo>(</mo><mi>D</mi><mo>−</mo><mi>T</mi><mo>)</mo><mi>R</mi></math> is a multiple of <math><mo>ℓ</mo></math>, and the determinant gives</p>
+          <div class="formula"><math display="block"><mi>D</mi><mo>(</mo><mo>(</mo><mi>A</mi><mo>−</mo><mi>T</mi><mo>)</mo><mi>R</mi><mo>−</mo><mi>j</mi><mi>C</mi><mo>)</mo><mo>=</mo><mi>C</mi><mi>H</mi><mo>−</mo><mo>(</mo><mi>D</mi><mo>−</mo><mi>T</mi><mo>)</mo><mi>T</mi><mi>R</mi></math></div>
+          <p>So the other lower numerator loses the same factor. None of the denominators needs the missing prime. To join the two descending paths we keep the entire primitive column modulo a fixed integer, rather than just its line.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="bounds">One short path suffices<a class="fragment-link" href="#bounds" aria-label="Link to this section">#</a></h3>
+          <p>The parameter test misses a fraction tending to zero uniformly on long intervals of positive integers. The prime statement is relative natural density, and needs a nonmonomial here.</p>
+          <p>Write <math><mi>H</mi></math> for the larger endpoint height, the sum of absolute values in a primitive column. For a certified pair one can find a witness of length and maximum height <math><mi>O</mi><mo>(</mo><mi>H</mi><mo>)</mo></math> with <math><mi>O</mi><mo>(</mo><msup><mi>log</mi><mn>2</mn></msup><mo>(</mo><mn>2</mn><mo>+</mo><mi>H</mi><mo>)</mo><mo>)</mo></math> reciprocal turns, whenever a hit exists. With translation counts in binary the algorithm takes polynomial time in endpoint bit length. The constants depend on the maps.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/restricted-primes.md">proof</a> includes the prime supply and both signs. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RestrictedPrimes.lean">Lean</a> checks the neutral products, the pivot and cancellation, the four shifts, a real half turn and the example’s label lists. The density, descent and decision arguments are on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

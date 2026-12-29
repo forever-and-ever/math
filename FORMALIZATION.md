@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [divisor ratios with restricted primes](audits/restricted-primes.md),
+[RestrictedPrimes](MatrixMortality/RestrictedPrimes.lean) checks
+neutral products on disjoint supports, the residue pivot,
+cancellation and the resulting four shears, the half turn
+and the finite labels from two. The density theorem,
+local approximation, descent and decision are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [cycles along every polynomial](audits/polynomial-cycles.md),
 [PolynomialCycles.closingSign, Gap.ofSplit and returnWords](MatrixMortality/PolynomialCycles.lean)
 prove the last-character identity, split divisibility test and
