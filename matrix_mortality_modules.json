@@ -1398,6 +1398,21 @@
       "relations": []
     },
     {
+      "id": "mm/dyadic-annulus",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Near the Dyadic Hold",
+      "summary": "For x+2 and N/(x+1), the inner of two descent tests holds for all sufficiently large powers of two N. Near one, two final turns correct the first mismatched digit and the price ratio tends uniformly to zero. The outer test remains open.",
+      "href": "/math/matrix_mortality/dyadic_annulus/#result",
+      "requires": [
+        "mm/dyadic-escape"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2468,6 +2483,7 @@
         "mm/polynomial-cycles",
         "mm/restricted-primes",
         "mm/prime-ladders",
+        "mm/dyadic-annulus",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

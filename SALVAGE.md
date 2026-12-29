@@ -616,6 +616,7 @@ file owns the mathematical stock.
 | [`D2-D98`](#d2-d98-cycles-along-every-polynomial) | decidable stratum | a translation and a reciprocal turn along any positive-leading polynomial, all endpoints at almost every integer and prime input | audited; doubled sign and word construction formalized | active |
 | [`D2-D99`](#d2-d99-divisor-ratios-with-restricted-primes) | decidable stratum | linear height witnesses along polynomial reciprocal pencils of either sign even with restricted prime factors | audited; neutral products, spare numerator and example labels formalized | active |
 | [`D2-D100`](#d2-d100-one-prime-and-two-alternating-shifts) | decidable stratum | one prime from a density-one set suffices at every multiple coprime to the step for a shifted positive reciprocal | audited; phase lift, seed scaling, local splice and row arithmetic formalized | active |
+| [`D2-D101`](#d2-d101-near-the-dyadic-hold) | descent | the inner cover for x+2 and N/(x+1) at every sufficiently large power of two | audited; path transport and both corrections formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26722,6 +26723,23 @@ Astra 6.3, elicited by @eternalism_4eva.
   Large-sieve rows force resistance into a seed loop.
 - Next promotion: replace the moving row sieve by a deterministic
   construction or handle a prime shared with the step.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D101: Near the dyadic hold
+
+- Kind: descent.
+- Evidence: [proof](audits/dyadic-annulus.md) and
+  [Lean](MatrixMortality/DyadicAnnulus.lean).
+- Disposition: active.
+- Scope: x+2 and N/(x+1), all large powers of two N. D2-D72
+  annulus at m = 2 N^(2N), and uniform price gain on the
+  punctured ball. Absorbs negative odd exceptions through
+  N^(1+1/100) one digit deeper.
+- Use: the first column of a path from one disappears from
+  the correction tests by the determinant. A short inverse
+  sum supplies suitable centres.
+- Next promotion: classify the directions resisting outer
+  descent away from the exceptional balls.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

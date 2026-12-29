@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Near the Dyadic Hold">
+  <meta property="og:type" content="article">
+  <title>Near the Dyadic Hold | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Near the Dyadic Hold</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>A path chosen for one can spend its last two turns on the error.</strong>
+      <p>For <math><mi>x</mi><mo>+</mo><mn>2</mn></math> and <math><mfrac><mrow><mi>N</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math>, consider positive odd numerators and denominators. At every sufficiently large power of two <math><mi>N</mi></math>, we prove the inner of two tests for getting back to one. We do not yet know whether the outer test always holds.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#cost">One free move</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">A uniform cut near one</a></li>
+        <li><a href="#centre">Borrow a path from one</a></li>
+        <li><a href="#last">When one extra gap is too expensive</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/dyadic_escape/#result">reverse division and the two tests</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="cost">One free move<a class="fragment-link" href="#cost" aria-label="Link to this section">#</a></h3>
+          <p>Write a fraction as <math><mfrac><mrow><mi>A</mi></mrow><mrow><mi>B</mi></mrow></mfrac></math>. Shift it by an even amount, then turn it over with the second map. If the shift was <math><mi>j</mi><mo>−</mo><mn>1</mn></math>, we call this a gap of <math><mi>j</mi></math>. Keep the resulting pair when the division below is exact with odd quotient.</p>
+          <div class="formula"><math display="block"><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>B</mi><mo>,</mo><mfrac><mrow><mi>A</mi><mo>+</mo><mi>j</mi><mi>B</mi></mrow><mrow><mi>N</mi></mrow></mfrac><mo>)</mo></math></div>
+          <p>We want to lower the price <math><mi>A</mi><mo>+</mo><mi>N</mi><mi>B</mi></math>. A gap of <math><mi>N</mi><mo>−</mo><mn>1</mn></math> keeps the price unchanged. It fixes one, and it divides the difference of the two entries by <math><mo>−</mo><mi>N</mi></math>. This is the hold. It lets us remove as many matching digits as we like, but it cannot win us a price cut.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">A uniform cut near one<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Suppose <math><mi>A</mi><mo>≠</mo><mi>B</mi></math> and their difference is divisible by <math><mn>2</mn><msup><mrow><mi>N</mi></mrow><mrow><mn>2</mn><mi>N</mi></mrow></msup></math>. Then we can make the price ratio as small as we please by taking <math><mi>N</mi></math> sufficiently large, uniformly in both entries.</p>
+          <p>The matching digits are at two. The actual fraction could be enormous. We use the holds to get down to exactly the layer where the next digit differs. From there we need at most <math><mn>2</mn><mi>N</mi><mo>+</mo><mn>2</mn></math> turns.</p>
+          <p>There is a second payoff. If <math><mi>A</mi><mo>+</mo><mi>i</mi><mi>B</mi></math> is divisible by one extra factor of <math><mi>N</mi></math>, gap <math><mi>N</mi><mo>+</mo><mi>i</mi></math> puts us in this neighbourhood. The cut more than repays the cost even for positive odd <math><mi>i</mi></math> as large as <math><msup><mrow><mi>N</mi></mrow><mrow><mfrac><mrow><mn>101</mn></mrow><mrow><mn>100</mn></mrow></mfrac></mrow></msup></math>. The remaining problem is to get a cut away from these exceptional directions.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="centre">Borrow a path from one<a class="fragment-link" href="#centre" aria-label="Link to this section">#</a></h3>
+          <p>One can already reach every small positive odd fraction by working backwards. Aim at a fraction <math><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></math> picked for the digit that is about to go wrong. Follow that path from the actual input. The matching digits guarantee all the divisions along the way.</p>
+          <p>How much of the error survives depends on the entire path. But the two coordinates of that error are tied to each other: every gap matrix has determinant <math><mo>−</mo><mi>N</mi></math>. Combining the coordinates cancels the path dependence in the test for one more gap.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="last">When one extra gap is too expensive<a class="fragment-link" href="#last" aria-label="Link to this section">#</a></h3>
+          <p>If the first wrong digit has few factors of two, one last gap of one suffices. The test reduces to finding two small odd numbers with prescribed product modulo a power of two.</p>
+          <p>At the other extreme a single last gap would have to work on the centre too, forcing the price back up to at least <math><mi>N</mi></math>. Instead take a moderately large gap to make the denominator of the chosen centre cheap, then use a second gap to correct the error. One variable and its modular inverse determine which second gap works. A count in two intervals shows we can keep it cheap.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and checks<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/dyadic-annulus.md">proof</a> gives the gain, the choice of centre and both counts. <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DyadicAnnulus.lean">Lean</a> checks the determinant, the comparison along a path and both corrections given the congruences. The existence estimates and the uniform theorem are on paper.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

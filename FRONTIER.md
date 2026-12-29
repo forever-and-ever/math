@@ -297,8 +297,13 @@ x+2, N/(x+1). At every power of two N ≥ 8, one reaches every
 positive rational. At 8, 16, 32 and 64 the reverse direction
 on positive odd-over-odd fractions closes too, giving a
 bit-polynomial search for all endpoints. A turn preserving
-a+N b removes one digit from the difference. Can the outer
-test and annulus test be proved at once for all N = 2ⁿ, n ≥ 3?
+a+N b removes one digit from the difference.
+[D2-D101](audits/dyadic-annulus.md) proves the annulus test for
+all sufficiently large N = 2ⁿ. Follow one to a small fraction
+then correct the first wrong digit by at most two gaps. The
+price ratio tends to zero in the punctured ball and we can
+afford deeper exceptions around −i even for i up to N^(1+1/100).
+Can the outer test be proved away from those exceptions?
 [D2-D77](audits/four-detour.md) finds the large forward orbit at
 four. One reaches all positive rationals. The misses from 5/3
 are exactly those with finitely many positive predecessors:

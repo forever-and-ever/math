@@ -595,6 +595,13 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [near the dyadic hold](audits/dyadic-annulus.md),
+[DyadicAnnulus](MatrixMortality/DyadicAnnulus.lean) proves the
+path determinant, transport from the centre with bounds on both
+coordinates and the two exact final corrections. The box counts,
+choice of path and uniform annulus theorem are on paper.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [one prime and two alternating shifts](audits/prime-ladders.md),
 [PrimeLadders](MatrixMortality/PrimeLadders.lean) proves the
 alternating phase lift, exact seed-column scaling, availability

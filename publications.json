@@ -374,6 +374,11 @@
     },
     {
       "kind": "result",
+      "source": "dyadic_annulus.html",
+      "route": "matrix_mortality/dyadic_annulus"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },
