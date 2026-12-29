@@ -1172,6 +1172,25 @@
       "relations": []
     },
     {
+      "id": "mm/crossed-bits",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "The Two Directions of a Bit",
+      "summary": "At mixed absolute slope 3/2, prescribed rational point hits are decidable at every fixed dyadic order for all sufficiently large ternary exponents. Swaps on ones pay for swaps on zeros. A single carry test works at every delay.",
+      "href": "/math/matrix_mortality/crossed_bits/#result",
+      "requires": [
+        "mm/two-failures",
+        "mm/unread-bits",
+        "mm/bit-pulse",
+        "mm/low-visit",
+        "mm/prime-sweep"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2228,6 +2247,7 @@
         "mm/unread-bits",
         "mm/two-failures",
         "mm/missing-inverse",
+        "mm/crossed-bits",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

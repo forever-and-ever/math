@@ -113,6 +113,8 @@ import MatrixMortality.SingleDrop
 import MatrixMortality.ReturnMirror
 import MatrixMortality.OrbitCharge
 import MatrixMortality.FareyTurn
+import MatrixMortality.CrossedBits
+import MatrixMortality.SwitchCarry
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

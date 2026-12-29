@@ -606,6 +606,7 @@ file owns the mathematical stock.
 | [`D2-D88`](#d2-d88-a-single-visit-to-the-lowest-level) | decidable stratum | independent signs at 1/(4·3ˢ), 2·3ˢ⁺¹ for every s ≥ 0 and extra factors at large exponents | audited; frequency code, mass and support formalized | active |
 | [`D2-D89`](#d2-d89-the-unread-bits) | decidable stratum | prescribed affine targets at mixed absolute slope 3/2 through dyadic order nine, large powers | audited; words, spacing, entropy gain and sumset growth formalized | active |
 | [`D2-D90`](#d2-d90-two-failures-give-away-the-slope) | decidable stratum | every fixed dyadic order at mixed absolute slope b/2 for odd b ≥ 3, with a power saving on exceptional exponents | audited; correlated shifts and parameter code formalized | active |
+| [`D2-D91`](#d2-d91-the-two-directions-of-a-bit) | decidable stratum | 3/2 with one of each letter, every dyadic order and all sufficiently large ternary exponents | audited; two-way reading and uniform carry formalized | active |
 | [`D2-O19`](#d2-o19-simultaneous-prime-tests) | obstruction | an affine return forces simultaneous group closure at all unit primes of an infinite-order affine letter | audited; formalized core | active |
 | [`D2-O18`](#d2-o18-clock-programs) | obstruction | no fork between attracting and repelling lines implies semilinear reachability for a fixed one-register program | audited; formalized core | active |
 | [`D2-S30`](#d2-s30-independent-delays) | controlled incidence | independent delays on one clock force 3/2 and 4/3 and suffice for universal computation with vertex tests | audited; formalized core | active |
@@ -26450,6 +26451,30 @@ Astra 6.3, elicited by @eternalism_4eva.
   [potential](MatrixMortality/OrbitCharge.lean),
   [cells](MatrixMortality/FareyTurn.lean),
   [exposition](https://eternalist.moe/math/matrix_mortality/missing_inverse/).
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-D91: The two directions of a bit
+
+- Kind: decidable stratum.
+- Evidence: audited. Lean verifies both directions of the
+  swap calculation and the carry at every delay h ≥ 2.
+- Disposition: active.
+- Scope: noncommuting affine words of absolute slopes
+  1/(2ᵃ 3ˢ k), 2^(a−1) 3^(s+1) k, all signs, k prime to six.
+  Prescribed rational projective points, even for the whole
+  binary alphabet. For every fixed a,k all sufficiently large
+  s work, with effective dependence on both.
+- Use: a swap across ones pays the bit forced by a swap across
+  zeros. The strings with no alternative have at most one
+  interior break between periodic pieces. Quadratic separation
+  turns one failed reading into too many distinct tails for
+  the entropy bound of D2-D90.
+- Next: force a choice also for other odd bases; lower the
+  cost of using the missing a-bit pattern.
+- Artifacts: [proof](audits/crossed-bits.md),
+  [swaps](MatrixMortality/CrossedBits.lean),
+  [carry](MatrixMortality/SwitchCarry.lean),
+  [exposition](https://eternalist.moe/math/matrix_mortality/crossed_bits/).
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

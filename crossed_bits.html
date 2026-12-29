@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="The Two Directions of a Bit">
+  <meta property="og:type" content="article">
+  <title>The Two Directions of a Bit | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>The Two Directions of a Bit</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can a change in the future pay a debt in the past?</strong>
+      <p>Interchange two adjacent letters. Sometimes this changes an earlier bit of an address. Sometimes it changes a later one. Putting the two together gives a decision for prescribed rational points at mixed absolute slope <math><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, at every fixed dyadic order and all sufficiently large ternary exponents.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#reader">A pair of letters for each bit</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Every dyadic order</a></li>
+        <li><a href="#swaps">Two swaps in opposite directions</a></li>
+        <li><a href="#sparse">What if there is no choice?</a></li>
+        <li><a href="#split">Too many tails</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#checks">Proof and checks</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/unread_bits/#result">the bit reader</a>, <a href="/math/matrix_mortality/two_failures/#result">the entropy bound</a> and <a href="/math/matrix_mortality/prime_sweep/#result">the band criterion</a>. The first two orders have stronger results by <a href="/math/matrix_mortality/bit_pulse/#result">pulses</a> and <a href="/math/matrix_mortality/low_visit/#result">one low visit</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="reader">A pair of letters for each bit<a class="fragment-link" href="#reader" aria-label="Link to this section">#</a></h3>
+          <p>We want to know if some word takes a given rational point to another. The order of the letters matters. The slopes tell us how much distances change, but we also need the right translation.</p><p>Use the inverse maps. In suitable coordinates they are</p><div class="formula"><math display="block"><mi>X</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mi>U</mi><mi>z</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2em"></mspace><mi>Y</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>z</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>V</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>U</mi></mrow><mrow><mi>V</mi></mrow></mfrac><mo>=</mo><mo>±</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>.</mo></math></div><p>The pair YX multiplies by R. The pair XY also adds <math><mn>1</mn><mo>−</mo><mi>R</mi></math>. Call them zero and one. To read an address with odd denominator, look at its parity. Undo the indicated pair and repeat. Each pair reads one bit. Grouping the letters like this gives <em>every</em> bit string, at a price: real distances always shrink.</p><p>We need a reading with one extra X. It makes the word expand over the reals if we use it soon enough. Then all bit strings give a whole interval of translations on a grid at large powers, enough for the point decision.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Every dyadic order<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><b>Theorem.</b> Take two noncommuting rational affine maps of absolute slopes</p><div class="formula"><math display="block"><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi></mrow></msup><mi>k</mi></mrow></mfrac><mo>,</mo><mspace width="2em"></mspace><msup><mrow><mn>2</mn></mrow><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mn>3</mn></mrow><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>k</mi><mo>.</mo></math></div><p>Fix any positive integers a and k with k prime to six. For <em>every sufficiently large integer s</em> we can decide point reachability, with either sign on either slope. At <math><mi>k</mi><mo>=</mo><mn>1</mn></math> the order a can even grow up to <math><mo>(</mo><mn>1</mn><mo>/</mo><mn>4</mn><mo>−</mo><mi>ε</mi><mo>)</mo><msub><mi>log</mi><mn>2</mn></msub><mi>log</mi><mi>s</mi></math> for any fixed positive ε.</p><p>The endpoints are arbitrary rational projective points. The empty word is allowed. We can impose lower bounds and congruences on both counts. If these maps occur as words in two rational projectivities, we can decide point hits for the whole pair, with count conditions in the affine case. Add a rank-one third matrix and this decides mortality: ask for a trip from its image to its kernel.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="swaps">Two swaps in opposite directions<a class="fragment-link" href="#swaps" aria-label="Link to this section">#</a></h3>
+          <p>Write <math><mi>U</mi><mo>=</mo><msup><mrow><mi>R</mi></mrow><mrow><mi>a</mi></mrow></msup><mi>N</mi></math> with N odd. Across two zero digits change <code>YX YX</code> to <code>YY XX</code>. The interchanged letters have a Y to their left, moving the change <b>back</b> by <math><mi>a</mi><mo>−</mo><mn>1</mn></math> bits. But the two zeros still have to be there. How can we use those positions when we have already changed the reading?</p><p>Across two ones change <code>XY XY</code> to <code>XX YY</code>. Now an X on the left moves the change <b>forward</b> by a bits. A run of such switches can set precisely the later bits we owe.</p><p>For instance take <math><mi>a</mi><mo>=</mo><mn>3</mn></math>, <math><mi>N</mi><mo>=</mo><mn>243</mn></math> and <math><mi>R</mi><mo>=</mo><mn>2</mn><mo>/</mo><mn>3</mn></math>. Start with <code>11100</code>. Switch across both pairs of ones and across the two zeros. The two strings below now read the very same five bits, <code>10000</code>, low bit first:</p><pre>XY YX YX YX YX
+          XX YX YY YY XX</pre><p>The switches can share a digit because they never share a letter. The offsets agree modulo 32, but the unread tails differ.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="sparse">What if there is no choice?<a class="fragment-link" href="#sparse" aria-label="Link to this section">#</a></h3>
+          <p>Take a long ordinary string without a second reading of this kind. After a one, the next <math><mi>a</mi><mo>−</mo><mn>1</mn></math> digits are forced. A first disagreement would give exactly the run of switches above. Usually that determines the distance to the next one.</p><p>The difficult case is when the forced digits are all zeros. Ones might then lie arbitrarily far apart. In the last possible residue class, removing an isolated one comes down to a carry with one bit of memory. For one sign the carry stays at three. For the other, running the test backwards for fifteen steps gives a divisibility rule that repeats forever.</p><p>Away from its ends, the string thus has at most one break between periodic pieces. Each period has length at most a.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="split">Too many tails<a class="fragment-link" href="#split" aria-label="Link to this section">#</a></h3>
+          <p>Start two different readings at a choice. If both go too long without another choice, both are reading periodic pieces. Subtracting their records gives a very accurate approximation to N by a root of a quadratic. The degree is two because one direction of switch uses N and the other its reciprocal. A bound on 2-adic logarithms rules this out.</p><p>We can keep splitting: if one reading stops offering choices, split the other one again. This gives exponentially many distinct tails. If the original address resisted every attempt to gain an X, those tails would all have to be difficult too. The entropy estimate for two readings says there are too few such tails. That contradiction works even for one exceptional starting address.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="checks">Proof and checks<a class="fragment-link" href="#checks" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/crossed-bits.md">proof</a> gives the effective dependence on a and k. Lean checks the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/CrossedBits.lean">two directions of switching</a> and <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/SwitchCarry.lean">the carry at every delay of at least two</a>. The string, separation and entropy arguments are ordinary proofs. The approximation estimate uses Yu’s theorem as stated by <a href="https://github.com/forever-and-ever/math/blob/main/references/bugeaud-evertse-2017-s-parts-recurrences.md">Bugeaud and Evertse</a>, Theorem 3.2, only for nonzero differences.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

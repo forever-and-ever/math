@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [the two directions of a bit](audits/crossed-bits.md),
+[CrossedBits](MatrixMortality/CrossedBits.lean) spells the
+two kinds of switches together with their exact counts and
+offsets. [SwitchCarry](MatrixMortality/SwitchCarry.lean)
+proves the carry expansion for either sign of 2/3 at every
+delay h ≥ 2. The string classification, quadratic separation
+and entropy argument for point hits are ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [the price of a missing inverse](audits/missing-inverse.md),
 [ReturnMirror](MatrixMortality/ReturnMirror.lean) checks the
 binary reversal and multiplier-one trip.

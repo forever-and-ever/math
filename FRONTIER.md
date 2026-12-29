@@ -811,18 +811,22 @@ b = 3 through a = 9 at large s. Swapping across two zeros
 creates an earlier bit. The graph of strings admitting no such
 alternative reduces to cycles in each tested case. Entropy
 growth on the unread tail then forces a gain on **every** input.
-Can a recurrent branching component survive at all precisions
-for any a? If so, test the other direction as well: adjacent ones
-allow a delayed change in the opposite direction.
 [D2-D90](audits/two-failures.md) needs **no cycle test** at
 any fixed a ≥ 2 and odd b ≥ 3 for all but O(H^(1−η)) of
 the first H exponents at k = 1. Borrowing one letter before
 reading makes the two tail observations pay for the prefix
 even if correlated. Two loans at a failed address encode the
 multiplier itself. The local parameters failing at every
-precision have Hausdorff dimension zero. This says nothing
-about a specified power of b. Can a single hard address
-force exponentially many records with bounded debt?
+precision have Hausdorff dimension zero.
+[D2-D91](audits/crossed-bits.md) gets **all sufficiently large s**
+at b = 3 for every fixed a,k. The order a can even grow up to
+(1/4−ε) log₂ log s at k = 1. Swaps on ones pay for swaps on
+zeros. Without a choice only one break between periodic pieces
+remains. A carry test for both signs of 2/3 handles all delays.
+At other b the sparse obstruction requires Q ≡ 1−(1−R)Rʰ
+modulo 2^(2h+1) for h ≥ 2. Can it survive further switches?
+At b = 3, can one make the information cost of an a-bit hole
+large enough to handle a comparable to s?
 [D2-D48](SALVAGE.md#d2-d48-turning-digits) takes arbitrary
 independent rational slopes of opposite real growth with at
 least one negative, still with mixed absolute slope two or

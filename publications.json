@@ -304,6 +304,11 @@
     },
     {
       "kind": "result",
+      "source": "crossed_bits.html",
+      "route": "matrix_mortality/crossed_bits"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

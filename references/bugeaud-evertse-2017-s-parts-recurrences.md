@@ -42,6 +42,8 @@ logarithm on the left is not finite.
 
 [The unread bits](../audits/unread-bits.md#3-finding-scales-that-separate-the-records)
 uses Theorem 3.2 for two rational bases at the prime two, with a nonzero difference.
+[The two directions of a bit](../audits/crossed-bits.md#quadratic-separation)
+uses the same estimate over fields of degree at most two.
 
 Offers a power-saving bound on fixed-prime cancellation if a legal wait schedule can first be
 compressed into a nondegenerate fixed linear recurrence.
