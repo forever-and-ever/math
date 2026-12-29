@@ -595,6 +595,15 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [no six-way split](audits/rotation-cover.md),
+[RotationCover.fill, uncouple, six and weights](MatrixMortality/RotationCover.lean)
+prove the abstract product filling step, cancellation of finite
+prefix dependence, parity of the order-six trace recurrence and
+the numerical bounds for small primes. Realizing the hypotheses
+by projectivities, the split classification and the exceptional
+endpoint estimate use ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [dense misses](audits/dense-misses.md),
 [DenseMisses.matchSymbol and twelve](MatrixMortality/DenseMisses.lean)
 prove the Jacobi obstruction for unrestricted words of the two

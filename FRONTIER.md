@@ -594,6 +594,14 @@ fixes two rational lines and there is no parabolic?
 [D2-O26](SALVAGE.md#d2-o26-one-compact-letter) gives the exact
 period of the compact letter in the residue test. For a letter
 of finite projective order this separates **every reduced gap**.
+[D2-S67](audits/rotation-cover.md) rules out using one finite
+rotation to prepend a full digit on a clopen region unless its
+order is two or three and that prime supplies all the digits.
+Combining several primes cannot repair an incomplete alphabet.
+At any other directed prime a logarithmic length cutoff works outside
+O(H^(2 log₇ 6)) exceptional endpoints in each direction. Can a
+rational infinite reading at a full prime encode an unbounded
+computation? A clock program still meets the no-fork test.
 For a letter of infinite order, simultaneous approximation at any
 fixed finite set of primes where that letter is compact reduces to
 a finite graph. Two uses of the other letter already suffice for a

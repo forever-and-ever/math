@@ -247,6 +247,7 @@ import MatrixMortality.MovingStrips
 import MatrixMortality.EchoSwitch
 import MatrixMortality.TrapRigidity
 import MatrixMortality.DenseMisses
+import MatrixMortality.RotationCover
 import MatrixMortality.NineExchange
 import MatrixMortality.SquareTrace
 import MatrixMortality.ShearCut

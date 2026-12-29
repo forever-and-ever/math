@@ -339,6 +339,11 @@
     },
     {
       "kind": "result",
+      "source": "rotation_cover.html",
+      "route": "matrix_mortality/rotation_cover"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

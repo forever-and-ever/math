@@ -632,6 +632,7 @@ file owns the mathematical stock.
 | [`D2-S64`](#d2-s64-the-price-of-a-missing-inverse) | structure theorem | a missing inverse costs at least an inverse-logarithmic fraction of rational pairs, using Wang IV only to supply arithmeticity | audited; mirror, transport and Farey counts formalized | active |
 | [`D2-S65`](#d2-s65-a-handful-of-slopes) | structure theorem | polynomial-size projections of arbitrary graphs at prime powers by sparse slope bursts | audited; modular average and multiscale energy formalized | active |
 | [`D2-S66`](#d2-s66-dense-misses) | structure theorem | dense simultaneous hits on primitive columns, a Jacobi obstruction to half the targets and no automatic separator of opposite orbits | audited; unrestricted obstruction formalized | active |
+| [`D2-S67`](#d2-s67-no-six-way-split) | structure theorem | complete clopen splits for a finite rotation require one full digit prime, of order two or three; a thin directed prime leaves O(H^(2 log₇ 6)) exceptional endpoints | audited; abstract filling argument and numerical bounds formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
@@ -26592,6 +26593,26 @@ Astra 6.3, elicited by @eternalism_4eva.
   Even opposite orbits cannot be separated by a regular language.
 - Next promotion: decide which hits of matching sign are possible.
   The three-turn construction controls only finitely many digits.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S67: No six-way split
+
+- Kind: rigidity and partial decision.
+- Evidence: [ordinary proof](audits/rotation-cover.md);
+  [Lean](MatrixMortality/RotationCover.lean) checks the product
+  filling lemma, finite-prefix cancellation, order-six parity
+  and the numerical bounds.
+- Disposition: active.
+- Scope: one finite rotation S and one extra projectivity B
+  without a common finite complex orbit. Test whether the
+  branches SⁱB partition a nonempty compact open region over a
+  finite set of primes into their images.
+- Use: a full split requires the order to be the prime two or
+  three with every gap length one. For any other directed prime,
+  polynomial search for fixed letters fails to give a verdict
+  only if an endpoint lies in a list of size O(H^(2 log₇ 6)).
+- Next promotion: classify rational infinite readings at a
+  full digit prime, or find a machine using thin invariant codes.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

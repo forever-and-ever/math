@@ -1288,6 +1288,21 @@
       "relations": []
     },
     {
+      "id": "mm/rotation-cover",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "No Six-Way Split",
+      "summary": "A finite rotation and another projectivity can supply a full local digit alphabet only at a single prime, with two or three branches. Otherwise a directed prime gives a sparse exceptional set of rational endpoints.",
+      "href": "/math/matrix_mortality/rotation_cover/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2351,6 +2366,7 @@
         "mm/echo-switch",
         "mm/automatic-traps",
         "mm/dense-misses",
+        "mm/rotation-cover",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

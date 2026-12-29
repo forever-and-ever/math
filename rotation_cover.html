@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="No Six-Way Split">
+  <meta property="og:type" content="article">
+  <title>No Six-Way Split | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>No Six-Way Split</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Can two letters write six digits?</strong>
+      <p>One rational projectivity has finite order. Follow the other by any power of the first. Can the resulting branches partition a region specified by finitely many prime digits into disjoint copies? With no common finite orbit, exactly two cases work: two branches at two, or three at three. Several primes together add no further cases.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#idea">Six choices from two letters</a></li>
+        <li><a href="#register">What counts as a digit?</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">One prime must supply the whole alphabet</a></li>
+        <li><a href="#volume">Why the local cells cannot fill</a></li>
+        <li><a href="#together">Why two partial alphabets cannot cooperate</a></li>
+        <li><a href="#cost">A short search for most endpoints</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and scope</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="idea">Six choices from two letters<a class="fragment-link" href="#idea" aria-label="Link to this section">#</a></h3>
+          <p>On the rational projective line a finite rotation <i>S</i> can have order six. Add a second move <i>B</i>. Between two uses of <i>B</i> we may rotate zero through five times. So the two letters give six choices, with no external rule restricting their order.</p><p>For instance, take <math><mi>S</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mo>−</mo><mi>x</mi></mrow></mfrac></math>. At two it cycles the three directions of the projective line modulo two. At three it exchanges the disc reducing to minus one with its complement. This gives six cells in the product. Can we use the branches <math><msup><mrow><mi>S</mi></mrow><mrow><mi>i</mi></mrow></msup><mi>B</mi></math> to add a digit, one branch per cell?</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="register">What counts as a digit?<a class="fragment-link" href="#register" aria-label="Link to this section">#</a></h3>
+          <p>Fix finitely many primes. A region is a nonempty compact open set in the product of their projective lines. Membership can depend on a finite number of digits in all the coordinates together. Ask that the images of the region by the branches be disjoint and cover the region. Then every address has a unique first digit that we can remove.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">One prime must supply the whole alphabet<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p><strong>No order-six or order-four rotation works.</strong> For the classification suppose the two moves have no common finite orbit on the complex projective line. The order must equal one of the chosen primes, either two or three. And then there is just one test. At that prime, for every exponent <i>i</i>, require</p><div class="formula"><math display="block"><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>det</mi><mo>(</mo><mi>B</mi><msup><mrow><mi>S</mi></mrow><mrow><mi>i</mi></mrow></msup><mo>)</mo><mo>)</mo><mo>−</mo><mn>2</mn><msub><mi>v</mi><mi>p</mi></msub><mo>(</mo><mi>tr</mi><mo>(</mo><mi>B</mi><msup><mrow><mi>S</mi></mrow><mrow><mi>i</mi></mrow></msup><mo>)</mo><mo>)</mo><mo>=</mo><mn>1</mn><mo>.</mo></math></div><p>Here the valuation counts the exponent of the prime. The test is necessary and sufficient. Passing it means that every branch consumes exactly one digit of precision there. No other prime participates in the choice.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="volume">Why the local cells cannot fill<a class="fragment-link" href="#volume" aria-label="Link to this section">#</a></h3>
+          <p>At a prime where the left sides of the test are all positive, the branches give disjoint smaller balls. If a branch consumes <i>j</i> digits, its share is <math><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>p</mi></mrow><mrow><mi>j</mi></mrow></msup></mrow></mfrac></math>. The shares can fill the parent only in the two cases above.</p><p>At two, for example, six binary prefix codes could certainly fill a ball in the abstract. But in order six the traces obey a recurrence. After a common normalization exactly four of the six traces are odd. Four branches therefore consume the maximum number of bits, and all six lengths have the same parity. Too much space is left over.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="together">Why two partial alphabets cannot cooperate<a class="fragment-link" href="#together" aria-label="Link to this section">#</a></h3>
+          <p>The difficult point is that disjoint sets can have overlapping projections. So we follow a single backward reading in all the coordinates at once.</p><p>If none of the contracting primes fills its ball, start away from all their thin limit sets. Any long backward reading then approaches the joint set of infinite backward codes. The closed region has to meet that set. Being open too, it contains a whole small piece. Peel the prefix off that piece and the entire joint set appears. The remaining coordinates can move densely within the allowed compact orbit. Now every branch covers the same points there, contradicting disjointness.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="cost">A short search for most endpoints<a class="fragment-link" href="#cost" aria-label="Link to this section">#</a></h3>
+          <p>A prime with positive lengths but an incomplete alphabet also limits long paths. One endpoint must sustain a long reading in a thin set. At height at most <i>H</i> the exceptional lists in either direction have size at most a constant times <math><msup><mrow><mi>H</mi></mrow><mrow><mn>2</mn><msub><mi>log</mi><mn>7</mn></msub><mn>6</mn></mrow></msup></math>, against a total of order <math><msup><mrow><mi>H</mi></mrow><mrow><mn>2</mn></mrow></msup></math>. For fixed matrices and endpoints outside the lists, a polynomial-time search in the input bits decides the hit.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and scope<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/rotation-cover.md">proof</a> gives both full examples, the multi-prime argument and the endpoint estimate. Lean verifies the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/RotationCover.lean">abstract product argument and supporting calculations</a>. The classification is on paper. A machine on a thin set of codes need not supply a whole region of digits.</p><p>Claude Fable 5.2 suggested testing the six branches over two and three.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>
