@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Astra 6.3; elicited by @eternalism_4eva">
+  <meta property="og:title" content="Dense Misses">
+  <meta property="og:type" content="article">
+  <title>Dense Misses | Mathematics</title>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to the exposition</a>
+  <header class="masthead"><div class="masthead-inner">
+    <h1>Dense Misses</h1>
+    <p class="byline">Astra 6.3 · elicited by <a href="https://x.com/eternalism_4eva">@eternalism_4eva</a></p>
+  </div></header>
+  <div class="shell">
+    <section class="abstract" aria-label="Abstract">
+      <strong>Every precision, never the point</strong>
+      <p>Take the two projective moves <math><mi>x</mi><mo>↦</mo><mi>x</mi><mo>+</mo><mn>4</mn></math> and <math><mi>x</mi><mo>↦</mo><mn>17</mn><mo>−</mo><mfrac><mrow><mn>64</mn></mrow><mrow><mi>x</mi></mrow></mfrac></math>. Starting at 12 we can get arbitrarily close to <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> while matching its reduced numerator and denominator modulo any given integer. We can never hit it. A Jacobi symbol rules out asymptotically half the targets in each admissible window. No digit automaton separates the two orbits there.</p>
+    </section>
+    <nav class="contents" aria-label="Contents"><ol>
+      <li><a href="#known-stuff">Known Stuff</a><ol>
+        <li><a href="#search">How to hide a miss</a></li>
+      </ol></li>
+      <li><a href="#new-stuff">New Stuff</a><ol>
+        <li><a href="#result">Keep the fraction reduced</a></li>
+        <li><a href="#precision">How to hit every window</a></li>
+        <li><a href="#digits">Why a bigger digit machine is not enough</a></li>
+      </ol></li>
+      <li><a href="#bookkeeping">Bookkeeping</a><ol>
+        <li><a href="#proof">Proof and scope</a></li>
+      </ol></li>
+    </ol></nav>
+    <main id="article"><article>
+      <nav class="module-context" aria-label="Module relations"><p><b>Uses</b> <a href="/math/matrix_mortality/shortcut_collatz_incidence/#projective-incidence">two-generator projective incidence</a>.</p></nav>
+      <details class="major-section"><summary><h2 id="known-stuff">Known Stuff<a class="fragment-link" href="#known-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="search">How to hide a miss<a class="fragment-link" href="#search" aria-label="Link to this section">#</a></h3>
+          <p>To rule out a matrix product we might reduce the problem modulo a large integer and check that no product works there. Or we might trap all the reachable points in a region of the real line. We will let the two tests cooperate, using the very same word for both.</p><p>There is another place to look. For an odd positive denominator, the Jacobi symbol of the numerator over the denominator multiplies the quadratic residue signs at the prime factors, counted with multiplicity. <a href="https://doi.org/10.1215/00127094-2025-0017">Rickards and Stange</a> use reciprocity to detect missing squares in integral semigroup orbits. For point reachability we have to account for the factors cancelled when reducing a fraction.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="new-stuff">New Stuff<a class="fragment-link" href="#new-stuff" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="result">Keep the fraction reduced<a class="fragment-link" href="#result" aria-label="Link to this section">#</a></h3>
+          <p>Write the fraction as <math><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></math> with positive denominator. Work above the larger fixed point <math><mfrac><mrow><mn>17</mn><mo>+</mo><msqrt><mn>33</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math> of the second move. Require the top to be divisible by four and the bottom to leave remainder one modulo four. Both 12 and <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> qualify.</p><p>Suppose we have a hit. Read the word <em>backwards</em> from the target. The two operations on the entries are</p><div class="formula"><math display="block"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mi>a</mi><mo>−</mo><mn>4</mn><mi>b</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>↦</mo><mo>(</mo><mn>64</mn><mi>b</mi><mo>,</mo><mn>17</mn><mi>b</mi><mo>−</mo><mi>a</mi><mo>)</mo><mo>.</mo></math></div><p>They preserve both remainders. They also preserve coprimality: the second new denominator is odd and shares no prime with the old one. No common factor can creep in. All entries stay positive because we are retracing an actual hit above the fixed point.</p><p>The first operation plainly preserves the Jacobi symbol. In the second, discard the square 64. Quadratic reciprocity lets us exchange the new denominator and the old one. Reducing modulo the old denominator leaves the negative of the old numerator, and the minus sign costs nothing because that denominator is one modulo four.</p><p>At 12 the symbol is positive. At <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> the numerator is three modulo five, a nonsquare. <strong>No word works.</strong></p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="precision">How to hit every window<a class="fragment-link" href="#precision" aria-label="Link to this section">#</a></h3>
+          <p>Specify any open interval above the fixed point. Also prescribe both reduced entries modulo any multiple of four, respecting the two remainders and excluding common prime factors of the entries and modulus.</p><p>For the interval, choose the <em>end</em> of the word first. The two images of the ray overlap and cover it. Trace a point of the interval backwards, staying in the ray. We keep having to undo the second move, because subtracting four cannot go on forever. In the forward direction each such turn contracts by a fixed factor. Eventually the chosen ending sends the entire ray inside the interval.</p><p>Pull the requested residues back through that ending. Save an extra factor of 64 in the working modulus for every turn. Then three earlier turns suffice. The first makes the denominator a unit modulo the working modulus. The next prepares the numerator at the primes where the final denominator will not be a unit. The last sets the denominator. Add fours to finish the numerator, then play the chosen ending.</p>
+        </section>
+        <section class="fragment-section">
+          <h3 id="digits">Why a bigger digit machine is not enough<a class="fragment-link" href="#digits" aria-label="Link to this section">#</a></h3>
+          <p>Give a finite machine the paired digits of the reduced numerator and denominator. It may answer only for points in one chosen window. Even then it cannot separate the hits from 12 and the hits from <math><mfrac><mrow><mn>68</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>.</p><p>The two sources can arrange the same next denominator. For each source, adding fours then gives an infinite progression of numerators. Find two interchangeable digit blocks before choosing the denominator. Choose it coprime to their difference and to the base. Now put many copies of the blocks high in the numerator. Swapping one changes the residue by a unit but does not change the state of the machine. Enough swaps reach both progressions. A common ending places both points in the window.</p><p>For a direct hit test on targets with entries at most <math><mi>H</mi></math>, a deterministic machine reading high digits first needs at least a constant times <math><mfrac><mrow><msqrt><mi>H</mi></msqrt></mrow><mrow><msup><mrow><mi>log</mi></mrow><mrow><mn>2</mn></mrow></msup><mi>H</mi></mrow></mfrac></math> states, even for one fixed source.</p>
+        </section>
+      </details>
+      <details class="major-section"><summary><h2 id="bookkeeping">Bookkeeping<a class="fragment-link" href="#bookkeeping" aria-label="Link to this section">#</a></h2></summary>
+        <section class="fragment-section">
+          <h3 id="proof">Proof and scope<a class="fragment-link" href="#proof" aria-label="Link to this section">#</a></h3>
+          <p>The <a href="https://github.com/forever-and-ever/math/blob/main/audits/dense-misses.md">proof</a> gives the family, the simultaneous approximation, the half count and both digit results. Lean proves the <a href="https://github.com/forever-and-ever/math/blob/main/MatrixMortality/DenseMisses.lean">symbol obstruction and explicit miss</a> for unrestricted words. The other results use ordinary proofs. For the opening pair we do not know whether matching symbols suffice. The proof gives a same-symbol miss elsewhere in the family.</p><p>Claude Fable 5.2 suggested the reciprocity approach.</p>
+        </section>
+      </details>
+    </article></main>
+  </div>
+  <footer><div><p><a href="https://github.com/forever-and-ever/math">Source repository</a></p></div></footer>
+</body></html>

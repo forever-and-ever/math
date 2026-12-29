@@ -1273,6 +1273,21 @@
       "relations": []
     },
     {
+      "id": "mm/dense-misses",
+      "kind": "theorem",
+      "prominence": "endpoint",
+      "origin": "project",
+      "assurance": "audited",
+      "status": "established",
+      "title": "Dense Misses",
+      "summary": "One fixed source hits every admissible open interval and pair of coordinate residues together, but reciprocity excludes half the targets. No digit automaton separates the two opposite orbits.",
+      "href": "/math/matrix_mortality/dense_misses/#result",
+      "requires": [
+        "mm/projective-incidence"
+      ],
+      "relations": []
+    },
+    {
       "id": "mm/ordinary-windows",
       "kind": "theorem",
       "prominence": "endpoint",
@@ -2335,6 +2350,7 @@
         "mm/return-trip",
         "mm/echo-switch",
         "mm/automatic-traps",
+        "mm/dense-misses",
         "mm/signed-cover",
         "mm/mixed-slopes",
         "mm/turning-digits",

@@ -125,6 +125,7 @@ above the formal target; that exact real wall is not a Lean theorem.
 | [DLN15](dong-2015-congruence.md) | peer-reviewed Algebra Number Theory 2015; arXiv v7 | Projective congruence kernels lift to congruence kernels; order of the unit translation gives the level |
 | [BBB+18](bettin-2018-hecke-converse.md) | peer-reviewed Ramanujan J. 2018; CC BY 4.0 | Converse theorems and generation of Γ₁(N) by fixed upper-left entries at density one |
 | [MRS18](morgan-2018-bounded-generation.md) | peer-reviewed ANT 2018; metadata only | Prime powers and unit lifting for bounded elementary generation over S-integers |
+| [RS25](rickards-stange-2025-reciprocity-obstructions.md) | peer-reviewed Duke Math. J.; arXiv v3, metadata only | Kronecker-symbol obstructions beyond congruences for projections of integral semigroup orbits. |
 | [JZ19](jordan-2019-arithmetic-sl2.md) | peer-reviewed PNAS 2019; metadata only | Reciprocity in the eight-factor proof; stronger conditional bounds |
 | [Serre70](serre-1970-congruence-sl2.md) | peer-reviewed Annals 1970; metadata-only local record | Exact congruence-subgroup property for `SL₂(ℤ[1/p])`: every finite-index subgroup contains a principal congruence kernel |
 | [CGS17](chorna-geller-shpilrain-2017-two-generator-subgroups.md) | peer-reviewed Journal of Algebra 2017; metadata-only local record | Peak reduction decides complete-matrix membership in the two step-`k` shear subgroup for integral `k≥2`; it does not decide projective point orbits |

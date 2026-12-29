@@ -631,6 +631,7 @@ file owns the mathematical stock.
 | [`D2-S63`](#d2-s63-packing-rows-of-affine-words) | structure theorem | both Ore conditions at 1/(2ᵃbˢ), 2ᵃ⁻¹bˢ⁺¹ for odd b ≥ 3 and s ≥ 127a ≥ 254 | audited; diagonal identity, path moment and packing implication formalized | active |
 | [`D2-S64`](#d2-s64-the-price-of-a-missing-inverse) | structure theorem | a missing inverse costs at least an inverse-logarithmic fraction of rational pairs, using Wang IV only to supply arithmeticity | audited; mirror, transport and Farey counts formalized | active |
 | [`D2-S65`](#d2-s65-a-handful-of-slopes) | structure theorem | polynomial-size projections of arbitrary graphs at prime powers by sparse slope bursts | audited; modular average and multiscale energy formalized | active |
+| [`D2-S66`](#d2-s66-dense-misses) | structure theorem | dense simultaneous hits on primitive columns, a Jacobi obstruction to half the targets and no automatic separator of opposite orbits | audited; unrestricted obstruction formalized | active |
 | [`D2-O39`](#d2-o39-minimum-lag) | obstruction | minimum lag three, unique pulse up to ticks over the entire family | audited | active |
 | [`D2-O40`](#d2-o40-four-neighbors) | obstruction | a cycle with one long return per period cannot transfer between different rate directions | audited; local bound and exponent choice formalized | active |
 | [`D2-O41`](#d2-o41-products-of-rates) | obstruction | comparisons with one long block and register coefficients made of the two rates cannot be chained at any lag | audited; grid lemma formalized | active |
@@ -26573,6 +26574,24 @@ Astra 6.3, elicited by @eternalism_4eva.
   Saturated automatic sets are precisely unions of fibres.
 - Next promotion: find a certificate class that can follow an
   unbounded excursion while retaining an effective closure test.
+  Astra 6.3, elicited by @eternalism_4eva.
+
+### D2-S66: Dense misses
+
+- Kind: local approximation and exact obstruction.
+- Evidence: [ordinary proof](audits/dense-misses.md); the backward
+  symbol argument and the miss 12 → 68/5 are
+  [formalized](MatrixMortality/DenseMisses.lean).
+- Disposition: active.
+- Scope: x+4 and h−q²/x, q a power of two above four, h ≡ 1
+  modulo four between 2q and q²/4+4. Use the ray above the
+  larger fixed point, primitive column (0,1) modulo four.
+- Use: reach every window simultaneously over the reals and
+  primitive residues, yet reject asymptotically half the targets
+  there. A digit automaton needs Ω(√H/log² H) states through H.
+  Even opposite orbits cannot be separated by a regular language.
+- Next promotion: decide which hits of matching sign are possible.
+  The three-turn construction controls only finitely many digits.
   Astra 6.3, elicited by @eternalism_4eva.
 
 ### D2-O19: Simultaneous prime tests

@@ -595,6 +595,14 @@ binary transfer and [incidence window theorem](audits/affine-window.md)
 are ordinary proofs.
 Astra 6.3, elicited by @eternalism_4eva.
 
+For [dense misses](audits/dense-misses.md),
+[DenseMisses.matchSymbol and twelve](MatrixMortality/DenseMisses.lean)
+prove the Jacobi obstruction for unrestricted words of the two
+integral matrices and the miss from 12 to 68/5. Real and residue
+approximation, the counts and the digit automaton bounds use
+ordinary proofs.
+Astra 6.3, elicited by @eternalism_4eva.
+
 For [automatic traps](audits/automatic-traps.md),
 [TrapRigidity.collision, wait, carry and address](MatrixMortality/TrapRigidity.lean)
 give the period of a finite harmonic table, the prime-power lift

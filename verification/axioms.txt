@@ -8533,6 +8533,8 @@
 'MatrixMortality.TrapRigidity.wait' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TrapRigidity.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.TrapRigidity.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.DenseMisses.matchSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixMortality.DenseMisses.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.Squareless.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.NineExchange.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MatrixMortality.NineExchange.placement' depends on axioms: [propext, Classical.choice, Quot.sound]

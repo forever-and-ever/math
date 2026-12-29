@@ -334,6 +334,11 @@
     },
     {
       "kind": "result",
+      "source": "dense_misses.html",
+      "route": "matrix_mortality/dense_misses"
+    },
+    {
+      "kind": "result",
       "source": "clock_glint.html",
       "route": "matrix_mortality/clock_glint"
     },

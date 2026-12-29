@@ -139,6 +139,15 @@ the orbit closure. For the specific pair of D2-S32 **every**
 real point in the interval and every finite list of prime targets
 can be approximated together. Nevertheless [3:5] cannot reach [1:3].
 
+[D2-S66](audits/dense-misses.md) gives an exact bit invisible to
+these tests. Under x+4 and 17−64/x, 12 can approximate 68/5 in
+the reals and both reduced entries modulo any m simultaneously,
+but the Jacobi symbols disagree. This excludes half of every
+admissible window asymptotically. Even a digit automaton cannot
+separate the two forward orbits on the specified ray and residue
+class. Can one decide all hits of matching sign, or force an
+illegal transition to spend this sign once and never recover it?
+
 [D2-O22](SALVAGE.md#d2-o22-prime-dichotomy) gives a finite
 test at every prime for two letters without a common eigenline.
 If both have noncompact powers, either a mixed product restores
